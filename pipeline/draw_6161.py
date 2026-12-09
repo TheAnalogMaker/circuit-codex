@@ -68,7 +68,7 @@ def volume(vtop, y, vref, cbref, rmref, feed_y):
     """A channel's 500 kΩ volume with its 500 pF bright cap bridging top to
     wiper, and the 270 kΩ mixing resistor from the wiper into the summing node.
     `vtop` is the x of the volume column; `y` is the top-lug level."""
-    s.sym("POT", vref, "500k-A", vtop, y + 3.81, lx=-11.0, ly=2.4)
+    s.sym("POT", vref, "500k", vtop, y + 3.81, lx=-11.0, ly=2.4)
     s.junction(vtop, y)
     s.gnd(vtop, y + 7.62)
     w = (vtop + 5.08, y + 3.81)                       # wiper
@@ -176,7 +176,7 @@ s.sym("C", "CT2", ".005u", MIXX + 8, MIXY + 3.81)
 s.wire(MIXX, MIXY, MIXX + 8, MIXY)
 s.junction(MIXX + 8, MIXY)
 s.wire(MIXX + 8, MIXY + 7.62, MIXX + 8, MIXY + 9.19)
-s.sym("POT", "VR3", "500k-A", MIXX + 8, MIXY + 13)
+s.sym("POT", "VR3", "500k", MIXX + 8, MIXY + 13)
 s.wire(MIXX + 13.08, MIXY + 13, MIXX + 20, MIXY + 13)
 s.glabel("GND", MIXX + 20, MIXY + 13, 0)
 # The far lug really is free (layout.yaml wires VR3 lug1 + lug2 only), so it
@@ -272,7 +272,7 @@ s.glabel("KOUT", 310, 190, 270)
 s.glabel("KOUT", 256, 209, 180)
 s.wire(256, 209, 268, 209)   # starts ON the flag anchor; from 260 it carried
                              # nothing and the cathode RC floated
-s.shunt_rc("RKO", "250 7W", "CKO", "35u", 268, 209)
+s.shunt_rc("RKO", "250", "CKO", "35u", 268, 209)
 
 # ---- output transformer + speakers ----------------------------------
 s.sym("OT_PP", "T2", "340-6", 370, 122, lx=-6.35, ly=-14.5)
@@ -327,7 +327,7 @@ s.wire(128, 205, l, 205)
 s.wire(r, 205, t3a["g"][0], 205)
 # Speed: a 100k end resistor from the ladder's first node into a 500k rheostat
 s.sym("R", "RSPD", "100k", 88, 208.81)
-s.sym("POT", "VR4", "500k-A", 88, 216.43, lx=-11.4, ly=2.4)
+s.sym("POT", "VR4", "500k", 88, 216.43, lx=-11.4, ly=2.4)
 s.wire(93.08, 216.43, 96, 216.43)
 s.wire(96, 216.43, 96, 224)
 # Speed is the same rheostat idiom: RSPD -> lug 1, wiper to the ground bus,

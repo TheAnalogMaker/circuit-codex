@@ -58,7 +58,7 @@ parts:
   # Polarity: printed '+' on the cited source; lead CF3.a: B1 = +310.8 V (op-points); lead CF3.b: 0 = +0.0 V (ground); more-positive lead is CF3.a.
   - { ref: CF3, a: [0, 7],  b: [1, 7] , plus: a }     # 10 µF B1 can
   # --- output stage: the shared cathode resistor, grid leaks, couplers ------
-  - { ref: RKO, a: [0, 11], b: [1, 11] }    # 250 Ω · 7 W — the pair's ENTIRE bias
+  - { ref: RKO, a: [0, 11], b: [1, 11] }    # 250 Ω — the pair's ENTIRE bias
   # Polarity: printed '+' on the cited source; lead CKO.a: KOUT = +25.1 V (op-points); lead CKO.b: 0 = +0.0 V (ground); more-positive lead is CKO.a.
   - { ref: CKO, a: [0, 13], b: [1, 13] , plus: a }    # 35 µF across it
   - { ref: RL4, a: [0, 16], b: [0, 18] }    # 270 kΩ inverted-side plate load (B1 -> PPIB)
