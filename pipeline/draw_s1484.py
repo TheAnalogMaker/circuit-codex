@@ -166,7 +166,11 @@ s.note("Rails: BP1 top of the rectifier stack and the output-transformer centre 
 s.note("Not drawn here: heaters and the No. 47 pilot lamp (one 6.3 V winding, centre tap to chassis), the mains side (power switch, 2 A fuse, ground switch and its .05 capacitor), the four input jacks, the dual footswitch jack and the two 12-inch 8 ohm speakers. The power transformer is drawn by its lettered leads: two separate HT windings (HT1, HT2) and a bias winding whose other end is on the chassis — see the parts list and the board drawing.")
 s.note("The two 1 M input grid leaks carry no designator on the factory drawing; they are lettered R0a and R0b here. The spring reverberation unit (CS55) and the light-operated tremolo unit (306-2H) are named on the drawing by part number only; they are TANK1 and OPTO1 here.")
 s.note("FS REVERB and FS TREMOLO are the two contacts of the dual footswitch jack: each one grounds its node when the footswitch is closed.")
-s.note("Reverb unit: the factory drawing shows it as one coil between two terminals and takes two lines off the second, one to the chassis and one to SW1. They are drawn here as the unit's return and its output. That is a reading of the drawing, not something it letters.")
+# The reverb unit's second terminal. Factory scan (4536 x 3052) crop
+# 1480, 2260, 1900, 2760; reproduction page 4 turned 90 degrees clockwise
+# (6600 x 5100) crop 2330, 3620, 2800, 4300. Both print the chassis line and
+# the SW1 lead on the one terminal.
+s.note("Reverb unit: the factory drawing shows it as one coil between two terminals and prints two lines off the second, one to the chassis bus and one to SW1. Read literally, the recovery stage (V4B) would have no input. The two lines are drawn here as the unit's return and its output. Neither published copy letters this: it is a reading.")
 
 # ============================ CHANNEL 1 ==============================
 s.caption("Channel 1 — a 1 M feedback resistor from the far side of the coupler back to the grid", 12, 22, 1.6)

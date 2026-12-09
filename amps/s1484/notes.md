@@ -215,16 +215,21 @@ oscillator is the half of the bottle on pins 6, 7 and 8.
 ## The reverb unit's two terminals
 
 The drawing shows the CS55 as one coil between two terminals. The drive node —
-the far side of both C18 and C19 — lands on one. From the other, one line runs
-to the chassis and a second runs to the switch on the back of the REVERB DEPTH
-control, whose far contact feeds the recovery stage through R40.
+the far side of both C18 and C19 — lands on the first. The second is printed
+with two lines leaving it: one to the chassis bus, and one to the switch on the
+back of the REVERB DEPTH control, whose far contact feeds the recovery stage
+through R40.
 
-Taken as one node, that second terminal would put the recovery stage's only
-input on the chassis, and no reverb would reach the mixer. This page therefore
-reads the two lines as two connections of the unit: its output, which goes to
-the switch, and its common return, which goes to the chassis. That is a reading
-of the drawing, not something it letters. The hand markings on the factory scan
-trace the same signal path through the unit to the switch.
+Read literally, the second terminal is the chassis. The switch and the
+footswitch could then only ground R40, the recovery stage would have no input
+at all, and no reverb would reach the mixer. That cannot be the circuit. This
+page therefore reads the two lines as two connections of the unit: its output,
+which goes to the switch, and its common return, which goes to the chassis.
+
+Neither published copy letters this. The reproduction's redrawn schematic keeps
+the same printed lines. It is a reading of the drawing, and the schematic, the
+parts list and the board drawing on this page all carry it. The hand markings on
+the factory scan trace the same signal path through the unit to the switch.
 
 ## Circuit walkthrough (short form)
 

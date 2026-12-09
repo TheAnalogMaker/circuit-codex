@@ -33,6 +33,28 @@
 # section sits on a different supply node, so each has its own row here — C25a,
 # C25b, C25c, lower-case because a capital suffix is reserved for valve sections.
 #
+# WHERE EACH CONTESTED READ SITS. Boxes are x0, y0, x1, y1 in the factory scan
+# (schematicheaven, one embedded image, 4536 x 3052 px). "Reproduction" is page 4
+# of the Silvertone archive's manual at 600 dpi, turned 90 degrees clockwise
+# (6600 x 5100 px). No crop is kept in this repository.
+#   R9 "330K"                880, 1640, 1260, 1820   (a certain 330 at R53:
+#                            2150, 2125, 2200, 2160; a certain 220K at R27:
+#                            1845, 1680, 1915, 1715)
+#   C12 ".01"                1760, 880, 2060, 1100
+#   R56 "68K", and no R57    2300, 2250, 2760, 2900  (whole tremolo block:
+#                            1600, 1850, 2800, 2980)
+#   R33/R34 on the 340 V line  2040, 1740, 2560, 2080 and 2560, 1740, 3100, 2080
+#   R7/R8/R39 on the last node 660, 1780, 1200, 1960
+#   Treble control, 3 leads  1200, 900, 1420, 1350
+#   SW2 across the grids     2450, 1050, 2850, 1620
+#   junction dot at R35      2720, 1250, 3100, 1480
+#   reverb stages V4, V5     440, 1850, 1700, 2980
+#   reverb unit's terminals  1480, 2260, 1900, 2760  (reproduction:
+#                            2330, 3620, 2800, 4300)
+#   doublers, choke, can     2650, 1650, 4200, 2980
+#   printed 55 V             992, 2298, 1040, 2322
+#   TUBE LAYOUT panel        840, 0, 4440, 700
+#
 # Parts the drawing resolves as values whose wiring this entry does not draw —
 # the input jacks, the footswitch jack J2, the mains side (SW3, SW4, C31, the
 # fuse), the pilot lamp, the speakers — carry ref "—" as annotation only, the
@@ -63,7 +85,7 @@ items:
   - { ref: "—", part: "Power transformer", value: "Sears DD-50", role: "Mains transformer, lettered T1 on the drawing; 117 V 60 Hz. The drawing prints winding RESISTANCES rather than voltages: 3.7 Ω primary, 5.75 Ω and 6.2 Ω on the two separate HT windings that feed the two stacked doublers, 3.7 Ω on the bias winding (one end on the chassis), plus a centre-tapped heater winding with the tap on the chassis (annotation: drawn here by its lettered leads)" }
   - { ref: T2, part: "Output transformer", value: "Sears O50", role: "Output transformer, centre-tapped primary; the drawing prints 85 Ω for each primary half and takes the centre tap to the 480 V rail. Secondary drives two 8 Ω speakers" }
   - { ref: CH1, part: "Choke", value: "Sears L480", role: "Supply choke, from the C26/C27 junction — three cans up the four-can stack — to the 340 V screen node. The drawing prints no inductance and no DC resistance" }
-  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven from the node both V5 plates are coupled to. The drawing shows it as one coil between two terminals and takes two lines off the second: one to the chassis, one to SW1. They are read here as the unit's return and its output (see the circuit story). The drawing labels the unit with its Sears part number rather than a reference designator" }
+  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven from the node both V5 plates are coupled to. The drawing shows it as one coil between two terminals and prints two lines off the second: one to the chassis bus, one to SW1. Read literally, that leaves the recovery stage with no input, so the two lines are read here as the unit's return and its output. Neither published copy letters this (see the circuit story). The drawing labels the unit with its Sears part number rather than a reference designator" }
   - { ref: OPTO1, part: "Tremolo modulator", value: "Sears 306-2H", role: "Light-operated tremolo unit — a neon lamp between the last supply node and V6B's plate, facing a photocell that shunts channel 2 to ground at the junction of R9, R15 and C9. Drawn inside a dashed outline with its Sears part number, no reference designator" }
   # --- inputs (annotation only) --------------------------------------------------
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack" }
@@ -74,8 +96,8 @@ items:
   - { ref: R2, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "Channel 1 grid resistor, second jack" }
   - { ref: R3, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "Channel 2 grid resistor, first jack" }
   - { ref: R4, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "Channel 2 grid resistor, second jack" }
-  - { ref: R0a, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 1 grid leak, from the R1/R2 junction to the ground bus — DRAWN BUT NEVER LETTERED on the factory drawing, and absent from the factory parts list (see the header note)" }
-  - { ref: R0b, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 2 grid leak, from the R3/R4 junction to the ground bus — the other unlettered part" }
+  - { ref: R0a, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 1 grid leak, from the R1/R2 junction to the ground bus — the factory sheet draws it and gives it no number, and the factory parts list has no row for it (see the header note)" }
+  - { ref: R0b, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 2 grid leak, from the R3/R4 junction to the ground bus. Like R0a, the factory sheet draws it and gives it no number, and the factory parts list has no row for it" }
   # --- V1, both channels ---------------------------------------------------------
   - { ref: R5, part: "Carbon comp resistor", value: "1 MΩ · ½ W · 20%", role: "Channel 1 feedback resistor — V1A's grid back to the far side of C3, the input of channel 1's tone network. Channel 2 has no counterpart; it gets R9 in series instead" }
   - { ref: R6, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W · 20%", role: "SHARED cathode resistor for both V1 triodes — one resistor biases both channels' first stages" }
@@ -84,7 +106,7 @@ items:
   - { ref: R7, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 20%", role: "V1B plate load (channel 2)" }
   - { ref: C3, part: "Film capacitor", value: "0.02 µF · 600 V", role: "Channel 1 plate coupler into the tone network" }
   - { ref: C2, part: "Film capacitor", value: "0.02 µF · 600 V", role: "Channel 2 plate coupler into the tone network" }
-  - { ref: R9, part: "Carbon comp resistor", value: "330 kΩ · ½ W · 20%", role: "Channel 2 series resistor between C2 and the tone network — the asymmetry between the two channels, together with R5. The tremolo photocell shunts the node on its far side. The schematic letters 330K; the parts list files it at 220 kΩ (see `notes`)" }
+  - { ref: R9, part: "Carbon comp resistor", value: "330 kΩ · ½ W · 20%", role: "Channel 2 series resistor between C2 and the tone network — the asymmetry between the two channels, together with R5. The tremolo photocell shunts the node on its far side. Factory sheet 330 kΩ; the Sears parts list gives 220 kΩ, and the reproduction's redrawn schematic follows the parts list (see `notes`)" }
   # --- channel 1 tone network ----------------------------------------------------
   - { ref: R10, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 20%", role: "Channel 1 bass-network series resistor, from the coupler node to the top of R11" }
   - { ref: R11, part: "Linear-taper potentiometer", value: "1 MΩ", role: "Channel 1 BASS" }
@@ -114,7 +136,7 @@ items:
   - { ref: R25, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "Channel 2 mixing resistor, V2B plate into the mixer node" }
   - { ref: R26, part: "Carbon comp resistor", value: "560 kΩ · ½ W · 20%", role: "Reverb return — from V4B's plate into the mixer node. It is also the only DC path to that plate: V4B has no plate load of its own" }
   - { ref: R27, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 20%", role: "Feeds the mixer node from the C25b supply node, one 68 kΩ dropper below the 340 V node — the common plate load of both V2 halves and, through R26, of V4B" }
-  - { ref: C12, part: "Film capacitor", value: "0.01 µF · 600 V", role: "Mixer node into V3A's grid. The factory schematic and the factory parts list agree on 0.01 µF; the reproduction's redrawn schematic letters .02 — see `notes` above" }
+  - { ref: C12, part: "Film capacitor", value: "0.01 µF · 600 V", role: "Mixer node into V3A's grid. Factory sheet 0.01 µF, and the Sears parts list agrees; the reproduction's redrawn schematic gives 0.02 µF (see `notes`)" }
   # --- V3, driver and split-load phase inverter -----------------------------------
   - { ref: R28, part: "Carbon comp resistor", value: "1 MΩ · ½ W · 20%", role: "V3A grid leak" }
   - { ref: R29, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W · 20%", role: "V3A cathode bias, unbypassed" }
@@ -164,8 +186,8 @@ items:
   - { ref: C23, part: "Film capacitor", value: "0.5 µF · 200 V", role: "From the top of TREMOLO STRENGTH to the ground bus — the largest film capacitor in the amplifier" }
   - { ref: C24, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Takes the oscillator off V6A's plate toward the lamp driver" }
   - { ref: R55, part: "Linear-taper potentiometer", value: "100 kΩ", role: "TREMOLO STRENGTH — the depth control: its wiper is V6B's grid, and the footswitch grounds it" }
-  - { ref: R56, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "V6B cathode resistor to the ground bus, printed 1.5 V. The schematic letters 68K; the parts list files it at 27 kΩ (see `notes`)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "15 MΩ · ½ W · 20%", role: "R57 in the factory parts list. The factory schematic draws no R57; the corrected reproduction draws it from V6B's plate to its cathode (see `notes`)" }
+  - { ref: R56, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "V6B cathode resistor to the ground bus, printed 1.5 V. Factory sheet 68 kΩ; the Sears parts list gives 27 kΩ, and the reproduction's redrawn schematic follows the parts list (see `notes`)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "15 MΩ · ½ W · 20%", role: "R57. The Sears parts list gives 15 MΩ; the factory sheet draws no R57 anywhere, so it has no place on the drawings here. The reproduction's redrawn schematic draws it from V6B's plate to its cathode (see `notes`)" }
   # --- power supply -----------------------------------------------------------------
   - { ref: D1, part: "Rectifier diode", value: "1N3194", role: "Upper doubler, cathode on the 480 V rail" }
   - { ref: D2, part: "Rectifier diode", value: "1N3194", role: "Upper doubler, anode on the C27/C28 junction" }
