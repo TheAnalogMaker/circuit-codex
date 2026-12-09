@@ -587,7 +587,9 @@ amps:
     findings: []
     fully_established: false
     no_factory_layout_sheet: Valco published no board-layout sheet for the 6161 and none was located;
-      this board is derived from the circuit drawing, so no factory drawing can establish its heater legs.
+      this board is derived from the circuit drawing, which draws the 6.3 V winding only as two arrows
+      lettered "6.3 V FIL." with its centre tap returned to the output valves' shared cathode, and no
+      heater pin at any socket, so no factory drawing can establish its heater legs.
   6g2:
     centre_tapped_sockets: {}
     circuits:
