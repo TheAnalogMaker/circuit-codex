@@ -19,14 +19,19 @@ symbols:
   RCHOKE: L1
 
 series_bridge:
-  # The 250 kΩ-L Depth control sits IN the bias line: its cold end is the -28 V
+  # The 1 M input leaks hang from each channel's jack-1 tip, the jack side of
+  # its jack-1 stopper, as both B-EI pages draw them; the stopper carries no
+  # DC grid current, so the netlist's leak runs its grid node through it.
+  R1n: "68 k Inst. jack-1 grid stopper — the netlist's grid node runs through it to RG1 at the jack-1 tip"
+  R3n: "68 k Mic. jack-1 grid stopper — the netlist's grid node runs through it to RG2 at the jack-1 tip"
+  # The 250 kΩ Depth control sits IN the bias line: its cold end is the -28 V
   # node the 82k/56k divider makes, and its wiper feeds the joined 220 kΩ output
   # grid leaks. The output grids draw no grid current, so no DC flows through
   # the pot and both terminals are the netlist's NBIAS. cx:POT pins 1 and 3 are
   # the ends and pin 2 the wiper, so bridging pins 1/2 joins exactly the
   # cold-end-to-wiper section and leaves pin 3 — the tremolo's output feed —
   # where it belongs. Same claim as layout.yaml net_map's VR5 anchors.
-  VR5: "250 kΩ-L Depth control in the -28 V bias line — the output grids draw no grid current, so its cold end and wiper are one DC node (NBIAS)"
+  VR5: "250 kΩ Depth control in the -28 V bias line — the output grids draw no grid current, so its cold end and wiper are one DC node (NBIAS)"
 
 # verification.status is draft and no schematic_claim is made here: the drawing
 # check is the maintainer's to grant, like the circuit's own verification.

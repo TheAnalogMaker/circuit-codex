@@ -23,9 +23,9 @@ items:
   # --- Volume and tone controls ---
   - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "V1A plate → the Inst. volume control's WIPER" }
   - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "V1B plate → the Mic. volume control's WIPER" }
-  - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Inst. volume — signal on the wiper, one end grounded, the other on the mixing node" }
-  - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Mic. volume — wired the same way" }
-  - { ref: VR3, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Tone — its wiper feeds the mixing node" }
+  - { ref: VR1, part: "Potentiometer", value: "1 MΩ",   role: "Inst. volume — signal on the wiper, one end grounded, the other on the mixing node. Neither page prints a taper" }
+  - { ref: VR2, part: "Potentiometer", value: "1 MΩ",   role: "Mic. volume — wired the same way. No taper printed" }
+  - { ref: VR3, part: "Potentiometer", value: "1 MΩ",   role: "Tone — its wiper feeds the mixing node. No taper printed" }
   - { ref: C3,  part: "Mica capacitor",       value: "500 pF",        role: "Inst. coupler node → the tone control's hot end. The sheet letters it .0005-400, so the drawing does give it a 400 V rating; house units carry sub-nanofarad parts in picofarads and without a working voltage" }
   - { ref: C4,  part: "Film capacitor",       value: "0.005 µF · 400 V", role: "Tone control's cold end → ground" }
   - { ref: C5,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "Mixing node → phase-inverter hot grid" }
@@ -58,7 +58,7 @@ items:
   - { ref: RK4, part: "Carbon comp resistor", value: "220 kΩ · ½ W",  role: "V3B cathode-follower cathode resistor — the oscillator's output load" }
   - { ref: C12, part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "V3B cathode → the Depth control's feed resistor" }
   - { ref: R10, part: "Carbon comp resistor", value: "1 MΩ · ½ W",    role: "Tremolo output feed into the Depth control" }
-  - { ref: VR5, part: "Linear potentiometer", value: "250 kΩ-L",      role: "Depth — sits in the −28 V bias line, carries no DC" }
+  - { ref: VR5, part: "Potentiometer", value: "250 kΩ",      role: "Depth — sits in the −28 V bias line, carries no DC. No taper printed" }
   - { ref: "—", part: "Jack",                 value: "closed-circuit", role: "Tremolo footswitch jack — shorts the oscillator's middle phase-shift node when plugged in and closed (annotation only)" }
   # --- Power supply ---
   - { ref: L1,  part: "Filter choke",         value: "Fender 14684",  role: "Reservoir → screen node (+370 V → +368 V)" }

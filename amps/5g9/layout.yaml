@@ -96,6 +96,9 @@ parts:
 
 offboard:
   # --- chassis iron, the rectifier housing and the filter can box ----------
+  # The schematic page boxes the four 20-500 cans in a dashed outline lettered
+  # "(CONDENSER "BOX" ON BACK OF CHASSIS)" (B-EI page 2, crop (2950,3500)-
+  # (6300,4450)); that is the source for the caption's condenser box.
   - { id: T1, ref: T1, kind: xfmr, edge: left, at: 0.45, label: "Power trans" }
   - { id: PL1, kind: part, glyph: lamp, edge: left, at: 2.6, label: "Pilot lamp" }
   # Bias rectifier in its own small housing. Band at a: a takes the transformer

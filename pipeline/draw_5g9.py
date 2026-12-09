@@ -72,8 +72,15 @@ def input_stage(y, j1, j2, r1, r2, rleak, vref, vval):
     s.wire(r, y + 4, GB, y + 4)
     s.wire(GB, y - 4, GB, y + 4)
     s.junction(GB, y)
-    s.sym("R", rleak, "1M", GB, y + 3.81 + 4)
-    s.gnd(GB, y + 7.62 + 4)
+    # The 1M leak hangs from jack 1's TIP, the jack side of its 68k, as both
+    # B-EI pages draw it (schematic crop (0,1400)-(2550,3500): jack 1 tip -> 1M
+    # -> ground, jack 2's contact -> jack 1's tip; the layout page mounts the
+    # 1M on jack 1). Until 2026-12-09 this sheet hung it on the grid bus. The
+    # stopper carries no DC grid current, so the netlist's leak sees one node
+    # either way (sch_map series_bridge).
+    s.junction(15, y - 4)
+    s.sym("R", rleak, "1M", 15, y - 4 - 3.81, lx=-7.4)
+    s.gnd(15, y - 4 - 7.62, 90)
     t = s.triode(vref, vval, VX, y)
     s.wire(GB, y, t["g"][0], y)
     s.wire(VX, y + 7.62, VX, y + 11)
@@ -115,7 +122,7 @@ s.wire(VX, teeI, 60, teeI)
 cl, cr = s.series_h("C", "C1", ".1u", 66, teeI)
 s.wire(60, teeI, cl, teeI)
 s.wire(cr, teeI, XV - 5.08, teeI)
-s.sym("POT", "VR1", "1M-A", XV, teeI, rot=180, lx=3.4, ly=-3.4)
+s.sym("POT", "VR1", "1M", XV, teeI, rot=180, lx=3.4, ly=-3.4)
 s.wire(XV, teeI - 3.81, XV, teeI - 7.5)
 s.gnd(XV, teeI - 7.5, 90)
 s.wire(XV, teeI + 3.81, XV, 71.90)
@@ -125,7 +132,7 @@ s.wire(VX, teeM, 60, teeM)
 cl, cr = s.series_h("C", "C2", ".1u", 66, teeM)
 s.wire(60, teeM, cl, teeM)
 s.wire(cr, teeM, XV - 5.08, teeM)
-s.sym("POT", "VR2", "1M-A", XV, teeM, rot=180, lx=3.4, ly=-3.4)
+s.sym("POT", "VR2", "1M", XV, teeM, rot=180, lx=3.4, ly=-3.4)
 s.wire(XV, teeM - 3.81, XV, 71.90)
 s.wire(XV, teeM + 3.81, XV, teeM + 7.5)
 s.gnd(XV, teeM + 7.5)
@@ -134,7 +141,7 @@ s.text("mixing node", XV + 2.5, 70.4, 1.3)
 
 # Tone: 500 pF in from the Inst. coupler node, .005 out to ground, wiper on the
 # mixing node.
-s.sym("POT", "VR3", "1M-A", XT, 71.90, lx=-10.6, ly=-3.4)
+s.sym("POT", "VR3", "1M", XT, 71.90, lx=-10.6, ly=-3.4)
 s.wire(XT + 5.08, 71.90, XV, 71.90)
 s.wire(XT, 71.90 - 3.81, XT, 64.71)
 s.sym("C", "C3", "500p", XT, 60.90, lx=2.8, ly=-3.2)
@@ -337,7 +344,7 @@ s.wire(cr, YT + 22, 168, YT + 22)
 l, r = s.series_h("R", "R10", "1M", 174, YT + 22)
 s.wire(168, YT + 22, l, YT + 22)
 s.wire(r, YT + 22, 184, YT + 22)
-s.sym("POT", "VR5", "250k-L", 184, YT + 18.19, lx=-11.6, ly=3.2)
+s.sym("POT", "VR5", "250k", 184, YT + 18.19, lx=-11.6, ly=3.2)
 s.wire(184, YT + 14.38, 184, YT + 11.5)
 s.glabel("-28V", 184, YT + 11.5, 90)
 s.wire(189.08, YT + 18.19, 196, YT + 18.19)
