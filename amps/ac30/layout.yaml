@@ -27,17 +27,33 @@ board:
   rows: 2
   cols: 99
   title: "AC30/6 · board layout (derived)"
-# No factory board-layout drawing exists for this amplifier (see `source`
-# above): the board here is derived from the circuit drawing. Its heater legs
-# therefore cannot be read off a factory sheet by anyone, which is a different
-# gap from one nobody has read yet — the drawing says which, and the heater
-# worklist counts it separately instead of carrying it as work a better scan
-# would clear. Replace this with a `heaters:` block if the circuit drawing
-# itself turns out to establish the wiring.
+# The GZ34's 5 V winding is the one heater circuit OS/065 draws end to end, so
+# it is declared. The 6.3 V chain is not: no factory board-layout drawing
+# exists for this amplifier (see `source`), and the circuit drawing does not
+# draw that chain either - it arrows the winding's two leads "TO VALVE
+# HEATERS" and stops.
+heaters:
+  - id: h5
+    volts: 5.0
+    winding: "5 V, 2 A rectifier-filament secondary of the mains transformer T2"
+    grounded_leg: none
+    source: >-
+      JMI drawing OS/065 (3600 x 2492 scan, crop 1960,1120,2760,1800): T2's
+      "5V 2A" secondary is drawn as a two-terminal winding whose ends run
+      straight to the GZ34's pins 2 and 8, and the HT leaves pin 8 for the
+      choke and the first 16 µF can. Neither end is grounded: the winding
+      floats at B+ with the cathode, which the GZ34 straps to its heater at
+      pin 8.
+    sockets:
+      V10: { feed: [2], return: [8] }   # GZ34 — 5 V across pins 2 and 8, HT out of 8
 heaters_unsourced: >-
-  JMI published no board-layout sheet for the AC30 and none was located; this
-  board is derived from the circuit drawing, so no factory drawing can
-  establish its heater legs.
+  JMI published no board-layout sheet for the AC30 and none was located, and
+  the circuit drawing does not draw the 6.3 V chain: it letters the winding
+  "6.3V 6A" with no centre tap and no ground on either lead, and arrows both
+  leads "TO VALVE HEATERS". At each ECC83 and the ECC82 it marks the heater's
+  ends "4 5" and "9", the 6.3 V parallel grouping, but it never shows how the
+  supply is referenced to chassis or the order the valves are wired in. No
+  factory drawing can establish those.
 
 caption: "A derived layout: JMI published no board-layout drawing for the AC30/6, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's tag-strip construction. Every value comes from the parts list, which is read from JMI drawing OS/065. One ECC83 (V1) serves both the Brilliant and the Normal channel from a single shared cathode network, and both volume controls mix through 220 kΩ resistors into one grid of the phase inverter; the Vibrato/Tremolo volume drives the other. The Vibrato/Tremolo generator is not drawn: its voicing, phase-shift, modulator and oscillator networks are not resolved by the published drawing, so only its three valve sockets and their heaters appear here, with its volume control feeding the inverter's second grid. The mains switch, fuse and voltage selector are panel-mounted and are not drawn, and the drawing shows no pilot lamp. The 6.3 V heater chain (green twisted pair — mains transformer, the four EL84s, the phase inverter, the three vibrato valves, the shared first stage) runs in the order a builder would wire it; the GZ34 sits on its own 5 V winding instead, drawn as the pair of leads onto its filament and cathode pins. Not a trace or a reproduction of any drawing."
 source:
