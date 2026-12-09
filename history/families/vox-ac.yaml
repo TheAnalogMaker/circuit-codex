@@ -11,8 +11,8 @@ summary: >
   shifting vibrato built into the amplifier. The one part that did not survive
   the scale-up was the EF86 pentode front end, dropped from the louder models
   because it was too microphonic to live beside a pair of twelve-inch speakers.
-  The same ideas ran down the range to the small AC4 and AC10. They did not
-  survive the move up: the AC50 and AC100 heads built from late 1963 for the
+  The small AC4 and AC10 kept the EF86 front end and a single tone control,
+  with tremolo rather than vibrato. The ideas did not survive the move up: the AC50 and AC100 heads built from late 1963 for the
   Beatles and the bands who followed them use EL34 output valves. The AC50 ran
   them on fixed bias from the start, and the AC100 moved to fixed bias in 1965.
 models:
@@ -274,11 +274,11 @@ models:
         url: "https://www.voxshowroom.com/uk/amp/ac4.html"
 
   - designation: "AC50 (valve rectifier)"
-    name: "AC50 Mark 1 and Mark 2 heads (JMI drawing OS/044)"
+    name: "AC50 Mark 1 and Mark 2 heads (JMI drawings OS/044 and OS/053)"
     years: { start: 1963, end: 1965 }
     wattage: 50
     output: "push-pull 2×EL34"
-    tubes: [ECC83, ECC83, ECC82, EL34, EL34, GZ34]
+    tubes: null
     key_change: >
       A head built so the Beatles could be heard over their audiences. It breaks with the rest of the line in the output
       stage: two EL34s on fixed bias, with a GZ34 rectifier valve, rather than
@@ -286,7 +286,10 @@ models:
       circuit. The first heads, from December 1963, had one channel and two
       inputs; a four-input version followed in mid 1964, and the Mark 2 of late
       1964 added a second channel, Normal and Brilliant, on drawing OS/053. The
-      valve rectifier was dropped from early 1965. The 50 W figure is JMI's own,
+      single-channel heads used two ECC83s, an ECC82, the two EL34s and a GZ34;
+      the Mark 2 put a 12AU7 at the first stage of each channel, so no single
+      valve list is given for the row. The valve rectifier was dropped from
+      early 1965. The 50 W figure is JMI's own,
       from its 1963 advertising; one collector archive measures the Mark 2 at
       about 45 W RMS.
     circuit_ref: null
@@ -315,8 +318,9 @@ models:
       - desc: >-
           The Vox Showroom (collector archive), "The Vox AC-50/4 Mk II Big Box
           Dual Channel, Tube Rectified Head". Supplies the late-1964 Mark 2 with
-          Normal and Brilliant channels, drawing OS/053, and about 45 W RMS from
-          the fixed-bias EL34 pair.
+          Normal and Brilliant channels, drawing OS/053, a 12AU7 in the first
+          stage of both channels, and about 45 W RMS from the fixed-bias EL34
+          pair.
         url: "https://www.voxshowroom.com/uk/amp/ac50mk2.html"
 
   - designation: "AC80/100"

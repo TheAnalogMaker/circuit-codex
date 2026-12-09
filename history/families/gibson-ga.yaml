@@ -131,21 +131,21 @@ models:
   - designation: "GA-5 Skylark"
     name: "GA-5 Skylark (first version)"
     years: { start: 1958, end: 1962 }
-    wattage: null
+    wattage: 4.5
     output: "single-ended 6V6"
     tubes: [7025, 6V6, 5Y3]
     key_change: >-
       Gibson's student amplifier: three valves, one 8-inch Jensen, two inputs
       and one volume control. A 7025 (a low-noise 12AX7) drives a single 6V6.
       It sold in large numbers, more than sixteen thousand shipped in five
-      years, and a GA-5T version with tremolo joined it from 1960. Its rating
-      is given as 4.5 W in the reference used here; the timeline leaves it
-      blank because only one source was read.
+      years, and a GA-5T version with tremolo joined it from 1960. Its 4.5 W
+      rating is the reference's.
     circuit_ref: null
     sources:
       - desc: >-
           Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA (GA-5
-          - GA-20) Series". Supplies the GA-5 Skylark's valves (7025, 6V6, 5Y3),
+          - GA-20) Series". Supplies the GA-5 Skylark's 4.5 W rating, its valves
+          (7025, 6V6, 5Y3),
           the 8-inch Jensen speaker, the single volume control, 16,618 shipped,
           its production from 1958 to 1962, and the GA-5T tremolo version of
           1960 to 1962.
@@ -227,8 +227,8 @@ notes: >-
   The rows added beside the three GA-40s come from the Blue Book of Guitar
   Values, which lists each GA model with its valves, rating, years and, for
   many, the number Gibson shipped. They show the house style above as a
-  tendency, not a rule. The GA-30 and the Skylark keep a single tone
-  control, but the GA-77 Vanguard has nine-pin twin triodes
+  tendency, not a rule. The GA-30 keeps a single tone control and the
+  Skylark has only a volume control, but the GA-77 Vanguard has nine-pin twin triodes
   at its input and separate bass and treble, and by the 1960s the GA-30RVT and
   GA-79RVT had reverb and per-channel tone controls. One Blue Book entry was
   not used: it gives the 1948 GA-50 a pair of 6550 output valves and a 5AR4
