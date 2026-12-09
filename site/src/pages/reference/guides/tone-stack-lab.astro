@@ -122,6 +122,11 @@ const clientPresets = presets.map((p) => ({
   controls: p.controls, parts: p.parts,
 }));
 
+// Every preset names where its numbers come from: the circuit, its style name,
+// and the archive page whose parts list supplied the values. The same words are
+// written into the static page and by the script when the preset changes.
+const sourceLead = (p) => `${p.label} · ${p.style} — values from this archive's `;
+
 // Level shown with a true minus sign, matching the readout the script writes.
 const fmtDb = (db) => (db <= PLOT.dbBottom ? 'below −48' : (db < 0 ? '−' : '+') + Math.abs(db).toFixed(1));
 const openReadout = `${opening.label} · treble 5.0 · middle 5.0 · bass 5.0 — deepest cut `
@@ -249,6 +254,8 @@ const description = 'An interactive frequency-response lab for the passive tone 
       <input id="ts-copy-url" type="text" readonly />
     </label>
     <p class="p-blurb" id="ts-blurb">{opening.blurb}</p>
+    <p class="p-source" id="ts-source"><span id="ts-source-lead">{sourceLead(opening)}</span><a
+      id="ts-source-link" href={`/amps/${opening.id}/`}>{opening.label} page</a>.</p>
     <noscript><p class="hover-readout">The chart above is the {opening.label} stack with
       every control at 5, against the same stack with everything at 10. Moving the
       controls and restoring a shared setting need JavaScript; the component values behind every preset are tabulated
@@ -510,6 +517,7 @@ const description = 'An interactive frequency-response lab for the passive tone 
           {p.midLeg === 'fixed' && ' The mid leg is a fixed resistor rather than a control.'}
           {p.note && ` ${p.note}`}
           {p.omits.length > 0 && ` Not modelled: ${p.omits.map((o) => `${o.ref} (${o.value}, ${o.role})`).join('; ')}.`}
+          {' '}Values from this archive's <a href={`/amps/${p.id}/`}>{p.label} page</a>.
         </p>
       </div>
     ))}
@@ -574,6 +582,8 @@ const description = 'An interactive frequency-response lab for the passive tone 
     const comparisonReadout = el('ts-comparison-readout');
     const hover = el('ts-hover');
     const blurb = el('ts-blurb');
+    const sourceLead = el('ts-source-lead');
+    const sourceLink = el('ts-source-link');
     const title = el('ts-chart-title');
     const cross = el('ts-cross');
     const dot = el('ts-dot');
@@ -659,6 +669,9 @@ const description = 'An interactive frequency-response lab for the passive tone 
         + ' 100 Hz ' + fmt(s.at100) + ' dB · 1 kHz ' + fmt(s.at1k)
         + ' dB · 5 kHz ' + fmt(s.at5k) + ' dB.';
       blurb.textContent = preset.blurb || blurb.textContent;
+      sourceLead.textContent = preset.label + ' · ' + preset.style + " — values from this archive's ";
+      sourceLink.textContent = preset.label + ' page';
+      sourceLink.setAttribute('href', '/amps/' + preset.id + '/');
       title.textContent = 'Frequency response of the ' + preset.label
         + ' tone stack' + (comparison ? ' compared with ' + comparison.preset.label : '')
         + ', 10 Hz to 100 kHz';
@@ -787,6 +800,7 @@ const description = 'An interactive frequency-response lab for the passive tone 
 
   .p-blurb { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; max-width: 72ch; line-height: 1.55; }
   .tool .p-blurb { margin: 14px 0 0; }
+  .p-source { color: var(--faint); font-size: 12.5px; margin: 6px 0 0; max-width: 80ch; line-height: 1.5; }
   .position-note { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0 0 12px; max-width: 75ch; }
   .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .lab-actions button { padding: 8px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); color: var(--ink); font: 13px var(--body); cursor: pointer; }

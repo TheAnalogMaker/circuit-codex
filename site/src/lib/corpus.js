@@ -1079,6 +1079,18 @@ const TONE_STACK_SPECS = [
     note: 'The stack\'s output reaches the master volume through the panel link the drawing carries in the R14 position, so the control that loads this network is the 1 MΩ master volume.',
   },
   {
+    id: 'dr103', kind: 'fmv', wiring: 'ladder',
+    blurb: 'The Hiwatt-style four-input head draws the same ladder as the Marshall presets, on very different parts: a 100 pF treble capacitor, 0.047 µF bass and middle capacitors, a 470 kΩ bass control and a 22 kΩ middle control. Plotted as the S/N 903 drawing wires it: treble-wiper output, bass rheostat, mid capacitor into the middle pot\'s wiper.',
+    drive: { kind: 'cathode-follower', tube: '12ax7' },
+    // The treble wiper leaves through RTM into the master volume's top lug; the
+    // master's other end is grounded and its wiper feeds the next grid, so the
+    // stack sees RTM and the whole master track in series wherever the master
+    // is set.
+    load: ['RTM', 'VR6'],
+    refs: { slope: 'RSL', trebleCap: 'C4', treblePot: 'VR3', bassCap: 'C5', bassPot: 'VR4', midCap: 'C6', midPot: 'VR5' },
+    note: 'The output leaves the treble wiper through a 220 kΩ resistor into the top of the 470 kΩ master volume, so the stack is loaded by the two in series wherever the master is set. The values are those of the drawing taken from one amplifier, serial number 903. The early-1970s wiring diagram letters a 250 kΩ treble and a 100 kΩ middle control instead — variation within the era, recorded on the circuit page rather than merged here.',
+  },
+  {
     id: '5f4', kind: 'split', wiring: 'split',
     blurb: 'The tweed Super\'s tone circuit as the 5F4 sheet draws it — not a two-knob cut of the Bassman ladder but a different network: treble on a 250 pF divider with its cold end bled to ground through 0.01 µF, bass on a 0.1 µF-coupled chain injected into the bass pot\'s wiper, the two recombined through 220 kΩ at the phase inverter\'s grid.',
     drive: { kind: 'cathode-follower', tube: '12ax7' },
@@ -1201,10 +1213,6 @@ const TONE_STACK_GATE_EXTRAS = [
     midLeg: { kind: 'fixed', ref: 'R7' },
   },
   {
-    id: 'dr103', kind: 'fmv', wiring: 'ladder',
-    refs: { slope: 'RSL', trebleCap: 'C4', treblePot: 'VR3', bassCap: 'C5', bassPot: 'VR4', midCap: 'C6', midPot: 'VR5' },
-  },
-  {
     id: 'aa864-bassman', kind: 'tb', wiring: 'ladder', channel: 'normal',
     refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
     midLeg: { kind: 'fixed', ref: 'RSLN' },
@@ -1324,7 +1332,10 @@ export function toneStackPresets() {
     // A spec without a load names none because its stack output really drives
     // nothing but the next grid (the 5F4's runs straight into the phase
     // inverter with no coupling network) — solved unloaded, and said so.
-    const rLoad = spec.load ? val(spec.load) : 0;
+    // A load given as a list is those parts in series to ground (the DR103's
+    // output resistor into its master volume).
+    const loadRefs = spec.load ? [].concat(spec.load) : [];
+    const rLoad = loadRefs.reduce((sum, ref) => sum + val(ref), 0);
 
     const parts = { rSource, rLoad, wiring: spec.wiring || 'joined' };
     const bill = [];
@@ -1391,7 +1402,7 @@ export function toneStackPresets() {
         tube: spec.drive.tube.toUpperCase(),
         ohms: rSource,
       },
-      loadRef: spec.load || null,
+      loadRef: loadRefs.length ? loadRefs.join(' + ') : null,
       loadOhms: rLoad,
       midLeg: spec.midLeg?.kind || (spec.refs.midPot ? 'pot' : null),
       omits: (spec.omits || []).map((ref) => ({ ref, value: item(ref).value, role: item(ref).role })),
