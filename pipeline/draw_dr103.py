@@ -463,7 +463,7 @@ s.gnd(218, PY + 7.62)
 BY = 272.0
 s.glabel("BIAS_AC", 150, BY, 180)
 s.wire(150, BY, 159.19, BY)
-b1l, b1r = s.series_h("R", "RB1", "1k 2W", 163, BY)
+b1l, b1r = s.series_h("R", "RB1", "1k", 163, BY)
 s.sym("DIODE_SS", "D5", "UF5408", 175, BY, rot=180, lx=-2.4, ly=-5.4, label_rot=0)
 s.wire(b1r, BY, 169.92, BY)
 s.wire(180.08, BY, 186, BY)

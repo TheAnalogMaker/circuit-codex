@@ -103,7 +103,7 @@ wiring_claim: verified
 # source crop register and the unresolved DC checks. a/b name actual terminals.
 parts:
   # --- negative-bias supply (1 k -> UF5408 -> 100 uF -> 47 k bleeder) --------
-  - { ref: RB1,  a: [1, 0],  b: [1, 1] }    # 1k 2W series resistor at the tap
+  - { ref: RB1,  a: [1, 0],  b: [1, 1] }    # 1k series resistor at the tap (wattage not printed)
   # D5's cathode faces the AC side through RB1: the rail it feeds is NEGATIVE.
   # Read from schematic.kicad_sch — D5 at rot 180 in the bias row, K pin toward
   # RB1, which these runs land on D5.a.

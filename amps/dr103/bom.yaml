@@ -83,7 +83,7 @@ items:
   - { ref: RSC8, part: "Carbon comp resistor", value: "100 Ω · ½ W", role: "V8 screen-grid stopper" }
   # --- fixed-bias supply ---
   - { ref: D5,  part: "Silicon rectifier diode", value: "UF5408", role: "Bias-supply rectifier, off its own transformer tap" }
-  - { ref: RB1, part: "Power resistor", value: "1 kΩ · 2 W", role: "Bias-supply series resistor ahead of the diode" }
+  - { ref: RB1, part: "Resistor", value: "1 kΩ", role: "Bias-supply series resistor ahead of the diode — the wiring diagram letters no wattage here; the later factory Issue-3 supply sheet letters 1 W" }
   - { ref: C16, part: "Electrolytic capacitor", value: "100 µF · 63 V", role: "Bias-supply filter" }
   - { ref: RB2, part: "Carbon comp resistor", value: "47 kΩ · ½ W", role: "Bias-supply bleed / divider — this bias is NOT adjustable on the drawings read here" }
   # --- power supply ---
