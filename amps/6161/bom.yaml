@@ -87,10 +87,10 @@ items:
   - { ref: RD2, part: "Carbon comp resistor", value: "15 kΩ · ½ W", role: "Screen node → B1, the preamp and inverter rail" }
   - { ref: CF3, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "B1 rail smoothing" }
   - { ref: "—", part: "Speaker", value: "10 in · 550-3 (×2)", role: "Two 10-inch speakers (annotation only)" }
-  - { ref: "—", part: "Film capacitor", value: "0.01 µF", role: "Mains-side capacitor, drawn as C1 across the primary (annotation only)" }
-  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, ganged with the line-reverse arrangement (annotation only)" }
+  - { ref: "—", part: "Capacitor", value: "not printed", role: "Mains-side capacitor lettered C1, from the primary's fused lead to chassis. The drawing prints no value for it (annotation only)" }
+  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, in the fused lead between the fuse and the plug. The primary's other lead runs to a second switch and a crossed four-terminal arrangement whose two outputs are arrowed off the sheet edge to a label the scan cuts short; the drawing shows no gang between them (annotation only)" }
   - { ref: "—", part: "Fuse", value: "2 A", role: "Mains fuse (annotation only)" }
-  - { ref: "—", part: "Neon indicator", value: "neon", role: "Pilot lamp — a neon across the mains side, not a 6.3 V bulb (annotation only)" }
+  - { ref: "—", part: "Neon indicator", value: "neon", role: "Pilot lamp — a neon on the mains side, from the primary's unfused lead into the crossed switch arrangement, not a 6.3 V bulb (annotation only)" }
   # --- tremolo: oscillator V3A, its Speed control and the Intensity network ---
   - { ref: RTO1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Tremolo oscillator plate load, taps B1 (oscillator excluded from the netlist)" }
   - { ref: RTOK, part: "Carbon comp resistor", value: "1 kΩ · ½ W", role: "Tremolo oscillator cathode bias" }
