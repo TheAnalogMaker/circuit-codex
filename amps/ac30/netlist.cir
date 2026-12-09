@@ -31,7 +31,10 @@
 * node are not modelled (no corpus netlist simulates its supply). Output-
 * transformer primary DCR is omitted, so all four EL84 anodes sit at the rail;
 * the drawing prints no anode figure for them, only the cathode-resistor voltage,
-* which IS gated. DC-open caps are MODELLED where BOTH leads land on a named DC
+* which IS gated. OPEN: OS/065 itself draws the primary centre tap on the
+* reservoir, ahead of the choke, not on this rail; the anodes are held here
+* until a reservoir figure is chosen (see meta.yaml, verification).
+* DC-open caps are MODELLED where BOTH leads land on a named DC
 * node (the supply smoothing cans C4/C8, the cathode-bypass cans C1/C11 and the
 * phase-inverter -> EL84 grid couplers C6/C9): open at DC they move no operating
 * point, but modelling them fixes the push-pull phase and the smoothing/bypass

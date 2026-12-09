@@ -56,6 +56,17 @@ verification:
                   # WORK ITEM: revisit whether the sheet's annotated working
                   # voltages are a strong enough per-pin reference to verify
                   # against at all.
+                  # OPEN (source audit 2026-12-09): OS/065 takes the output
+                  # transformer's primary centre tap from the RESERVOIR — the
+                  # GZ34 cathode and the first 16 uF can, ahead of the choke
+                  # (crops (2620,560,2860,1080) and (2560,1050,3000,1800) on the
+                  # 3600 px archive scan). Both drawings and netlist.cir put it
+                  # on the +320 V rail after the choke. Not fixed: modelling a
+                  # reservoir node needs a figure OS/065 does not print (no
+                  # reservoir voltage, no choke resistance), so it waits on a
+                  # second read of the trace and the maintainer's modelling
+                  # call. Expected DC effect is small (pentode anodes; screens
+                  # and grids stay on +320).
 # Day the circuit landed in the corpus (git history, amps/ac30/) — the feed's
 # pubDate for a draft; production builds are shallow clones and cannot ask git.
 added: 2026-08-08
