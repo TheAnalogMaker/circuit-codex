@@ -1016,6 +1016,10 @@ function tubeSmallSignal(tubeId) {
 //   6g2    the 5F10's blend, not a cut: the same tone-pot wiring, the coupler on the
 //          volume's top lug and the tone wiper, 0.005 µF to ground and 500 pF to the
 //          volume wiper (H-FA, both pages; V1 audit 2026-10-03).
+//   5f2a   the 5F10's blend, not a cut: the coupler on the volume's top lug and the
+//          tone wiper, 0.005 µF to ground and 500 pF to the volume wiper (K-EG, both
+//          pages; read 2026-10-02 and again 2026-12-09). Until then it was this lab's
+//          plotted single-knob preset, solved as a rheostat cut it is not.
 //
 // Adding one is cheap once the wiring is known; publishing a curve for a network
 // that is not the circuit's own is not recoverable.
@@ -1169,17 +1173,6 @@ const TONE_STACK_SPECS = [
     refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2', midPot: 'VRMV' },
   },
   {
-    // 'treble-cut' is a name, not a stack wiring: the network is a rheostat and
-    // a capacitor bleeding treble to ground (trebleCutElements), so neither
-    // 'ladder' nor 'joined' describes it. Declared explicitly so no preset falls
-    // back to the 'joined' default silently.
-    id: '5f2a', kind: 'single-knob', wiring: 'treble-cut',
-    blurb: 'One knob: a rheostat and a small capacitor bleeding treble to ground.',
-    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'R4' },
-    load: 'VR1',
-    refs: { tonePot: 'VR2', cutCap: 'C3' },
-  },
-  {
     id: 'ga40', kind: 'single-knob', wiring: 'treble-cut',
     blurb: 'The same one-knob cut as the tweed control — a capacitor and a rheostat bleeding treble to ground — in a different place. Gibson put it after the preamp, on the plate of the phase inverter\'s first half: 0.005 µF and a 1 MΩ pot whose wiper is grounded. The inverter\'s second half takes its signal from the first half\'s output, so the one control shapes both output valves.',
     drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RL4A' },
@@ -1277,8 +1270,9 @@ const TONE_STACK_GATE_EXTRAS = [
     refs: { coupler: 'C8', bassSeries: 'RTB1', bassPot: 'VR5', bassTopCap: 'CTB1', bassFootCap: 'CTB2', bassFoot: 'RTB2', link: 'R21', trebleCap: 'CTB3', treblePot: 'VR6', trebleFootCap: 'CTB4' },
   },
   // Single-knob cuts: a capacitor and a rheostat bleeding treble to ground.
-  // 5F2-A and GA-40 are plotted presets and are walked from TONE_STACK_SPECS;
-  // the one below draws the same branch and is held here at lug level.
+  // GA-40 is a plotted preset and is walked from TONE_STACK_SPECS; the 6161
+  // below draws the same branch and is held here at lug level. (The 5F2-A,
+  // plotted with this model until 2026-12, draws a blend.)
   {
     // The 6161 hangs a second, fixed 500 pF shunt (CT1) on the same node. The
     // gate walks the branch the control is in; the fixed cap is a parallel

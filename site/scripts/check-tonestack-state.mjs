@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { toneStackPresets } from '../src/lib/corpus.js';
-import { curvePath, responseDb, sweepFrequencies } from '../src/lib/tonestack.js';
+import { curvePath, maxPositions, responseDb, sweepFrequencies } from '../src/lib/tonestack.js';
 import {
   CONTROLS, readLabState, writeLabState, selectLabPreset, pinLabComparison,
   referenceSetting, labCurvePaths,
@@ -50,7 +50,6 @@ const LEGACY_LINKS = [
   ['?preset=ab165&treble=2&bass=7.3', 'ab165', [-13.6518, -22.7737, -16.079]],
   ['?preset=ab763-twin&treble=2&mid=7.3&bass=9.1', 'ab763-twin', [-13.548, -22.4358, -15.9056]],
   ['?preset=ab763-super&treble=2&mid=7.3&bass=9.1', 'ab763-super', [-8.9135, -22.4859, -15.9633]],
-  ['?preset=5f2a&tone=2', '5f2a', [-0.7988, -1.7725, -1.8023]],
 ];
 
 test('links shared before the non-Fender presets still open the same circuit and settings', () => {
@@ -70,8 +69,9 @@ test('links shared before the non-Fender presets still open the same circuit and
     assert.deepEqual(again.pos, state.pos);
   }
   // A bare address, and an unknown or retired id, still open the 5F6 the lab
-  // has always opened on.
-  for (const query of ['', '?preset=', '?preset=retired-id&treble=3']) {
+  // has always opened on. The 5F2-A preset was retired in 2026-12: its drawing
+  // shows a blend this lab does not model, so its old links open the default.
+  for (const query of ['', '?preset=', '?preset=retired-id&treble=3', '?preset=5f2a&tone=2']) {
     assert.equal(readLabState(query, presets).preset.id, '5f6', query);
   }
   const pinned = readLabState('?preset=jtm45&treble=2&mid=7.3&bass=9.1&compare=5f6a&compare_treble=8', presets);
@@ -105,7 +105,7 @@ test('all presets round-trip extremes and interior positions without changing pl
 
 test('preset and family switches reset sliders and remove irrelevant control parameters', () => {
   let state = readLabState('?preset=5f6a&treble=8&mid=2&bass=9&tone=4', presets);
-  for (const id of ['aa764', '5f4', '5f2a', 'ab763-super']) {
+  for (const id of ['aa764', '5f4', 'aa1164', 'ab763-super']) {
     state = selectLabPreset(state, byId(id));
     const query = writeLabState(state, '?treble=8&mid=2&bass=9&tone=4&utm_source=forum');
     assert.equal(query.get('utm_source'), 'forum');
@@ -122,7 +122,7 @@ test('pinned comparison is a snapshot retained across edits, preset switches and
   const expected = curvePath(byId('5f6a'), saved, frequencies);
   state.pos.treble = 0.1;
   assert.deepEqual(state.comparison.pos, saved);
-  for (const id of ['5f2a', 'aa764', '5f4', 'm2204']) {
+  for (const id of ['ab763', 'aa764', '5f4', 'm2204']) {
     state = selectLabPreset(state, byId(id));
     state.pos[state.preset.controls[0]] = 0.73;
     const restored = readLabState(writeLabState(state), presets);
@@ -139,8 +139,8 @@ test('comparison URLs support default positions and safely reject unknown preset
   const state = readLabState('?preset=jtm45&compare=5f6a', presets);
   assert.equal(state.comparison.preset.id, '5f6a');
   assert.equal(state.comparison.pos.treble, 0.5);
-  const malformed = readLabState('?preset=5f6a&compare=5f2a&compare_tone=Infinity&compare_mid=7', presets);
-  assert.equal(malformed.comparison.pos.tone, 0.5);
+  const malformed = readLabState('?preset=5f6a&compare=aa764&compare_treble=Infinity&compare_mid=7', presets);
+  assert.equal(malformed.comparison.pos.treble, 0.5);
   assert.equal(writeLabState(malformed).has('compare_mid'), false);
   const unknown = readLabState('?preset=5f6a&compare=missing&compare_treble=8', presets);
   assert.equal(unknown.comparison, null);
@@ -150,17 +150,17 @@ test('comparison URLs support default positions and safely reject unknown preset
 test('replacing or clearing a comparison drops old family values and restores the correct reference', () => {
   let state = pinLabComparison(readLabState('?preset=5f6a&treble=8', presets));
   const oldQuery = writeLabState(state);
-  state = pinLabComparison(selectLabPreset(state, byId('5f2a')));
+  state = pinLabComparison(selectLabPreset(state, byId('aa764')));
   const query = writeLabState(state, oldQuery);
-  assert.equal(query.get('compare_tone'), '5.0');
-  assert.equal(query.has('compare_treble'), false);
+  assert.equal(query.get('compare_treble'), '5.0');
+  assert.equal(query.has('compare_tone'), false);
   assert.equal(query.has('compare_mid'), false);
   state.comparison = null;
   const cleared = writeLabState(state, query);
   assert.equal(cleared.has('compare'), false);
-  assert.equal(cleared.has('compare_tone'), false);
-  assert.deepEqual(referenceSetting(state).pos, { tone: 0 });
-  assert.equal(labCurvePaths(state, frequencies).reference, curvePath(byId('5f2a'), { tone: 0 }, frequencies));
+  assert.equal(cleared.has('compare_treble'), false);
+  assert.deepEqual(referenceSetting(state).pos, maxPositions());
+  assert.equal(labCurvePaths(state, frequencies).reference, curvePath(byId('aa764'), maxPositions(), frequencies));
   state = selectLabPreset(state, byId('aa764'));
   assert.equal(referenceSetting(state).pos.treble, 1);
   assert.equal(referenceSetting(state).pos.bass, 1);
