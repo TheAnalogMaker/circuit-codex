@@ -45,7 +45,7 @@ items:
   - { ref: R11, part: "Power resistor", value: "22 kΩ", role: "Rail dropper, +320 V → phase-inverter supply" }
   - { ref: C8, part: "Electrolytic capacitor", value: "8 µF", role: "Phase-inverter supply smoothing" }
   - { ref: R18, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side A (Brilliant + Normal)" }
-  - { ref: R19, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side B (Vibrato/Tremolo) — the one value whose multiplier glyph this copy leaves ambiguous; see the circuit story" }
+  - { ref: R19, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side B (Vibrato/Tremolo)" }
   - { ref: R8, part: "Carbon comp resistor", value: "1 MΩ", role: "Phase-inverter grid leak, side A, returned to the tail junction" }
   - { ref: R17, part: "Carbon comp resistor", value: "1 MΩ", role: "Phase-inverter grid leak, side B, returned to the tail junction" }
   - { ref: R16, part: "Carbon comp resistor", value: "1.2 kΩ", role: "Phase-inverter shared cathode resistor" }
