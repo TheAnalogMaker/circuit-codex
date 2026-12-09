@@ -388,9 +388,44 @@ amps:
       undecided: 0
       unmarked: 0
       wrong: 0
+  's1484':
+    counts:
+      cans: 10
+      right: 5
+      undecided: 5
+      unmarked: 0
+      wrong: 0
+    not_decided:
+    - leads: '''+'' lead C29.a: on no modelled node; other lead C29.b: 0 = +0.0 V (ground)'
+      plus_drawn_at: a
+      ref: C29
+      verdict: undecided
+      why: 'C29.a: on no modelled node'
+    - leads: '''+'' lead C28.b: on no modelled node; other lead C28.a: on no modelled node'
+      plus_drawn_at: b
+      ref: C28
+      verdict: undecided
+      why: 'C28.b: on no modelled node'
+    - leads: '''+'' lead C27.a: BSCR = +340.0 V (op-points) through CH1; other lead C27.b: on no modelled
+        node'
+      plus_drawn_at: a
+      ref: C27
+      verdict: undecided
+      why: 'C27.b: on no modelled node'
+    - leads: '''+'' lead C26.b: on no modelled node; other lead C26.a: BSCR = +340.0 V (op-points) through
+        CH1'
+      plus_drawn_at: b
+      ref: C26
+      verdict: undecided
+      why: 'C26.b: on no modelled node'
+    - leads: '''+'' lead C17.b: reaches only ground, through R38; other lead C17.a: 0 = +0.0 V (ground)'
+      plus_drawn_at: b
+      ref: C17
+      verdict: undecided
+      why: 'C17.b: reaches only ground, through R38'
 summary:
-  cans: 271
-  right: 254
-  undecided: 17
+  cans: 281
+  right: 259
+  undecided: 22
   unmarked: 0
   wrong: 0

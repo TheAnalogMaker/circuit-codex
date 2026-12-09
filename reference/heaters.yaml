@@ -1543,13 +1543,67 @@ amps:
     fully_established: false
     no_factory_layout_sheet: No Marshall board-layout sheet was located for the model 2204; this board
       is derived from the factory drawing sheets, so no factory drawing can establish its heater legs.
+  s1484:
+    centre_tapped_sockets: {}
+    circuits:
+    - grounded_leg: winding-ct
+      id: h63
+      sockets:
+        V1:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V2:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V3:
+          feed:
+          - 4
+          return:
+          - 5
+        V4:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V5:
+          feed:
+          - 4
+          return:
+          - 5
+        V6:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V7:
+          feed:
+          - 2
+          return:
+          - 7
+        V8:
+          feed:
+          - 2
+          return:
+          - 7
+      volts: 6.3
+    declared: true
+    findings: []
+    fully_established: true
 summary:
-  declared_and_checked: 17
+  declared_and_checked: 18
   doubtful_sockets: 91
   doubtful_sockets_no_factory_sheet: 31
   doubtful_sockets_pending_a_read: 60
-  fully_established: 13
-  layouts: 40
+  fully_established: 14
+  layouts: 41
   layouts_with_no_factory_layout_sheet: 11
   links_needing_a_source_read: 23
   links_that_short_the_supply: 0
