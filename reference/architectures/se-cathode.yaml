@@ -6,7 +6,10 @@ summary: >-
   usually built to. There is no inverter at all, because there is nothing to split
   for: a single output bottle drives the transformer on its own, and it sets its own
   operating point by the voltage its cathode resistor develops. No negative rail is
-  needed anywhere on the chassis. Small student and practice amps live here.
+  needed anywhere on the chassis. Small student and practice amps live here. One
+  variant doubles the bottle without changing the arrangement: two output tubes
+  wired in parallel, pin for pin, on one cathode resistor and one single-ended
+  transformer. That is still no inverter and still no bias supply, so it files here.
 predicate:
   phase_inverter: none
   bias: cathode
@@ -23,12 +26,13 @@ sections:
     label: "Single-ended output stage"
     holds: >-
       One bottle, its cathode resistor and bypass capacitor setting the bias, into
-      a single-ended output transformer.
+      a single-ended output transformer. A parallel pair shares all three: one
+      resistor, one capacitor, one primary winding.
   - id: supply
     label: "Supply and HT"
     holds: >-
       Rectifier and filter chain only. There is no bias supply on this chassis,
       which is the clearest visible difference from every fixed-bias architecture.
 requires:
-  output_stage: single-ended
+  output_stage: [single-ended, parallel-single-ended]
   negative_bias_supply: false

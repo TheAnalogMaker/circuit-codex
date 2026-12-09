@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { corpusByFamily, corpusStats, displayId, datasetJsonLd, GITHUB } from '../lib/corpus.js';
+import { corpusByFamily, corpusStats, displayId, datasetJsonLd, outputStageLabel, GITHUB } from '../lib/corpus.js';
 import { reviewPending } from '../lib/verification.js';
 // The corpus grid is grouped by amp line — the family that documents each circuit
 // in the history tier, oldest cosmetic era first. Grouping and order both come from
@@ -141,7 +141,7 @@ const itemList = {
               <div class="tubes">{a.meta.tubes.join(' · ')}</div>
               <div class="chips">
                 <span class="chip">{a.meta.era.start}–{a.meta.era.end}</span>
-                <span class="chip">{a.meta.topology.phase_inverter === 'none' ? 'single-ended' : a.meta.topology.phase_inverter}</span>
+                <span class="chip">{a.meta.topology.phase_inverter === 'none' ? outputStageLabel(a.meta) : a.meta.topology.phase_inverter}</span>
                 {a.meta.verification?.status === 'verified'
                   ? <span class="chip v status">{reviewPending(a) ? 'verified · re-review pending' : 'verified'}</span>
                   : <span class="chip status">draft</span>}

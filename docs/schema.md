@@ -16,6 +16,7 @@ Schema will stabilize at the end of Phase 0 (pilot: 5f1, 5e3, 5f6a).
 | `topology.rectifier` | enum | ✓ | `tube` · `solid-state` (+ `type`, e.g. `5Y3GT`) |
 | `topology.bias` | enum | ✓ | `cathode` · `fixed` |
 | `topology.phase_inverter` | enum | ✓ | `cathodyne` · `long-tailed-pair` · `paraphase` · `none` (single-ended) |
+| `topology.output_stage` | enum | when parallel | `single-ended` · `parallel-single-ended` · `push-pull`. How the output bottles share the transformer. Optional where `phase_inverter` already says it: `none` reads as one single-ended bottle, anything else as push-pull. **Required** for two or more output tubes wired in parallel on a single-ended transformer (`parallel-single-ended`), which `phase_inverter: none` cannot express. Never trusted on its own: `pipeline/check_architectures.py` compares it with the stage `config` that `pipeline/export_loadlines.py` reads out of `netlist.cir`, and fails a parallel pair that does not declare it |
 | `topology.tone_stack` | string | ✓ | `single-knob` · `fmv` · `james` · `cathode-follower-fmv` · … |
 | `lineage.derived_from` | list of ids | — | Direct circuit ancestors (solid edges in the graph) |
 | `lineage.influenced` | list of ids | — | Looser influence (dashed edges) |

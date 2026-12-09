@@ -37,7 +37,9 @@ sections:                           # editorial decomposition, in signal order
     holds: "What sits in this section, and what varies across the class."
 
 requires:                           # claims, checked against independent data
-  output_stage: push-pull           # vs reference/loadlines.yaml `config`
+  output_stage: push-pull           # vs reference/loadlines.yaml `config`;
+                                    #   one config, or a list of the configs
+                                    #   the class admits
   negative_bias_supply: true        # vs a negative DC source in netlist.cir
 
 exceptions:                         # optional; amp id -> dated reason
@@ -59,7 +61,15 @@ derived rather than authored.
   two predicates overlap;
 * no architecture is empty, and none has an empty section list;
 * `requires.output_stage` agrees with the stage `config` in
-  `reference/loadlines.yaml`, which `export_loadlines.py` derives from the netlist;
+  `reference/loadlines.yaml`, which `export_loadlines.py` derives from the netlist.
+  The vocabulary is `single-ended`, `parallel-single-ended` and `push-pull`. A
+  class may admit more than one: the single-ended class lists a lone bottle and a
+  parallel pair, because doubling the bottle changes neither the inverter (none)
+  nor the bias supply (none);
+* a circuit's own `meta.topology.output_stage`, where declared, equals that same
+  netlist-derived `config` — and a stage the netlist reads as
+  `parallel-single-ended` must declare it, since `phase_inverter: none` alone
+  reads as "one output bottle";
 * `requires.negative_bias_supply` agrees with whether the circuit's `netlist.cir`
   actually contains a negative DC source;
 * no declaration is vestigial: an exception for a circuit that no longer needs

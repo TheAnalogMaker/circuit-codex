@@ -32,7 +32,13 @@ WHAT IS CHECKED
     matching two means two predicates overlap;
   * no architecture is empty (a class with no members is a description of nothing);
   * `requires.output_stage` matches the stage `config` in reference/loadlines.yaml,
-    which is derived from the netlist by export_loadlines.py;
+    which is derived from the netlist by export_loadlines.py. It is one config or
+    a list of them: the single-ended class admits a lone bottle and a parallel
+    pair, which are one arrangement as far as the chassis is concerned;
+  * a circuit's own `meta.topology.output_stage`, where it declares one, is the
+    config its netlist yields — and a stage the netlist reads as parallel
+    single-ended MUST declare it, because `phase_inverter: none` on its own says
+    "one output bottle" to every page that reads it;
   * `requires.negative_bias_supply` matches whether the circuit's netlist actually
     contains a negative DC source — the visible difference between a chassis that
     carries a bias rail and one that does not;
@@ -99,6 +105,18 @@ def load_circuits() -> dict[str, dict]:
 def load_stage_configs() -> dict[str, str]:
     doc = yaml.safe_load(LOADLINES.read_text()) or {}
     return {s["amp"]: s.get("config") for s in doc.get("stages", [])}
+
+
+# meta.topology.output_stage vocabulary — the same three words
+# export_loadlines.py writes as `config`.
+OUTPUT_STAGES = ("single-ended", "parallel-single-ended", "push-pull")
+
+
+def as_list(value) -> list:
+    """`requires.output_stage` is one config or a list of them."""
+    if value is None:
+        return []
+    return list(value) if isinstance(value, (list, tuple)) else [value]
 
 
 def matches(pred: dict, topology: dict) -> bool:
@@ -175,16 +193,20 @@ def check(archs: list[dict], circuits: dict, configs: dict[str, str]) -> list[st
                         f"architecture with no members is a description of nothing")
         req = a.get("requires") or {}
 
-        want_cfg = req.get("output_stage")
+        want_cfg = as_list(req.get("output_stage"))
+        for bad in [w for w in want_cfg if w not in OUTPUT_STAGES]:
+            errs.append(f"{a['_path']}: requires.output_stage {bad!r} is not one of "
+                        f"{OUTPUT_STAGES}")
         if want_cfg:
             for amp in members:
                 got = configs.get(amp)
                 if got is None:
                     errs.append(f"{a['slug']}/{amp}: no output stage in "
                                 f"reference/loadlines.yaml to check output_stage against")
-                elif got != want_cfg:
+                elif got not in want_cfg:
                     errs.append(f"{a['slug']}/{amp}: declares output_stage "
-                                f"{want_cfg!r} but the netlist's stage is {got!r}")
+                                f"{' or '.join(repr(w) for w in want_cfg)} but the "
+                                f"netlist's stage is {got!r}")
 
         if "negative_bias_supply" in req:
             want = bool(req["negative_bias_supply"])
@@ -200,6 +222,22 @@ def check(archs: list[dict], circuits: dict, configs: dict[str, str]) -> list[st
                         f"{a['slug']}/{amp}: declares negative_bias_supply={want} "
                         f"but its netlist {'has' if got else 'has no'} negative DC "
                         f"source")
+    # ---- a circuit's own output_stage, against the same netlist reading ----
+    # Optional on a lone bottle and on a push-pull pair, where phase_inverter
+    # already says it. Required on a parallel pair, where it does not.
+    for amp in sorted(circuits):
+        declared = circuits[amp]["topology"].get("output_stage")
+        got = configs.get(amp)
+        if declared is not None and declared not in OUTPUT_STAGES:
+            errs.append(f"{amp}: topology.output_stage {declared!r} is not one of "
+                        f"{OUTPUT_STAGES}")
+        elif declared is not None and got is not None and declared != got:
+            errs.append(f"{amp}: meta.yaml declares topology.output_stage "
+                        f"{declared!r} but the netlist's stage is {got!r}")
+        elif declared is None and got == "parallel-single-ended":
+            errs.append(f"{amp}: the netlist's output stage is parallel single-ended "
+                        f"and meta.yaml does not say so — declare "
+                        f"topology.output_stage: parallel-single-ended")
     return errs
 
 
@@ -210,7 +248,7 @@ def report(archs, circuits, configs) -> None:
         req = a.get("requires") or {}
         print(f"\n{a['slug']}  ({len(members)} circuit(s))  {a['title']}")
         print(f"  predicate  {a.get('predicate')}")
-        print(f"  requires   output_stage={req.get('output_stage')} "
+        print(f"  requires   output_stage={'|'.join(as_list(req.get('output_stage'))) or None} "
               f"negative_bias_supply={req.get('negative_bias_supply')}")
         print(f"  sections   {', '.join(s.get('id','?') for s in a.get('sections') or [])}")
         print(f"  members    {' '.join(members)}")
@@ -251,6 +289,44 @@ def selftest() -> int:
                 break
         return a, c, cf
 
+    # The parallel-pair cases plant their own parallel stage on a lone-bottle
+    # member, so they prove the rule whether or not the corpus holds a parallel
+    # pair today.
+    def a_lone_bottle(a, c, cf):
+        se = next(x for x in a
+                  if "single-ended" in as_list((x.get("requires") or {}).get("output_stage")))
+        return next(amp for amp in sorted(c)
+                    if matches(se["predicate"], c[amp]["topology"])
+                    and cf.get(amp) == "single-ended")
+
+    def undeclared_parallel(a, c, cf):
+        c, cf = copy.deepcopy(c), dict(cf)
+        amp = a_lone_bottle(a, c, cf)
+        c[amp]["topology"].pop("output_stage", None)
+        cf[amp] = "parallel-single-ended"
+        return a, c, cf
+
+    def misdeclared_stage(a, c, cf):
+        c = copy.deepcopy(c)
+        c[a_lone_bottle(a, c, cf)]["topology"]["output_stage"] = "push-pull"
+        return a, c, cf
+
+    def unknown_stage(a, c, cf):
+        c = copy.deepcopy(c)
+        c[sorted(c)[0]]["topology"]["output_stage"] = "no-such-stage"
+        return a, c, cf
+
+    def parallel_not_admitted(a, c, cf):
+        a, c, cf = copy.deepcopy(a), copy.deepcopy(c), dict(cf)
+        amp = a_lone_bottle(a, c, cf)
+        c[amp]["topology"]["output_stage"] = "parallel-single-ended"
+        cf[amp] = "parallel-single-ended"
+        for x in a:
+            req = x.get("requires") or {}
+            if "single-ended" in as_list(req.get("output_stage")):
+                req["output_stage"] = "single-ended"
+        return a, c, cf
+
     def wrong_bias(a, c, cf):
         a = copy.deepcopy(a)
         for x in a:
@@ -280,6 +356,10 @@ def selftest() -> int:
         ("two predicates overlap", overlap),
         ("a circuit matches no architecture", uncovered),
         ("declared output_stage contradicts the netlist", wrong_cfg),
+        ("a parallel pair's metadata does not declare it", undeclared_parallel),
+        ("a circuit's own output_stage contradicts its netlist", misdeclared_stage),
+        ("a circuit declares an output_stage outside the vocabulary", unknown_stage),
+        ("an architecture stops admitting its parallel member", parallel_not_admitted),
         ("declared negative_bias_supply contradicts the netlist", wrong_bias),
         ("an exception is stale", stale_exception),
         ("an architecture has no members", empty_arch),
