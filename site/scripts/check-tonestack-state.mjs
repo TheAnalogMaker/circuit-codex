@@ -30,7 +30,9 @@ test('legacy preset links restore five for every active control', () => {
 // different circuit or different settings without any test failing. Each row is
 // a link in the format the lab has always written, the circuit it must open, and
 // its level at 100 Hz, 1 kHz and 5 kHz, recorded from the lab as it stood before
-// the non-Fender presets were added.
+// the non-Fender presets were added. The id and the positions are the contract;
+// the levels follow the circuits' parts lists, so a corrected value on one of
+// these circuits legitimately moves its row — update the level, never the link.
 const LEGACY_LINKS = [
   ['?preset=5f6&treble=2&mid=7.3&bass=9.1', '5f6', [-3.4881, -11.387, -8.5173]],
   ['?preset=5f6a&treble=2&mid=7.3&bass=9.1', '5f6a', [-3.4881, -11.387, -8.5173]],

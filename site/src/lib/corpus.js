@@ -1091,7 +1091,7 @@ const TONE_STACK_SPECS = [
     // is set.
     load: ['RTM', 'VR6'],
     refs: { slope: 'RSL', trebleCap: 'C4', treblePot: 'VR3', bassCap: 'C5', bassPot: 'VR4', midCap: 'C6', midPot: 'VR5' },
-    note: 'The output leaves the treble wiper through a 220 kΩ resistor into the top of the 470 kΩ master volume, so the stack is loaded by the two in series wherever the master is set. The values are those of the drawing taken from one amplifier, serial number 903. The early-1970s wiring diagram letters a 250 kΩ treble and a 100 kΩ middle control instead — variation within the era, recorded on the circuit page rather than merged here.',
+    note: 'The output leaves the treble wiper through a 220 kΩ resistor into the top of the 470 kΩ master volume, so the stack is loaded by the two in series wherever the master is set. The values are those of the drawing taken from one amplifier, serial number 903. The early-1970s wiring diagram letters different controls — a 500 kΩ bass, a 250 kΩ treble and master volume and a 100 kΩ middle — variation within the era, recorded on the circuit page rather than merged here.',
   },
   {
     id: '5f4', kind: 'split', wiring: 'split',

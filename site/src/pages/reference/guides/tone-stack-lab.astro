@@ -390,7 +390,9 @@ const description = 'An interactive frequency-response lab for the passive tone 
         odd one out because its circuit is: with treble and bass on separate branches
         and no shared cap ladder, five-and-five leaves only a shallow saddle — about
         7 dB at its deepest, near 190 Hz — though pushing both controls to ten deepens
-        the crossover valley between the two branches to around 18 dB at 1 kHz.</p>
+        the crossover valley between the two branches to around 18 dB at 1 kHz.
+        {board && <>{' '}The {board.label} board, described further down, is the other
+        two-knob exception: it has no cap ladder either, and only a shallow dip.</>}</p>
       <p>The foot of the network is worth trying at the extremes, because the families
         end differently. On 5F6-A, with Treble at five and Bass and Middle both at
         zero, the lowest point is around 31 dB down: its middle track remains in the
@@ -435,8 +437,9 @@ const description = 'An interactive frequency-response lab for the passive tone 
           a way a follower-fed stack is not. Where a drawing leaves the stage's cathode
           resistor without a bypass capacitor, the plate resistance is first raised by
           (µ + 1) times that resistor, as the parts tables below say.</li>
-        <li><strong>The output is loaded by one resistor</strong> — the grid leak or
-          volume pot the stack actually drives, again read from the parts list. The
+        <li><strong>The output is loaded by a resistance</strong> — the grid leak,
+          volume pot or mixing resistor the stack actually drives, or two parts in series
+          where the drawing puts them there, again read from the parts list. The
           following stage's input capacitance, and the Miller capacitance of the tube
           behind it, are not modelled; both push the very top of the treble down a little
           further than the plot shows.</li>
@@ -577,7 +580,7 @@ const description = 'An interactive frequency-response lab for the passive tone 
   )}
 
   <section aria-labelledby="one-h">
-    <h2 id="one-h">The one-knob tweed tone control</h2>
+    <h2 id="one-h">The one-knob tone control</h2>
     <div class="era">
       <p>The small tweed amps carry a single Tone knob, and it is not a cut-down version
         of the stacks above — it is a different circuit doing a different job. The pot is
