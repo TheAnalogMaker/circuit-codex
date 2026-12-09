@@ -10,13 +10,6 @@ anchors:
   T2.1: PLATE              # OT primary, V8 plate end
   T2.3: PLATE              # OT primary, V7 plate end
 
-symbols:
-  # The two input grid leaks carry no designator on the factory drawing. The
-  # netlist names them by the grid they return; the sheet letters them R0a/R0b
-  # (bom.yaml header).
-  RG1A: R0a                # channel 1 grid leak, 1 M
-  RG1B: R0b                # channel 2 grid leak, 1 M
-
 element_pins:
   # Each V2 half's grid is the wiper of its channel's VOLUME control, whose
   # bottom end is on the ground bus: the netlist models that path as a 1 M

@@ -1,0 +1,506 @@
+# Board layout — DERIVED, not read from a factory layout drawing.
+#
+# Sears published no board-layout drawing for chassis 185.11040 and none was
+# located: what the factory issued is the circuit drawing titled "SCHEMATIC
+# DIAGRAM OF SILVERTONE CHASSIS 185.11040", cited below and in meta.yaml. Its
+# TUBE LAYOUT panel shows where the sockets, the transformers, the filter can
+# and the reverb unit sit on the chassis, and nothing about where any resistor
+# or capacitor goes. The arrangement here is therefore the Circuit Codex's own —
+# this circuit's parts laid out stage by stage on the house two-row eyelet
+# grid, with the sockets in the left-to-right order the TUBE LAYOUT panel gives
+# them (V6, the output pair, V3, V2, V1, V4, V5). It is a builder's diagram
+# of THIS circuit, not a record of how the factory dressed its chassis, which
+# was wired point to point. The caption says so and `board.title` carries
+# "(derived)".
+#
+# Part refs are the shared key into bom.yaml; the renderer reads each value and
+# part type from there, so the layout and the parts list cannot disagree.
+#
+# Conventions of this board, so a reader can check a lead quickly:
+#   * a part standing between the rows has its supply / control side on the top
+#     row and its valve or ground side on the bottom row;
+#   * every lead to a socket pin leaves a bottom-row eyelet, drops through the
+#     ground bus and runs to the socket on its own lane; the lead that starts
+#     nearest a socket takes the pin nearest the board;
+#   * every lead between top-row eyelets, and every control lead, runs above
+#     the board on its own lane; the long supply and signal leads run on a
+#     second band of lanes above the controls;
+#   * the dual footswitch jack is not drawn (see `caption`).
+#
+# No wiring_claim is set. The DC equivalence gate (verify_layout_nets.py) and
+# the sheet-against-board gate (verify_sheet_vs_board.py) are run report-only.
+
+board:
+  rows: 2
+  cols: 282
+  title: "S1484 · board layout (derived)"
+
+# What the heater circuit WIRES, stated as data rather than left to be inferred
+# (docs/layout-schema.md, "Heater chains"). This board is derived, but its
+# heater circuit is NOT unsourced: the factory circuit drawing draws it.
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "the heater secondary of the power transformer — one centre-tapped winding, the tap on the chassis"
+    grounded_leg: winding-ct
+    winding_ct: T1.hct
+    source: >-
+      Factory drawing "SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040", lower
+      right. It draws one centre-tapped secondary with the tap taken to the
+      ground bus through a junction dot, and across the two ends of that winding
+      the No. 47 pilot lamp and three heater groups lettered "(4) 12AX7",
+      "(2) 6CG7" and "(2) 6L6GC" — every bottle in parallel across the whole
+      winding, neither leg grounded. The drawing prints no voltage on the
+      winding and no socket pin numbers on the heaters. 6.3 V is the only
+      supply the 6CG7 and 6L6GC data sheets list, so a 12AX7 in parallel with
+      them has its two heater halves in parallel: pins 4 and 5 strapped as one
+      leg, pin 9 the other. Which leg is called feed and which return is this
+      board's choice; neither is grounded. The order the legs reach the sockets
+      in is the board's own socket order.
+    sockets:
+      V6: { feed: [4, 5], return: [9] }     # 12AX7 at 6.3 V: ends strapped
+      V7: { feed: [2], return: [7] }        # 6L6GC: two heater pins, no tap
+      V8: { feed: [2], return: [7] }
+      V3: { feed: [4], return: [5] }        # 6CG7: two heater pins, pin 9 a shield
+      V2: { feed: [4, 5], return: [9] }
+      V1: { feed: [4, 5], return: [9] }
+      V4: { feed: [4, 5], return: [9] }
+      V5: { feed: [4], return: [5] }
+
+caption: "A derived layout: Sears published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out stage by stage and drawn on the house eyelet grid, not a record of the factory's point-to-point construction. The sockets stand in the left-to-right order of the factory drawing's TUBE LAYOUT panel; nothing else about where a part sits comes from the factory. Every value comes from the parts list, which is read from the drawing titled \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\". The power transformer has two separate high-voltage windings, a bias winding and a centre-tapped heater winding, and each lead is lettered by what it does: with no factory layout sheet this drawing asserts no wire colours. The spring reverberation unit is drawn as the two connections the chassis makes to it, and the light-operated tremolo unit as its lamp and its photocell. The dual footswitch jack is not drawn: one of its contacts grounds the reverb switch's output lead and the other grounds the wiper of Tremolo strength. The mains side — power switch, fuse, ground switch and its capacitor — is not drawn either. The heater wiring is read from the same circuit drawing: one winding, its centre tap on the chassis, the pilot lamp and every valve across it. Not a trace or a dimensioned reproduction."
+source:
+  desc: "Sears factory drawing, title block \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\" — layout DERIVED from that circuit drawing; Sears published no board-layout sheet for this chassis and none was located. The drawing's TUBE LAYOUT panel gives the socket order only"
+  url: "https://schematicheaven.net/bargainbin/silvertone1484.pdf"
+
+# Board-mounted parts. a / b are eyelet endpoints [row, col]; the body is drawn
+# between them (same row = axial part; shared column across rows = vertical leg).
+# Two leads in one eyelet are one solder point — used deliberately below, e.g.
+# the doubler stack, the supply droppers and each channel's tone chain.
+#
+# Electrolytic '+' declarations. The factory drawing prints a '+' on C26, C27,
+# C28, C29 and C30 (factory scan, 4536 x 3052 px, crop 3040, 2000, 3260, 2700),
+# and `plus:` on those five follows the print: each stack can's '+' is its
+# upper plate (toward the 480 V rail), and C30's '+' is the plate on the bias
+# winding's chassis end — the bias line is negative. It prints none on
+# C1, C17 or the three C25 sections; those take the DC sign: C1 and C17 '+' on
+# the cathode (printed 1.1 V and 1.5 V against chassis), each C25 section '+' on
+# its supply node (a three-section can with one common negative on the chassis).
+# Diode `cathode:` declarations follow the factory drawing's symbols (same scan,
+# crop 3230, 2000, 3460, 2690): D1's and D3's bars face the capacitor stack,
+# D2's, D4's and D5's face their windings. pipeline/draw_s1484.py turns D1..D5
+# the same way on the schematic (schematic.kicad_sch, "Supply" and "Bias").
+parts:
+  # --- power supply: two stacked doublers, choke, three-section can ----------
+  - { ref: C29, a: [0, 0], b: [1, 0], plus: a }           # 100 uF 150 V, bottom of the stack
+  - { ref: D4, a: [0, 2], b: [1, 2], cathode: a }         # lower doubler: ground -> HT2 end B
+  - { ref: D3, a: [0, 4], b: [1, 4], cathode: b }         # lower doubler: HT2 end B -> C27/C28 junction
+  - { ref: C28, a: [0, 6], b: [1, 6], plus: b }           # 100 uF 150 V
+  - { ref: C27, a: [0, 8], b: [1, 8], plus: a }           # 100 uF 150 V
+  - { ref: D2, a: [0, 10], b: [1, 10], cathode: a }       # upper doubler: C27/C28 junction -> HT1 end B
+  - { ref: D1, a: [0, 12], b: [1, 12], cathode: b }       # upper doubler: HT1 end B -> 480 V
+  - { ref: C26, a: [0, 14], b: [1, 14], plus: b }         # 100 uF 150 V, top of the stack
+  - { ref: C25a, a: [0, 18], b: [1, 18], plus: a }        # 20 uF section, the 340 V node
+  - { ref: R58, a: [0, 18], b: [0, 20] }                  # 68 k dropper
+  - { ref: C25b, a: [0, 20], b: [1, 20], plus: a }        # 10 uF section
+  - { ref: R59, a: [0, 20], b: [0, 22] }                  # 68 k dropper
+  - { ref: C25c, a: [0, 22], b: [1, 22], plus: a }        # 5 uF section
+  # --- bias supply -----------------------------------------------------------
+  - { ref: D5, a: [0, 26], b: [0, 28], cathode: a }       # bias rectifier: anode on the -36 V line
+  - { ref: C30, a: [0, 28], b: [1, 28], plus: b }         # 100 uF 50 V; its + is the chassis end
+  - { ref: R60, a: [0, 28], b: [0, 30] }                  # 100 k to the -1.5 V tap
+  - { ref: R61, a: [0, 30], b: [1, 30] }                  # 2.2 k, tap to ground
+  # --- tremolo: V6B lamp driver (left of the socket), V6A oscillator (right) ----
+  - { ref: R56, a: [1, 42], b: [1, 44] }                  # 68 k V6B cathode
+  - { ref: R53, a: [0, 48], b: [1, 48] }                  # 330 k oscillator plate load
+  - { ref: C22, a: [0, 50], b: [1, 50] }                  # .02 ladder, plate end
+  - { ref: C24, a: [0, 52], b: [1, 52] }                  # .05 toward the lamp driver
+  - { ref: R54, a: [0, 52], b: [0, 54] }                  # 560 k
+  - { ref: C23, a: [0, 54], b: [1, 54] }                  # .5 across the top of Strength
+  - { ref: C21, a: [0, 56], b: [0, 58] }                  # .01 ladder, middle
+  - { ref: C20, a: [0, 58], b: [1, 58] }                  # .01 ladder, grid end
+  - { ref: R49, a: [0, 60], b: [1, 60] }                  # 2.2 M grid return to the -1.5 V tap
+  - { ref: R50, a: [0, 62], b: [1, 62] }                  # 560 k ladder shunt
+  - { ref: R52, a: [0, 64], b: [1, 64] }                  # 68 k below Speed
+  # --- output pair: V7 (plate-side drive) and V8 (cathode-side drive) --------
+  - { ref: R36, a: [0, 74], b: [1, 74] }                  # 330 k V7 grid resistor
+  - { ref: C15, a: [0, 76], b: [1, 76] }                  # .02 from the inverter's plate
+  - { ref: R35, a: [0, 88], b: [1, 88] }                  # 330 k V8 grid resistor
+  - { ref: C14, a: [0, 90], b: [1, 90] }                  # .02 from the inverter's cathode tap
+  # --- V3: split-load inverter V3B (left of the socket), driver V3A (right) ----
+  - { ref: R33, a: [0, 106], b: [1, 106] }                # 68 k inverter plate load
+  - { ref: R31, a: [0, 110], b: [1, 110] }                # 1 M grid return to the tap
+  - { ref: R30, a: [0, 112], b: [1, 112] }                # 68 k tap to ground
+  - { ref: R32, a: [0, 114], b: [1, 114] }                # 2.2 k cathode to the tap
+  - { ref: R34, a: [0, 118], b: [1, 118] }                # 100 k driver plate load
+  - { ref: C13, a: [0, 120], b: [1, 120] }                # .01 driver plate -> inverter grid
+  - { ref: C12, a: [0, 122], b: [1, 122] }                # .01 mixer -> driver grid
+  - { ref: R28, a: [1, 122], b: [1, 124] }                # 1 M driver grid leak
+  - { ref: R29, a: [1, 126], b: [1, 128] }                # 1.5 k driver cathode
+  # --- mixer -----------------------------------------------------------------
+  - { ref: R27, a: [0, 130], b: [0, 132] }                # 220 k mixer feed
+  - { ref: R26, a: [0, 132], b: [0, 134] }                # 560 k reverb return
+  # --- V2: channel 1 half V2A (left of the socket), channel 2 half V2B (right) ----
+  - { ref: R24, a: [0, 138], b: [1, 138] }                # 68 k mixing resistor, channel 1
+  - { ref: R22, a: [1, 142], b: [1, 144] }                # 4.7 k, unbypassed
+  - { ref: R25, a: [0, 148], b: [1, 148] }                # 68 k mixing resistor, channel 2
+  - { ref: R23, a: [1, 152], b: [1, 154] }                # 4.7 k, unbypassed
+  # --- channel 2 tone network and first stage (V1B, left of the V1 socket) ----
+  - { ref: C9, a: [0, 156], b: [0, 158] }                 # 680 pF to the far end of Treble
+  - { ref: R17, a: [0, 160], b: [0, 162] }                # 100 k Bass wiper -> Volume top
+  - { ref: C11, a: [0, 164], b: [1, 164] }                # .01 Treble foot to ground
+  - { ref: R15, a: [0, 166], b: [0, 168] }                # 100 k into Bass
+  - { ref: C7, a: [0, 168], b: [0, 170] }                 # .0015 across Bass, input half
+  - { ref: C6, a: [0, 170], b: [0, 172] }                 # .02 across Bass, ground half
+  - { ref: R13, a: [0, 172], b: [1, 172] }                # 68 k Bass foot to ground
+  - { ref: R9, a: [0, 174], b: [0, 176] }                 # 330 k series
+  - { ref: C2, a: [0, 176], b: [1, 176] }                 # .02 plate coupler
+  - { ref: R7, a: [0, 178], b: [1, 178] }                 # 220 k plate load
+  - { ref: R0b, a: [1, 180], b: [1, 182] }                # 1 M grid leak (unlettered on the factory drawing)
+  - { ref: R4, a: [0, 182], b: [1, 182] }                 # 68 k from the second jack
+  - { ref: R3, a: [0, 184], b: [1, 184] }                 # 68 k from the first jack
+  - { ref: R6, a: [1, 186], b: [1, 188] }                 # 1.5 k, V1's ONE cathode resistor
+  - { ref: C1, a: [1, 188], b: [1, 190], plus: a }        # 25 uF 25 V across it
+  # --- channel 1 first stage (V1A, right of the V1 socket) and tone network ----
+  - { ref: R8, a: [0, 192], b: [1, 192] }                 # 220 k plate load
+  - { ref: C3, a: [0, 194], b: [1, 194] }                 # .02 plate coupler
+  - { ref: R0a, a: [1, 196], b: [1, 198] }                # 1 M grid leak (unlettered on the factory drawing)
+  - { ref: R1, a: [0, 198], b: [1, 198] }                 # 68 k from the first jack
+  - { ref: R2, a: [0, 200], b: [1, 200] }                 # 68 k from the second jack
+  - { ref: R5, a: [0, 202], b: [1, 202] }                 # 1 M feedback resistor
+  - { ref: R10, a: [0, 208], b: [0, 210] }                # 100 k into Bass
+  - { ref: C4, a: [0, 210], b: [0, 212] }                 # .0015 across Bass, input half
+  - { ref: C5, a: [0, 212], b: [0, 214] }                 # .02 across Bass, ground half
+  - { ref: R12, a: [0, 214], b: [1, 214] }                # 68 k Bass foot to ground
+  - { ref: C8, a: [0, 216], b: [0, 218] }                 # 680 pF to the top of Treble
+  - { ref: R16, a: [0, 220], b: [0, 222] }                # 100 k Bass wiper -> Volume top
+  - { ref: C10, a: [0, 224], b: [1, 224] }                # .01 Treble foot to ground
+  # --- reverb: recovery V4B (left of the V4 socket), send V4A (right) --------
+  - { ref: R41, a: [1, 236], b: [1, 238] }                # 68 k recovery grid to ground
+  - { ref: R40, a: [0, 238], b: [1, 238] }                # 560 k from the reverb switch
+  - { ref: R42, a: [1, 240], b: [1, 242] }                # 10 k recovery cathode
+  - { ref: R39, a: [0, 246], b: [1, 246] }                # 100 k send-stage plate load
+  - { ref: C16, a: [0, 248], b: [1, 248] }                # .01 send stage -> driver grid
+  - { ref: C17, a: [1, 252], b: [1, 254], plus: b }       # 25 uF 25 V
+  - { ref: R38, a: [1, 254], b: [1, 256] }                # 2.2 k send-stage cathode
+  # --- reverb driver: V5B (left of the V5 socket), V5A (right) ---------------
+  - { ref: R46, a: [0, 258], b: [1, 258] }                # 27 k plate load
+  - { ref: C19, a: [0, 260], b: [1, 260] }                # .02 onto the drive node
+  - { ref: R48, a: [1, 262], b: [1, 264] }                # 68 k grid to ground
+  - { ref: R47, a: [0, 264], b: [1, 264] }                # 1 M from the drive node
+  - { ref: R44, a: [1, 266], b: [1, 268] }                # 820 ohm, V5's shared cathode resistor
+  - { ref: R45, a: [0, 272], b: [1, 272] }                # 27 k plate load
+  - { ref: C18, a: [0, 274], b: [1, 274] }                # .02 onto the drive node
+  - { ref: R43, a: [1, 276], b: [1, 278] }                # 1 M driver grid leak
+
+# Off-board hardware. The power transformer is one part with nine leads, each
+# lettered by what it does: ht1a/ht1b and ht2a/ht2b are the two ends of the two
+# HT windings, bias/biasret the bias winding, h1/h2/hct the heater winding and
+# its centre tap. The output transformer's leads are ct (centre tap), p7 and p8
+# (the plate ends, by socket), sa and sb (the secondary). The light-operated
+# tremolo unit OPTO1 is drawn as its two halves, OP (photocell) and OL (lamp);
+# the spring reverberation unit TANK1 as the two connections the chassis makes
+# to it, JTI (its input) and JTO (its output), each with its return on the bus.
+offboard:
+  - { id: T1, kind: xfmr, edge: left, at: 1.95, label: "Power trans", value: "Sears DD-50" }
+  - { id: CH1, ref: CH1, kind: choke, edge: bottom, at: 17, label: Choke }
+  - { id: V6, ref: V6, kind: tube, edge: bottom, at: 46, label: "V6 · 12AX7 tremolo" }
+  - { id: V7, ref: V7, kind: tube, edge: bottom, at: 72, label: "V7 · 6L6GC" }
+  - { id: V8, ref: V8, kind: tube, edge: bottom, at: 86, label: "V8 · 6L6GC" }
+  - { id: T2, ref: T2, kind: xfmr, edge: bottom, at: 98, label: "Output trans" }
+  - { id: SPK, kind: jack, edge: bottom, at: 104, label: Speakers }
+  - { id: V3, ref: V3, kind: tube, edge: bottom, at: 116, label: "V3 · 6CG7 driver / inverter" }
+  - { id: V2, ref: V2, kind: tube, edge: bottom, at: 146, label: "V2 · 12AX7 second stages" }
+  - { id: V1, ref: V1, kind: tube, edge: bottom, at: 190, label: "V1 · 12AX7 first stages" }
+  - { id: V4, ref: V4, kind: tube, edge: bottom, at: 244, label: "V4 · 12AX7 reverb" }
+  - { id: V5, ref: V5, kind: tube, edge: bottom, at: 270, label: "V5 · 6CG7 reverb driver" }
+  - { id: PL1, kind: part, glyph: lamp, edge: right, at: 2.2, label: "Pilot lamp", value: "No. 47" }
+  - { id: OP, ref: OPTO1, kind: part, edge: top, at: 34, label: "Tremolo unit · photocell" }
+  - { id: OL, ref: OPTO1, kind: part, edge: top, at: 38, label: "Tremolo unit · lamp" }
+  - { id: R55, ref: R55, kind: pot, edge: top, at: 53, label: "Tremolo strength" }
+  - { id: R51, ref: R51, kind: pot, edge: top, at: 60.6, label: "Tremolo speed" }
+  - { id: SW2, ref: SW2, kind: part, edge: top, at: 80, label: Standby }
+  - { id: R21, ref: R21, kind: pot, edge: top, at: 153, label: "Volume · ch 2" }
+  - { id: R19, ref: R19, kind: pot, edge: top, at: 159.6, label: "Treble · ch 2" }
+  - { id: R14, ref: R14, kind: pot, edge: top, at: 170, label: "Bass · ch 2" }
+  - { id: JB2, kind: jack, edge: top, at: 182.3, label: "Ch 2 in B" }
+  - { id: JA2, kind: jack, edge: top, at: 184.3, label: "Ch 2 in A" }
+  - { id: JA1, kind: jack, edge: top, at: 198.3, label: "Ch 1 in A" }
+  - { id: JB1, kind: jack, edge: top, at: 200.3, label: "Ch 1 in B" }
+  - { id: R11, ref: R11, kind: pot, edge: top, at: 212, label: "Bass · ch 1" }
+  - { id: R18, ref: R18, kind: pot, edge: top, at: 220.6, label: "Treble · ch 1" }
+  - { id: R20, ref: R20, kind: pot, edge: top, at: 227, label: "Volume · ch 1" }
+  - { id: JTO, kind: jack, edge: top, at: 233, label: "From reverb unit" }
+  - { id: SW1, ref: SW1, kind: part, edge: top, at: 237.1, label: "Reverb switch (on Rev depth)" }
+  - { id: R37, ref: R37, kind: pot, edge: top, at: 251.5, label: "Reverb depth" }
+  - { id: JTI, kind: jack, edge: top, at: 266, label: "To reverb unit" }
+
+bus:
+  - { from: [1.45, -0.5], to: [1.45, 281.5] }
+
+runs:
+  # === ground returns to the bus =============================================
+  - { from: [1, 0], to: [1.45, 0] }
+  - { from: [1, 2], to: [1.45, 2] }
+  - { from: [1, 18], to: [1.45, 18] }
+  - { from: [1, 20], to: [1.45, 20] }
+  - { from: [1, 22], to: [1.45, 22] }
+  - { from: [1, 28], to: [1.45, 28] }
+  - { from: [1, 30], to: [1.45, 30] }
+  - { from: [1, 42], to: [1.45, 42] }
+  - { from: [1, 54], to: [1.45, 54] }
+  - { from: [1, 62], to: [1.45, 62] }
+  - { from: [1, 64], to: [1.45, 64] }
+  - { from: [1, 112], to: [1.45, 112] }
+  - { from: [1, 124], to: [1.45, 124] }
+  - { from: [1, 128], to: [1.45, 128] }
+  - { from: [1, 142], to: [1.45, 142] }
+  - { from: [1, 154], to: [1.45, 154] }
+  - { from: [1, 164], to: [1.45, 164] }
+  - { from: [1, 172], to: [1.45, 172] }
+  - { from: [1, 180], to: [1.45, 180] }
+  - { from: [1, 186], to: [1.45, 186] }
+  - { from: [1, 190], to: [1.45, 190] }
+  - { from: [1, 196], to: [1.45, 196] }
+  - { from: [1, 214], to: [1.45, 214] }
+  - { from: [1, 224], to: [1.45, 224] }
+  - { from: [1, 236], to: [1.45, 236] }
+  - { from: [1, 240], to: [1.45, 240] }
+  - { from: [1, 252], to: [1.45, 252] }
+  - { from: [1, 256], to: [1.45, 256] }
+  - { from: [1, 262], to: [1.45, 262] }
+  - { from: [1, 266], to: [1.45, 266] }
+  - { from: [1, 278], to: [1.45, 278] }
+  # === power transformer leads ===============================================
+  - { from: T1.bias, to: [0, 26], via: [[-1.77, 1.76], [-1.77, -0.85], [25.58, -0.85], [25.58, -0.14]] }   # bias winding, live end
+  - { from: T1.ht1b, to: [0, 12], via: [[-1.62, 1.808], [-1.62, -0.78], [11.58, -0.78], [11.58, -0.14]] }   # HT winding 1, diode end
+  - { from: T1.ht1a, to: [0, 8], via: [[-1.47, 1.855], [-1.47, -0.71], [7.58, -0.71], [7.58, -0.14]] }   # HT winding 1, to the C26/C27 junction
+  - { from: T1.ht2b, to: [0, 4], via: [[-1.32, 1.903], [-1.32, -0.64], [3.58, -0.64], [3.58, -0.14]] }   # HT winding 2, diode end
+  - { from: T1.ht2a, to: [0, 0], via: [[-1.17, 1.95], [-1.17, -0.57], [-0.42, -0.57], [-0.42, -0.14]] }   # HT winding 2, to the C28/C29 junction
+  - { from: T1.hct, to: [1.45, -0.42], via: [[-0.42, 1.998]] }   # heater winding centre tap to chassis
+  - { from: T1.biasret, to: [1.45, -0.2], via: [[-0.2, 2.045]] }   # bias winding, chassis end
+  - { from: T1.h1, to: V6.pin4, via: [[-0.9, 2.093], [-0.9, 3.9], [44, 3.9]], style: heater }   # heater leg A
+  - { from: T1.h2, to: V6.pin9, via: [[-1.3, 2.14], [-1.3, 4.15], [47, 4.15]], style: heater }   # heater leg B
+  # === doublers, choke, output transformer ===================================
+  - { from: [0, 0], to: [0, 6], via: [[0.42, -0.14], [0.42, -0.36], [5.58, -0.36], [5.58, -0.14]] }   # C28/C29 junction
+  - { from: [0, 2], to: [0, 4], via: [[2.42, -0.14], [2.42, -0.43], [3.28, -0.43], [3.28, -0.14]] }   # HT winding 2, diode end: D4's cathode to D3's anode
+  - { from: [0, 8], to: [0, 14], via: [[8.42, -0.14], [8.42, -0.36], [13.58, -0.36], [13.58, -0.14]] }   # C26/C27 junction
+  - { from: [0, 10], to: [0, 12], via: [[10.42, -0.14], [10.42, -0.43], [11.28, -0.43], [11.28, -0.14]] }   # HT winding 1, diode end: D2's cathode to D1's anode
+  - { from: [1, 4], to: [1, 6], via: [[4.3, 1.14], [5.7, 1.14]] }
+  - { from: [1, 6], to: [1, 8], via: [[6.3, 1.14], [7.7, 1.14]] }
+  - { from: [1, 8], to: [1, 10], via: [[8.3, 1.14], [9.7, 1.14]] }
+  - { from: [1, 12], to: [1, 14], via: [[12.3, 1.14], [13.7, 1.14]] }
+  - { from: [0, 14], to: CH1.in, via: [[15.2, 0.25], [15.2, 1.3], [16.806, 1.3]] }   # choke, from the C26/C27 junction
+  - { from: CH1.out, to: [0, 18], via: [[17.194, 0.3]] }   # choke, to the 340 V node
+  - { from: [1, 14], to: T2.ct, via: [[14.4, 1.6], [14.4, 3.5], [95.8, 3.5], [95.8, 1.3], [97.389, 1.3]] }   # 480 V to the output transformer's centre tap
+  - { from: V7.pin3, to: T2.p7, via: [[70.5, 1.95], [70.5, 3.2], [95.2, 3.2], [95.2, 1.22], [97.695, 1.22]] }   # V7 plate
+  - { from: V8.pin3, to: T2.p8, via: [[84.5, 1.95], [84.5, 2.9], [94.6, 2.9], [94.6, 1.14], [98, 1.14]] }   # V8 plate
+  - { from: T2.sb, to: [1.45, 98.306] }   # secondary return
+  - { from: T2.sa, to: SPK.tip, via: [[98.611, 1.3], [103.861, 1.3]] }   # secondary to the speakers
+  - { from: SPK.sleeve, to: [1.45, 104.139] }   # speaker return
+  # === supply rails, each on its own lane above the controls =================
+  - { from: [0, 18], to: [0, 48], via: [[18.42, -0.14], [18.42, -1.86], [47.58, -1.86], [47.58, -0.14]] }   # 340 V node
+  - { from: [0, 48], to: [0, 70], via: [[48.42, -0.14], [48.42, -1.86], [69.58, -1.86], [69.58, -0.14]] }   # 340 V node
+  - { from: [0, 70], to: [0, 84], via: [[70.42, -0.14], [70.42, -1.86], [83.58, -1.86], [83.58, -0.14]] }   # 340 V node
+  - { from: [0, 84], to: [0, 106], via: [[84.42, -0.14], [84.42, -1.86], [105.58, -1.86], [105.58, -0.14]] }   # 340 V node
+  - { from: [0, 106], to: [0, 118], via: [[106.42, -0.14], [106.42, -1.86], [117.58, -1.86], [117.58, -0.14]] }   # 340 V node
+  - { from: [0, 118], to: [0, 258], via: [[118.42, -0.14], [118.42, -1.86], [257.58, -1.86], [257.58, -0.14]] }   # 340 V node
+  - { from: [0, 258], to: [0, 272], via: [[258.42, -0.14], [258.42, -1.86], [271.58, -1.86], [271.58, -0.14]] }   # 340 V node
+  - { from: [0, 20], to: [0, 130], via: [[20.42, -0.14], [20.42, -2.01], [129.58, -2.01], [129.58, -0.14]] }   # second supply node, to the mixer feed
+  - { from: [0, 22], to: [0, 178], via: [[22.42, -0.14], [22.42, -1.935], [177.58, -1.935], [177.58, -0.14]] }   # third supply node
+  - { from: [0, 22], to: OL.a, via: [[22.72, -0.14], [22.72, -0.36], [37.611, -0.36]] }   # third supply node, to the tremolo lamp
+  - { from: [0, 178], to: [0, 192], via: [[178.42, -0.14], [178.42, -1.935], [191.58, -1.935], [191.58, -0.14]] }   # third supply node
+  - { from: [0, 192], to: [0, 246], via: [[192.42, -0.14], [192.42, -1.935], [245.58, -1.935], [245.58, -0.14]] }   # third supply node
+  - { from: [0, 28], to: [0, 74], via: [[28.42, -0.14], [28.42, -2.085], [73.58, -2.085], [73.58, -0.14]] }   # -36 V bias line
+  - { from: [0, 74], to: [0, 88], via: [[74.42, -0.14], [74.42, -2.085], [87.58, -2.085], [87.58, -0.14]] }   # -36 V bias line
+  - { from: [0, 30], to: [0, 60], via: [[30.42, -0.14], [30.42, -2.16], [59.58, -2.16], [59.58, -0.14]] }   # -1.5 V tap to the oscillator's grid return
+  # === tremolo ===============================================================
+  - { from: [1, 44], to: V6.pin3, via: [[44, 1.5]] }
+  - { from: R55.lug2, to: V6.pin2, via: [[53, -0.36], [40.6, -0.36], [40.6, 1.64], [43.4, 1.64]] }   # Strength wiper -> lamp driver grid
+  - { from: OL.b, to: V6.pin1, via: [[38.389, 1.72], [42.8, 1.72], [44.5, 2.25]] }   # lamp -> lamp driver plate
+  - { from: OP.a, to: [0, 156], via: [[33.111, -0.7], [33.111, -2.235], [155.58, -2.235], [155.58, -0.14]] }   # photocell -> channel 2, after the 330 k
+  - { from: OP.b, to: [1.45, 34.389] }   # photocell return
+  - { from: [1, 48], to: V6.pin6, via: [[48, 1.5]] }
+  - { from: [1, 48], to: [1, 50], via: [[48.3, 1.14], [49.7, 1.14]] }
+  - { from: [1, 50], to: [1, 52], via: [[50.3, 1.14], [51.7, 1.14]] }
+  - { from: [1, 58], to: V6.pin7, via: [[58, 1.64], [48.6, 1.64]] }
+  - { from: [1, 58], to: [1, 60], via: [[58.3, 1.14], [59.7, 1.14]] }
+  - { from: V6.pin8, to: [1.45, 47.3], via: [[47.3, 2.11]] }   # oscillator cathode to chassis
+  - { from: [0, 50], to: [0, 56], via: [[50.42, -0.14], [50.42, -0.43], [55.58, -0.43], [55.58, -0.14]] }   # ladder: C22 to C21
+  - { from: [0, 58], to: [0, 62], via: [[58.42, -0.14], [58.42, -0.36], [61.58, -0.36], [61.58, -0.14]] }   # ladder: C20/C21 junction to its 560 k shunt
+  - { from: [0, 54], to: R55.lug3, via: [[53.58, -0.14], [53.58, -0.5], [52.694, -0.5]] }   # top of Strength
+  - { from: R55.lug1, to: [1.45, 55], via: [[53.306, -0.62], [55, -0.62]] }   # Strength foot to the bus
+  - { from: [0, 56], to: R51.lug2, via: [[56.42, -0.14], [56.42, -0.43], [60.6, -0.43]] }   # Speed wiper
+  - { from: [0, 64], to: R51.lug1, via: [[63.58, -0.14], [63.58, -0.43], [60.906, -0.43]] }   # Speed foot, to the 68 k
+  # === output pair ===========================================================
+  - { from: [1, 74], to: V7.pin5, via: [[74, 1.5]] }
+  - { from: [1, 74], to: [1, 76], via: [[74.3, 1.14], [75.7, 1.14]] }
+  - { from: [0, 70], to: V7.pin4, via: [[70, 1.56], [71.1, 1.6]] }   # 340 V to the screen
+  - { from: V7.pin8, to: [1.45, 73.3], via: [[73.3, 2.2]] }   # cathode to chassis
+  - { from: [1, 88], to: V8.pin5, via: [[88, 1.5]] }
+  - { from: [1, 88], to: [1, 90], via: [[88.3, 1.14], [89.7, 1.14]] }
+  - { from: [0, 84], to: V8.pin4, via: [[84, 1.56], [85.1, 1.6]] }   # 340 V to the screen
+  - { from: V8.pin8, to: [1.45, 87.3], via: [[87.3, 2.2]] }   # cathode to chassis
+  - { from: SW2.a, to: [1, 76], via: [[79.611, -0.5], [77.2, -0.5], [77.2, 0.8]] }   # Standby, V7 grid side
+  - { from: SW2.b, to: [1, 88], via: [[80.389, -0.5], [86.9, -0.5], [86.9, 0.8]] }   # Standby, V8 grid side
+  # === driver and inverter ===================================================
+  - { from: [1, 114], to: V3.pin3, via: [[114, 1.5]] }
+  - { from: [1, 110], to: V3.pin2, via: [[110, 1.64], [113.4, 1.64]] }
+  - { from: [1, 106], to: V3.pin1, via: [[106, 1.72], [112.8, 1.72], [114.5, 2.25]] }
+  - { from: [0, 110], to: [0, 112], via: [[110.42, -0.14], [110.42, -0.36], [111.58, -0.36], [111.58, -0.14]] }   # tap
+  - { from: [0, 112], to: [0, 114], via: [[112.42, -0.14], [112.42, -0.36], [113.58, -0.36], [113.58, -0.14]] }   # tap
+  - { from: [0, 90], to: [0, 110], via: [[90.42, -0.14], [90.42, -2.16], [109.58, -2.16], [109.58, -0.14]] }   # cathode-side output, tap -> C14
+  - { from: [0, 76], to: [1, 106], via: [[76.42, -0.14], [76.42, -0.36], [104.9, -0.36], [104.9, 0.8]] }   # plate-side output, inverter plate -> C15
+  - { from: [1, 118], to: V3.pin6, via: [[118, 1.5]] }
+  - { from: [1, 118], to: [1, 120], via: [[118.3, 1.14], [119.7, 1.14]] }
+  - { from: [1, 122], to: V3.pin7, via: [[122, 1.64], [118.6, 1.64]] }
+  - { from: [1, 126], to: V3.pin8, via: [[126, 1.72], [119.2, 1.72], [117.5, 2.13]] }
+  - { from: [0, 120], to: [1, 110], via: [[119.58, -0.14], [119.58, -0.43], [108.9, -0.43], [108.9, 0.8]] }   # C13 -> inverter grid
+  - { from: [0, 122], to: [0, 132], via: [[122.42, -0.14], [122.42, -0.36], [131.58, -0.36], [131.58, -0.14]] }   # mixer node -> C12
+  # === second stages and the mixer node ======================================
+  - { from: [0, 132], to: [0, 138], via: [[132.42, -0.14], [132.42, -0.36], [137.58, -0.36], [137.58, -0.14]] }   # mixer node
+  - { from: [0, 138], to: [0, 148], via: [[138.42, -0.14], [138.42, -0.36], [147.58, -0.36], [147.58, -0.14]] }   # mixer node
+  - { from: [1, 144], to: V2.pin3, via: [[144, 1.5]] }
+  - { from: [1, 138], to: V2.pin1, via: [[138, 1.72], [142.8, 1.72], [144.5, 2.25]] }
+  - { from: [1, 148], to: V2.pin6, via: [[148, 1.5]] }
+  - { from: [1, 152], to: V2.pin8, via: [[152, 1.72], [149.2, 1.72], [147.5, 2.13]] }
+  # === channel 2 =============================================================
+  - { from: [0, 160], to: R21.lug3, via: [[159.58, -0.14], [159.58, -0.36], [152.694, -0.36]] }   # node N -> top of Volume
+  - { from: R21.lug2, to: V2.pin7, via: [[153, -0.43], [150, -0.43], [150, 1.64], [148.6, 1.64]] }   # Volume wiper -> V2B grid
+  - { from: R21.lug1, to: [1, 154], via: [[153.306, 0.2], [154, 0.8]] }   # Volume foot to ground
+  - { from: [0, 158], to: R19.lug3, via: [[158.42, -0.14], [158.42, -0.43], [159.294, -0.43]] }   # far end of Treble
+  - { from: [0, 160], to: R19.lug2, via: [[160, -0.16], [159.6, -0.34]] }   # Treble wiper = node N
+  - { from: [0, 164], to: R19.lug1, via: [[163.58, -0.14], [163.58, -0.36], [159.906, -0.36]] }   # Treble foot
+  - { from: [0, 168], to: R14.lug3, via: [[168.42, -0.14], [168.42, -0.36], [169.694, -0.36]] }   # Bass, input end
+  - { from: [0, 170], to: R14.lug2 }   # Bass wiper
+  - { from: [0, 172], to: R14.lug1, via: [[171.58, -0.14], [171.58, -0.36], [170.306, -0.36]] }   # Bass, ground end
+  - { from: [0, 162], to: [0, 170], via: [[162.42, -0.14], [162.42, -0.43], [169.58, -0.43], [169.58, -0.14]] }   # Bass wiper node
+  - { from: [0, 156], to: [0, 166], via: [[156.42, -0.14], [156.42, -0.5], [165.58, -0.5], [165.58, -0.14]] }   # tone network input
+  - { from: [0, 166], to: [0, 174], via: [[166.42, -0.14], [166.42, -0.5], [173.58, -0.5], [173.58, -0.14]] }   # tone network input
+  - { from: [1, 176], to: [1, 178], via: [[176.3, 1.14], [177.7, 1.14]] }
+  - { from: [1, 178], to: V1.pin1, via: [[178, 1.72], [186.8, 1.72], [188.5, 2.25]] }
+  - { from: [1, 182], to: [1, 184], via: [[182.3, 1.14], [183.7, 1.14]] }
+  - { from: [1, 184], to: V1.pin2, via: [[184, 1.64], [187.4, 1.64]] }
+  - { from: [1, 188], to: V1.pin3, via: [[188, 1.5]] }
+  - { from: JB2.tip, to: [0, 182] }   # second jack
+  - { from: JA2.tip, to: [0, 184] }   # first jack
+  - { from: JB2.sleeve, to: [1.45, 183], via: [[183, -0.7]] }   # jack sleeve to the bus
+  - { from: JA2.sleeve, to: [1.45, 185], via: [[185, -0.7]] }   # jack sleeve to the bus
+  # === channel 1 =============================================================
+  - { from: [1, 192], to: V1.pin6, via: [[192, 1.5]] }
+  - { from: [1, 192], to: [1, 194], via: [[192.3, 1.14], [193.7, 1.14]] }
+  - { from: [1, 198], to: [1, 200], via: [[198.3, 1.14], [199.7, 1.14]] }
+  - { from: [1, 200], to: [1, 202], via: [[200.3, 1.14], [201.7, 1.14]] }
+  - { from: [1, 198], to: V1.pin7, via: [[198, 1.64], [192.6, 1.64]] }
+  - { from: [1, 204], to: V1.pin8, via: [[204, 1.72], [193.2, 1.72], [191.5, 2.13]] }
+  - { from: [1, 188], to: [1, 204], via: [[188.3, 1.37], [203.7, 1.37]] }   # V1's two cathodes are one node
+  - { from: JA1.tip, to: [0, 198] }   # first jack
+  - { from: JB1.tip, to: [0, 200] }   # second jack
+  - { from: JA1.sleeve, to: [1.45, 199], via: [[199, -0.7]] }   # jack sleeve to the bus
+  - { from: JB1.sleeve, to: [1.45, 201], via: [[201, -0.7]] }   # jack sleeve to the bus
+  - { from: [0, 194], to: [0, 202], via: [[194.42, -0.14], [194.42, -0.36], [201.58, -0.36], [201.58, -0.14]] }   # tone network input: C3 to the feedback resistor
+  - { from: [0, 202], to: [0, 208], via: [[202.42, -0.14], [202.42, -0.36], [207.58, -0.36], [207.58, -0.14]] }   # tone network input
+  - { from: [0, 208], to: [0, 216], via: [[208.42, -0.14], [208.42, -0.36], [215.58, -0.36], [215.58, -0.14]] }   # tone network input
+  - { from: [0, 210], to: R11.lug3, via: [[210.42, -0.14], [210.42, -0.43], [211.694, -0.43]] }   # Bass, input end
+  - { from: [0, 212], to: R11.lug2 }   # Bass wiper
+  - { from: [0, 214], to: R11.lug1, via: [[213.58, -0.14], [213.58, -0.43], [212.306, -0.43]] }   # Bass, ground end
+  - { from: [0, 212], to: [0, 220], via: [[212.42, -0.14], [212.42, -0.5], [219.58, -0.5], [219.58, -0.14]] }   # Bass wiper node
+  - { from: [0, 218], to: R18.lug3, via: [[218.42, -0.14], [218.42, -0.36], [220.294, -0.36]] }   # top of Treble
+  - { from: [0, 222], to: R18.lug2, via: [[221.58, -0.14], [221.58, -0.36], [220.6, -0.36]] }   # Treble wiper = node N
+  - { from: [0, 224], to: R18.lug1, via: [[223.58, -0.14], [223.58, -0.43], [220.906, -0.43]] }   # Treble foot
+  - { from: [0, 222], to: R20.lug3, via: [[222.42, -0.14], [222.42, -0.36], [226.694, -0.36]] }   # node N -> top of Volume
+  - { from: R20.lug1, to: [1.45, 228.4], via: [[227.306, -0.5], [228.4, -0.5]] }   # Volume foot to the bus
+  - { from: R20.lug2, to: V2.pin2, via: [[227, -0.5], [225.9, -0.5], [225.9, -2.31], [140, -2.31], [140, 1.64], [143.4, 1.64]] }   # Volume wiper -> V2A grid
+  # === reverb ================================================================
+  - { from: [0, 160], to: R37.lug3, via: [[160.42, -0.14], [160.42, -2.235], [249.2, -2.235], [249.2, -0.5], [251.194, -0.5]] }   # reverb send, from the top of channel 2's Volume
+  - { from: R37.lug2, to: V4.pin7, via: [[251.5, -0.36], [250, -0.36], [250, 1.64], [246.6, 1.64]] }   # Reverb depth wiper -> send grid
+  - { from: R37.lug1, to: [1, 252], via: [[251.806, 0.75]] }   # Reverb depth foot to ground
+  - { from: [1, 246], to: V4.pin6, via: [[246, 1.5]] }
+  - { from: [1, 246], to: [1, 248], via: [[246.3, 1.14], [247.7, 1.14]] }
+  - { from: [1, 254], to: V4.pin8, via: [[254, 1.72], [247.2, 1.72], [245.5, 2.13]] }
+  - { from: [1, 242], to: V4.pin3, via: [[242, 1.5]] }
+  - { from: [1, 238], to: V4.pin2, via: [[238, 1.64], [241.4, 1.64]] }
+  - { from: [0, 134], to: V4.pin1, via: [[134.42, -0.14], [134.42, -2.16], [231.4, -2.16], [231.4, 1.72], [240.8, 1.72], [242.5, 2.25]] }   # recovery plate -> 560 k -> mixer
+  - { from: [0, 238], to: SW1.b, via: [[238, -0.16], [237.489, -0.34]] }   # reverb switch -> 560 k
+  - { from: JTO.tip, to: SW1.a, via: [[232.861, -0.57], [236.711, -0.57]] }   # reverb unit output -> reverb switch
+  - { from: JTO.sleeve, to: [1.45, 233.9], via: [[233.9, -0.85]] }   # reverb unit return
+  - { from: [0, 248], to: [1, 276], via: [[248.42, -0.14], [248.42, -2.01], [275.1, -2.01], [275.1, 0.8]] }   # send stage -> driver grid
+  - { from: [1, 258], to: [1, 260], via: [[258.3, 1.14], [259.7, 1.14]] }
+  - { from: [1, 260], to: V5.pin1, via: [[260, 1.72], [266.8, 1.72], [268.5, 2.25]] }
+  - { from: [1, 264], to: V5.pin2, via: [[264, 1.64], [267.4, 1.64]] }
+  - { from: [1, 268], to: V5.pin3, via: [[268, 1.5]] }
+  - { from: [1, 272], to: V5.pin6, via: [[272, 1.5]] }
+  - { from: [1, 272], to: [1, 274], via: [[272.3, 1.14], [273.7, 1.14]] }
+  - { from: [1, 276], to: V5.pin7, via: [[276, 1.64], [272.6, 1.64]] }
+  - { from: [1, 280], to: V5.pin8, via: [[280, 1.72], [273.2, 1.72], [271.5, 2.13]] }
+  - { from: [1, 268], to: [1, 280], via: [[268.3, 1.37], [279.7, 1.37]] }   # V5's two cathodes are one node
+  - { from: [0, 260], to: [0, 264], via: [[260.42, -0.14], [260.42, -0.36], [263.58, -0.36], [263.58, -0.14]] }   # drive node
+  - { from: [0, 264], to: [0, 274], via: [[264.42, -0.14], [264.42, -0.36], [273.58, -0.36], [273.58, -0.14]] }   # drive node
+  - { from: [0, 264], to: JTI.tip, via: [[264.72, -0.14], [264.72, -0.43], [265.861, -0.43]] }   # drive node -> reverb unit input
+  - { from: JTI.sleeve, to: [1.45, 269], via: [[266.139, -0.78], [269, -0.78]] }   # reverb unit return
+  # === heaters: one winding, centre tap to chassis, every bottle across it ====
+  - { from: V6.pin4, to: V7.pin2, via: [[0, 3.9]], style: heater }
+  - { from: V7.pin2, to: V8.pin2, via: [[0, 3.9]], style: heater }
+  - { from: V8.pin2, to: V3.pin4, via: [[0, 3.9]], style: heater }
+  - { from: V3.pin4, to: V2.pin4, via: [[0, 3.9]], style: heater }
+  - { from: V2.pin4, to: V1.pin4, via: [[0, 3.9]], style: heater }
+  - { from: V1.pin4, to: V4.pin4, via: [[0, 3.9]], style: heater }
+  - { from: V4.pin4, to: V5.pin4, via: [[0, 3.9]], style: heater }
+  - { from: V6.pin4, to: V6.pin5, style: heater }   # 12AX7: the two heater ends strapped for 6.3 V
+  - { from: V2.pin4, to: V2.pin5, style: heater }   # 12AX7: the two heater ends strapped for 6.3 V
+  - { from: V1.pin4, to: V1.pin5, style: heater }   # 12AX7: the two heater ends strapped for 6.3 V
+  - { from: V4.pin4, to: V4.pin5, style: heater }   # 12AX7: the two heater ends strapped for 6.3 V
+  - { from: V6.pin9, to: V7.pin7, via: [[0, 4.15]], style: heater }
+  - { from: V7.pin7, to: V8.pin7, via: [[0, 4.15]], style: heater }
+  - { from: V8.pin7, to: V3.pin5, via: [[0, 4.15]], style: heater }
+  - { from: V3.pin5, to: V2.pin9, via: [[0, 4.15]], style: heater }
+  - { from: V2.pin9, to: V1.pin9, via: [[0, 4.15]], style: heater }
+  - { from: V1.pin9, to: V4.pin9, via: [[0, 4.15]], style: heater }
+  - { from: V4.pin9, to: V5.pin5, via: [[0, 4.15]], style: heater }
+  - { from: V5.pin4, to: PL1.a, via: [[272.2, 2.9], [282.25, 2.9], [282.25, 2.08]], style: heater }   # pilot lamp, leg A
+  - { from: V5.pin5, to: PL1.b, via: [[272.6, 3.15], [282.75, 3.15], [282.75, 2.32]], style: heater }   # pilot lamp, leg B
+
+# net_map — reviewable reconciliation of the drawn wiring with the DC netlist
+# (netlist.cir) for pipeline/verify_layout_nets.py, and with the schematic for
+# pipeline/verify_sheet_vs_board.py. See docs/layout-schema.md.
+net_map:
+  # Three sockets the DC netlist leaves out, each for the reason meta.yaml
+  # `sections:` gives. Their networks are drawn on the board and compared with
+  # the schematic part by part; only their DC operating points are unchecked.
+  excluded_tubes:
+    V4: "12AX7 reverb send and recovery stages — excluded from netlist.cir: the drawing prints no plate voltage this page can place on the recovery half (meta.yaml sections)"
+    V5: "6CG7 reverb driver — excluded from netlist.cir with V4 (meta.yaml sections)"
+    V6: "12AX7 tremolo oscillator and lamp driver — a running phase-shift oscillator has no static DC operating point (excluded from netlist.cir)"
+  anchors:
+    # The netlist drives both 6L6GC plates at one printed figure and models no
+    # output-transformer primary resistance, so the two plate leads are one
+    # node. The centre tap is the 480 V rail, which the netlist does not carry,
+    # so it is not anchored.
+    T2.p8: PLATE      # OT primary, V8 plate lead
+    T2.p7: PLATE      # OT primary, V7 plate lead
+  netlist_unplaced:
+    RG2A: "channel 1 Volume control R20 — the netlist models its wiper-to-ground path as one grid leak (G2A -> 0)"
+    RG2B: "channel 2 Volume control R21 — the netlist models its wiper-to-ground path as one grid leak (G2B -> 0)"
+  # Sheet terminal -> board terminal, for what no name can match: the sheet
+  # numbers transformer pins and letters winding leads and jacks as labels.
+  leads:
+    T2.1: T2.p8
+    T2.2: T2.ct
+    T2.3: T2.p7
+    T2.4: T2.sa
+    T2.5: T2.sb
+    "<SPKRS>": SPK.tip
+    "<HT1_A>": T1.ht1a
+    "<HT1_B>": T1.ht1b
+    "<HT2_A>": T1.ht2a
+    "<HT2_B>": T1.ht2b
+    "<BIAS_AC>": T1.bias
+    "<CH1 IN A>": JA1.tip
+    "<CH1 IN B>": JB1.tip
+    "<CH2 IN A>": JA2.tip
+    "<CH2 IN B>": JB2.tip
+    TANK1.1: JTI.tip
+    TANK1.3: JTO.tip
+    OPTO1.1: OL.a
+    OPTO1.2: OL.b
+    OPTO1.3: OP.a
+    OPTO1.4: OP.b

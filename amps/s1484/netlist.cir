@@ -82,14 +82,14 @@ VP3B  P3B   0 DC 225     ; V3B plate, printed 225 V
 * --- V1, 12AX7: channel 1 and channel 2 first stages -------------------------
 * One cathode resistor, R6 1.5 kOhm bypassed by C1, carries BOTH triodes: V1A pin
 * 8 and V1B pin 3 land on the same node. Both grids return to ground through a
-* 1 MOhm leak that the drawing letters no designator on (R0a and R0b in bom.yaml
-* and on the schematic; RG1A and RG1B here), so both sit at
+* 1 MOhm leak that the drawing letters no designator on (R0a and R0b here, in
+* bom.yaml and on both drawings), so both sit at
 * 0 V DC; channel 1's R5 1 MOhm feedback resistor reaches ground through the tone
 * network and changes no DC. The 68 kOhm jack resistors R1..R4 carry no current.
 XV1A P1A G1A K1 12AX7
 XV1B P1B G1B K1 12AX7
-RG1A G1A 0 1meg
-RG1B G1B 0 1meg
+R0a  G1A 0 1meg
+R0b  G1B 0 1meg
 R6   K1  0 1.5k
 
 * --- V2, 12AX7: one make-up stage per channel --------------------------------
