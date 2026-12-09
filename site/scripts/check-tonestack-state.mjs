@@ -23,6 +23,61 @@ test('legacy preset links restore five for every active control', () => {
   assert.equal(readLabState('', presets).preset, presets[0]);
 });
 
+// Links already shared before a preset was added, frozen as literals rather than
+// derived from the current table: a test that loops over today's presets cannot
+// notice a preset renamed, removed or re-ordered ahead of the default, and an
+// old link (an antique-radio forum post, a search result) would then open a
+// different circuit or different settings without any test failing. Each row is
+// a link in the format the lab has always written, the circuit it must open, and
+// its level at 100 Hz, 1 kHz and 5 kHz, recorded from the lab as it stood before
+// the non-Fender presets were added.
+const LEGACY_LINKS = [
+  ['?preset=5f6&treble=2&mid=7.3&bass=9.1', '5f6', [-3.4881, -11.387, -8.5173]],
+  ['?preset=5f6a&treble=2&mid=7.3&bass=9.1', '5f6a', [-3.4881, -11.387, -8.5173]],
+  ['?preset=5f8a&treble=2&mid=7.3&bass=9.1', '5f8a', [-3.4881, -11.387, -8.5173]],
+  ['?preset=jtm45&treble=2&mid=7.3&bass=9.1', 'jtm45', [-3.4888, -11.2727, -8.437]],
+  ['?preset=jtm100&treble=2&mid=7.3&bass=9.1', 'jtm100', [-3.4888, -11.2727, -8.437]],
+  ['?preset=m1987&treble=2&mid=7.3&bass=9.1', 'm1987', [-2.2964, -7.8591, -6.5393]],
+  ['?preset=m1959&treble=2&mid=7.3&bass=9.1', 'm1959', [-2.2964, -7.8591, -6.5393]],
+  ['?preset=m2204&treble=2&mid=7.3&bass=9.1', 'm2204', [-2.2139, -8.5619, -6.9425]],
+  ['?preset=5f4&treble=2&bass=7.3', '5f4', [-8.8111, -9.4549, -8.8156]],
+  ['?preset=ab763&treble=2&bass=7.3', 'ab763', [-13.6518, -22.7737, -16.079]],
+  ['?preset=aa964&treble=2&bass=7.3', 'aa964', [-13.6518, -22.7737, -16.079]],
+  ['?preset=aa1164&treble=2&bass=7.3', 'aa1164', [-13.6518, -22.7737, -16.079]],
+  ['?preset=aa764&treble=2&bass=7.3', 'aa764', [-13.0868, -18.4393, -13.7208]],
+  ['?preset=ab165&treble=2&bass=7.3', 'ab165', [-13.6518, -22.7737, -16.079]],
+  ['?preset=ab763-twin&treble=2&mid=7.3&bass=9.1', 'ab763-twin', [-13.548, -22.4358, -15.9056]],
+  ['?preset=ab763-super&treble=2&mid=7.3&bass=9.1', 'ab763-super', [-8.9135, -22.4859, -15.9633]],
+  ['?preset=5f2a&tone=2', '5f2a', [-0.7988, -1.7725, -1.8023]],
+];
+
+test('links shared before the non-Fender presets still open the same circuit and settings', () => {
+  for (const [query, id, levels] of LEGACY_LINKS) {
+    const state = readLabState(query, presets);
+    assert.equal(state.preset.id, id, query);
+    const params = new URLSearchParams(query);
+    for (const c of state.preset.controls) assert.ok(Math.abs(state.pos[c] - Number(params.get(c)) / 10) < 1e-12, query);
+    [100, 1000, 5000].forEach((f, i) => {
+      assert.ok(Math.abs(responseDb(state.preset, state.pos, f) - levels[i]) < 1e-3,
+        `${query} at ${f} Hz: ${responseDb(state.preset, state.pos, f)} dB, was ${levels[i]} dB`);
+    });
+    // Writing the restored state back gives the same link, so re-sharing an
+    // old link does not rewrite what it points at.
+    const again = readLabState(writeLabState(state), presets);
+    assert.equal(again.preset.id, id);
+    assert.deepEqual(again.pos, state.pos);
+  }
+  // A bare address, and an unknown or retired id, still open the 5F6 the lab
+  // has always opened on.
+  for (const query of ['', '?preset=', '?preset=retired-id&treble=3']) {
+    assert.equal(readLabState(query, presets).preset.id, '5f6', query);
+  }
+  const pinned = readLabState('?preset=jtm45&treble=2&mid=7.3&bass=9.1&compare=5f6a&compare_treble=8', presets);
+  assert.equal(pinned.comparison.preset.id, '5f6a');
+  assert.equal(pinned.comparison.pos.treble, 0.8);
+  assert.equal(pinned.comparison.pos.mid, 0.5);
+});
+
 test('malformed, non-finite and absent positions default; finite values clamp and match slider steps', () => {
   for (const raw of ['', ' ', 'NaN', 'Infinity', '-Infinity', '1e999', '5oops', '0x8', '<script>']) {
     const state = readLabState('?preset=5f6a&treble=' + encodeURIComponent(raw), presets);
