@@ -12,6 +12,25 @@ anchors:
   T3.4: "0"                # OT secondary hot — secondary DCR folded into ground;
                            # mirrors layout net_map SPK: '0'.
 
+series_bridge:
+  # The 1 M input leaks hang from each channel's jack-1 tip, the jack side of
+  # its jack-1 stopper, as both E-FB pages draw them; the stopper carries no
+  # DC grid current, so the netlist's RG1A/RG2A run their grid node through it.
+  R2s: "68 k Bass ch. jack-1 grid stopper — netlist node G1A runs through it to the 1 M leak at the jack-1 tip"
+  R4s: "68 k Normal ch. jack-1 grid stopper — netlist node G2A runs through it to the 1 M leak at the jack-1 tip"
+
+element_pins:
+  # No grid leak is drawn at V2B, V3A or V3B on either E-FB page. Each grid's DC
+  # return is a control, and the netlist's RG2B/RG3A/RG3B stand for it:
+  #   V2B: the Normal Volume (1M-A), wiper -> track -> its grounded end;
+  #   V3A: the Bass ch. Volume (250K-L), wiper -> track -> its grounded end;
+  #   V3B: the Bass ch. Treble (250K-A), wiper -> track -> its foot, then the
+  #        1 M (RTF, paralleled by CTF .01) to ground. The pair names the wiper
+  #        and RTF's grounded lead: the path runs through two bodies.
+  RG2B: [VR5.2, VR5.3]
+  RG3A: [VR2.2, VR2.3]
+  RG3B: [VR6.2, RTF.2]
+
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Claimed 2026-09-02 after the drawing went clean against netlist.cir.
 schematic_claim: verified

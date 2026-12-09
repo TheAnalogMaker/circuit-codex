@@ -86,15 +86,20 @@ parts:
   - { ref: RG4B, a: [0, 61], b: [1, 61] }   # 1M V4B grid leak -> tail junction
   - { ref: RTAIL, a: [1, 64], b: [1, 66] }  # 820 shared cathode (a=JPI hub, b=KPI near V4)
   - { ref: RT2,  a: [1, 63], b: [1, 64] }   # 6.8k tail: a=presence/feedback node, b shares RTAIL.a (JPI)
-  - { ref: RPF,  a: [1, 63], b: [1, 62] }   # 4.7k foot -> ground, a shares RT2.a (the feedback node)
+  # .1-200 from V4B's grid (bottom) to the feedback node (top), standing
+  # between those two eyelets as the E-FB layout page draws it.
+  - { ref: CG4B, a: [1, 62], b: [0, 62] }   # 0.1 uF 200 V: V4B grid -> feedback node
+  # 100 PF. across the two plate eyelets, along the bottom row under the loads
+  - { ref: CPI,  a: [1, 57], b: [1, 59] }   # 100 pF V4A plate -> V4B plate
   - { ref: RNFB, a: [0, 69], b: [1, 69] }   # 56k 1W speaker feedback -> the same feedback node
 
   # --- Bass channel, later stages (V3A/V3B) + its own Treble control ---------
-  - { ref: RG3A, a: [0, 70], b: [1, 70] }   # 1M (estimate) V3A grid leak, off the Bass Volume wiper
+  # Polarity: printed '+' on the schematic page's 25/25 at V3A's cathode (+1.2 V); lead CK3A.a on the cathode.
+  - { ref: CK3A, a: [1, 70], b: [0, 70] , plus: a }   # 25 uF V3A cathode bypass (the dual can at the right end, its V3A half)
   - { ref: RL3A, a: [0, 71], b: [0, 72] }   # 100k V3A plate load
   - { ref: RK3A, a: [1, 71], b: [1, 72] }   # 1500 V3A cathode (chart-read +1.2 V)
   - { ref: CDR1, a: [0, 74], b: [0, 76] }   # 0.1 uF V3A plate -> Bass ch. Treble
-  - { ref: RG3B, a: [0, 79], b: [1, 79] }   # 1M (estimate) V3B grid leak
+  - { ref: CL3B, a: [0, 79], b: [1, 79] }   # .002 across V3B's 100k plate load
   - { ref: RL3B, a: [0, 80], b: [0, 81] }   # 100k V3B plate load
   - { ref: RK3B, a: [1, 80], b: [1, 81] }   # 1500 V3B cathode
   - { ref: RM2,  a: [0, 83], b: [0, 84] }   # 470k V3B plate(.a) -> mixing node(.b)
@@ -117,7 +122,6 @@ parts:
   - { ref: RTN5, a: [1, 97], b: [1, 99] }   # 100k slope along the bottom row, plate eyelet -> slope foot
   - { ref: CTN5, a: [0, 99], b: [1, 99] }   # .05 standing: foot shares the slope-foot eyelet, top -> Bass foot lug
   - { ref: CTN7, a: [0, 101], b: [1, 101] } # .1 standing: foot -> slope foot (lead), top -> Treble TAP / Bass hot lug
-  - { ref: RG2B, a: [0, 106], b: [1, 106] } # 1M (estimate) V2B grid leak
   - { ref: RL2B, a: [0, 107], b: [0, 108] } # 220k V2B plate load, off +355 V
   - { ref: RK2B, a: [1, 107], b: [1, 108] } # 2700 V2B cathode
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead CK2B.a: K2B = +1.8 V (op-points); lead CK2B.b: 0 = +0.0 V (ground); more-positive lead is CK2B.a.
@@ -128,7 +132,6 @@ parts:
   # off-board (see below); the following are the Bass channel's own network --
   - { ref: R1s,  a: [1, 156], b: [1, 157] } # 68k jack 2 stopper
   - { ref: R2s,  a: [1, 158], b: [1, 159] } # 68k jack 1 stopper
-  - { ref: RG1A, a: [0, 155], b: [1, 155] } # 1M input grid leak
   - { ref: RL1A, a: [0, 160], b: [0, 161] } # 220k V1A plate load
   - { ref: RK1A, a: [1, 160], b: [1, 161] } # 2700 V1A cathode
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead CK1A.a: K1A = +1.3 V (op-points); lead CK1A.b: 0 = +0.0 V (ground); more-positive lead is CK1A.a.
@@ -159,8 +162,11 @@ offboard:
   - { id: SPK, kind: jack, edge: bottom, at: 60, label: "Spkr / ext. spkr" }
   - { id: V4,  ref: V4, kind: tube, edge: bottom, at: 66,  label: "V4 · 7025 (PI)" }
   - { id: VR7, ref: VR7, kind: pot, edge: top, at: 67, label: "Presence" }
+  - { id: CPR, ref: CPR, kind: part, edge: top, at: 64.8, label: "Presence cap" }    # .1-200 at the Presence pot, strapped lug -> chassis
+  - { id: RPF, ref: RPF, kind: part, edge: top, at: 69.2, label: "Presence foot" }   # 4700 at the Presence pot, the board-lead lug -> chassis
   - { id: V3,  ref: V3, kind: tube, edge: bottom, at: 82,  label: "V3 · 7025 (driver)" }
   - { id: VR6, ref: VR6, kind: pot, edge: top, at: 76, label: "Bass ch. · Treble" }
+  - { id: RTF, ref: RTF, kind: part, edge: top, at: 73.8, label: "Treble foot" }     # 1M at the pot, its lower lug -> chassis
   - { id: JN,  kind: jack, edge: top, at: 89, label: "Normal 2/1" }
   # The Treble pot is tapped (350K-70K TAP on the sheet): `tap: true` gives it
   # a fourth terminal, VR3.lug4, which the .1 lands on.
@@ -175,6 +181,7 @@ offboard:
   - { id: RBF, ref: RBF, kind: part, edge: top, at: 179.7, label: "Bass ch. · foot" }       # 820 at the Bass pot, far lug -> chassis
   - { id: VR2, ref: VR2, kind: pot, edge: top, at: 158, label: "Bass ch. · Volume" }
   - { id: JB,  kind: jack, edge: top, at: 182, label: "Bass 2/1" }
+  - { id: RG1A, ref: RG1A, kind: part, edge: top, at: 184.2, label: "1M at jack 1" }   # the layout page mounts the 1M on jack 1, tip to ground
 
 # Ground bus — bare tinned rail running the length of the board just below the
 # bottom eyelet row.
@@ -216,7 +223,7 @@ runs:
 
   # MIXG deep lane: RG3A (V3A grid) -> VR2 (Bass ch. Volume wiper) — the
   # Normal channel does not join here; its 470k lands at the mixing node
-  - { from: RG3A.a, to: VR2.lug2, via: [[68.648, -2.373], [70.4, -3.6], [158, -3.6], [158.047, -1.003]] }
+  - { from: VR2.lug2, to: V3.pin2, via: [[158.047, -1.003], [158, -3.6], [70.4, -3.6], [70.6, -1.504], [78.2, -1.2], [78.2, 2.07]] }   # Bass Volume wiper -> V3A grid (no leak drawn)
 
   # --- V5/V6 output support -----------------------------------------------
   - { from: RL4A.b, to: C2.a, via: [[57.059, -3.4], [37.4, -3.4], [37.4, -0.4]] }
@@ -248,23 +255,31 @@ runs:
   - { from: VR7.lug3, to: RNFB.a, via: [[67.4, -1.2], [69, -1.2]] }
   - { from: V4.pin8, to: RTAIL.b, via: [[65.2, 1.5], [67.15, 1.62]] }
   - { from: V4.pin3, to: RTAIL.b, via: [[66.8, 1.3], [66.19, 1.297]] }
-  - { from: RPF.b, to: [1.45, 62] }
   - { from: RNFB.a, to: RT2.a, via: [[68.6, -0.7], [63, -0.7], [63, 0.5]] }
   - { from: RNFB.b, to: SPK, via: [[69.6, 1.3], [71.5, 1.3], [71.5, 3.9], [59.6, 3.9], [59.6, 3.1]] }
-  - { from: VR7.lug1, to: [1.45, 68], via: [[66.8, -0.4], [68, -0.4], [68, 1.2]] }
+  - { from: VR7.lug2, to: VR7.lug1, via: [[66.86, -0.85]] } # Presence: wiper strapped to the left lug (a rheostat) ...
+  - { from: CPR.a, to: VR7.lug1, via: [[65.6, -0.6], [66.73, -0.6]] }   # ... which takes the .1-200 ...
+  - { from: CPR.b, to: [1.45, 64.4], via: [[64.4, -0.4]] } # ... to chassis
+  - { from: RPF.a, to: VR7.lug3, via: [[68.4, -0.6], [67.27, -0.6]] }   # 4700 from the board-lead lug ...
+  - { from: RPF.b, to: [1.45, 69.6], via: [[69.6, -0.4]] } # ... to chassis
+  - { from: CPI.a, to: RL4A.b }                            # 100 pF plate to plate
+  - { from: CPI.b, to: RL4B.b }
+  - { from: CG4B.a, to: RG4B.a }                           # V4B grid ...
+  - { from: CG4B.b, to: RT2.a }                            # ... bypassed to the feedback node
 
   # --- Bass channel, later stages (V3A/V3B) + its Treble -----------------
-  - { from: RG3A.a, to: V3.pin2, via: [[70.6, -1.504], [78.2, -1.2], [78.2, 2.07]] }
-  - { from: RG3A.b, to: [1.45, 70] }
   - { from: RL3A.b, to: V3.pin1, via: [[71.4, -0.15], [79.239, -0.15], [79.2, 2.35], [81.3, 2.35]] }
   - { from: RK3A.a, to: V3.pin3, via: [[71.6, 1.62], [80.8, 1.62]] }
   - { from: RK3A.b, to: [1.45, 72] }
   - { from: RL3A.b, to: CDR1.a, via: [[72.6, -0.4], [74.4, -0.4]] }
   - { from: CDR1.b, to: VR6.lug3, via: [[76.6, -0.4], [75.74, -0.9]] }
-  - { from: VR6.lug2, to: RG3B.a, via: [[76, -0.75], [79.6, -0.552]] }
-  - { from: VR6.lug1, to: [1.45, 76], via: [[78.003, -0.66], [74.85, 1.7]] }
-  - { from: RG3B.a, to: V3.pin7, via: [[78.92, -0.6], [82.6, -0.6], [82.6, 1.6], [83.1, 1.93]] }
-  - { from: RG3B.b, to: [1.45, 79] }
+  - { from: VR6.lug2, to: V3.pin7, via: [[76, -0.75], [82.6, -0.6], [82.6, 1.6], [83.1, 1.93]] }   # Treble wiper -> V3B grid (no leak drawn)
+  - { from: VR6.lug1, to: RTF.a, via: [[76.27, -0.45], [74.6, -0.45]] }    # Treble lower lug -> 1M at the pot ...
+  - { from: RTF.b, to: [1.45, 73.4], via: [[73.4, -0.4]] } # ... -> chassis ground
+  - { from: CL3B.a, to: RL3B.a }                           # .002 across V3B's plate load
+  - { from: CL3B.b, to: RL3B.b }
+  - { from: CK3A.a, to: RK3A.a }                           # V3A cathode bypass
+  - { from: CK3A.b, to: [1.45, 69.5], via: [[69.5, -0.2]] }
   - { from: RL3B.b, to: V3.pin6, via: [[81.4, 0.5], [81.4, 1.52], [82.2, 1.52]] }
   - { from: RK3B.a, to: V3.pin8, via: [[80.6, 1.3], [83.3, 1.3], [83.3, 2.07]] }
   - { from: RK3B.b, to: [1.45, 81] }
@@ -275,7 +290,7 @@ runs:
   - { from: JN, to: R4s.a, via: [[89, -1.1], [90.4, -0.7], [90.4, -0.4]] }
   - { from: R3s.b, to: V2.pin7, via: [[90.561, -0.315], [92.74, -0.4], [97.326, 2.327]] }
   - { from: R4s.b, to: R3s.b, via: [[90.019, -0.65], [89.6, -0.65], [89.277, -0.4]] }
-  - { from: RG2A.a, to: R4s.b, via: [[87.4, -0.9], [91.6, -0.9], [91.6, -0.65]] }
+  - { from: RG2A.a, to: JN, via: [[87.4, -1.3], [88.6, -1.3]] }   # 1M at jack 1's tip (the layout page mounts it on the jack)
   - { from: RG2A.b, to: [1.45, 87] }
   - { from: RL2A.b, to: V2.pin6, via: [[93.37, 0.45], [93.3, 1.3]] }
   - { from: RK2A.a, to: V2.pin8, via: [[93.7, 1.8], [103.037, 2.325]] }
@@ -298,8 +313,6 @@ runs:
   - { from: VR3.lug2, to: VR5.lug3, via: [[98, -0.6], [108, -0.6]] }
   - { from: VR5.lug1, to: [1.45, 111], via: [[108.145, -0.544], [110.957, -0.306], [109.097, 1.848], [111, 1.9]] }
   - { from: VR5.lug2, to: V2.pin2, via: [[108.106, -0.731], [107.695, 0.124], [107.75, 1.992]] }
-  - { from: RG2B.a, to: V2.pin2, via: [[106.4, -0.55], [107.567, -0.55], [107.6, 1.95]] }
-  - { from: RG2B.b, to: [1.45, 106] }
   - { from: RL2B.a, to: V2.pin1, via: [[107.4, -0.15], [108.34, -0.1], [106.863, 1.635], [108, 1.98]] }
   - { from: RK2B.a, to: V2.pin3, via: [[107.626, 1.523], [109.501, 1.52], [109.089, 2.034]] }
   - { from: CK2B.a, to: RK2B.a }
@@ -316,8 +329,8 @@ runs:
   - { from: JB, to: R2s.a, via: [[182, -1.5], [159, -1.5], [158.4, -0.4]] }
   - { from: R1s.b, to: V1.pin7, via: [[157.6, -0.4], [160.8, -0.4], [160.657, 1.659]] }
   - { from: R2s.b, to: R1s.b, via: [[159.6, -0.65], [157.6, -0.65], [157.05, -0.4], [159.061, 0.623]] }
-  - { from: RG1A.a, to: R2s.b, via: [[155.4, -1.3], [159.6, -1.3], [161.2, -0.65]] }
-  - { from: RG1A.b, to: [1.45, 155] }
+  - { from: JB, to: RG1A.a }                               # 1M at jack 1's tip ...
+  - { from: RG1A.b, to: [1.45, 184.8], via: [[184.8, -0.4]] }   # ... to chassis
   - { from: RL1A.b, to: V1.pin6, via: [[160.4, -0.15], [160.899, -0.15], [161.586, 1.6]] }
   - { from: RK1A.a, to: V1.pin8, via: [[161.4, 1.5], [163.789, 1.564]] }
   - { from: CK1A.a, to: RK1A.a }
@@ -361,14 +374,18 @@ net_map:
     RS5.a: BP428      # screen stoppers' feed — node B, the choke's far end, by its own lead; two consumers, chained to each other only
     DR3.b: BP430      # the rectifier legs' output: the +430 V node on the far side of the (off-board) reservoir cans and standby switch, which this board does not draw
     RGL5.b: NBIAS     # the -54 V line: the bias supply (RB1/DB1/C13/RB2) lands here from RB2.a; the netlist abstracts that supply to the ideal NBIAS source
+  # The 1 M input leaks stand at each channel's jack-1 tip, the jack side of
+  # its jack-1 stopper; the stopper carries no DC grid current, so the
+  # netlist's grid node runs through it to the leak.
+  series_bridge:
+    R2s: "Bass ch. jack-1 stopper — G1A runs through it to RG1A at the jack-1 tip"
+    R4s: "Normal ch. jack-1 stopper — G2A runs through it to RG2A at the jack-1 tip"
   netlist_unplaced:
     RD1: "4.7 kΩ · 1 W rail dropper, node B → the +410 V lane — a chassis part at the filter cans; the layout page draws it nowhere and brings +410 V to the board by a lead"
     RD2: "27 kΩ · 1 W rail dropper, +410 V → the +355 V lane — as RD1"
     RD3: "56 kΩ · 1 W rail dropper, node B → the Bass row's +230 V lane — as RD1"
     R1s: "Bass ch. jack-2 stopper — chassis-mounted at the jacks, ahead of RG1A; no DC grid current so it moves no operating point"
-    R2s: "Bass ch. jack-1 stopper — as R1s"
     R3s: "Normal ch. jack-2 stopper — as R1s"
-    R4s: "Normal ch. jack-1 stopper — as R1s"
     RTN1: "Bass ch. tone-network treble-bleed slope — control-network island, not modelled in netlist.cir"
     RTN2: "Bass ch. tone-network bass-leg resistor — control-network island"
     RTN3: "Bass ch. tone-network 10k, the Volume top (T) to the Bass wiper (B) — control-network island"
@@ -383,7 +400,15 @@ net_map:
     CTN6: "Normal ch. tone-network Treble cold-lug bleed (.005 at the Treble pot) — control-network island"
     CTN7: "Normal ch. tone-network bass-position cap (slope foot to the Treble tap) — control-network island"
     CDR1: "V3A -> Bass ch. Treble coupling cap — control-network island, DC-open"
-    VR7: "Presence pot — its element bridges RPF end to end and its wiper feeds a 0.1 uF cap; pots are not modelled in netlist.cir corpus-wide"
+    VR7: "Presence pot — a rheostat in series with CPR (0.1 uF · 200 V) from the feedback node to ground, so no DC path; pots are not modelled in netlist.cir corpus-wide"
+    RG2B: "Normal Volume pot VR5 — the netlist models V2B's DC grid return as one grid leak (G2B -> 0); E-FB draws no discrete leak"
+    RG3A: "Bass ch. Volume pot VR2 — the netlist models V3A's DC grid return as one grid leak (G3A -> 0); E-FB draws no discrete leak"
+    RG3B: "Bass ch. Treble pot VR6 plus RTF, the 1M at its foot — together V3B's DC grid return, modelled as one grid leak (G3B -> 0)"
+    RTF: "1 M at the Bass ch. Treble pot's foot — realises part of the netlist's RG3B; at the pot, off the eyelet board"
+    CL3B: "0.002 uF across V3B's plate load — DC-open"
+    CPI: "100 pF across the two phase-inverter plates — DC-open"
+    CG4B: "0.1 uF · 200 V, V4B's grid to the feedback node — DC-open"
+    CPR: "0.1 uF · 200 V in series with the Presence rheostat — DC-open"
   # Parts the sheet draws that this board neither places nor wires. The E-FB
   # layout page (read at 3300 x 2550) draws the bias sub-board and the two
   # three-diode rectifier legs inside one boxed sub-board and NOTHING else of
@@ -396,6 +421,7 @@ net_map:
     C12: "20 µF · 600 V filter on the phase inverter's +410 V lane — a can on the chassis; the board takes +410 V as a lead"
     C15: "20 µF · 600 V filter on node C, the Normal channel's +355 V lane — a can on the chassis; the board takes +355 V as a lead"
     C14: "20 µF · 600 V filter on the Bass row's +230 V lane — a can on the chassis; the board takes +230 V as a lead"
+    CTF: "0.01 µF across RTF — the E-FB layout page draws it with the 1 M inside the Bass ch. Treble pot's outline: at the control, not on the eyelet board"
     L1: "filter choke TR2 (125C1A) — a chassis part between the reservoir and node B; the layout page draws it nowhere"
   # Sheet terminal -> board terminal: the sheet numbers the transformer's bias
   # tap as T1 pin 6 (label HT_TAP); E-FB letters that lead RED-BLUE. The

@@ -41,10 +41,13 @@
 * Each channel's Bass/Treble/Volume network is an abstracted control island
 * (NOT modelled — same convention as every other amp in the corpus), as is
 * the Bass channel's own Treble control between V3's two sections.
-* Grid-leak resistors below stand in for "returns to ~0 V DC through the
-* volume pot above it" — since these stages draw no grid current, the exact
-* leak value does not move the tube's own operating point (set by its
-* cathode resistor and rail).
+* RG2B, RG3A and RG3B are not parts: E-FB draws no grid leak at V2B, V3A or
+* V3B. Each stands for the control that returns that grid to ground — the
+* Normal Volume, the Bass ch. Volume, and the Bass ch. Treble pot plus the
+* 1 MOhm (RTF) at its foot (sch_map.element_pins, layout netlist_unplaced).
+* These stages draw no grid current, so the value moves no operating point.
+* The input leaks RG1A/RG2A sit at each channel's jack-1 tip, through the
+* 68 kOhm stopper the netlist omits (sch_map series_bridge).
 .include models/12ax7.inc
 .include models/5881.inc
 
@@ -109,7 +112,7 @@ XV3B P3B G3B K3B 12AX7
 RG3B G3B 0 1meg
 RK3B K3B 0 1500
 * V3A plate -> V3B grid runs through the Treble pot network (not modelled);
-* V3B's own grid leak (RG3B, above) stands in for its DC return.
+* RG3B, above, is that pot's wiper-to-foot track plus RTF to ground.
 
 * --- V4 (7025) — long-tailed-pair phase inverter. 82k (hot) / 100k (cold)
 * 5% plates off the +410 V rail; both 1M grid leaks return to the tail
@@ -119,10 +122,10 @@ RK3B K3B 0 1500
 * Ohm from NFB to ground, with the 56 kOhm speaker feedback returning to the
 * same node (~0 V DC through the OT secondary, so it is a second path to
 * ground and carries part of the tail current). The front panel's 25 kOhm-L
-* PRESENCE pot bridges the 4700 Ohm end-to-end, its wiper going only to a
-* 0.1 uF/200 V cap — a third DC path, omitted here as pots are omitted
-* corpus-wide; including it would pull JPI from the 28.4 V below to ~27.8 V,
-* both inside the chart's own +/-20%.
+* PRESENCE control is a rheostat in series with 0.1 uF/200 V from NFB to
+* ground (both E-FB pages), so it is no DC path and is omitted. V4B's grid is
+* bypassed to NFB by another 0.1 uF/200 V and 100 pF joins the two plates;
+* both are DC-open and drawn on the sheet and board only.
 RL4A BP410 P4A 82k
 XV4A P4A G4A KPI 12AX7
 RG4A G4A JPI 1meg
