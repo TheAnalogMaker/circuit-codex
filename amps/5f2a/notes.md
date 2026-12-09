@@ -2,8 +2,8 @@
 
 The tweed Princeton is the 5F1 Champ grown up: the same one-12AX7, single-ended
 6V6 signal path, but with a tone control added and negative feedback wrapped
-around the driver stage. Five watts of the same sweet breakup, now with a treble
-knob and a firmer, more focused voice than the Champ's. Produced 1957–1961; its
+around the driver stage. Five watts of the same sweet breakup, now with a tone
+knob. Produced 1957–1961; its
 direct ancestor is the 5F2 not yet documented in this archive, and it is
 the tone-control-bearing sibling of the tweed Champ already in this archive.
 
@@ -20,27 +20,30 @@ Two input jacks (high/low, each a 68 kΩ stopper sharing a 1 MΩ leak) → **V1A
 cathode) → 0.02 µF coupling → **V2** 6V6GT (cathode-biased, 470 Ω 1 W, 220 kΩ
 grid leak) → single-ended output transformer → speaker.
 
-The tone/volume network is a single interactive treble-cut: two 1 MΩ linear
-pots with a 0.005 µF shunt cap and a 500 pF series cap. It is entirely
-capacitor-coupled, so at DC V1B's grid simply returns to ground through the
-volume pot.
+The tone/volume network is a single-knob blend, not a simple treble cut. The
+coupling capacitor feeds the top of the 1 MΩ Volume pot and, beside it, the
+wiper of the 1 MΩ Tone pot. One end of the Tone pot goes to ground through
+0.005 µF; the other reaches the Volume pot's wiper, and so V1B's grid, through
+500 pF. Turned one way, the knob lets treble skip past the Volume control into
+the next stage; turned the other, it bleeds treble to ground. Both pots are
+marked linear. The network is entirely capacitor-coupled, so at DC V1B's grid
+simply returns to ground through the Volume pot.
 
-Negative feedback: 22 kΩ from the 8 Ω speaker output into V1B's cathode. Because
+Negative feedback: 22 kΩ from the speaker output into V1B's cathode. Because
 that cathode is left unbypassed, the feedback has something to push against.
 
 Power: the 66079 transformer → 5Y3GT full-wave → first node **32 µF** (two 16 µF
 caps in parallel) at B+1 (6V6 plate) → 10 kΩ 1 W dropper → **8 µF** B+2 (6V6
 screen) → 22 kΩ dropper → **8 µF** B+3 (both preamp plates).
 
-## The Champ with a backbone
+## The Champ with a tone control
 
-Two small changes separate this circuit from the 5F1 and give the Princeton its
-character. First, V1B's cathode bypass capacitor is gone: the 5F1 bypasses that
-1.5 kΩ for maximum gain, while the 5F2-A leaves it open so a global feedback loop
-can work against it. Second, that loop — 22 kΩ from the speaker back to the bare
-cathode — trades a little raw gain for a tighter, less compressed response and a
-touch more headroom. Add the treble-cut tone control and the result is an amp
-that cleans up and articulates where the Champ simply flatters.
+Two changes separate this circuit from the 5F1 Champ in this archive. The first
+is the tone control described above. The second is at the first stage: the
+5F2-A bypasses V1A's 1.5 kΩ cathode resistor with 25 µF, which the 5F1 drawing
+leaves bare, so the input stage has a little more gain. The feedback loop is the
+same in both: 22 kΩ from the speaker back to V1B's unbypassed 1.5 kΩ cathode,
+trading some raw gain for a tighter response.
 
 At DC none of this changes the operating points: bypass caps and the whole tone
 network are invisible to a DC meter, so the 5F2-A idles exactly like a Champ.
