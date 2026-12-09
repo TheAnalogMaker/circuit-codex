@@ -40,7 +40,7 @@ V2_Y = 150.0               # the second-stage / driver row
 
 # ======================= V1 input valve — two channels ======================
 # Each channel: high + low jacks -> 68 k stoppers -> grid (1 M leak at the
-# jacks); a 220 k plate load off the most-dropped rail; the channel's whole
+# HIGH-gain jack's tip, jack side of its 68 k); a 220 k plate load off the most-dropped rail; the channel's whole
 # voicing in its coupling capacitor (1 nF Brilliant, 10 nF Normal) into a
 # 470 k-A volume control and a 470 k mixing resistor. Unlike the Marshall lead
 # heads the two halves are NOT voiced apart at the cathode — they share one
@@ -55,20 +55,23 @@ for (y, hi, lo, sHi, sLo, gref, pref, plref, cpref, cpval, vref, mref,
     gx = t["g"][0]
     s.glabel(hi, 20, y - 4, 180)
     s.wire(20, y - 4, 26, y - 4)
+    # the 1 M leak hangs from the HIGH-gain jack's tip, jack side of its 68 k,
+    # as the S/N 903 drawing draws it — not from the grid junction
+    s.junction(23, y - 4)
+    s.sym("R", gref, "1M", 23, y - 0.19, lx=2.0)
+    s.gnd(23, y + 3.62)
     hl, hr = s.series_h("R", sHi, "68k", 31, y - 4)
     s.wire(26, y - 4, hl, y - 4)
     s.wire(hr, y - 4, gx - 3.81, y - 4)
     s.wire(gx - 3.81, y - 4, gx - 3.81, y)
-    s.glabel(lo, 20, y + 6, 180)
-    s.wire(20, y + 6, 26, y + 6)
-    ll, lr = s.series_h("R", sLo, "68k", 31, y + 6)
-    s.wire(26, y + 6, ll, y + 6)
-    s.wire(lr, y + 6, gx - 3.81, y + 6)
-    s.wire(gx - 3.81, y + 6, gx - 3.81, y)
+    s.glabel(lo, 20, y + 9, 180)
+    s.wire(20, y + 9, 26, y + 9)
+    ll, lr = s.series_h("R", sLo, "68k", 31, y + 9)
+    s.wire(26, y + 9, ll, y + 9)
+    s.wire(lr, y + 9, gx - 3.81, y + 9)
+    s.wire(gx - 3.81, y + 9, gx - 3.81, y)
     s.junction(gx - 3.81, y)
     s.wire(gx - 3.81, y, gx, y)
-    s.sym("R", gref, "1M", gx - 3.81, y + 9, lx=-9.4)
-    s.gnd(gx - 3.81, y + 12.81)
     s.plate_load(plref, "220k", t["p"], "B+5")
     # plate stub -> coupler -> volume control -> mixing resistor -> mix column
     ty = y - 7.62 - 3.48
