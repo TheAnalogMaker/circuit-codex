@@ -22,7 +22,7 @@ era:
 wattage: 60
 tubes: [12AX7, 12AX7, 6CG7, 12AX7, 6CG7, 12AX7, 6L6GC, 6L6GC]
 topology:
-  rectifier: { kind: solid-state, type: "1N3194 ×4 (capacitor multiplier) + 1N3754 (bias)" }
+  rectifier: { kind: solid-state, type: "1N3194 ×4 (two stacked voltage doublers) + 1N3754 (bias)" }
   bias: fixed
   phase_inverter: cathodyne
   tone_stack: per-channel-tb   # each channel carries its own Bass + Treble + Volume network between V1 and V2; there is no shared tone stack and no middle control
@@ -30,12 +30,12 @@ lineage:
   derived_from: []   # no documented derivation from another circuit in this corpus
   influenced: []
 conventions:
-  designators: sequential   # the sheet letters R1…R61, C1…C31, D1…D5 and V1…V8, and the factory parts list is indexed by the same numbers
+  designators: sequential   # the sheet letters R1…R61 (it draws no R57), C1…C31 and D1…D5, and the factory parts list is indexed by the same numbers; the socket numbers V1…V8 are hand-added on the factory scan and typeset on the reproduction (bom.yaml)
   notation: us
 sources:
   - desc: "Silvertone, factory drawing titled \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\", with the title set along the bottom edge of the sheet. This is the revision documented here. Three notes sit beside the title block: \"1. VALUES OF CAPACITORS IN MFD. 2. ALL RESISTORS ARE ½ WATT UNLESS OTHERWISE NOTED. 3. VOLTAGES MEASURED FROM POINTS INDICATED TO CHASSIS WITH 20,000 OHM/VOLT METER.\" A TUBE LAYOUT panel across the top gives the complement by socket: V1 12AX7, V2 12AX7, V3 \"6CG7 or 6FQ7\", V4 12AX7, V5 \"6CG7 or 6FQ7\", V6 12AX7, V7 6L6GC, V8 6L6GC, with the C25 filter can and the reverb pan drawn in place. Supplies the circuit and its printed voltages, which are lettered on the nodes rather than tabulated: 480 V at the top of the supply stack, 475 V at both 6L6GC plates, 340 V at their screens, −36 V bias, and the preamp figures recorded in the operating-point table on this page. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/bargainbin/silvertone1484.pdf"
-  - desc: "Sears, \"Owner's Manual — Service Data and Repair Parts List for Silvertone Musical Instrument Amplifier Model No. 1484\", in the corrected reproduction published by the Silvertone archive. It has four pages: the cover; the Division 57 technical-manual page headed \"CHASSIS NO. 185.11040\" and boxed \"USED IN MODEL 1484\" (part no. 1484MV1, sheet code V1-D63); the operating instructions; and a redrawn schematic with the same title block. The technical-manual page is the factory parts list and the authority for every tolerance and voltage rating in the parts list on this page: all resistors 20% and ½ W unless noted; the capacitor working voltages; the multi-section can as \"5-10-20 mfd., 450 v.\"; and the named assemblies (T1 DD-50 power transformer, T2 O50 output transformer, CH1 L480 choke, CS55 spring reverberation unit, 306-2H light-operated tremolo unit, FS-2 dual foot switch, SW1 \"part of control R37\", and two 12-H8 12-inch 8 Ω speakers). The operating page describes the two channels: channel one has \"Two Inputs and three controls\"; \"CHANNEL TWO . . . contains both Reverberation and Tremolo\". The reproduction's author states that schematic errors in the original were corrected, so its schematic is a redraw. Where it and the factory scan differ, this page records the factory sheet; the one difference is C12 (see the circuit story)."
+  - desc: "Sears, \"Owner's Manual — Service Data and Repair Parts List for Silvertone Musical Instrument Amplifier Model No. 1484\", in the corrected reproduction published by the Silvertone archive. It has four pages: the cover; the Division 57 technical-manual page headed \"CHASSIS NO. 185.11040\" and boxed \"USED IN MODEL 1484\" (part no. 1484MV1, sheet code V1-D63); the operating instructions; and a redrawn schematic with the same title block. The technical-manual page is the factory parts list and the authority for every tolerance and voltage rating in the parts list on this page: all resistors 20% and ½ W unless noted; the capacitor working voltages; the multi-section can as \"5-10-20 mfd., 450 v.\"; and the named assemblies (T1 DD-50 power transformer, T2 O50 output transformer, CH1 L480 choke, CS55 spring reverberation unit, 306-2H light-operated tremolo unit, FS-2 dual foot switch, SW1 \"part of control R37\", and two 12-H8 12-inch 8 Ω speakers). The operating page describes the two channels: channel one has \"Two Inputs and three controls\"; \"CHANNEL TWO . . . contains both Reverberation and Tremolo\". The reproduction's author states that schematic errors in the original were corrected, so its schematic is a redraw. It differs from the factory scan in six places: it letters R9 220K and R56 27K and draws R57, following the parts list on all three; it letters C12 .02; it moves one junction dot off the bias line onto the 6L6GC cathodes; and it exchanges the numbers of the two output sockets. This page records the factory sheet, except for the junction dot (see the circuit story)."
     url: "https://www.silvertoneworld.net/schematics/Sears_Silvertone_1484_Twin_Twelve_REPRODUCTION_Manual.pdf"
   - desc: "Silvertone archive, model page for the 1484. The source of this page's era range and the chassis identification: the model 1484 Twin Twelve, introduced in 1963 and retired in 1967, with chassis #11040 named as the common revision. The reproduction manual above is published from that page."
     url: "https://www.silvertoneworld.net/amplifiers/1484/1484_schematic.html"
@@ -46,12 +46,14 @@ sources:
 verification:
   status: draft   # Four reasons, all stated rather than tuned away.
                   # (1) The netlist does NOT derive this amplifier from its rail.
-                  # It cannot: the supply is a stacked capacitor multiplier whose
-                  # intermediate rails the sheet never labels, and the node that
-                  # feeds every preamp plate load carries no printed figure. The
-                  # preamp plates are therefore driven at their own printed values
-                  # and only the cathodes are derived — a narrower claim than a
-                  # verified circuit makes. See netlist.cir's SCOPE block.
+                  # The supply is two stacked voltage doublers whose intermediate
+                  # nodes the sheet never labels, and the two nodes that feed V1
+                  # and the mixer (V2) carry no printed figure. The preamp plates
+                  # are therefore driven at their own printed values and only the
+                  # cathodes are derived — a narrower claim than a verified
+                  # circuit makes. V3's plate loads DO hang on the printed 340 V
+                  # node and could be derived from it; that is not done yet. See
+                  # netlist.cir's SCOPE block.
                   # (2) One gated node misses: V3A's cathode simulates 3.17 V
                   # against the printed 4 V, −20.7% on a ±20% convention.
                   # (3) The drawing prints a 55 V that belongs to no node it
