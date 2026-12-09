@@ -1,6 +1,8 @@
 # Parts list for the Silvertone chassis 185.11040, read from the factory drawing
-# and from the factory REPAIR PARTS LIST printed on the same manual's Division 57
-# technical-manual page.
+# and from the factory REPAIR PARTS LIST on the manual's Division 57
+# technical-manual page. That page was read in the Silvertone archive's
+# reproduction of the manual, which re-typesets it; no scan of the factory
+# parts page was located. "The parts list" below means that re-typeset page.
 #
 # This is one of the few entries in the corpus whose maker published a parts list
 # at all, so the tolerances and working voltages below are the FACTORY's, not this
@@ -38,7 +40,7 @@
 # drawing letters one, the row's role says so. The power transformer T1 is
 # annotation too: the schematic here draws it by its lettered leads, as the
 # Hiwatt entry does.
-notes: "Four disagreements inside the factory documentation, recorded rather than resolved; in each the schematic is what this list records, because the schematic is the surface this corpus reads circuits from. (1) R9: the SCHEMATIC letters 330K; the PARTS LIST files R9 in its 220 kΩ group (R7, R8, R9, R27). (2) R56: the schematic letters 68K; the parts list files R56 in its 27 kΩ group (R45, R46, R56). (3) R57: the parts list has a row for it, 15 megohm, and the factory schematic draws no such part anywhere; it is listed here without a designator. (4) R44: the schematic letters 820 Ω where the parts list row reads '800 ohm, 20%' under part number 18-82002 — the two overlap inside the printed 20%. The corrected reproduction of the manual follows the parts list on the first three: it letters R9 220K and R56 27K and draws R57 from V6B's plate to its cathode. C12 goes the other way: the factory schematic and the factory parts list AGREE on 0.01 µF, and it is the reproduction's redrawn schematic that letters .02. Capacitor values are open at DC and do not enter the operating-point netlist; they are listed for completeness. The output transformer's primary half-resistances (85 Ω each) are recorded here but not modelled: no netlist in this corpus simulates output-transformer primary resistance, and 85 Ω is what the drawing's own 480 V rail and 475 V plates differ by."
+notes: "Four disagreements between the factory schematic and the factory parts list, recorded rather than resolved; in each the schematic is what this list records, because the schematic is the surface this corpus reads circuits from. The parts list is read from the reproduction manual's re-typeset page, not from a scan. (1) R9: the SCHEMATIC letters 330K; the PARTS LIST files R9 in its 220 kΩ group (R7, R8, R9, R27). (2) R56: the schematic letters 68K; the parts list files R56 in its 27 kΩ group (R45, R46, R56). (3) R57: the parts list has a row for it, 15 megohm, and the factory schematic draws no such part anywhere; it is listed here without a designator. (4) R44: the schematic letters 820 Ω where the parts list row reads '800 ohm, 20%' under part number 18-82002 — the two overlap inside the printed 20%. The corrected reproduction of the manual follows the parts list on the first three: it letters R9 220K and R56 27K and draws R57 from V6B's plate to its cathode. C12 goes the other way: the factory schematic and the factory parts list AGREE on 0.01 µF, and it is the reproduction's redrawn schematic that letters .02. Capacitor values are open at DC and do not enter the operating-point netlist; they are listed for completeness. The output transformer's primary half-resistances (85 Ω each) are recorded here but not modelled: no netlist in this corpus simulates output-transformer primary resistance, and 85 Ω is what the drawing's own 480 V rail and 475 V plates differ by."
 items:
   # --- bottles -----------------------------------------------------------------
   # The socket numbers V1…V8 are not factory print. On the factory scan consulted
@@ -61,7 +63,7 @@ items:
   - { ref: "—", part: "Power transformer", value: "Sears DD-50", role: "Mains transformer, lettered T1 on the drawing; 117 V 60 Hz. The drawing prints winding RESISTANCES rather than voltages: 3.7 Ω primary, 5.75 Ω and 6.2 Ω on the two separate HT windings that feed the two stacked doublers, 3.7 Ω on the bias winding (one end on the chassis), plus a centre-tapped heater winding with the tap on the chassis (annotation: drawn here by its lettered leads)" }
   - { ref: T2, part: "Output transformer", value: "Sears O50", role: "Output transformer, centre-tapped primary; the drawing prints 85 Ω for each primary half and takes the centre tap to the 480 V rail. Secondary drives two 8 Ω speakers" }
   - { ref: CH1, part: "Choke", value: "Sears L480", role: "Supply choke, from the C26/C27 junction — three cans up the four-can stack — to the 340 V screen node. The drawing prints no inductance and no DC resistance" }
-  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven from the node both V5 plates are coupled to and returned to V4B through SW1 and R40. The drawing labels it with its Sears part number rather than a reference designator" }
+  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven from the node both V5 plates are coupled to. The drawing shows it as one coil between two terminals and takes two lines off the second: one to the chassis, one to SW1. They are read here as the unit's return and its output (see the circuit story). The drawing labels the unit with its Sears part number rather than a reference designator" }
   - { ref: OPTO1, part: "Tremolo modulator", value: "Sears 306-2H", role: "Light-operated tremolo unit — a neon lamp between the last supply node and V6B's plate, facing a photocell that shunts channel 2 to ground at the junction of R9, R15 and C9. Drawn inside a dashed outline with its Sears part number, no reference designator" }
   # --- inputs (annotation only) --------------------------------------------------
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack" }
@@ -131,7 +133,7 @@ items:
   - { ref: "—", part: "Loudspeaker", value: "12 in · 8 Ω", role: "Sears 12-H8, two used, wired across the secondary (annotation only)" }
   # --- reverb --------------------------------------------------------------------
   - { ref: R37, part: "Linear-taper potentiometer", value: "1 MΩ", role: "REVERB DEPTH — the send level: its top end is on the top of channel 2's VOLUME, its wiper is V4A's grid. SW1 is ganged to it — the parts list calls SW1 'part of control R37'" }
-  - { ref: SW1, part: "Switch", value: "SPST", role: "Reverb switch on the back of R37, between the spring unit's output and R40" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Reverb switch on the back of R37. One contact is on R40; the other is on the spring unit's second terminal, read here as the unit's output (see the circuit story)" }
   - { ref: R38, part: "Carbon comp resistor", value: "2.2 kΩ · ½ W · 20%", role: "V4A cathode bias" }
   - { ref: C17, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V4A cathode bypass" }
   - { ref: R39, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 20%", role: "V4A plate load" }
@@ -147,7 +149,7 @@ items:
   - { ref: C19, part: "Film capacitor", value: "0.02 µF · 600 V", role: "V5B plate coupler onto the same drive node" }
   - { ref: R47, part: "Carbon comp resistor", value: "1 MΩ · ½ W · 20%", role: "From the drive node — the far side of both C18 and C19 — to V5B's grid" }
   - { ref: R48, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "V5B grid to the ground bus; with R47 it puts about one sixteenth of the drive node back on V5B's grid" }
-  - { ref: "—", part: "Jack socket", value: "Sears 12B", role: "Dual foot switch jack, lettered J2 on the drawing, for the FS-2 footswitch: one contact grounds the reverb return ahead of R40, the other grounds the TREMOLO STRENGTH wiper (annotation only)" }
+  - { ref: "—", part: "Jack socket", value: "Sears 12B", role: "Dual foot switch jack, lettered J2 on the drawing, for the FS-2 footswitch: one contact is on the R40 side of SW1 and grounds it, the other grounds the TREMOLO STRENGTH wiper (annotation only)" }
   - { ref: "—", part: "Foot switch", value: "Sears FS-2", role: "Dual foot switch (annotation only)" }
   # --- tremolo ---------------------------------------------------------------------
   - { ref: C20, part: "Film capacitor", value: "0.01 µF · 600 V", role: "Tremolo phase-shift ladder, last section — into V6A's grid" }

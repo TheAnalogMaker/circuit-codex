@@ -1,6 +1,6 @@
 # Board layout — DERIVED, not read from a factory layout drawing.
 #
-# Sears published no board-layout drawing for chassis 185.11040 and none was
+# No board-layout drawing was published for chassis 185.11040 and none was
 # located: what the factory issued is the circuit drawing titled "SCHEMATIC
 # DIAGRAM OF SILVERTONE CHASSIS 185.11040", cited below and in meta.yaml. Its
 # TUBE LAYOUT panel shows where the sockets, the transformers, the filter can
@@ -67,9 +67,9 @@ heaters:
       V4: { feed: [4, 5], return: [9] }
       V5: { feed: [4], return: [5] }
 
-caption: "A derived layout: Sears published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out stage by stage and drawn on the house eyelet grid, not a record of the factory's point-to-point construction. The sockets stand in the left-to-right order of the factory drawing's TUBE LAYOUT panel; nothing else about where a part sits comes from the factory. Every value comes from the parts list, which is read from the drawing titled \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\". The power transformer has two separate high-voltage windings, a bias winding and a centre-tapped heater winding, and each lead is lettered by what it does: with no factory layout sheet this drawing asserts no wire colours. The spring reverberation unit is drawn as the two connections the chassis makes to it, and the light-operated tremolo unit as its lamp and its photocell. The dual footswitch jack is not drawn: one of its contacts grounds the reverb switch's output lead and the other grounds the wiper of Tremolo strength. The mains side — power switch, fuse, ground switch and its capacitor — is not drawn either. The heater wiring is read from the same circuit drawing: one winding, its centre tap on the chassis, the pilot lamp and every valve across it. Not a trace or a dimensioned reproduction."
+caption: "A derived layout: no board-layout drawing was published for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out stage by stage and drawn on the house eyelet grid, not a record of the factory's point-to-point construction. The sockets stand in the left-to-right order of the factory drawing's TUBE LAYOUT panel; nothing else about where a part sits comes from the factory. Every value comes from the parts list, which is read from the drawing titled \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\". The power transformer has two separate high-voltage windings, a bias winding and a centre-tapped heater winding, and each lead is lettered by what it does: with no factory layout sheet this drawing asserts no wire colours. The spring reverberation unit is drawn as two connections, its input and its output, each with a return to the chassis; the factory drawing shows it as one coil between two terminals, and reading its second terminal as the output is this site's reading (see the circuit story). The light-operated tremolo unit is drawn as its lamp and its photocell. The dual footswitch jack is not drawn: one of its contacts grounds the reverb switch's output lead and the other grounds the wiper of Tremolo strength. The mains side — power switch, fuse, ground switch and its capacitor — is not drawn either. The heater wiring is read from the same circuit drawing: one winding, its centre tap on the chassis, the pilot lamp and every valve across it. Not a trace or a dimensioned reproduction."
 source:
-  desc: "Sears factory drawing, title block \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\" — layout DERIVED from that circuit drawing; Sears published no board-layout sheet for this chassis and none was located. The drawing's TUBE LAYOUT panel gives the socket order only"
+  desc: "Silvertone factory drawing, title block \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\" — layout DERIVED from that circuit drawing; no board-layout sheet was published for this chassis and none was located. The drawing's TUBE LAYOUT panel gives the socket order only"
   url: "https://schematicheaven.net/bargainbin/silvertone1484.pdf"
 
 # Board-mounted parts. a / b are eyelet endpoints [row, col]; the body is drawn
@@ -202,7 +202,7 @@ parts:
 # to it, JTI (its input) and JTO (its output), each with its return on the bus.
 offboard:
   - { id: T1, kind: xfmr, edge: left, at: 1.95, label: "Power trans", value: "Sears DD-50" }
-  - { id: CH1, ref: CH1, kind: choke, edge: bottom, at: 17, label: Choke }
+  - { id: CH1, ref: CH1, kind: choke, edge: top, at: 32, label: Choke }
   - { id: V6, ref: V6, kind: tube, edge: bottom, at: 46, label: "V6 · 12AX7 tremolo" }
   - { id: V7, ref: V7, kind: tube, edge: bottom, at: 72, label: "V7 · 6L6GC" }
   - { id: V8, ref: V8, kind: tube, edge: bottom, at: 86, label: "V8 · 6L6GC" }
@@ -278,8 +278,8 @@ runs:
   - { from: T1.ht2a, to: [0, 0], via: [[-1.17, 1.95], [-1.17, -0.57], [-0.42, -0.57], [-0.42, -0.14]] }   # HT winding 2, to the C28/C29 junction
   - { from: T1.hct, to: [1.45, -0.42], via: [[-0.42, 1.998]] }   # heater winding centre tap to chassis
   - { from: T1.biasret, to: [1.45, -0.2], via: [[-0.2, 2.045]] }   # bias winding, chassis end
-  - { from: T1.h1, to: V6.pin4, via: [[-0.9, 2.093], [-0.9, 3.9], [44, 3.9]], style: heater }   # heater leg A
-  - { from: T1.h2, to: V6.pin9, via: [[-1.3, 2.14], [-1.3, 4.15], [47, 4.15]], style: heater }   # heater leg B
+  - { from: T1.h1, to: V6.pin4, via: [[-0.9, 2.093], [-0.9, 2.42], [43, 2.42]], style: heater }   # heater leg A
+  - { from: T1.h2, to: V6.pin9, via: [[-1.3, 2.14], [-1.3, 2.55], [42.6, 2.55]], style: heater }   # heater leg B
   # === doublers, choke, output transformer ===================================
   - { from: [0, 0], to: [0, 6], via: [[0.42, -0.14], [0.42, -0.36], [5.58, -0.36], [5.58, -0.14]] }   # C28/C29 junction
   - { from: [0, 2], to: [0, 4], via: [[2.42, -0.14], [2.42, -0.43], [3.28, -0.43], [3.28, -0.14]] }   # HT winding 2, diode end: D4's cathode to D3's anode
@@ -289,8 +289,6 @@ runs:
   - { from: [1, 6], to: [1, 8], via: [[6.3, 1.14], [7.7, 1.14]] }
   - { from: [1, 8], to: [1, 10], via: [[8.3, 1.14], [9.7, 1.14]] }
   - { from: [1, 12], to: [1, 14], via: [[12.3, 1.14], [13.7, 1.14]] }
-  - { from: [0, 14], to: CH1.in, via: [[15.2, 0.25], [15.2, 1.3], [16.806, 1.3]] }   # choke, from the C26/C27 junction
-  - { from: CH1.out, to: [0, 18], via: [[17.194, 0.3]] }   # choke, to the 340 V node
   - { from: [1, 14], to: T2.ct, via: [[14.4, 1.6], [14.4, 3.5], [95.8, 3.5], [95.8, 1.3], [97.389, 1.3]] }   # 480 V to the output transformer's centre tap
   - { from: V7.pin3, to: T2.p7, via: [[70.5, 1.95], [70.5, 3.2], [95.2, 3.2], [95.2, 1.22], [97.695, 1.22]] }   # V7 plate
   - { from: V8.pin3, to: T2.p8, via: [[84.5, 1.95], [84.5, 2.9], [94.6, 2.9], [94.6, 1.14], [98, 1.14]] }   # V8 plate
@@ -308,6 +306,8 @@ runs:
   - { from: [0, 20], to: [0, 130], via: [[20.42, -0.14], [20.42, -2.01], [129.58, -2.01], [129.58, -0.14]] }   # second supply node, to the mixer feed
   - { from: [0, 22], to: [0, 178], via: [[22.42, -0.14], [22.42, -1.935], [177.58, -1.935], [177.58, -0.14]] }   # third supply node
   - { from: [0, 22], to: OL.a, via: [[22.72, -0.14], [22.72, -0.36], [37.611, -0.36]] }   # third supply node, to the tremolo lamp
+  - { from: [0, 14], to: CH1.in, via: [[14.42, -0.14], [14.42, -0.43], [31.806, -0.43]] }   # choke, from the C26/C27 junction
+  - { from: [0, 18], to: CH1.out, via: [[18.72, -0.14], [18.72, -0.5], [32.194, -0.5]] }   # choke, to the 340 V node
   - { from: [0, 178], to: [0, 192], via: [[178.42, -0.14], [178.42, -1.935], [191.58, -1.935], [191.58, -0.14]] }   # third supply node
   - { from: [0, 192], to: [0, 246], via: [[192.42, -0.14], [192.42, -1.935], [245.58, -1.935], [245.58, -0.14]] }   # third supply node
   - { from: [0, 28], to: [0, 74], via: [[28.42, -0.14], [28.42, -2.085], [73.58, -2.085], [73.58, -0.14]] }   # -36 V bias line
@@ -456,8 +456,8 @@ runs:
   - { from: V2.pin9, to: V1.pin9, via: [[0, 4.15]], style: heater }
   - { from: V1.pin9, to: V4.pin9, via: [[0, 4.15]], style: heater }
   - { from: V4.pin9, to: V5.pin5, via: [[0, 4.15]], style: heater }
-  - { from: V5.pin4, to: PL1.a, via: [[272.2, 2.9], [282.25, 2.9], [282.25, 2.08]], style: heater }   # pilot lamp, leg A
-  - { from: V5.pin5, to: PL1.b, via: [[272.6, 3.15], [282.75, 3.15], [282.75, 2.32]], style: heater }   # pilot lamp, leg B
+  - { from: V5.pin4, to: PL1.a, via: [[273.4, 2.42], [282.25, 2.42], [282.25, 2.08]], style: heater }   # pilot lamp, leg A
+  - { from: V5.pin5, to: PL1.b, via: [[273.8, 2.55], [282.75, 2.55], [282.75, 2.32]], style: heater }   # pilot lamp, leg B
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py, and with the schematic for

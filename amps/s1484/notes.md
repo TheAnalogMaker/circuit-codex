@@ -170,14 +170,15 @@ from its plate.
 Two copies of this circuit were read: the factory scan, and a corrected
 re-typeset reproduction of the whole Sears manual published by the Silvertone
 archive, whose author states plainly that he fixed schematic errors in the
-original. The reproduction also carries the factory parts list. Where the
-documents differ, the factory schematic is what this page records, with one
-exception that is explained below.
+original. The factory parts list is read from that reproduction, which re-typesets
+it; no scan of the factory parts page was located. Where the documents differ,
+the factory schematic is what this page records, with one exception that is
+explained below.
 
-**Three resistors where the factory's own two pages disagree.** The reproduction
-follows the parts list on each of them.
+**Three resistors where the factory schematic and the parts list disagree.** The
+reproduction's schematic follows the parts list on each of them.
 
-| part | factory schematic | factory parts list | this page |
+| part | factory schematic | parts list | this page |
 |---|---|---|---|
 | R9 | 330K | 220 kΩ | 330 kΩ |
 | R56 | 68K | 27 kΩ | 68 kΩ |
@@ -189,8 +190,8 @@ schematic; the reproduction draws it from the lamp driver's plate to its
 cathode. A builder has to pick, and should know both figures exist.
 
 **One capacitor the reproduction changes.** The factory schematic letters C12,
-the coupler from the mixer into V3A's grid, as 0.01 µF, and the factory parts
-list files it in its 0.01 µF · 600 V group. The reproduction's redrawn schematic
+the coupler from the mixer into V3A's grid, as 0.01 µF, and the parts list files
+it in its 0.01 µF · 600 V group. The reproduction's redrawn schematic
 letters it .02. This page records 0.01 µF.
 
 **One resistor inside tolerance.** The schematic letters R44 as 820 Ω where the
