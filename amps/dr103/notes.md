@@ -112,7 +112,10 @@ Two smaller disagreements are recorded rather than resolved. The early-1970s
 wiring diagram gives 500 kΩ log volumes and bass, 250 kΩ lin treble and master
 and a 100 kΩ lin middle where the S/N 903 amplifier carries 470 kΩ audio-taper
 volumes, bass and master with a 220 kΩ treble and a 22 kΩ middle — in-era
-variation across a hand-built run. And the manual contradicts itself about V4:
+variation across a hand-built run. The wiring diagram's feedback parts differ
+too: 100 nF out of the presence control where the S/N 903 drawing letters
+47 nF, and 470 Ω in the feedback junction's shunt leg where it letters 270 Ω.
+This page follows the S/N 903 drawing there as well. And the manual contradicts itself about V4:
 its specification page lists "Preamp valve V4  1 x ECC81 (12AT7)(6201)" while
 the Issue-4 drawing letters "VALVES V1,V2,V3,V4 = ECC83". The specification, the
 early wiring diagram and the S/N 903 drawing all say ECC81, so ECC81 is what
@@ -124,7 +127,7 @@ This circuit is a **draft**, and it will stay one until measurements exist for
 it. Three things keep it there.
 
 There is **no valve-voltage chart**. Nothing published for the four-input DR103
-prints an operating point, so every one of the 25 nodes in the voltage table
+prints an operating point, so every one of the 26 nodes in the voltage table
 carries no chart figure and nothing is gated. One printed figure is worth
 naming: the later factory
 Issue-4 sheet annotates +160 V at the input valve's plate, on a stage that is
