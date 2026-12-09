@@ -79,8 +79,8 @@ parts:
   # --- phase inverter: matched anode loads, both leaks to the tail junction ----
   - { ref: R18, a: [0, 52], b: [0, 53] }   # 100 kΩ anode load, side A
   - { ref: R19, a: [0, 54], b: [0, 55] }   # 100 kΩ anode load, side B
-  - { ref: R8,  a: [0, 57], b: [1, 57] }   # 1 MΩ grid leak, side A → tail junction
-  - { ref: R17, a: [0, 58], b: [1, 58] }   # 1 MΩ grid leak, side B → tail junction
+  - { ref: R17, a: [0, 57], b: [1, 57] }   # 1 MΩ grid leak, side B → tail junction
+  - { ref: R8,  a: [0, 58], b: [1, 58] }   # 1 MΩ grid leak, side A → tail junction
   - { ref: R16, a: [0, 59], b: [1, 59] }   # 1.2 kΩ shared cathode resistor
   - { ref: R15, a: [0, 60], b: [1, 60] }   # 47 kΩ tail, junction → ground
   # --- the three channels into the inverter's two grids ------------------------
@@ -200,15 +200,15 @@ runs:
   # === phase inverter: anodes, grids, the shared cathode and the tail ==========
   - { from: C6.a, to: R18.b, via: [[10, -2.12], [52, -2.12], [52, -1.353]] }
   - { from: C9.a, to: R19.b, via: [[14, -2.46], [56, -2.46], [56, -0.35]] }
-  - { from: R18.b, to: V2.pin6, via: [[53.4, 1.55], [56.2, 1.62]] }
-  - { from: R19.b, to: V2.pin1, via: [[54.15, 0.6], [54.15, 2.45], [55, 2.42]] }
-  - { from: R8.a, to: V2.pin7, via: [[57.4, 0.55], [57.4, 1.75]] }
-  - { from: R17.a, to: V2.pin2, via: [[58.5, 0.5], [53.6, 0.5], [53.6, 2.07]] }
+  - { from: R18.b, to: V2.pin1, via: [[53.15, 0.6], [53.15, 2.45], [55, 2.42]] }
+  - { from: R19.b, to: V2.pin6, via: [[55.4, 1.55], [56.2, 1.62]] }
+  - { from: R17.a, to: V2.pin7, via: [[57.4, 0.55], [57.4, 1.75]] }
+  - { from: R8.a, to: V2.pin2, via: [[58.5, 0.5], [53.6, 0.5], [53.6, 2.07]] }
   - { from: V2.pin8, to: R16.a, via: [[57.3, 1.681], [58.9, 0.62]] }
   - { from: V2.pin3, to: R16.a, via: [[54.6, 1.6], [54.6, 0.2], [58.5, 0.2]] }
   - { from: R16.b, to: R15.a, via: [[59.4, 1.18], [60, 0.62]] }
-  - { from: R8.b, to: R15.a, via: [[57, 1.32], [59.35, 1.32], [59.55, 0.35]] }
-  - { from: R17.b, to: R15.a, via: [[58, 1.5], [61, 1.536], [61, 0.45]] }
+  - { from: R17.b, to: R15.a, via: [[57, 1.32], [59.35, 1.32], [59.55, 0.35]] }
+  - { from: R8.b, to: R15.a, via: [[58, 1.5], [61, 1.536], [61, 0.45]] }
   - { from: R15.b, to: [1.45, 60] }
 
   # === Cut — 0.0047 µF in series with 250 kΩ, bridged across the anodes ========
@@ -219,10 +219,10 @@ runs:
 
   # === the three channels into the inverter's two grids ========================
   - { from: VR4.lug2, to: C7.a, via: [[61, -0.52], [61.6, -0.52]] }
-  - { from: C7.b, to: V2.pin2, via: [[63.6, 1.12], [62.6, 1.12], [62.6, 2.62], [54.6, 2.62]] }
+  - { from: C7.b, to: V2.pin7, via: [[63.6, 1.12], [60.6, 1.12], [60.6, 1.9], [57.4, 1.9]] }
   - { from: VR4.lug1, to: [1.45, 61.4], via: [[61.716, -0.706]] }
   - { from: R7.a, to: C5.a, via: [[68.6, -0.45], [65.4, -0.45]] }
-  - { from: C5.b, to: V2.pin7, via: [[66.6, 0.94], [60.3, 0.94], [60.3, 1.9], [57.4, 1.9]] }
+  - { from: C5.b, to: V2.pin2, via: [[66.6, 0.94], [62.6, 0.94], [62.6, 2.62], [54.6, 2.62]] }
   - { from: R7.a, to: R9.a, via: [[69.4, -0.6], [71.6, -0.6]] }
   - { from: R7.b, to: VR1.lug2, via: [[70.4, -0.35]] }
   - { from: R9.b, to: VR2.lug2, via: [[73.4, -0.35]] }

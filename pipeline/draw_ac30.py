@@ -152,8 +152,11 @@ s.text("Both channels sum here, ahead of ONE inverter grid", 150, 96, 1.15)
 s.text("Phase inverter — long-tailed pair; Brilliant + Normal enter one grid, "
        "Vibrato/Tremolo the other", 189, 30, 1.6)
 GC = 189.0                                       # shared grid / grid-leak column
-v2a = s.triode("V2A", "ECC83", 200, 60)
-v2b = s.triode("V2B", "ECC83", 200, 120)
+# OS/065 letters its own pins: the Brilliant/Normal mix (C5) enters grid "2",
+# R18 and C6 hang off anode "1", cathode "3"; the Vibrato/Tremolo side is 7/6/8
+# — so V2A is datasheet unit 2 and V2B unit 1, the same as V1.
+v2a = s.triode("V2A", "ECC83", 200, 60, unit=2)
+v2b = s.triode("V2B", "ECC83", 200, 120, unit=1)
 s.wire(185.81, 60, GC, 60)
 s.junction(GC, 60)
 s.wire(GC, 60, v2a["g"][0], 60)
