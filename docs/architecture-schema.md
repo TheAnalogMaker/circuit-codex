@@ -5,7 +5,7 @@ the corpus's circuits fall into. Not a circuit, not a layout: the arrangement th
 determines how a chassis is organised, and how a reader should decompose any
 amplifier belonging to it.
 
-There are seven, and four of them cover 37 of the 41 documented circuits.
+There are seven, and four of them cover 38 of the 42 documented circuits.
 
 ## Why this exists as data rather than prose
 

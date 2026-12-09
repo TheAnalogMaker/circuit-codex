@@ -14,7 +14,8 @@
 # jacks, the speaker, the pilot lamp — carry ref "—" (annotation only), the same
 # convention the GA-40 and the tweed entries use.
 #
-# Crop boxes for every value are in notes.md ("Where each fact was read").
+# Crop boxes for every value are in docs/sources/ga8-source-note.md
+# ("Where each fact on B was read").
 notes: "Capacitor values are open at DC and do not enter the operating-point netlist; they are listed for completeness, and the ones whose BOTH leads land on a named DC node are modelled anyway so their placement is fixed in the data. The drawing prints no wattages, no working voltages and no tolerances anywhere, so none is stated here: a resistor is listed by its resistance alone and a capacitor by its capacitance alone. The drawing letters the tubes \"6V6\" and \"5Y3\" beside the circuit and \"6V6GT\" and \"5Y3GT\" in its tube-location strip; the strip's fuller names are used."
 items:
   # --- bottles ---
@@ -63,4 +64,4 @@ items:
   - { ref: "—", part: "Film capacitor", value: "0.022 µF", role: "Mains-side capacitor from one line leg to chassis (annotation only). Do not build this: it predates grounded three-wire practice" }
   - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, in one line leg (annotation only)" }
   - { ref: "—", part: "Fuse", value: "not printed", role: "Mains fuse, in the other line leg; the drawing prints no rating (annotation only)" }
-  - { ref: "—", part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp across the heater winding, one terminal on the grounded end (annotation only)" }
+  - { ref: "—", part: "Pilot lamp", value: "not printed", role: "Pilot lamp across the heater winding, one terminal on the grounded end; the drawing prints no lamp type and no winding voltage (annotation only)" }

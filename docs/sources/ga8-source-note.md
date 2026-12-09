@@ -84,6 +84,43 @@ The other reading is falsified by the circuit: unjoined, the first 6V6 has a
 220 kΩ grid resistor and no signal, and the second 6V6's grid has no DC path to
 ground. A draws the same node with dots, which agrees but is not the basis.
 
+## Where each fact on B was read
+
+Positions are crop boxes (left, top, right, bottom) on a 400 pixels-per-inch
+render of drawing B, 4673 × 3306 pixels.
+
+| Fact | Crop box |
+|---|---|
+| Inputs, both 82 kΩ, the 1 MΩ, first triode, 1.5 kΩ and 20 µF, "160v", "1.2v" | 340, 1020, 1290, 1600 |
+| Jack contacts and the joint ahead of the second 82 kΩ | 400, 1150, 780, 1560 |
+| First 100 kΩ, 0.022 µF, "1M AUD.", "1M LIN.", ".0047", "500 µµF" | 1060, 1020, 1930, 1870 |
+| Second triode, 1.5 kΩ with no bypass, second 100 kΩ, 0.022 µF, "160v", "1.2v" | 1900, 1020, 2700, 1600 |
+| 220 kΩ, 470 Ω, 200 Ω and 20 µF, and the undotted crossing | 2850, 1050, 3450, 1750 |
+| Both 6V6, "320v", "16v", "GA-9-O", plate and screen leads | 3330, 1060, 3900, 1880 |
+| 22 kΩ, "240v", "250v", preamp-rail 10 µF | 1060, 1740, 3400, 2040 |
+| 10 kΩ, 500 Ω, 10/10/20 µF, "350v", 5Y3, transformer windings, "HTRS.", lamp, mains side | 3280, 1760, 4330, 2780 |
+| "GA-8", the voltage note and the tube strip | 680, 2100, 3300, 2750 |
+
+
+### The contested digit: 1.2 v, not 1.5 v
+
+A prints 1.5 at the first 12AX7 cathode, so the digit after the point on B was
+compared with certain glyphs in the same small hand on the same sheet.
+
+| Glyph | Crop box |
+|---|---|
+| "1.2v" at the first 12AX7 cathode (contested) | 950, 1253, 1070, 1327 |
+| "1.2v" at the second 12AX7 cathode (contested) | 2230, 1247, 2350, 1320 |
+| certain "2": "240v" | 1817, 1800, 1957, 1873 |
+| certain "2" and certain "5": "250v" | 3207, 1800, 3347, 1873 |
+| certain "2": "320v" | 3513, 1073, 3653, 1147 |
+| certain "5": "350v" | 3853, 1803, 3993, 1877 |
+
+Both cathode figures end in the sheet's "2": a curved top, a diagonal and a flat
+foot, as in "240v". The sheet's "5" has a flat top bar over an upright stem and
+a bowl, as in "350v". The second cathode's digit is the cleaner of the two; the
+first is heavier but shows the same foot. B reads 1.2 at both.
+
 ## Open
 
 - **Dates.** Both A and B are undated. The entry's 1954–1961 bracket is

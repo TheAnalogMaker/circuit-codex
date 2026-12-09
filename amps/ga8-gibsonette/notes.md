@@ -138,23 +138,3 @@ drawn or checked.
 The drawing shows a two-wire mains lead with a fuse in one leg, the on/off
 switch in the other, and a 0.022 µF capacitor from one leg to chassis. Do not
 build that. It predates grounded three-wire practice.
-
-## Where each fact was read
-
-Positions are crop boxes (left, top, right, bottom) on a 400 pixels-per-inch
-render of the cited drawing, 4673 × 3306 pixels.
-
-| Fact | Crop box |
-|---|---|
-| Inputs, both 82 kΩ, the 1 MΩ, first triode, 1.5 kΩ and 20 µF, "160v", "1.2v" | 340, 1020, 1290, 1600 |
-| Jack contacts and the joint ahead of the second 82 kΩ | 400, 1150, 780, 1560 |
-| First 100 kΩ, 0.022 µF, "1M AUD.", "1M LIN.", ".0047", "500 µµF" | 1060, 1020, 1930, 1870 |
-| Second triode, 1.5 kΩ with no bypass, second 100 kΩ, 0.022 µF, "160v", "1.2v" | 1900, 1020, 2700, 1600 |
-| 220 kΩ, 470 Ω, 200 Ω and 20 µF, and the undotted crossing | 2850, 1050, 3450, 1750 |
-| Both 6V6, "320v", "16v", "GA-9-O", plate and screen leads | 3330, 1060, 3900, 1880 |
-| 22 kΩ, "240v", "250v", preamp-rail 10 µF | 1060, 1740, 3400, 2040 |
-| 10 kΩ, 500 Ω, 10/10/20 µF, "350v", 5Y3, transformer windings, "HTRS.", lamp, mains side | 3280, 1760, 4330, 2780 |
-| "GA-8", the voltage note and the tube strip | 680, 2100, 3300, 2750 |
-
-No digit on the drawing needed a second glyph to settle it. The "4" of "240v"
-and the "5" of "250v" sit in the same crop and are plainly different shapes.

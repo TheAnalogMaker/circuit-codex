@@ -13,6 +13,11 @@
 #   +1.2 v  second 12AX7 cathode                      (1900,1020,2700,1600)
 #   +16 v   the shared 6V6 cathode                    (3330,1060,3900,1500)
 #
+# The two cathode figures were checked glyph against glyph, because the earlier
+# Gibsonette sheet prints 1.5 there: both end in this sheet's "2" (as in "240v",
+# 1817,1800,1957,1873), not its "5" (as in "350v", 3853,1803,3993,1877). Crops
+# of the two figures: 950,1253,1070,1327 and 2230,1247,2350,1320.
+#
 # ONE RAIL IS DRIVEN, not derived: +350 V, the reservoir. The rectifier is not
 # modelled (netlist.cir ASSUMPTIONS). A driven node proves nothing, so it is not
 # listed below; every other printed figure is, and every one is DERIVED through
