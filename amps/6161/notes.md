@@ -42,7 +42,11 @@ allowed the higher 410 V supply ceiling.
 panel-marked **Treble** and **Bass**: the Treble jack couples in through
 0.005 µF, the Bass jack through a 100 kΩ series resistor, and both land on the
 same grid behind a 470 kΩ leak. There are no channel tone controls — the jack
-you choose *is* the voicing. Each half runs a 270 kΩ plate load off its own
+you choose *is* the voicing. The Bass jack is a switching jack: with nothing
+plugged into it, its contact grounds the tip, so a guitar in the Treble jack
+works into 0.005 µF followed by the 100 kΩ to ground in parallel with the
+470 kΩ leak. That rolls off everything below about 390 Hz. Plug into Bass
+instead and the 100 kΩ becomes a series resistor ahead of the grid. Each half runs a 270 kΩ plate load off its own
 supply node, dropped from the main rail through 100 kΩ and decoupled by
 0.05 µF. Channel 1's 2.2 kΩ cathode resistor is left **unbypassed**; channel 2's
 1.5 kΩ carries a 35 µF can — and, as below, the tremolo tube. The two halves

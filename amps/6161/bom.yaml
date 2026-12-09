@@ -28,9 +28,9 @@ items:
   - { ref: T2, part: "Output transformer", value: "Valco 340-6", role: "Output transformer, centre-tapped primary; the centre tap is the reservoir node" }
   # --- inputs, both channels ---
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, panel-marked Treble" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, panel-marked Bass" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, panel-marked Bass. A switching jack: with no plug in it, its contact grounds the tip, so the 100 kΩ mixing resistor then loads the channel's grid node to ground" }
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, panel-marked Treble" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, panel-marked Bass" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, panel-marked Bass. A switching jack, drawn the same as channel 1's: with no plug in it, its tip is grounded" }
   - { ref: CIN1, part: "Coupling capacitor", value: "0.005 µF", role: "Channel 1 Treble-jack input coupler — mounts at the jacks" }
   - { ref: CIN2, part: "Coupling capacitor", value: "0.005 µF", role: "Channel 2 Treble-jack input coupler — mounts at the jacks" }
   - { ref: RMX1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Channel 1 Bass-jack mixing resistor — mounts at the jacks" }
