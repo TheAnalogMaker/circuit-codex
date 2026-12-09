@@ -21,8 +21,8 @@
 // The solver was cross-checked against independent ngspice AC sweeps of the
 // same element lists (10 Hz–100 kHz, 40 points/decade): the joined reference
 // form, the ladder networks in both mid-leg forms (5F6/5F6-A three-knob,
-// AA964/AB763 fixed-leg), and the 5F4's split network, each agree to within
-// 5 × 10⁻⁵ dB worst-case.
+// AA964/AB763 fixed-leg), the 5F4's split network and the B-15N's James board,
+// each agree to within 5 × 10⁻⁵ dB worst-case.
 
 export const GND = -1; // reference node
 export const SRC = -2; // the ideal 1 V source behind the driving stage
@@ -135,6 +135,12 @@ export function solveAt(elements, n, out, f) {
 //     branches recombined at the output. It shares no slope resistor and no
 //     cap ladder with the stacks above.
 //
+//   'james' — the B-15N's printed bass/treble board (jamesElements below): a
+//     bass pot with a capacitor across each half of its track, a treble pot
+//     between a small series capacitor and a capacitor to ground, and a
+//     resistor joining the bass wiper to the treble wiper, which is the
+//     output. No slope resistor, no mid leg.
+//
 // (1) The 'joined' three-knob stack. Node numbering, following the signal:
 //
 //        IN   0   stack input (cathode-follower cathode, or a plate)
@@ -174,7 +180,45 @@ export function solveAt(elements, n, out, f) {
 export function stackElements(p, pos) {
   if (p.wiring === 'ladder') return ladderStackElements(p, pos);
   if (p.wiring === 'split') return splitStackElements(p, pos);
+  if (p.wiring === 'james') return jamesElements(p, pos);
   return joinedStackElements(p, pos);
+}
+
+// The 'james' network — the B-15N's printed tone board as its drawing wires
+// it, fed from a plate through its own coupling capacitor:
+//
+//    P    0   the driving plate, behind its output resistance
+//    IN   1   board input: coupler · bass series resistor · treble cap
+//    BT   2   bass series resistor's far end · bass-pot top lug · top cap
+//    OUT  3   treble-pot WIPER · the link resistor · the load
+//    BW   4   bass-pot WIPER · top cap · foot cap · the link resistor
+//    BF   5   bass-pot bottom lug · foot cap · foot resistor to ground
+//    TT   6   treble-cap output · treble-pot top lug
+//    TF   7   treble-pot bottom lug · capacitor to ground
+//
+// The top cap bridges the bass track above the wiper and the foot cap bridges
+// it below. Bass 10 puts the wiper on the top lug (the series resistor's end),
+// treble 10 on the treble capacitor's end — the "more of this" end of each.
+function jamesElements(p, pos) {
+  const t = clamp01(pos.treble);
+  const b = clamp01(pos.bass);
+  const els = [
+    R(SRC, 0, p.rSource),
+    C(0, 1, p.coupler),
+    R(1, 2, p.bassSeries),
+    R(2, 4, p.bassPot * (1 - b)),
+    C(2, 4, p.bassTopCap),
+    R(4, 5, p.bassPot * b),
+    C(4, 5, p.bassFootCap),
+    R(5, GND, p.bassFoot),
+    R(4, 3, p.link),
+    C(1, 6, p.trebleCap),
+    R(6, 3, p.treblePot * (1 - t)),
+    R(3, 7, p.treblePot * t),
+    C(7, GND, p.trebleFootCap),
+  ];
+  if (p.rLoad) els.push(R(3, GND, p.rLoad));
+  return els;
 }
 
 // The 'split' network — the tweed 5F4's tone circuit as its C-EG sheet draws
@@ -319,6 +363,10 @@ function clamp01(x) {
 export function networkFor(preset, pos) {
   if (preset.kind === 'single-knob') {
     return { els: trebleCutElements(preset.parts, pos), n: 2, out: 0 };
+  }
+  // The James board has eight nodes, the driving plate included.
+  if (preset.parts.wiring === 'james') {
+    return { els: stackElements(preset.parts, pos), n: 8, out: 3 };
   }
   // The ladder wiring's mid wiper — and the split network's second treble
   // node — are a seventh node beyond the joined form's six.

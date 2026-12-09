@@ -6,7 +6,7 @@ import {
 } from '../../../lib/corpus.js';
 import {
   PLOT, plotX, plotY, curvePath, gridFrequencies, dbGridLines, hzLabel,
-  sweepFrequencies, summarise, midPositions, maxPositions, labelPlacement,
+  sweepFrequencies, summarise, midPositions, maxPositions, labelPlacement, responseDb,
 } from '../../../lib/tonestack.js';
 
 // Every stack the corpus documents completely enough to plot — component values
@@ -117,6 +117,25 @@ const middleRangeText = middleRange.length === 1 ? ohms(middleRange[0])
 const middleLosses = threeKnob.map((p) => -summarise(p, midPositions()).minDb);
 const middleLossRange = `${Math.round(Math.min(...middleLosses))} to ${Math.round(Math.max(...middleLosses))}`;
 
+// The B-15N's board, described in its own section with figures from the same
+// solver: the shallow dip at five and five, and how far each knob moves its own
+// end of the range against how little it moves the other end.
+const board = presets.find((p) => p.kind === 'james');
+const boardFigures = board && (() => {
+  const at = (t, b, f) => responseDb(board, { treble: t / 10, bass: b / 10 }, f);
+  const s = summarise(board, { treble: 0.5, bass: 0.5 });
+  const small = (db) => (Math.abs(db) < 0.1 ? 'less than 0.1 dB' : `${Math.abs(db).toFixed(1)} dB`);
+  return {
+    dip: (s.at1k - s.minDb).toFixed(1),
+    dipHz: Math.round(s.minHz / 10) * 10,
+    at1k: Math.abs(s.at1k).toFixed(0),
+    bassSwing: Math.round(at(5, 10, 50) - at(5, 0, 50)),
+    bassOther: small(at(5, 10, 5000) - at(5, 0, 5000)),
+    trebleSwing: Math.round(at(10, 5, 5000) - at(0, 5, 5000)),
+    trebleOther: small(at(10, 5, 100) - at(0, 5, 100)),
+  };
+})();
+
 const clientPresets = presets.map((p) => ({
   id: p.id, kind: p.kind, label: p.label, style: p.style, blurb: p.blurb,
   controls: p.controls, parts: p.parts,
@@ -134,7 +153,7 @@ const openReadout = `${opening.label} · treble 5.0 · middle 5.0 · bass 5.0 �
   + ` 100 Hz ${fmtDb(openSummary.at100)} dB · 1 kHz ${fmtDb(openSummary.at1k)} dB`
   + ` · 5 kHz ${fmtDb(openSummary.at5k)} dB.`;
 
-const description = 'An interactive frequency-response lab for the passive tone stacks of the tube-amp era — the three-knob FMV network, the two-knob treble/bass stack, the tweed Super\'s split tone circuit, and the one-knob treble cut — plotted live from the analytic transfer function, with presets built from the real component values of the circuits in the archive whose stacks it solves.';
+const description = 'An interactive frequency-response lab for the passive tone stacks of the tube-amp era — the three-knob FMV network, the two-knob treble/bass stack, the tweed Super\'s split tone circuit, the B-15N\'s bass/treble board, and the one-knob treble cut — plotted live from the analytic transfer function, with presets built from the real component values of the circuits in the archive whose stacks it solves.';
 ---
 <Base title="Tone-stack lab: plot what the knobs do — Circuit Codex"
       description={description}>
@@ -413,7 +432,9 @@ const description = 'An interactive frequency-response lab for the passive tone 
           from the driving tube's published small-signal data and the circuit's own parts
           list — for a 12AX7 that is about 625 Ω from a follower and 38 kΩ from a plate.
           The difference matters: a stack fed from a plate is loaded by its own source in
-          a way a follower-fed stack is not.</li>
+          a way a follower-fed stack is not. Where a drawing leaves the stage's cathode
+          resistor without a bypass capacitor, the plate resistance is first raised by
+          (µ + 1) times that resistor, as the parts tables below say.</li>
         <li><strong>The output is loaded by one resistor</strong> — the grid leak or
           volume pot the stack actually drives, again read from the parts list. The
           following stage's input capacitance, and the Miller capacitance of the tube
@@ -435,13 +456,17 @@ const description = 'An interactive frequency-response lab for the passive tone 
       <p class="cite">The solver behind the page was checked against independent
         ngspice AC sweeps of the same element lists — the joined reference form, the
         ladder network in both its mid-leg forms (the three-knob 5F6 and 5F6-A, the
-        fixed-leg AA964 and AB763), and the 5F4's split network, using the same
-        simulator the archive uses to verify every operating point — and agrees with
-        each to within 5 × 10⁻⁵ dB across the sweep. That proves the arithmetic, not the
+        fixed-leg AA964 and AB763), the 5F4's split network and the B-15N's board, using
+        the same simulator the archive uses to verify every operating point — and agrees
+        with each to within 5 × 10⁻⁵ dB across the sweep. That proves the arithmetic, not the
         wiring — ngspice is handed the same element list. The wiring is checked separately:
         on the Bassman's values, with an ideal source and no load, the ladder reproduces
         Yeh and Smith's closed-form transfer function to within a thousandth of a decibel
-        at every setting tested, while the joined form misses it by up to 8.5 dB. For what
+        at every setting tested, while the joined form misses it by up to 8.5 dB. The
+        B-15N's board is held the same two ways: against a simulator deck written out
+        from its drawing node by node, and against the two limits that can be worked by
+        hand — at very low frequency the output is the bass wiper's tap on a chain of
+        three resistances, and at very high frequency every capacitor is a short. For what
         a decibel is, see
         <a href="/reference/guides/units-conventions/">units and notation</a>.</p>
     </div>
@@ -511,7 +536,9 @@ const description = 'An interactive frequency-response lab for the passive tone 
         </table></div>
         <p class="pcard-foot">
           Driven from {p.drive.kind === 'cathode-follower' ? 'a cathode follower' : 'a plate'},
-          entered at {ohms(p.drive.ohms)};
+          entered at {ohms(p.drive.ohms)}{p.drive.cathodeRef
+            ? ` — the stage's cathode resistor (${p.drive.cathodeRef}) is unbypassed, which raises it from ${ohms(p.drive.ohmsBypassed)}`
+            : ''};
           {p.loadRef ? ` loaded by ${ohms(p.loadOhms)} (${p.loadRef}).` : ' solved unloaded — the output drives the next grid directly.'}
           {p.midLeg === 'ground' && ' The mid leg runs straight to ground.'}
           {p.midLeg === 'fixed' && ' The mid leg is a fixed resistor rather than a control.'}
@@ -522,6 +549,32 @@ const description = 'An interactive frequency-response lab for the passive tone 
       </div>
     ))}
   </section>
+
+  {board && boardFigures && (
+  <section aria-labelledby="board-h">
+    <h2 id="board-h">A different two-knob network: the {board.label} board</h2>
+    <div class="era">
+      <p>The {board.label} preset is not a stack in the sense above. It has no slope
+        resistor, no capacitor ladder and no middle leg. Bass and treble take separate
+        paths from the board's input. The bass path runs through 220 kΩ into a 1 MΩ pot
+        with a capacitor across each half of its track — 0.001 µF above the wiper,
+        0.01 µF below it — so moving the wiper changes which capacitor the low end has
+        to get past. The treble path is a 470 pF capacitor into a second 1 MΩ pot whose
+        foot goes to ground through 0.0047 µF. A 120 kΩ resistor joins the two wipers,
+        and the treble wiper is the output.</p>
+      <p>The knobs behave more like two separate controls than the stacks' knobs do.
+        With both at five there is only a shallow dip, about {boardFigures.dip} dB below
+        the 1 kHz level near {boardFigures.dipHz} Hz, rather than a scoop. Bass then moves
+        the 50 Hz level through about {boardFigures.bassSwing} dB from 0 to 10 while
+        5 kHz moves by {boardFigures.bassOther}; Treble moves 5 kHz through about
+        {' '}{boardFigures.trebleSwing} dB while 100 Hz moves by {boardFigures.trebleOther}.</p>
+      <p>The whole curve sits low, about {boardFigures.at1k} dB down at 1 kHz with both
+        knobs at five. Part of that is the stage driving the board: its cathode resistor
+        has no bypass capacitor, so the plate looks like {ohms(board.drive.ohms)} rather
+        than the {ohms(board.drive.ohmsBypassed)} it would with one.</p>
+    </div>
+  </section>
+  )}
 
   <section aria-labelledby="one-h">
     <h2 id="one-h">The one-knob tweed tone control</h2>

@@ -108,6 +108,20 @@ bleeding treble from the signal node to ground.
     different network — it is exactly what separates the 5F2-A from the 5D3,
     5E3 and 5G9, whose tone pots divide between a treble path and a cut path.
 
+'james' — the B-15N's printed bass/treble board (kind 'james'), fed from a
+plate through its own coupler. Bass and treble are separate paths joined by a
+link resistor between the two wipers:
+
+    PLATE                   coupler's far end (not ground, not a board node)
+    IN   board input        coupler · bass series resistor · treble cap
+    BT   bass top           bass series resistor · bass-pot end lug · top cap
+    BW   bass wiper         bass-pot WIPER · top cap · foot cap · link
+    BF   bass foot          bass-pot other end lug · foot cap · foot resistor
+                            (whose far end is ground)
+    TT   treble top         treble cap · treble-pot end lug
+    TF   treble foot        treble-pot other end lug · capacitor to ground
+    OUT  board output       treble-pot WIPER · link
+
 Coverage accounting
 -------------------
 A gate that walks only what it is handed reports zero problems for every
@@ -188,12 +202,6 @@ UNCHECKED_NETWORKS = {
             "A model for either would have to be written first.",
     "ac30": "The Cut control is the AC15's differential top cut (250 kOhm, 0.0047 uF "
             "across the phase-inverter outputs). No lab model.",
-    "b15n:channel 1": "A James tone board: 220 kOhm into the Bass pot with 0.001 uF top-"
-                      "to-wiper and 0.01 uF bottom-to-wiper and a 22 kOhm foot, 470 pF "
-                      "into the Treble pot with a 0.0047 uF foot, and a 120 kOhm link "
-                      "joining the two wipers as the board output. No lab model.",
-    "b15n:channel 2": "The B-15N draws its James board twice; this is the second copy "
-                      "(P.E.C. 250762-1), part for part the first.",
     "s1484": "No schematic.kicad_sch in the corpus, so there is no drawing for this gate "
              "to read. Its two channels' bass network plus treble-cut rheostat are "
              "recorded in bom.yaml and netlist.cir only.",
@@ -571,6 +579,80 @@ def check_split(amp: str, spec: dict, path=None) -> list:
     return problems
 
 
+def _two(nets, ref):
+    return [nets.pin(ref, "1"), nets.pin(ref, "2")]
+
+
+def check_james(amp: str, spec: dict, path=None) -> list:
+    """The B-15N's printed board: coupler into the board, a bass pot bridged by
+    a capacitor across each half of its track, a treble pot between a series
+    capacitor and a capacitor to ground, and a link from the bass wiper to the
+    treble wiper, which is the output."""
+    path = _sheet(amp, path)
+    if not path.exists():
+        return [f"{amp}: no schematic.kicad_sch"]
+    nets = Nets(path)
+    r = spec["refs"]
+    problems = []
+    try:
+        gnd = nets.at(*nets.labels["GND"][0])
+
+        # IN is the one net the coupler, the bass series resistor and the treble
+        # cap all share.
+        node_in, bt, tt = _pairing(nets, r["bassSeries"], r["trebleCap"], amp)
+        cp = _two(nets, r["coupler"])
+        if node_in not in cp:
+            raise Fail(f"{amp}: coupler {r['coupler']} does not feed the board input")
+        plate = next(x for x in cp if x != node_in)
+        if plate == gnd:
+            raise Fail(f"{amp}: coupler {r['coupler']} is grounded on its far side")
+        if len(nets.nets().get(plate, ())) < 2:
+            raise Fail(f"{amp}: coupler {r['coupler']} reaches nothing on its far side")
+
+        # Bass pot: one end lug on the series resistor's far end, the other on
+        # the foot; the foot resistor runs from there to ground.
+        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
+        if bt not in bends:
+            raise Fail(f"{amp}: bass pot {r['bassPot']} is not fed from the series "
+                       f"resistor {r['bassSeries']}")
+        bf = next(x for x in bends if x != bt)
+        if set(_two(nets, r["bassFoot"])) != {bf, gnd}:
+            raise Fail(f"{amp}: foot resistor {r['bassFoot']} does not run from "
+                       f"{r['bassPot']}'s bottom lug to ground")
+        bw = nets.pin(r["bassPot"], POT_WIPER)
+        if set(_two(nets, r["bassTopCap"])) != {bt, bw}:
+            raise Fail(f"{amp}: capacitor {r['bassTopCap']} does not bridge "
+                       f"{r['bassPot']}'s top lug and wiper")
+        if set(_two(nets, r["bassFootCap"])) != {bf, bw}:
+            raise Fail(f"{amp}: capacitor {r['bassFootCap']} does not bridge "
+                       f"{r['bassPot']}'s bottom lug and wiper")
+
+        # Treble pot: top lug on the treble cap, bottom lug on a capacitor to
+        # ground, wiper = the board output.
+        tf_cap = _two(nets, r["trebleFootCap"])
+        if gnd not in tf_cap:
+            raise Fail(f"{amp}: treble foot capacitor {r['trebleFootCap']} does not reach ground")
+        tf = next(x for x in tf_cap if x != gnd)
+        out = nets.pin(r["treblePot"], POT_WIPER)
+        _pot(nets, r["treblePot"], (tt, tf), out, amp)
+
+        # The link joins the two wipers.
+        if set(_two(nets, r["link"])) != {bw, out}:
+            raise Fail(f"{amp}: link {r['link']} does not run from {r['bassPot']}'s wiper "
+                       f"to {r['treblePot']}'s wiper")
+
+        distinct = [plate, node_in, bt, bw, bf, tt, tf, out]
+        if gnd in distinct:
+            raise Fail(f"{amp}: a tone-board node is grounded")
+        if len(set(distinct)) != len(distinct):
+            raise Fail(f"{amp}: two tone-board nodes are shorted together")
+    except Fail as exc:
+        problems.append(str(exc))
+    except KeyError as exc:
+        problems.append(f"{amp}: reference {exc} is not in the drawing")
+    return problems
+
+
 def check_treble_cut(amp: str, spec: dict, path=None) -> list:
     """The single-knob tweed cut: a capacitor and a rheostat in series from the
     signal node to ground. Either element may sit nearer the signal — a
@@ -621,6 +703,8 @@ def check(amp: str, spec: dict, path=None) -> list:
         return check_treble_cut(amp, spec, path)
     if spec["kind"] == "split":
         return check_split(amp, spec, path)
+    if spec["kind"] == "james":
+        return check_james(amp, spec, path)
     if spec.get("wiring") == "ladder":
         return check_ladder(amp, spec, path)
     if spec.get("wiring") == "tapped-ladder":
@@ -701,7 +785,7 @@ def check(amp: str, spec: dict, path=None) -> list:
     return problems
 
 
-WALKED_KINDS = ("fmv", "tb", "split", "single-knob")
+WALKED_KINDS = ("fmv", "tb", "split", "single-knob", "james")
 
 
 def _corpus_tone_networks() -> dict:
@@ -820,6 +904,16 @@ def selftest() -> int:
          "the coupler's plate-side lead deleted (a coupler reaching nothing)",
          lambda sch: _delete_wires_at(sch, _pin_xy("6g5", "CC1T", "1")),
          "CC1T"),
+        ("b15n", "channel 1",
+         "the link's bass-side lead moved off the Bass wiper onto the pot's top lug",
+         lambda sch: _move_wire_end(sch, _pin_xy("b15n", "R17", "1"),
+                                    _pin_xy("b15n", "VR2", "1")),
+         "R17"),
+        ("b15n", "channel 2",
+         "the bottom-lug capacitor's wiper lead deleted (only one half of the Bass "
+         "track bridged)",
+         lambda sch: _delete_wires_at(sch, _pin_xy("b15n", "CTB2", "2")),
+         "CTB2"),
     ]
     fails = []
     for amp, channel, label, edit, ref in cases:

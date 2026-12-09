@@ -37,6 +37,8 @@ const j5f6a = asJoined(p5f6a);
 const pab = byId('ab763');
 const jab = asJoined(pab);
 const p5f4 = byId('5f4');
+const pb15n = byId('b15n');
+const tb = (t, b) => ({ treble: t / 10, bass: b / 10 });
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log(`FAIL ${msg}`); };
@@ -76,6 +78,9 @@ const parityCases = [
   ['ab763 ladder (fixed leg), five and five', pab, pos(5, 5, 5)],
   ['ab763 joined (fixed leg), five and five', jab, pos(5, 5, 5)],
   ['5f4 split, five and five', p5f4, pos(5, 5, 5)],
+  ['b15n james board, five and five', pb15n, tb(5, 5)],
+  ['b15n james board, Treble 0 and Bass 10', pb15n, tb(0, 10)],
+  ['b15n james board, Treble 10 and Bass 0', pb15n, tb(10, 0)],
 ];
 
 const dir = mkdtempSync(join(tmpdir(), 'tonestack-spice-'));
@@ -153,6 +158,92 @@ function yehDb({ C1, C2, C3, R1, R2, R3, R4 }, t, m, l, f) {
   // been made the same network and the check above proves nothing.
   if (!(wJ > 1)) fail(`topology joined form agrees with the closed form (worst |Δ| ${wJ.toFixed(2)} dB) — the networks are no longer distinct`);
   else console.log(`ok   topology joined form differs from the closed form, as it should: worst |Δ| ${wJ.toFixed(1)} dB`);
+}
+
+// ------------------------------------- 1c. the James board, independently
+// Parity above hands ngspice the element list jamesElements() builds, so a
+// wrong wire there would pass it. Two checks here do not read that list.
+//
+// (i) A SPICE deck written out by hand from the B-15N drawing, node by node in
+// the drawing's own terms (the netlist of amps/b15n/schematic.kicad_sch, as
+// pipeline/check_tonestack_wiring.py walks it), with only the part VALUES taken
+// from the preset. It must agree with the lab at every setting tried.
+//
+// (ii) Closed-form limits, with an ideal source, a coupler large enough to be a
+// wire and no load. At very low frequency every board capacitor is open: the
+// treble path is cut off, nothing flows in the link, and the output is the bass
+// wiper's tap on the series chain 220 kΩ · bass track · 22 kΩ, so
+//     H(0) = (Rb·b + Rf) / (Ra + Rb + Rf)
+// whatever the Treble control does. At very high frequency every capacitor is
+// a short: the bass pot is shorted out end to end, its wiper node sits on Ra to
+// the input and Rf to ground, and the treble pot divides between the input and
+// ground with the link between the two:
+//     (1 − O)/Rt1 − O/Rt2 + (X − O)/Rl = 0,   (1 − X)/Ra − X/Rf + (O − X)/Rl = 0
+// with Rt1 = Rt(1 − t) and Rt2 = Rt·t — two equations solved below by hand, and
+// independent of the Bass control.
+const JAMES_TOL_DB = 1e-3;
+{
+  const P = pb15n.parts;
+  const deck = (t, b) => [
+    '* B-15N channel 1 tone board, written from the drawing',
+    'VS src 0 dc 0 ac 1',
+    `RSRC src plate ${P.rSource}`,
+    `C10 plate board_in ${P.coupler}`,
+    `RTA1 board_in vr2_top ${P.bassSeries}`,
+    `RVR2A vr2_top vr2_wiper ${Math.max(P.bassPot * (1 - b), 0.5)}`,
+    `RVR2B vr2_wiper vr2_bottom ${Math.max(P.bassPot * b, 0.5)}`,
+    `CTA1 vr2_top vr2_wiper ${P.bassTopCap}`,
+    `CTA2 vr2_bottom vr2_wiper ${P.bassFootCap}`,
+    `RTA2 vr2_bottom 0 ${P.bassFoot}`,
+    `R17 vr2_wiper vr3_wiper ${P.link}`,
+    `CTA3 board_in vr3_top ${P.trebleCap}`,
+    `RVR3A vr3_top vr3_wiper ${Math.max(P.treblePot * (1 - t), 0.5)}`,
+    `RVR3B vr3_wiper vr3_bottom ${Math.max(P.treblePot * t, 0.5)}`,
+    `CTA4 vr3_bottom 0 ${P.trebleFootCap}`,
+    `R18 vr3_wiper 0 ${P.rLoad}`,
+    '.ac dec 40 10 100k',
+  ].join('\n');
+  const hdir = mkdtempSync(join(tmpdir(), 'tonestack-james-'));
+  let w = 0, n = 0;
+  try {
+    for (const [t, b] of [[5, 5], [0, 10], [10, 0], [2, 8], [9, 3]]) {
+      const cir = join(hdir, `b15n-${t}-${b}.cir`), dat = join(hdir, `b15n-${t}-${b}.txt`);
+      writeFileSync(cir, `${deck(t / 10, b / 10)}\n.control\nrun\nset filetype=ascii\nwrdata ${dat} v(vr3_wiper)\nquit\n.endc\n.end\n`);
+      execFileSync('ngspice', ['-b', cir], { stdio: ['ignore', 'ignore', 'pipe'] });
+      for (const line of readFileSync(dat, 'utf8').trim().split('\n')) {
+        const [f, re, im] = line.trim().split(/\s+/).map(Number);
+        w = Math.max(w, Math.abs(20 * Math.log10(Math.hypot(re, im)) - responseDb(pb15n, tb(t, b), f)));
+        n++;
+      }
+    }
+  } finally {
+    rmSync(hdir, { recursive: true, force: true });
+  }
+  const ok = w <= JAMES_TOL_DB;
+  if (!ok) failures++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} topology b15n board vs a deck written from the drawing: worst |Δ| ${w.toExponential(2)} dB over ${n} points`);
+
+  // The coupler stands in for a wire: a megafarad at the low limit, where its
+  // reactance must vanish beside 1.24 MΩ, and one farad at the high limit, where
+  // a larger value only costs the elimination its precision.
+  const idealLo = { ...pb15n, parts: { ...P, rSource: 0, rLoad: 0, coupler: 1e6 } };
+  const idealHi = { ...pb15n, parts: { ...P, rSource: 0, rLoad: 0, coupler: 1 } };
+  const { bassSeries: Ra, bassPot: Rb, bassFoot: Rf, treblePot: Rt, link: Rl } = P;
+  let wLo = 0, wHi = 0;
+  for (const [t, b] of [[5, 5], [1, 9], [9, 1], [3, 3], [7, 7], [2, 6]]) {
+    const lo = 20 * Math.log10((Rb * b / 10 + Rf) / (Ra + Rb + Rf));
+    wLo = Math.max(wLo, Math.abs(lo - responseDb(idealLo, tb(t, b), 1e-4)));
+    // Cramer's rule on the two high-frequency node equations, unknowns O and X.
+    const g1 = 1 / (Rt * (1 - t / 10)), g2 = 1 / (Rt * t / 10), gl = 1 / Rl, ga = 1 / Ra, gf = 1 / Rf;
+    const a11 = g1 + g2 + gl, a12 = -gl, a21 = -gl, a22 = ga + gf + gl;
+    const o = (g1 * a22 - a12 * ga) / (a11 * a22 - a12 * a21);
+    wHi = Math.max(wHi, Math.abs(20 * Math.log10(o) - responseDb(idealHi, tb(t, b), 1e7)));
+  }
+  for (const [label, worst] of [['low-frequency limit', wLo], ['high-frequency limit', wHi]]) {
+    const good = worst <= JAMES_TOL_DB;
+    if (!good) failures++;
+    console.log(`${good ? 'ok  ' : 'FAIL'} topology b15n board ${label} vs closed form: worst |Δ| ${worst.toExponential(2)} dB`);
+  }
 }
 
 // -------------------------------------------------------- 2. study figures

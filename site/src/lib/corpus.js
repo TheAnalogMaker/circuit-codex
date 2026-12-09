@@ -1000,6 +1000,9 @@ function tubeSmallSignal(tubeId) {
 //   ac15   topology.tone_stack: top-cut — a cap and pot across the two phase-inverter
 //          outputs, a differential cut with no counterpart here. Not a variant of the
 //          single-knob network; it would need its own model.
+//   ac30   the AC15's differential Top Cut again (250 kΩ and 0.0047 µF across the two
+//          inverter outputs). The sheet this page documents is the AC30/6 Normal
+//          circuit, which has no Top Boost; the Cut is its only tone control.
 //   5d3    single-knob, but with a 500 pF treble path alongside the cut capacitor.
 //   6g3    two single-knob controls, each with the same extra treble path.
 //   5e3    single-knob blend inside the interactive volume pair: the volumes are fed
@@ -1096,6 +1099,18 @@ const TONE_STACK_SPECS = [
     drive: { kind: 'cathode-follower', tube: '12ax7' },
     refs: { trebleCap: 'C5', treblePot: 'VR3', trebleShuntCap: 'C6', bassCoupler: 'C16', bassShunt: 'RSH', bassSeries: 'RSL', bassPot: 'VR4', bassLegCap: 'C7', outSeries: 'RSR' },
     note: 'The stack output runs straight into the phase inverter\'s grid — no coupling capacitor and no grid-leak resistor load it, so no load resistor is entered here. The 4.7 MΩ feedback resistor returning to the bass branch is not modelled; it is large beside every impedance in the network.',
+  },
+  {
+    // The board is drawn twice, once per channel, part for part; channel 1 is
+    // plotted and channel 2 is held in TONE_STACK_GATE_EXTRAS.
+    id: 'b15n', kind: 'james', wiring: 'james', channel: 'channel 1',
+    blurb: 'The Ampeg bass amp\'s printed tone board — a different two-knob network from the Fender and Marshall stacks. Bass and treble ride separate paths: 220 kΩ into a 1 MΩ bass pot with a capacitor across each half of its track, and 470 pF into a 1 MΩ treble pot with 0.0047 µF below it. A 120 kΩ resistor joins the two wipers, and the treble wiper is the output. There is no slope resistor and no middle leg.',
+    // V1's second triode, whose 2.2 kΩ cathode resistor the drawing leaves
+    // unbypassed, feeding the board through its own 0.1 µF coupler.
+    drive: { kind: 'plate', tube: '6sl7gt', plateLoad: 'R15', cathode: 'R16' },
+    load: 'R18',
+    refs: { coupler: 'C10', bassSeries: 'RTA1', bassPot: 'VR2', bassTopCap: 'CTA1', bassFootCap: 'CTA2', bassFoot: 'RTA2', link: 'R17', trebleCap: 'CTA3', treblePot: 'VR3', trebleFootCap: 'CTA4' },
+    note: 'The board leaves through the 270 kΩ mixing resistor R18 into the driver grid, which the 10 kΩ feedback resistor R40 ties to the output transformer\'s speaker winding. That node is entered as ground, so the board is loaded by R18 alone; the feedback signal and the other channel\'s board, which also arrive there, are outside this plot. Channel 2 carries an identical board.',
   },
   {
     id: 'ab763', kind: 'tb', wiring: 'ladder',
@@ -1197,6 +1212,8 @@ const TONE_STACK_SPECS = [
 //     component-for-component identical to the plain aa764 preset (same
 //     refs, same values); this entry keeps its own schematic gated so a later
 //     drawing change to either sibling cannot silently desync them.
+//   b15n channel 2 — the preset plots channel 1's tone board; channel 2's is
+//     identical part for part and stays gated so the two cannot drift apart.
 // eslint-disable-next-line no-unused-vars -- read by pipeline/check_tonestack_wiring.py
 const TONE_STACK_GATE_EXTRAS = [
   {
@@ -1252,6 +1269,12 @@ const TONE_STACK_GATE_EXTRAS = [
     id: 'aa864-bassman', kind: 'tb', wiring: 'ladder', channel: 'bass instrument',
     refs: { slope: 'RSB1', trebleCap: 'CTB', trebleSeries: 'RTB', treblePot: 'VRTB', bassCap: 'CBB1', bassPot: 'VRBB', midCap: 'CBB2' },
     midLeg: { kind: 'ground' },
+  },
+  {
+    // The B-15N's second tone board (P.E.C. 250762-1), part for part the
+    // plotted channel 1's.
+    id: 'b15n', kind: 'james', wiring: 'james', channel: 'channel 2',
+    refs: { coupler: 'C8', bassSeries: 'RTB1', bassPot: 'VR5', bassTopCap: 'CTB1', bassFootCap: 'CTB2', bassFoot: 'RTB2', link: 'R21', trebleCap: 'CTB3', treblePot: 'VR6', trebleFootCap: 'CTB4' },
   },
   // Single-knob cuts: a capacitor and a rheostat bleeding treble to ground.
   // 5F2-A and GA-40 are plotted presets and are walked from TONE_STACK_SPECS;
@@ -1315,6 +1338,7 @@ export const TONE_STACK_KINDS = {
   tb: { label: 'Two-knob stack', controls: ['treble', 'bass'] },
   split: { label: 'Split treble/bass', controls: ['treble', 'bass'] },
   'single-knob': { label: 'Single tone control', controls: ['tone'] },
+  james: { label: 'Bass/treble board', controls: ['treble', 'bass'] },
 };
 
 // Build every plottable preset: values resolved from the BOM, source and load
@@ -1333,9 +1357,16 @@ export function toneStackPresets() {
     const val = (ref) => componentValue(item(ref).value);
 
     const { gm, mu } = tubeSmallSignal(spec.drive.tube);
+    // A plate is its plate resistance in parallel with its load. Where the
+    // drawing leaves the stage's cathode resistor unbypassed (`drive.cathode`),
+    // the resistance looking into the plate is rp + (µ + 1)·Rk, not rp.
+    const plateOhms = (rk) => {
+      const rp = mu / gm + (mu + 1) * rk, rl = val(spec.drive.plateLoad);
+      return (rp * rl) / (rp + rl);
+    };
     const rSource = spec.drive.kind === 'cathode-follower'
       ? 1 / gm
-      : (() => { const rp = mu / gm, rl = val(spec.drive.plateLoad); return (rp * rl) / (rp + rl); })();
+      : plateOhms(spec.drive.cathode ? val(spec.drive.cathode) : 0);
     // A spec without a load names none because its stack output really drives
     // nothing but the next grid (the 5F4's runs straight into the phase
     // inverter with no coupling network) — solved unloaded, and said so.
@@ -1356,6 +1387,23 @@ export function toneStackPresets() {
       parts.cutCap = val(spec.refs.cutCap);
       push(spec.refs.tonePot, 'Tone pot');
       push(spec.refs.cutCap, 'Cut capacitor');
+    } else if (spec.kind === 'james') {
+      const roles = {
+        coupler: 'Coupling capacitor from the driving plate',
+        bassSeries: 'Series resistor into the bass pot\'s top lug',
+        bassPot: 'Bass pot',
+        bassTopCap: 'Capacitor, bass pot top lug to wiper',
+        bassFootCap: 'Capacitor, bass pot bottom lug to wiper',
+        bassFoot: 'Bass pot bottom lug to ground',
+        link: 'Link, bass wiper to treble wiper',
+        trebleCap: 'Treble capacitor',
+        treblePot: 'Treble pot (its wiper is the output)',
+        trebleFootCap: 'Capacitor, treble pot bottom lug to ground',
+      };
+      for (const [key, role] of Object.entries(roles)) {
+        parts[key] = val(spec.refs[key]);
+        push(spec.refs[key], role);
+      }
     } else if (spec.kind === 'split') {
       parts.trebleCap = val(spec.refs.trebleCap);
       parts.treblePot = val(spec.refs.treblePot);
@@ -1408,6 +1456,10 @@ export function toneStackPresets() {
         kind: spec.drive.kind,
         tube: spec.drive.tube.toUpperCase(),
         ohms: rSource,
+        cathodeRef: spec.drive.cathode || null,
+        // What the same plate would present with its cathode bypassed — the
+        // page quotes the difference.
+        ohmsBypassed: spec.drive.cathode ? plateOhms(0) : null,
       },
       loadRef: loadRefs.length ? loadRefs.join(' + ') : null,
       loadOhms: rLoad,
