@@ -97,3 +97,8 @@ amps:
     - pin: JI3.2
       reason: "The F-EF sheet draws each input jack as its tip and its normalling contact only, with no sleeve, so the sheet leaves the sleeve pin unwired rather than assert a connection the source does not show."
       added: 2026-10-02
+
+  s1484:
+    - pin: R51.1
+      reason: "Tremolo Speed is a rheostat on the factory drawing: the wiper goes to the junction of C21 and C22, one end goes on through R52 to the ground bus, and the other end is drawn with no lead at all, so that lug is free in the amplifier as well as on the sheet."
+      added: 2026-12-09
