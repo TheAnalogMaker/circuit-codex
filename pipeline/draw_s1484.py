@@ -504,7 +504,7 @@ s.wire(op["p2"][0], op["p2"][1], 396, op["p2"][1])
 s.glabel("GND", 396, op["p2"][1], 0)
 
 # ============================ POWER SUPPLY ===========================
-s.caption("Supply — two full-wave doublers stacked: four 100 uF 150 V cans in series make BP1; the choke leaves the stack three cans up", 430, 196, 1.5)
+s.caption("Supply — two full-wave doublers stacked; the choke leaves the stack three cans up", 430, 196, 1.5)
 XS_ = 520
 TOP, M1, M2A, M2B, M3, BOT = 212, 228, 242, 252, 268, 284
 s.wire(XS_, TOP, XS_, TOP + 4.19)
@@ -577,7 +577,7 @@ s.wire(r, M1, X3_, M1)
 s.wire(l, M1, X4_, M1)
 
 # ---- negative bias supply: its own winding, one end on the chassis -------
-s.caption("Bias — a separate winding and a half-wave rectifier: -36 V on the output grids, and a tap for the tremolo oscillator's grid return", 430, 300, 1.5)
+s.caption("Bias — its own winding, half-wave: -36 V, and the -1.5 V tap for the oscillator grid", 430, 300, 1.5)
 YB = 316
 XN = 500
 s.junction(XN, YB)
