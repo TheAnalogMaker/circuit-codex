@@ -57,8 +57,9 @@ and the two signals arrive in opposite phase — the same quirk the AC15 has wit
 its two channels, inherited rather than designed out.
 
 **Cut.** The amp's only tone control, and it sits after the inverter: a 250 kΩ
-log pot in series with a 0.0047 µF capacitor, bridged across the two inverter
-outputs. Turning it up shunts treble differentially between the two phases, so it
+log pot, wired as a variable resistor, in series with a 0.0047 µF capacitor.
+The pair bridges the two output-valve grid lines, after the inverter's 0.15 µF
+coupling capacitors. Turning it up shunts treble differentially between the two phases, so it
 darkens all three channels at once, downstream of everything that makes the
 amplifier distort.
 

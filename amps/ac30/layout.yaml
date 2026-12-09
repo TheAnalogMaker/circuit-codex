@@ -211,11 +211,13 @@ runs:
   - { from: R8.b, to: R15.a, via: [[58, 1.5], [61, 1.536], [61, 0.45]] }
   - { from: R15.b, to: [1.45, 60] }
 
-  # === Cut — 0.0047 µF in series with 250 kΩ, bridged across the anodes ========
-  - { from: R18.b, to: C10.a, via: [[53.3, -0.48], [53.61, -0.6]] }
-  - { from: C10.b, to: VR3.lug3, via: [[54.39, -1.26], [51.81, -1.26]] }
-  - { from: VR3.lug1, to: R19.b, via: [[51.19, -0.66], [54.8, -0.66]] }
+  # === Cut — 250 kΩ in series with 0.0047 µF, across the two grid-drive lines ==
+  # Cut: OS/065 draws VR3 (wiper strapped to the line-A end) in series with
+  # C10 between the two EL84 grid-drive lines, after the 0.15 µF couplers.
+  - { from: R27.a, to: VR3.lug1, via: [[27.8, -0.4], [27.8, -2.8], [51.19, -2.8]] }
   - { from: VR3.lug2, to: VR3.lug1 }
+  - { from: VR3.lug3, to: C10.b, via: [[51.81, -1.26], [54.39, -1.26]] }
+  - { from: C10.a, to: R28.a, via: [[53.61, -3.1], [39.8, -3.1], [39.8, -0.4]] }
 
   # === the three channels into the inverter's two grids ========================
   - { from: VR4.lug2, to: C7.a, via: [[61, -0.52], [61.6, -0.52]] }

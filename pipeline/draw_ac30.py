@@ -191,21 +191,11 @@ s.junction(216, 79.62)
 s.sym("R", "R15", "47k", 216, 83.43)
 s.gnd(216, 87.24)
 
-# ---- Cut: 250 k log in series with 0.0047 uF, across the two anodes --------
+# ---- Cut: anode tees out to the two 0.15 uF couplers -----------------------
 s.wire(200, TEE_A, 236.19, TEE_A)
 s.junction(200, TEE_A)
-s.junction(224, TEE_A)
 s.wire(200, TEE_B, 236.19, TEE_B)
 s.junction(200, TEE_B)
-s.junction(224, TEE_B)
-s.wire(224, TEE_A, 224, 56)
-s.sym("C", "C10", ".0047u", 224, 59.81, lx=2.6)
-s.wire(224, 63.62, 224, 90)
-s.sym("POT", "VR3", "250k cut", 224, 93.81, lx=2.6)
-s.wire(224, 97.62, 224, TEE_B)
-s.wire(229.08, 93.81, 229.08, 102)
-s.wire(229.08, 102, 224, 102)
-s.junction(224, 102)
 s.text("Cut — the amp's only tone control, and it sits AFTER the inverter, so "
        "all three", 189, 140, 1.15)
 s.text("channels darken together, downstream of everything that distorts",
@@ -245,6 +235,23 @@ for tee, cref, gcol, stx, glref, glval, pairs in [
         s.glabel("B+1", 306, p["g2"][1], 0)
         # cathode -> the one shared bias resistor
         s.wire(TUBE_X, p["k"][1], CATH, p["k"][1])
+
+# The Cut: OS/065 hangs VR3 (250 k log, its wiper strapped to the end on line
+# A) in series with C10 (.0047) between the two EL84 grid-drive lines, AFTER
+# the 0.15 uF couplers C6 and C9 — not across the inverter's anodes.
+s.wire(252, 64, 244, 64)
+s.junction(252, 64)
+s.wire(244, 64, 244, 66.19)
+s.sym("POT", "VR3", "250k cut", 244, 70, lx=-9.6)
+s.wire(249.08, 70, 249.08, 64)
+s.junction(249.08, 64)
+s.wire(244, 73.81, 244, 80.19)
+s.sym("C", "C10", ".0047u", 244, 84, lx=-9.6)
+s.wire(244, 87.81, 244, 102)
+s.wire(244, 102, 260, 102)
+s.wire(260, 102, 260, 112)
+s.wire(260, 112, 256, 112)
+s.junction(256, 112)
 
 # ONE 50 Ohm resistor and a 250 uF can: the entire bias arrangement for four
 # valves. The drawing annotates it "QUIESCENT 10v / 12.5v AT 30 WATTS".

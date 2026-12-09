@@ -53,7 +53,7 @@ items:
   - { ref: VR4, part: "Log potentiometer", value: "500 kΩ", role: "Vibrato/Tremolo channel volume — feeds the inverter's other grid" }
   - { ref: C7, part: "Coupling capacitor", value: "0.047 µF", role: "Vibrato/Tremolo volume wiper → phase-inverter grid, side B" }
   # --- Cut (the amp's only tone control, shared by all three channels) ---
-  - { ref: VR3, part: "Log potentiometer", value: "250 kΩ", role: "Cut — in series with C10 across the two phase-inverter outputs" }
+  - { ref: VR3, part: "Log potentiometer", value: "250 kΩ", role: "Cut — wiper strapped to one end, in series with C10 between the two EL84 grid-drive lines, after the 0.15 µF couplers C6 and C9" }
   - { ref: C10, part: "Film capacitor", value: "0.0047 µF", role: "Cut capacitor" }
   # --- output stage (EL84 quad, cathode bias) ---
   - { ref: C6, part: "Coupling capacitor", value: "0.15 µF", role: "Phase-inverter anode A → EL84 grid-drive line A (V3 + V5)" }
