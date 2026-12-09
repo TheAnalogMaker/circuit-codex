@@ -103,15 +103,24 @@ models:
     name: "DR201 Custom 200"
     years: { start: 1969, end: 1981 }
     wattage: 200
-    tubes: null
+    output: "6×EL34"
+    tubes: [ECC83, ECC83, ECC83, ECC81, EL34, EL34, EL34, EL34, EL34, EL34]
     key_change: >
       One of the two high-power heads the general reference credits to the
       urging of the bassist Glenn Cornick, who wanted more than a 100-watt head
-      could give. It runs the same preamp and driver page as the DR103. No
-      introduction year and no valve complement are claimed: neither was found
-      in the sources read, so the row is bracketed to the Reeves-era run.
+      could give. It runs the same preamp and driver page as the DR103, and
+      reaches 200 W by running six EL34s instead of four. The valve list is
+      the one Hiwatt's own 1978/79 catalogue prints, which may not match the
+      earliest heads. No introduction year is claimed: none was found in the
+      sources read, so the row is bracketed to the Reeves-era run.
     circuit_ref: null
     sources:
+      - desc: >-
+          Hiwatt, 1978/79 catalogue, "All Purpose Amplifiers" page, archived by
+          Mark Huss's Hiwatt pages. Supplies the DR201's 200 W RMS rating and its
+          valves: three ECC83s and an ECC81 in the preamp, six EL34 output
+          valves, and silicon rectifiers.
+        url: "https://hiwatt.org/info/78cat/page01.jpg"
       - desc: "Wikipedia, \"Hiwatt\" — the DR201 and DR405 as the 200-watt and 400-watt models created at bassist Glenn Cornick's urging"
         url: "https://en.wikipedia.org/wiki/Hiwatt"
       - desc: "Hiwatt factory-lineage sheet \"HIWATT PREAMP AND DRIVE\", model list \"DR504 DR405 DR103 DR201 ALL COMBO'S\" — the evidence that the DR201 carries the same preamp and driver as the DR103"
@@ -121,17 +130,58 @@ models:
     name: "DR405 Custom 400"
     years: { start: 1969, end: 1981 }
     wattage: 400
-    tubes: null
+    output: "6×KT88"
+    tubes: [ECC83, ECC83, ECC83, ECC83, ECC81, KT88, KT88, KT88, KT88, KT88, KT88]
     key_change: >
       The largest head of the line, and the other of the two Glenn Cornick asked
-      for. Like the DR201 it sits behind the shared preamp and driver page. Its
-      introduction year and valve complement are likewise not pinned by the
-      sources read, and are not claimed.
+      for. Like the DR201 it sits behind the shared preamp and driver page, but
+      it is the one Hiwatt that leaves the EL34 behind: six KT88s, the larger
+      beam tube, give it 400 W. The valve list is the one Hiwatt's own 1978/79
+      catalogue prints, which may not match the earliest heads. Its
+      introduction year is not pinned by the sources read, and is not claimed.
     circuit_ref: null
     sources:
+      - desc: >-
+          Hiwatt, 1978/79 catalogue, "All Purpose Amplifiers" page, archived by
+          Mark Huss's Hiwatt pages. Supplies the DR405's 400 W RMS rating and its
+          valves: four ECC83s and an ECC81 in the preamp, six KT88 output
+          valves, and silicon rectifiers.
+        url: "https://hiwatt.org/info/78cat/page01.jpg"
       - desc: "Wikipedia, \"Hiwatt\" — the DR201 and DR405 as the 200-watt and 400-watt models created at bassist Glenn Cornick's urging"
         url: "https://en.wikipedia.org/wiki/Hiwatt"
       - desc: "Hiwatt factory-lineage sheet \"HIWATT PREAMP AND DRIVE\", model list \"DR504 DR405 DR103 DR201 ALL COMBO'S\" — the evidence that the DR405 carries the same preamp and driver as the DR103"
+        url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_50w_dr504.pdf"
+
+  - designation: "SA112 / SA212 / SA115"
+    name: "Custom Hiwatt combos (SA112, SA212, SA115 and the 100 W FL versions)"
+    years: { start: 1978, end: 1979 }
+    wattage: 50
+    output: "push-pull 2×EL34"
+    tubes: [ECC83, ECC83, ECC83, ECC83, EL34, EL34]
+    key_change: >
+      The heads' chassis in a combo cabinet. Hiwatt's catalogue says it built
+      them after requests for the full Hiwatt sound in a smaller package, on
+      "the standard all purpose chassis": the same two inputs, Normal and
+      Bright, and the same Bass, Treble, Middle, Presence and master volume.
+      The SA112, SA212 and SA115 carry a 50 W, two-EL34 chassis over one
+      12-inch, two 12-inch or one 15-inch speaker; the SA112 FL and SA115 FL
+      carry the 100 W, four-EL34 chassis. The years are the dates of the
+      catalogue and factory sheets that document the combos, not a production
+      bracket: no introduction year was found.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Hiwatt, 1978/79 catalogue, "Combination Amplifiers" page, archived by
+          Mark Huss's Hiwatt pages. Supplies the model list (SA112, SA112 FL,
+          SA115, SA115 FL, SA212), the 50 W and 100 W ratings, four ECC83s and
+          two or four EL34s, the speakers, and the controls shared with the
+          heads.
+        url: "https://hiwatt.org/info/78cat/page05.jpg"
+      - desc: >-
+          Hiwatt factory sheets archived with the DR504, signed "HIWATT JULY 79".
+          Supplies the output stage and power supply pages headed for the
+          DR504, SA112, SA115 and SA212 together, which is the evidence that the
+          50 W combos share the DR504's power section.
         url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_50w_dr504.pdf"
 
   - designation: "DR103 (Biacrown era)"
@@ -190,6 +240,11 @@ notes: >
   sits oddly against the row before it: the general reference has Biacrown
   folding in 1984, yet the manual bearing the 1994 and 1995 drawings names
   Biacrown Ltd as its distributor — no source read here reconciles the two, so
-  both are recorded as they stand. Only the DR103 has a documented circuit entry
+  both are recorded as they stand. Hiwatt's own 1978/79 catalogue fills in the
+  valves of the DR201, the DR405 and the combos, but it adds one disagreement
+  of its own: it lists four ECC83s in the preamp of the 50 W and 100 W
+  amplifiers, where the factory sheets and the DR103 layout put an ECC81 in
+  the fourth socket, the phase inverter. Rows built on a drawing follow the
+  drawing; rows built only on the catalogue follow the catalogue. Only the DR103 has a documented circuit entry
   in this corpus at present; every other row is history-tier
   until one is built.
