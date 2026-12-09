@@ -153,24 +153,30 @@ runs:
   - { from: T1.red1, to: V6.pin4, via: [[2.556, 0.267], [2.556, 2.612], [3.753, 2.612]] }
   - { from: T1.red2, to: V6.pin6, via: [[1.944, 0.388], [1.944, 1.647], [4.625, 1.647]] }
   - { from: T1.red-yellow, to: [1.45, 0.4], via: [[0.15, 0.95]] }
-  - { from: V6.pin8, to: C15.a, color: red, via: [[4.464, 2.888], [10.333, 2.888], [10.333, -1.319], [4.811, -1.319]] }
+  - { from: V6.pin8, to: C15.a, via: [[4.464, 2.888], [10.333, 2.888], [10.333, -1.319], [4.811, -1.319]] }
   # === B+1 (+370 V): the reservoir cans, the OT centre tap, the choke ======
-  - { from: C15.a, to: C16.a, color: red, via: [[5.389, -1.181], [8.011, -1.181]] }
-  - { from: C15.a, to: L1.hi, color: red, via: [[5.083, -0.681], [9.406, -0.681]] }
-  - { from: C16.a, to: T2.red, color: red, via: [[8.011, -0.474], [20.056, -0.474], [20.056, 1.509], [18.417, 1.509]] }
+  # B-EI letters a colour on only three of the leads this rail chain stands
+  # for: the two leads from the board's +370 V and +368 V eyelets to the
+  # condenser box are BLACK, and the output transformer's centre-tap lead is
+  # RED (layout crop (2100,1450)-(4150,2900)). The board here routes the chain
+  # through the off-board cans rather than lead for lead, so its runs carry no
+  # colour; the centre-tap run inherits T2.red's.
+  - { from: C15.a, to: C16.a, via: [[5.389, -1.181], [8.011, -1.181]] }
+  - { from: C15.a, to: L1.hi, via: [[5.083, -0.681], [9.406, -0.681]] }
+  - { from: C16.a, to: T2.red, via: [[8.011, -0.474], [20.056, -0.474], [20.056, 1.509], [18.417, 1.509]] }
   # === B+2 (+368 V): post-choke — screens, the dropper, the tremolo bottle ==
-  - { from: L1.lo, to: C17.a, color: red, via: [[9.794, -0.612], [11.211, -0.612]] }
-  - { from: C17.a, to: RD1.a, color: red, via: [[10.611, -0.405], [10, -0.405]] }
-  - { from: RD1.a, to: RS1.a, color: red, via: [[11.167, -0.267], [16, -0.267]] }
-  - { from: RS1.a, to: RS2.a, color: red }
-  - { from: RS2.a, to: RL3.a, color: red, via: [[18, -0.164], [50, -0.164]] }
+  - { from: L1.lo, to: C17.a, via: [[9.794, -0.612], [11.211, -0.612]] }
+  - { from: C17.a, to: RD1.a, via: [[10.611, -0.405], [10, -0.405]] }
+  - { from: RD1.a, to: RS1.a, via: [[11.167, -0.267], [16, -0.267]] }
+  - { from: RS1.a, to: RS2.a }
+  - { from: RS2.a, to: RL3.a, via: [[18, -0.164], [50, -0.164]] }
   - { from: RL3.a, to: V3.pin6, via: [[49.222, -0.405], [60.611, -0.405], [60.611, 2.2], [58.526, 2.251]] }
   # === B+3 (+310 V): the inverter plate loads and both channel plate loads ==
-  - { from: RD1.b, to: C18.a, color: red, via: [[13, -0.06], [14.411, -0.06]] }
-  - { from: RD1.b, to: RLA.a, color: red, via: [[13.944, -0.129], [32, -0.129]] }
-  - { from: RLA.a, to: RLB.a, color: red }
-  - { from: RLB.a, to: RL1.a, color: red, via: [[34, -0.129], [74, -0.129]] }
-  - { from: RL1.a, to: RL2.a, color: red, via: [[74.3, -0.12], [78.7, -0.12]] }
+  - { from: RD1.b, to: C18.a, via: [[13, -0.06], [14.411, -0.06]] }
+  - { from: RD1.b, to: RLA.a, via: [[13.944, -0.129], [32, -0.129]] }
+  - { from: RLA.a, to: RLB.a }
+  - { from: RLB.a, to: RL1.a, via: [[34, -0.129], [74, -0.129]] }
+  - { from: RL1.a, to: RL2.a, via: [[74.3, -0.12], [78.7, -0.12]] }
   # --- the four condenser-box cans return to the ground bus ---
   - { from: C15.b, to: [1.45, 5.9], via: [[5.589, -0.612], [5.9, -0.612]] }
   - { from: C16.b, to: [1.45, 11], via: [[8.789, -0.543], [11, -0.543]] }
@@ -198,7 +204,7 @@ runs:
   - { from: RS1.b, to: V4.pin4, via: [[16, 1.233], [8.753, 1.233]] }
   - { from: RS2.b, to: V5.pin4, via: [[18, 1.302], [13.753, 1.302]] }
   - { from: RG4.b, to: V4.pin5, via: [[21, 1.371], [9.247, 1.371]] }
-  - { from: RG5.b, to: V5.pin5, via: [[26, 1.095], [14.247, 1.095]] }
+  - { from: RG5.b, to: V5.pin5, color: red, via: [[26, 1.095], [14.247, 1.095]] }   # lettered "-27.5 V. RED" at V5's grid (layout crop (1550,2900)-(3350,3950))
   - { from: V4.pin8, to: [1.45, 9.463] }
   - { from: V5.pin8, to: [1.45, 14.463] }
   - { from: T2.blue, to: V4.pin3, via: [[18.806, 2.241], [7.278, 2.241]] }
