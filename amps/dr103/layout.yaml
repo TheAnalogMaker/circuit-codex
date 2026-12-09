@@ -295,8 +295,12 @@ runs:
   - { from: RPD.a, to: RT2.a, via: [[75.34, 1.24], [75.8, -0.42], [102.8, -0.42], [103.2, 0.76]] }
   - { from: RPD.b, to: C10.b, via: [[77.6, 1.24], [78.4, 0.6]] }
   - { from: C10.a, to: [1.45, 75.6], via: [[75.6, 0.6]] }
-  - { from: C11.b, to: VR7.lug3, via: [[82.4, -0.5], [84.3, -0.5]] }
-  - { from: VR7.lug1, to: C12.a, via: [[84.113, -0.72], [86, -0.72], [86, -0.3]] }
+  # Presence: the V3B-plate 1 nF lands on the counter-clockwise end (lug 1) and the
+  # 47 nF back to the feedback junction on the clockwise end (lug 3), as both
+  # cited drawings turn the control (S/N 903 CW arrow toward the 47 nF; wiring
+  # diagram lug 3 on the feedback-side cap).
+  - { from: C11.b, to: VR7.lug1, via: [[82.4, -0.5], [84.3, -0.5]] }
+  - { from: VR7.lug3, to: C12.a, via: [[84.113, -0.72], [86, -0.72], [86, -0.3]] }
   - { from: VR7.lug2, to: RPG.a, via: [[84.144, -0.62], [89.6, -0.62], [90, 0.35]] }
   - { from: RPG.b, to: [1.45, 90] }
   - { from: C12.b, to: RT2.a, via: [[88.4, -0.9], [101.4, -0.9], [102.4, 0.68]] }

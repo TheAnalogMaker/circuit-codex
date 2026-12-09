@@ -832,7 +832,7 @@
     (property "Value" "1n" (at 210.136 196.478 270) (effects (font (size 1.27 1.27)) (justify left))))
   (wire (pts (xy 207.336 200.278) (xy 209.526 200.278))
     (stroke (width 0) (type default)) (uuid "a51700b5-056d-5d12-a1e8-8b41cc5766fe"))
-  (symbol (lib_id "cx:POT") (at 223.336 200.278 270) (unit 1)
+  (symbol (lib_id "cx:POT") (at 223.336 200.278 270) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (uuid "186f4a8b-6afe-5c04-b21c-b3c6f3ba71ef")
     (property "Reference" "VR7" (at 214.336 189.278 90) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "100k presence" (at 214.336 191.678 90) (effects (font (size 1.27 1.27)) (justify left))))

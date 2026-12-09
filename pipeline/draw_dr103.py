@@ -268,7 +268,12 @@ s.wire(206, PT_Y, 210, PT_Y)
 s.wire(206, PT_Y, 206, 224)
 c11l, c11r = s.series_h("C", "C11", "1n", 212, 224)
 s.wire(206, 224, c11l, 224)
-s.sym("POT", "VR7", "100k presence", 222, 224, rot=270, lx=-9.0, ly=-11.0)
+# Clockwise end (lug 3) toward the 47 nF / feedback-junction side, as the
+# S/N 903 drawing's CW arrow points (crop 1740,1130,1920,1240) and as the
+# early-1970s wiring diagram wires it (lug 3 = the left lug in its rear view,
+# on the feedback-side cap; crop 1560,120,1800,400). mirror="x" keeps the
+# wiper below while putting lug 3 on the right.
+s.sym("POT", "VR7", "100k presence", 222, 224, rot=270, lx=-9.0, ly=-11.0, mirror="x")
 s.wire(c11r, 224, 218.19, 224)
 s.wire(222, 229.08, 222, 231)
 s.sym("R", "RPG", "100", 222, 234.81)
