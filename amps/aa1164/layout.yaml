@@ -234,9 +234,17 @@ runs:
   - { from: TR3.red, to: CF2.a, color: red, via: [[51.6, 2.86], [3, 2.86], [3, 1]] }  # reverb-trans primary → +400
 
   # === output transformer: centre tap on the reservoir, plates on the 6V6s =====
+  # Primary lead colours as the layout sheet letters them (page 1, crop
+  # 1150,2150-2150,2600): BROWN lands on pin 3 of the left 6V6GT and BLUE on
+  # pin 3 of the right one. The left socket is V5 here: its grid lead runs
+  # through the board to the 0.1 µF whose other end carries the inverter's
+  # 56 kΩ plate load and its "+200V" lead (crops 1300,1600-2700,2400;
+  # 2350,1650-2900,2350), so it is the schematic's plate-driven upper 6V6GT.
+  # Neither sheet marks the primary's phasing.
+  # Brown is listed first so it takes the left pigtail and the leads don't cross.
   - { from: TR2.red, to: CF1.a, color: red, via: [[9.4, 2.55], [-0.78, 2.55]] }
-  - { from: TR2.blue, to: V5.pin3, via: [[12.664, 3], [10.5, 3]] }
-  - { from: TR2.brown, to: V6.pin3, via: [[13.4, 3.08], [15, 3.08]] }
+  - { from: TR2.brown, to: V5.pin3, via: [[12.664, 3], [10.5, 3]] }
+  - { from: TR2.blue, to: V6.pin3, via: [[13.4, 3.08], [15, 3.08]] }
   - { from: TR2.green, to: SPK.tip, via: [[13.4, 1.05]] }
   - { from: SPK.sleeve, to: [1.45, 17.4] }
 
@@ -408,8 +416,8 @@ net_map:
   # no netlist device, so its leads are enumerated as not DC-checked.
   anchors:
     TR2.red:   BA    # OT primary centre tap → +420 reservoir
-    TR2.blue:  BA    # OT primary, V5 plate lead → +420 (winding DCR omitted)
-    TR2.brown: BA    # OT primary, V6 plate lead → +420 (winding DCR omitted)
+    TR2.brown: BA    # OT primary, V5 plate lead → +420 (winding DCR omitted)
+    TR2.blue:  BA    # OT primary, V6 plate lead → +420 (winding DCR omitted)
     TR3.red:   BB    # reverb-transformer primary, B+ side → +400
     SPK.tip: "0"     # OT-secondary hot — winding DCR folded into ground (the feedback return)
     VRREV.lug2: "0"  # Reverb wiper — no DC flows in the pot, so the 470 kΩ mixer's far lead sits at the wiper's DC ground (the netlist collapses the control to RMR: GD1→0)
