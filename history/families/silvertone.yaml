@@ -54,3 +54,134 @@ models:
         url: "https://www.silvertoneworld.net/amplifiers/1484/1484_schematic.html"
       - desc: "Dealer documentation of a surviving example at Chicago Music Exchange, titled '60-Watt': complement '6FQ7 (x2), 12AX7 (x4), 6L6 (x2)', 2×12 cabinet, 'Pot codes date to 1965'"
         url: "https://www.chicagomusicexchange.com/products/silvertone-model-1484-twin-twelve-60-watt-2x12-piggyback-1226495"
+
+  - designation: "185.11020"
+    name: "Model 1482"
+    years: { start: 1963, end: 1968 }
+    wattage: null
+    output: "push-pull 2×6V6GT"
+    tubes: [12AX7, 12AX7, 6AU6, 6V6GT, 6V6GT, 6X4]
+    key_change: >-
+      The middle of the Danelectro-built range: a grey combo with tremolo, the
+      amp Sears sold between the little 1481 and the 1484 piggyback. A pair of
+      6V6GTs on one shared cathode resistor, two 12AX7s, and a 6AU6 pentode
+      running the tremolo oscillator, with the tremolo strength set by a
+      control on its output. Unlike the bigger models it keeps a rectifier
+      valve, a 6X4. It replaced the short-lived 1472 and stayed in the
+      catalogue until mid 1968, when Danelectro's run as Sears's amplifier
+      maker ended. No power rating is given here: the sources used do not
+      state one.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Silvertone World (collector archive), "Silvertone Model 1482 (Ch.
+          185.11020)" schematic, a modern redraw credited to Gary Mould, 2 February
+          2001. Supplies the chassis number, the valve layout (two 12AX7, two
+          6V6GT, a 6AU6, a 6X4) and the shared 270 Ω cathode resistor. It is a
+          redraw, not a factory drawing.
+        url: "https://www.silvertoneworld.net/schematics/silvertone_1482.pdf"
+      - desc: >-
+          Silvertone World (collector archive), "Model 1482" page. Supplies the
+          Danelectro build, the model as successor to the 1472 with tremolo, its
+          introduction in the Fall/Winter 1963 catalogue and its retirement in
+          the Spring/Summer 1968 catalogue.
+        url: "https://www.silvertoneworld.net/amplifiers/1482/1482.html"
+
+  - designation: "Model 1481"
+    name: "Model 1481"
+    years: { start: 1963, end: 1968 }
+    wattage: null
+    output: "single-ended 6V6"
+    tubes: [12AX7, 6V6, 6X4]
+    key_change: >-
+      The smallest Danelectro-built Silvertone of the 1960s line: two inputs,
+      a 12AX7 driving one single-ended 6V6 into one speaker, and a 6X4
+      rectifier valve. It took over the price and power point of the 1471 and
+      lasted to the end of Danelectro's work for Sears, leaving the catalogue
+      in 1968. No chassis number was read for it, so this row is filed under
+      the model number. No power rating is given: the sources used do not
+      state one.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Silvertone World (collector archive), "Silvertone 1481" schematic, a
+          modern redraw. Supplies the valve layout (12AX7, 6V6, 6X4) and the
+          single-ended output stage. It carries no chassis number.
+        url: "https://www.silvertoneworld.net/schematics/silvertone_1481.pdf"
+      - desc: >-
+          Silvertone World (collector archive), "Model 1481" page. Supplies the
+          Danelectro build, the model as successor to the 1471, its
+          introduction in the Fall/Winter 1963 catalogue and its retirement in
+          the Fall/Winter 1968 catalogue.
+        url: "https://www.silvertoneworld.net/amplifiers/1481/1481.html"
+
+  - designation: "Model 1483"
+    name: "Model 1483 bass amplifier"
+    years: { start: 1963, end: 1967 }
+    wattage: 23
+    output: null
+    tubes: null
+    key_change: >-
+      The Danelectro-built bass amplifier of the line, listed in the
+      Spring/Summer 1965 catalogue simply as "The Bass Amplifier" and for much
+      of its life paired with the Silvertone 1444 bass. It is rated at 23 W. Players have long
+      used it for guitar as well. No drawing was read for it here, so no valve
+      list or chassis number is claimed, and the row is filed under the model
+      number.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Silvertone World (collector archive), "Model 1483" page. Supplies the
+          23 W rating, the Spring/Summer 1965 catalogue name "The Bass
+          Amplifier", the pairing with the 1444 bass, and the model's years,
+          1963 to 1967.
+        url: "https://www.silvertoneworld.net/amplifiers/1483/1483.html"
+
+  - designation: "Model 1485"
+    name: "Model 1485"
+    years: { start: 1963, end: 1966 }
+    wattage: 120
+    output: "push-pull 4×6L6GC"
+    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 6CG7, 6CG7, 6L6GC, 6L6GC, 6L6GC, 6L6GC]
+    key_change: >-
+      The biggest valve amplifier Sears ever sold, and the 1484's big
+      brother: a piggyback head over a cabinet of six 10-inch Jensen speakers,
+      rated at 120 W, with reverb, tremolo, a standby switch and a combined
+      footswitch. The drawing shows the 1484's habits at twice the size. Each
+      channel has its own bass and treble, two 6CG7s sit beside the 12AX7s, the
+      tremolo is the same sealed 306-2H lamp-and-photocell part, and there is
+      no rectifier valve: silicon diodes stacked with capacitors build a
+      500 V rail. Four 6L6GCs drive two output transformers, three speakers
+      on each. It was also the most expensive, at just under 240 dollars. No
+      chassis number was read for it, so this row is filed under the model
+      number.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Silvertone World (collector archive), Silvertone 1485 schematic.
+          Supplies the heater list (four 12AX7, two 6CG7, four 6L6GC), the
+          1N3194 diodes and capacitor stack making the 500 V rail, the 306-2H
+          tremolo part, the CS55 reverb unit and the two output transformers
+          each feeding three 10-inch speakers. The copy carries no chassis
+          number.
+        url: "https://www.silvertoneworld.net/schematics/silvertone_1485.pdf"
+      - desc: >-
+          Silvertone World (collector archive), "Model 1485" page. Supplies the
+          120 W rating, the six 10-inch Jensen speakers, the feature list,
+          the price of just under 240 dollars, and the model's years, 1963 to
+          1966.
+        url: "https://www.silvertoneworld.net/amplifiers/1485/1485.html"
+notes: >-
+  Silvertone model numbers changed with almost every catalogue, and the
+  service literature identifies each amplifier by a Sears chassis number
+  instead. This page files its rows by chassis number where one has been read
+  off a drawing (185.11040 for the 1484, 185.11020 for the 1482), and by the
+  catalogue model number where it has not. Dates come from the Sears
+  catalogue seasons the models appeared in, as collected by the Silvertone
+  World archive.
+
+  The summary's two Danelectro habits, the stacked solid-state supply and the
+  optical tremolo, belong to the larger amplifiers. The 1484 and 1485 have no
+  rectifier valve; the small 1481 and 1482 keep a 6X4, and the 1482 runs its
+  tremolo from a 6AU6 oscillator. The 1481, 1482 and 1485 drawings read here
+  are modern redraws or copies without a title block, not factory sheets.
