@@ -134,7 +134,7 @@ const openReadout = `${opening.label} · treble 5.0 · middle 5.0 · bass 5.0 �
   + ` 100 Hz ${fmtDb(openSummary.at100)} dB · 1 kHz ${fmtDb(openSummary.at1k)} dB`
   + ` · 5 kHz ${fmtDb(openSummary.at5k)} dB.`;
 
-const description = 'An interactive frequency-response lab for the passive tone stacks of the tube-amp era — the three-knob FMV network, the two-knob treble/bass stack, the tweed Super\'s split tone circuit, and the single tweed tone control — plotted live from the analytic transfer function, with presets built from the real component values of the circuits in the archive whose stacks it solves.';
+const description = 'An interactive frequency-response lab for the passive tone stacks of the tube-amp era — the three-knob FMV network, the two-knob treble/bass stack, the tweed Super\'s split tone circuit, and the one-knob treble cut — plotted live from the analytic transfer function, with presets built from the real component values of the circuits in the archive whose stacks it solves.';
 ---
 <Base title="Tone-stack lab: plot what the knobs do — Circuit Codex"
       description={description}>
@@ -288,7 +288,7 @@ const description = 'An interactive frequency-response lab for the passive tone 
         shallower, and the whole response stays below 0 dB across the midrange. The
         controls set where the network's three paths hand over to each other; they cannot
         remove the hand-over. That is the dashed reference curve until you pin a
-        comparison (the one-knob preset instead uses Tone at 0). The
+        comparison (the one-knob presets instead use Tone at 0). The
         stack has a voice of its own that no knob position turns off.</p>
       <p><strong>Insertion loss is real, and it is large.</strong> Look at where the
         deepest cut sits across the {threeKnob.length} three-knob presets — about
@@ -541,6 +541,13 @@ const description = 'An interactive frequency-response lab for the passive tone 
         against a 0.005 µF capacitor and a plate of a few tens of kilohms, not a quirk of
         the plot — and it is why a tweed tone control is so often described as doing
         nothing until it is nearly off.</p>
+      <p>The {displayId('ga40')} preset is the same branch in a different place. Gibson hung
+        it on the plate of the phase inverter's first half, after the preamp, and the
+        inverter's second half takes its signal from that plate's output — so the one
+        knob darkens both halves of the output stage at once. The parts are the tweed
+        ones, 1 MΩ and 0.005 µF, and the curve has the same habit of saving nearly all
+        its work for the bottom of the travel. What differs is the plate driving the
+        branch and the grid it feeds.</p>
       <p>It is also why the driving impedance is not a detail here. The Bassman's stack
         is fed from a follower stiff enough that the network barely loads it; this one is
         fed from a plate, and the bleed works <em>against</em> that plate resistance. Take

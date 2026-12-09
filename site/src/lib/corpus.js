@@ -1164,6 +1164,17 @@ const TONE_STACK_SPECS = [
     load: 'VR1',
     refs: { tonePot: 'VR2', cutCap: 'C3' },
   },
+  {
+    id: 'ga40', kind: 'single-knob', wiring: 'treble-cut',
+    blurb: 'The same one-knob cut as the tweed control — a capacitor and a rheostat bleeding treble to ground — in a different place. Gibson put it after the preamp, on the plate of the phase inverter\'s first half: 0.005 µF and a 1 MΩ pot whose wiper is grounded. The inverter\'s second half takes its signal from the first half\'s output, so the one control shapes both output valves.',
+    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RL4A' },
+    // The first output grid's return is the paraphase divider, RPA over RPB to
+    // ground; the inverted half's grid sits on the tap and draws no current.
+    load: ['RPA', 'RPB'],
+    omits: ['CC1'],
+    refs: { tonePot: 'VR3', cutCap: 'CT1' },
+    note: 'The control\'s signal node is the inverter plate, which reaches the first output valve\'s grid through a 0.02 µF coupler; that grid returns to ground through the paraphase divider, 470 kΩ over 7.5 kΩ, which is the load entered here. The drawing prints no taper for the Tone pot.',
+  },
 ];
 
 // Read but not plotted: multi-knob tone networks the wiring gate asserts that
@@ -1243,18 +1254,14 @@ const TONE_STACK_GATE_EXTRAS = [
     midLeg: { kind: 'ground' },
   },
   // Single-knob cuts: a capacitor and a rheostat bleeding treble to ground.
-  // 5F2-A is the lab's plotted preset and is walked from TONE_STACK_SPECS; the
-  // two below draw the same branch and are held here at lug level.
+  // 5F2-A and GA-40 are plotted presets and are walked from TONE_STACK_SPECS;
+  // the one below draws the same branch and is held here at lug level.
   {
     // The 6161 hangs a second, fixed 500 pF shunt (CT1) on the same node. The
     // gate walks the branch the control is in; the fixed cap is a parallel
     // element of the voicing, not part of the cut.
     id: '6161', kind: 'single-knob', wiring: 'treble-cut',
     refs: { tonePot: 'VR3', cutCap: 'CT2' },
-  },
-  {
-    id: 'ga40', kind: 'single-knob', wiring: 'treble-cut',
-    refs: { tonePot: 'VR3', cutCap: 'CT1' },
   },
   // Two-knob networks the wiring gate walks lug for lug but this lab has NO
   // model for as drawn (TONE_STACK_UNMODELLED_WIRINGS). Declared so the drawings
@@ -1333,7 +1340,7 @@ export function toneStackPresets() {
     // nothing but the next grid (the 5F4's runs straight into the phase
     // inverter with no coupling network) — solved unloaded, and said so.
     // A load given as a list is those parts in series to ground (the DR103's
-    // output resistor into its master volume).
+    // output resistor into its master volume, the GA-40's paraphase divider).
     const loadRefs = spec.load ? [].concat(spec.load) : [];
     const rLoad = loadRefs.reduce((sum, ref) => sum + val(ref), 0);
 
