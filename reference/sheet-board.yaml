@@ -1128,7 +1128,7 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 0
+      pot_orientation_flipped: 1
       section_swap: 0
       sheet_only_declared: 8
       sheet_only_undeclared: 0
@@ -1139,7 +1139,8 @@ amps:
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped: []
+    pot_orientation_flipped:
+    - VR3
     section_swap: []
     sheet_only_declared:
     - C19
@@ -1438,7 +1439,7 @@ summary:
   merged: 2
   misplaced: 0
   pot_as_resistor: 0
-  pot_orientation_flipped: 44
+  pot_orientation_flipped: 45
   section_swap: 0
   sheet_only_declared: 270
   sheet_only_undeclared: 0

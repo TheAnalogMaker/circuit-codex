@@ -1298,7 +1298,17 @@ amps:
         grouping: opposite-legs
         reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
         tube: 12ax7
-    declared: false
+    circuits:
+    - grounded_leg: none
+      id: h5
+      sockets:
+        V10:
+          feed:
+          - 2
+          return:
+          - 8
+      volts: 5.0
+    declared: true
     findings:
     - detail: pins [4, 5] are one leg at 6.3 V and opposite legs at 12.6 V
       kind: unclassified
@@ -1307,8 +1317,12 @@ amps:
       - 5
       socket: V1
     fully_established: false
-    no_factory_layout_sheet: JMI published no board-layout sheet for the AC30 and none was located; this
-      board is derived from the circuit drawing, so no factory drawing can establish its heater legs.
+    no_factory_layout_sheet: 'JMI published no board-layout sheet for the AC30 and none was located, and
+      the circuit drawing does not draw the 6.3 V chain: it letters the winding "6.3V 6A" with no centre
+      tap and no ground on either lead, and arrows both leads "TO VALVE HEATERS". At each ECC83 and the
+      ECC82 it marks the heater''s ends "4 5" and "9", the 6.3 V parallel grouping, but it never shows
+      how the supply is referenced to chassis or the order the valves are wired in. No factory drawing
+      can establish those.'
   b15n:
     centre_tapped_sockets: {}
     declared: false
@@ -1544,7 +1558,7 @@ amps:
     no_factory_layout_sheet: No Marshall board-layout sheet was located for the model 2204; this board
       is derived from the factory drawing sheets, so no factory drawing can establish its heater legs.
 summary:
-  declared_and_checked: 17
+  declared_and_checked: 18
   doubtful_sockets: 91
   doubtful_sockets_no_factory_sheet: 31
   doubtful_sockets_pending_a_read: 60
@@ -1553,4 +1567,4 @@ summary:
   layouts_with_no_factory_layout_sheet: 11
   links_needing_a_source_read: 23
   links_that_short_the_supply: 0
-  not_established: 23
+  not_established: 22
