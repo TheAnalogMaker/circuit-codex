@@ -7,6 +7,14 @@ anchors:
   T1.2: BP1                # OT primary centre tap (the <B+1> rail)
   T1.3: BP1                # OT primary, V4/V6 plate end
 
+series_bridge:
+  # 68 k input resistors on the jack-2 tips. OS/065 hangs each channel's 1 M
+  # leak on jack 2 (its normalling contact, closed on the tip with nothing
+  # plugged in), the jack side of that jack's 68 k; no DC grid current flows,
+  # so the netlist's grid node runs through the 68 k to the leak.
+  R1: "68 k Brilliant jack-2 input resistor — netlist node GV1A runs through it to the 1 M leak R3 at the jack-2 tip"
+  R12: "68 k Normal jack-2 input resistor — netlist node GV1B runs through it to the 1 M leak R14 at the jack-2 tip"
+
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Claimed 2026-09-02 after the drawing went clean against netlist.cir.
 schematic_claim: verified

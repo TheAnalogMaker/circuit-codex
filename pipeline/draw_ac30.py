@@ -48,25 +48,30 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "ac30" / "schematic.kica
 s = Sch()
 
 
-def input_pair(jrefs, srefs, ys, gbx, gy, leakref, leak_x, leak_y):
+def input_pair(jrefs, srefs, ys, gbx, gy, leakref):
     """Two input jacks, each through its own 68 kOhm stopper onto a shared grid
-    bus; the bus carries a 1 MOhm leak, drawn at (leak_x, leak_y)."""
-    for jref, sref, y in zip(jrefs, srefs, ys):
+    bus. OS/065 hangs the 1 MOhm leak on the FIRST jack of the pair (the one
+    it numbers "2"), off that jack's normalling contact, which rests on its tip
+    with nothing plugged in; the other jack's contact goes to chassis. The
+    contacts are not drawn, so the leak is drawn from the first jack's tip line
+    to ground, jack side of its 68 k — never on the grid bus."""
+    for k, (jref, sref, y) in enumerate(zip(jrefs, srefs, ys)):
         j = s.jack(jref, "1/4 in", 20, y + 2.54, mirror=True)
         l, r = s.series_h("R", sref, "68k", 42, y)
-        s.wire(j["tip"][0], y, l, y)
+        if k == 0:
+            s.wire(j["tip"][0], y, 34, y)
+            s.wire(34, y, l, y)
+            s.junction(34, y)
+            s.sym("R", leakref, "1M", 34, y + 3.81, lx=2.6)
+            s.gnd(34, y + 7.62)
+        else:
+            s.wire(j["tip"][0], y, l, y)
         s.wire(r, y, gbx, y)
         s.wire(j["sleeve"][0], y + 5.08, 30, y + 5.08)
         s.wire(30, y + 5.08, 30, y + 8.08)
         s.gnd(30, y + 8.08)
     s.wire(gbx, ys[0], gbx, ys[-1])
     s.junction(gbx, gy)
-    s.junction(gbx, ys[-1])
-    s.wire(gbx, ys[-1], gbx, leak_y)
-    if leak_x != gbx:
-        s.wire(gbx, leak_y, leak_x, leak_y)
-    s.sym("R", leakref, "1M", leak_x, leak_y + 3.81, lx=-9.4)
-    s.gnd(leak_x, leak_y + 7.62)
 
 
 def plate_load_side(ref, val, plate, rail, out, up=3.48, rise=3.28):
@@ -89,7 +94,7 @@ s.note('Rails: B+1 +320 V · B+N +290 V front end · B+P inverter · B+V vibrato
 
 # ===================== BRILLIANT + NORMAL CHANNELS — V1 ====================
 s.text('Brilliant channel', 16, 32, 1.6)
-input_pair(["J1", "J2"], ["R1", "R2"], [42, 54], 58, 48, "R3", 50, 58)
+input_pair(["J1", "J2"], ["R1", "R2"], [42, 54], 58, 48, "R3")
 # The JMI OS/065 drawing (3600×2492) prints the Brilliant input's grid lead
 # entering the envelope at "2", its 220k plate at "1" and cathode "3"; the
 # Normal half is 7/6/8 — so V1A is datasheet unit 2 and V1B unit 1.
@@ -98,7 +103,7 @@ s.wire(58, 48, v1a["g"][0], 48)
 TEE_BR = plate_load_side("R5", "220k", v1a["p"], "B+N", -10.0)   # 36.9
 
 s.text('Normal channel', 16, 71, 1.6)
-input_pair(["J3", "J4"], ["R12", "R13"], [78, 90], 58, 84, "R14", 58, 94)
+input_pair(["J3", "J4"], ["R12", "R13"], [78, 90], 58, 84, "R14")
 v1b = s.triode("V1B", "ECC83", 76, 84, unit=1)
 s.wire(58, 84, v1b["g"][0], 84)
 TEE_NO = plate_load_side("R6", "220k", v1b["p"], "B+N", -10.0)   # 72.9

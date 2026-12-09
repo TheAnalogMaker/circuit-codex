@@ -34,8 +34,12 @@ report a single voltage.
 
 ## Circuit walkthrough (short form)
 
-**Brilliant and Normal channels.** Six jacks, 68 kΩ input stoppers, 1 MΩ leaks
-→ **V1 (ECC83)**, one half each, both on 220 kΩ anode loads and that shared
+**Brilliant and Normal channels.** Two jacks a channel, each through its own
+68 kΩ resistor. Each channel's 1 MΩ leak sits on the jack the drawing numbers 2,
+on the jack side of its 68 kΩ, and is switched in by that jack's contact only
+while nothing is plugged into it. The jack numbered 1 grounds its own tip the
+same way, so input 2 alone works into a 68 kΩ divider and gives less gain. Both
+pairs feed **V1 (ECC83)**, one half each, both on 220 kΩ anode loads and that shared
 1.5 kΩ / 25 µF cathode. The channels differ in one part: the Normal side couples
 out through 0.047 µF, the Brilliant side through **500 pF**, a capacitor small
 enough that only the top of the band crosses it. That single component is the

@@ -96,8 +96,8 @@ parts:
   - { ref: R4,  a: [0, 88], b: [1, 88] }   # 1.5 kΩ SHARED cathode resistor, both channels
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C1.a: KV1 = +1.7 V (op-points); lead C1.b: 0 = +0.0 V (ground); more-positive lead is C1.a.
   - { ref: C1,  a: [0, 89], b: [1, 89] , plus: a }   # 25 µF shared cathode bypass
-  - { ref: R14, a: [0, 91], b: [1, 91] }   # 1 MΩ Normal input grid leak
-  - { ref: R3,  a: [0, 93], b: [1, 93] }   # 1 MΩ Brilliant input grid leak
+  - { ref: R14, a: [0, 91], b: [1, 91] }   # 1 MΩ Normal input leak, at the jack-2 (J3) tip
+  - { ref: R3,  a: [0, 93], b: [1, 93] }   # 1 MΩ Brilliant input leak, at the jack-2 (J1) tip
 
 offboard:
   - { id: T2,  ref: T2,  kind: xfmr,  edge: left,   at: 0.35, label: "Mains trans" }
@@ -243,22 +243,22 @@ runs:
   - { from: R4.a, to: C1.a }
   - { from: R4.b, to: [1.45, 88] }
   - { from: C1.b, to: [1.45, 89] }
-  - { from: R14.a, to: V1.pin7, via: [[91.6, 0.25], [91.6, 1.931], [83.4, 1.931]] }
+  - { from: R13.a, to: V1.pin7, via: [[89.4, -0.6], [89.4, 1.931], [83.4, 1.931]] }
   - { from: R14.b, to: [1.45, 91] }
-  - { from: R3.a, to: V1.pin2, via: [[93.8, 0.3], [93.8, 3.1], [80.6, 3.1], [80.6, 2.069]] }
+  - { from: R2.a, to: V1.pin2, via: [[88.9, 2.45], [88.9, 3.1], [80.6, 3.1], [80.6, 2.069]] }
   - { from: R3.b, to: [1.45, 93] }
 
   # === inputs — 68 kΩ at each jack onto the channel's grid bus ================
   - { from: J4.tip, to: R13.b, via: [[92.361, -1.5], [90.389, -1.5]] }
   - { from: J3.tip, to: R12.b, via: [[97.361, -1.5], [95.389, -1.5]] }
   - { from: R12.a, to: R13.a, via: [[94.611, -1.75], [89.611, -1.75]] }
-  - { from: R13.a, to: R14.a, via: [[90.3, -0.75], [91.4, -0.75]] }
+  - { from: R12.b, to: R14.a, via: [[95.7, -0.75], [91.4, -0.75]] }
   - { from: J4.sleeve, to: [1.45, 92], via: [[92.639, -1.95], [92, -1.95]] }
   - { from: J3.sleeve, to: [1.45, 96.6], via: [[97.639, -2.25], [96.6, -2.25]] }
   - { from: J2.tip, to: R2.b, via: [[92.361, 2.3], [90.389, 2.3]] }
   - { from: J1.tip, to: R1.b, via: [[97.361, 2.3], [95.389, 2.3]] }
   - { from: R1.a, to: R2.a, via: [[94.611, 2.55], [89.611, 2.55]] }
-  - { from: R2.a, to: R3.a, via: [[90.2, 1.6], [93.4, 1.6]] }
+  - { from: R1.b, to: R3.a, via: [[95.7, 1.6], [93.4, 1.6]] }
   - { from: J2.sleeve, to: [1.45, 93.6], via: [[92.639, 2.75], [93.6, 2.75]] }
   - { from: J1.sleeve, to: [1.45, 96.4], via: [[97.639, 3.05], [96.4, 3.05]] }
 
