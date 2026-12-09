@@ -24,7 +24,7 @@ items:
   - { ref: V5, part: "Tube", value: "6973", role: "Output beam power tube" }
   - { ref: V6, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier" }
   # --- iron ---
-  - { ref: T1, part: "Power transformer", value: "Valco E-3693A", role: "Mains transformer — centre-tapped HT winding (grounded), 5 V rectifier winding, 6.3 V heater winding. The drawing prints the part number and no winding voltages" }
+  - { ref: T1, part: "Power transformer", value: "Valco E-3693A", role: "Mains transformer — centre-tapped HT winding (centre tap grounded), 5 V rectifier winding, and a centre-tapped heater winding lettered \"6.3 V FIL.\" whose centre tap is arrowed to K, the 6973s' shared cathode node, not to chassis: the heaters sit at the output stage's cathode voltage. Its two ends are arrowed off with no socket drawn. The drawing prints the part number and no other winding voltages" }
   - { ref: T2, part: "Output transformer", value: "Valco 340-6", role: "Output transformer, centre-tapped primary; the centre tap is the reservoir node" }
   # --- inputs, both channels ---
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, panel-marked Treble" }

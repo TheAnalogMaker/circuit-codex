@@ -102,7 +102,9 @@ same ~2.4 V at two different sockets, because those two pins are one node.
 **Power.** A 5Y3-GT into a 20 µF reservoir feeds the output plates; 1 kΩ · 1 W
 drops to a 10 µF screen node; 15 kΩ drops again to the 10 µF rail that runs the
 inverter plates directly and each preamp channel through its own 100 kΩ. Three
-cans, two droppers, no choke and no standby.
+cans, two droppers, no choke and no standby. The heater winding is not
+referenced to chassis: the drawing takes its centre tap to the output valves'
+shared cathode, so every heater rides at that cathode's idle voltage, about 25 V here.
 
 ## The A markers
 
