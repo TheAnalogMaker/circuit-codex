@@ -17,6 +17,29 @@ summary: >-
   6V6 and 6L6, the last Les Paul amplifiers left the factory with 7591s and
   6EU7s.
 models:
+  - designation: "GA-30"
+    name: "GA-30"
+    years: { start: 1948, end: 1961 }
+    wattage: 14
+    output: "push-pull 2×6V6"
+    tubes: [6SC7, 6SJ7, 6SJ7, 6V6, 6V6, 5Y3]
+    key_change: >-
+      The mid-size GA amplifier through the whole octal era, and one of the
+      longest runs in the line: a two-channel combo with a 12-inch and an
+      8-inch speaker, an instrument channel and a microphone channel, and a
+      single tone control with a "tone expander" switch. Its front end already
+      shows the house habit of a pentode at the input, here two 6SJ7s beside a
+      6SC7 twin triode, into a pair of 6V6s. The cabinet changed three times
+      over thirteen years, from brown leatherette to two-tone to tweed.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA
+          (GA-25 - GA-50) Series". Supplies the GA-30's 14 W rating, its valves
+          (one 6SC7, two 6SJ7, two 6V6, a 5Y3), its speakers, controls and
+          coverings, 5,996 shipped, and its production from 1948 to 1961.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-25-ga-50-series/models"
+
   - designation: "GA-40"
     name: "GA-40 Les Paul, first circuit (6SJ7 / 6SN7)"
     years: { start: 1952, end: 1954 }
@@ -44,6 +67,34 @@ models:
         url: "https://schematicheaven.net/gibsonamps/ga40_2.pdf"
       - desc: "GuitarPlayer, 'Classic Gear: Gibson Les Paul GA-40 Amp' — the GA-40 Les Paul debuted in 1952 with 'three octal 6SJ7s and one 6SN7', and the model 'remained in the catalog until late 1962 or early '63' when Les Paul's agreement with Gibson ended"
         url: "https://www.guitarplayer.com/gear/classic-gear-gibson-les-paul-ga-40-amp"
+
+  - designation: "GA-77 Vanguard"
+    name: "GA-77 Vanguard"
+    years: { start: 1954, end: 1961 }
+    wattage: 25
+    output: "push-pull 2×6L6"
+    tubes: [12AX7, 12AY7, 12AU7, 6L6, 6L6, 5V4]
+    key_change: >-
+      Gibson's bigger combo of the 1950s, and an exception to the house style:
+      a 15-inch Jensen, a pair of 6L6s for 25 W, and nine-pin twin triodes
+      (a 12AX7, a 12AY7 and a 12AU7) rather than a pentode at the input. It
+      had separate bass and treble controls, and from 1958 a "fidelity"
+      control as well. Its tone circuit has a place in British amplifier
+      history too: the Vox archive records Dick Denney's 1961 Top Boost
+      circuit for the AC30 as borrowed from the GA-77.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA
+          (GA-55 - GA-79) Series". Supplies the GA-77 Vanguard's 25 W rating, its
+          valves (12AX7, 12AY7, 12AU7, two 6L6, a 5V4), the 15-inch speaker, its
+          controls by year, 1,220 shipped, and its production from 1954 to 1961.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-55-ga-79-series/models"
+      - desc: >-
+          Vox AC50 archive, "The Vox AC50 Amplifier - introduction". Supplies the
+          note, credited to Glen Lambert, that the AC30's 1961 Top Boost circuit
+          was "borrowed" by Dick Denney from the Gibson Vanguard GA-77.
+        url: "https://www.voxac50.org.uk/ac50_introduction.htm"
 
   - designation: "GA-40"
     name: "GA-40 Les Paul, 5879 circuit (the documented one)"
@@ -77,6 +128,53 @@ models:
       - desc: "Service thread on The Amp Garage — records that the 1954–1956 amplifiers used 6SJ7 preamp tubes and a 6SN7 phase inverter while from 1956 they used 5879 preamp tubes and a 12AX7 phase inverter with a cathode-biased 6V6 pair, calls the inverter an 'old fashioned basic paraphase phase splitter', and describes the tremolo as working by B+ and screen-voltage modulation of the pentode input tube"
         url: "https://ampgarage.com/forum/viewtopic.php?t=27749"
 
+  - designation: "GA-5 Skylark"
+    name: "GA-5 Skylark (first version)"
+    years: { start: 1958, end: 1962 }
+    wattage: null
+    output: "single-ended 6V6"
+    tubes: [7025, 6V6, 5Y3]
+    key_change: >-
+      Gibson's student amplifier: three valves, one 8-inch Jensen, two inputs
+      and one volume control. A 7025 (a low-noise 12AX7) drives a single 6V6.
+      It sold in large numbers, more than sixteen thousand shipped in five
+      years, and a GA-5T version with tremolo joined it from 1960. Its rating
+      is given as 4.5 W in the reference used here; the timeline leaves it
+      blank because only one source was read.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA (GA-5
+          - GA-20) Series". Supplies the GA-5 Skylark's valves (7025, 6V6, 5Y3),
+          the 8-inch Jensen speaker, the single volume control, 16,618 shipped,
+          its production from 1958 to 1962, and the GA-5T tremolo version of
+          1960 to 1962.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-5-ga-20-series/models"
+
+  - designation: "GA-79RVT"
+    name: "GA-79RVT (stereo)"
+    years: { start: 1960, end: 1967 }
+    wattage: 30
+    output: "4×6BQ5 (two stereo sides)"
+    tubes: [6EU7, 6EU7, 6EU7, 7199, 12AU7, 6BQ5, 6BQ5, 6BQ5, 6BQ5]
+    key_change: >-
+      Gibson's stereo amplifier, with reverb and tremolo. A six-sided
+      trapezoid cabinet holds two 10-inch speakers, and four 6BQ5s give 30 W
+      in mono or two 15 W sides in stereo. A stereo input sits beside the four
+      mono ones, with a mono-stereo switch. The
+      preamp uses the 6EU7 twin triodes that also front the last GA-40T, and
+      the rectifier is silicon.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA
+          (GA-55 - GA-79) Series". Supplies the GA-79RVT's rating (30 W mono, two
+          15 W stereo sides), its valves (three 6EU7, a 7199, a 12AU7, four
+          6BQ5), the silicon rectifier, the stereo input and mono-stereo switch,
+          the trapezoid cabinet, 1,134 shipped, and its production from 1960 to
+          1967.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-55-ga-79-series/models"
+
   - designation: "GA-40T"
     name: "GA-40T Les Paul, last circuit (7591 / 6EU7)"
     years: { start: 1962, end: 1963 }
@@ -100,3 +198,41 @@ models:
         url: "https://schematicheaven.net/gibsonamps/ga40t_crestline.pdf"
       - desc: "GuitarPlayer, 'Classic Gear: Gibson Les Paul GA-40 Amp' — the GA-40 Les Paul 'remained in the catalog until late 1962 or early '63' when Les Paul's agreement with Gibson ended, which is where this bracket closes"
         url: "https://www.guitarplayer.com/gear/classic-gear-gibson-les-paul-ga-40-amp"
+
+  - designation: "GA-30RVT Invader"
+    name: "GA-30RVT Invader"
+    years: { start: 1962, end: 1967 }
+    wattage: 25
+    output: "push-pull 2×7591"
+    tubes: null
+    key_change: >-
+      The GA-30 name carried into the 1960s with reverb and tremolo added, and
+      with the same output valves as the last Les Paul amplifier: a pair of
+      7591s for 25 W, ahead of 6EU7 and 12AU7 twin triodes. It has a 12-inch
+      and a 10-inch speaker. From late 1963 each channel gained its own bass
+      and treble in place of a single tone control. No valve list is claimed:
+      the reference used gives the rectifier as "0A2/5AR4", which does not
+      settle which was fitted.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA
+          (GA-25 - GA-50) Series". Supplies the GA-30RVT Invader's 25 W rating,
+          its preamp (four 6EU7, two 12AU7) and 7591 output pair, the speakers,
+          the change of controls in late 1963, 2,601 shipped, and its production
+          from 1962 to 1967.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-25-ga-50-series/models"
+
+notes: >-
+  The rows added beside the three GA-40s come from the Blue Book of Guitar
+  Values, which lists each GA model with its valves, rating, years and, for
+  many, the number Gibson shipped. They show the house style above as a
+  tendency, not a rule. The GA-30 and the Skylark keep a single tone
+  control, but the GA-77 Vanguard has nine-pin twin triodes
+  at its input and separate bass and treble, and by the 1960s the GA-30RVT and
+  GA-79RVT had reverb and per-channel tone controls. One Blue Book entry was
+  not used: it gives the 1948 GA-50 a pair of 6550 output valves and a 5AR4
+  rectifier, where its own entry for the tremolo GA-50T gives 6L6s and a 5V4,
+  and no Gibson drawing has been read here to settle it.
+  Dates in these rows are the reference's production ranges; none has been
+  checked against a dated Gibson drawing.
