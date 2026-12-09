@@ -39,9 +39,10 @@ heaters:
       Fender "Schematic & Wiring Diagram AA1164, Princeton Reverb Amp" (K-FD),
       drawing no. D 045427 rev A, both pages read from the cached renders. Both
       title blocks carry that same drawing title; page 1's reads SHEET 2 OF 2
-      under the header "PRINCETON REVERB-AMP AA1164" LAYOUT (crop
-      4500,3740-5700,4360), page 2's SHEET 1 OF 2 under "PRINCETON REVERB-AMP
-      AA1164" SCHEMATIC (crop 4420,3740-5520,4320). Page 2 draws the lowest secondary of TR1
+      (crop 4500,3740-5700,4360) and its sheet header "PRINCETON REVERB-AMP
+      AA1164" LAYOUT (crop 0,0-3800,250), page 2's SHEET 1 OF 2 (crop
+      4420,3740-5520,4320) and its header "PRINCETON REVERB-AMP AA1164"
+      SCHEMATIC (crop 0,0-3800,250). Page 2 draws the lowest secondary of TR1
       with three leads: the two ends arrowed "TO ALL 6.3V. HEATERS & PILOT
       LIGHT" and the middle lead taken to a ground arrow, with a 100 Ω resistor
       from each end lead to its own ground (crop 3750,2750-4850,3500). On page 1
@@ -56,8 +57,8 @@ heaters:
       12AX7s, the 12AT7 and the 7025 a short loop outside the socket rim ties
       pins 4 and 5 and pin 9 is a bare terminal (crops 2580,2350-2950,2750;
       3230,2350-3600,2750; 3980,2350-4350,2750; 4580,2350-4950,2750): the
-      6.3 V parallel grouping, the bare centre tap being the leg the arrow
-      stands in for. At both 6V6GTs heater pins 2 and 7 are bare terminals
+      6.3 V parallel grouping. No lead is drawn to either group; the arrows
+      stand in for both legs. At both 6V6GTs heater pins 2 and 7 are bare terminals
       (crops 1150,2300-1650,2750; 1850,2300-2350,2750); which is called feed
       and which return is this archive's choice, since neither leg is grounded.
     sockets:
@@ -75,9 +76,9 @@ heaters:
       Page 2 runs the two leads of the top secondary to the 5U4GB's filament
       pins, the upper lead to pin 2 with the +420 V line leaving it and the
       lower to pin 8, and puts no ground on that winding (crop
-      4050,2780-4550,3150). Page 1 lands one YELLOW lead, curving round the
+      3800,2780-4600,3150). Page 1 lands one YELLOW lead, curving round the
       socket's left side, on pin 2 and the other on pin 8, with the RED +420 V
-      lead leaving pin 8 and no ground at either pin (crop 500,2250-1050,2750).
+      lead leaving pin 8 and no ground at either pin (crop 300,1850-1450,2800).
       The filament carries the rectified B+, so neither leg is grounded and it
       is never on the 6.3 V chain.
     sockets:
@@ -359,8 +360,10 @@ runs:
   # A floating pair whose winding centre tap is grounded: two conductors, one
   # per leg, socket to socket, the pilot lamp across them at the transformer
   # end. The sheet arrows the chain from both lamp terminals, so the socket
-  # order (V5 → V6 → V4 → V3 → V2 → V1) is this archive's convention; the
-  # landings at every socket are the sheet's. The sheet's 100 Ω pair (one from
+  # order (V5 → V6 → V4 → V3 → V2 → V1) is this archive's convention. Of the
+  # landings, the sheet draws only the 4+5 strap at each noval; pin 9 and the
+  # 6V6GT pins 2/7 are bare terminals there, so those landings follow the
+  # valves' basing. The sheet's 100 Ω pair (one from
   # each lamp terminal to chassis) is not drawn — see scope below. The 5U4GB
   # is heated from the 5 V winding.
   - { from: TR1.green1, to: PL1.a, style: heater, via: [[-3.2, 0.499]] }
