@@ -37,13 +37,48 @@ models:
       this bracket is the year of the latest drawing cited here that still shows
       this circuit, not a dated changeover — no source cited here dates the
       changeover itself, which is why a year sits unclaimed between this row and
-      the next.
+      the next GA-40 row.
     circuit_ref: null
     sources:
       - desc: "Gibson factory drawing captioned 'GA40 1954' — tube-location strip V1 6SJ7 'Mic Amp', V2 6SJ7 'Instr Amp', V3 6SJ7 'Driver', V4 6SN7 'Phase Inverter — Tremolo', V5 and V6 6V6GT 'Output', V7 6V6GT 'Tremolo', V8 5V4G 'Rectifier'; printed component legend R1–R39 and C1–C20; transformers T1 GA-40P (650 V C.T. at 120 mA, 6.3 V C.T. at 3.25 A, 5 V at 2.0 A) and T2 Z3533 (10,000 Ω primary, 5 to 8 Ω secondary); chokes L1 GA25C 10 H at 120 mA and L2 E1896 30 H at 30 mA. No voltages are printed anywhere on the sheet"
         url: "https://schematicheaven.net/gibsonamps/ga40_2.pdf"
       - desc: "GuitarPlayer, 'Classic Gear: Gibson Les Paul GA-40 Amp' — the GA-40 Les Paul debuted in 1952 with 'three octal 6SJ7s and one 6SN7', and the model 'remained in the catalog until late 1962 or early '63' when Les Paul's agreement with Gibson ended"
         url: "https://www.guitarplayer.com/gear/classic-gear-gibson-les-paul-ga-40-amp"
+
+  - designation: "GA-8"
+    name: "GA-8 Gibsonette, tone-control circuit (12AX7 / two 6V6 in parallel)"
+    years: { start: 1954, end: 1961 }
+    wattage: 8
+    output: "parallel single-ended 2×6V6GT"
+    tubes: [12AX7, 6V6GT, 6V6GT, 5Y3GT]
+    key_change: >-
+      The small amplifier of the line. It has a twin triode at the front where
+      the GA-40s of the 1950s have pentodes, and no phase inverter at all. Its
+      two 6V6s are not a push-pull pair. They are wired in
+      parallel, plate to plate, screen to screen and cathode to cathode, on one
+      200 Ω cathode resistor and one single-ended output transformer, with the
+      second grid fed from the first through 470 Ω. The house traits it keeps
+      are cathode bias with no bias supply and a single tone control. Gibson
+      used the GA-8 number on other circuits too. An earlier sheet headed
+      "Gibsonette" shows the same four tubes with a volume control and no tone
+      control; Radiomuseum records a first version with a 6SJ7 in place of the
+      12AX7, dated 1952/1953; and the "GA-8" drawing on Gibson's own support
+      pages is a later push-pull amplifier with a 6EU7, a 6C4, two 6BQ5s and a
+      6CA4. The drawing documented here is undated, and the bracket is
+      Radiomuseum's for the tone-control model, which it prints with a question
+      mark.
+    circuit_ref: "ga8-gibsonette"
+    sources:
+      - desc: "Gibson circuit drawing lettered 'GA-8' beneath its voltage note — tube-location strip 12AX7, 6V6GT, 6V6GT, 5Y3GT; two 82 kΩ input resistors and a 1 MΩ leak; 100 kΩ plate loads and 1.5 kΩ cathode resistors on both triodes; a 1 MΩ audio volume control with a 1 MΩ linear tone control, 0.0047 µF and 500 µµF; two 6V6 with plates, screens and cathodes common, a shared 200 Ω cathode resistor with a 20 µF bypass, a 220 kΩ grid leak and 470 Ω into the second grid; output transformer lettered 'GA-9-O'; supply 20 µF reservoir, 500 Ω, 10 kΩ and 22 kΩ droppers with 10 µF at each node; working voltages annotated beside the circuit (350, 320, 250, 240, 160, 16 and 1.2 V), measured to chassis with a 20,000 Ω/V meter"
+        url: "https://el34world.com/charts/Schematics/Files/Gibson/Gibson_ga_8_6v6.pdf"
+      - desc: "Radiomuseum, 'GA8 Gibsonette, later (with tone-control)' — dates the model '1954–1961 ?', lists 12AX7, 6V6GT, 6V6GT and 5Y3GT, gives 8 W output, and describes the output stage as two 6V6 in parallel rather than push-pull, with the tone control after the first triode"
+        url: "https://www.radiomuseum.org/r/gibsonco_ga8_gibsonette_later_with_tone_control.html"
+      - desc: "Radiomuseum, 'GA8 Gibsonette, early' — a first version with a 6SJ7, two 6V6GT and a 5Y3GT, dated 1952/1953, with the note that the later model has a 12AX7 instead of the 6SJ7 and both 6V6 connected in parallel"
+        url: "https://www.radiomuseum.org/r/gibsonco_ga8_gibsonette_early.html"
+      - desc: "Gibson 'Gibsonette Model Amplifier' circuit drawing (Gibson Inc., Kalamazoo, Mich.) — the same four tubes and parallel output stage with a volume control and no tone control; a separate sheet with its own printed voltages"
+        url: "https://schematicheaven.net/gibsonamps/gibsonette.pdf"
+      - desc: "Gibson's own published 'GA-8' drawing — a different, later amplifier under the same number: V1 6EU7, V2 6C4, V3 and V4 6BQ5, V5 6CA4, push-pull output"
+        url: "https://images.gibson.com/Lifestyle/Support/Files/Schematics/GA-8.PDF"
 
   - designation: "GA-40"
     name: "GA-40 Les Paul, 5879 circuit (the documented one)"

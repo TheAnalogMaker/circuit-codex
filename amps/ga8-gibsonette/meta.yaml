@@ -1,0 +1,58 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+#
+# WHICH GA-8. Gibson put this model number on more than one circuit, so the id
+# is model-qualified (docs/schema.md, "Ids and colliding designations"). This
+# entry is the Gibsonette with one 12AX7, two 6V6 wired in PARALLEL on a
+# single-ended output transformer, a 5Y3, and a volume and a tone control — the
+# drawing lettered "GA-8" beneath its voltage note. The source-identification
+# note (docs/sources/ga8-source-note.md) says which published drawing is which.
+id: "ga8-gibsonette"
+name_style: "Gibson GA-8 Gibsonette-style"
+family: other
+era:
+  # The drawing is UNDATED — no date, no revision box, no drawing number. The
+  # bracket is the one Radiomuseum publishes for the tone-control Gibsonette,
+  # and Radiomuseum prints it with a question mark ("1954–1961 ?"). It is an
+  # outer bound from that one catalogue entry, not a production record.
+  start: 1954
+  end: 1961
+wattage: 8
+tubes: [12AX7, 6V6GT, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: none
+  output_stage: parallel-single-ended   # two 6V6 strapped plate to plate, screen to screen, cathode to cathode; no splitter
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # no documented derivation from another circuit in this corpus
+  influenced: []
+conventions:
+  designators: functional   # designators carry a role code (RL1 plate load, RK1 cathode resistor, RD1 rail dropper)
+  notation: us
+sources:
+  - desc: "Gibson, circuit drawing lettered \"GA-8\" beneath its voltage note, with a \"TUBE LOCATION\" strip reading 12AX7, 6V6GT, 6V6GT, 5Y3GT. This is the revision documented here. Supplies every component value, the parallel connection of the two 6V6, the volume and tone controls, the output-transformer lettering \"GA-9-O\" and the working voltages printed beside the circuit, with the note \"ALL VOLTAGES MEASURED TO CHASSIS WITH 20,000 Ω/V METER\". The drawing carries no date and no reference designators. It draws the first 6V6's grid lead crossing the coupling capacitor's lead without a dot; this page reads that crossing as a joint. The copy cited is a clean reprint inside a later page frame headed \"GA-8 6V6\". Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/Files/Gibson/Gibson_ga_8_6v6.pdf"
+  - desc: "Gibson, \"Gibsonette Model Amplifier\" circuit drawing (Gibson Inc., Kalamazoo, Mich.). A different, simpler sheet of the same amplifier, cited to show what this page is not: it has a volume control and no tone control. It shares the tube strip, the \"GA9-O\" output-transformer lettering and the two 6V6 in parallel, but it is a separate drawing with its own printed voltages, and no value or voltage on this page is taken from it. On the archived copy the supply dropper next to the rectifier carries no legible value and the second 6V6's grid resistor cannot be read past its first two digits. The archive's index lists this file as \"GA-8 Gibsonette\". Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/gibsonamps/gibsonette.pdf"
+  - desc: "Gibson, hand-lettered \"GA-8\" circuit drawing published on Gibson's own support pages. A later amplifier under the same model number, cited only to show what this page is not: its tube list reads 6EU7, 6C4, two 6BQ5 and a 6CA4, and its two output tubes work in push-pull. No part or voltage on this page comes from it."
+    url: "https://images.gibson.com/Lifestyle/Support/Files/Schematics/GA-8.PDF"
+  - desc: "Radiomuseum, \"GA8 Gibsonette, later (with tone-control)\". Supplies the model name behind this page's style name, the era range recorded here (printed as \"1954–1961 ?\", question mark included), the 8 W output figure, and an independent description of the circuit: 12AX7, two 6V6GT and a 5Y3GT, the two 6V6 in parallel rather than push-pull, and a tone control after the first triode whose effect depends on the volume setting."
+    url: "https://www.radiomuseum.org/r/gibsonco_ga8_gibsonette_later_with_tone_control.html"
+  - desc: "Radiomuseum, \"GA8 Gibsonette, early\". Supplies the model's earlier history: a first version with a 6SJ7 in place of the 12AX7, dated 1952/1953, and the statement that the later model has a 12AX7 with both 6V6 connected in parallel."
+    url: "https://www.radiomuseum.org/r/gibsonco_ga8_gibsonette_early.html"
+verification:
+  status: draft   # Three reasons, all stated rather than tuned away.
+                  # (1) The printed chart contradicts itself across the 22 kΩ
+                  # dropper: +250 V above it and +240 V below it, while the
+                  # chart's own preamp figures put 1.6 mA through it (35 V).
+                  # The +240 V node is marked disputed in voltages.yaml.
+                  # (2) The drawing is undated and the era bracket is one
+                  # catalogue's, printed with a question mark.
+                  # (3) One joint on the drawing is read, not lettered: the
+                  # first 6V6's grid lead crosses the coupler's lead with no dot.
+                  # No board layout is published, so the page has no layout
+                  # drawing and no machine-checked heater declaration.
+# Day the circuit landed in the corpus — the feed's pubDate for a draft.
+added: 2026-12-09
+contributors: [TheAnalogMaker]

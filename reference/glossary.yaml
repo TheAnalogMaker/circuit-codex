@@ -322,6 +322,21 @@ terms:
       - { label: "5F6-A — Tweed Bassman-style", href: "/amps/5f6a/" }
       - { label: "Amp builder calculators", href: "/reference/guides/calculators/" }
 
+  - term: Parallel single-ended
+    slug: parallel-single-ended
+    sort_key: parallel single ended
+    definition: >-
+      A single-ended output stage built from two or more power tubes wired in
+      parallel: plate to plate, screen to screen, cathode to cathode, with the same
+      signal on every grid. The tubes add their current into one single-ended
+      output transformer, so the stage needs no phase inverter and still runs
+      class A. Each tube works into a multiple of the transformer's primary
+      impedance, and a shared cathode resistor is a fraction of the value one tube
+      would take.
+    related: [single-ended, push-pull, phase-inverter, bias]
+    appears:
+      - { label: "GA-8 — Gibson GA-8 Gibsonette-style", href: "/amps/ga8-gibsonette/" }
+
   - term: Paraphase
     slug: paraphase
     sort_key: paraphase
@@ -464,12 +479,13 @@ terms:
     slug: single-ended
     sort_key: single ended
     definition: >-
-      An output stage built around one power tube, passing the whole signal
-      waveform through it rather than splitting the load between a push-pull pair.
+      An output stage built around one power tube — or several wired in parallel
+      as one — passing the whole signal waveform through it rather than splitting
+      the load between a push-pull pair.
       It needs no phase inverter, runs class A, and its even-order distortion and
       supply-ripple sensitivity are part of the compressed voice of the smallest
       amps in this archive.
-    related: [push-pull, phase-inverter, bias]
+    related: [push-pull, parallel-single-ended, phase-inverter, bias]
     appears:
       - { label: "5E1 — Tweed Champ-style", href: "/amps/5e1/" }
       - { label: "6V6GT reference page", href: "/reference/tubes/6v6gt/" }

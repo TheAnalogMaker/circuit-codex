@@ -1,0 +1,80 @@
+* GA-8 (Gibson GA-8 Gibsonette-style, tone-control drawing) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of the Gibson drawing lettered "GA-8" beneath its voltage note — one
+* 12AX7, two 6V6 in parallel on one output transformer, a 5Y3, a volume control
+* and a tone control (see meta.yaml). No drawing reproduced.
+*
+* Designators are functional (the corpus's own). The drawing letters NO reference
+* designators at all, so there are none to reuse and none are invented as fact.
+* See bom.yaml.
+*
+* WHICH GA-8. Gibson used this model number on more than one circuit. This is
+* the 12AX7 / two-6V6 / 5Y3 one WITH the tone control. The earlier sheet headed
+* "Gibsonette" (no tone control) and the later 6EU7 / 6C4 / 6BQ5 / 6CA4 sheet are
+* different drawings; no part or voltage here comes from either.
+*
+* ASSUMPTIONS — stated, not hidden.
+*  - RECTIFIER: the 5Y3 and the power transformer are not modelled (no corpus
+*    netlist simulates its supply). The reservoir is driven at the +350 V the
+*    drawing prints at the rectifier's filament, and everything below it is
+*    DERIVED through the drawing's own droppers: 500 Ohm to the output-transformer
+*    node, 10 kOhm on to the screen node, 22 kOhm on to the preamp node. A driven
+*    node proves nothing, so +350 is not in voltages.yaml.
+*  - OUTPUT TRANSFORMER: the drawing letters it "GA-9-O" and prints no impedance
+*    and no winding resistance. Primary DC resistance is omitted (the corpus
+*    convention), so both 6V6 plates sit on the node below the 500 Ohm dropper.
+*    The drawing prints +320 V at the plates and nothing at that node, so the
+*    comparison at BP2 carries the missing winding drop — see voltages.yaml.
+*  - PARALLEL PAIR: both plates on one primary lead, both screens on the +250
+*    node, both cathodes on ONE 200 Ohm resistor, and both control grids on the
+*    one driven node — the first directly, the second through 470 Ohm. The
+*    drawing lets the first grid's lead cross the coupling capacitor's lead with
+*    no dot; read as a joint, because unjoined the first valve has no signal and
+*    the second no DC return (notes.md).
+*
+* DC-open caps are MODELLED where BOTH leads land on a named DC node (the two
+* cathode-bypass cans and the driver -> output-grid coupler). Caps with a lead
+* inside the volume/tone network stay out, and so do the filter cans — a can
+* across a derived rail moves no operating point. Heaters, the pilot lamp and the
+* mains side are not modelled.
+.include models/12ax7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 350
+
+* --- supply chain, as drawn: reservoir -> 500 -> OT node -> 10k -> screens -> 22k -> preamp
+RD1 BP1 BP2 500
+RD2 BP2 BP3 10k
+RD3 BP3 BP4 22k
+
+* --- V1A, first stage ------------------------------------------------------
+* Two jacks, each through its own 82 kOhm onto the grid; one 1 MOhm leak at the
+* first jack's tip. With nothing in jack 2 its contact rests on jack 1's tip, so
+* both 82 kOhm resistors start from the one node. No grid current flows, so the
+* network sets no operating point; it is here because the drawing letters it.
+RIN1 G1A NIN 82k
+RIN2 G1A NIN 82k
+RG1  NIN 0 1meg
+RL1  BP4 P1A 100k
+XV1A P1A G1A K1A 12AX7
+RK1  K1A 0 1.5k
+CK1  K1A 0 20u
+
+* --- V1B, driver -----------------------------------------------------------
+* Grid on the volume control's wiper: at DC it returns to ground through the
+* 1 MOhm track (RVOL stands in for it). Cathode 1.5 kOhm, NOT bypassed.
+RVOL G1B 0 1meg
+RL2  BP4 P1B 100k
+XV1B P1B G1B K1B 12AX7
+RK2  K1B 0 1.5k
+
+* --- V2, V3: two 6V6 in parallel, cathode bias ------------------------------
+* One 0.022 uF coupler from the driver plate onto the grid node, 220 kOhm leak
+* to ground. V2's grid is that node; V3's grid reaches it through 470 Ohm.
+CC2  P1B G2 0.022u
+RG2  G2 0 220k
+RGS  G3 G2 470
+XV2  BP2 BP3 G2 KOUT 6V6GT
+XV3  BP2 BP3 G3 KOUT 6V6GT
+RKO  KOUT 0 200
+CKO  KOUT 0 20u

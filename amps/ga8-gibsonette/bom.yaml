@@ -1,0 +1,66 @@
+# Parts list for the Gibson GA-8 Gibsonette, tone-control drawing, read from the
+# Gibson circuit drawing lettered "GA-8" beneath its voltage note (meta.yaml,
+# first source).
+#
+# Designators are FUNCTIONAL — the corpus's own. The drawing letters NO reference
+# designators at all: not on the bottles, not on the passives. The bottle
+# numbering below is this corpus's, chosen to run in signal order (the drawing's
+# own "TUBE LOCATION" strip reads 12AX7, 6V6GT, 6V6GT, 5Y3GT), and it is stated
+# here rather than implied.
+#
+# A designator here means the SCHEMATIC draws that part. What the DC netlist
+# asserts is a narrower set, stated in netlist.cir's own header. Parts the
+# drawing resolves whose wiring this entry does not draw — the mains side, the
+# jacks, the speaker, the pilot lamp — carry ref "—" (annotation only), the same
+# convention the GA-40 and the tweed entries use.
+#
+# Crop boxes for every value are in notes.md ("Where each fact was read").
+notes: "Capacitor values are open at DC and do not enter the operating-point netlist; they are listed for completeness, and the ones whose BOTH leads land on a named DC node are modelled anyway so their placement is fixed in the data. The drawing prints no wattages, no working voltages and no tolerances anywhere, so none is stated here: a resistor is listed by its resistance alone and a capacitor by its capacitance alone. The drawing letters the tubes \"6V6\" and \"5Y3\" beside the circuit and \"6V6GT\" and \"5Y3GT\" in its tube-location strip; the strip's fuller names are used."
+items:
+  # --- bottles ---
+  - { ref: V1, part: "Tube", value: "12AX7", role: "Both preamp stages — the drawing letters each half \"1/2 12AX7\" (V1A first stage, V1B driver)" }
+  - { ref: V2, part: "Tube", value: "6V6GT", role: "Output beam power tube, first of the parallel pair — its grid sits directly on the driven node" }
+  - { ref: V3, part: "Tube", value: "6V6GT", role: "Output beam power tube, second of the parallel pair — its grid reaches the driven node through RGS" }
+  - { ref: V4, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier (V4A/V4B); the supply leaves from its filament" }
+  # --- iron ---
+  - { ref: T1, part: "Power transformer", value: "Gibson (no number printed)", role: "Mains transformer — centre-tapped HT winding with the tap grounded, a rectifier filament winding, and a heater winding with one end grounded. The drawing prints the windings, a grounded screen beside the core, and no part number or voltage" }
+  - { ref: T2, part: "Output transformer", value: "Gibson GA-9-O", role: "Single-ended output transformer, one primary winding shared by both 6V6 plates. The drawing letters it \"GA-9-O\" and prints no primary or secondary impedance and no winding resistance" }
+  # --- inputs ---
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Input 1, with a contact that grounds its tip when nothing is plugged in (annotation only)" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Input 2, drawn with a switching contact. Its tip, that contact and the lead from input 1's tip all meet at one joint ahead of the second 82 kΩ resistor, so as drawn a guitar in either jack drives both resistors (annotation only)" }
+  - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ", role: "Grid leak, input 1's tip to ground — ahead of both 82 kΩ resistors" }
+  - { ref: RIN1, part: "Carbon comp resistor", value: "82 kΩ", role: "Input 1 series resistor into the V1A grid" }
+  - { ref: RIN2, part: "Carbon comp resistor", value: "82 kΩ", role: "Input 2 series resistor into the same grid" }
+  # --- V1A, first stage ---
+  - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ", role: "V1A plate load, off the preamp rail" }
+  - { ref: RK1, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V1A cathode bias" }
+  - { ref: CK1, part: "Electrolytic capacitor", value: "20 µF", role: "V1A cathode bypass, positive to the cathode" }
+  - { ref: CC1, part: "Coupling capacitor", value: "0.022 µF", role: "V1A plate → the top of the volume control and the tone control's wiper" }
+  # --- volume and tone ---
+  - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Volume, lettered \"1M AUD.\" — top of the track from the coupler, bottom to ground, wiper to the V1B grid" }
+  - { ref: VR2, part: "Linear potentiometer", value: "1 MΩ", role: "Tone, lettered \"1M LIN.\" — wiper on the coupler's output, one end to ground through CT1, the other end to the volume wiper through CT2" }
+  - { ref: CT1, part: "Film capacitor", value: "0.0047 µF", role: "Tone, treble-cut leg — tone control's end to ground" }
+  - { ref: CT2, part: "Mica capacitor", value: "500 pF", role: "Tone, treble-pass leg — tone control's other end to the volume wiper (the drawing letters it \"500 µµF\")" }
+  # --- V1B, driver ---
+  - { ref: RL2, part: "Carbon comp resistor", value: "100 kΩ", role: "V1B plate load, off the preamp rail" }
+  - { ref: RK2, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V1B cathode bias — no bypass capacitor is drawn" }
+  - { ref: CC2, part: "Coupling capacitor", value: "0.022 µF", role: "V1B plate → the 6V6 grids" }
+  # --- two 6V6 in parallel ---
+  - { ref: RG2, part: "Carbon comp resistor", value: "220 kΩ", role: "6V6 grid leak to ground, shared by both grids" }
+  - { ref: RGS, part: "Carbon comp resistor", value: "470 Ω", role: "Series resistor into the second 6V6's grid from the driven node — the usual guard against two paralleled valves oscillating against each other" }
+  - { ref: RKO, part: "Power resistor", value: "200 Ω", role: "SHARED 6V6 cathode bias resistor — both bottles' current through one resistor, with no bias supply anywhere in the amplifier. The drawing prints no wattage; by its own chart (+16 V) it dissipates about 1.3 W" }
+  - { ref: CKO, part: "Electrolytic capacitor", value: "20 µF", role: "6V6 cathode bypass, positive to the cathodes" }
+  # --- power supply ---
+  - { ref: CF1, part: "Electrolytic capacitor", value: "20 µF", role: "Reservoir can at the rectifier filament — the node the drawing marks +350 V" }
+  - { ref: RD1, part: "Power resistor", value: "500 Ω", role: "Reservoir → output-transformer node. It carries the whole amplifier's current. The drawing prints no wattage" }
+  - { ref: CF2, part: "Electrolytic capacitor", value: "10 µF", role: "Smoothing at the output-transformer node" }
+  - { ref: RD2, part: "Carbon comp resistor", value: "10 kΩ", role: "Output-transformer node → the screen node the drawing marks +250 V" }
+  - { ref: CF3, part: "Electrolytic capacitor", value: "10 µF", role: "Smoothing at the screen node" }
+  - { ref: RD3, part: "Carbon comp resistor", value: "22 kΩ", role: "Screen node → the preamp rail the drawing marks +240 V" }
+  - { ref: CF4, part: "Electrolytic capacitor", value: "10 µF", role: "Smoothing on the preamp rail" }
+  # --- annotation only ---
+  - { ref: "—", part: "Speaker", value: "10 in", role: "Single speaker on the output transformer's secondary (annotation only). The drawing draws one speaker and letters no size or impedance; the 10-inch size is Radiomuseum's" }
+  - { ref: "—", part: "Film capacitor", value: "0.022 µF", role: "Mains-side capacitor from one line leg to chassis (annotation only). Do not build this: it predates grounded three-wire practice" }
+  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, in one line leg (annotation only)" }
+  - { ref: "—", part: "Fuse", value: "not printed", role: "Mains fuse, in the other line leg; the drawing prints no rating (annotation only)" }
+  - { ref: "—", part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp across the heater winding, one terminal on the grounded end (annotation only)" }
