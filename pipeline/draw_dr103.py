@@ -363,8 +363,8 @@ s.text("Power — mains transformer with 100 / 117.5 / 225 / 250 V primary taps 
        "(omitted); silicon bridge of four UF5408s; a series-pair 220 uF "
        "reservoir bank with 220 k sharing resistors;", 20, 232, 1.35)
 s.text("100 ohm / 1 k / 47 k / 22 k rail droppers, and a 470 ohm feed to the "
-       "EL34 screens. C19 is a two-section 50 uF can in one housing: RB5 and "
-       "RB6 balance its halves, and their junction is the can's mid-point.",
+       "EL34 screens. C19 is a two-section 50 uF can, one section on HT2 and one on "
+       "HT3, its common terminal stacked on the 220 uF C20.",
        20, 237, 1.35)
 for x, dU, dL, lab, lx_off in [(44, "D1", "D3", "HT_A", -8),
                                (64, "D2", "D4", "HT_B", 8)]:
@@ -406,15 +406,27 @@ s.wire(d1r, PY, 132, PY)
 s.junction(132, PY)
 s.wire(132, PY, 132, PY - 3)
 s.glabel("B+2", 132, PY - 3, 90)
+# HT2 / HT3 filtering, as both supply drawings read here wire it: a
+# two-section 50 uF · 450 V can whose sections sit on HT2 (C19A) and HT3
+# (C19B) with ONE common negative terminal, and that common terminal stacked on
+# a 220 uF · 350 V can (C20) to ground — a series stack, so neither 350 V part
+# sees the full rail. One 220 k across the HT2 section (RB5) and one across the
+# lower can (RB6) share the stack.
+MID = PY + 9.0
 s.junction(137, PY)
-s.sym("C", "C19", "2x50u", 137, PY + 3.81)
-s.gnd(137, PY + 7.62)
+s.sym("C", "C19A", "50u", 137, PY + 3.81, lx=-6.4)
+s.wire(137, PY + 7.62, 137, MID)
 s.wire(132, PY, 149, PY)
 s.junction(143, PY)
 s.sym("R", "RB5", "220k", 143, PY + 3.81)
-s.sym("R", "RB6", "220k", 143, PY + 11.43)
-s.junction(143, PY + 7.62)
-s.gnd(143, PY + 15.24)
+s.wire(143, PY + 7.62, 143, MID)
+s.wire(137, MID, 170, MID)          # the can's common terminal; crosses RD2's lead
+s.junction(143, MID)
+s.sym("R", "RB6", "220k", 143, MID + 3.81)
+s.gnd(143, MID + 7.62)
+s.junction(156, MID)
+s.sym("C", "C20", "220u", 156, MID + 3.81)
+s.gnd(156, MID + 7.62)
 s.junction(149, PY)
 s.sym("R", "RD2", "470 10W", 149, PY + 3.81, lx=2.4)
 s.wire(149, PY + 7.62, 149, PY + 10.5)
@@ -426,11 +438,8 @@ s.junction(165, PY)
 s.wire(165, PY, 165, PY - 3)
 s.glabel("B+3", 165, PY - 3, 90)
 s.junction(170, PY)
-s.sym("C", "C20", "220u", 170, PY + 3.81)
-s.gnd(170, PY + 7.62)
-s.junction(176, PY)
-s.sym("R", "RB7", "220k", 176, PY + 3.81)
-s.gnd(176, PY + 7.62)
+s.sym("C", "C19B", "50u", 170, PY + 3.81, lx=2.4)
+s.wire(170, PY + 7.62, 170, MID)
 s.wire(165, PY, 180.19, PY)
 d4l, d4r = s.series_h("R", "RD4", "47k 2W", 184, PY)
 s.wire(d4r, PY, 192, PY)

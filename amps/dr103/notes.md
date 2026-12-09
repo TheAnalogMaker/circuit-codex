@@ -64,7 +64,11 @@ Power: a silicon bridge into a reservoir of two 220 µF · 350 V capacitors in
 series with 220 kΩ balancing resistors, then a standby switch to HT1, which
 feeds the output plates and the transformer centre tap directly. 100 Ω · 5 W
 takes it to HT2; 470 Ω · 10 W carries HT2 on to the screen bus; 1 kΩ takes HT2
-down to HT3, the preamp rail. HT3 then drops hard — 47 kΩ · 2 W to the
+down to HT3, the preamp rail. HT2 and HT3 are filtered by one two-section
+50 µF · 450 V can, a section on each rail, whose common terminal is not grounded
+but stacked on a 220 µF · 350 V can to ground, with a 220 kΩ resistor across
+the HT2 section and another across the lower can: the same trick as the
+reservoir, so no 350 V part sees the whole rail. HT3 then drops hard — 47 kΩ · 2 W to the
 second-stage plate load, another 22 kΩ · 2 W to the input valve and the driver —
 which is why the first stages idle around 160 V off a rail that starts near 480.
 The bias supply is its own diode, a 1 kΩ series resistor, 100 µF and 47 kΩ, and

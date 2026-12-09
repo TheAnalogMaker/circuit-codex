@@ -37,6 +37,7 @@ nodes:
   BP1:  { chart: null, note: "HT1 — EL34 plates and output-transformer centre tap. DRIVEN at 480 V as the netlist's one stated assumption; the OT primary DCR is omitted, so every plate sits here" }
   BP2:  { chart: null, note: "HT2, after the 100 Ohm 5 W dropper — feeds the EL34 screen bus and the preamp chain" }
   BSCR: { chart: null, note: "EL34 screen bus, after the 470 Ohm 10 W feed from HT2. The drop across it is the model's total screen current; each valve then has its own 100 Ohm stopper" }
+  BMID: { chart: null, note: "The common negative terminal of the two-section 50 uF HT2/HT3 filter can, stacked on the 220 uF can to ground. Two 220 kOhm resistors, one across the HT2 section and one across the lower can, hold it at about half of HT2" }
   BP3:  { chart: null, note: "HT3, after the 1 kOhm 1 W dropper — the preamp rail proper: the V2A cathode follower's plate and both phase-inverter plate loads hang here" }
   BP4:  { chart: null, note: "second-stage rail, after the 47 kOhm 2 W dropper — carries only the V2B 220 kOhm plate load, which is why the drop across that resistor is so large" }
   BP5:  { chart: null, note: "input and driver rail, after the 22 kOhm 2 W dropper — the V1 plate loads, the V3B plate load and the V3A cathode follower's plate all sit here" }

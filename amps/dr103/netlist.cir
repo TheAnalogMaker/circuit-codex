@@ -43,7 +43,8 @@
 * a 100 k pot, 100 R to ground, 47 nF out, plus the 270 R / 10 nF leg at the
 * feedback node — every branch DC-isolated by a capacitor). The mains
 * transformer, bridge, reservoir bank and bias rectifier are replaced by the two
-* ideal sources. Input grid stoppers carry no DC and are left to the layout
+* ideal sources; the HT2/HT3 filter stack below is carried, balancing resistors
+* included. Input grid stoppers carry no DC and are left to the layout
 * gate's series_bridge declaration. Heaters and the pilot neon are not modelled.
 .include models/12ax7.inc
 .include models/12at7.inc
@@ -61,6 +62,18 @@ RD2 BP2 BSCR 470
 RD3 BP2 BP3 1k
 RD4 BP3 BP4 47k
 RD5 BP4 BP5 22k
+* HT2/HT3 filter stack, as the wiring diagram and the Issue-3 supply sheet both
+* wire it: a two-section 50 uF can with one section on HT2 and one on HT3 and
+* ONE common negative terminal (BMID), stacked on a 220 uF can to ground. The
+* two 220 k resistors across the HT2 section and the lower can are a real DC
+* path (about 1 mA off HT2) and set the joint at half of HT2, so they are
+* modelled; the three cans are open at DC and are carried so the layout gate
+* can prove where they land.
+RB5 BP2 BMID 220k
+RB6 BMID 0 220k
+C19A BP2 BMID 50u
+C19B BP3 BMID 50u
+C20 BMID 0 220u
 
 * --- V1 (ECC83) input valve: Brilliant and Normal channels, shared cathode ---
 * Both halves sit on 220 k plate loads off the most-dropped rail and share one

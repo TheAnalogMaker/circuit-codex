@@ -98,11 +98,11 @@ items:
   - { ref: RD1, part: "Power resistor", value: "100 Ω · 5 W", role: "Dropper HT1 (plates) → HT2" }
   - { ref: RD2, part: "Power resistor", value: "470 Ω · 10 W", role: "Feed from HT2 to the EL34 screen bus" }
   - { ref: RD3, part: "Power resistor", value: "1 kΩ · 2 W", role: "Dropper HT2 → HT3 (preamp rail); the factory Issue-3 sheet letters 1 W here" }
-  - { ref: C19, part: "Electrolytic capacitor", value: "50 µF · 450 V (×2)", role: "HT2/HT3 filter can, a series pair in one housing" }
-  - { ref: RB5, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Balancing resistor for the 50 µF can, upper" }
-  - { ref: RB6, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Balancing resistor for the 50 µF can, lower" }
-  - { ref: C20, part: "Electrolytic capacitor", value: "220 µF · 350 V", role: "HT3 filter" }
-  - { ref: RB7, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Balancing resistor for the HT3 filter" }
+  - { ref: C19A, part: "Electrolytic capacitor", value: "50 µF · 450 V", role: "HT2 filter — one section of a two-section can; its negative is the can's common terminal, which sits on C20" }
+  - { ref: C19B, part: "Electrolytic capacitor", value: "50 µF · 450 V", role: "HT3 filter — the can's other section, on the same common terminal" }
+  - { ref: RB5, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Balancing resistor across the HT2 section, HT2 to the can's common terminal" }
+  - { ref: C20, part: "Electrolytic capacitor", value: "220 µF · 350 V", role: "Lower can of the HT2/HT3 filter stack, from the 50 µF can's common terminal to ground" }
+  - { ref: RB6, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Balancing resistor across the lower can, common terminal to ground" }
   - { ref: RD4, part: "Power resistor", value: "47 kΩ · 2 W", role: "Dropper HT3 → second-stage rail" }
   - { ref: C21, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Second-stage rail filter" }
   - { ref: RD5, part: "Power resistor", value: "22 kΩ · 2 W", role: "Dropper second-stage rail → input and driver rail" }
