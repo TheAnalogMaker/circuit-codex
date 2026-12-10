@@ -1,0 +1,31 @@
+# amps/s1484/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  # The netlist drives both 6L6GC plates at one printed figure (475 V) and
+  # models no output-transformer primary resistance, so the two plate ends of
+  # the primary are one node. The centre tap is NOT anchored: it is the 480 V
+  # rail <BP1>, which the netlist does not carry at all.
+  T2.1: PLATE              # OT primary, V8 plate end
+  T2.3: PLATE              # OT primary, V7 plate end
+
+element_pins:
+  # Each V2 half's grid is the wiper of its channel's VOLUME control, whose
+  # bottom end is on the ground bus: the netlist models that path as a 1 M
+  # leak from the grid to ground.
+  RG2A: [R20.2, R20.3]     # channel 1 VOLUME, wiper -> grounded end
+  RG2B: [R21.2, R21.3]     # channel 2 VOLUME, wiper -> grounded end
+
+# Transformer terminals this sheet letters as global labels instead of drawing
+# them as transformer pins: the sheet draws no power transformer, because T1
+# has two separate HT windings and a bias winding and each is lettered by its
+# leads. Read by verify_schematic_nets.py's UNFED RECTIFIER, which never
+# infers a terminal from a label's name.
+winding_labels:
+  HT1_A: ht_a      # upper HT winding (5.75 ohm), the end on the C26/C27 junction
+  HT1_B: ht_b      # its other end; doubler diodes D1 and D2
+  HT2_A: ht_a      # lower HT winding (6.2 ohm), the end on the C28/C29 junction
+  HT2_B: ht_b      # its other end; doubler diodes D3 and D4
+  BIAS_AC: bias    # the bias winding's live end, bias rectifier D5; its other
+                   # end is on the chassis

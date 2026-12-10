@@ -7,8 +7,8 @@
 # below is this corpus's, not the sheet's.
 #
 # READ THE NETLIST'S SCOPE BLOCK FIRST. Nine of the figures below are INPUTS, not
-# results: this amplifier's B+ comes from a stacked capacitor multiplier whose
-# intermediate rails the drawing never labels, so the preamp plate voltages are
+# results: this amplifier's B+ comes from two stacked voltage doublers whose
+# intermediate nodes the drawing never labels, so the preamp plate voltages are
 # driven at their own printed values and it is the CATHODES that are derived and
 # gated. Each gated preamp node is therefore a test of the drawn cathode resistor
 # and the tube model at the printed plate voltage — a real check, but a narrower
@@ -17,7 +17,8 @@
 # One printed figure cannot be placed on any node at all. The sheet letters "55 V"
 # beside R43, V5's 1 MΩ grid leak — but that resistor runs from V5's grid, which
 # sits behind the 0.01 µF coupler C16 and can only be at 0 V DC, down to the
-# chassis. No DC potential exists anywhere on it. It is recorded here as an
+# chassis. No DC potential exists anywhere on it. The figure sits in the gap
+# between R43 and the lead rising from V4B's plate. It is recorded here as an
 # unplaced figure rather than forced onto a node; see notes.md.
 source: "Silvertone factory drawing, title block 'SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040', voltages lettered on the nodes and measured (note 3) with a 20,000 Ω/volt meter. Printed: 6L6GC plates 475 V and the rail above them 480 V; 6L6GC screens 340 V; fixed bias −36 V; V1 plates 100 V and shared cathode 1.1 V; V2 plates 93 V and cathodes 1.1 V; V3A plate 100 V and cathode 4 V; V3B plate 225 V and cathode-side tap 125 V; V4A plate 160 V and cathode 1.5 V, V4B cathode 0.8 V; V5 plates 215 V and shared cathode 8.2 V; V6 plate 120 V and cathode 1.5 V; the tremolo network 205 V and −1.5 V; and an unplaced 55 V beside R43."
 nodes:
@@ -56,7 +57,7 @@ nodes:
     note: "informational — DRIVEN INPUT at the printed 475 V, both 6L6GC plates. The drawing also prints 480 V one node up, at the top of the capacitor-multiplier stack and the transformer centre tap, and 85 Ω for each primary half; no netlist in this corpus models output-transformer primary resistance, so the 5 V between those two printed figures is stated rather than simulated. What the stage reports instead is its idle current, which the load-line explorer prints"
   BSCR:
     chart: null
-    note: "informational — DRIVEN INPUT at the printed 340 V, the 6L6GC screen node. It is fed through CH.1, whose DC resistance the drawing does not print, so it cannot be derived from the 480 V rail"
+    note: "informational — DRIVEN INPUT at the printed 340 V, the 6L6GC screen node, which also feeds V3's two plate loads, the reverb driver's and the tremolo oscillator's. It is fed through CH.1 from the junction of C26 and C27, and the drawing prints neither that junction's voltage nor the choke's DC resistance, so it cannot be derived from the 480 V rail"
   NBIAS:
     chart: null
     note: "informational — DRIVEN INPUT at the printed −36 V, the junction of R35 and R36 (330 kΩ each) that fixed-biases both output grids. It comes from a separate negative supply, D5 with C30 100 µF · 50 V, which no operating-point netlist in this corpus simulates"
@@ -74,10 +75,10 @@ nodes:
     note: "informational — DRIVEN INPUT at the printed 93 V, V2B plate"
   P3A:
     chart: null
-    note: "informational — DRIVEN INPUT at the printed 100 V, V3A plate (load R34 100 kΩ, whose far end is the unlabelled preamp rail)"
+    note: "informational — DRIVEN INPUT at the printed 100 V, V3A plate (load R34 100 kΩ, whose far end is the printed 340 V node)"
   P3B:
     chart: null
-    note: "informational — DRIVEN INPUT at the printed 225 V, V3B plate: the cathodyne's plate output, load R33 68 kΩ against R30's 68 kΩ in the cathode"
+    note: "informational — DRIVEN INPUT at the printed 225 V, V3B plate: the cathodyne's plate output, load R33 68 kΩ (from the printed 340 V node) against R30's 68 kΩ in the cathode"
 
   # --- informational: derived, no printed figure to compare against -------------
   K3B:

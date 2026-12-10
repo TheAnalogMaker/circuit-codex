@@ -202,9 +202,13 @@ UNCHECKED_NETWORKS = {
             "A model for either would have to be written first.",
     "ac30": "The Cut control is the AC15's differential top cut (250 kOhm, 0.0047 uF "
             "across the phase-inverter outputs). No lab model.",
-    "s1484": "No schematic.kicad_sch in the corpus, so there is no drawing for this gate "
-             "to read. Its two channels' bass network plus treble-cut rheostat are "
-             "recorded in bom.yaml and netlist.cir only.",
+    "s1484": "One Bass + Treble network per channel, the same network drawn twice between "
+             "V1 and V2: 100 kOhm into a 1 MOhm Bass pot bridged by 0.0015 uF and 0.02 uF "
+             "with a 68 kOhm foot, 100 kOhm from the Bass wiper to the top of the Volume "
+             "control, and a 1 MOhm Treble pot whose top takes 680 pF from the network's "
+             "input, whose foot goes to ground through 0.01 uF and whose wiper is that same "
+             "Volume-top node (all three Treble terminals used; factory sheet 185.11040). "
+             "No lab model.",
 }
 
 
