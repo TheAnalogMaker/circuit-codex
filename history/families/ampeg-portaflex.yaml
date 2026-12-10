@@ -1,20 +1,59 @@
 family: ampeg-portaflex
-title: "The Ampeg Portaflex line"
+title: "The Ampeg line"
 maker_style: "American-style"
 summary: >
-  Ampeg's answer to the problem of carrying a bass rig: a combo whose chassis
-  hangs upside-down from the lid, so the amplifier folds away inside its own
-  cabinet for the walk to the gig. The Portaflex arrived in 1960 as the 25-watt
-  B-15 and stayed in production, revision by revision, for two decades. Its
-  circuit is unusually consistent across the first ten years — two identical
-  channels, each a pair of high-mu octal triode stages around a passive bass and
-  treble network, feeding one more octal twin triode that both drives and
-  inverts, into a push-pull pair of American beam power tubes with negative
-  feedback taken from the speaker winding. The factory drawings list the same
-  six bottles for the B-15N, B-15NC and B-15NF: three 6SL7 twin triodes, two
-  6L6GC beam power tubes and a 5AR4 rectifier. The line's later chapters swap
-  that octal front end for a noval one and the rectifier tube for silicon.
+  Ampeg began as a bass company, and this line is told mostly through its
+  most famous bass amplifier, with the guitar combos Ampeg built alongside it.
+  The Portaflex was Ampeg's answer to the problem of carrying a bass rig: a
+  combo whose chassis hangs upside-down from the lid, so the amplifier folds
+  away inside its own cabinet for the walk to the gig. It arrived in 1960 as
+  the 25-watt B-15 and stayed in production, revision by revision, for two
+  decades. Its circuit is unusually consistent across the first ten years —
+  two identical channels, each a pair of high-mu octal triode stages around a
+  passive bass and treble network, feeding one more octal twin triode that
+  both drives and inverts, into a push-pull pair of American beam power tubes
+  with negative feedback taken from the speaker winding. The factory drawings
+  list the same six bottles for the B-15N, B-15NC and B-15NF: three 6SL7 twin
+  triodes, two 6L6GC beam power tubes and a 5AR4 rectifier. The line's later
+  chapters swap that octal front end for a noval one and the rectifier tube
+  for silicon. The flip-top was never only a bass amplifier: Ampeg built
+  guitar and accordion Portaflexes beside the B-15, with 12-inch speakers,
+  reverb and vibrato. The guitar combos on the timeline run from the 1958 Jet,
+  through the Reverberocket of 1961, one of the first production amplifiers
+  with reverb built in, to the Gemini I of 1964. They are not Portaflexes, and
+  each of their rows says so.
 models:
+  - designation: "J-12 Jet"
+    name: "J-12 Jet (first version) — an Ampeg guitar combo, not a Portaflex"
+    years: { start: 1958, end: 1963 }
+    wattage: 12
+    output: "push-pull 2×6V6GT"
+    tubes: [6SN7, 6SN7, 6V6GT, 6V6GT, 5Y3]
+    key_change: >
+      Not a Portaflex, but the small guitar combo Ampeg was building when the
+      Portaflex arrived, and the amplifier the company first tried reverb on.
+      It belongs to Ampeg's "Universal" series, so called because the amps
+      served guitar, accordion and microphone alike. One 12-inch speaker, two
+      6SN7 twin triodes, a pair of 6V6GTs and a 5Y3 rectifier give about 12 W,
+      with volume, tone and tremolo. In April 1961 Ampeg built a reverb
+      prototype onto a Jet, which became the Reverberocket. The Jet name came
+      back from 1967 to 1970 on a different, 7591-powered circuit, which this
+      row does not cover.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Universal Series
+          (Jet, Mercury, & Rocket Models)". Supplies the series history, the J-12
+          Jet's 12 W rating, its valves (two 6SN7, two 6V6GT, a 5Y3), its
+          controls, its 1958-1963 production, and the later 7591 version of
+          1967-1970.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-universal-series-jet-mercury-rocket-models/models"
+      - desc: >-
+          Guitar Player, "The Ampeg Reverberocket is a Reverb-o-File's Dream"
+          (Dave Hunter). Supplies the April 1961 reverb prototype built as an
+          add-on to the Jet.
+        url: "https://www.guitarplayer.com/gear/the-ampeg-reverberocket-is-a-reverb-o-files-dream"
+
   - designation: "B-15"
     name: "B-15 Portaflex, first model"
     years: { start: 1960, end: 1961 }
@@ -58,6 +97,88 @@ models:
       - desc: "Wikipedia, \"Ampeg Portaflex\" — \"B-15 was replaced by the B-15N in 1961\""
         url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
 
+  - designation: "B-12N"
+    name: "B-12N Portaflex (12-inch guitar and accordion version)"
+    years: { start: 1961, end: 1965 }
+    wattage: 25
+    output: "push-pull 2×6L6GC"
+    tubes: null
+    key_change: >
+      The B-15N's chassis behind a 12-inch speaker, aimed at guitar and
+      accordion rather than bass: the same two channels with their own volume,
+      bass and treble, and the same 6SL7 preamp and 6L6GC output pair, in the
+      same flip-top cabinet. Ampeg later drew the B-12NC and B-15NC on one
+      sheet. No valve list is claimed here: the reference used gives a 5U4G
+      rectifier, where Ampeg's own B-15N drawing prints a 5AR4.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Portaflex
+          Series". Supplies the B-12N as a 25 W, 12-inch guitar or accordion
+          Portaflex with three 6SL7s, two 6L6GCs and a 5U4G rectifier, two
+          channels with volume, treble and bass each, made 1961-1965.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-portaflex-series/models"
+
+  - designation: "B-12X"
+    name: "B-12X Portaflex (with reverb and vibrato)"
+    years: { start: 1961, end: 1965 }
+    wattage: 30
+    output: "push-pull 2×6L6GC"
+    tubes: [6SL7, 6SL7, 6SL7, 6SL7, 6SL7, 6SN7, 6L6GC, 6L6GC, 6V6, 5U4]
+    key_change: >
+      The guitarist's Portaflex. Ampeg added reverb and vibrato to the
+      flip-top and gave the reverb its own small amplifier: a single 6V6
+      drives a separate "echo" speaker in its own small cabinet, while the
+      6L6GC pair drives the main 12-inch speaker. Ten valves in all. In late 1964
+      a revised B-12XY raised the output to 50 W on 7027A valves.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Portaflex
+          Series". Supplies the B-12X as a 30 W, ten-valve Portaflex (five 6SL7,
+          one 6SN7, two 6L6GC, one 6V6 for the echo speakers, a 5U4 rectifier)
+          with vibrato and reverb, made 1961-1965, and the 50 W B-12XY revision
+          of late 1964-1965.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-portaflex-series/models"
+
+  - designation: "R-12-R Reverberocket"
+    name: "R-12-R Reverberocket — an Ampeg guitar combo, not a Portaflex"
+    years: { start: 1961, end: 1963 }
+    wattage: 15
+    output: "push-pull 2×6V6GT"
+    tubes: [6SL7, 6SL7, 6SN7, 6SN7, 6V6GT, 6V6GT, 5Y3GT]
+    key_change: >
+      Not a Portaflex, but Ampeg's most important guitar combo of the years the
+      Portaflex was new: one of the first production amplifiers with reverb
+      built in. Ampeg showed it at the summer NAMM show in July 1961, about a
+      year and a half before Fender's first reverb combo. Its output stage is
+      the one a tweed Deluxe player would recognise, two 6V6GTs and a 5Y3
+      rectifier for about 15 W, ahead of an all-octal preamp of 6SL7s and
+      6SN7s. That made it break up earlier than the jazz players Ampeg sold to
+      wanted, and later versions moved to 7591 output valves. Sources
+      disagree on when: one has the change in late 1962 or early 1963, the
+      other lists the 6V6 model to 1963 and a 7591 model in 1964.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Guitar Player, "The Ampeg Reverberocket is a Reverb-o-File's Dream"
+          (Dave Hunter). Supplies the July 1961 NAMM debut, schematics from May
+          1961, about 15 W from two 6V6GTs and a 5Y3, the octal preamp of two
+          6SL7s and two 6SN7s, Ken Fischer's account of the jazz players'
+          complaints, and the move to 7591 valves in late 1962 or early 1963.
+        url: "https://www.guitarplayer.com/gear/the-ampeg-reverberocket-is-a-reverb-o-files-dream"
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Universal Series
+          (Jet, Mercury, & Rocket Models)". Supplies the R-12R as a 15 W
+          seven-valve combo, made 1961-1963, and the 7591A-powered R-12R-B of
+          1964.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-universal-series-jet-mercury-rocket-models/models"
+      - desc: >-
+          GGJaguar's Guitarium (collector archive), "Ampeg Reverberocket R-12-R
+          (December 1962)". Supplies a dated surviving example with two 6V6GTs
+          at 15 W RMS, two 6SL7s, two 6SN7s and a 5Y3GT.
+        url: "https://www.ggjaguar.com/62rr.htm"
+
   - designation: "B-15NB"
     name: "B-15NB Portaflex, blue check"
     years: { start: 1962, end: 1964 }
@@ -73,6 +194,25 @@ models:
     sources:
       - desc: "Wikipedia, \"Ampeg Portaflex\" — the 1962 update fitted \"a solid-state rectifier called the B-15NB\""
         url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
+
+  - designation: "B-18N"
+    name: "B-18N Portaflex (18-inch speaker)"
+    years: { start: 1963, end: 1967 }
+    wattage: 50
+    output: "push-pull 2×7027A"
+    tubes: [6SL7, 6SL7, 7199, 7027A, 7027A, 5AR4]
+    key_change: >
+      The bigger bass Portaflex: an 18-inch speaker and twice the B-15's power
+      from a pair of 7027A beam tubes, the bottle the B-15S would adopt in 1971.
+      The two-channel layout and flip-top cabinet carry over.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Portaflex
+          Series". Supplies the B-18N as a 50 W bass Portaflex with one 18-inch
+          speaker, two 6SL7s and a 7199 in the preamp, two 7027As and a 5AR4
+          rectifier, made 1963-1967.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-portaflex-series/models"
 
   - designation: "B-15NC"
     name: "B-15NC Portaflex (shared drawing with the B-12NC)"
@@ -96,6 +236,37 @@ models:
       - desc: "Wikipedia, \"Ampeg Portaflex\" — the line \"went back to a tube rectifier and changed to a printed circuit board in 1964\""
         url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
 
+  - designation: "G-12 Gemini I"
+    name: "G-12 Gemini I — an Ampeg guitar combo, not a Portaflex"
+    years: { start: 1964, end: 1968 }
+    wattage: null
+    output: "push-pull 2×7591A"
+    tubes: null
+    key_change: >
+      Not a Portaflex. The Gemini series, named after the space programme, was
+      Ampeg's first guitar line with its controls on the front, as the
+      Portaflex already had them. The
+      Gemini I is a two-channel 1×12 combo with separate bass and treble on
+      each channel, reverb and tremolo, two 7591A output valves and a silicon
+      rectifier. Its preamp valves are listed differently by the two sources
+      used here, and so is its power: 22 W in one, 20 W RMS in the other.
+      Neither is given in the timeline. One collector reports the model in the
+      Ampeg range until 1972; the reference used here dates it 1964-1968.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Gemini Series".
+          Supplies the series' 1964 introduction and name, the G-12 Gemini I as a
+          22 W two-channel 1×12 combo with two 7591As and a silicon rectifier,
+          reverb and tremolo, made 1964-1968.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-gemini-series/models"
+      - desc: >-
+          GGJaguar's Guitarium (collector archive), "Ampeg Gemini I G-12 (1965)".
+          Supplies a dated example's specification (two 7591A, 20 W RMS, three
+          12AX7, a 7199 and a 6CG7, silicon rectifier), its place as a step up
+          from the Reverberocket, and the model staying in the range until 1972.
+        url: "https://www.ggjaguar.com/gem1.htm"
+
   - designation: "B-15NF"
     name: "B-15NF Portaflex (shared drawing with the B-12NF)"
     years: { start: 1965, end: 1971 }
@@ -114,6 +285,46 @@ models:
         url: "https://ampeg.com/data/6/0a000509142f661ff7d9e701b/application/pdf/"
       - desc: "Wikipedia, \"Ampeg Portaflex\" — the mid-1965 revision brought \"fixed bias tubes and a single-baffle cabinet\""
         url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
+
+  - designation: "B-12XT"
+    name: "B-12XT Portaflex"
+    years: { start: 1965, end: 1968 }
+    wattage: 50
+    output: "push-pull 2×7027A"
+    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 6CG7, 7199, 7027A, 7027A, 5AR4]
+    key_change: >
+      The guitar Portaflex rebuilt on nine-pin valves: four 12AX7s, a 6CG7 and
+      a 7199 in front of a 7027A pair, with two 12-inch speakers, vibrato and
+      reverb. It is the first Portaflex on this page whose preamp leaves the
+      octal 6SL7 behind.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Portaflex
+          Series". Supplies the B-12XT as a 50 W 2×12 Portaflex with four 12AX7s,
+          a 6CG7, a 7199, two 7027As and a 5AR4, two channels with vibrato and
+          reverb, made 1965-1968.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-portaflex-series/models"
+
+  - designation: "SB-12"
+    name: "SB-12 Portaflex"
+    years: { start: 1965, end: 1971 }
+    wattage: 25
+    output: "push-pull"
+    tubes: null
+    key_change: >
+      The small Portaflex: one channel, one 12-inch speaker, and two inputs so
+      it could serve string bass or other instruments. Its output valves
+      changed during production, from 7868 or 7591A to 6L6GC, so no single
+      valve list is given.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Portaflex
+          Series". Supplies the SB-12 as a 25 W single-channel Portaflex with one
+          12-inch Jensen speaker, two 12AX7s, output valves of 7868 or 7591A in
+          early models and 6L6GC later, made 1965-1971.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-portaflex-series/models"
 
   - designation: "B-15S"
     name: "B-15S Portaflex"
@@ -152,14 +363,22 @@ models:
         url: "https://ampeg.com/data/6/0a00050911e1661efc8393e08/application/pdf/"
 
 notes: >
-  Every valve complement above that is claimed at all is read from an Ampeg
+  Every valve complement in the B-15 rows above is read from an Ampeg
   title block, because the Portaflex is one of the lines where the factory
   wrote the complement into the drawing rather than leaving it to the tube
   chart. That makes one widely repeated claim easy to check and easy to
   correct: no Portaflex drawing in Ampeg's own published schematic library
   specifies 7591 output tubes. The B-15N, B-15NC and B-15NF sheets all print
   6L6GC, and the B-15S prints 7027A. The 7591 belongs to Ampeg's guitar
-  amplifiers of the same years, not to the Portaflex.
+  amplifiers of the same years, such as the later Reverberockets and the
+  Gemini I, not to the B-15. The one exception the sources used here record
+  is the small SB-12, which the Blue Book lists with 7868 or 7591A output
+  valves in early examples; no Ampeg drawing read for this page confirms it.
+
+  The rows for the other Portaflexes (B-12N, B-12X, B-18N, B-12XT, SB-12) and
+  for the guitar combos rest on the Blue Book of Guitar Values, a magazine
+  history and a collector's archive, not on factory drawings, and their dates
+  are those references' production ranges.
 
   Two gaps are left open rather than filled. The first B-15 of 1960 and the
   solid-state-rectifier B-15NB of 1962 have no factory drawing read here, so

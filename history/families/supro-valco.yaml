@@ -71,6 +71,68 @@ models:
       - desc: "Wikipedia, 'Valco' — the company chronology behind this bracket's upper end: Valco was established in 1940 by Victor Smith, Al Frost and Louis Dopyera of the National Dobro Company, built under Supro, Airline, National and Oahu and 'produced amplifiers under contract for Gretsch, Harmony, and Kay', merged with the Kay Musical Instrument Company in 1967, and the merged company folded the following year"
         url: "https://en.wikipedia.org/wiki/Valco"
 
+  - designation: "S6400 Supreme"
+    name: "Supro Supreme (S6400)"
+    years: { start: 1964, end: 1968 }
+    wattage: 17
+    output: "push-pull 2×6973"
+    tubes: [12AX7, 12AX7, 6973, 6973, 5Y3]
+    key_change: >-
+      The plainest of the 6973 amplifiers: one channel, three inputs, and just
+      a volume control and a tone control in front of a pair of 6973s and a
+      5Y3 rectifier, into one 10-inch Jensen. It shows how far down the range
+      Valco took the 6973, the small nine-pin output valve that sets these
+      amplifiers apart.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Supro Electric Tube Amplifiers: Early
+          Models". Supplies the Supreme's 17 W rating, its valves (two 12AX7,
+          two 6973, a 5Y3), the single channel with volume and tone, the 10-inch
+          Jensen, and its production from 1964 to 1968.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
+
+  - designation: "S6450 Royal Reverb"
+    name: "Supro Royal Reverb (S6450)"
+    years: { start: 1964, end: 1966 }
+    wattage: 17
+    output: "push-pull 2×6973"
+    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 12AX7, 6EU7, 6973, 6973, 5U4]
+    key_change: >-
+      The 6973 chassis grown to nine valves with reverb and tremolo added: two
+      channels with a volume and a tone control each, a reverb control, and
+      tremolo speed and intensity, into two 10-inch Jensens. The output stage
+      stays at a pair of 6973s, so the extra valves buy effects rather than
+      power.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Supro Electric Tube Amplifiers: Early
+          Models". Supplies the Royal Reverb's 17 W rating, its valves (five
+          12AX7, a 6EU7, two 6973, a 5U4), its controls, the two 10-inch
+          Jensens, and its production from 1964 to 1966.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
+
+  - designation: "S6497 Combo Tremolo"
+    name: "Supro Combo Tremolo (S6497)"
+    years: { start: 1964, end: 1968 }
+    wattage: 35
+    output: "push-pull 2×6L6GC"
+    tubes: [12AX7, 12AX7, 12AX7, 6L6GC, 6L6GC, 5U4G]
+    key_change: >-
+      Where the line goes when it needs more than a 6973 can give: the same
+      two-channel layout with a volume and a tone control per channel and
+      tremolo, but a pair of 6L6GCs and a 5U4G for 35 W into one 15-inch
+      Jensen.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Blue Book of Guitar Values, "Supro Electric Tube Amplifiers: Early
+          Models". Supplies the Combo Tremolo's 35 W rating, its valves (three
+          12AX7, two 6L6GC, a 5U4G), its controls, the 15-inch Jensen, and its
+          production from 1964 to 1968.
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
+
   - designation: "1624T"
     name: "Supro Dual Tone"
     years: { start: 1965, end: 1965 }
@@ -93,3 +155,13 @@ models:
         url: "https://el34world.com/charts/Schematics/files/Supro/Supro_1624t_schematic_263.pdf"
       - desc: "Measurement set taken on a 1965 Supro 1624T and published by Stevem on The Amp Garage, 17 August 2022: HT secondary 336 V AC per leg unloaded and 323 V loaded at idle, '6973 plate=369', '6973 screen=350', '6973 grid resistor =250 ohm, idle voltage 24', preamp readings by socket, and 16 W RMS into 8 Ω at clipping with 19.6 W peak"
         url: "https://ampgarage.com/forum/viewtopic.php?t=35643"
+notes: >-
+  The two 6161 rows and the 1624T rest on factory drawings, published redraws
+  and measured examples, and say what each source supplies. The three
+  S-numbered rows from 1964 rest on one reference, the Blue Book of Guitar
+  Values, which gives valves, ratings and production years for the Supro
+  catalogue models; no Valco drawing was read for them, and their dates are
+  the reference's production ranges rather than dated documents. The Blue
+  Book also lists a Dual-Tone Tremolo (S6424/S6524) with two 6973s, made 1964
+  to 1968, which is not added as a separate row: how it relates to the 1624T
+  above is not settled by anything read here.

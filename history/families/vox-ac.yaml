@@ -11,6 +11,10 @@ summary: >
   shifting vibrato built into the amplifier. The one part that did not survive
   the scale-up was the EF86 pentode front end, dropped from the louder models
   because it was too microphonic to live beside a pair of twelve-inch speakers.
+  The small AC4 and AC10 kept the EF86 front end and a single tone control,
+  with tremolo rather than vibrato. The ideas did not survive the move up: the AC50 and AC100 heads built from late 1963 for the
+  Beatles and the bands who followed them use EL34 output valves. The AC50 ran
+  them on fixed bias from the start, and the AC100 moved to fixed bias in 1965.
 models:
   - designation: "AC1/15"
     name: "AC15, first circuit"
@@ -133,6 +137,56 @@ models:
       - desc: "Vox AC30 history archive, \"The Vox AC30/6, black control panels\" — the AC30/6's differences from the AC30/4: the addition of the Brilliant channel and a single treble \"cut\" control in place of dedicated bass and treble controls"
         url: "https://www.voxac30.org.uk/vox_ac30_6_black_panels.html"
 
+  - designation: "AC10 Amplifier No. 3"
+    name: "AC10, final circuit (JMI drawing OS/008)"
+    years: { start: 1960, end: 1966 }
+    wattage: null
+    output: "push-pull 2×EL84"
+    tubes: [EF86, ECF82, ECC83, EL84, EL84, EZ81]
+    key_change: >
+      The small brother of the AC15, and the AC10 most players have met. JMI
+      drew it as "AC10 Amplifier No. 3" in September 1960, after earlier
+      AC10 circuits that were each made only briefly. It has two channels, Vibrato
+      and Normal, with two inputs and a volume control each, and one tone
+      control that cuts treble on both. The Vibrato channel's effect is really
+      tremolo, a change in volume rather than pitch, and an EF86 pentode sits at
+      its front as it does in the AC15. A 2×10 AC10 Twin joined the single-speaker
+      combo in 1962, and a separate head with reverb followed in 1963. The
+      circuit ran unchanged to the end of JMI production around 1966. The single
+      10-inch combo was dropped in 1965; one collector archive has the Twin
+      continuing into 1967. No power rating is given here: JMI's own adverts
+      called it a "10 Watt" amplifier, while later references give 12 W.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Vox AC30 history archive, "The Vox AC10, Amplifier no. 3, 1960". Supplies
+          the drawing (JMI OS/008, signed off 9 September 1960, "ISSUE 3" in
+          September 1964), the late-1960 introduction, the circuit carrying
+          through unchanged to about 1966, and a November 1960 Melody Maker advert
+          listing it as "10 Watt 4, input vibrato".
+        url: "https://www.voxac30.org.uk/vox_ac10_amplifier_no.3.html"
+      - desc: >-
+          Vox AC30 history archive, "Vox AC10 - overview of types". Supplies the
+          order of the five AC10 versions, with No. 3 as the final one, made from
+          late 1960 until 1966.
+        url: "https://www.voxac30.org.uk/vox_ac10_overview.html"
+      - desc: >-
+          The Vox Showroom (collector archive), "JMI Vox AC-10". Supplies the
+          valve complement (ECC83, EF86, ECF82, EZ81 and two EL84s), the two
+          channels and single treble-cut control, the 12 W figure in its
+          specification table, and the single-speaker combo's end in 1965.
+        url: "https://www.voxshowroom.com/uk/amp/ac10.html"
+      - desc: >-
+          The Vox Showroom (collector archive), "JMI Vox AC-10 Twin". Supplies the
+          1962 introduction of the 2×10 Twin and the 1963 head-and-cabinet AC-10
+          Super Reverb Twin.
+        url: "https://www.voxshowroom.com/uk/amp/ac10twin.html"
+      - desc: >-
+          Wikipedia, "Vox (musical equipment)". Supplies the AC10 as a student
+          model, rated 12 W, with tremolo labelled "vibrato" and a single shared
+          tone control, discontinued in 1965.
+        url: "https://en.wikipedia.org/wiki/Vox_(musical_equipment)"
+
   - designation: "AC30/6 Normal"
     name: "AC30/6 twin, post-list-of-changes (JMI drawings OS/065 and A/026)"
     years: { start: 1961, end: 1965 }
@@ -177,6 +231,196 @@ models:
       - desc: "Wikipedia, \"Vox AC30\" — \"The Top Boost circuit started out in 1961 as a retrofit performed at the factory\", integrated as standard on the AC30/6 by 1963 with bass and treble controls added to the top panel"
         url: "https://en.wikipedia.org/wiki/Vox_AC30"
 
+  - designation: "AC4"
+    name: "AC4 (the AC2 renamed)"
+    years: { start: 1961, end: 1965 }
+    wattage: 4
+    output: "single-ended EL84"
+    tubes: [EF86, ECC83, EL84, EZ80]
+    key_change: >
+      The smallest valve Vox of the period: one EL84, one 8-inch speaker, two
+      inputs, a volume control, a tone control and tremolo. It was the AC2 under
+      a new name, and JMI's price lists show the AC4 name from October 1961.
+      Its "vibrato" is tremolo, like the AC10's. The AC2/AC4 circuit was drawn
+      on JMI sheet OS/009 in December 1961 and redrawn as OS/051 in 1964. A
+      batch went to Thomas Organ in the USA in late 1964 and 1965, and the model
+      was phased out in mid to late 1965. JMI rated it at 4 W; one collector
+      archive gives 3.5 W RMS.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Vox AC30 history archive, "The Vox AC4 - late 1961-summer 1963".
+          Supplies the AC4 as the AC2 renamed, the 4 W rating, the October 1961
+          JMI price list naming the "A.C.4", and the single-channel layout with
+          tremolo.
+        url: "https://www.voxac30.org.uk/vox_ac4_early.html"
+      - desc: >-
+          Vox AC30 history archive, "The Vox AC4 - late 1963-1965". Supplies the
+          November 1965 price list as one of the last JMI listings, the export to
+          Thomas Organ, the model's phase-out in mid to late 1965, and the later
+          drawing OS/051.
+        url: "https://www.voxac30.org.uk/vox_ac4_later.html"
+      - desc: >-
+          Vox AC30 history archive, "Notes on the Vox AC2 and AC4 circuit -
+          1960-1965". Supplies the earliest surviving drawing, OS/009, dated
+          December 1961.
+        url: "https://www.voxac30.org.uk/vox_ac2_ac4_circuit.html"
+      - desc: >-
+          The Vox Showroom (collector archive), "JMI Vox AC-2, AC-6 and AC-4
+          Amplifier". Supplies the valve complement in its specification table
+          (ECC83, EF86, EZ80, EL84), the 8-inch Elac speaker, and the 3.5 W RMS
+          (6 W peak) figure. Its prose names the twin triode "ECC81" once; the
+          table and the history archive's notes both name an ECC83.
+        url: "https://www.voxshowroom.com/uk/amp/ac4.html"
+
+  - designation: "AC50 (valve rectifier)"
+    name: "AC50 Mark 1 and Mark 2 heads (JMI drawings OS/044 and OS/053)"
+    years: { start: 1963, end: 1965 }
+    wattage: 50
+    output: "push-pull 2×EL34"
+    tubes: null
+    key_change: >
+      A head built so the Beatles could be heard over their audiences. It breaks with the rest of the line in the output
+      stage: two EL34s on fixed bias, with a GZ34 rectifier valve, rather than
+      cathode-biased EL84s. The preamp was close to the AC30's Top Boost
+      circuit. The first heads, from December 1963, had one channel and two
+      inputs; a four-input version followed in mid 1964, and the Mark 2 of late
+      1964 added a second channel, Normal and Brilliant, on drawing OS/053. The
+      single-channel heads used two ECC83s, an ECC82, the two EL34s and a GZ34;
+      the Mark 2 put a 12AU7 at the first stage of each channel, so no single
+      valve list is given for the row. The valve rectifier was dropped from
+      early 1965. The 50 W figure is JMI's own,
+      from its 1963 advertising; one collector archive measures the Mark 2 at
+      about 45 W RMS.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Vox AC50 archive, "The Vox AC50 Amplifier - introduction". Supplies the
+          design history (begun summer 1963, for the Beatles), the first drawing
+          OS/044, the fixed-bias EL34 pair and GZ34 rectifier, the preamp taken
+          from the AC30 Top Boost circuit, the Beatles' AC50s in use by Christmas
+          1963, and a 1963 advert promising "a total output of 50 watts
+          undistorted".
+        url: "https://www.voxac50.org.uk/ac50_introduction.htm"
+      - desc: >-
+          Vox AC50 archive, "The Vox AC50 Amplifier - dating AC50s". Supplies the
+          order of versions: Mark 1 (early 1964, single channel), Mark 1a (to mid
+          1964, four inputs) and the twin-channel Mark 2 (later 1964 to early
+          1965), all with a valve rectifier, and the move to silicon rectifiers
+          from the start of 1965.
+        url: "https://www.voxac50.org.uk/dating.htm"
+      - desc: >-
+          The Vox Showroom (collector archive), "JMI Vox AC-50 Mk I Four Input
+          Single Channel Amplifier Head - 1964". Supplies the valve complement of
+          the single-channel heads: a GZ34 rectifier, two fixed-bias EL34s, two
+          ECC83s and one ECC82.
+        url: "https://www.voxshowroom.com/uk/amp/ac50MkI_4.html"
+      - desc: >-
+          The Vox Showroom (collector archive), "The Vox AC-50/4 Mk II Big Box
+          Dual Channel, Tube Rectified Head". Supplies the late-1964 Mark 2 with
+          Normal and Brilliant channels, drawing OS/053, a 12AU7 in the first
+          stage of both channels, and about 45 W RMS from the fixed-bias EL34
+          pair.
+        url: "https://www.voxshowroom.com/uk/amp/ac50mk2.html"
+
+  - designation: "AC80/100"
+    name: "AC100, first version (cathode-biased \"80-100 Watt Amplifier\")"
+    years: { start: 1963, end: 1965 }
+    wattage: 80
+    output: "push-pull 4×EL34"
+    tubes: null
+    key_change: >
+      The big head that followed from the same Beatles brief, first issued to
+      Paul McCartney in December 1963 as a bass amplifier. It has one channel,
+      two inputs and Volume, Treble and Bass controls, and its four EL34s are
+      cathode biased, the AC15 and AC30 habit carried up to a much larger amp.
+      The drawing is dated 26 September 1963. The heat proved too much: the
+      transformers could melt their wax, and fewer than four hundred were made
+      before the fixed-bias version replaced it by mid 1965. JMI sold it as the
+      "80-100 Watt Amplifier"; the figure given here is the 80 W RMS one.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Vox AC100 archive, "Early Vox AC100 Amplifiers - the cathode biased
+          AC80/100". Supplies the cathode bias on the four EL34s, the first
+          amplifier going to Paul McCartney in late December 1963, the
+          thin-edged boxes made from December 1963 to about October 1964, and the
+          thick-edged ones from late 1964 into the second quarter of 1965.
+        url: "https://www.voxac100.org.uk/cathode_intro.htm"
+      - desc: >-
+          Vox AC50 archive, "The Vox AC50 Amplifier - introduction". Supplies the
+          date of the AC80/100 drawing, 26 September 1963.
+        url: "https://www.voxac50.org.uk/ac50_introduction.htm"
+      - desc: >-
+          The Vox Showroom (collector archive), "The AC-100 Mk I". Supplies the
+          single channel with two inputs and Volume, Treble and Bass, four EL34
+          output valves, and "a clean 80 watts RMS".
+        url: "https://www.voxshowroom.com/uk/amp/ac100mkI.html"
+      - desc: >-
+          The Vox Showroom (collector archive), "Vox AC-100/2 Amplifier -
+          1965-1967". Supplies the overheating that melted transformer wax, and
+          Dick Denney's account that fewer than four hundred cathode-biased heads
+          were made.
+        url: "https://www.voxshowroom.com/uk/amp/ac100mkII.html"
+
+  - designation: "AC50 Mark 3"
+    name: "AC50 with silicon rectifier (JMI drawing OS/072)"
+    years: { start: 1965, end: 1968 }
+    wattage: null
+    output: "push-pull 2×EL34"
+    tubes: null
+    key_change: >
+      The twin-channel AC50 with its GZ34 rectifier valve replaced by silicon
+      diodes, from the start of 1965; the drawing is dated 7 January. A thermal
+      surge limiter was added to the drawing in late 1965. Production moved from Triumph
+      Electronics to Burndept in Erith during 1965. This row covers the JMI
+      years; one collector archive records the AC50 being built again under
+      later owners from 1968 to 1975. No valve list or power rating is claimed
+      for this version.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Vox AC50 archive, "The Vox AC50 Amplifier - dating AC50s". Supplies the
+          move to silicon rectification from early 1965 (drawing dated 7
+          January), the surge limiter added to drawing OS/072 in late 1965, and the shift of production to Burndept Electronics in Erith.
+        url: "https://www.voxac50.org.uk/dating.htm"
+      - desc: >-
+          Vox AC50 archive, "Welcome to the Vox AC50 website". Supplies the date
+          ranges in its index: silicon-rectified AC50s from 1965 to 1967 and from
+          1968 to 1975, with JMI serial numbers running through 1966 to 1968.
+        url: "https://www.voxac50.org.uk/"
+
+  - designation: "AC100 Mark 2"
+    name: "AC100, fixed-bias versions (the \"100W Amplifier\" and AC100 Mark 2)"
+    years: { start: 1965, end: 1967 }
+    wattage: 100
+    output: "push-pull 4×EL34"
+    tubes: null
+    key_change: >
+      The AC100 redesigned to survive the road. The four EL34s move from cathode
+      bias to fixed bias, which runs cooler and gives more power. The first
+      fixed-bias heads were sold in 1965 as the "100W Amplifier", and the
+      AC100 Mark 2 followed later that year. Its
+      partner was a 4×12 cabinet with two horns on a swivelling stand. The
+      100 W figure is the model's own name; no measured rating is claimed.
+    circuit_ref: null
+    sources:
+      - desc: >-
+          Vox AC100 archive, "The Vox 100W Amplifier - the earliest fixed bias
+          AC100s". Supplies the first fixed-bias heads and their serial-number
+          range (about 450 to 724).
+        url: "https://www.voxac100.org.uk/index_100w_amplifier.htm"
+      - desc: >-
+          Vox AC100 archive, "The AC100 Mark 2 - 1965-1967". Supplies the Mark 2's
+          production years and serial-number ranges (about 730 to 2200).
+        url: "https://www.voxac100.org.uk/index_ac100_mark2.htm"
+      - desc: >-
+          The Vox Showroom (collector archive), "Vox AC-100/2 Amplifier -
+          1965-1967". Supplies the change from cathode bias to a class AB output
+          stage, the thick-edged head cabinet, and the 4×12 cabinet with two
+          Goodmans Midax horns on a swivel trolley.
+        url: "https://www.voxshowroom.com/uk/amp/ac100mkII.html"
+
 notes: >
   This is the corpus's first family outside the Fender and Marshall lines, and
   its dating rests on a different kind of evidence: JMI's own works drawings are
@@ -196,3 +440,11 @@ notes: >
   circuits in this line now have documented entries in the corpus — the third
   AC15 circuit and the post-1961 AC30/6 "Normal" — and every other row is
   history-tier until one is built.
+
+  The smaller and larger amplifiers added to this page rest on two collector
+  archives that sometimes disagree, and where they do the page says so rather
+  than picking one. The AC4 and AC10 carry JMI's own advertised ratings, 4 W
+  and "10 Watt", against later figures of 3.5 W RMS and 12 W, so the AC10's
+  power is left blank. The AC50 and AC100 dates follow the dedicated AC50 and
+  AC100 archives, which date their amplifiers from serial numbers, date codes
+  on parts, and photographs of named bands.
