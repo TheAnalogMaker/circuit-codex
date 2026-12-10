@@ -27,17 +27,33 @@ board:
   rows: 2
   cols: 99
   title: "AC30/6 · board layout (derived)"
-# No factory board-layout drawing exists for this amplifier (see `source`
-# above): the board here is derived from the circuit drawing. Its heater legs
-# therefore cannot be read off a factory sheet by anyone, which is a different
-# gap from one nobody has read yet — the drawing says which, and the heater
-# worklist counts it separately instead of carrying it as work a better scan
-# would clear. Replace this with a `heaters:` block if the circuit drawing
-# itself turns out to establish the wiring.
+# The GZ34's 5 V winding is the one heater circuit OS/065 draws end to end, so
+# it is declared. The 6.3 V chain is not: no factory board-layout drawing
+# exists for this amplifier (see `source`), and the circuit drawing does not
+# draw that chain either - it arrows the winding's two leads "TO VALVE
+# HEATERS" and stops.
+heaters:
+  - id: h5
+    volts: 5.0
+    winding: "5 V, 2 A rectifier-filament secondary of the mains transformer T2"
+    grounded_leg: none
+    source: >-
+      JMI drawing OS/065 (3600 x 2492 scan, crop 1960,1120,2760,1800): T2's
+      "5V 2A" secondary is drawn as a two-terminal winding whose ends run
+      straight to the GZ34's pins 2 and 8, and the HT leaves pin 8 for the
+      choke and the first 16 µF can. Neither end is grounded: the winding
+      floats at B+ with the cathode, which the GZ34 straps to its heater at
+      pin 8.
+    sockets:
+      V10: { feed: [2], return: [8] }   # GZ34 — 5 V across pins 2 and 8, HT out of 8
 heaters_unsourced: >-
-  JMI published no board-layout sheet for the AC30 and none was located; this
-  board is derived from the circuit drawing, so no factory drawing can
-  establish its heater legs.
+  JMI published no board-layout sheet for the AC30 and none was located, and
+  the circuit drawing does not draw the 6.3 V chain: it letters the winding
+  "6.3V 6A" with no centre tap and no ground on either lead, and arrows both
+  leads "TO VALVE HEATERS". At each ECC83 and the ECC82 it marks the heater's
+  ends "4 5" and "9", the 6.3 V parallel grouping, but it never shows how the
+  supply is referenced to chassis or the order the valves are wired in. No
+  factory drawing can establish those.
 
 caption: "A derived layout: JMI published no board-layout drawing for the AC30/6, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's tag-strip construction. Every value comes from the parts list, which is read from JMI drawing OS/065. One ECC83 (V1) serves both the Brilliant and the Normal channel from a single shared cathode network, and both volume controls mix through 220 kΩ resistors into one grid of the phase inverter; the Vibrato/Tremolo volume drives the other. The Vibrato/Tremolo generator is not drawn: its voicing, phase-shift, modulator and oscillator networks are not resolved by the published drawing, so only its three valve sockets and their heaters appear here, with its volume control feeding the inverter's second grid. The mains switch, fuse and voltage selector are panel-mounted and are not drawn, and the drawing shows no pilot lamp. The 6.3 V heater chain (green twisted pair — mains transformer, the four EL84s, the phase inverter, the three vibrato valves, the shared first stage) runs in the order a builder would wire it; the GZ34 sits on its own 5 V winding instead, drawn as the pair of leads onto its filament and cathode pins. Not a trace or a reproduction of any drawing."
 source:
@@ -79,8 +95,8 @@ parts:
   # --- phase inverter: matched anode loads, both leaks to the tail junction ----
   - { ref: R18, a: [0, 52], b: [0, 53] }   # 100 kΩ anode load, side A
   - { ref: R19, a: [0, 54], b: [0, 55] }   # 100 kΩ anode load, side B
-  - { ref: R8,  a: [0, 57], b: [1, 57] }   # 1 MΩ grid leak, side A → tail junction
-  - { ref: R17, a: [0, 58], b: [1, 58] }   # 1 MΩ grid leak, side B → tail junction
+  - { ref: R17, a: [0, 57], b: [1, 57] }   # 1 MΩ grid leak, side B → tail junction
+  - { ref: R8,  a: [0, 58], b: [1, 58] }   # 1 MΩ grid leak, side A → tail junction
   - { ref: R16, a: [0, 59], b: [1, 59] }   # 1.2 kΩ shared cathode resistor
   - { ref: R15, a: [0, 60], b: [1, 60] }   # 47 kΩ tail, junction → ground
   # --- the three channels into the inverter's two grids ------------------------
@@ -96,8 +112,8 @@ parts:
   - { ref: R4,  a: [0, 88], b: [1, 88] }   # 1.5 kΩ SHARED cathode resistor, both channels
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C1.a: KV1 = +1.7 V (op-points); lead C1.b: 0 = +0.0 V (ground); more-positive lead is C1.a.
   - { ref: C1,  a: [0, 89], b: [1, 89] , plus: a }   # 25 µF shared cathode bypass
-  - { ref: R14, a: [0, 91], b: [1, 91] }   # 1 MΩ Normal input grid leak
-  - { ref: R3,  a: [0, 93], b: [1, 93] }   # 1 MΩ Brilliant input grid leak
+  - { ref: R14, a: [0, 91], b: [1, 91] }   # 1 MΩ Normal input leak, at the jack-2 (J3) tip
+  - { ref: R3,  a: [0, 93], b: [1, 93] }   # 1 MΩ Brilliant input leak, at the jack-2 (J1) tip
 
 offboard:
   - { id: T2,  ref: T2,  kind: xfmr,  edge: left,   at: 0.35, label: "Mains trans" }
@@ -200,29 +216,31 @@ runs:
   # === phase inverter: anodes, grids, the shared cathode and the tail ==========
   - { from: C6.a, to: R18.b, via: [[10, -2.12], [52, -2.12], [52, -1.353]] }
   - { from: C9.a, to: R19.b, via: [[14, -2.46], [56, -2.46], [56, -0.35]] }
-  - { from: R18.b, to: V2.pin6, via: [[53.4, 1.55], [56.2, 1.62]] }
-  - { from: R19.b, to: V2.pin1, via: [[54.15, 0.6], [54.15, 2.45], [55, 2.42]] }
-  - { from: R8.a, to: V2.pin7, via: [[57.4, 0.55], [57.4, 1.75]] }
-  - { from: R17.a, to: V2.pin2, via: [[58.5, 0.5], [53.6, 0.5], [53.6, 2.07]] }
+  - { from: R18.b, to: V2.pin1, via: [[53.15, 0.6], [53.15, 2.45], [55, 2.42]] }
+  - { from: R19.b, to: V2.pin6, via: [[55.4, 1.55], [56.2, 1.62]] }
+  - { from: R17.a, to: V2.pin7, via: [[57.4, 0.55], [57.4, 1.75]] }
+  - { from: R8.a, to: V2.pin2, via: [[58.5, 0.5], [53.6, 0.5], [53.6, 2.07]] }
   - { from: V2.pin8, to: R16.a, via: [[57.3, 1.681], [58.9, 0.62]] }
   - { from: V2.pin3, to: R16.a, via: [[54.6, 1.6], [54.6, 0.2], [58.5, 0.2]] }
   - { from: R16.b, to: R15.a, via: [[59.4, 1.18], [60, 0.62]] }
-  - { from: R8.b, to: R15.a, via: [[57, 1.32], [59.35, 1.32], [59.55, 0.35]] }
-  - { from: R17.b, to: R15.a, via: [[58, 1.5], [61, 1.536], [61, 0.45]] }
+  - { from: R17.b, to: R15.a, via: [[57, 1.32], [59.35, 1.32], [59.55, 0.35]] }
+  - { from: R8.b, to: R15.a, via: [[58, 1.5], [61, 1.536], [61, 0.45]] }
   - { from: R15.b, to: [1.45, 60] }
 
-  # === Cut — 0.0047 µF in series with 250 kΩ, bridged across the anodes ========
-  - { from: R18.b, to: C10.a, via: [[53.3, -0.48], [53.61, -0.6]] }
-  - { from: C10.b, to: VR3.lug3, via: [[54.39, -1.26], [51.81, -1.26]] }
-  - { from: VR3.lug1, to: R19.b, via: [[51.19, -0.66], [54.8, -0.66]] }
+  # === Cut — 250 kΩ in series with 0.0047 µF, across the two grid-drive lines ==
+  # Cut: OS/065 draws VR3 (wiper strapped to the line-A end) in series with
+  # C10 between the two EL84 grid-drive lines, after the 0.15 µF couplers.
+  - { from: R27.a, to: VR3.lug1, via: [[27.8, -0.4], [27.8, -2.8], [51.19, -2.8]] }
   - { from: VR3.lug2, to: VR3.lug1 }
+  - { from: VR3.lug3, to: C10.b, via: [[51.81, -1.26], [54.39, -1.26]] }
+  - { from: C10.a, to: R28.a, via: [[53.61, -3.1], [39.8, -3.1], [39.8, -0.4]] }
 
   # === the three channels into the inverter's two grids ========================
   - { from: VR4.lug2, to: C7.a, via: [[61, -0.52], [61.6, -0.52]] }
-  - { from: C7.b, to: V2.pin2, via: [[63.6, 1.12], [62.6, 1.12], [62.6, 2.62], [54.6, 2.62]] }
+  - { from: C7.b, to: V2.pin7, via: [[63.6, 1.12], [60.6, 1.12], [60.6, 1.9], [57.4, 1.9]] }
   - { from: VR4.lug1, to: [1.45, 61.4], via: [[61.716, -0.706]] }
   - { from: R7.a, to: C5.a, via: [[68.6, -0.45], [65.4, -0.45]] }
-  - { from: C5.b, to: V2.pin7, via: [[66.6, 0.94], [60.3, 0.94], [60.3, 1.9], [57.4, 1.9]] }
+  - { from: C5.b, to: V2.pin2, via: [[66.6, 0.94], [62.6, 0.94], [62.6, 2.62], [54.6, 2.62]] }
   - { from: R7.a, to: R9.a, via: [[69.4, -0.6], [71.6, -0.6]] }
   - { from: R7.b, to: VR1.lug2, via: [[70.4, -0.35]] }
   - { from: R9.b, to: VR2.lug2, via: [[73.4, -0.35]] }
@@ -241,22 +259,22 @@ runs:
   - { from: R4.a, to: C1.a }
   - { from: R4.b, to: [1.45, 88] }
   - { from: C1.b, to: [1.45, 89] }
-  - { from: R14.a, to: V1.pin7, via: [[91.6, 0.25], [91.6, 1.931], [83.4, 1.931]] }
+  - { from: R13.a, to: V1.pin7, via: [[89.4, -0.6], [89.4, 1.931], [83.4, 1.931]] }
   - { from: R14.b, to: [1.45, 91] }
-  - { from: R3.a, to: V1.pin2, via: [[93.8, 0.3], [93.8, 3.1], [80.6, 3.1], [80.6, 2.069]] }
+  - { from: R2.a, to: V1.pin2, via: [[88.9, 2.45], [88.9, 3.1], [80.6, 3.1], [80.6, 2.069]] }
   - { from: R3.b, to: [1.45, 93] }
 
   # === inputs — 68 kΩ at each jack onto the channel's grid bus ================
   - { from: J4.tip, to: R13.b, via: [[92.361, -1.5], [90.389, -1.5]] }
   - { from: J3.tip, to: R12.b, via: [[97.361, -1.5], [95.389, -1.5]] }
   - { from: R12.a, to: R13.a, via: [[94.611, -1.75], [89.611, -1.75]] }
-  - { from: R13.a, to: R14.a, via: [[90.3, -0.75], [91.4, -0.75]] }
+  - { from: R12.b, to: R14.a, via: [[95.7, -0.75], [91.4, -0.75]] }
   - { from: J4.sleeve, to: [1.45, 92], via: [[92.639, -1.95], [92, -1.95]] }
   - { from: J3.sleeve, to: [1.45, 96.6], via: [[97.639, -2.25], [96.6, -2.25]] }
   - { from: J2.tip, to: R2.b, via: [[92.361, 2.3], [90.389, 2.3]] }
   - { from: J1.tip, to: R1.b, via: [[97.361, 2.3], [95.389, 2.3]] }
   - { from: R1.a, to: R2.a, via: [[94.611, 2.55], [89.611, 2.55]] }
-  - { from: R2.a, to: R3.a, via: [[90.2, 1.6], [93.4, 1.6]] }
+  - { from: R1.b, to: R3.a, via: [[95.7, 1.6], [93.4, 1.6]] }
   - { from: J2.sleeve, to: [1.45, 93.6], via: [[92.639, 2.75], [93.6, 2.75]] }
   - { from: J1.sleeve, to: [1.45, 96.4], via: [[97.639, 3.05], [96.4, 3.05]] }
 

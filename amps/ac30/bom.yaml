@@ -19,12 +19,12 @@ items:
   - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Brilliant channel input 1" }
   - { ref: R1, part: "Carbon comp resistor", value: "68 kΩ", role: "Brilliant channel input grid stopper (J1)" }
   - { ref: R2, part: "Carbon comp resistor", value: "68 kΩ", role: "Brilliant channel input grid stopper (J2)" }
-  - { ref: R3, part: "Carbon comp resistor", value: "1 MΩ", role: "Brilliant channel input grid leak" }
+  - { ref: R3, part: "Carbon comp resistor", value: "1 MΩ", role: "Brilliant channel 1 MΩ input leak at jack 2 (J1), the jack side of R1. The drawing takes it through J1's switching contact, so it is in circuit only while nothing is plugged into J1; J2's contact grounds J2's tip in the same way" }
   - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Normal channel input 2" }
   - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Normal channel input 1" }
   - { ref: R12, part: "Carbon comp resistor", value: "68 kΩ", role: "Normal channel input grid stopper (J3)" }
   - { ref: R13, part: "Carbon comp resistor", value: "68 kΩ", role: "Normal channel input grid stopper (J4)" }
-  - { ref: R14, part: "Carbon comp resistor", value: "1 MΩ", role: "Normal channel input grid leak" }
+  - { ref: R14, part: "Carbon comp resistor", value: "1 MΩ", role: "Normal channel 1 MΩ input leak at jack 2 (J3), the jack side of R12. The drawing takes it through J3's switching contact, so it is in circuit only while nothing is plugged into J3; J4's contact grounds J4's tip in the same way" }
   - { ref: J5, part: "Jack socket", value: "1/4 in", role: "Vibrato/Tremolo channel input 2" }
   - { ref: J6, part: "Jack socket", value: "1/4 in", role: "Vibrato/Tremolo channel input 1" }
   # --- V1: the shared first stage (Brilliant + Normal) ---
@@ -45,7 +45,7 @@ items:
   - { ref: R11, part: "Power resistor", value: "22 kΩ", role: "Rail dropper, +320 V → phase-inverter supply" }
   - { ref: C8, part: "Electrolytic capacitor", value: "8 µF", role: "Phase-inverter supply smoothing" }
   - { ref: R18, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side A (Brilliant + Normal)" }
-  - { ref: R19, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side B (Vibrato/Tremolo) — the one value whose multiplier glyph this copy leaves ambiguous; see the circuit story" }
+  - { ref: R19, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side B (Vibrato/Tremolo)" }
   - { ref: R8, part: "Carbon comp resistor", value: "1 MΩ", role: "Phase-inverter grid leak, side A, returned to the tail junction" }
   - { ref: R17, part: "Carbon comp resistor", value: "1 MΩ", role: "Phase-inverter grid leak, side B, returned to the tail junction" }
   - { ref: R16, part: "Carbon comp resistor", value: "1.2 kΩ", role: "Phase-inverter shared cathode resistor" }
@@ -53,7 +53,7 @@ items:
   - { ref: VR4, part: "Log potentiometer", value: "500 kΩ", role: "Vibrato/Tremolo channel volume — feeds the inverter's other grid" }
   - { ref: C7, part: "Coupling capacitor", value: "0.047 µF", role: "Vibrato/Tremolo volume wiper → phase-inverter grid, side B" }
   # --- Cut (the amp's only tone control, shared by all three channels) ---
-  - { ref: VR3, part: "Log potentiometer", value: "250 kΩ", role: "Cut — in series with C10 across the two phase-inverter outputs" }
+  - { ref: VR3, part: "Log potentiometer", value: "250 kΩ", role: "Cut — wiper strapped to one end, in series with C10 between the two EL84 grid-drive lines, after the 0.15 µF couplers C6 and C9" }
   - { ref: C10, part: "Film capacitor", value: "0.0047 µF", role: "Cut capacitor" }
   # --- output stage (EL84 quad, cathode bias) ---
   - { ref: C6, part: "Coupling capacitor", value: "0.15 µF", role: "Phase-inverter anode A → EL84 grid-drive line A (V3 + V5)" }

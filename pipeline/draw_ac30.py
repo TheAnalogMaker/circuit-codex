@@ -48,25 +48,30 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "ac30" / "schematic.kica
 s = Sch()
 
 
-def input_pair(jrefs, srefs, ys, gbx, gy, leakref, leak_x, leak_y):
+def input_pair(jrefs, srefs, ys, gbx, gy, leakref):
     """Two input jacks, each through its own 68 kOhm stopper onto a shared grid
-    bus; the bus carries a 1 MOhm leak, drawn at (leak_x, leak_y)."""
-    for jref, sref, y in zip(jrefs, srefs, ys):
+    bus. OS/065 hangs the 1 MOhm leak on the FIRST jack of the pair (the one
+    it numbers "2"), off that jack's normalling contact, which rests on its tip
+    with nothing plugged in; the other jack's contact goes to chassis. The
+    contacts are not drawn, so the leak is drawn from the first jack's tip line
+    to ground, jack side of its 68 k — never on the grid bus."""
+    for k, (jref, sref, y) in enumerate(zip(jrefs, srefs, ys)):
         j = s.jack(jref, "1/4 in", 20, y + 2.54, mirror=True)
         l, r = s.series_h("R", sref, "68k", 42, y)
-        s.wire(j["tip"][0], y, l, y)
+        if k == 0:
+            s.wire(j["tip"][0], y, 34, y)
+            s.wire(34, y, l, y)
+            s.junction(34, y)
+            s.sym("R", leakref, "1M", 34, y + 3.81, lx=2.6)
+            s.gnd(34, y + 7.62)
+        else:
+            s.wire(j["tip"][0], y, l, y)
         s.wire(r, y, gbx, y)
         s.wire(j["sleeve"][0], y + 5.08, 30, y + 5.08)
         s.wire(30, y + 5.08, 30, y + 8.08)
         s.gnd(30, y + 8.08)
     s.wire(gbx, ys[0], gbx, ys[-1])
     s.junction(gbx, gy)
-    s.junction(gbx, ys[-1])
-    s.wire(gbx, ys[-1], gbx, leak_y)
-    if leak_x != gbx:
-        s.wire(gbx, leak_y, leak_x, leak_y)
-    s.sym("R", leakref, "1M", leak_x, leak_y + 3.81, lx=-9.4)
-    s.gnd(leak_x, leak_y + 7.62)
 
 
 def plate_load_side(ref, val, plate, rail, out, up=3.48, rise=3.28):
@@ -89,7 +94,7 @@ s.note('Rails: B+1 +320 V · B+N +290 V front end · B+P inverter · B+V vibrato
 
 # ===================== BRILLIANT + NORMAL CHANNELS — V1 ====================
 s.text('Brilliant channel', 16, 32, 1.6)
-input_pair(["J1", "J2"], ["R1", "R2"], [42, 54], 58, 48, "R3", 50, 58)
+input_pair(["J1", "J2"], ["R1", "R2"], [42, 54], 58, 48, "R3")
 # The JMI OS/065 drawing (3600×2492) prints the Brilliant input's grid lead
 # entering the envelope at "2", its 220k plate at "1" and cathode "3"; the
 # Normal half is 7/6/8 — so V1A is datasheet unit 2 and V1B unit 1.
@@ -98,7 +103,7 @@ s.wire(58, 48, v1a["g"][0], 48)
 TEE_BR = plate_load_side("R5", "220k", v1a["p"], "B+N", -10.0)   # 36.9
 
 s.text('Normal channel', 16, 71, 1.6)
-input_pair(["J3", "J4"], ["R12", "R13"], [78, 90], 58, 84, "R14", 58, 94)
+input_pair(["J3", "J4"], ["R12", "R13"], [78, 90], 58, 84, "R14")
 v1b = s.triode("V1B", "ECC83", 76, 84, unit=1)
 s.wire(58, 84, v1b["g"][0], 84)
 TEE_NO = plate_load_side("R6", "220k", v1b["p"], "B+N", -10.0)   # 72.9
@@ -152,8 +157,11 @@ s.text("Both channels sum here, ahead of ONE inverter grid", 150, 96, 1.15)
 s.text("Phase inverter — long-tailed pair; Brilliant + Normal enter one grid, "
        "Vibrato/Tremolo the other", 189, 30, 1.6)
 GC = 189.0                                       # shared grid / grid-leak column
-v2a = s.triode("V2A", "ECC83", 200, 60)
-v2b = s.triode("V2B", "ECC83", 200, 120)
+# OS/065 letters its own pins: the Brilliant/Normal mix (C5) enters grid "2",
+# R18 and C6 hang off anode "1", cathode "3"; the Vibrato/Tremolo side is 7/6/8
+# — so V2A is datasheet unit 2 and V2B unit 1, the same as V1.
+v2a = s.triode("V2A", "ECC83", 200, 60, unit=2)
+v2b = s.triode("V2B", "ECC83", 200, 120, unit=1)
 s.wire(185.81, 60, GC, 60)
 s.junction(GC, 60)
 s.wire(GC, 60, v2a["g"][0], 60)
@@ -188,21 +196,11 @@ s.junction(216, 79.62)
 s.sym("R", "R15", "47k", 216, 83.43)
 s.gnd(216, 87.24)
 
-# ---- Cut: 250 k log in series with 0.0047 uF, across the two anodes --------
+# ---- Cut: anode tees out to the two 0.15 uF couplers -----------------------
 s.wire(200, TEE_A, 236.19, TEE_A)
 s.junction(200, TEE_A)
-s.junction(224, TEE_A)
 s.wire(200, TEE_B, 236.19, TEE_B)
 s.junction(200, TEE_B)
-s.junction(224, TEE_B)
-s.wire(224, TEE_A, 224, 56)
-s.sym("C", "C10", ".0047u", 224, 59.81, lx=2.6)
-s.wire(224, 63.62, 224, 90)
-s.sym("POT", "VR3", "250k cut", 224, 93.81, lx=2.6)
-s.wire(224, 97.62, 224, TEE_B)
-s.wire(229.08, 93.81, 229.08, 102)
-s.wire(229.08, 102, 224, 102)
-s.junction(224, 102)
 s.text("Cut — the amp's only tone control, and it sits AFTER the inverter, so "
        "all three", 189, 140, 1.15)
 s.text("channels darken together, downstream of everything that distorts",
@@ -242,6 +240,23 @@ for tee, cref, gcol, stx, glref, glval, pairs in [
         s.glabel("B+1", 306, p["g2"][1], 0)
         # cathode -> the one shared bias resistor
         s.wire(TUBE_X, p["k"][1], CATH, p["k"][1])
+
+# The Cut: OS/065 hangs VR3 (250 k log, its wiper strapped to the end on line
+# A) in series with C10 (.0047) between the two EL84 grid-drive lines, AFTER
+# the 0.15 uF couplers C6 and C9 — not across the inverter's anodes.
+s.wire(252, 64, 244, 64)
+s.junction(252, 64)
+s.wire(244, 64, 244, 66.19)
+s.sym("POT", "VR3", "250k cut", 244, 70, lx=-9.6)
+s.wire(249.08, 70, 249.08, 64)
+s.junction(249.08, 64)
+s.wire(244, 73.81, 244, 80.19)
+s.sym("C", "C10", ".0047u", 244, 84, lx=-9.6)
+s.wire(244, 87.81, 244, 102)
+s.wire(244, 102, 260, 102)
+s.wire(260, 102, 260, 112)
+s.wire(260, 112, 256, 112)
+s.junction(256, 112)
 
 # ONE 50 Ohm resistor and a 250 uF can: the entire bias arrangement for four
 # valves. The drawing annotates it "QUIESCENT 10v / 12.5v AT 30 WATTS".

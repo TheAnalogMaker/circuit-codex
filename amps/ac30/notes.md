@@ -34,8 +34,12 @@ report a single voltage.
 
 ## Circuit walkthrough (short form)
 
-**Brilliant and Normal channels.** Six jacks, 68 kΩ input stoppers, 1 MΩ leaks
-→ **V1 (ECC83)**, one half each, both on 220 kΩ anode loads and that shared
+**Brilliant and Normal channels.** Two jacks a channel, each through its own
+68 kΩ resistor. Each channel's 1 MΩ leak sits on the jack the drawing numbers 2,
+on the jack side of its 68 kΩ, and is switched in by that jack's contact only
+while nothing is plugged into it. The jack numbered 1 grounds its own tip the
+same way, so input 2 alone works into a 68 kΩ divider and gives less gain. Both
+pairs feed **V1 (ECC83)**, one half each, both on 220 kΩ anode loads and that shared
 1.5 kΩ / 25 µF cathode. The channels differ in one part: the Normal side couples
 out through 0.047 µF, the Brilliant side through **500 pF**, a capacitor small
 enough that only the top of the band crosses it. That single component is the
@@ -57,8 +61,9 @@ and the two signals arrive in opposite phase — the same quirk the AC15 has wit
 its two channels, inherited rather than designed out.
 
 **Cut.** The amp's only tone control, and it sits after the inverter: a 250 kΩ
-log pot in series with a 0.0047 µF capacitor, bridged across the two inverter
-outputs. Turning it up shunts treble differentially between the two phases, so it
+log pot, wired as a variable resistor, in series with a 0.0047 µF capacitor.
+The pair bridges the two output-valve grid lines, after the inverter's 0.15 µF
+coupling capacitors. Turning it up shunts treble differentially between the two phases, so it
 darkens all three channels at once, downstream of everything that makes the
 amplifier distort.
 
@@ -112,22 +117,23 @@ against a printed 290, the V1 anodes at 172 V against 170, V1's shared cathode a
 1.68 V against 1.6, the inverter anodes at 227 V against 230, its joined
 cathodes at 62 V against 56.5, and the output stage at 10.6 V of cathode bias
 against a printed 10. The worst gated node is the
-inverter's tail junction, 61 V against a printed 55 — about 10%, and the one
-figure on the sheet with a documented history: the modifications box records
-*"230V WAS 285V"* at Issue 3 of 11 October 1963, so at least one of this
-drawing's voltage annotations was revised without any change to the resistors
-around it. The later figures are the ones used here, because they are the ones
-the sheet as amended prints.
+inverter's tail junction, 61 V against a printed 55 — about 10%. The
+modifications box also records a voltage change at Issue 3 of 11 October 1963,
+lettered "2?0V WAS 285V": the middle digit of the new figure is overwritten on
+this copy and could be a 3 or an 8, and the entry does not say which point on
+the circuit it refers to. It is not used here. The figures used are the ones
+printed beside the circuit, because they are the ones the sheet as amended
+carries.
 
-One value on this copy does not resolve cleanly. R19, the second phase-inverter
-anode load, has a multiplier glyph that reads more like an ohm sign than a K.
-It is recorded as 100 kΩ, on three independent grounds: its partner R18 is
-legibly 100 kΩ, a long-tailed pair with mismatched anode loads would not put the
-drawing's single +230 V annotation on both anodes, and the later Vox factory
-sheet for the same inverter and output section draws the pair as 100 kΩ and
-100 kΩ. The arithmetic closes: 55 V across the 47 kΩ tail is 1.17 mA, which
-through two 100 kΩ loads from the inverter's supply lands both anodes where the
-drawing says they sit.
+R19, the second phase-inverter anode load, is lettered "100K" on OS/065. A
+paper crease runs through its multiplier, which fills the letter in, but the
+letter has the upright and the two arms of the K beside it on R18. It is not
+the drawing's ohm sign, which is a small loop on two feet sitting on the
+baseline, as in the "100Ω" on each EL84 screen stopper. The later Vox factory
+sheet for the same inverter and output section also draws the pair as 100 kΩ
+and 100 kΩ, and the arithmetic agrees: 55 V across the 47 kΩ tail is 1.17 mA,
+which through two 100 kΩ loads from the inverter's supply lands both anodes
+where the drawing says they sit.
 
 The DC netlist covers the Brilliant and Normal channels, the phase inverter and
 the output stage. The Vibrato/Tremolo channel is documented in the parts list but
