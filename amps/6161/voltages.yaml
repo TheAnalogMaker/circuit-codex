@@ -32,7 +32,7 @@
 source: "No voltages are printed on the Valco 6161 drawing. Reference figures are a published measurement set taken on a 1965 Supro 1624T — the same 3×12AX7 / 2×6973 / 5Y3-GT chassis with an identical supply chain and output stage — reporting 369 V at the 6973 plates (driven here), 350 V at the 6973 screens, and 24 V across the 250 Ω shared cathode resistor. See the sources cited on this page for the link."
 nodes:
   BP2:  { chart: 350, tol_pct: 20, note: "6973 screen node — the 10 µF can after the 1 kΩ · 1 W dropper. This circuit gives its screens their own supply node; it does NOT tap them on the output-transformer primary, which is the other arrangement the 6973 data sheet rates" }
-  KOUT: { chart: 24, tol_pct: 20, note: "shared 6973 cathode over the single 250 Ω · 7 W resistor (35 µF bypass) — the amp's entire bias arrangement, for both bottles, with no bias supply anywhere" }
+  KOUT: { chart: 24, tol_pct: 20, note: "shared 6973 cathode over the single 250 Ω resistor (35 µF bypass) — the amp's entire bias arrangement, for both bottles, with no bias supply anywhere" }
   B1:   { chart: null, note: "informational — preamp and inverter rail after the 15 kΩ dropper. Reads high by construction: the excluded tremolo oscillator's 270 kΩ plate load taps this node (see the netlist's scope note)" }
   BC1:  { chart: null, note: "informational — channel 1 supply node, after its own 100 kΩ dropper from B1 (0.05 µF decoupling)" }
   BC2:  { chart: null, note: "informational — channel 2 supply node, after its own 100 kΩ dropper from B1 (0.05 µF decoupling)" }

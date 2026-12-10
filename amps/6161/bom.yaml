@@ -14,7 +14,7 @@
 # all — the mains side beyond the transformer, the jacks, the speakers — carry
 # ref "—" (annotation only), the same convention the tweed, Marshall and Vox
 # entries use.
-notes: "Capacitor values are open at DC and do not enter the operating-point netlist; they are listed for completeness, and the ones whose BOTH leads land on a named DC node are modelled anyway so the push-pull phase and the decoupling placement are fixed in the data. Wattages are the drawing's where it prints them (1000-1W, 250-7W) and the era's implied ½ W elsewhere; the drawing marks no tolerances. The output cathode resistor is the part to get right: a published redraw of the Supro-badged sibling letters it '250K 7W', the factory drawing gives it as 250, and a published measurement reads 24 V across it at idle — 250 Ω is the value, and 250 kΩ would bias the pair off."
+notes: "Capacitor values are open at DC and do not enter the operating-point netlist; they are listed for completeness, and the ones whose BOTH leads land on a named DC node are modelled anyway so the push-pull phase and the decoupling placement are fixed in the data. The drawing prints one wattage, 1000-1W on the first supply dropper; every other resistor carries the era's implied ½ W, and the output cathode resistor's 7 W comes from the sibling redraw, not from this drawing (see RKO). The drawing marks no tolerances and no pot tapers: all four controls are lettered plain 500K. The output cathode resistor is the part to get right: a published redraw of the Supro-badged sibling letters it '250K 7W', the factory drawing gives it as 250, and a published measurement reads 24 V across it at idle — 250 Ω is the value, and 250 kΩ would bias the pair off."
 items:
   # --- bottles ---
   - { ref: V1, part: "Tube", value: "12AX7", role: "Both preamp channels, one triode each" }
@@ -24,13 +24,13 @@ items:
   - { ref: V5, part: "Tube", value: "6973", role: "Output beam power tube" }
   - { ref: V6, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier" }
   # --- iron ---
-  - { ref: T1, part: "Power transformer", value: "Valco E-3693A", role: "Mains transformer — centre-tapped HT winding (grounded), 5 V rectifier winding, 6.3 V heater winding. The drawing prints the part number and no winding voltages" }
+  - { ref: T1, part: "Power transformer", value: "Valco E-3693A", role: "Mains transformer — centre-tapped HT winding (centre tap grounded), 5 V rectifier winding, and a centre-tapped heater winding lettered \"6.3 V FIL.\" whose centre tap is arrowed to K, the 6973s' shared cathode node, not to chassis: the heaters sit at the output stage's cathode voltage. Its two ends are arrowed off with no socket drawn. The drawing prints the part number and no other winding voltages" }
   - { ref: T2, part: "Output transformer", value: "Valco 340-6", role: "Output transformer, centre-tapped primary; the centre tap is the reservoir node" }
   # --- inputs, both channels ---
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, panel-marked Treble" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, panel-marked Bass" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, panel-marked Bass. A switching jack: with no plug in it, its contact grounds the tip, so the 100 kΩ mixing resistor then loads the channel's grid node to ground" }
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, panel-marked Treble" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, panel-marked Bass" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, panel-marked Bass. A switching jack, drawn the same as channel 1's: with no plug in it, its tip is grounded" }
   - { ref: CIN1, part: "Coupling capacitor", value: "0.005 µF", role: "Channel 1 Treble-jack input coupler — mounts at the jacks" }
   - { ref: CIN2, part: "Coupling capacitor", value: "0.005 µF", role: "Channel 2 Treble-jack input coupler — mounts at the jacks" }
   - { ref: RMX1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Channel 1 Bass-jack mixing resistor — mounts at the jacks" }
@@ -55,15 +55,15 @@ items:
   - { ref: RI1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Channel 2 interstage shunt to ground, between the two 0.005 µF couplers" }
   - { ref: CI2, part: "Film capacitor", value: "0.005 µF", role: "Channel 2 interstage coupler, second of two in series" }
   # --- volume / tone / mixer network ---
-  - { ref: VR1, part: "Log potentiometer", value: "500 kΩ-A", role: "Channel 1 volume" }
+  - { ref: VR1, part: "Potentiometer", value: "500 kΩ", role: "Channel 1 volume — the drawing letters it 500K and prints no taper" }
   - { ref: CB1, part: "Mica capacitor", value: "500 pF", role: "Bright cap, channel 1 volume top → wiper" }
   - { ref: RM1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Channel 1 mixing resistor, volume wiper → mixer node" }
-  - { ref: VR2, part: "Log potentiometer", value: "500 kΩ-A", role: "Channel 2 volume" }
+  - { ref: VR2, part: "Potentiometer", value: "500 kΩ", role: "Channel 2 volume — the drawing letters it 500K and prints no taper" }
   - { ref: CB2, part: "Mica capacitor", value: "500 pF", role: "Bright cap, channel 2 volume top → wiper" }
   - { ref: RM2, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Channel 2 mixing resistor, volume wiper → mixer node" }
   - { ref: CT1, part: "Mica capacitor", value: "500 pF", role: "Fixed treble shunt, mixer node → ground" }
   - { ref: CT2, part: "Film capacitor", value: "0.005 µF", role: "Tone capacitor, mixer node → Tone control" }
-  - { ref: VR3, part: "Log potentiometer", value: "500 kΩ-A", role: "Tone — the amp's only tone control, shared by both channels; wired as a rheostat with its wiper grounded" }
+  - { ref: VR3, part: "Potentiometer", value: "500 kΩ", role: "Tone — the amp's only tone control, shared by both channels; wired as a rheostat with its wiper grounded. The drawing letters it 500K and prints no taper" }
   - { ref: CPI, part: "Mica capacitor", value: "300 pF", role: "Mixer node → inverter driver grid coupler" }
   # --- V2, paraphase phase inverter ---
   - { ref: RL3, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Inverter driver plate load (V2A)" }
@@ -78,7 +78,7 @@ items:
   - { ref: CC1, part: "Coupling capacitor", value: "0.01 µF", role: "Inverter driver plate → V5 grid" }
   - { ref: CC2, part: "Coupling capacitor", value: "0.01 µF", role: "Inverter inverted-side plate → V4 grid" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V4 grid leak" }
-  - { ref: RKO, part: "Power resistor", value: "250 Ω · 7 W", role: "SHARED 6973 cathode bias resistor — the whole bias arrangement for the pair, with no bias supply anywhere in the amp" }
+  - { ref: RKO, part: "Power resistor", value: "250 Ω", role: "SHARED 6973 cathode bias resistor — the whole bias arrangement for the pair, with no bias supply anywhere in the amp. The Valco drawing letters it 250 with no wattage; the published redraw of the Supro-badged sibling letters 7 W, and the measured 24 V across it is about 2.3 W" }
   - { ref: CKO, part: "Electrolytic capacitor", value: "35 µF · 50 V", role: "6973 cathode bypass" }
   # --- power supply ---
   - { ref: CF1, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Reservoir can — the 6973 plate node and the output-transformer centre tap" }
@@ -87,10 +87,10 @@ items:
   - { ref: RD2, part: "Carbon comp resistor", value: "15 kΩ · ½ W", role: "Screen node → B1, the preamp and inverter rail" }
   - { ref: CF3, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "B1 rail smoothing" }
   - { ref: "—", part: "Speaker", value: "10 in · 550-3 (×2)", role: "Two 10-inch speakers (annotation only)" }
-  - { ref: "—", part: "Film capacitor", value: "0.01 µF", role: "Mains-side capacitor, drawn as C1 across the primary (annotation only)" }
-  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, ganged with the line-reverse arrangement (annotation only)" }
+  - { ref: "—", part: "Capacitor", value: "not printed", role: "Mains-side capacitor lettered C1, from the primary's fused lead to chassis. The drawing prints no value for it (annotation only)" }
+  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, in the fused lead between the fuse and the plug. The primary's other lead runs to a second switch and a crossed four-terminal arrangement whose two outputs are arrowed off the sheet edge to a label the scan cuts short; the drawing shows no gang between them (annotation only)" }
   - { ref: "—", part: "Fuse", value: "2 A", role: "Mains fuse (annotation only)" }
-  - { ref: "—", part: "Neon indicator", value: "neon", role: "Pilot lamp — a neon across the mains side, not a 6.3 V bulb (annotation only)" }
+  - { ref: "—", part: "Neon indicator", value: "neon", role: "Pilot lamp — a neon on the mains side, from the primary's unfused lead into the crossed switch arrangement, not a 6.3 V bulb (annotation only)" }
   # --- tremolo: oscillator V3A, its Speed control and the Intensity network ---
   - { ref: RTO1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Tremolo oscillator plate load, taps B1 (oscillator excluded from the netlist)" }
   - { ref: RTOK, part: "Carbon comp resistor", value: "1 kΩ · ½ W", role: "Tremolo oscillator cathode bias" }
@@ -101,7 +101,7 @@ items:
   - { ref: RTOR1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Tremolo phase-shift ladder return" }
   - { ref: RTOR2, part: "Carbon comp resistor", value: "1.5 MΩ · ½ W", role: "Tremolo phase-shift ladder return" }
   - { ref: RSPD, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Speed control series resistor" }
-  - { ref: VR4, part: "Log potentiometer", value: "500 kΩ-A", role: "Tremolo Speed — wired as a rheostat off the ladder's first node" }
+  - { ref: VR4, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Speed — wired as a rheostat off the ladder's first node. The drawing letters it 500K and prints no taper" }
   - { ref: CTOUT, part: "Film capacitor", value: "0.01 µF", role: "Tremolo oscillator output coupler" }
   - { ref: RTOUT, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Tremolo output series resistor ahead of the footswitch" }
   - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Tremolo on/off, in series with the oscillator output" }

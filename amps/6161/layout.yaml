@@ -29,14 +29,21 @@ board:
 # therefore cannot be read off a factory sheet by anyone, which is a different
 # gap from one nobody has read yet — the drawing says which, and the heater
 # worklist counts it separately instead of carrying it as work a better scan
-# would clear. Replace this with a `heaters:` block if the circuit drawing
-# itself turns out to establish the wiring.
+# would clear. The circuit drawing was read for this (2026-12-09) and does NOT
+# establish the socket wiring: it draws the 6.3 V winding only as two arrows
+# lettered "6.3 V FIL." with the winding's centre tap arrowed to K, the 6973s'
+# shared cathode node, and draws no heater pin at any socket. A `heaters:`
+# block cannot be written from that: the socket groups would be inference, and
+# the declaration grammar has no return for a centre tap taken to a cathode
+# node rather than to chassis. This board does not draw that centre-tap lead.
 heaters_unsourced: >-
   Valco published no board-layout sheet for the 6161 and none was located;
-  this board is derived from the circuit drawing, so no factory drawing can
-  establish its heater legs.
+  this board is derived from the circuit drawing, which draws the 6.3 V
+  winding only as two arrows lettered "6.3 V FIL." with its centre tap
+  returned to the output valves' shared cathode, and no heater pin at any
+  socket, so no factory drawing can establish its heater legs.
 
-caption: "A derived layout: Valco published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's terminal-strip construction. Every value comes from the parts list, which is read from the drawing whose title block reads \"Valco Model 6161\". Parts drawn off the board: the two 500 pF bright caps mount across the volume controls, the input couplers and the Bass-jack mixing resistors at the input jacks, and the tremolo on/off switch and the footswitch jack on the chassis. The pilot is a neon on the MAINS side of the power transformer, not a 6.3 V bulb on the heater chain, so it is drawn as the panel item it is and carries no lead here: one side goes to the primary's cold end and the other to the line-reverse switch, and that whole side of the circuit is outside this drawing's scope. The 6.3 V heater chain (twisted pair, transformer → the two 6973s → the inverter → the tremolo valve → the preamp valve) is likewise derived: with no layout sheet its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour — as is every other lead here, which is why all hookup and transformer leads are drawn in the neutral tone and the transformer pigtails are lettered by function. The 5Y3-GT is directly heated and takes the 5 V winding, off that chain. Not a trace or a dimensioned reproduction."
+caption: "A derived layout: Valco published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's terminal-strip construction. Every value comes from the parts list, which is read from the drawing whose title block reads \"Valco Model 6161\". Parts drawn off the board: the two 500 pF bright caps mount across the volume controls, the input couplers and the Bass-jack mixing resistors at the input jacks, and the tremolo on/off switch and the footswitch jack on the chassis. The pilot is a neon on the MAINS side of the power transformer, not a 6.3 V bulb on the heater chain, so it is drawn as the panel item it is and carries no lead here: one side goes to the primary's cold end and the other to the line-reverse switch, and that whole side of the circuit is outside this drawing's scope. The 6.3 V heater chain (twisted pair, transformer → the two 6973s → the inverter → the tremolo valve → the preamp valve) is likewise derived: with no layout sheet its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour — as is every other lead here, which is why all hookup and transformer leads are drawn in the neutral tone and the transformer pigtails are lettered by function. The circuit drawing takes the heater winding's centre tap to the output valves' shared cathode, not to chassis, so the heaters ride at that cathode's voltage; this board does not draw that lead. The 5Y3-GT is directly heated and takes the 5 V winding, off that chain. Not a trace or a dimensioned reproduction."
 source:
   desc: "Valco factory drawing, title block \"Valco Model 6161\" — layout DERIVED from that circuit drawing; Valco published no board-layout sheet for this chassis and none was located"
   url: "https://el34world.com/charts/Schematics/files/Valco/Valco_6161.pdf"
@@ -58,7 +65,7 @@ parts:
   # Polarity: printed '+' on the cited source; lead CF3.a: B1 = +310.8 V (op-points); lead CF3.b: 0 = +0.0 V (ground); more-positive lead is CF3.a.
   - { ref: CF3, a: [0, 7],  b: [1, 7] , plus: a }     # 10 µF B1 can
   # --- output stage: the shared cathode resistor, grid leaks, couplers ------
-  - { ref: RKO, a: [0, 11], b: [1, 11] }    # 250 Ω · 7 W — the pair's ENTIRE bias
+  - { ref: RKO, a: [0, 11], b: [1, 11] }    # 250 Ω — the pair's ENTIRE bias
   # Polarity: printed '+' on the cited source; lead CKO.a: KOUT = +25.1 V (op-points); lead CKO.b: 0 = +0.0 V (ground); more-positive lead is CKO.a.
   - { ref: CKO, a: [0, 13], b: [1, 13] , plus: a }    # 35 µF across it
   - { ref: RL4, a: [0, 16], b: [0, 18] }    # 270 kΩ inverted-side plate load (B1 -> PPIB)
