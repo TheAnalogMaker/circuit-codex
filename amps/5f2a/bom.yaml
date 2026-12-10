@@ -16,18 +16,18 @@ items:
   - { ref: R11, part: "Carbon comp resistor",      value: "22 kΩ · ½ W",      role: "Rail dropper B+2→B+3" }
   - { ref: R12, part: "Carbon comp resistor",      value: "22 kΩ · ½ W",      role: "Negative feedback, speaker→V1B cathode" }
   - { ref: VR1, part: "Linear-taper potentiometer", value: "1 MΩ",            role: "Volume" }
-  - { ref: VR2, part: "Linear-taper potentiometer", value: "1 MΩ",            role: "Tone" }
+  - { ref: VR2, part: "Linear-taper potentiometer", value: "1 MΩ",            role: "Tone — a blend: the coupler's node feeds the wiper, one end returns through C3 to ground and the other through C4 to the Volume wiper" }
   - { ref: C1,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",     role: "V1A cathode bypass" }
   - { ref: C2,  part: "Coupling capacitor",        value: "0.02 µF · 400 V",  role: "V1A → tone/volume network" }
-  - { ref: C3,  part: "Mica capacitor",            value: "0.005 µF",         role: "Tone — treble shunt to ground" }
-  - { ref: C4,  part: "Mica capacitor",            value: "500 pF",           role: "Tone — network to V1B grid" }
+  - { ref: C3,  part: "Mica capacitor",            value: "0.005 µF",         role: "Tone, one end of the Tone pot → ground (mounted at the pot)" }
+  - { ref: C4,  part: "Mica capacitor",            value: "500 pF",           role: "Tone, the other end of the Tone pot → the Volume wiper and V1B's grid (mounted between the pots)" }
   - { ref: C5,  part: "Coupling capacitor",        value: "0.02 µF · 400 V",  role: "V1B → 6V6 grid" }
   - { ref: C6,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",     role: "6V6 cathode bypass" }
   - { ref: C7,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",    role: "Filter, B+1" }
   - { ref: C8,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",    role: "Filter, B+1 (paralleled)" }
   - { ref: C9,  part: "Electrolytic capacitor",    value: "8 µF · 450 V",     role: "Filter, B+2" }
   - { ref: C10, part: "Electrolytic capacitor",    value: "8 µF · 450 V",     role: "Filter, B+3" }
-  - { ref: C11, part: "Film capacitor",            value: "0.05 µF · 600 V",  role: "Across the AC line" }
+  - { ref: C11, part: "Film capacitor",            value: "0.05 µF · 600 V",  role: "Mains line cap: the power-transformer side of the fuse → chassis" }
   - { ref: V1,  part: "Preamp tube",               value: "12AX7",            role: "Both gain stages (V1A/V1B)" }
   - { ref: V2,  part: "Power tube",                value: "6V6GT",            role: "Single-ended output" }
   - { ref: V3,  part: "Rectifier tube",            value: "5Y3GT",            role: "Full-wave rectifier (V3A/V3B)" }

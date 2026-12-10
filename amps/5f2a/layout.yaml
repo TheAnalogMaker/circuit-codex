@@ -17,18 +17,9 @@
 #     current, so R1 (jack 1's 68k stopper) is declared a net_map
 #     series_bridge — the netlist's own abstraction — reconciling R3's
 #     jack-side placement with the grid node the netlist ties it to.
-#   - R7 (1.5 kΩ, V1B's deliberately-unbypassed cathode) and R12 (22 kΩ
-#     speaker feedback) are likewise not drawn as strip bodies — the sheet
-#     shows their resulting hookup wires arriving together at V1 pin 3 by way
-#     of the speaker-jack lug. Both carry real DC bias current (R7 sets V1B's
-#     cathode voltage; R12 is the NFB path from the speaker), so — unlike a
-#     grid stopper — neither can be represented as a bare wire without turning
-#     it into a dead short. Both are modelled as standing off-board parts
-#     (kind: part): SPK -> R12.a -> R12.b -> V1.pin3 -> R7.a -> R7.b -> ground.
 #   - C3 (.005 µF) and C4 (500 pF) are drawn mounted at/between the tone and
-#     volume pot bodies, not on the strip — modelled as pot-lug runs with no
-#     board body, matching the sheet (both are DC-open at the netlist's
-#     operating point, so no in-line resistor honesty concern applies to them).
+#     volume pot bodies, not on the strip — declared not_on_board; the Tone
+#     pot's two end lugs, which only those caps reach, are left unwired.
 # The output transformer is not drawn as its own symbol on this sheet (only
 # the power transformer gets one) — T2's position here (opposite the power
 # transformer, at the right edge) is a reasonable placement for legibility;
@@ -49,7 +40,7 @@ wiring_claim: verified
 
 board:
   rows: 2
-  cols: 32
+  cols: 34
   title: "5F2-A · eyelet board layout"
 
 # The 6.3 V supply here is single-ended rather than a twisted pair, so the
@@ -99,7 +90,7 @@ heaters:
       6.3 V chain.
     sockets:
       V3: { feed: [2], return: [8] }        # 5Y3GT directly-heated filament
-caption: "Redrawn from the published Fender 5F2-A layout drawing (K-EG) — principal board components, in the order the drawing shows them. R3, R7, R12 (standing resistors at a jack/socket lug) and the tone pot's C3/C4 are wired but not drawn as bodies, matching the sheet. The 6.3 V heater supply is single-ended: the schematic grounds one lead of the winding and arrows the other to all the heaters and the pilot light, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel with the centre tap at pin 9 to ground, matching the sheet's own ground mark there — no CT resistors are shown or in the BOM; 6V6GT fed at pin 7, pin 2 bowed to the base sleeve at pin 1 and out to ground). The 5Y3GT rectifier is directly heated off the 5 V winding and off this chain. Draft circuit: no 5F2-A voltage chart exists, so the operating point is checked against the DC-identical 5F1 Champ rather than a factory 5F2-A chart. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5F2-A layout drawing (K-EG) — principal board components, in the order the drawing shows them. R3, R7 and R12 (standing resistors at a jack or socket lug) are wired but not drawn as bodies, matching the sheet. The tone control is a blend, not a treble cut: the coupler's node feeds the Tone pot's wiper, and its two end lugs carry the 0.005 µF to ground and the 500 pF to the Volume pot's wiper. Those two capacitors hang at the pots, so the board leaves the Tone pot's end lugs bare. The 6.3 V heater supply is single-ended: the schematic grounds one lead of the winding and arrows the other to all the heaters and the pilot light, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel with the centre tap at pin 9 to ground, matching the sheet's own ground mark there — no CT resistors are shown or in the BOM; 6V6GT fed at pin 7, pin 2 bowed to the base sleeve at pin 1 and out to ground). The 5Y3GT rectifier is directly heated off the 5 V winding and off this chain. Draft circuit: no 5F2-A voltage chart exists, so the operating point is checked against the DC-identical 5F1 Champ rather than a factory 5F2-A chart. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Princeton' Model 5F2-A layout drawing (K-EG), page 1 (draft circuit — no 5F2-A voltage chart; operating point checked against the DC-identical 5F1 Champ)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5f2a.pdf"
@@ -120,43 +111,50 @@ parts:
   - { ref: R11, a: [1, 8],  b: [1, 9] }    # 22k dropper B+2→B+3
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C10.a: BP3 = +267.2 V (op-points); lead C10.b: 0 = +0.0 V (ground); more-positive lead is C10.a.
   - { ref: C10, a: [0, 10], b: [0, 11] , plus: a }   # 8 µF filter, B+3
+  # V1B's cathode resistor and the speaker feedback resistor, which the K-EG
+  # layout page stands on the board between the last 8 µF filter and the 6V6
+  # cathode parts (crop (2850,1700)-(4650,2950)): the 1500 runs from the
+  # grounded top eyelet down to a middle eyelet that a lead takes to the
+  # 12AX7's cathode, and the 22K runs from that eyelet down to the bottom
+  # eyelet whose lead goes to the speaker jack. Both are a-ends on V1B's
+  # cathode, sharing one eyelet.
+  - { ref: R7,  a: [1, 12], b: [0, 12] }   # 1.5k V1B cathode (unbypassed) → grounded top eyelet
+  - { ref: R12, a: [1, 12], b: [1, 13] }   # 22k feedback, V1B cathode → speaker lead
   # 6V6GT output stage grid leak + cathode bias
-  - { ref: R8,  a: [1, 12], b: [1, 13] }   # 220k 6V6 grid leak
-  - { ref: R9,  a: [0, 14], b: [1, 14] }   # 470 Ω 1W 6V6 cathode (vertical)
+  - { ref: R8,  a: [1, 14], b: [1, 15] }   # 220k 6V6 grid leak
+  - { ref: R9,  a: [0, 16], b: [1, 16] }   # 470 Ω 1W 6V6 cathode (vertical)
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C6.a: K2 = +19.3 V (op-points); lead C6.b: 0 = +0.0 V (ground); more-positive lead is C6.a.
-  - { ref: C6,  a: [0, 15], b: [0, 16] , plus: a }  # 25 µF 6V6 cathode bypass (label nudged right/down, clear of R9)
+  - { ref: C6,  a: [0, 17], b: [0, 18] , plus: a }  # 25 µF 6V6 cathode bypass (label nudged right/down, clear of R9)
   # coupling caps: V1B→6V6 grid, V1A→tone/volume network
-  - { ref: C5,  a: [0, 17], b: [0, 18] }   # 0.02 µF V1B → 6V6 grid
-  - { ref: C2,  a: [0, 19], b: [0, 20] }   # 0.02 µF V1A → tone/volume network
+  - { ref: C5,  a: [0, 19], b: [0, 20] }   # 0.02 µF V1B → 6V6 grid
+  - { ref: C2,  a: [0, 21], b: [0, 22] }   # 0.02 µF V1A → tone/volume network
   # V1A/V1B plate loads (both land on B+3)
-  - { ref: R4,  a: [1, 21], b: [1, 22] }   # 100k V1A plate load
-  - { ref: R6,  a: [1, 23], b: [1, 24] }   # 100k V1B plate load
+  - { ref: R4,  a: [1, 23], b: [1, 24] }   # 100k V1A plate load
+  - { ref: R6,  a: [1, 25], b: [1, 26] }   # 100k V1B plate load
   # input grid stoppers (right end, nearest the jacks and V1)
-  - { ref: R1,  a: [1, 25], b: [1, 26] }   # 68k grid stopper, jack 1 (high)
-  - { ref: R2,  a: [1, 27], b: [1, 28] }   # 68k grid stopper, jack 2 (low)
+  - { ref: R1,  a: [1, 27], b: [1, 28] }   # 68k grid stopper, jack 1 (high)
+  - { ref: R2,  a: [1, 29], b: [1, 30] }   # 68k grid stopper, jack 2 (low)
   # V1A cathode bias (bypassed) — far right, nearest the 12AX7 socket
-  - { ref: R5,  a: [0, 29], b: [1, 29] }   # 1.5k V1A cathode (vertical)
+  - { ref: R5,  a: [0, 31], b: [1, 31] }   # 1.5k V1A cathode (vertical)
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C1.a: K1A = +1.4 V (op-points); lead C1.b: 0 = +0.0 V (ground); more-positive lead is C1.a.
-  - { ref: C1,  a: [0, 30], b: [0, 31] , plus: a }  # 25 µF V1A cathode bypass (label nudged right, clear of R5)
+  - { ref: C1,  a: [0, 32], b: [0, 33] , plus: a }  # 25 µF V1A cathode bypass (label nudged right, clear of R5)
 
 offboard:
   - { id: PT,  kind: xfmr, edge: left,   at: 0.5, label: "Power trans" }
   - { id: PL1, kind: part, glyph: lamp, edge: left, at: 1.5, label: "Pilot lamp" }
   - { id: V3,  ref: V3, kind: tube, edge: bottom, at: 2,  label: "V3 · 5Y3GT" }
-  - { id: V2,  ref: V2, kind: tube, edge: bottom, at: 15, label: "V2 · 6V6GT" }
-  - { id: SPK, kind: jack, edge: bottom, at: 20, label: "Spkr jack" }
-  - { id: V1,  ref: V1, kind: tube, edge: bottom, at: 27, label: "V1 · 12AX7" }
-  - { id: VR2, ref: VR2, kind: pot, edge: top, at: 21, label: "Tone" }
-  - { id: VR1, ref: VR1, kind: pot, edge: top, at: 24, label: "Volume" }
-  - { id: J1,  kind: jack, edge: top, at: 26.8, label: "In 1 · hi" }
-  - { id: J2,  kind: jack, edge: top, at: 28, label: "In 2 · lo" }
+  - { id: V2,  ref: V2, kind: tube, edge: bottom, at: 17, label: "V2 · 6V6GT" }
+  - { id: SPK, kind: jack, edge: bottom, at: 22, label: "Spkr jack" }
+  - { id: V1,  ref: V1, kind: tube, edge: bottom, at: 29, label: "V1 · 12AX7" }
+  - { id: VR2, ref: VR2, kind: pot, edge: top, at: 23, label: "Tone" }
+  - { id: VR1, ref: VR1, kind: pot, edge: top, at: 26, label: "Volume" }
+  - { id: J1,  kind: jack, edge: top, at: 28.8, label: "In 1 · hi" }
+  - { id: J2,  kind: jack, edge: top, at: 30, label: "In 2 · lo" }
   - { id: T2,  ref: T2, kind: xfmr, edge: right, at: 0.5, label: "Output trans" }
-  # Standing (not strip-mounted) resistors — see the honesty notes at the top
-  # of this file. Each is a generic 2-lead off-board part so its two ends are
+  # Standing (not strip-mounted) resistor — see the honesty notes at the top
+  # of this file. A generic 2-lead off-board part so its two ends are
   # distinct, addressable terminals rather than a bare pass-through wire.
-  - { id: R3,  ref: R3,  kind: part, edge: top,    at: 25.3, label: "R3" }   # 1M grid leak, standing at jack 1's lugs
-  - { id: R12, ref: R12, kind: part, edge: bottom, at: 22.5, label: "R12" }  # 22k NFB, speaker → V1B cathode
-  - { id: R7,  ref: R7,  kind: part, edge: bottom, at: 25.3, label: "R7" }   # 1.5k V1B cathode (unbypassed), standing at the socket lug
+  - { id: R3,  ref: R3,  kind: part, edge: top,    at: 27.3, label: "R3" }   # 1M grid leak, standing at jack 1's lugs
 
 # Ground bus — the bare-wire rail the drawing shows joining the filter-cap
 # grounds and R8's ground end; extended the length of the board (as the
@@ -165,7 +163,7 @@ offboard:
 # eyelet row (the house convention set by amps/5e3), not above — the pot/jack
 # leads already own the space above the board.
 bus:
-  - { from: [1.45, -0.4], to: [1.45, 31.4] }
+  - { from: [1.45, -0.4], to: [1.45, 33.4] }
 
 # Wiring — read lead-by-lead from the published 5F2-A layout drawing (K-EG).
 # The power-transformer secondary leads carry the colours marked on that
@@ -189,7 +187,7 @@ runs:
   - { from: PT.red1, to: V3.pin4, via: [[2.043, 0.801]] }        # HT plate 1
   - { from: PT.red2, to: V3.pin6, via: [[2.3, 0.62]] }       # HT plate 2
   - { from: PT.yellow1, to: V3.pin2, via: [[0.7, 1.139]] }       # 5V rectifier filament
-  - { from: PT.yellow2, to: V3.pin8, via: [[1.4, 1.75]] }       # 5V rectifier filament / B+ out
+  - { from: PT.yellow2, to: V3.pin8, via: [[1.336, 1.727]] }       # 5V rectifier filament / B+ out
   - { from: V3.pin8, to: C7.a, via: [[2.9, 1.9]] }  # B+ out → first filter (B+1, dips clear of the pin ring)
 
   # --- filtered B+ rail (32µF, 10k dropper, 8µF, 22k dropper, 8µF) ---------
@@ -205,64 +203,61 @@ runs:
 
   # --- output stage: B+ taps, screen, plate/OT, cathode -------------------
   - { from: C9.a, to: V2.pin4, via: [[7, 2.5]] }    # B+2 → 6V6 screen
-  - { from: C10.a, to: R4.b, via: [[11, 1.183], [21.6, 1.65]] }  # B+3 → V1A plate load
-  - { from: R4.b, to: R6.b, via: [[23, 1.15]] }     # both 100k plate loads share B+3 (dipped clear of R6.a's eyelet)
+  - { from: C10.a, to: R4.b, via: [[11.32, 1.183], [23.6, 1.61]] }  # B+3 → V1A plate load
+  - { from: R4.b, to: R6.b, via: [[25, 1.15]] }     # both 100k plate loads share B+3 (dipped clear of R6.a's eyelet)
   # Each of T2's four stacked leads gets its own short jog to a distinct
   # column right at the transformer edge, then its own vertical drop at that
   # column, before joining its own deep lane — so no two stacked leads' exit
   # paths read as one wire.
-  - { from: C7.a, to: T2.pri_b, via: [[0.5, 2.6], [31.9, 2.6], [31.9, 0.32]] }   # B+1 → OT primary
-  - { from: T2.pri_p, to: V2.pin3, via: [[31.3, 0.44], [31.3, 2.85], [15, 2.85]] }  # OT primary → 6V6 plate
-  - { from: T2.sec_h, to: SPK, via: [[29.9, 0.56], [29.85, 3.05]] }    # OT secondary → speaker (+ feedback tap)
-  - { from: T2.sec_c, to: [1.45, 31], via: [[29.7, 0.68], [29.7, 3.25]] }  # OT secondary common → ground bus
-  - { from: SPK, to: R12.a, via: [[20, 2.9], [22.5, 2.9]] }    # feedback tap → NFB resistor R12 (standing)
-  - { from: R12.b, to: V1.pin3, via: [[22.5, 2.8], [28.082, 2.8]] }  # R12 → V1B cathode
-  - { from: V1.pin3, to: R7.a, via: [[26.6, 2]] }            # V1B cathode → 1.5k R7 (standing, unbypassed)
-  - { from: R7.b, to: [1.45, 26.5] }                           # R7 → ground bus
+  - { from: C7.a, to: T2.pri_b, via: [[0.5, 2.6], [33.9, 2.6], [33.9, 0.32]] }   # B+1 → OT primary
+  - { from: T2.pri_p, to: V2.pin3, via: [[33.3, 0.44], [33.3, 2.85], [17, 2.85]] }  # OT primary → 6V6 plate
+  - { from: T2.sec_h, to: SPK, via: [[31.9, 0.56], [31.85, 3.05]] }    # OT secondary → speaker (+ feedback tap)
+  - { from: T2.sec_c, to: [1.45, 33], via: [[31.7, 0.68], [31.7, 3.25]] }  # OT secondary common → ground bus
+  - { from: SPK, to: R12.b, via: [[22, 2.9], [13, 2.9]] }     # feedback tap → the 22k's speaker end
+  - { from: R12.a, to: V1.pin3, via: [[12, 2.8], [30.082, 2.8]] }  # V1B cathode eyelet → 12AX7 cathode
+  - { from: R7.b, to: C10.b }                                  # 1.5k's grounded top eyelet, joined to the filter's ground
 
   # --- 6V6 grid + cathode ---------------------------------------------------
-  - { from: R8.a, to: V2.pin5, via: [[13.5, 1.5]] }  # grid leak → 6V6 grid
+  - { from: R8.a, to: V2.pin5, via: [[15.5, 1.5]] }  # grid leak → 6V6 grid
   - { from: C5.b, to: R8.a }                          # coupler output shares the grid node
-  - { from: R8.b, to: [1.45, 12.5] }                  # grid leak → ground bus
-  - { from: C5.a, to: V1.pin1, via: [[17.508, 1.835]] }   # coupler input ← V1B plate
-  - { from: V1.pin1, to: R6.a, via: [[27.3, 1.7]] }   # V1B plate → its 100k plate load
-  - { from: V2.pin8, to: R9.a, via: [[15.082, 1.897]] }    # 6V6 cathode → 470Ω (dips clear of the pin ring)
-  - { from: R9.b, to: [1.45, 14] }                    # 470Ω → ground bus
+  - { from: R8.b, to: [1.45, 14.5] }                  # grid leak → ground bus
+  - { from: C5.a, to: V1.pin1, via: [[19.508, 1.82]] }   # coupler input ← V1B plate
+  - { from: V1.pin1, to: R6.a, via: [[29.3, 1.7]] }   # V1B plate → its 100k plate load
+  - { from: V2.pin8, to: R9.a, via: [[17.082, 1.897]] }    # 6V6 cathode → 470Ω (dips clear of the pin ring)
+  - { from: R9.b, to: [1.45, 16] }                    # 470Ω → ground bus
   - { from: C6.a, to: R9.a }                          # cathode bypass across 470Ω
-  - { from: C6.b, to: [1.45, 15.5] }
+  - { from: C6.b, to: [1.45, 17.5] }
 
   # --- V1A stage → coupler → tone/volume network ---------------------------
-  - { from: V1.pin6, to: C2.a, via: [[27.3, 1.5]] }   # V1A plate → coupler
-  - { from: V1.pin6, to: R4.a, via: [[26.661, 1.889]] }  # V1A plate → 100k load
-  - { from: C2.b, to: VR1.lug1, via: [[20, -0.45], [24, -0.5]] }   # coupler → node X
+  - { from: V1.pin6, to: C2.a, via: [[29.3, 1.5]] }   # V1A plate → coupler
+  - { from: V1.pin6, to: R4.a, via: [[28.629, 1.889]] }  # V1A plate → 100k load
+  - { from: C2.b, to: VR1.lug1, via: [[22, -0.45], [26, -0.5]] }   # coupler → node X
 
-  # tone network: VR2 wired as a variable resistor (wiper shorted to lug1),
-  # C3 (.005µF, mounted at the pot per the drawing) in series from node X —
-  # no board body for C3; this run stands in for it.
-  - { from: VR1.lug1, to: VR2.lug1, via: [[23.111, -0.6], [21, -0.6]] }  # node X → tone (C3 in-line)
-  - { from: VR2.lug1, to: VR2.lug2 }                  # wiper shorted to lug1 (rheostat)
-  - { from: VR2.lug3, to: [1.45, 20.3], via: [[21, -0.3]] }   # tone ground
+  # tone network, as the K-EG layout and schematic draw it (layout crop
+  # (1900,620)-(3250,1300); schematic crop (1500,850)-(2100,1750)): node X
+  # feeds the Tone pot's WIPER (the arc from its middle lug lands on the Volume
+  # pot's right lug, beside the coupler lead). Its left lug takes the .005 (C3)
+  # to the pot's ground arrow and its right lug the .0005 (C4) to the Volume
+  # wiper; both caps hang at the pots with no board body, so lugs 1 and 3 stay
+  # bare here rather than wired through as if the caps were links.
+  - { from: VR1.lug1, to: VR2.lug2, via: [[25.111, -0.6], [23, -0.6]] }  # node X → tone wiper
 
-  # C4 (500pF, mounted between the pots per the drawing) bypasses the volume
-  # pot, node X → node Y — no board body for C4; this run stands in for it.
-  - { from: VR1.lug1, to: V1.pin2, via: [[25, -0.55], [27, -0.5], [28, 2.15]] }
-  - { from: VR1.lug2, to: V1.pin2, color: red, via: [[24, -0.5], [26.05, 1.95]] }  # wiper → V1B grid (marked RED)
-  # (lug1 hooks in via col25.8, lug2 via col25 — distinct final approach lanes into pin2, clear of the adjacent V1.pin3 below it)
-  - { from: VR1.lug3, to: [1.45, 24.5], via: [[21, -0.3]] }  # volume ground
+  - { from: VR1.lug2, to: V1.pin2, color: red, via: [[26, -0.5], [28.05, 1.95]] }  # wiper → V1B grid (marked RED)
+  - { from: VR1.lug3, to: [1.45, 26.5], via: [[23, -0.3]] }  # volume ground
 
   # --- input stage: two jacks, shared 1MEG leak (standing at jack 1) -------
-  - { from: J1, to: R1.a, via: [[26, -0.45]] }
-  - { from: R1.b, to: V1.pin7, via: [[25.555, 1.6]] }   # stopper → V1A grid
-  - { from: J2, to: R2.a, via: [[28, -0.45]] }
-  - { from: R2.b, to: V1.pin7, via: [[27.6, 1.465]] }  # stopper → V1A grid
-  - { from: J1, to: R3.a, via: [[24, -0.342]] }        # 1M grid leak R3, standing at jack 1's lugs
-  - { from: R3.b, to: [1.45, 20.5] }                   # R3 → ground bus
+  - { from: J1, to: R1.a, via: [[28, -0.45]] }
+  - { from: R1.b, to: V1.pin7, via: [[27.555, 1.6]] }   # stopper → V1A grid
+  - { from: J2, to: R2.a, via: [[30, -0.45]] }
+  - { from: R2.b, to: V1.pin7, via: [[29.6, 1.465]] }  # stopper → V1A grid
+  - { from: J1, to: R3.a, via: [[26, -0.342]] }        # 1M grid leak R3, standing at jack 1's lugs
+  - { from: R3.b, to: [1.45, 22.5] }                   # R3 → ground bus
 
   # --- V1A cathode bias (bypassed) ------------------------------------------
-  - { from: V1.pin8, to: R5.a, via: [[29.5, 1.58]] }
-  - { from: R5.b, to: [1.45, 29] }
+  - { from: V1.pin8, to: R5.a, via: [[31.5, 1.58]] }
+  - { from: R5.b, to: [1.45, 31] }
   - { from: C1.a, to: R5.a }
-  - { from: C1.b, to: [1.45, 30.5] }
+  - { from: C1.b, to: [1.45, 32.5] }
 
   # --- 6.3 V heater chain (green twisted pair) ------------------------------
   # Read pin by pin off the K-EG sheet; the configuration is stated as data in
@@ -273,16 +268,16 @@ runs:
   # takes a green feed and returns to chassis on its own.
   - { from: PT.green1, to: [1.45, 1.6], style: heater, via: [[0.213, 1.06]] }       # grounded 6.3 V leg
   - { from: PT.green2, to: PL1.a, style: heater, via: [[-0.6, 1.28]] }            # 6.3 V feed -> pilot lamp
-  - { from: PL1.a, to: V2.pin7, style: heater, via: [[-1.2, 3.1], [15, 3.1]] }    # feed -> 6V6 heater
-  - { from: V2.pin7, to: V1.pin4, style: heater, via: [[15, 3.12], [27, 3.12]] }  # 6V6 -> 12AX7 heater
+  - { from: PL1.a, to: V2.pin7, style: heater, via: [[-1.2, 3.1], [17, 3.1]] }    # feed -> 6V6 heater
+  - { from: V2.pin7, to: V1.pin4, style: heater, via: [[17, 3.12], [29, 3.12]] }  # 6V6 -> 12AX7 heater
   - { from: V1.pin4, to: V1.pin5, style: heater }   # 12AX7 ends strapped for 6.3 V
 
   # The returns, each to chassis at its own socket, as the sheet draws them: the
   # 6V6GT's heater pin 2 bowed to the base sleeve at pin 1 and out to a ground
   # mark, and the 12AX7's heater centre tap at pin 9 straight up to one -- no CT
   # resistors are shown or in the BOM.
-  - { from: V2.pin2, to: [1.45, 14.6], style: heater }
-  - { from: V1.pin9, to: [1.45, 27.5], style: heater, via: [[28.5, 2.02]] }
+  - { from: V2.pin2, to: [1.45, 16.6], style: heater }
+  - { from: V1.pin9, to: [1.45, 29.5], style: heater, via: [[30.5, 2.02]] }
 
 # net_map — the reviewable data layer that reconciles the drawn wiring with the
 # DC-operating-point netlist (netlist.cir) for pipeline/verify_layout_nets.py.

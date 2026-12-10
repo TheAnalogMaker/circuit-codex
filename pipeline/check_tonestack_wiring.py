@@ -101,12 +101,12 @@ bleeding treble from the signal node to ground.
 
     Whether the capacitor or the pot sits nearer the signal node is arbitrary in
     a two-element series branch, and both orders are drawn in this corpus. A
-    third pot lug may be strapped to one of the two nets (the 5F2-A idiom) or
+    third pot lug may be strapped to one of the two nets or
     left unwired (the 6161/GA-40 idiom, waived in sch_open_pins.yaml). What the
     gate does insist on is that the WIPER sits on one of those two nets: a wiper
     on a third live net is a three-terminal blend, not a cut, and that is a
-    different network — it is exactly what separates the 5F2-A from the 5D3,
-    5E3 and 5G9, whose tone pots divide between a treble path and a cut path.
+    different network — the 5D3, 5E3, 5F2-A, 5F10, 5G9, 6G2 and 6G3 tone pots
+    divide between a treble path and a cut path.
 
 'james' — the B-15N's printed bass/treble board (kind 'james'), fed from a
 plate through its own coupler. Bass and treble are separate paths joined by a
@@ -185,6 +185,11 @@ UNCHECKED_NETWORKS = {
             "one end bleeds to ground through 0.005 uF and the other reaches the volume "
             "wiper through 500 pF (F-EF, both pages). Walked as a treble-cut until the "
             "2026-10-03 V1 audit found both drawings had it wrong. No lab model.",
+    "5f2a": "Single-knob blend, the 5F10's network: the 1 M tone pot's wiper sits on the "
+            "volume's top lug with the coupler, one end bleeds to ground through 0.005 uF and "
+            "the other reaches the volume wiper through 500 pF (K-EG, both pages). Plotted and "
+            "walked as a treble-cut until a 2026-10-02 read, confirmed 2026-12-09, found both "
+            "drawings had it wrong. No lab model.",
     "6g2": "Single-knob blend, the 5F10's network: the 1 M tone pot's wiper sits on the "
            "volume's top lug, one end bleeds to ground through 0.005 uF and the other "
            "reaches the volume wiper through 500 pF (H-FA, both pages). Walked as a "

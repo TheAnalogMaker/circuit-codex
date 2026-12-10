@@ -53,34 +53,30 @@ cl, cr = s.series_h("C", "C2", ".02u", 77.81, 88.9)
 s.wire(74, 88.9, cl, 88.9)
 s.wire(cr, 88.9, 84, 88.9)
 s.wire(84, 88.9, 84, 100)             # down into node X
-s.junction(84, 88.9)
-s.junction(84, 100)
 
 # volume pot VR1: top = X, bottom = gnd, wiper -> node Y (V1B grid)
-# label lifted so "1M vol" clears the wiper-output wire at y=103.81
-s.sym("POT", "VR1", "1M vol", 84, 103.81, ly=-4.2)
+# label set to the left, clear of the tone caps hung off its wiper wire
+s.sym("POT", "VR1", "1M vol", 84, 103.81, lx=-10.4, ly=-1.2)
 s.wire(84, 107.62, 84, 110)
 s.gnd(84, 110)
 s.wire(89.08, 103.81, 102, 103.81)
 s.wire(102, 103.81, 102, 100)         # wiper -> Y
 
-# C4 (500p) bypasses the volume pot: X -> Y (treble path into the grid)
-s.wire(84, 88.9, 84, 84)
-c4l, c4r = s.series_h("C", "C4", "500p", 93, 84)
-s.wire(84, 84, c4l, 84)
-s.wire(c4r, 84, 102, 84)
-s.wire(102, 84, 102, 100)
-s.junction(102, 100)
-
-# tone: C3 (.005) in series with VR2 (1M) as a variable treble shunt X -> gnd
-s.wire(84, 100, 76, 100)
-# C3 value lifted clear of the VR1 body; VR2 value dropped below its wiper wire
-s.sym("C", "C3", ".005u", 76, 103.81, ly=-6.2)  # top = X tap, bottom = tone node
-s.sym("POT", "VR2", "1M tone", 76, 111.43, ly=2.2)
-s.wire(81.08, 111.43, 81.08, 107.62)    # wiper tied to top -> variable resistor
-s.wire(81.08, 107.62, 76, 107.62)
-s.wire(76, 115.24, 76, 117)
-s.gnd(76, 117)
+# tone, as both K-EG pages draw it: node X feeds the Tone pot's WIPER; one
+# track end returns through C3 (.005) to ground, the other through C4 (500p)
+# to the volume wiper (Y). The schematic page (crop (1500,850)-(2100,1750))
+# arrows X into the pot's side; the layout page (crop (1900,620)-(3250,1300))
+# lands the coupler lead and the arc from the Tone pot's middle lug on the
+# Volume pot's right lug, the .005 on the Tone pot's left lug and the .0005
+# from its right lug to the Volume pot's middle lug. rot 180 puts the wiper
+# on the left (from X), lug 3 on top (C3) and lug 1 below (C4).
+s.wire(84, 92.38, 86.92, 92.38)       # X -> tone wiper
+s.junction(84, 92.38)
+s.sym("POT", "VR2", "1M tone", 92, 92.38, rot=180, lx=3.2, ly=-1.2)
+s.sym("C", "C3", ".005u", 92, 84.76, lx=2.8, ly=-1.6)   # lug 3 -> C3 -> gnd
+s.gnd(92, 80.95, 90)
+s.sym("C", "C4", "500p", 92, 100, lx=2.8, ly=-1.6)      # lug 1 -> C4 -> Y
+s.junction(92, 103.81)
 
 # ---- V1B driver stage (unbypassed cathode carries the feedback) ---------
 t1b = s.triode("V1B", "12AX7", 110, 100)

@@ -583,27 +583,23 @@ const description = 'An interactive frequency-response lab for the passive tone 
     <h2 id="one-h">The one-knob tone control</h2>
     <div class="era">
       <p>The small tweed amps carry a single Tone knob, and it is not a cut-down version
-        of the stacks above — it is a different circuit doing a different job. The pot is
-        wired as a rheostat, two terminals instead of three, in series with one small
-        capacitor from the signal line straight to ground. That branch is a variable
-        drain: at one end of the shaft the capacitor is bled to ground through the whole
-        million ohms of the track and almost nothing escapes; at the other the capacitor
-        sits directly across the signal and takes the treble with it.</p>
-      <p>Load the {displayId('5f2a')} preset and sweep the knob, and the network's real
-        character shows up immediately: almost the entire audible change is crowded into
-        the bottom of the travel. Above about 2 on the slider the bleed branch is a much
-        higher impedance than the stage driving it, so it does essentially nothing; below
-        that it takes over quickly. This is a genuine property of a 1 MΩ pot working
-        against a 0.005 µF capacitor and a plate of a few tens of kilohms, not a quirk of
-        the plot — and it is why a tweed tone control is so often described as doing
-        nothing until it is nearly off.</p>
-      <p>The {displayId('ga40')} preset is the same branch in a different place. Gibson hung
-        it on the plate of the phase inverter's first half, after the preamp, and the
-        inverter's second half takes its signal from that plate's output — so the one
-        knob darkens both halves of the output stage at once. The parts are the tweed
-        ones, 1 MΩ and 0.005 µF, and the curve has the same habit of saving nearly all
-        its work for the bottom of the travel. What differs is the plate driving the
-        branch and the grid it feeds.</p>
+        of the stacks above — it is a different circuit doing a different job. On all
+        seven Fender drawings in this archive that carry this kind of control (5D3, 5E3,
+        5F2-A, 5F10, 5G9, 6G2 and 6G3) it is a blend. The signal reaches the Tone pot's
+        wiper; one end of the pot bleeds to ground through a small capacitor, and the
+        other reaches the next grid through an even smaller one, past the Volume control.
+        Turned one way the knob lets treble skip around the Volume pot; turned the other,
+        it drains treble to ground. The 5F2-A, 5F10 and 6G2 drawings wire it this way
+        with 0.005 µF and 500 pF.</p>
+      <p>This lab does not plot that blend yet. What it does plot is the simpler single-knob
+        cut — a pot wired as a rheostat, two terminals instead of three, in series with one
+        small capacitor to ground — which the {displayId('ga40')} preset draws. Gibson hung it
+        on the plate of the phase inverter's first half, after the preamp, so the one knob
+        darkens both halves of the output stage at once; sweep it and nearly all of its work
+        is crowded into the bottom of the travel. The 5F2-A was plotted with that model until
+        a closer reading of its drawing showed the blend. A curve for a network that is not
+        the circuit's own would be worse than no curve, so its preset was withdrawn rather
+        than kept as an approximation.</p>
       <p>It is also why the driving impedance is not a detail here. The Bassman's stack
         is fed from a follower stiff enough that the network barely loads it; this one is
         fed from a plate, and the bleed works <em>against</em> that plate resistance. Take
