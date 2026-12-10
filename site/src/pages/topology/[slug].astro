@@ -36,11 +36,12 @@ const COPY = {
   },
   'phase-inverter-none': {
     metaTitle: 'Single-ended amps — no phase inverter',
-    metaDescription: 'The single-ended amps of the archive, gathered — one output tube, no phase inverter, the class-A student and studio circuits — with era, wattage, tube lineup, and bias for contrast.',
-    lede: 'One output tube, no splitter — the class-A small amps.',
+    metaDescription: 'The single-ended amps of the archive, gathered — one output tube, or two wired in parallel, and no phase inverter: the class-A student and studio circuits — with era, wattage, tube lineup, and bias for contrast.',
+    lede: 'One output tube, or two in parallel, and no splitter — the class-A small amps.',
     prose: [
       `A ${G('single-ended', 'single-ended')} amp has a single output tube that amplifies the whole waveform on its own, so there is nothing to split and ${G('phase-inverter', 'no phase inverter')} in the circuit at all. Everything a ${G('push-pull', 'push-pull')} amp spends on a splitter and a matched pair of output tubes, these circuits simply do without — one preamp triode, one output tube, one rectifier.`,
       `That is the recipe for the smallest amps: the tweed Champ and Princeton, built to be cheap student and practice amps of a few watts. Running the output tube in class A, a single-ended stage draws steady current and clips asymmetrically, so it favours even-order harmonics and starts to break up early and gently. There is no output-stage balancing to get wrong, which is part of why these amps became studio staples far out of proportion to their 5 W.`,
+      `One circuit here gets more out of the idea without leaving it: ${G('parallel-single-ended', 'parallel single-ended')}. Two output tubes are wired pin for pin — plate to plate, screen to screen, cathode to cathode, and one signal on both grids — into one single-ended transformer. Their currents add instead of opposing, so there is still nothing to split and still no phase inverter. The GA-8 Gibsonette-style circuit is the archive's example, with two 6V6s on one shared cathode resistor.`,
       `The cost is power and efficiency — a single small-bottle tube only makes so much clean volume — which is exactly why every larger amp in the archive splits phase and runs push-pull. Compare the splitters those amps use: the ${G('cathodyne', 'cathodyne')} and the ${G('long-tailed-pair', 'long-tailed pair')}.`,
     ],
   },

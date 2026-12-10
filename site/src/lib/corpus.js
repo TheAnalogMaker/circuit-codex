@@ -349,7 +349,7 @@ export const TOPOLOGY_DIMENSIONS = [
     key: 'phase_inverter',
     dt: 'Phase inv.',
     label: 'Phase inverter',
-    blurb: 'How a push-pull amp splits one signal into the two opposite-phase drives its output tubes need — or why a single-ended amp needs none.',
+    blurb: 'How a push-pull amp splits one signal into the two opposite-phase drives its output tubes need — or why a single-ended amp, with one output tube or two in parallel, needs none.',
     read: (m) => m.topology?.phase_inverter ?? null,
     order: ['long-tailed-pair', 'cathodyne', 'none'],
     values: {
@@ -398,6 +398,25 @@ export const TOPOLOGY_DIMENSIONS = [
     },
   },
 ];
+
+// How the output bottles share the transformer, as a reader's phrase. Declared
+// in meta.topology.output_stage where phase_inverter alone would mislead — two
+// output tubes in parallel are single-ended, and "no inverter" on its own reads
+// as one tube. Absent a declaration the phrase follows phase_inverter. The
+// declaration is gated against the netlist by pipeline/check_architectures.py.
+export const OUTPUT_STAGE_LABELS = {
+  'single-ended': 'single-ended',
+  'parallel-single-ended': 'parallel single-ended',
+  'push-pull': 'push-pull',
+};
+
+export function outputStageLabel(m) {
+  const declared = m?.topology?.output_stage;
+  if (declared) return OUTPUT_STAGE_LABELS[declared] || String(declared).replaceAll('-', ' ');
+  const pi = m?.topology?.phase_inverter;
+  if (!pi) return null;
+  return pi === 'none' ? 'single-ended' : 'push-pull';
+}
 
 // The href for the cross-cut page matching an amp's value on one dimension, or
 // null when the amp doesn't record that dimension (so a panel link degrades to

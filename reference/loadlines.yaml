@@ -10,6 +10,18 @@
 # impedance, ot_primary_z is null and ot_primary_note repeats the parts list's
 # own wording rather than inventing a figure.
 #
+# config says how the output bottles share the transformer, read from the
+# netlist and never from the metadata:
+#
+#   single-ended           one bottle.
+#   parallel-single-ended  two or more bottles on one driven grid node — the
+#                          same node, or grids tied to each other by a resistor.
+#                          They add current into one primary lead; there is no
+#                          phase split. Each bottle works into n times the
+#                          transformer's primary impedance.
+#   push-pull              two or more bottles whose grids are separate nodes
+#                          with no resistor between them.
+#
 # grid_supply_basis says what kind of answer grid_supply_node/_v are, so a null
 # never has to be guessed at:
 #
@@ -954,6 +966,34 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga8-gibsonette'
+  name_style: Gibson GA-8 Gibsonette-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: parallel-single-ended
+  bias: cathode
+  plate_node: BP2
+  plate_v: 315.005
+  screen_node: BP3
+  screen_v: 242.116
+  cathode_node: KOUT
+  cathode_v: 13.699
+  rk_total: 200.0
+  rk_per_tube: 400.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Gibson GA-9-O — Single-ended output transformer, one primary winding shared by both
+    6V6 plates. The drawing letters it "GA-9-O" and prints no primary or secondary impedance and no winding
+    resistance
+  sim_ip_ma: 31.3505
+  sim_ig2_ma: 2.8963
 - amp: 'jtm100'
   name_style: British 100-watt lead-style
   tube: 'KT66'

@@ -11,6 +11,9 @@ topology:
   rectifier: { kind: tube, type: "" }
   bias: cathode            # cathode | fixed
   phase_inverter: ""       # cathodyne | long-tailed-pair | paraphase | none
+  # output_stage: parallel-single-ended   # only when two or more output tubes are
+                           # wired in parallel on a single-ended transformer —
+                           # phase_inverter: none alone reads as ONE output tube
   tone_stack: ""           # single-knob | fmv | james | cathode-follower-fmv | ...
 lineage:
   derived_from: []         # circuit ids

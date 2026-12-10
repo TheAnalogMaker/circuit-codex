@@ -1,0 +1,13 @@
+# amps/ga8-gibsonette/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP2                # OT primary, plate end — both 6V6 plates land here.
+                           # Primary DCR is omitted, so the plates and the
+                           # supply end of the winding are the one B+2 node.
+  T2.2: BP2                # OT primary, supply end (the <B+2> rail)
+
+element_pins:
+  RVOL: [VR1.2, VR1.3]     # V1B's grid returns to ground through the volume
+                           # control: wiper -> track -> the grounded lug

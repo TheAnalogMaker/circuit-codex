@@ -1,0 +1,67 @@
+# The Gibson GA-8 drawing prints its working voltages beside the circuit, not in
+# a table, under the note "ALL VOLTAGES MEASURED TO CHASSIS WITH 20,000 Ω/V
+# METER". Every printed figure, transcribed (400 ppi render of the cited PDF,
+# 4673 x 3306 px; crop boxes x0,y0,x1,y1):
+#
+#   +350 v  rectifier filament / reservoir can        (3280,1760,4330,2780)
+#   +320 v  the two 6V6 plates                        (3330,1060,3900,1500)
+#   +250 v  junction of the 10 kΩ and 22 kΩ droppers  (1060,1740,3400,2040)
+#   +240 v  preamp rail, below the 22 kΩ              (1060,1740,3400,2040)
+#   +160 v  first 12AX7 plate                         (340,1020,1290,1600)
+#   +160 v  second 12AX7 plate                        (1900,1020,2700,1600)
+#   +1.2 v  first 12AX7 cathode                       (340,1020,1290,1600)
+#   +1.2 v  second 12AX7 cathode                      (1900,1020,2700,1600)
+#   +16 v   the shared 6V6 cathode                    (3330,1060,3900,1500)
+#
+# The two cathode figures were checked glyph against glyph, because the earlier
+# Gibsonette sheet prints 1.5 there: both end in this sheet's "2" (as in "240v",
+# 1817,1800,1957,1873), not its "5" (as in "350v", 3853,1803,3993,1877). Crops
+# of the two figures: 950,1253,1070,1327 and 2230,1247,2350,1320.
+#
+# ONE RAIL IS DRIVEN, not derived: +350 V, the reservoir. The rectifier is not
+# modelled (netlist.cir ASSUMPTIONS). A driven node proves nothing, so it is not
+# listed below; every other printed figure is, and every one is DERIVED through
+# the drawing's own resistors.
+#
+# METER LOADING. A 20,000 Ω/V meter on its 250 V or 300 V range is 5 MΩ or 6 MΩ.
+# The highest-impedance nodes this chart reads are the two 12AX7 plates, about
+# 40 kΩ looking in, so the meter pulls them under 1% low; every other charted
+# node is a rail or a cathode and moves by less. No correction is applied and
+# none is needed: meter loading explains none of the differences below.
+#
+# CLOSURE TEST — does the chart agree with itself through the lettered parts?
+#  * Preamp: each plate sits at +160 V off the +240 V rail through 100 kΩ, so
+#    each triode passes 0.80 mA. Each cathode sits at +1.2 V on 1.5 kΩ: 0.80 mA.
+#    The four figures close exactly.
+#  * 22 kΩ dropper: it carries both triodes, 1.6 mA, so it drops 35 V. The
+#    chart prints +250 V above it and +240 V below it — 10 V. THOSE TWO FIGURES
+#    CANNOT BOTH BE RIGHT with the lettered 22 kΩ between them. See BP4.
+#  * Output pair: +16 V on the shared 200 Ω is 80 mA for the pair. That current
+#    and the preamp's through the lettered 500 Ω is 41 V, which puts the
+#    output-transformer node at +309 V before any winding resistance — against
+#    +320 V printed at the plates, beyond the winding. An 11 V (3%) residual,
+#    inside the rail tolerance but in the wrong direction.
+#
+# HONEST RESIDUAL. With the reservoir driven at +350 V the simulation lands the
+# output node, the screen node, both plates, both cathodes and the output
+# cathode inside the tolerances below. It runs the 6V6 pair at 68 mA rather
+# than the chart's 80 mA, which is why its output node sits at +315 V, and it
+# cannot reach +240 V on the preamp rail for the reason the closure test gives.
+source: "Gibson GA-8 drawing, working voltages printed beside the circuit: +350 at the rectifier filament, +320 at the 6V6 plates, +250 at the junction of the 10 kΩ and 22 kΩ droppers, +240 on the preamp rail, +160 at each 12AX7 plate, +1.2 at each 12AX7 cathode, +16 at the shared 6V6 cathode. Stated convention: all voltages measured to chassis with a 20,000 Ω/V meter. The link is under Sources."
+nodes:
+  BP2:  { chart: 320, tol_pct: 5, note: "output-transformer supply node, below the 500 Ω dropper. The drawing prints +320 V at the two 6V6 plates and nothing at this node; primary winding resistance is not modelled, so the plates sit here" }
+  BP3:  { chart: 250, tol_pct: 5, note: "both 6V6 screens, at the junction of the 10 kΩ and 22 kΩ droppers" }
+  BP4:
+    chart: 240
+    tol_pct: 5
+    disputed: true
+    dispute_note: "The chart's own preamp figures put 0.80 mA in each 12AX7 triode (+160 V on 100 kΩ from +240 V; +1.2 V on 1.5 kΩ), so the 22 kΩ dropper carries 1.6 mA and drops 35 V. The chart prints only 10 V across it (+250 V to +240 V). With +250 V above the lettered 22 kΩ the rail below it cannot sit at +240 V; simulation follows the resistors, near +209 V."
+    note: "preamp rail, below the 22 kΩ dropper — feeds both 100 kΩ plate loads"
+  P1A:  { chart: 160, tol_pct: 20, note: "first 12AX7 plate, 100 kΩ load. Reads low with the preamp rail it hangs from (see the disputed +240 V)" }
+  P1B:  { chart: 160, tol_pct: 20, note: "second 12AX7 plate, 100 kΩ load, driving the 6V6 grids through 0.022 µF" }
+  K1A:  { chart: 1.2, tol_pct: 20, note: "first 12AX7 cathode, 1.5 kΩ bypassed by 20 µF" }
+  K1B:  { chart: 1.2, tol_pct: 20, note: "second 12AX7 cathode, 1.5 kΩ with no bypass" }
+  KOUT: { chart: 16, tol_pct: 20, note: "shared 6V6 cathode over the single 200 Ω resistor (20 µF bypass) — both bottles' current, which is why 200 Ω and not the 470 Ω a single 6V6 takes" }
+  G2:   { chart: null, note: "informational — the driven grid node: first 6V6 grid, 0.022 µF coupler and the 220 kΩ leak" }
+  G3:   { chart: null, note: "informational — second 6V6 grid, behind its 470 Ω resistor from the same node" }
+  NIN:  { chart: null, note: "informational — the first jack's tip, where the 1 MΩ leak meets both 82 kΩ input resistors. No grid current flows, so this node sets no operating point" }

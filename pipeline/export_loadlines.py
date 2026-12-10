@@ -97,6 +97,18 @@ HEADER = """\
 # impedance, ot_primary_z is null and ot_primary_note repeats the parts list's
 # own wording rather than inventing a figure.
 #
+# config says how the output bottles share the transformer, read from the
+# netlist and never from the metadata:
+#
+#   single-ended           one bottle.
+#   parallel-single-ended  two or more bottles on one driven grid node — the
+#                          same node, or grids tied to each other by a resistor.
+#                          They add current into one primary lead; there is no
+#                          phase split. Each bottle works into n times the
+#                          transformer's primary impedance.
+#   push-pull              two or more bottles whose grids are separate nodes
+#                          with no resistor between them.
+#
 # grid_supply_basis says what kind of answer grid_supply_node/_v are, so a null
 # never has to be guessed at:
 #
@@ -155,6 +167,55 @@ def find_output_stage(rows: list[list[str]]) -> dict | None:
             "plate": first["plate"], "cathode": first["cathode"],
             "screens": [x["screen"] for x in same],
             "grids": [x["grid"] for x in same]}
+
+
+# The three output-stage arrangements the corpus documents. `config` in
+# reference/loadlines.yaml is one of these, read out of the netlist.
+STAGE_CONFIGS = ("single-ended", "parallel-single-ended", "push-pull")
+
+
+def grids_strapped(rows: list[list[str]], grids: list[str]) -> bool:
+    """True when the stage's control grids are ONE driven node: the same netlist
+    node, or tied to one another by resistors that run from output grid to output
+    grid (the 470 Ohm a parallel pair puts between its two grids).
+
+    This is what separates two bottles in PARALLEL from two in push-pull. With
+    primary winding resistance omitted, both arrangements put every plate on one
+    node and — cathode-biased — every cathode on another, so plate and cathode
+    cannot tell them apart. The grids can: a push-pull pair is driven in
+    antiphase, so its grids are two nodes with no resistor between them (each
+    returns to ground or to the bias rail on its own leak), while a parallel
+    pair is driven by one signal on one node. A resistor that leaves an output
+    grid for anything other than another output grid does not count, which is
+    why a shared bias-feed node (grid - leak - rail - leak - grid) is not a tie.
+    """
+    nodes = list(dict.fromkeys(grids))
+    if len(nodes) < 2:
+        return True
+    wanted = set(nodes)
+    adj: dict[str, set[str]] = {n: set() for n in nodes}
+    for t in rows:
+        if not t[0].upper().startswith("R") or len(t) < 4:
+            continue
+        a, b = t[1], t[2]
+        if a in wanted and b in wanted and a != b:
+            adj[a].add(b)
+            adj[b].add(a)
+    seen, todo = {nodes[0]}, deque([nodes[0]])
+    while todo:
+        for nxt in adj[todo.popleft()] - seen:
+            seen.add(nxt)
+            todo.append(nxt)
+    return seen == wanted
+
+
+def stage_config(rows: list[list[str]], stage: dict) -> str:
+    """single-ended (one bottle), parallel-single-ended (several bottles on one
+    driven grid node — see grids_strapped) or push-pull."""
+    if stage["n"] == 1:
+        return "single-ended"
+    return ("parallel-single-ended" if grids_strapped(rows, stage["grids"])
+            else "push-pull")
 
 
 def cathode_resistor(rows: list[list[str]], node: str) -> float | None:
@@ -425,7 +486,7 @@ def build() -> dict:
 
         ot_z, ot_approx, ot_note = ot_primary(bom)
         n = stage["n"]
-        config = "single-ended" if n == 1 else "push-pull"
+        config = stage_config(rows, stage)
         entry = {
             "amp": QStr(meta["id"]),
             "name_style": meta["name_style"],
@@ -501,6 +562,16 @@ def consistency_problems(data: dict) -> list[str]:
         amp = s.get("amp", "?")
         basis, node = s.get("grid_supply_basis"), s.get("grid_supply_node")
         volts, note = s.get("grid_supply_v"), s.get("grid_supply_note")
+
+        # The stage arrangement is a closed vocabulary, and it has to agree with
+        # the bottle count beside it: one bottle is single-ended and nothing
+        # else, and a parallel or push-pull stage needs at least two.
+        config, n_tubes = s.get("config"), s.get("output_tubes")
+        if config not in STAGE_CONFIGS:
+            problems.append(f"{amp}: config {config!r} is not one of {STAGE_CONFIGS}")
+        elif (config == "single-ended") != (n_tubes == 1):
+            problems.append(f"{amp}: config {config!r} contradicts output_tubes "
+                            f"{n_tubes!r} — one bottle is single-ended, and only one")
 
         if basis not in BASES:
             problems.append(f"{amp}: grid_supply_basis {basis!r} is not one of {BASES}")
@@ -591,6 +662,10 @@ def selftest() -> int:
                 grid_supply_v=-48.0, grid_supply_basis="source")),
         ("a basis outside the vocabulary",
          _plant(data, fixed["amp"], grid_supply_basis="probably")),
+        ("a stage arrangement outside the vocabulary",
+         _plant(data, fixed["amp"], config="ultralinear-ish")),
+        ("a pair of bottles filed as plain single-ended",
+         _plant(data, fixed["amp"], config="single-ended", output_tubes=2)),
     ]
     ok = True
     for label, planted in faults:
@@ -598,11 +673,31 @@ def selftest() -> int:
         print(f"  {'caught' if found else 'MISSED'}  {label}"
               + (f" — {found[0]}" if found else ""))
         ok = ok and bool(found)
+    # The parallel-versus-push-pull reading, on the three grid arrangements it
+    # has to tell apart. No simulation: the rule reads resistors and node names.
+    def rows_of(text: str) -> list[list[str]]:
+        return [ln.split() for ln in text.strip().splitlines()]
+
+    grid_cases = [
+        ("two grids tied by a 470 Ohm resistor read as parallel", True,
+         "RG2 G2 0 220k\nRGS G3 G2 470", ["G2", "G3"]),
+        ("two grids on one node read as parallel", True,
+         "RG2 G2 0 220k", ["G2", "G2"]),
+        ("two grids on their own leaks read as push-pull", False,
+         "RG5 G5 0 220k\nRG6 G6 0 220k", ["G5", "G6"]),
+        ("two grids meeting only at a shared bias node read as push-pull", False,
+         "RG5 G5 NBIAS 220k\nRG6 G6 NBIAS 220k", ["G5", "G6"]),
+    ]
+    for label, want, deck, grids in grid_cases:
+        got = grids_strapped(rows_of(deck), grids)
+        print(f"  {'caught' if got == want else 'MISSED'}  {label}")
+        ok = ok and got == want
     if not ok:
         print("FAIL export_loadlines --selftest: the consistency gate missed a "
               "planted fault")
         return 1
-    print(f"ok export_loadlines --selftest: {len(faults)} planted fault(s) caught, "
+    print(f"ok export_loadlines --selftest: {len(faults)} planted fault(s) and "
+          f"{len(grid_cases)} grid arrangement(s) caught, "
           f"committed file clean ({len(data['stages'])} stage(s))")
     return 0
 

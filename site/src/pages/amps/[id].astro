@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import VerificationPanel from '../../components/VerificationPanel.astro';
 import { loadVerificationReports, reviewPending, REVIEW_PENDING_NOTE, DRAFT_NOTE, verificationRows } from '../../lib/verification.js';
 import { ampCorrections, archiveRevision } from '../../lib/revisions.js';
-import { loadCorpus, displayId, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
+import { loadCorpus, displayId, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, outputStageLabel, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
 
 export async function getStaticPaths() {
   const stages = new Map(loadLoadlineStages().map((s) => [s.amp, s]));
@@ -407,6 +407,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
           ? <a href={topologyHref('bias', m)}>{m.topology.bias}</a> : m.topology.bias}</dd>
         <dt>Phase inv.</dt><dd>{topologyHref('phase_inverter', m)
           ? <a href={topologyHref('phase_inverter', m)}>{m.topology.phase_inverter}</a> : m.topology.phase_inverter}</dd>
+        {m.topology.output_stage && <><dt>Output stage</dt><dd>{outputStageLabel(m)}</dd></>}
         <dt>Tone stack</dt><dd>{topologyHref('tone_stack', m)
           ? <a href={topologyHref('tone_stack', m)}>{m.topology.tone_stack}</a> : m.topology.tone_stack}
           {/* --- tone-stack lab link; remove this fragment to revert --- */}

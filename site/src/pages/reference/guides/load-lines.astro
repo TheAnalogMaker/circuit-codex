@@ -754,7 +754,13 @@ function applyPreset(id) {
   const note = st.otZ
     ? `${st.display}: ${st.otNote}`
     : `${st.display}: the drawing prints no primary impedance — ${st.otNote || 'enter one to draw the AC load line'}.`;
-  $('c-tube-note').textContent = note;
+  // Two tubes in parallel share one primary, so each works into twice the
+  // transformer's impedance. The explorer draws ONE tube; say so rather than
+  // let a reader type the transformer's figure in as one tube's load.
+  const parallel = st.config === 'parallel-single-ended'
+    ? ` This stage is ${st.tubes} tubes in parallel on one single-ended transformer: the curves show one tube, which works into ${st.tubes} times the transformer's primary impedance.`
+    : '';
+  $('c-tube-note').textContent = note + parallel;
   return true;
 }
 
