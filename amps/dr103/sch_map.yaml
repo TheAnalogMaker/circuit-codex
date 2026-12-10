@@ -30,3 +30,12 @@ winding_labels:
   BIAS_AC: bias   # the bias rectifier D5's AC feed, through RB1; the
                   # sheet does not say whether it is an HT tap or a
                   # winding of its own, so it is not declared a tap
+
+series_bridge:
+  # Each 1 M input leak hangs from the HIGH-gain jack's tip, jack side of that
+  # jack's 68 k, as the S/N 903 drawing draws it (209 ppi render, 2299 x 1777:
+  # Brilliant pair crop 80,880,420,1100; Normal pair 80,1160,420,1400). The 68 k
+  # carries no DC grid current, so the netlist's RG1 G1A 0 / RG2 G1B 0 run the
+  # grid node through it.
+  R1s: "68 k Brilliant high-gain grid stopper — netlist node G1A runs through it to the 1 M leak at the high-gain jack's tip"
+  R3s: "68 k Normal high-gain grid stopper — netlist node G1B runs through it to the 1 M leak at the high-gain jack's tip"

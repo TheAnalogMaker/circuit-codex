@@ -30,19 +30,59 @@ board:
   rows: 2
   cols: 151
   title: "DR103 · turret board layout (derived)"
-# No factory board-layout drawing exists for this amplifier (see `source`
-# above): the board here is derived from the circuit drawing. Its heater legs
-# therefore cannot be read off a factory sheet by anyone, which is a different
-# gap from one nobody has read yet — the drawing says which, and the heater
-# worklist counts it separately instead of carrying it as work a better scan
-# would clear. Replace this with a `heaters:` block if the circuit drawing
-# itself turns out to establish the wiring.
-heaters_unsourced: >-
-  No Hiwatt board-layout sheet was located for this DR103; the board is
-  derived from the preamp drawing, so no factory drawing can establish its
-  heater legs.
+# Heater wiring, declared from the published early-1970s DR103 wiring diagram
+# (DR103hiwattlayout.pdf, 2417 x 1795 native) — the same sheet this entry's
+# output stage and supply are read from. It is a published redraw, not a
+# factory sheet; its heater runs are drawn wire by wire in colour, and what is
+# declared below is what those runs show. The board's own socket order is still
+# derived (see `source`), so the ORDER the legs reach the sockets in is this
+# drawing's convention; the legs, their landings and the grounded centre tap are
+# the wiring diagram's.
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, centre-tapped on a green-yellow lead that is taken to chassis; neither green is grounded"
+    grounded_leg: winding-ct
+    winding_ct: PT.green-yellow
+    source: >-
+      Mark Huss (with updates from Jukka K.) and Brian Haberman, "HIWATT DR103
+      LAYOUT, EARLY 1970'S", a published wiring diagram drawn in colour, read at
+      its native 2417 x 1795. At the power transformer's secondary exit a green
+      twisted pair and a single green-yellow lead leave together (crop
+      1860,1280,2110,1560). The green-yellow runs to the chassis ground tag on
+      the V8 socket's grounded pin; neither green is grounded. One green lands on
+      V8 pin 7 and the other on V8 pin 2 (crops 1640,1360,2000,1600 and
+      1740,1460,2000,1620). From V8 a brown lead carries the pin-7 leg and a
+      magenta lead the pin-2 leg: magenta joins pin 2 of all four EL34s along
+      the bottom of the chassis (crop 600,1500,2050,1680), and the brown-and-
+      magenta twisted pair climbs to the preamp sockets. At V1, V2, V4 and V3
+      alike the brown lead lands on pin 5 and continues on a short strap to pin
+      4, and the magenta lands on pin 9, the centre tap (crops 330,740,420,900;
+      980,620,1500,900; 1350,680,1500,900; 1660,660,1900,900): the 6.3 V
+      parallel grouping. Socket pins were identified from the drawn signal
+      wiring, not from the socket's orientation alone: on every noval the two
+      grids, plates and cathodes land where the basing puts pins 2/7, 1/6 and
+      3/8, and on every EL34 the 22 kΩ grid stopper lands on pin 5, the 100 Ω
+      screen stopper on pin 4 and the plate lead on pin 3. The sheet letters no
+      heater voltage. 6.3 V is the valves' own: an EL34 heater is 6.3 V only,
+      and here its pins 2 and 7 sit directly across the two legs. The panel
+      lamp is on the mains side (its red twisted pair runs to the mains switch,
+      crop 2000,120,2417,440), so it is not on this chain. One caveat: the
+      diagram letters its transformers "OT: Heyboer HTS-5912" and "PT: Heyboer
+      HTS-8206-1", so the green-yellow centre tap is a fact about that
+      transformer. The socket landings (4+5 against 9 on the novals, 2 and 7 on
+      the EL34s) do not depend on it; the grounded centre tap does.
+    sockets:
+      V1: { feed: [4, 5], return: [9] }     # ECC83 at 6.3 V — ends strapped, centre tap the other leg
+      V2: { feed: [4, 5], return: [9] }     # ECC83, same
+      V3: { feed: [4, 5], return: [9] }     # ECC83, same
+      V4: { feed: [4, 5], return: [9] }     # ECC81, same
+      V5: { feed: [7], return: [2] }        # EL34 — two heater pins, no tap
+      V6: { feed: [7], return: [2] }
+      V7: { feed: [7], return: [2] }
+      V8: { feed: [7], return: [2] }
 
-caption: "Layout derived from the schematic. A published DR103 wiring diagram exists and is cited below — it is the source for this entry's output stage, supply and control complement — but its preamp board carries a different value set from the four-input S/N 903 drawing this entry's netlist follows (separate 2.2 kΩ input cathodes against one shared 1.5 kΩ, a 22 nF Normal coupler against 10 nF, a 1 MΩ/560 kΩ driver divider against 1.8 MΩ/1 MΩ, and board parts this circuit does not carry), so its board order is not transcribed here. Board order and point-to-point wiring are reconstructed from schematic.kicad_sch / netlist.cir. All hookup and transformer leads are drawn in the neutral tone: the published sheet's own lead colours belong to its board order, not to this derived one. The three tone-stack capacitors sit on the board beside the 100 kΩ slope resistor, each under its own control, and are wired as the drawings wire them: C4 100 pF from the cathode-follower output to the treble control's top lug, C5 47 nF from the slope's foot to the treble-bottom / bass node, and C6 47 nF from the slope's foot into the middle control's wiper. Parts drawn off the board: the input grid stoppers (68 kΩ) and 1 MΩ grid leaks sit at the four input jacks as the published sheet draws them, and the negative-feedback resistor (RNFB) hangs between the speaker jacks and the inverter tail. The EL34 screen stoppers are drawn on the board; the published sheet mounts them at the socket pins. The panel indicator is a mains neon across the primary, not a 6.3 V pilot lamp, so it is drawn at the transformer and stands outside the heater chain — and that chain (green twisted pair, PT → the four EL34s → the ECC81 inverter → the V3 driver → the V2 second stage → the ECC83 input) is derived too: with no factory heater routing read, its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour. Not a trace or a dimensioned reproduction."
+caption: "Layout derived from the schematic. A published DR103 wiring diagram exists and is cited below — it is the source for this entry's output stage, supply and control complement — but its preamp board carries a different value set from the four-input S/N 903 drawing this entry's netlist follows (separate 2.2 kΩ input cathodes against one shared 1.5 kΩ, a 22 nF Normal coupler against 10 nF, a 1 MΩ/560 kΩ driver divider against 1.8 MΩ/1 MΩ, and board parts this circuit does not carry), so its board order is not transcribed here. Board order and point-to-point wiring are reconstructed from schematic.kicad_sch / netlist.cir. All hookup and transformer leads are drawn in the neutral tone, except the heater supply, which is drawn in the heater green: the published sheet's own lead colours belong to its board order, not to this derived one. The three tone-stack capacitors sit on the board beside the 100 kΩ slope resistor, each under its own control, and are wired as the drawings wire them: C4 100 pF from the cathode-follower output to the treble control's top lug, C5 47 nF from the slope's foot to the treble-bottom / bass node, and C6 47 nF from the slope's foot into the middle control's wiper. Parts drawn off the board: the input grid stoppers (68 kΩ) and 1 MΩ grid leaks sit at the four input jacks as the published sheet draws them, and the negative-feedback resistor (RNFB) hangs between the speaker jacks and the inverter tail. The EL34 screen stoppers are drawn on the board; the published sheet mounts them at the socket pins. The panel indicator is a mains neon across the primary, not a 6.3 V pilot lamp, so it is drawn at the transformer and stands outside the heater chain. The heater wiring is read from the published wiring diagram: the 6.3 V winding floats about its own centre tap, which goes to chassis on the transformer the diagram names (Heyboer HTS-8206-1), so its two legs are drawn as two green conductors — one on EL34 pin 7 and on each noval's pins 4 and 5 strapped together, the other on EL34 pin 2 and on each noval's centre tap, pin 9. The order the legs reach the sockets in (power transformer → the four EL34s → the ECC81 inverter → V3 → V2 → V1) is this derived board's physical order, not the diagram's. Not a trace or a dimensioned reproduction."
 source:
   desc: "Four-input DR103 preamp drawing from serial number 903 ('HIWATT / Late 60s Four-Input Preamp / Preamp from DR103 S/N 903 / Drawing rev. 1.0 - Mark Huss') and the published early-1970s DR103 wiring diagram ('HIWATT DR103 LAYOUT, EARLY 1970'S', Mark Huss with updates from Jukka K., and Brian Haberman, 2007) — the board order here is derived from the circuit those two drawings between them state, because the wiring diagram's own board is a different value set (see the caption)"
   url: "https://hiwatt.org/Layouts/DR103hiwattlayout.pdf"
@@ -67,7 +107,7 @@ wiring_claim: verified
 # source crop register and the unresolved DC checks. a/b name actual terminals.
 parts:
   # --- negative-bias supply (1 k -> UF5408 -> 100 uF -> 47 k bleeder) --------
-  - { ref: RB1,  a: [1, 0],  b: [1, 1] }    # 1k 2W series resistor at the tap
+  - { ref: RB1,  a: [1, 0],  b: [1, 1] }    # 1k series resistor at the tap (wattage not printed)
   # D5's cathode faces the AC side through RB1: the rail it feeds is NEGATIVE.
   # Read from schematic.kicad_sch — D5 at rot 180 in the bias row, K pin toward
   # RB1, which these runs land on D5.a.
@@ -92,15 +132,19 @@ parts:
   - { ref: RB4,  a: [1, 18], b: [1, 19] }   # 220k balancing resistor, lower
   # --- rail droppers + their filter cans ------------------------------------
   - { ref: RD1,  a: [1, 21], b: [1, 22] }   # 100R 5W, B+1 -> B+2
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C19.a: BP2 = +477.2 V (op-points); lead C19.b: 0 = +0.0 V (ground); more-positive lead is C19.a.
-  - { ref: C19,  a: [0, 21], b: [0, 23] , plus: a }   # 2 x 50 uF can, B+2
-  - { ref: RB5,  a: [1, 24], b: [1, 25] }   # 220k balancing resistor, upper
-  - { ref: RB6,  a: [1, 25], b: [1, 26] }   # 220k balancing resistor, lower
+  # HT2/HT3 filter stack, as the wiring diagram wires its cans (crops
+  # 600,1020,1100,1300 and 980,1000,1360,1300): the 2 x 50 uF can's two '+'
+  # sections on HT2 (C19A) and HT3 (C19B), its common terminal stacked on the
+  # 220 uF can (C20) to ground; one 220k across the HT2 section (RB5) and one
+  # across the lower can (RB6). The stack's joint is eyelet [1, 25].
+  # Polarity: printed '+' on the cited wiring diagram (both 50 uF sections, and the 220 uF can on the terminal wired to their common); DC sign agrees: C19A.a on BP2, C19B.a on BP3, C20.b on ground, the joint between.
+  - { ref: C19A, a: [0, 21], b: [0, 23] , plus: a }   # 50 uF section, B+2
+  - { ref: C20,  a: [0, 25], b: [0, 27] , plus: a }   # 220 uF lower can, joint -> ground
+  - { ref: RB5,  a: [1, 24], b: [1, 25] }   # 220k across the HT2 section
+  - { ref: RB6,  a: [1, 25], b: [1, 26] }   # 220k across the lower can
   - { ref: RD2,  a: [1, 28], b: [1, 29] }   # 470R 10W, B+2 -> the screen bus
   - { ref: RD3,  a: [1, 31], b: [1, 32] }   # 1k 2W, B+2 -> B+3
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C20.a: BP3 = +469.6 V (op-points); lead C20.b: 0 = +0.0 V (ground); more-positive lead is C20.a.
-  - { ref: C20,  a: [0, 31], b: [0, 33] , plus: a }   # 220 uF, B+3
-  - { ref: RB7,  a: [1, 34], b: [1, 35] }   # 220k balancing resistor
+  - { ref: C19B, a: [0, 31], b: [0, 33] , plus: a }   # 50 uF section, B+3
   - { ref: RD4,  a: [1, 37], b: [1, 38] }   # 47k 2W, B+3 -> B+4
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C21.a: BP4 = +330.2 V (op-points); lead C21.b: 0 = +0.0 V (ground); more-positive lead is C21.a.
   - { ref: C21,  a: [0, 37], b: [0, 39] , plus: a }   # 32 uF, B+4
@@ -202,6 +246,13 @@ bus:
   - { from: [1.45, -0.4], to: [1.45, 150.4] }
 
 runs:
+  # --- mains neon across the primary (NOT a heater-chain lamp) -------------
+  # Listed FIRST so its two leads, which climb to the lamp, top the
+  # transformer's pigtail stack and the leads that run down to the board
+  # (bias, HT, the heater pair and its centre tap) sit below them.
+  - { from: PT.mains2, to: PL1.b, via: [[-0.75, -0.55], [2.5, -0.9]] }
+  - { from: PT.mains1, to: PL1.a, via: [[-0.55, -0.15], [1.6, -0.45]] }
+
   # --- negative-bias supply --------------------------------------------------
   - { from: PT.bias, to: RB1.a, via: [[-1.06, 0.05], [-0.3, 1.15]] }   # bias tap (PT-AC)
   - { from: RB1.b, to: D5.a, via: [[1.5, 1.2]] }
@@ -226,17 +277,17 @@ runs:
 
   # --- rail droppers: 100 R -> B+2, 470 R -> screens, 1 k / 47 k / 22 k ------
   - { from: RB3.a, to: RD1.a, via: [[17.4, 1.24], [20.6, 1.24]] }       # B+1 -> 100 R
-  - { from: RD1.b, to: C19.a, via: [[22.4, 0.6]] }                      # -> B+2
-  - { from: C19.b, to: [1.45, 23.4], via: [[23.5, 0.78]] }
+  - { from: RD1.b, to: C19A.a, via: [[22.4, 0.6]] }                     # -> B+2
+  - { from: C19A.b, to: C20.a, via: [[24, -0.3]] }                     # can common terminal
+  - { from: C20.a, to: RB5.b }                                          # stack joint
+  - { from: C20.b, to: [1.45, 27.4], via: [[27.5, 0.78]] }
   - { from: RD1.b, to: RB5.a, via: [[23.4, 1.24]] }
   - { from: RB6.b, to: [1.45, 26.4], via: [[26.4, 1.24]] }
   - { from: RB5.a, to: RD2.a, via: [[26.6, 1.32]] }                     # B+2 -> 470 R
   - { from: RD2.a, to: RD3.a, via: [[29.6, 1.28]] }                     # B+2 -> 1 k
-  - { from: RD3.b, to: C20.a, via: [[32.4, 0.6]] }                      # -> B+3
-  - { from: C20.b, to: [1.45, 33.4], via: [[33.5, 0.78]] }
-  - { from: RD3.b, to: RB7.a, via: [[33.4, 1.24]] }
-  - { from: RB7.b, to: [1.45, 35.4], via: [[35.4, 1.24]] }
-  - { from: RB7.a, to: RD4.a, via: [[35.6, 1.32]] }                     # B+3 -> 47 k
+  - { from: RD3.b, to: C19B.a, via: [[32.4, 0.6]] }                     # -> B+3
+  - { from: C19B.b, to: C20.a, via: [[33.4, -0.45], [25.4, -0.45]] }   # HT3 section -> common terminal
+  - { from: RD3.b, to: RD4.a, via: [[33.4, 1.24], [35.6, 1.32]] }      # B+3 -> 47 k
   - { from: RD4.b, to: C21.a, via: [[38.4, 0.6]] }                      # -> B+4
   - { from: C21.b, to: [1.45, 39.4], via: [[39.5, 0.78]] }
   - { from: RD4.b, to: RD5.a, via: [[39.6, 1.28]] }                     # B+4 -> 22 k
@@ -295,14 +346,18 @@ runs:
   - { from: RPD.a, to: RT2.a, via: [[75.34, 1.24], [75.8, -0.42], [102.8, -0.42], [103.2, 0.76]] }
   - { from: RPD.b, to: C10.b, via: [[77.6, 1.24], [78.4, 0.6]] }
   - { from: C10.a, to: [1.45, 75.6], via: [[75.6, 0.6]] }
-  - { from: C11.b, to: VR7.lug3, via: [[82.4, -0.5], [84.3, -0.5]] }
-  - { from: VR7.lug1, to: C12.a, via: [[84.113, -0.72], [86, -0.72], [86, -0.3]] }
+  # Presence: the V3B-plate 1 nF lands on the counter-clockwise end (lug 1) and the
+  # 47 nF back to the feedback junction on the clockwise end (lug 3), as both
+  # cited drawings turn the control (S/N 903 CW arrow toward the 47 nF; wiring
+  # diagram lug 3 on the feedback-side cap).
+  - { from: C11.b, to: VR7.lug1, via: [[82.4, -0.5], [84.3, -0.5]] }
+  - { from: VR7.lug3, to: C12.a, via: [[84.113, -0.72], [86, -0.72], [86, -0.3]] }
   - { from: VR7.lug2, to: RPG.a, via: [[84.144, -0.62], [89.6, -0.62], [90, 0.35]] }
   - { from: RPG.b, to: [1.45, 90] }
   - { from: C12.b, to: RT2.a, via: [[88.4, -0.9], [101.4, -0.9], [102.4, 0.68]] }
 
   # --- V4 ECC81 long-tailed-pair phase inverter ----------------------------
-  - { from: RLA.a, to: C20.a, via: [[92.4, 2.62], [30.4, 2.62], [30.4, 0.5]] }   # plate loads -> B+3
+  - { from: RLA.a, to: C19B.a, via: [[92.4, 2.62], [30.4, 2.62], [30.4, 0.5]] }   # plate loads -> B+3
   - { from: RLB.a, to: RLA.a, via: [[94, 1.22], [92.4, 1.22]] }
   - { from: RLA.b, to: V4.pin6, via: [[93.4, 1.7], [95.9, 1.75]] }
   - { from: RLB.b, to: V4.pin1, via: [[95.6, 1.35], [95.9, 2.05]] }
@@ -387,28 +442,33 @@ runs:
   - { from: C1.b, to: [1.45, 147], via: [[147, 0.6]] }
   - { from: V1.pin3, to: C1.a, via: [[143.9, 2.2], [148.8, 2.35], [148.8, 0.28], [147.2, 0.28]] }
 
-  # --- 6.3 V heater chain (green twisted pair, derived) -------------------
-  # No factory heater routing was read, so the daisy order is the physical
-  # socket order: PT heater winding -> the four EL34s -> the ECC81 inverter ->
-  # the V3 driver -> the V2 second stage -> the ECC83 input. There is no
-  # rectifier valve to skip (silicon bridge) and no 6.3 V pilot lamp in the
-  # chain (the panel indicator is a mains neon). Twisted runs land only on
-  # heater pins (EL34 octal 2/7, ECC83/ECC81 noval 4/5).
-  - { from: PT.heat, to: V5.pin2, style: twisted, via: [[-1.4, 4.35], [49.85, 4.35], [49.85, 2.16]] }
-  - { from: V5.pin7, to: V6.pin2, style: twisted, via: [[52.2, 2.16], [52.2, 4.37], [53.35, 4.37], [53.35, 2.16]] }
-  - { from: V6.pin7, to: V7.pin2, style: twisted, via: [[55.7, 2.16], [55.7, 4.35], [59.85, 4.35], [59.85, 2.16]] }
-  - { from: V7.pin7, to: V8.pin2, style: twisted, via: [[62.2, 2.16], [62.2, 4.37], [63.35, 4.37], [63.35, 2.16]] }
-  - { from: V8.pin7, to: V4.pin4, style: twisted, via: [[65.7, 2.16], [65.7, 4.39], [94.5, 4.39], [94.5, 2.16]] }
-  - { from: V4.pin5, to: V3.pin4, style: twisted, via: [[97.5, 2.16], [97.5, 4.35], [108.5, 4.35], [108.5, 2.16]] }
-  - { from: V3.pin5, to: V2.pin4, style: twisted, via: [[111.5, 2.16], [111.5, 4.37], [127.5, 4.37], [127.5, 2.16]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[130.5, 2.16], [130.5, 4.35], [142.5, 4.35], [142.5, 2.16]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }   # close the pair at the last socket
-
-  # --- mains neon across the primary (NOT a heater-chain lamp) -------------
-  # Listed last so the transformer's pigtail stack reads bias / HT / HT / heater
-  # first, with the two mains leads outboard of them.
-  - { from: PT.mains1, to: PL1.a, via: [[-0.55, -0.15], [1.6, -0.45]] }
-  - { from: PT.mains2, to: PL1.b, via: [[-1.92, 0.5], [-2.8, 0.5], [-2.8, -0.8], [2.5, -0.9]] }
+  # --- 6.3 V heater supply: a floating pair about its grounded centre tap ----
+  # Drawn as two single conductors, one per leg, as the `heaters:` block above
+  # declares from the wiring diagram. Leg A (the diagram's brown) lands on EL34
+  # pin 7 and on each noval's pin 4 with a strap to pin 5; leg B (magenta) on
+  # EL34 pin 2 and each noval's centre tap, pin 9. The socket order (PT -> the
+  # four EL34s -> V4 -> V3 -> V2 -> V1) is this derived board's physical order.
+  - { from: PT.green1, to: V5.pin7, style: heater, via: [[-1.4, 4.25], [50.6, 4.25]] }
+  - { from: V5.pin7, to: V6.pin7, style: heater, via: [[52.2, 4.25], [54.1, 4.25]] }
+  - { from: V6.pin7, to: V7.pin7, style: heater, via: [[55.7, 4.25], [60.6, 4.25]] }
+  - { from: V7.pin7, to: V8.pin7, style: heater, via: [[62.2, 4.25], [64.1, 4.25]] }
+  - { from: V8.pin7, to: V4.pin4, style: heater, via: [[65.7, 4.25], [95.0, 4.25]] }
+  - { from: V4.pin4, to: V4.pin5, style: heater }   # ends strapped for 6.3 V
+  - { from: V4.pin4, to: V3.pin4, style: heater, via: [[97.0, 4.25], [109.0, 4.25]] }
+  - { from: V3.pin4, to: V3.pin5, style: heater }
+  - { from: V3.pin4, to: V2.pin4, style: heater, via: [[111.0, 4.25], [128.0, 4.25]] }
+  - { from: V2.pin4, to: V2.pin5, style: heater }
+  - { from: V2.pin4, to: V1.pin4, style: heater, via: [[130.0, 4.25], [143.0, 4.25]] }
+  - { from: V1.pin4, to: V1.pin5, style: heater }
+  - { from: PT.green2, to: V5.pin2, style: heater, via: [[-1.7, 4.7], [50.0, 4.7]] }
+  - { from: V5.pin2, to: V6.pin2, style: heater, via: [[51.6, 4.7], [53.5, 4.7]] }
+  - { from: V6.pin2, to: V7.pin2, style: heater, via: [[55.1, 4.7], [60.0, 4.7]] }
+  - { from: V7.pin2, to: V8.pin2, style: heater, via: [[61.6, 4.7], [63.5, 4.7]] }
+  - { from: V8.pin2, to: V4.pin9, style: heater, via: [[65.1, 4.7], [96.6, 4.7]] }
+  - { from: V4.pin9, to: V3.pin9, style: heater, via: [[97.6, 4.7], [110.6, 4.7]] }
+  - { from: V3.pin9, to: V2.pin9, style: heater, via: [[111.6, 4.7], [129.6, 4.7]] }
+  - { from: V2.pin9, to: V1.pin9, style: heater, via: [[130.6, 4.7], [144.6, 4.7]] }
+  - { from: PT.green-yellow, to: [1.45, -0.2], via: [[-0.9, 1.0]] }   # heater winding centre tap -> chassis
 
 # net_map — the reviewable data layer reconciling the drawn wiring with the DC
 # netlist for pipeline/verify_layout_nets.py. See docs/layout-schema.md.

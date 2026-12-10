@@ -64,7 +64,11 @@ Power: a silicon bridge into a reservoir of two 220 µF · 350 V capacitors in
 series with 220 kΩ balancing resistors, then a standby switch to HT1, which
 feeds the output plates and the transformer centre tap directly. 100 Ω · 5 W
 takes it to HT2; 470 Ω · 10 W carries HT2 on to the screen bus; 1 kΩ takes HT2
-down to HT3, the preamp rail. HT3 then drops hard — 47 kΩ · 2 W to the
+down to HT3, the preamp rail. HT2 and HT3 are filtered by one two-section
+50 µF · 450 V can, a section on each rail, whose common terminal is not grounded
+but stacked on a 220 µF · 350 V can to ground, with a 220 kΩ resistor across
+the HT2 section and another across the lower can: the same trick as the
+reservoir, so no 350 V part sees the whole rail. HT3 then drops hard — 47 kΩ · 2 W to the
 second-stage plate load, another 22 kΩ · 2 W to the input valve and the driver —
 which is why the first stages idle around 160 V off a rail that starts near 480.
 The bias supply is its own diode, a 1 kΩ series resistor, 100 µF and 47 kΩ, and
@@ -108,7 +112,10 @@ Two smaller disagreements are recorded rather than resolved. The early-1970s
 wiring diagram gives 500 kΩ log volumes and bass, 250 kΩ lin treble and master
 and a 100 kΩ lin middle where the S/N 903 amplifier carries 470 kΩ audio-taper
 volumes, bass and master with a 220 kΩ treble and a 22 kΩ middle — in-era
-variation across a hand-built run. And the manual contradicts itself about V4:
+variation across a hand-built run. The wiring diagram's feedback parts differ
+too: 100 nF out of the presence control where the S/N 903 drawing letters
+47 nF, and 470 Ω in the feedback junction's shunt leg where it letters 270 Ω.
+This page follows the S/N 903 drawing there as well. And the manual contradicts itself about V4:
 its specification page lists "Preamp valve V4  1 x ECC81 (12AT7)(6201)" while
 the Issue-4 drawing letters "VALVES V1,V2,V3,V4 = ECC83". The specification, the
 early wiring diagram and the S/N 903 drawing all say ECC81, so ECC81 is what
@@ -120,7 +127,7 @@ This circuit is a **draft**, and it will stay one until measurements exist for
 it. Three things keep it there.
 
 There is **no valve-voltage chart**. Nothing published for the four-input DR103
-prints an operating point, so every one of the 25 nodes in the voltage table
+prints an operating point, so every one of the 26 nodes in the voltage table
 carries no chart figure and nothing is gated. One printed figure is worth
 naming: the later factory
 Issue-4 sheet annotates +160 V at the input valve's plate, on a stage that is
