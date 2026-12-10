@@ -83,9 +83,6 @@ amps:
     - pin: T1.2
       reason: "The mains side is deliberately outside this drawing (the PT primary, ground switch, fuse and standby switch are omitted per meta.yaml and the sheet's own notes), and netlist.cir models no transformer, so the primary pins carry no lead."
       added: 2026-09-02
-    - pin: VR7.2
-      reason: "bom.yaml records that the Presence pot's wiper feeds a 0.1 uF/200 V capacitor down to the foot node, but that capacitor carries no reference designator of its own in bom.yaml, so the sheet leaves the wiper open rather than draw a part the parts list does not name."
-      added: 2026-09-02
 
   5f10:
     - pin: JI1.2

@@ -58,8 +58,15 @@ s.wire(lr, BY + 6, gx - 3.81, BY + 6)
 s.wire(gx - 3.81, BY + 6, gx - 3.81, BY)
 s.junction(gx - 3.81, BY)
 s.wire(gx - 3.81, BY, gx, BY)
-s.sym("R", "RG1A", "1M", gx - 3.81, BY + 9, lx=-9.4)
-s.gnd(gx - 3.81, BY + 12.81)
+# The 1M leak hangs from jack 1's TIP, the jack side of R2s, as both E-FB
+# pages draw it (schematic crop (0,600)-(1750,1900): jack 1 tip -> 1M ->
+# ground, jack 2's contact -> jack 1's tip, jack 1's contact -> ground; the
+# layout page draws the 1M inside jack 1's ring). Until 2026-12-09 this sheet
+# hung it on the grid bus. R2s carries no DC grid current, so the netlist's
+# RG1A G1A 0 sees one node either way (sch_map series_bridge).
+s.junction(24, BY + 6)
+s.sym("R", "RG1A", "1M", 24, BY + 6 + 3.81, lx=2.2, ly=0.0)
+s.gnd(24, BY + 6 + 7.62)
 # V1A cathode: 2700 || 25uF dual-can (drawn as one equivalent cap)
 s.wire(54, BY + 7.62, 54, BY + 10)
 s.wire(54, BY + 10, 60, BY + 10)
@@ -164,8 +171,11 @@ s.wire(lr, NY0 + 6, gx2 - 3.81, NY0 + 6)
 s.wire(gx2 - 3.81, NY0 + 6, gx2 - 3.81, NY0)
 s.junction(gx2 - 3.81, NY0)
 s.wire(gx2 - 3.81, NY0, gx2, NY0)
-s.sym("R", "RG2A", "1M", gx2 - 3.81, NY0 + 9, lx=-9.4)
-s.gnd(gx2 - 3.81, NY0 + 12.81)
+# The 1M leak at jack 1's tip, jack side of R4s, as for the Bass channel
+# (schematic crop (0,1950)-(2400,3250)).
+s.junction(24, NY0 + 6)
+s.sym("R", "RG2A", "1M", 24, NY0 + 6 + 3.81, lx=2.2, ly=0.0)
+s.gnd(24, NY0 + 6 + 7.62)
 s.wire(54, NY0 + 7.62, 54, NY0 + 10)
 s.wire(54, NY0 + 10, 60, NY0 + 10)
 s.shunt_rc("RK2A", "1.5k", "CK2A", "25u", 60, NY0 + 10)
@@ -244,10 +254,8 @@ s.gnd(168, VR5_CY + 7.5)
 s.wire(173.08, VR5_CY, gx2b - 3.81, VR5_CY)      # wiper -> the grid riser
 s.wire(gx2b - 3.81, VR5_CY, gx2b - 3.81, NY0)
 s.wire(gx2b - 3.81, NY0, gx2b, NY0)
-s.junction(gx2b - 3.81, NY0)
-s.sym("R", "RG2B", "1M (est)", gx2b - 3.81, NY0 + 9, lx=-9.4)
-s.gnd(gx2b - 3.81, NY0 + 12.81)
-s.wire(gx2b - 3.81, NY0, gx2b - 3.81, NY0 + 5.19)   # grid node -> its leak
+# No grid leak is drawn at V2B: its grid returns to ground through the Volume
+# pot (sch_map element_pins RG2B), as both E-FB pages show.
 # V2B cathode + plate off dedicated +355V rail
 s.wire(190, NY0 + 7.62, 190, NY0 + 10)
 s.wire(190, NY0 + 10, 196, NY0 + 10)
@@ -267,13 +275,12 @@ s.glabel("MIX", mr + 4, P2B_Y, 0)
 DY = 152.0
 t3a = s.triode("V3A", "7025", 240, DY, unit=2)   # E-FB layout: V3A on pins 1/2/3
 s.wire(MIXG_X, DY, t3a["g"][0], DY)
-s.sym("R", "RG3A", "1M (est)", t3a["g"][0] - 3.81, DY + 9, lx=-9.4)
-s.gnd(t3a["g"][0] - 3.81, DY + 12.81)
-s.wire(t3a["g"][0] - 3.81, DY, t3a["g"][0] - 3.81, DY + 5.19)
-s.junction(t3a["g"][0] - 3.81, DY)
+# No grid leak at V3A either: the Bass Volume's wiper is its DC return
+# (sch_map element_pins RG3A). Its cathode is 1500 bypassed by the dual 25
+# can, "+1.2 V" (schematic crop (1650,600)-(3350,1900); layout right end).
 s.wire(240, DY + 7.62, 240, DY + 10)
 s.wire(240, DY + 10, 246, DY + 10)
-s.shunt_r("RK3A", "1.5k (est)", 246, DY + 10)
+s.shunt_rc("RK3A", "1.5k", "CK3A", "25u", 246, DY + 10)
 s.plate_load("RL3A", "100k", t3a["p"], "BP230")
 P3A_Y = DY - 7.62 - 3.48
 s.wire(240, P3A_Y, 250, P3A_Y)
@@ -281,22 +288,29 @@ cl5, cr5 = s.series_h("C", "CDR1", ".1u", 254, P3A_Y)
 s.wire(250, P3A_Y, cl5, P3A_Y)
 s.sym("POT", "VR6", "250k-A · Bass Treble", 272, P3A_Y + 3.81, lx=2.4, ly=-1.5)
 s.wire(cr5, P3A_Y, 272, P3A_Y)
-s.gnd(272, P3A_Y + 7.62 + 3.81)
-s.wire(272, P3A_Y + 7.62, 272, P3A_Y + 7.62 + 3.81)
+# The Treble pot's cold end does not go to ground directly: both E-FB pages
+# return it through 1M paralleled by .01 (schematic crop (1650,600)-(3350,1900);
+# layout crop (4350,480)-(5700,1000), both mounted inside the pot's outline).
+# Its wiper is V3B's grid, which has no leak of its own.
+s.wire(272, P3A_Y + 7.62, 272, P3A_Y + 10)
+s.shunt_rc("RTF", "1M", "CTF", ".01u", 272, P3A_Y + 10, dx=-7.62)
 t3b = s.triode("V3B", "7025", 296, DY, unit=1)   # E-FB layout: V3B (the .002 plate) on pins 6/7/8
 s.wire(277.08, P3A_Y + 3.81, 284, P3A_Y + 3.81)
 s.wire(284, P3A_Y + 3.81, 284, DY)
 s.wire(284, DY, t3b["g"][0], DY)
-s.sym("R", "RG3B", "1M (est)", t3b["g"][0] - 3.81, DY + 9, lx=-9.4)
-s.gnd(t3b["g"][0] - 3.81, DY + 12.81)
-s.wire(t3b["g"][0] - 3.81, DY, t3b["g"][0] - 3.81, DY + 5.19)
-s.junction(t3b["g"][0] - 3.81, DY)
 s.wire(296, DY + 7.62, 296, DY + 10)
 s.wire(296, DY + 10, 302, DY + 10)
 s.shunt_r("RK3B", "1.5k", 302, DY + 10)
 s.plate_load("RL3B", "100k", t3b["p"], "BP230")
 P3B_Y = DY - 7.62 - 3.48
 s.wire(296, P3B_Y, 306, P3B_Y)
+# V3B's 100k plate load is paralleled by .002 on both E-FB pages (schematic
+# crop (1650,600)-(3350,1900); layout crop (4950,1750)-(6250,2800)).
+s.wire(296, P3B_Y, 289, P3B_Y)
+s.junction(296, P3B_Y)
+s.sym("C", "CL3B", ".002u", 289, P3B_Y - 3.81, lx=-8.6, ly=0.0)
+s.wire(289, P3B_Y - 7.62, 296, P3B_Y - 7.62)
+s.junction(296, P3B_Y - 7.62)
 ml2, mr2 = s.series_h("R", "RM2", "470k", 310, P3B_Y)
 s.wire(306, P3B_Y, ml2, P3B_Y)
 
@@ -349,6 +363,9 @@ s.wire(TAIL_X, NFB_Y, TAIL_X - 14, NFB_Y)
 fl, fr = s.series_h("R", "RNFB", "56k 1W", TAIL_X - 20, NFB_Y)
 s.wire(TAIL_X - 14, NFB_Y, fr, NFB_Y)
 s.wire(fl, NFB_Y, TAIL_X - 30, NFB_Y)
+s.junction(TAIL_X - 7, NFB_Y)
+s.wire(TAIL_X - 7, NFB_Y, TAIL_X - 7, NFB_Y - 4)
+s.glabel("NFB", TAIL_X - 7, NFB_Y - 4, 90)
 s.glabel("SPKR", TAIL_X - 30, NFB_Y, 180)
 # grid leaks, both returned to the tail junction
 s.wire(GL, PIY_A, GL, PIY_A + 4)
@@ -362,18 +379,35 @@ s.wire(GL, PIY_B + 15.62, GL, PIY_B + 20)
 s.wire(GL, PIY_B + 20, 334, PIY_B + 20)
 s.wire(334, PIY_B + 20, 334, TAIL_Y)
 s.wire(GL, PIY_B, t4b["g"][0], PIY_B)
+# V4B's grid is bypassed to the feedback node by .1-200, not to ground (E-FB
+# schematic crop (3250,650)-(6000,2000): the .1-200 runs from the lower 1M's
+# grid end to the node the 6800, the 56K and the 4700 share; the layout page
+# stands it between those two eyelets, crop (2700,1750)-(4000,2800)).
+s.wire(GL, PIY_B, GL, 228.81)
+s.junction(GL, PIY_B)
+s.sym("C", "CG4B", ".1u 200V", GL, 225, lx=2.4, ly=0.0)
+s.wire(GL, 221.19, GL, 218.5)
+s.glabel("NFB", GL, 218.5, 90)
 s.wire(RC, TAIL_Y, 334, TAIL_Y)
 s.wire(RC, TAIL_Y, TAIL_X, TAIL_Y)
 s.junction(RC, TAIL_Y)
 s.junction(334, TAIL_Y)
 s.junction(TAIL_X, TAIL_Y)
-# presence pot: its element bridges RPF end to end (foot node -> ground)
+# presence: a 25k-L rheostat in series with .1-200 from the feedback node to
+# ground, beside the 4700 (schematic crop (3250,1650)-(4500,2350); the layout
+# page, crop (1650,480)-(2350,1000), straps the left lug to the wiper and
+# hangs the .1-200 from it to ground, with the 4700 from the right lug, which
+# takes the board lead, to ground). No DC path runs through it.
 s.wire(RC - 20, NFB_Y, TAIL_X, NFB_Y)
 s.sym("POT", "VR7", "25k-L · Presence", RC - 20, NFB_Y + 3.81, lx=-16, ly=6.5)
-s.gnd(RC - 20, NFB_Y + 7.62 + 3.81)
-s.wire(RC - 20, NFB_Y + 7.62, RC - 20, NFB_Y + 7.62 + 3.81)
-s.text("Presence control: front-panel 25 kΩ-L pot bridging the 4.7 kΩ foot "
-       "resistor end to end, its wiper on a 0.1 µF · 200 V cap to the foot.",
+s.wire(RC - 20 + 5.08, NFB_Y + 3.81, RC - 20 + 5.08, NFB_Y + 7.62)   # wiper strapped
+s.wire(RC - 20 + 5.08, NFB_Y + 7.62, RC - 20, NFB_Y + 7.62)          #   to the lower end
+s.junction(RC - 20, NFB_Y + 7.62)
+s.wire(RC - 20, NFB_Y + 7.62, RC - 20, NFB_Y + 10)
+s.sym("C", "CPR", ".1u 200V", RC - 20, NFB_Y + 13.81, lx=2.4, ly=0.0)
+s.gnd(RC - 20, NFB_Y + 17.62)
+s.text("Presence control: front-panel 25 kΩ-L rheostat in series with "
+       "0.1 µF · 200 V from the feedback node to ground, beside the 4.7 kΩ foot.",
        300, 300, 1.15)
 s.note("The 56 kΩ speaker feedback returns to the same foot node, so it is a second DC path to ground through the output transformer's secondary.")
 
@@ -381,6 +415,15 @@ s.note("The 56 kΩ speaker feedback returns to the same foot node, so it is a se
 OX = 420.0
 cl7, cr7 = s.series_h("C", "C2", ".1u", OX - 20, PIY_A - 7.62 - 3.48)
 s.wire(348, PIY_A - 7.62 - 3.48, cl7, PIY_A - 7.62 - 3.48)
+# 100 pF across the two inverter plates, on both E-FB pages (schematic
+# ".0001" between the +300 V and +280 V plate nodes, crop (3250,650)-(6000,2000);
+# layout "100 PF." between the 82K's and the 100K's plate eyelets, crop
+# (2700,1750)-(4000,2800)).
+s.wire(380, PIY_A - 7.62 - 3.48, 380, 203.1)
+s.junction(380, PIY_A - 7.62 - 3.48)
+s.sym("C", "CPI", "100p", 380, 206.91, lx=2.4, ly=0.0)
+s.wire(380, 210.72, 380, PIY_B - 7.62 - 3.48)
+s.junction(380, PIY_B - 7.62 - 3.48)
 t5 = s.pentode("V5", "5881", OX, PIY_A, lx=6.2, ly=-8.5)
 s.wire(cr7, PIY_A - 7.62 - 3.48, t5["g1"][0], PIY_A - 7.62 - 3.48)
 s.wire(t5["g1"][0], PIY_A - 7.62 - 3.48, t5["g1"][0], PIY_A)
@@ -446,9 +489,9 @@ s.note('Power — universal power transformer (TR1, 125P7A), centre-tapped HT wi
 # Until 2026-09-10 the six were drawn cathode-up, toward the HT leads.
 for x, dU, dM, dL, lab in [(44, "DR1", "DR2", "DR3", "HT_A"),
                             (64, "DR4", "DR5", "DR6", "HT_B")]:
-    s.sym("DIODE_SS", dU, "1N4007", x, PY + 6, rot=270, lx=2.6, ly=-1.2, label_rot=0)
-    s.sym("DIODE_SS", dM, "1N4007", x, PY + 16, rot=270, lx=2.6, ly=-1.2, label_rot=0)
-    s.sym("DIODE_SS", dL, "1N4007", x, PY + 26, rot=270, lx=2.6, ly=-1.2, label_rot=0)
+    s.sym("DIODE_SS", dU, "Si", x, PY + 6, rot=270, lx=2.6, ly=-1.2, label_rot=0)
+    s.sym("DIODE_SS", dM, "Si", x, PY + 16, rot=270, lx=2.6, ly=-1.2, label_rot=0)
+    s.sym("DIODE_SS", dL, "Si", x, PY + 26, rot=270, lx=2.6, ly=-1.2, label_rot=0)
     s.wire(x, PY, x, PY + 2.175)
     s.wire(x, PY + 9.825, x, PY + 12.175)
     s.wire(x, PY + 19.825, x, PY + 22.175)
@@ -521,7 +564,7 @@ s.glabel("HT_TAP", 220, BSY, 180)
 dl4, dr4 = s.series_h("R", "RB1", "1k 1W 5%", 226, BSY)
 s.wire(220, BSY, dl4, BSY)
 s.wire(dr4, BSY, 239.92, BSY)
-s.sym("DIODE_SS", "DB1", "1N4148", 245, BSY, rot=180, lx=-2.4, ly=-5.4, label_rot=0)
+s.sym("DIODE_SS", "DB1", "Si", 245, BSY, rot=180, lx=-2.4, ly=-5.4, label_rot=0)
 s.wire(250.08, BSY, 270, BSY)
 s.junction(270, BSY)
 s.sym("C", "C13", "25/50u", 270, BSY + 3.81, lx=2.2)

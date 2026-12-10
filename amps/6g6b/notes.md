@@ -60,8 +60,10 @@ junction — printed +30 V at the cathodes, +28 V at the junction. Below the
 junction the sheet letters the whole foot: 6.8 kΩ down to a
 presence/feedback node, 4.7 kΩ from there to ground, the 56 kΩ speaker
 feedback returning to the same node (a second path to ground through the
-output transformer's secondary), and the front panel's 25 kΩ-L Presence pot
-bridging the 4.7 kΩ end to end with a 0.1 µF · 200 V cap on its wiper.
+output transformer's secondary), and the front panel's 25 kΩ-L Presence
+control: a rheostat in series with 0.1 µF · 200 V from that node to ground.
+V4B's grid is bypassed to the same node through another 0.1 µF · 200 V, not to
+ground, and 100 pF joins the two inverter plates.
 
 **Output**: two 5881s, fixed-biased through 220 kΩ leaks from a −54 V
 supply (grounded cathodes, no cathode resistor). Their plates hang on the
@@ -141,12 +143,11 @@ printed +230 V. Read as a common-cathode stage instead, V1B passes about
 figures agreeing to 2%.
 
 V3A's cathode figure (+1.2 V beside its 1.5 kΩ) and the phase-inverter
-tail's whole foot (6.8 kΩ, 4.7 kΩ, the 56 kΩ feedback and the Presence pot
-across the foot) are likewise printed on the sheet and read directly:
-nothing in the simulated deck is an estimate.
-The Presence pot itself is the one drawn DC path left out of the deck — pots
-are omitted corpus-wide — and including its 25 kΩ element would move the
-tail junction from 28.4 V to about 27.8 V, both inside the chart's ±20%.
+tail's whole foot (6.8 kΩ, 4.7 kΩ, the 56 kΩ feedback and the Presence
+control) are likewise printed on the sheet and read directly: nothing in the
+simulated deck is an estimate. The Presence control carries no DC, because
+its capacitor blocks it, so leaving it out of the simulated deck moves
+nothing.
 
 With the circuit the sheet actually draws, every gated node but one lands
 inside the chart's own ±20% convention, and the three derived rails land
@@ -161,7 +162,12 @@ The board drawing follows the E-FB layout page, and it draws each channel's
 Bass, Treble and Volume network in full. The Normal channel's slope resistor
 and its three capacitors stand on the board; its 6.8 kΩ foot and 0.005 µF
 bleed hang at the Bass and Treble pots, which is where the layout page puts
-them, and the Treble pot is drawn with its fourth, tap terminal. The two
+them, and the Treble pot is drawn with its fourth, tap terminal. No
+discrete grid leak is drawn at V2B, V3A or V3B: each grid returns to ground
+through a control — the Normal and Bass channels' Volume pots, and the Bass
+channel's Treble pot with the 1 MΩ, paralleled by 0.01 µF, at its foot.
+V3B's 100 kΩ plate load is paralleled by 0.002 µF. The 1 MΩ input leaks sit
+at each channel's jack 1, between its tip and ground. The two
 470 kΩ mixing resistors meet at their own eyelet, which carries the 500 pF
 to the phase inverter, as the layout page draws them. The drawn wiring is
 proved electrically equivalent to the simulated circuit.
