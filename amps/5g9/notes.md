@@ -71,7 +71,7 @@ to the second half's grid; that half's plate sits on the same +368 V node as the
 6V6 screens and its 220 kΩ cathode resistor is the load the 0.1 µF output
 coupler is taken from.
 
-From there a 1 MΩ resistor feeds a 250 kΩ-L **Depth** control that sits *in the
+From there a 1 MΩ resistor feeds a 250 kΩ **Depth** control that sits *in the
 −28 V bias line itself*, with its wiper on the junction of the two output grid
 leaks. The output grids draw no grid current, so no DC flows through the pot and
 the bias voltage arrives unchanged wherever the knob is set; what varies is how
