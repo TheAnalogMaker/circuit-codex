@@ -24,27 +24,93 @@
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
 # pipeline/verify_layout_nets.py — see the net_map block at the foot of this file
 # and docs/layout-schema.md. Heaters, the pilot lamp, and the PT/rectifier AC
-# side are an excluded annotation layer (not modelled in netlist.cir).
+# side are outside that DC check (not modelled in netlist.cir); the heater
+# layer is a separate claim, declared below and proved by
+# pipeline/check_heaters.py.
 wiring_claim: verified
-heaters_pending: >-
-  The I-FD layout sheet exists, but every located copy is the same 2171 x 1591
-  (200 ppi) JPEG — the el34world PDF and each of its Internet Archive captures
-  from 2016 to 2025 — and it does not resolve the socket pins; the Vibro-Champ
-  page of the same drawing family was read at 708 ppi and declared, and a copy of
-  this sheet at that class of resolution is what clears these sockets.
+
+# What the heater circuits WIRE, stated as data rather than left to be inferred
+# from pin labels (see docs/layout-schema.md, "The `heaters:` block").
+# pipeline/check_heaters.py proves each entry against the valves' datasheets and
+# against the heater runs drawn below. Crop boxes name their frame: "layout"
+# is the layout PDF's embedded JPEG at its native 2171 x 1591 (200 ppi), the
+# primary source; "schematic p1" is page 1 of the two-page I-FD PDF rendered at
+# 300 dpi (6034 x 3992), upsampled from a 72 ppi original and used only as
+# corroboration. The socket landings were measured, not read by eye: each
+# socket's rim fitted by least squares (coverage 0.99-1.00), the rim erased and
+# the remaining ink tested for which terminals it joins, and the strokes
+# leaving each heater pin's solder dot counted on rings around it.
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, no centre tap; one green lead grounded with the red-yellow HT centre tap"
+    grounded_leg: return
+    source: >-
+      Fender "CHAMP-AMP AA764" LAYOUT, drawing I-FD: the layout's page-top
+      header reads " CHAMP-AMP AA764" LAYOUT over I-FD (layout crop
+      0,220-1260,360; the scan clips the F and M of FENDER MODEL), and the
+      schematic page's header reads "CHAMP AMP AA764" SCHEMATIC over I-FD
+      (schematic p1 crop 0,0-3700,650); neither page has a boxed title
+      block. The schematic draws the lowest secondary of TR1 with two leads
+      lettered GRN. and no centre tap: the upper one to an open-triangle
+      ground, the same glyph the page uses for its filter-capacitor grounds,
+      the lower one to a filled arrowhead lettered "TO ALL 6.3V. HEATERS AND
+      PILOT LIGHT" (schematic p1 crop 4100,2850-5250,3650). On the layout the
+      RED-YELLOW HT centre tap and a lead lettered GREEN end at one solder
+      dot, from which a single stroke runs to an open-triangle ground (layout
+      crop 380,690-720,900). The other GREEN runs up the chassis to the
+      pilot light's right-hand terminal (layout crop 300,440-520,830). The
+      lamp has two drawn terminals: from the right-hand one, besides the
+      GREEN, a lead runs down to a filled arrowhead lettered "TO ALL 6.3V.
+      HEATERS"; the lower one carries a stub to an open-triangle ground
+      (layout crop 205,415-405,615). The lamp therefore sits across the
+      supply, and the chain is arrowed, not routed — no conductor is drawn
+      from the lamp to any socket, so the route and socket order drawn here
+      are this archive's convention. At the 6V6GT a straight stroke leaves
+      pin 7 for an open-triangle ground, crossing pin 8's lead without a
+      junction dot, and pin 2 is a bare terminal (layout crop
+      890,920-1110,1110). At the 12AX7 a bow outside the socket rim ties pins
+      4 and 5, touching nothing else, and a stroke leaves pin 9 for an
+      open-triangle ground, crossing the +200V lead and the pin-3 cathode
+      lead without junction dots (layout crop 1400,920-1580,1090): the 6.3 V
+      parallel grouping. Drawn on the sheet: both grounded returns (6V6GT
+      pin 7, 12AX7 pin 9) and the 4+5 strap. Not drawn: the feed landings,
+      6V6GT pin 2 and the 12AX7's 4+5 group, which follow the valves' basing
+      and the arrow that stands in for them. The 12AX7's keyway measures 65°,
+      slightly narrower than the usual 67-75°; its pin numbers are the
+      numerals printed beside each terminal.
+    sockets:
+      V2: { feed: [2], return: [7] }        # 6V6GT — pin 7 to ground on the sheet; pin 2 bare, fed by basing
+      V1: { feed: [4, 5], return: [9] }     # 12AX7 at 6.3 V — 4+5 strapped on the sheet, pin 9 to ground
+  - id: h5
+    volts: 5.0
+    winding: "5 V rectifier-filament secondary — the transformer's yellow pair"
+    grounded_leg: none
+    source: >-
+      The schematic runs both YELLOW leads of TR1's top secondary to the
+      5Y3GT's filament, the +360V B+ line leaving the upper lead's junction,
+      and puts no ground symbol on that winding (schematic p1 crop
+      4100,2850-5250,3650). On the layout one YELLOW-lettered lead lands on
+      pin 2 and the other, curving round the socket's right side past pin 7
+      without touching it, on pin 8, with the RED lead lettered +360V leaving
+      pin 8 and no ground at either pin (layout crop 500,800-860,1110). The
+      filament carries the rectified B+, so neither leg is grounded and it
+      is never on the 6.3 V chain.
+    sockets:
+      V3: { feed: [2], return: [8] }        # 5Y3GT directly-heated filament
 
 board:
   rows: 2
   cols: 50
   title: "AA764 · eyelet board layout"
 # The heaters here are single-ended rather than a twisted pair, so they earn no
-# automatic "6.3 V heaters — twisted pair" legend entry. Name the green run in
+# automatic "6.3 V heaters — twisted pair" legend entry. Name the heater run in
 # the drawing's own colour legend instead, so the SVG is self-describing when it
 # is read on its own (it is served standalone at /layouts/aa764.svg).
 wire_legend:
-  green: "green — 6.3 V heaters (single-ended; one leg grounded)"
+  heater: "green — 6.3 V heaters (single-ended; one leg grounded at the transformer)"
 
-caption: "Redrawn from the published Fender 'Champ-Amp AA764' layout drawing (I-FD) — principal board components and point-to-point wiring, in the order and connections the drawing shows. The board's chassis-ground returns are drawn as one ground bus, and the three 20 µF filter sections — a chassis can on the sheet — are drawn in the board row beneath the droppers they filter. The 6.3 V heater supply is single-ended: one green transformer lead is grounded and the other feeds the pilot lamp and both heaters, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped, centre tap at pin 9 to ground; 6V6GT pin 2 fed, pin 7 to ground). The 1 MΩ grid leak sits at the input jack and the 15 kΩ bass leg at the Bass control, as the sheet shows them. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 'Champ-Amp AA764' layout drawing (I-FD) — principal board components and point-to-point wiring, in the order and connections the drawing shows. The board's chassis-ground returns are drawn as one ground bus, and the three 20 µF filter sections — a chassis can on the sheet — are drawn in the board row beneath the droppers they filter. The 6.3 V heater supply is single-ended: the sheet grounds one green transformer lead with the red-yellow HT centre tap and takes the other to the pilot lamp, whose second terminal is grounded, and from the lamp it arrows the supply \"to all 6.3V. heaters\" rather than routing it. The sheet draws each socket's grounded return (6V6GT pin 7; 12AX7 centre tap, pin 9) and the strap tying the 12AX7's pins 4 and 5 for 6.3 V; the feed is drawn here as one green conductor from the lamp to 6V6GT pin 2 and on to the 12AX7's pins 4+5, landings that follow the valves' basing, in an order that is this archive's convention. The 5Y3GT is heated from the separate 5 V winding, its yellow pair on pins 2 and 8, and is off the 6.3 V chain. The 1 MΩ grid leak sits at the input jack and the 15 kΩ bass leg at the Bass control, as the sheet shows them. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Champ-Amp AA764' layout drawing (I-FD)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_champ_AA764_layout.pdf"
@@ -210,18 +276,25 @@ runs:
   - { from: C1.a, to: R5.a, via: [[46.4, 0.3]] }                    # bypass across the 1.5 kΩ
   - { from: C1.b, to: [1.45, 47] }
 
-  # === 6.3 V heaters — single-ended, one leg grounded (annotation layer) ====
-  # The sheet grounds one green transformer lead and runs the other to the pilot
-  # lamp and on to both heaters, so this is not a twisted pair: every socket gets
-  # a green feed and a grounded return.
-  - { from: T1.green1, to: [1.45, -0.35], via: [[-0.85, 0.577], [-0.85, 1.3]] }   # grounded 6.3 V leg
-  - { from: T1.green2, to: PL1.a, color: green, via: [[-1.65, 0.64], [-1.65, -0.55]] }
-  - { from: PL1.b, to: [1.45, -0.45], via: [[-2.05, -0.779], [-2.05, 0.05], [-0.55, 0.05]] }   # pilot lamp return → ground
-  - { from: PL1.a, to: V2.pin2, color: green, via: [[-1.3, -1.1], [10.2, -1.1], [10.2, 3.65], [13.6, 3.65]] }
-  - { from: V2.pin2, to: V1.pin4, color: green, via: [[14.88, 3.42], [44.5, 3.42]] }
-  - { from: V1.pin4, to: V1.pin5, color: green, via: [[43.3, 1.5]] }             # 12AX7 pins 4+5 strapped for 6.3 V
-  - { from: V2.pin7, to: [1.45, 16.85], via: [[16.85, 1.95]] }                      # 6V6 heater return → ground
-  - { from: V1.pin9, to: [1.45, 44.9], via: [[44.9, 2.32]] }                      # 12AX7 heater centre tap → ground
+  # === 6.3 V heaters — single-ended, one leg grounded (declared above) =======
+  # The sheet grounds one green transformer lead with the red-yellow HT centre
+  # tap and takes the other to the pilot lamp, whose second terminal is
+  # grounded; from the lamp the chain is ARROWED "to all 6.3V. heaters", not
+  # routed. So the feed drawn here as one green conductor, lamp → 6V6GT pin 2
+  # → 12AX7 pin 4, is this archive's route and order. Of the socket landings
+  # the sheet draws the two grounded returns (6V6GT pin 7, 12AX7 pin 9) and
+  # the 12AX7's 4+5 strap; the feed landings (6V6GT pin 2, 12AX7 4+5) follow
+  # the valves' basing. This redraw grounds the green and the red-yellow at
+  # separate points on the ground bus; the sheet joins them at one solder
+  # dot first. Same net.
+  - { from: T1.green1, to: [1.45, -0.35], style: heater, via: [[-0.85, 0.577], [-0.85, 1.3]] }   # grounded 6.3 V leg
+  - { from: T1.green2, to: PL1.a, style: heater, via: [[-1.65, 0.64], [-1.65, -0.55]] }          # 6.3 V feed → pilot lamp's fed terminal
+  - { from: PL1.b, to: [1.45, -0.45], style: heater, via: [[-2.05, -0.779], [-2.05, 0.05], [-0.55, 0.05]] }   # pilot lamp's second terminal → ground, as the sheet draws it
+  - { from: PL1.a, to: V2.pin2, style: heater, via: [[-1.3, -1.1], [10.2, -1.1], [10.2, 3.65], [13.6, 3.65]] }   # feed → 6V6GT pin 2 (arrowed on the sheet)
+  - { from: V2.pin2, to: V1.pin4, style: heater, via: [[14.88, 3.42], [44.5, 3.42]] }                             # → 12AX7 pin 4 (arrowed on the sheet)
+  - { from: V1.pin4, to: V1.pin5, style: heater, via: [[43.3, 1.5]] }            # 12AX7 pins 4+5 strapped for 6.3 V (drawn on the sheet)
+  - { from: V2.pin7, to: [1.45, 16.85], style: heater, via: [[16.85, 1.95]] }       # 6V6GT heater return → ground (drawn on the sheet)
+  - { from: V1.pin9, to: [1.45, 44.9], style: heater, via: [[44.9, 2.32]] }         # 12AX7 heater centre tap → ground (drawn on the sheet)
 
 # net_map — the reviewable data layer that reconciles the drawn wiring with the
 # DC-operating-point netlist (netlist.cir) for pipeline/verify_layout_nets.py.
