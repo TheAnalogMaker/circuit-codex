@@ -441,8 +441,8 @@ reader starts from the last attempt rather than from the backlog. The AB763
 Super, below, is the case. A pending string is a claim about a copy, and it can
 be wrong: the Champ AA764 carried one saying its only located copy, a 2171 px
 (200 ppi) JPEG, does not resolve the socket pins. A rim fit and stroke count on
-that same copy resolved every heater pin, and the board is now declared.
-Measure before writing a scan off.
+that same copy resolved all seven heater pins on its three sockets, and the
+board is now declared. Measure before writing a scan off.
 
 A layout may hold a declaration and a gap at once: `amps/ab763-super` establishes
 its 5 V rectifier winding from the schematic — which draws that winding as an

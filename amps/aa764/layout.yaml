@@ -183,11 +183,13 @@ offboard:
 bus:
   - { from: [1.45, -0.5], to: [1.45, 49.7] }
 
-# Wiring — read lead-by-lead from the published AA764 layout drawing. The
-# transformer leads carry the colours marked on that sheet: the power
-# transformer's two reds (320-0-320 V) with the red/yellow centre tap, the two
-# yellows of the 5 V rectifier winding, and the two greens of the 6.3 V heater
-# winding (one grounded, one feeding the pilot lamp and both heaters). The
+# Wiring — read lead-by-lead from the published AA764 layout drawing, except
+# the 6.3 V heater feed, which the sheet arrows rather than draws (see the
+# heater section below). The transformer leads carry the colours marked on
+# that sheet: the power transformer's two reds (320-0-320 V) with the
+# red/yellow centre tap, the two yellows of the 5 V rectifier winding, and the
+# two greens of the 6.3 V heater winding (one grounded, one to the pilot lamp,
+# from which the sheet arrows the supply to all the heaters). The
 # output transformer's plate lead is marked BLUE and its secondary leads BLACK
 # (ground) and YELLOW (speaker); the control leads to the board are marked
 # BROWN, BLUE and WHITE. Endpoints reference board eyelets (REF.a/REF.b), tube
