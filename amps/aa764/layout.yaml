@@ -53,8 +53,8 @@ heaters:
       (schematic p1 crop 0,0-3700,650); neither page has a boxed title
       block. The schematic draws the lowest secondary of TR1 with two leads
       lettered GRN. and no centre tap: the upper one to an open-triangle
-      ground, the same glyph the page uses for its filter-capacitor grounds,
-      the lower one to a filled arrowhead lettered "TO ALL 6.3V. HEATERS AND
+      ground, the same glyph the page uses for its filter-capacitor grounds
+      (schematic p1 crop 2750,2450-3050,2650), the lower one to a filled arrowhead lettered "TO ALL 6.3V. HEATERS AND
       PILOT LIGHT" (schematic p1 crop 4100,2850-5250,3650). On the layout the
       RED-YELLOW HT centre tap and a lead lettered GREEN end at one solder
       dot, from which a single stroke runs to an open-triangle ground (layout
@@ -90,7 +90,7 @@ heaters:
       The schematic runs both YELLOW leads of TR1's top secondary to the
       5Y3GT's filament, the +360V B+ line leaving the upper lead's junction,
       and puts no ground symbol on that winding (schematic p1 crop
-      4100,2850-5250,3650). On the layout one YELLOW-lettered lead lands on
+      3850,2200-5250,3650). On the layout one YELLOW-lettered lead lands on
       pin 2 and the other, curving round the socket's right side past pin 7
       without touching it, on pin 8, with the RED lead lettered +360V leaving
       pin 8 and no ground at either pin (layout crop 500,800-860,1110). The
