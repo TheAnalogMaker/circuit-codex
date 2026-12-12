@@ -249,9 +249,16 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             nothing about zooming where there is no sheet yet. The drawing is a
             canvas a screen reader cannot read; the group names it and points to the
             parts list and operating-point table, which carry the same circuit as text. */}
-        <div class="viewer-head">{amp.hasSchematic
+        <div class="viewer-head"><span>{amp.hasSchematic
           ? 'Schematic — redrawn in KiCad · click or tap the sheet, then scroll or pinch to zoom and drag to pan'
-          : 'Schematic — redrawn in KiCad'}</div>
+          : 'Schematic — redrawn in KiCad'}</span>
+          {/* Opens the sheet in a full-window view with KiCanvas's full controls
+              (symbol list, properties). It needs JavaScript, like the viewer, so
+              it stays hidden until the script at the end of the page runs. */}
+          {amp.hasSchematic && (
+            <button type="button" class="sbtn sch-full-open" hidden
+                    aria-haspopup="dialog">Open full screen</button>
+          )}</div>
         {amp.hasSchematic ? (
           <div class="viewer-canvas" role="group" aria-label={`Interactive schematic: ${m.name_style} ${displayId(amp.id)}, redrawn in KiCad`}
                aria-describedby={`schematic-alt-${amp.id}`}>
@@ -260,6 +267,14 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               the operating-point table; the KiCad file is under Downloads.</p>
             <script type="module" src="/vendor/kicanvas.js" is:inline></script>
             <kicanvas-embed src={`/schematics/${amp.id}.kicad_sch`} controls="basic"></kicanvas-embed>
+            <dialog class="sch-full" aria-labelledby={`sch-full-title-${amp.id}`}
+                    data-src={`/schematics/${amp.id}.kicad_sch`}>
+              <div class="sch-full-head">
+                <h2 class="sch-full-title" id={`sch-full-title-${amp.id}`}>{displayId(amp.id)} schematic</h2>
+                <button type="button" class="sbtn sch-full-close">Close</button>
+              </div>
+              <div class="sch-full-body"></div>
+            </dialog>
             <noscript><p class="viewer-fallback">Interactive schematic requires JavaScript.
               Download the redrawn KiCad schematic for {displayId(amp.id)}:
               <a href={`${ghDir}/schematic.kicad_sch`}>schematic.kicad_sch</a>.</p></noscript>
@@ -1011,6 +1026,37 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   })();
 </script>
 <script is:inline>
+  // Full-window schematic (board-views PR 11). A <dialog> opened modally, so the
+  // page behind it is inert, Esc closes it and focus returns to the button. Its
+  // viewer is a fresh <kicanvas-embed controls="full">, which adds the symbol
+  // list and properties panel the inline "basic" viewer leaves out; it is made
+  // on open and removed on close, so the page holds a second WebGL viewer only
+  // while the view is up. A dialog, not the Fullscreen API: iPhone Safari has
+  // that for video only.
+  (function () {
+    var open = document.querySelector('.sch-full-open');
+    var dlg = document.querySelector('dialog.sch-full');
+    if (!open || !dlg || typeof dlg.showModal !== 'function') return;
+    var body = dlg.querySelector('.sch-full-body');
+    var root = document.documentElement;
+    open.hidden = false;
+    open.addEventListener('click', function () {
+      var kc = document.createElement('kicanvas-embed');
+      kc.setAttribute('src', dlg.dataset.src);
+      kc.setAttribute('controls', 'full');
+      body.appendChild(kc);
+      root.classList.add('pz-lock');
+      dlg.showModal();
+    });
+    dlg.querySelector('.sch-full-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('close', function () {
+      body.textContent = '';
+      root.classList.remove('pz-lock');
+      open.focus({ preventScroll: true });
+    });
+  })();
+</script>
+<script is:inline>
   // On a phone the parts list opens at its first 12 rows with a button for the
   // rest (CSS hides the others only while data-collapsed is set, so without this
   // script every row shows).
@@ -1156,6 +1202,31 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      than the column it sits in. */
   .viewer-canvas{width:100%;aspect-ratio:5/4;height:auto;min-height:300px;max-height:min(76vh,860px)}
   .viewer-canvas kicanvas-embed{display:block;width:100%;height:100%}
+  /* On a phone the sheet still fits by width, so a taller box does not enlarge
+     the opening view, but it gives a zoomed sheet room: at 5/4 a 340 px column
+     got a 300 px box, now it gets about 425 px. The full-window view below is
+     the way to read a whole sheet on a phone (turned sideways). */
+  @media(max-width:599px){
+    .viewer-canvas{aspect-ratio:4/5;max-height:70vh}
+  }
+  .sch-full-open{margin-left:auto}
+  .sch-full-open[hidden]{display:none}
+  /* The full-window schematic: the whole viewport, its own head with the
+     close button, and the viewer filling the rest. */
+  dialog.sch-full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;
+    padding:0;border:0;background:var(--well);color:var(--ink)}
+  dialog.sch-full[open]{display:flex;flex-direction:column}
+  dialog.sch-full::backdrop{background:rgba(0,0,0,.6)}
+  .sch-full-head{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line-soft)}
+  .sch-full-title{margin:0;font-size:13px;letter-spacing:.14em}
+  .sch-full-close{margin-left:auto;min-height:36px;padding:4px 14px}
+  .sch-full-body{flex:1;min-height:0}
+  /* :global because the script makes this element, so it carries no scope. */
+  .sch-full-body :global(kicanvas-embed){display:block;width:100%;height:100%}
+  .sbtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  @media(max-width:599px){
+    .sch-full-open,.sch-full-close{min-height:44px}
+  }
   /* The drawings are wider than the column and set their type in viewBox units,
      so scaling one to fit would make its labels unreadable. Scroll instead —
      the same treatment the lineage figure already uses. This box is the scroll
