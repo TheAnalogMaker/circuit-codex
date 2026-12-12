@@ -301,7 +301,11 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       </div>
 
       {amp.hasLayout && (
-        <div class="viewer layout" id="layout" style={layoutFloor ? `--layout-floor:${layoutFloor}px` : undefined}>
+        <div class="viewer layout" id="layout"
+             style={[layoutFloor && `--layout-floor:${layoutFloor}px`,
+                     amp.layoutWidth && amp.layoutHeight && `--pz-ratio:${amp.layoutWidth} / ${amp.layoutHeight}`]
+                    .filter(Boolean).join(';') || undefined}
+             data-vbw={amp.layoutWidth ?? undefined} data-vbh={amp.layoutHeight ?? undefined}>
           <div class="viewer-head">
             <span>Board layout — redrawn reference diagram · source noted on the drawing</span>
             {/* Shown only when the drawing really is wider than its box — the
@@ -328,15 +332,37 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               all inside one viewBox — so nothing on the sheet is unreachable, only
               off-screen until scrolled. It is focusable because a region a mouse can
               scroll must be scrollable from the keyboard too. */}
-          <div class="layout-canvas" tabindex="0" role="group"
-               aria-label={`${displayId(amp.id)} board drawing`}>
-            {amp.hasLayoutSheet && (
-              <img src={`/layouts/${amp.id}-sheet.svg`} loading="lazy" decoding="async"
-                data-layout="sheet" alt={layoutAlt(amp, 'sheet')} />
-            )}
-            <img src={`/layouts/${amp.id}.svg`} loading="lazy" decoding="async"
-              data-layout="current" alt={layoutAlt(amp, 'current')}
-              hidden={amp.hasLayoutSheet} />
+          {/* Pan and zoom (board-views PR 5). Without JavaScript the box below
+              scrolls the drawing sideways as described above. With it, the
+              script at the end of the page marks the figure data-pz and turns the
+              box into a clipped viewport: the drawing opens fitted whole, and the
+              stage holding both styles is sized and moved, so the style toggle
+              needs no changes and a later inline drawing can go in the same
+              stage. The controls overlay the drawing, not the head, and stay
+              hidden until the script runs. */}
+          <div class="pz-frame">
+            <div class="layout-canvas" tabindex="0" role="group"
+                 aria-label={`${displayId(amp.id)} board drawing`}>
+              <div class="pz-stage">
+                {amp.hasLayoutSheet && (
+                  <img src={`/layouts/${amp.id}-sheet.svg`} loading="lazy" decoding="async"
+                    data-layout="sheet" alt={layoutAlt(amp, 'sheet')} />
+                )}
+                <img src={`/layouts/${amp.id}.svg`} loading="lazy" decoding="async"
+                  data-layout="current" alt={layoutAlt(amp, 'current')}
+                  hidden={amp.hasLayoutSheet} />
+              </div>
+            </div>
+            <div class="pz-bar" role="toolbar" aria-label="Board drawing view" hidden>
+              <button type="button" class="pz-btn" data-pz-act="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+              <button type="button" class="pz-btn" data-pz-act="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+              <button type="button" class="pz-btn pz-word" data-pz-act="fit" aria-label="Fit whole drawing" title="Fit the whole drawing (0)">Fit</button>
+              <button type="button" class="pz-btn pz-word" data-pz-act="full"><span data-pz-full="off">Full screen</span><span data-pz-full="on" hidden>Close full screen</span></button>
+            </div>
+            <p class="sr-only pz-help" id={`pz-help-${amp.id}`} hidden>Use plus and minus
+              to zoom, the arrow keys to move around the drawing, and zero to fit the whole
+              drawing.</p>
+            <p class="sr-only pz-status" aria-live="polite"></p>
           </div>
           <p class="layout-scroll-note">
             {/* Which of these two the reader gets is measured, not assumed: a board
@@ -345,6 +371,14 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
                 if the measuring script never runs. */}
             <span data-fit="over">Scroll the drawing sideways to read the whole board —
               the source line and the colour legend run along the bottom of the sheet — or
+              <a href={amp.hasLayoutSheet ? `/layouts/${amp.id}-sheet.svg` : `/layouts/${amp.id}.svg`}
+                 target="_blank" rel="noopener"
+                 data-full-current={`/layouts/${amp.id}.svg`}
+                 data-full-sheet={`/layouts/${amp.id}-sheet.svg`}> open the
+              full-size diagram</a> in its own tab.</span>
+            <span data-fit="pz" hidden>Pinch or use + and − to zoom, and drag to move
+              around. Use Full screen for a closer look. With a mouse, click the drawing
+              first, then zoom with the scroll wheel. You can also
               <a href={amp.hasLayoutSheet ? `/layouts/${amp.id}-sheet.svg` : `/layouts/${amp.id}.svg`}
                  target="_blank" rel="noopener"
                  data-full-current={`/layouts/${amp.id}.svg`}
@@ -642,11 +676,14 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     // the drawing takes the column's width down to its own floor.
     var can = box.querySelector('.layout-canvas');
     function fit() {
-      var over = can.scrollWidth - can.clientWidth > 1;
+      // Under pan and zoom (data-pz, set by the script below) the box no longer
+      // scrolls, so neither the scroll flag nor the scroll note applies.
+      var pz = box.hasAttribute('data-pz');
+      var over = !pz && can.scrollWidth - can.clientWidth > 1;
       box.setAttribute('data-overflow', over ? 'true' : 'false');
       var notes = box.querySelectorAll('[data-fit]');
       for (var i = 0; i < notes.length; i++)
-        notes[i].hidden = notes[i].dataset.fit !== (over ? 'over' : 'fits');
+        notes[i].hidden = notes[i].dataset.fit !== (pz ? 'pz' : over ? 'over' : 'fits');
       var flag = box.querySelector('.scroll-flag');
       if (flag) flag.hidden = !over;
     }
@@ -717,6 +754,260 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       ev.preventDefault();
       list[(i + (ev.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length].focus();
     });
+  })();
+</script>
+<script is:inline>
+  // Board pan and zoom (board-views PR 5). Hand-written, no dependency. It turns
+  // the drawing's scroll box into a viewport that opens with the whole drawing
+  // fitted, and zooms with the buttons, the keys (+ − 0 and the arrows), a
+  // pinch, ctrl+wheel (a trackpad pinch) and, once the drawing has been clicked,
+  // the plain wheel. Drag moves it. Without this script the page keeps the
+  // scroll box, so the <img> and its alt text stay the no-JS path.
+  //
+  // Zoom changes the stage's size in px rather than scaling it with a transform:
+  // a scaled <img> can be a stretched bitmap, a resized one is redrawn sharp.
+  // Only the offset is a transform. Scale is in CSS px per viewBox unit and
+  // tops out at 2 (the drawings' type is legible from about 0.62), so a fitted
+  // S1484 on a phone, at about 0.03, can reach full size.
+  //
+  // For later board-views PRs (part lookup, layer toggles): box.pz exposes
+  // fit(), zoomAt(), centerOn() in viewBox units, and the stage element, which
+  // can hold an inline drawing in place of the <img>s.
+  (function () {
+    var box = document.querySelector('.viewer.layout');
+    if (!box) return;
+    var W = Number(box.dataset.vbw), H = Number(box.dataset.vbh);
+    var can = box.querySelector('.layout-canvas');
+    var stage = box.querySelector('.pz-stage');
+    var frame = box.querySelector('.pz-frame');
+    var bar = box.querySelector('.pz-bar');
+    if (!(W > 0 && H > 0) || !can || !stage || !frame || !bar) return;
+    var help = box.querySelector('.pz-help');
+    var status = box.querySelector('.pz-status');
+    var btn = {};
+    var list = bar.querySelectorAll('button[data-pz-act]');
+    for (var b = 0; b < list.length; b++) btn[list[b].dataset.pzAct] = list[b];
+    var root = document.documentElement;
+
+    var MAX = 2, PAD = 8, STEP = 1.5;
+    var s = 1, x = 0, y = 0, fitS = 1;
+    var cw = 0, ch = 0;               // viewport size at the last layout
+    var engaged = false;              // plain wheel zooms only after a click
+    var full = false;
+
+    box.setAttribute('data-pz', '');
+    bar.hidden = false;
+    if (help) can.setAttribute('aria-describedby', help.id);
+
+    // At the fit scale the drawing is always centred (clampXY), so being
+    // fitted is just a matter of scale.
+    function isFit() { return s <= fitS + 1e-9; }
+    function maxS() { return Math.max(MAX, fitS); }
+    function clampS(v) { return Math.min(maxS(), Math.max(fitS, v)); }
+    function clampXY() {
+      var sw = W * s, sh = H * s;
+      x = sw + 2 * PAD <= cw ? (cw - sw) / 2 : Math.min(PAD, Math.max(cw - sw - PAD, x));
+      y = sh + 2 * PAD <= ch ? (ch - sh) / 2 : Math.min(PAD, Math.max(ch - sh - PAD, y));
+    }
+    var frameReq = 0;
+    function render() {
+      frameReq = 0;
+      stage.style.width = (W * s) + 'px';
+      stage.style.height = (H * s) + 'px';
+      stage.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      var atMin = isFit(), atMax = s >= maxS() - 1e-9;
+      btn.out.setAttribute('aria-disabled', atMin ? 'true' : 'false');
+      btn['in'].setAttribute('aria-disabled', atMax ? 'true' : 'false');
+      box.toggleAttribute('data-pz-zoomed', !atMin);
+    }
+    function schedule() { if (!frameReq) frameReq = requestAnimationFrame(render); }
+    function measure() { cw = can.clientWidth; ch = can.clientHeight; }
+    function computeFit() {
+      fitS = Math.max(1e-3, Math.min((cw - 2 * PAD) / W, (ch - 2 * PAD) / H));
+    }
+    function fit() {
+      measure(); computeFit();
+      s = fitS; clampXY(); schedule();
+    }
+    function zoomAt(f, px, py) {
+      var ns = clampS(s * f);
+      if (px == null) { px = cw / 2; py = ch / 2; }
+      x = px - (px - x) * ns / s;
+      y = py - (py - y) * ns / s;
+      s = ns; clampXY(); schedule();
+    }
+    function panBy(dx, dy) { x += dx; y += dy; clampXY(); schedule(); }
+    // Centre viewBox point (ux, uy) at the given scale (default: current).
+    function centerOn(ux, uy, scale) {
+      if (scale != null) s = clampS(scale);
+      x = cw / 2 - ux * s; y = ch / 2 - uy * s;
+      clampXY(); schedule();
+    }
+    var sayTimer = 0;
+    function say() {
+      clearTimeout(sayTimer);
+      sayTimer = setTimeout(function () {
+        if (status) status.textContent = isFit() ? 'Whole drawing in view'
+          : 'Zoom ' + (s / fitS).toFixed(1) + ' times the whole-drawing view';
+      }, 400);
+    }
+
+    // The viewport keeps its centre when it changes size (rotation, full
+    // screen, a window resize); a fitted drawing is fitted again.
+    function onResize() {
+      var ow = cw, oh = ch, wasFit = isFit();
+      measure();
+      if (!cw || !ch) return;
+      computeFit();
+      if (wasFit || !ow) { s = fitS; clampXY(); schedule(); return; }
+      var ux = (ow / 2 - x) / s, uy = (oh / 2 - y) / s;
+      s = clampS(s);
+      x = cw / 2 - ux * s; y = ch / 2 - uy * s;
+      clampXY(); schedule();
+    }
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(can);
+    else window.addEventListener('resize', onResize);
+    fit();
+
+    // ---- buttons
+    function act(name) {
+      if (name === 'in') zoomAt(STEP);
+      else if (name === 'out') zoomAt(1 / STEP);
+      else if (name === 'fit') fit();
+      else if (name === 'full') { setFull(!full); return; }
+      say();
+    }
+    bar.addEventListener('click', function (ev) {
+      var t = ev.target.closest('button[data-pz-act]');
+      if (!t || t.getAttribute('aria-disabled') === 'true') return;
+      act(t.dataset.pzAct);
+    });
+
+    // ---- keys, on the focused drawing
+    can.addEventListener('keydown', function (ev) {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      var k = ev.key, step = 0.15;
+      if (k === '+' || k === '=') act('in');
+      else if (k === '-' || k === '_') act('out');
+      else if (k === '0') act('fit');
+      else if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') {
+        var horiz = k === 'ArrowLeft' || k === 'ArrowRight';
+        // Nothing to move along an axis the drawing already fits: let the key
+        // scroll the page as it would anywhere else.
+        if (horiz ? W * s + 2 * PAD <= cw : H * s + 2 * PAD <= ch) return;
+        var d = (horiz ? cw : ch) * step * (k === 'ArrowLeft' || k === 'ArrowUp' ? 1 : -1);
+        if (horiz) panBy(d, 0); else panBy(0, d);
+      } else return;
+      ev.preventDefault();
+    });
+
+    // ---- wheel. Plain wheel scrolls the page until the drawing is clicked,
+    // the same rule as the schematic above it; ctrl+wheel, which is what a
+    // trackpad pinch sends, always zooms.
+    can.addEventListener('wheel', function (ev) {
+      if (!(ev.ctrlKey || engaged || full)) return;
+      ev.preventDefault();
+      var dy = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? ch : 1);
+      var r = can.getBoundingClientRect();
+      zoomAt(Math.exp(-dy * (ev.ctrlKey ? 0.01 : 0.0015)), ev.clientX - r.left, ev.clientY - r.top);
+    }, { passive: false });
+    document.addEventListener('pointerdown', function (ev) {
+      if (!frame.contains(ev.target)) engaged = false;
+    }, true);
+
+    // ---- pointer: one pointer drags, two pinch (and move). On a touch screen
+    // the fitted drawing leaves a vertical swipe to the page (touch-action:
+    // pan-y), so it never traps the scroll; once zoomed (data-pz-zoomed), and
+    // in full screen, every touch belongs to the drawing (touch-action: none).
+    var pts = new Map(), g = null;
+    function local(ev) {
+      var r = can.getBoundingClientRect();
+      return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    }
+    function begin() {
+      var p = Array.from(pts.values());
+      if (p.length === 1) g = { mode: 'drag', px: p[0].x, py: p[0].y, x: x, y: y };
+      else if (p.length >= 2) {
+        var mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
+        g = { mode: 'pinch', d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1,
+              ux: (mx - x) / s, uy: (my - y) / s, s: s };
+      } else g = null;
+      box.toggleAttribute('data-pz-dragging', !!g);
+    }
+    can.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      engaged = true;
+      try { can.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+      pts.set(ev.pointerId, local(ev));
+      begin();
+    });
+    can.addEventListener('pointermove', function (ev) {
+      if (!pts.has(ev.pointerId) || !g) return;
+      pts.set(ev.pointerId, local(ev));
+      var p = Array.from(pts.values());
+      if (g.mode === 'drag') {
+        x = g.x + p[0].x - g.px; y = g.y + p[0].y - g.py;
+      } else if (p.length >= 2) {
+        var mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
+        s = clampS(g.s * Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / g.d);
+        x = mx - g.ux * s; y = my - g.uy * s;
+      }
+      clampXY(); schedule();
+    });
+    function end(ev) {
+      if (!pts.delete(ev.pointerId)) return;
+      begin();
+    }
+    can.addEventListener('pointerup', end);
+    can.addEventListener('pointercancel', end);
+    can.addEventListener('dblclick', function (ev) {
+      var q = local(ev);
+      zoomAt(2, q.x, q.y); say();
+    });
+
+    // ---- full screen. iPhone Safari has no Fullscreen API for anything but
+    // video, so the figure fills the window itself (fixed, page scroll locked,
+    // focus kept inside, Esc closes); where the browser offers real full
+    // screen, it is asked for on top.
+    var returnFocus = null;
+    function setFull(on) {
+      if (on === full) return;
+      full = on;
+      frame.classList.toggle('is-full', on);
+      root.classList.toggle('pz-lock', on);
+      box.toggleAttribute('data-pz-full', on);
+      var spans = btn.full.querySelectorAll('[data-pz-full]');
+      for (var i = 0; i < spans.length; i++) spans[i].hidden = spans[i].dataset.pzFull !== (on ? 'on' : 'off');
+      if (on) {
+        returnFocus = document.activeElement;
+        if (frame.requestFullscreen && !document.fullscreenElement) {
+          try { var pr = frame.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {}); }
+          catch (e) { /* fixed full-window mode stays */ }
+        }
+        can.focus({ preventScroll: true });
+      } else {
+        if (document.fullscreenElement === frame && document.exitFullscreen) {
+          try { var px = document.exitFullscreen(); if (px && px.catch) px.catch(function () {}); }
+          catch (e) { /* ignore */ }
+        }
+        (returnFocus && returnFocus.isConnected ? returnFocus : btn.full).focus({ preventScroll: true });
+      }
+    }
+    document.addEventListener('fullscreenchange', function () {
+      if (full && document.fullscreenElement !== frame) setFull(false);
+    });
+    frame.addEventListener('keydown', function (ev) {
+      if (!full) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); setFull(false); return; }
+      if (ev.key !== 'Tab') return;
+      var f = [can].concat(Array.from(bar.querySelectorAll('button')));
+      var i = f.indexOf(document.activeElement);
+      ev.preventDefault();
+      f[(i + (ev.shiftKey ? f.length - 1 : 1) + f.length) % f.length].focus();
+    });
+
+    box.pz = { fit: fit, zoomAt: zoomAt, centerOn: centerOn, panBy: panBy, stage: stage,
+               scale: function () { return s; } };
   })();
 </script>
 <script is:inline>
@@ -901,6 +1192,55 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      off-screen drawing and the no-JS toggle need it restated. */
   .layout-canvas img[hidden]{display:none}
   .layout-styles[hidden]{display:none}
+  /* ---- pan and zoom (board-views PR 5) -------------------------------------
+     Everything here hangs off [data-pz], which only the script sets, so without
+     JavaScript the figure keeps the scroll box above. The viewport takes the
+     drawing's own shape (--pz-ratio, its viewBox) between a floor that leaves a
+     phone room to zoom into a long thin board and a cap that leaves some page
+     in view. `width:100%` is load-bearing, as for the schematic box. */
+  .pz-frame{position:relative}
+  .viewer.layout[data-pz] .layout-canvas{padding:0;overflow:hidden;position:relative;width:100%;
+    aspect-ratio:var(--pz-ratio,3/1);min-height:300px;max-height:min(72vh,760px);
+    touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .viewer.layout[data-pz-zoomed] .layout-canvas{touch-action:none}
+  .viewer.layout[data-pz-dragging] .layout-canvas{cursor:grabbing}
+  /* The focus ring has to sit inside the clipped box, where a zoomed drawing
+     puts cream paper under it, so it is drawn over the drawing with a dark
+     inner edge rather than as a bare amber outline. */
+  .viewer.layout[data-pz] .layout-canvas:focus-visible{outline:none}
+  .viewer.layout[data-pz] .layout-canvas:focus-visible::after{content:"";position:absolute;inset:0;z-index:1;
+    pointer-events:none;border:2px solid var(--amber);box-shadow:inset 0 0 0 2px var(--well);border-radius:6px}
+  .viewer.layout[data-pz] .pz-stage{position:absolute;left:0;top:0}
+  .viewer.layout[data-pz] .layout-canvas img{width:100%;height:100%;min-width:0;border-radius:0;
+    -webkit-user-drag:none;pointer-events:none}
+  .pz-bar{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
+  .pz-bar[hidden]{display:none}
+  .pz-btn{min-width:34px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:6px;
+    background:rgba(23,19,16,.88);color:var(--ink);font-family:var(--disp);font-size:18px;line-height:1;cursor:pointer}
+  .pz-btn.pz-word{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em}
+  .pz-btn:hover{border-color:var(--amber-dim);color:var(--amber)}
+  .pz-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .pz-btn[aria-disabled="true"]{opacity:.45;cursor:default}
+  .pz-btn[aria-disabled="true"]:hover{border-color:var(--line);color:var(--ink)}
+  .pz-btn [hidden]{display:none}
+  /* On a phone the drawing's box is small enough that the controls would cover
+     a sixth of it, so inline they sit in a row under it instead. */
+  @media(max-width:599px){
+    .pz-btn{min-width:44px;height:44px}
+    .pz-frame:not(.is-full) .pz-bar{position:static;justify-content:flex-end;padding:6px 6px 0}
+    /* Inline on a phone the box takes the fitted drawing's own height (its
+       ratio at the column's width), floored at 160 px rather than 300, so a
+       wide board isn't letterboxed between black bands. */
+    .viewer.layout[data-pz] .pz-frame:not(.is-full) .layout-canvas{min-height:160px}
+    .pz-frame.is-full .pz-bar{top:6px;right:6px}
+  }
+  /* Full screen: the frame fills the window itself (iPhone Safari offers no
+     Fullscreen API outside video), and real full screen is asked for on top
+     where the browser has it. The page under it is scroll-locked, and every
+     touch belongs to the drawing. */
+  .pz-frame.is-full{position:fixed;inset:0;z-index:100;background:var(--well);display:flex;flex-direction:column}
+  .viewer.layout[data-pz] .pz-frame.is-full .layout-canvas{flex:1;aspect-ratio:auto;min-height:0;max-height:none;height:100%;touch-action:none}
+  :global(html.pz-lock),:global(html.pz-lock body){overflow:hidden}
   h2{font-size:17px;letter-spacing:.14em;margin:28px 0 4px}
   .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px;max-width:70ch}
   .footnote{color:var(--faint);font-size:12px;margin:10px 0 0;max-width:70ch}
@@ -993,7 +1333,12 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      already a light-ground drawing sized to its own viewBox, so a browser
      prints it directly.) */
   @media print{
-    .layout-tools,.scroll-flag{display:none}
+    .layout-tools,.scroll-flag,.pz-bar{display:none}
+    /* Paper gets the whole drawing at the column's width, however it was
+       zoomed on screen. The script sizes and moves the stage inline. */
+    .viewer.layout[data-pz] .layout-canvas{aspect-ratio:auto;min-height:0;max-height:none;overflow:visible}
+    .viewer.layout[data-pz] .pz-stage{position:static;width:auto !important;height:auto !important;transform:none !important}
+    .viewer.layout[data-pz] .layout-canvas img{height:auto}
     .viewer.layout{border:none;background:none;break-inside:avoid}
     .layout-canvas{overflow:visible;padding:0}
     .layout-canvas img{min-width:0 !important;width:100%}
