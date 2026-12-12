@@ -20,8 +20,13 @@ Two more boxed letters carry cathodes rather than rails: [A] is the 820 Ohm/25 u
 network the two channels' second stages share, [E] the one the reverb recovery and
 the mix driver share. Both are drawn once, as the sheet draws them.
 
-Heaters, the pilot lamp and the mains switching are omitted here (annotation
-layer) — see netlist.cir, meta.yaml, and the board layout (layout.yaml).
+The heater chain, the pilot lamp and the mains switching are omitted here
+(annotation layer) — see netlist.cir, meta.yaml, and the board layout
+(layout.yaml). One piece of the heater circuit IS drawn: TR1's 6.3 V winding,
+whose centre tap every printing of the C-FD schematic grounds with the note
+"INTERNAL GROUND" and no lead brought out. It is graphics on the transformer
+symbol (schematic_lib PT_HCT_GFX): no pin, no wire, no GND label, so the sheet's
+nets are unchanged.
 """
 from pathlib import Path
 
@@ -131,7 +136,7 @@ def tone_stack(tee, ct, rs, cb, cm, vrt, vrb, vrm, vrv, cbr, x2, xv=118):
 
 
 # ============================ TITLE ==================================
-s.note('Heaters, pilot lamp and mains switching omitted here — see the netlist, the sources list and the board drawing. Rails: B+1 +460 (plates, OT centre tap) · B+2 +458 node [B] (screens, reverb transformer, tremolo) · B+3 +450 node [C] (PI plates) · B+4 +410 node [D] (all six preamp plate loads) · bias -52 V')
+s.note('Heater chain, pilot lamp and mains switching omitted here (TR1\'s 6.3 V winding is drawn, its centre tap grounded inside the transformer) — see the netlist, the sources list and the board drawing. Rails: B+1 +460 (plates, OT centre tap) · B+2 +458 node [B] (screens, reverb transformer, tremolo) · B+3 +450 node [C] (PI plates) · B+4 +410 node [D] (all six preamp plate loads) · bias -52 V')
 s.note('Chart notice: voltages read to ground with an electronic voltmeter, values ±20%. Resistors ½ W 10% and capacitors at least 400 V unless marked.')
 
 # ============================ NORMAL CHANNEL (top row) ================
@@ -577,15 +582,22 @@ YPW = 350
 s.text("Power supply — TR1 125P34A 340-0-340 V, silicon full-wave rectification (three series "
        "diodes per leg), TR2 125C1A choke. The standby switch sits between the rectifier and "
        "the reservoir and is not drawn.", 246, 296, 1.5)
-pt = s.pt("T1", "125P34A · 340-0-340 V", 268, YPW, lx=-6.35, ly=-13.5)
+pt = s.pt("T1", "125P34A · 340-0-340 V", 268, YPW, lx=-6.35, ly=-13.5,
+          heater_ct="internal")
 s.wire(pt["pri1"][0], pt["pri1"][1], pt["pri1"][0] - 6, pt["pri1"][1])
 s.glabel("MAINS", pt["pri1"][0] - 6, pt["pri1"][1], 180)
 s.wire(pt["pri2"][0], pt["pri2"][1], pt["pri2"][0] - 6, pt["pri2"][1])
 s.glabel("MAINS N", pt["pri2"][0] - 6, pt["pri2"][1], 180)
 s.wire(pt["ht_ct"][0], pt["ht_ct"][1], pt["ht_ct"][0] + 4, pt["ht_ct"][1])
 s.gnd(pt["ht_ct"][0] + 4, pt["ht_ct"][1])
-s.text("TR1 also carries the 6.3 V heater winding (centre tap to internal ground) and the "
-       "48 V bias tap that feeds the grid supply at the right.", 246, 380, 1.3)
+# The 6.3 V winding hangs below the HT secondary, drawn on the symbol; its
+# centre tap drops to a ground INSIDE the transformer, lettered as the C-FD
+# sheet letters it. No lead leaves the transformer for it.
+s.text("INTERNAL GROUND", pt["hct_gnd"][0] + 2.0, pt["hct_gnd"][1] + 0.6, 1.2)
+s.text("6.3 V", pt["hct_gnd"][0] + 3.0, pt["hct_gnd"][1] - 6.6, 1.2)
+s.text("TR1's 6.3 V heater winding: centre tap grounded inside the transformer, no lead "
+       "brought out. TR1 also carries the 48 V bias tap that feeds the grid supply at the "
+       "right.", 246, 380, 1.3)
 # two three-diode strings
 s.sym("DIODE_SS", "DHTA", "Si ×3", 292, YPW - 5.08, lx=-3.4, ly=-5.4)
 s.wire(pt["ht_a"][0], pt["ht_a"][1], 286.92, YPW - 5.08)

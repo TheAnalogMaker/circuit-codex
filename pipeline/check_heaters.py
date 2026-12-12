@@ -70,6 +70,13 @@ Checks, each with a planted fault in --selftest:
       to the red-yellow HT centre tap and taken to chassis. It must NAME that
       lead (`winding_ct: TR1.green-yellow`), and the named lead is checked: a
       transformer lead of this board, drawn, and reaching the ground bus.
+      Where the sheet grounds the tap INSIDE the transformer and brings no
+      lead out (the AB763 Twin's "INTERNAL GROUND"), the circuit says
+      `winding_ct: internal` instead. Nothing is drawn to trace, so its
+      `source:` must quote the sheet's marking, and the one thing the drawing
+      CAN show is checked: the legs leave one transformer, and that
+      transformer has no heater centre-tap lead drawn (a green-yellow, `hct`
+      or `htct` lead would contradict "no lead brought out").
   W4  the pilot lamp sits ACROSS the supply: both of its terminals are reached
       by a drawn conductor and they sit on the two different legs (on a
       single-ended supply the grounded leg IS the chassis, so a terminal on
@@ -101,6 +108,7 @@ undeclared drawing asserts only what it was authored with.
 from __future__ import annotations
 
 import copy
+import re
 import sys
 from pathlib import Path
 
@@ -108,6 +116,7 @@ import yaml
 
 from render_layouts import (
     Renderer,
+    is_heater_ct_lead,
     is_heater_run,
     load_tube_heater_pins,
     load_tube_heater_supplies,
@@ -129,6 +138,11 @@ ROOT = Path(__file__).resolve().parent.parent
 # pins carrying a heater end under another element's name, which T1 below proves
 # against the basing — and that union is the single authority both checks use.
 HEATER_ELEMENTS = {"heater", "heater-ct", "filament"}
+
+# `winding_ct: internal` rests on the sheet's own marking, so the circuit's
+# `source:` must quote it: a double-quoted phrase carrying the word, as the
+# C-FD Twin sheet's "INTERNAL GROUND" or the Showman's "INTERNALLY GROUNDED".
+INTERNAL_QUOTE = re.compile(r'"[^"]*\binternal[^"]*"', re.IGNORECASE)
 
 
 # ---------------------------------------------------------------------------
@@ -193,6 +207,10 @@ class HeaterResult:
         # Why an undeclared heater layer is still undeclared, where the answer
         # is not "no factory sheet" but "no copy that resolves the pins yet".
         self.pending = ""
+        # circuit id -> transformer id, for each circuit whose centre tap is
+        # declared grounded INSIDE the transformer (`winding_ct: internal`)
+        # and which the drawing does not contradict.
+        self.internal_ct: dict = {}
 
     @property
     def ok(self) -> bool:
@@ -353,7 +371,24 @@ def check_layout(amp_id: str, layout: dict, bom: dict,
                 f"{tag}: names winding_ct {winding_ct!r} but grounded_leg is "
                 f"{grounded!r} - only a `winding-ct` circuit has one")
             continue
-        if winding_ct:
+        # `winding_ct: internal` - the centre tap is grounded INSIDE the
+        # transformer and no lead is brought out (the AB763 Twin's C-FD sheet
+        # letters it "INTERNAL GROUND"). There is no conductor for the drawing
+        # to carry and so nothing on it for this gate to trace: the claim rests
+        # on the sheet alone. So the circuit must QUOTE the sheet's marking in
+        # its `source:`, and W3 below proves the one thing the drawing can
+        # show - that no centre-tap lead is drawn after all.
+        internal_ct = str(winding_ct or "").strip().lower() == "internal"
+        if internal_ct:
+            winding_ct = "internal"
+            if not INTERNAL_QUOTE.search(str(circuit.get("source", "") or "")):
+                res.errors.append(
+                    f"{tag}: winding_ct: internal must quote the sheet's marking "
+                    f"in `source:` (a double-quoted phrase such as \"INTERNAL "
+                    f"GROUND\") - no lead is drawn, so the sheet is the only "
+                    f"evidence for the ground")
+                continue
+        elif winding_ct:
             winding_ct = str(winding_ct)
             xf, _, lead = winding_ct.partition(".")
             xf_it = R.off_by_id.get(xf)
@@ -521,7 +556,42 @@ def check_layout(amp_id: str, layout: dict, bom: dict,
         want_gnd = {"feed": 0, "return": 1, "none": -1, "humdinger": -1,
                     "winding-ct": -1}[grounded]
         gnd_root = LG.net(GND) if GND in LG.uf.parent else None
-        if grounded == "winding-ct":
+        if internal_ct:
+            # Nothing to trace to ground - but the drawing can still contradict
+            # the claim. The legs must leave ONE transformer (that is where the
+            # drawing marks the tap), and that transformer must have no
+            # centre-tap lead drawn: a drawn CT lead and "no lead brought out"
+            # cannot both be true.
+            xfmrs = sorted({t.split(".", 1)[0] for t in LG.uf.parent
+                            if "." in t
+                            and (R.off_by_id.get(t.split(".", 1)[0]) or {}).get("kind")
+                            in ("xfmr", "choke")
+                            and LG.net(t) in (nets[0] | nets[1])})
+            both = [xf for xf in xfmrs
+                    if all(any(t.startswith(f"{xf}.") and LG.net(t) in nets[k]
+                               for t in LG.uf.parent) for k in (0, 1))]
+            if len(both) != 1:
+                res.errors.append(
+                    f"{tag}: winding_ct: internal needs both legs drawn from ONE "
+                    f"transformer's leads, where the drawing marks the tap - "
+                    f"found {both or xfmrs or 'none'}")
+            else:
+                drawn_ct = [f"{both[0]}.{lead}"
+                            for lead in R.xfmr_leads.get(both[0], [])
+                            if is_heater_ct_lead(lead)]
+                if drawn_ct:
+                    res.errors.append(
+                        f"{tag}: winding_ct: internal says no centre-tap lead is "
+                        f"brought out, but the drawing draws {', '.join(drawn_ct)} "
+                        f"- one of the two is wrong")
+                else:
+                    res.internal_ct[cid] = both[0]
+                    res.notes.append(
+                        f"  {cid}: centre tap grounded INSIDE {both[0]} - declared "
+                        f"from the sheet's marking; there is no lead to trace, so "
+                        f"the drawing does not prove it (it proves only that no "
+                        f"centre-tap lead is drawn)")
+        elif grounded == "winding-ct":
             # The named centre-tap lead is a claim like any other: drawn on
             # this board, and reaching the ground bus. (Both legs staying off
             # the bus is proved below with the other grounded_leg values.)
@@ -596,6 +666,9 @@ def _grounding_says(grounded: str, hum_refs, winding_ct) -> str:
     contrasts what the drawing does with what the declaration says."""
     if grounded == "humdinger":
         return f"floats both legs and returns through the humdinger {hum_refs}"
+    if grounded == "winding-ct" and winding_ct == "internal":
+        return ("floats both legs and grounds the winding's own centre tap "
+                "inside the transformer, with no lead brought out")
     if grounded == "winding-ct":
         return (f"floats both legs and grounds the winding's own centre tap "
                 f"({winding_ct})")
@@ -894,6 +967,12 @@ def worklist(results: list | None = None) -> dict:
             entry["circuits"] = [
                 {"id": str(c.get("id", "")), "volts": float(c.get("volts", 0)),
                  "grounded_leg": str(c.get("grounded_leg", "")),
+                 # only where the tap is grounded inside the transformer: a
+                 # lead name would say nothing the layout does not, while
+                 # "internal" is the whole of that circuit's return claim
+                 **({"winding_ct": "internal"}
+                    if str(c.get("winding_ct", "")).strip().lower() == "internal"
+                    else {}),
                  "sockets": {str(k): {"feed": [int(p) for p in (v or {}).get("feed", [])],
                                       "return": [int(p) for p in (v or {}).get("return", [])]}
                              for k, v in (c.get("sockets") or {}).items()}}
@@ -1256,6 +1335,54 @@ def selftest() -> int:
         for e in res.errors:
             print(f"         {e}")
 
+    # ---- `winding_ct: internal` (2026-12-12) -------------------------------
+    # The tap is grounded INSIDE the transformer and no lead is brought out.
+    # Planted on real drawings rather than on the 5F1: the AB763 Twin, whose
+    # C-FD sheet letters the tap "INTERNAL GROUND" and draws two greens only,
+    # is the declared positive case; the 5F6-A, which draws its green-yellow
+    # centre-tap lead to the chassis, is the contradiction.
+    twin_layout, twin_bom = load_amp("ab763-twin")
+    f6a_layout, f6a_bom = load_amp("5f6a")
+
+    def unquote_source(m):
+        m["heaters"][0]["source"] = "The schematic grounds the centre tap internally."
+
+    def f6a_internal(m):
+        m["heaters"][0]["winding_ct"] = "internal"
+        m["heaters"][0]["source"] = 'The schematic letters the tap "INTERNAL GROUND".'
+
+    internal_cases = [
+        ("internal: no source", twin_layout, twin_bom, "ab763-twin",
+         "an internal centre tap is declared with its source removed",
+         lambda m: m["heaters"][0].pop("source"), "must quote the sheet's marking"),
+        ("internal: source unquoted", twin_layout, twin_bom, "ab763-twin",
+         "the source says 'internally' but quotes no marking off the sheet",
+         unquote_source, "must quote the sheet's marking"),
+        ("internal but CT lead drawn", f6a_layout, f6a_bom, "5f6a",
+         "the 5F6-A declares its tap internal while still drawing PT.green-yellow "
+         "to the chassis",
+         f6a_internal, "no centre-tap lead is brought out"),
+    ]
+    for hole, lay, bm, aid, label, fn, expect in internal_cases:
+        res = check_layout(aid, _mutate(lay, fn), bm)
+        hit = [e for e in res.errors if expect in e]
+        if hit:
+            print(f"  ok   {hole:<26} CAUGHT  ({label})")
+            print(f"         -> {hit[0]}")
+        else:
+            fails += 1
+            print(f"  FAIL {hole:<26} ESCAPED ({label}) - expected {expect!r}")
+            for e in res.errors[:3]:
+                print(f"         got: {e}")
+    res = check_layout("ab763-twin", twin_layout, twin_bom)
+    if res.ok and res.declared and res.internal_ct:
+        print(f"  ok   {'internal DECLARABLE':<26} the Twin's \"INTERNAL GROUND\" tap, "
+              f"two greens and no CT lead, PASSES: {res.internal_ct}")
+    else:
+        fails += 1
+        print(f"  FAIL {'internal DECLARABLE':<26} the Twin's internal centre tap was "
+              f"rejected or not recognised: {res.errors[:3]!r} {res.internal_ct!r}")
+
     # W4 LOOKED AT THE LAMP. A PASS that never examined the lamp would prove
     # nothing, so the positive record is asserted: the baseline's declared
     # chassis return, and a lamp DRAWN across both legs.
@@ -1331,7 +1458,8 @@ def selftest() -> int:
     else:
         print(f"  ok   {'T1 BASELINE':<22} every tube file's supplies agree with its basing")
 
-    print(f"\nselftest: {len(cases) + 8} case(s), {fails} failure(s)")
+    print(f"\nselftest: {len(cases) + len(internal_cases) + 9} case(s), "
+          f"{fails} failure(s)")
     return 1 if fails else 0
 
 

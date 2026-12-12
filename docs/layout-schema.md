@@ -348,11 +348,76 @@ heaters:
 | `id` | short name for the circuit, used in gate output |
 | `volts` | the supply voltage the **source** shows. Proved against the valve's own datasheet — see `heater.supplies` in `reference/tubes/<tube>.yaml` |
 | `winding` | prose: which secondary this is |
-| `grounded_leg` | `feed`, `return`, `none`, `humdinger`, or `winding-ct`. A single-ended supply grounds one leg at the transformer; a floating pair grounds neither, and a rectifier filament sitting at B+ must ground neither. `humdinger` is a floating pair whose return is an ARTIFICIAL centre tap — a hum-balance pot across the two legs with its wiper to chassis, or a pair of fixed resistors doing the same job — and it must name the part in a sibling `humdinger:` key (`humdinger: VR9`, or `humdinger: [R40, R41]`). The gate then proves the named part is drawn, reaches the ground bus, and spans BOTH legs: a grounded part touching one leg is not a centre tap, and "neither leg is grounded" on its own cannot be told apart from a return nobody drew. `winding-ct` is a floating pair whose return is the WINDING'S OWN centre tap — the blackface arrangement, and the 5F6-A's: the transformer's green-yellow lead is tied to the red-yellow HT centre tap and taken to chassis — and it must name that lead in a sibling `winding_ct:` key (`winding_ct: TR1.green-yellow`). The gate proves the named lead is a transformer lead of this board, is drawn, and reaches the ground bus, and that neither leg does |
-| `winding_ct` | with `grounded_leg: winding-ct` only: the transformer lead that is the winding's centre tap, `<xfmr id>.<lead>` |
+| `grounded_leg` | `feed`, `return`, `none`, `humdinger`, or `winding-ct`. A single-ended supply grounds one leg at the transformer; a floating pair grounds neither, and a rectifier filament sitting at B+ must ground neither. `humdinger` is a floating pair whose return is an ARTIFICIAL centre tap — a hum-balance pot across the two legs with its wiper to chassis, or a pair of fixed resistors doing the same job — and it must name the part in a sibling `humdinger:` key (`humdinger: VR9`, or `humdinger: [R40, R41]`). The gate then proves the named part is drawn, reaches the ground bus, and spans BOTH legs: a grounded part touching one leg is not a centre tap, and "neither leg is grounded" on its own cannot be told apart from a return nobody drew. `winding-ct` is a floating pair whose return is the WINDING'S OWN centre tap — the blackface arrangement, and the 5F6-A's: the transformer's green-yellow lead is tied to the red-yellow HT centre tap and taken to chassis — and it must name that lead in a sibling `winding_ct:` key (`winding_ct: TR1.green-yellow`). The gate proves the named lead is a transformer lead of this board, is drawn, and reaches the ground bus, and that neither leg does. Where the sheet grounds the tap INSIDE the transformer and brings no lead out, the key is `winding_ct: internal` instead — see *A centre tap grounded inside the transformer* below |
+| `winding_ct` | with `grounded_leg: winding-ct` only: the transformer lead that is the winding's centre tap, `<xfmr id>.<lead>`, or `internal` where the tap is grounded inside the transformer and no lead is brought out |
 | `pilot` | optional, per pilot lamp: `PL1: { return: chassis, source: "…" }`. Declares that the sheet draws the lamp with ONE terminal — the feed arriving and the chain leaving on it — and that its return is the lamp holder's shell to the chassis, which the sheet does not draw and the board therefore does not draw either. Allowed only on a circuit that grounds a leg; see W4 below. The 5C1, 5E1, 5E3, 5F1, 5F2-A, 5F4 and 5F10 sheets all draw the lamp this way |
 | `source` | what the cited drawing shows, so a reader can check the declaration against it |
 | `sockets` | per socket, the **connection group** each pin sits in. `feed` and `return` are the two legs; naming which is which is the drawing's own choice and only matters for `grounded_leg` |
+
+##### A centre tap grounded inside the transformer (`winding_ct: internal`, 2026-12-12)
+
+Some sheets ground the heater winding's centre tap **inside** the transformer
+and bring no lead out for it. Every printing of the AB763 Twin Reverb's C-FD
+schematic marks TR1's 6.3 V centre tap "INTERNAL GROUND", and its layout
+letters only two GREEN heater leads; Fender's Showman AB763 schematic, with the
+same TR1 125P34A, letters it "INTERNALLY GROUNDED". Until this form existed the
+Twin had to declare `grounded_leg: none` and explain the ground in prose, which
+the schema could not check and the drawing could not show.
+
+```yaml
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — two green leads; the centre tap is grounded inside the transformer"
+    grounded_leg: winding-ct
+    winding_ct: internal
+    source: >-
+      …the schematic draws TR1's 6.3 V centre tap to a ground with a leader
+      lettered "INTERNAL GROUND"…
+```
+
+What the gate does with it (`pipeline/check_heaters.py`):
+
+- **`source:` is required and must quote the sheet's marking.** It must
+  contain a double-quoted phrase with the word "internal" in it ("INTERNAL
+  GROUND", "INTERNALLY GROUNDED"). No conductor is drawn, so the sheet is the
+  only evidence for the ground, and the declaration has to say where it read it.
+- **A drawn centre-tap lead contradicts it.** The two legs must leave one
+  transformer's leads, which is where the drawing marks the tap. If that
+  transformer also has a heater centre-tap lead drawn, the gate fails: "no lead
+  brought out" and a drawn lead cannot both be true. A heater centre-tap lead
+  is one whose colour is green-yellow (`PT.green-yellow`, `TR1.green-yellow`),
+  or one named by function, `hct` or `htct` (`T1.hct`). A bare `ct` is not
+  counted, because on these transformers it names the high-tension centre tap
+  or an output transformer's.
+- **Both legs must stay off the ground bus**, as for any `winding-ct` circuit.
+- The circuit is reported **DECLARED**, with a note that says what was and was
+  not proved. The drawing cannot prove an internal ground, because there is
+  nothing on it to trace. The gate proves only that no centre-tap lead is
+  drawn; the ground itself rests on the quoted sheet.
+
+What the drawing does with it (`pipeline/render_layouts.py`, both styles):
+inside the power transformer's box it draws a small "CT" mark between the
+heater winding's two pigtail roots, a short dotted line, and a ground glyph.
+Beside the box it adds a two-line caption ("6.3 V CT grounded inside /
+transformer — no lead"), and the legend gains one entry. None of this is a
+conductor. It has no terminal dot, no endpoint and no `data-net`, it never
+reaches the eyelet board, and `layout-nets.json` does not change. The
+schematic draws the winding on the transformer symbol with its centre tap
+dropping to a ground inside the symbol, lettered as the factory sheet letters
+it. That is graphics only, with no pin, wire or GND label, so the sheet's nets
+do not change either.
+
+**A replacement transformer may differ.** The declaration describes the
+transformer the factory sheet specifies. Modern drop-in replacements for the
+125P34A (the Hammond 290FX, and the ClassicTone 40-18004, whose title block
+reads "FENDER P/N: 022756 / 125P34A") letter only GRN – GRN for the heater
+winding: they bring out no centre tap, and neither drawing shows one grounded
+internally. A builder must check the transformer actually fitted. If its heater
+winding has no internal ground and no centre-tap lead, the supply floats, and it
+needs an artificial centre tap (two 100 Ω resistors to the chassis, or a
+humdinger) or one leg grounded. If a centre-tap lead is brought out, ground it
+as the blackface boards ground their green-yellow.
 
 `pipeline/check_heaters.py` proves each declaration against the valve's
 datasheet **and** against the runs actually drawn: supply voltage,

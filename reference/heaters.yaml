@@ -1227,7 +1227,7 @@ amps:
   ab763-twin:
     centre_tapped_sockets: {}
     circuits:
-    - grounded_leg: none
+    - grounded_leg: winding-ct
       id: h63
       sockets:
         V1:
@@ -1287,6 +1287,7 @@ amps:
           return:
           - 2
       volts: 6.3
+      winding_ct: internal
     declared: true
     findings: []
     fully_established: true
