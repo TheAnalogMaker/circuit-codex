@@ -98,6 +98,15 @@ const partAnchors = (() => {
     return n === 1 ? base : `${base}-${n}`;
   });
 })();
+// Part lookup (board-views PR 7): the rows whose part the board drawing carries
+// get a "Show on board" button. Only the first row of a repeated ref does, since
+// the board draws a ref once.
+const boardRefs = new Set(amp.layoutPartRefs || []);
+const onBoard = (amp.bom?.items || []).map((i, n) => {
+  const ref = String(i.ref ?? '').trim();
+  return !!partAnchors[n] && partAnchors[n] === `part-${ref.replace(/[^A-Za-z0-9_-]/g, '-')}`
+    && boardRefs.has(ref);
+});
 // Small counts read as words in prose; a sentence never opens with a numeral.
 const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
   'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -380,8 +389,21 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             </div>
             <p class="sr-only pz-help" id={`pz-help-${amp.id}`} hidden>Use plus and minus
               to zoom, the arrow keys to move around the drawing, and zero to fit the whole
-              drawing.</p>
+              drawing. Press Enter to pick out a part; then the arrow keys or Tab move from
+              part to part, Enter opens or closes its details, and Escape goes back to
+              moving the drawing.</p>
             <p class="sr-only pz-status" aria-live="polite"></p>
+            {/* Part lookup (board-views PR 7). The script below fills this card
+                from the parts-list row of the part under the pointer or the
+                keyboard selection. It stays hidden without JavaScript. */}
+            <div class="bl-card" role="group" aria-label="Part details" hidden>
+              <button type="button" class="bl-x" aria-label="Close part details">×</button>
+              <p class="bl-ref"></p>
+              <p class="bl-val"></p>
+              <p class="bl-role"></p>
+              <a class="bl-go" href="#parts">Show in parts list</a>
+            </div>
+            <p class="sr-only bl-status" aria-live="polite"></p>
           </div>
           <p class="layout-scroll-note">
             {/* Which of these two the reader gets is measured, not assumed: a board
@@ -397,7 +419,8 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               full-size diagram</a> in its own tab.</span>
             <span data-fit="pz" hidden>Pinch or use + and − to zoom, and drag to move
               around. Use Full screen for a closer look. With a mouse, click the drawing
-              first, then zoom with the scroll wheel. You can also
+              first, then zoom with the scroll wheel. Tap or click a part to see its value
+              and role. You can also
               <a href={amp.hasLayoutSheet ? `/layouts/${amp.id}-sheet.svg` : `/layouts/${amp.id}.svg`}
                  target="_blank" rel="noopener"
                  data-full-current={`/layouts/${amp.id}.svg`}
@@ -609,8 +632,16 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             <thead><tr><th>Ref</th><th>Part</th><th class="val">Value / rating</th><th>Role</th></tr></thead>
             <tbody>
               {amp.bom.items.map((i, n) => (
-                <tr id={partAnchors[n] ?? undefined}>
-                  <td style="color:var(--amber)">{i.ref}</td>
+                <tr id={partAnchors[n] ?? undefined}
+                    data-ref={partAnchors[n] ? String(i.ref).trim() : undefined}>
+                  <td style="color:var(--amber)">{i.ref}{onBoard[n] && (
+                    <button type="button" class="bom-loc" hidden
+                      aria-label={`Show ${String(i.ref).trim()} on the board`}
+                      title="Show on board"><svg viewBox="0 0 16 16" width="14" height="14"
+                      aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="none"
+                      stroke="currentColor" stroke-width="1.6"/><path d="M8 0.5v4M8 11.5v4M0.5 8h4M11.5 8h4"
+                      stroke="currentColor" stroke-width="1.6"/></svg></button>
+                  )}</td>
                   <td style="font-family:var(--body)">{i.part}</td>
                   {/* House units style joins a value to its rating with a middle
                       dot ("250 kΩ · ½ W"). Each side is one quantity and must not
@@ -1030,6 +1061,385 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   })();
 </script>
 <script is:inline>
+  // Part lookup (board-views PR 7). Hand-written, no dependency, like the pan
+  // and zoom above it. Nothing is fetched until the reader first clicks, taps
+  // or focuses the drawing. Then the active style's SVG is fetched (the <img>
+  // already loaded it, so it usually comes from the cache) and put inline in
+  // the same stage, over the <img>s, which stay as the fallback: if the fetch
+  // fails, nothing changes.
+  //
+  // Inline, each part and off-board item is a <g data-ref data-layer> group
+  // (docs/layout-schema.md). Hits are found from the groups' boxes, not from
+  // the event target: pan and zoom captures the pointer, and labels and joints
+  // are drawn outside the groups. A part is matched to its parts-list row by
+  // its data-ref, an off-board item by its data-part.
+  (function () {
+    var box = document.querySelector('.viewer.layout');
+    if (!box || !box.pz || !window.fetch || !window.DOMParser) return;
+    var pz = box.pz, stage = pz.stage;
+    var can = box.querySelector('.layout-canvas');
+    var frame = box.querySelector('.pz-frame');
+    var card = box.querySelector('.bl-card');
+    var live = box.querySelector('.bl-status');
+    var styles = box.querySelectorAll('.layout-styles button[data-style]');
+    if (!can || !frame || !card) return;
+    var cRef = card.querySelector('.bl-ref'), cVal = card.querySelector('.bl-val'),
+        cRole = card.querySelector('.bl-role'), cGo = card.querySelector('.bl-go'),
+        cX = card.querySelector('.bl-x');
+    var NS = 'http://www.w3.org/2000/svg';
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var svg = null, svgStyle = null, failed = {}, token = 0, pending = null;
+    var items = [], byKey = {};      // one entry per part: its groups and box
+    var sel = null, pinned = false, hover = null, hideTimer = 0;
+
+    function activeStyle() {
+      for (var i = 0; i < styles.length; i++)
+        if (styles[i].getAttribute('aria-pressed') === 'true') return styles[i].dataset.style;
+      return 'current';
+    }
+    function srcFor(style) {
+      var im = stage.querySelector('img[data-layout="' + style + '"]');
+      return im ? im.getAttribute('src') : null;
+    }
+    function rowFor(ref) {
+      if (!ref) return null;
+      var rows = document.querySelectorAll('tr[data-ref]');
+      for (var i = 0; i < rows.length; i++) if (rows[i].dataset.ref === ref) return rows[i];
+      return null;
+    }
+
+    // ---- inline the drawing
+    function ensure(style) {
+      style = style || activeStyle();
+      if (svg && svgStyle === style) return Promise.resolve(true);
+      if (pending && pending.style === style) return pending.p;
+      var src = srcFor(style);
+      if (!src || failed[style]) return Promise.resolve(false);
+      var t = ++token;
+      var p = fetch(src, { credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (text) {
+        if (t !== token) return !!svg;
+        var doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+        var el = doc.documentElement;
+        if (!el || el.localName !== 'svg' || el.namespaceURI !== NS ||
+            doc.getElementsByTagName('parsererror').length) throw new Error('not an SVG');
+        var drop = el.querySelectorAll('script,foreignObject');
+        for (var i = 0; i < drop.length; i++) drop[i].remove();
+        el = document.importNode(el, true);
+        el.removeAttribute('width');
+        el.setAttribute('class', 'bl-svg');
+        // It stands in for the <img>, so it carries the <img>'s alt text.
+        var im = stage.querySelector('img[data-layout="' + style + '"]');
+        if (im && im.alt) el.setAttribute('aria-label', im.alt);
+        if (svg) svg.remove();
+        stage.appendChild(el);
+        svg = el; svgStyle = style;
+        box.setAttribute('data-inline', '');
+        index();
+        if (sel && !byKey[sel]) clear();
+        else if (sel) mark(sel, pinned);
+        return true;
+      }).catch(function () {
+        failed[style] = true;
+        if (t !== token) return !!svg;
+        // Fall back to the <img>s, which the style toggle keeps current.
+        if (svg) svg.remove();
+        svg = null; svgStyle = null; items = []; byKey = {};
+        box.removeAttribute('data-inline');
+        clear();
+        return false;
+      }).then(function (ok) { if (pending && pending.p === p) pending = null; return ok; });
+      pending = { style: style, p: p };
+      return p;
+    }
+
+    function index() {
+      items = []; byKey = {};
+      var gs = svg.querySelectorAll('g[data-layer="part"],g[data-layer="offboard"]');
+      for (var i = 0; i < gs.length; i++) {
+        var g = gs[i], part = g.getAttribute('data-layer') === 'part';
+        var ref = part ? g.getAttribute('data-ref') : g.getAttribute('data-part');
+        var key = ref || '@' + g.getAttribute('data-ref');
+        var b; try { b = g.getBBox(); } catch (e) { continue; }
+        if (!b || !(b.width || b.height)) continue;
+        var it = byKey[key];
+        if (!it) {
+          it = byKey[key] = { key: key, ref: ref || null, name: g.getAttribute('data-ref'),
+                              gs: [], x0: b.x, y0: b.y, x1: b.x + b.width, y1: b.y + b.height };
+          items.push(it);
+        }
+        it.gs.push(g);
+        it.x0 = Math.min(it.x0, b.x); it.y0 = Math.min(it.y0, b.y);
+        it.x1 = Math.max(it.x1, b.x + b.width); it.y1 = Math.max(it.y1, b.y + b.height);
+      }
+      // Tab order reads the board left to right, top to bottom within a column.
+      items.sort(function (a, b) {
+        var ax = Math.round((a.x0 + a.x1) / 40), bx = Math.round((b.x0 + b.x1) / 40);
+        return ax - bx || (a.y0 + a.y1) - (b.y0 + b.y1);
+      });
+    }
+
+    // ---- hit test, in viewBox units from client coordinates
+    function hit(cx, cy, tolPx) {
+      if (!svg || !items.length) return null;
+      var r = stage.getBoundingClientRect(), s = pz.scale();
+      var ux = (cx - r.left) / s, uy = (cy - r.top) / s, tol = tolPx / s;
+      var best = null, bestA = Infinity, near = null, nearD = tol;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var dx = Math.max(it.x0 - ux, 0, ux - it.x1), dy = Math.max(it.y0 - uy, 0, uy - it.y1);
+        if (!dx && !dy) {
+          var a = (it.x1 - it.x0) * (it.y1 - it.y0);
+          if (a < bestA) { bestA = a; best = it; }
+        } else {
+          var d = Math.hypot(dx, dy);
+          if (d < nearD) { nearD = d; near = it; }
+        }
+      }
+      return best || near;
+    }
+
+    // ---- highlight: a halo and a heavy ring drawn over the part, plus the
+    // rest of the drawing dimmed while a part is picked. Neither relies on
+    // colour: the ring is a heavy outline and the dimming is a change of
+    // lightness.
+    var ring = null;
+    function mark(key, strong) {
+      if (!svg) return;
+      var on = svg.querySelectorAll('.bl-on');
+      for (var i = 0; i < on.length; i++) on[i].classList.remove('bl-on');
+      if (ring) { ring.remove(); ring = null; }
+      var it = key && byKey[key];
+      svg.toggleAttribute('data-bl-sel', !!(it && strong));
+      if (!it) return;
+      for (var j = 0; j < it.gs.length; j++) it.gs[j].classList.add('bl-on');
+      var pad = Math.max(3, 6 / pz.scale());
+      ring = document.createElementNS(NS, 'g');
+      ring.setAttribute('class', 'bl-ring');
+      ['bl-halo', 'bl-mark'].forEach(function (c) {
+        var rc = document.createElementNS(NS, 'rect');
+        rc.setAttribute('class', c);
+        rc.setAttribute('x', it.x0 - pad); rc.setAttribute('y', it.y0 - pad);
+        rc.setAttribute('width', it.x1 - it.x0 + 2 * pad);
+        rc.setAttribute('height', it.y1 - it.y0 + 2 * pad);
+        rc.setAttribute('rx', pad);
+        ring.appendChild(rc);
+      });
+      svg.appendChild(ring);
+    }
+
+    // ---- the card, docked in the corner away from the part
+    function describe(it) {
+      var row = rowFor(it.ref);
+      if (!row) return { ref: it.name, kind: '', val: 'Not listed on its own in the parts list.',
+                         role: '', row: null };
+      var td = row.cells;
+      var txt = function (c) { return c ? c.textContent.replace(/\s+/g, ' ').trim() : ''; };
+      return { ref: it.ref, kind: txt(td[1]), val: txt(td[2]), role: txt(td[3]), row: row };
+    }
+    function showCard(it) {
+      var d = describe(it);
+      cRef.textContent = d.ref + (d.kind ? ' · ' + d.kind : '');
+      cVal.textContent = d.val;
+      cRole.textContent = d.role; cRole.hidden = !d.role;
+      cGo.hidden = !d.row;
+      if (d.row) cGo.setAttribute('href', '#' + d.row.id);
+      var r = stage.getBoundingClientRect(), f = frame.getBoundingClientRect(), s = pz.scale();
+      var mid = r.left + (it.x0 + it.x1) / 2 * s;
+      card.classList.toggle('bl-left', mid > f.left + f.width / 2);
+      card.hidden = false;
+    }
+    function hideCard() { card.hidden = true; }
+    function say(it) {
+      if (!live || !it) return;
+      var d = describe(it);
+      live.textContent = [d.ref, d.kind, d.row ? d.val : 'not listed on its own in the parts list', d.role]
+        .filter(Boolean).join(', ') + '.';
+    }
+
+    // Bring a part into view: centred, at a scale where its label reads.
+    function reveal(it, zoom) {
+      var r = can.getBoundingClientRect(), st = stage.getBoundingClientRect(), s = pz.scale();
+      var cx = (it.x0 + it.x1) / 2, cy = (it.y0 + it.y1) / 2;
+      var sx = st.left + cx * s, sy = st.top + cy * s;
+      var inView = sx > r.left + 20 && sx < r.right - 20 && sy > r.top + 20 && sy < r.bottom - 20;
+      if (zoom) pz.centerOn(cx, cy, Math.max(s, 0.8));
+      else if (!inView) pz.centerOn(cx, cy);
+    }
+
+    function select(key, opts) {
+      opts = opts || {};
+      var it = byKey[key];
+      if (!it) return;
+      sel = key; pinned = true; hover = null;
+      if (opts.view) reveal(it, opts.zoom);
+      // The ring's padding follows the scale, so draw it after any zoom.
+      requestAnimationFrame(function () { if (sel === key) mark(key, true); });
+      if (opts.card !== false) showCard(it); else if (!card.hidden) showCard(it);
+      if (opts.say !== false) say(it);
+    }
+    function clear() {
+      sel = null; pinned = false; hover = null;
+      mark(null); hideCard();
+    }
+
+    // ---- first interaction: inline on pointerdown or focus, never before
+    can.addEventListener('focus', function () { ensure(); });
+    var down = null;
+    can.addEventListener('pointerdown', function (ev) {
+      ensure();
+      down = (ev.pointerType !== 'mouse' || ev.button === 0) && ev.isPrimary
+        ? { id: ev.pointerId, x: ev.clientX, y: ev.clientY } : null;
+    });
+    can.addEventListener('pointerup', function (ev) {
+      var d = down; down = null;
+      if (!d || d.id !== ev.pointerId || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 6) return;
+      // A tap. On the first one the drawing may still be on its way, so the
+      // hit test waits for it.
+      ensure().then(function (ok) {
+        if (!ok) return;
+        var it = hit(d.x, d.y, ev.pointerType === 'mouse' ? 6 : 14);
+        if (it) select(it.key);
+        else clear();
+      });
+    });
+    can.addEventListener('pointercancel', function () { down = null; });
+
+    // ---- hover (a mouse only): a preview that a click pins
+    can.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType !== 'mouse' || ev.buttons || pinned || !svg) return;
+      var it = hit(ev.clientX, ev.clientY, 4);
+      if ((it && it.key) === hover) return;
+      clearTimeout(hideTimer);
+      hover = it ? it.key : null;
+      if (it) { mark(it.key, false); showCard(it); }
+      else hideTimer = setTimeout(function () { if (!pinned) { mark(null); hideCard(); } }, 250);
+    });
+    function leave() {
+      if (pinned) return;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { if (!pinned) { hover = null; mark(null); hideCard(); } }, 300);
+    }
+    can.addEventListener('pointerleave', leave);
+    card.addEventListener('pointerenter', function () { clearTimeout(hideTimer); });
+    card.addEventListener('pointerleave', leave);
+
+    // ---- the card's controls
+    cX.addEventListener('click', function () {
+      var back = card.contains(document.activeElement);
+      clear();
+      if (back) can.focus({ preventScroll: true });
+    });
+    cGo.addEventListener('click', function (ev) {
+      // Leave full screen first, or the row would scroll under the drawing.
+      if (box.hasAttribute('data-pz-full')) {
+        ev.preventDefault();
+        var full = box.querySelector('[data-pz-act="full"]');
+        if (full) full.click();
+        var id = cGo.getAttribute('href');
+        setTimeout(function () {
+          location.hash = id;
+          // Focus follows, as it would after an ordinary link to the row.
+          var row = document.getElementById(id.slice(1));
+          if (row && row.cells[0]) {
+            row.cells[0].setAttribute('tabindex', '-1');
+            row.cells[0].focus({ preventScroll: true });
+          }
+        }, 0);
+      }
+    });
+    card.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      ev.preventDefault(); ev.stopPropagation();
+      hideCard();
+      can.focus({ preventScroll: true });
+    });
+
+    // ---- keys. These run before pan and zoom's own (capture, on the target),
+    // and only take a key while a part is picked, or Enter to pick one.
+    function step(dir) {
+      var i = items.indexOf(byKey[sel]);
+      return items[i + dir] || null;
+    }
+    function toward(k) {
+      var a = byKey[sel], best = null, bestD = Infinity;
+      var ax = (a.x0 + a.x1) / 2, ay = (a.y0 + a.y1) / 2;
+      for (var i = 0; i < items.length; i++) {
+        var b = items[i];
+        if (b === a) continue;
+        var dx = (b.x0 + b.x1) / 2 - ax, dy = (b.y0 + b.y1) / 2 - ay;
+        var along = k === 'ArrowRight' ? dx : k === 'ArrowLeft' ? -dx : k === 'ArrowDown' ? dy : -dy;
+        var across = k === 'ArrowRight' || k === 'ArrowLeft' ? Math.abs(dy) : Math.abs(dx);
+        if (along <= 0.5) continue;
+        var d = along + 2 * across;
+        if (d < bestD) { bestD = d; best = b; }
+      }
+      return best;
+    }
+    function nearestToCentre() {
+      var r = can.getBoundingClientRect();
+      return hit(r.left + r.width / 2, r.top + r.height / 2, Math.max(r.width, r.height));
+    }
+    can.addEventListener('keydown', function (ev) {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      var k = ev.key, it = null;
+      if (!sel) {
+        if (k !== 'Enter') return;
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        ensure().then(function (ok) {
+          var n = ok && nearestToCentre();
+          // Zoomed to where labels read: a fitted S1484 is too small to follow.
+          if (n) select(n.key, { view: true, zoom: true, card: false });
+        });
+        return;
+      }
+      if (k === 'Escape') {
+        if (!card.hidden) hideCard();
+        else { clear(); if (live) live.textContent = 'Moving the drawing.'; }
+      } else if (k === 'Enter') {
+        if (card.hidden) { showCard(byKey[sel]); if (!cGo.hidden) cGo.focus({ preventScroll: true }); }
+        else hideCard();
+      } else if (k === 'Tab') {
+        it = step(ev.shiftKey ? -1 : 1);
+        if (!it) { clear(); return; }      // past either end: Tab leaves the drawing
+        select(it.key, { view: true, card: false });
+      } else if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') {
+        it = toward(k);
+        if (it) select(it.key, { view: true, card: false });
+      } else return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+    }, true);
+
+    // ---- "Show on board" from a parts-list row
+    var locs = document.querySelectorAll('.bom-loc');
+    for (var i = 0; i < locs.length; i++) {
+      locs[i].hidden = false;
+      locs[i].addEventListener('click', function () {
+        var ref = this.closest('tr').dataset.ref;
+        box.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+        can.focus({ preventScroll: true });
+        ensure().then(function (ok) {
+          if (!ok) {
+            if (live) live.textContent = 'The drawing could not mark ' + ref + '.';
+            return;
+          }
+          if (byKey[ref]) select(ref, { view: true, zoom: true, card: true });
+        });
+      });
+    }
+
+    // ---- the style toggle: re-inline the other drawing, keeping the part
+    var mo = window.MutationObserver && new MutationObserver(function () {
+      if (svg || pending) ensure(activeStyle());
+    });
+    for (var m = 0; m < styles.length; m++)
+      if (mo) mo.observe(styles[m], { attributes: true, attributeFilter: ['aria-pressed'] });
+  })();
+</script>
+<script is:inline>
   // Full-window schematic (board-views PR 11). A <dialog> opened modally, so the
   // page behind it is inert, Esc closes it and focus returns to the button. Its
   // viewer is a fresh <kicanvas-embed controls="full">, which adds the symbol
@@ -1316,6 +1726,43 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   .pz-frame.is-full{position:fixed;inset:0;z-index:100;background:var(--well);display:flex;flex-direction:column}
   .viewer.layout[data-pz] .pz-frame.is-full .layout-canvas{flex:1;aspect-ratio:auto;min-height:0;max-height:none;height:100%;touch-action:none}
   :global(html.pz-lock),:global(html.pz-lock body){overflow:hidden}
+  /* ---- part lookup (board-views PR 7) --------------------------------------
+     The inline drawing and its ring are made by the script, so they carry no
+     scope attribute and their rules are :global. Once a drawing is inline
+     (data-inline) the <img>s give way to it; if the fetch fails the attribute
+     is never set and the <img>s stay. The ring is a dark halo under a heavy
+     amber line, so it reads on the cream sheet and the dark house drawing
+     alike, and the rest of the drawing is dimmed while a part is picked. */
+  .viewer.layout[data-inline] .pz-stage img{display:none}
+  .pz-stage :global(svg.bl-svg){display:block;width:100%;height:100%}
+  .pz-stage :global(.bl-ring){pointer-events:none}
+  .pz-stage :global(.bl-halo){fill:none;stroke:#120f0c;stroke-opacity:.85;stroke-width:9px;vector-effect:non-scaling-stroke}
+  .pz-stage :global(.bl-mark){fill:none;stroke:#e89b3f;stroke-width:4px;vector-effect:non-scaling-stroke}
+  .pz-stage :global(svg[data-bl-sel] g[data-layer]:not([data-layer="board"]):not(.bl-on)){opacity:.4}
+  .bl-card{position:absolute;right:8px;bottom:8px;z-index:3;width:max-content;max-width:min(320px,calc(100% - 16px));
+    padding:9px 36px 10px 12px;background:rgba(23,19,16,.96);border:1px solid var(--amber-dim);border-radius:8px;
+    box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13.5px;line-height:1.45}
+  .bl-card.bl-left{right:auto;left:8px}
+  .bl-card[hidden],.bl-card [hidden]{display:none}
+  .bl-card p{margin:0 0 3px;color:var(--muted)}
+  .bl-card .bl-ref{font-family:var(--mono);color:var(--amber);font-size:14px;font-weight:600}
+  .bl-card .bl-val{color:var(--ink)}
+  .bl-go{display:inline-block;margin-top:3px;font-size:13px;text-decoration:underline;text-underline-offset:2px}
+  .bl-x{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border:1px solid transparent;
+    border-radius:5px;background:none;color:var(--muted);font-size:19px;line-height:1;cursor:pointer}
+  .bl-x:hover{color:var(--amber);border-color:var(--amber-dim)}
+  .bom-loc{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    margin:-6px 0 -6px 6px;padding:0;vertical-align:middle;border:1px solid var(--line);border-radius:5px;
+    background:none;color:var(--muted);cursor:pointer}
+  .bom-loc:hover{color:var(--amber);border-color:var(--amber-dim)}
+  .bom-loc[hidden]{display:none}
+  /* A phone's drawing box can be as little as 160 px tall, which a card would
+     cover, so inline the card sits under the controls instead; in full screen
+     it spans the foot of the window. */
+  @media(max-width:599px){
+    .bl-card,.bl-card.bl-left{left:6px;right:6px;bottom:6px;width:auto;max-width:none}
+    .pz-frame:not(.is-full) .bl-card{position:relative;left:auto;right:auto;bottom:auto;margin:6px 6px 0;box-shadow:none}
+  }
   h2{font-size:17px;letter-spacing:.14em;margin:28px 0 4px}
   .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px;max-width:70ch}
   .footnote{color:var(--faint);font-size:12px;margin:10px 0 0;max-width:70ch}
@@ -1408,7 +1855,10 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      already a light-ground drawing sized to its own viewBox, so a browser
      prints it directly.) */
   @media print{
-    .layout-tools,.scroll-flag,.pz-bar{display:none}
+    .layout-tools,.scroll-flag,.pz-bar,.bl-card,.bom-loc{display:none}
+    .pz-stage :global(svg.bl-svg){height:auto}
+    .pz-stage :global(.bl-ring){display:none}
+    .pz-stage :global(svg[data-bl-sel] g[data-layer]){opacity:1}
     /* Paper gets the whole drawing at the column's width, however it was
        zoomed on screen. The script sizes and moves the stage inline. */
     .viewer.layout[data-pz] .layout-canvas{aspect-ratio:auto;min-height:0;max-height:none;overflow:visible}
