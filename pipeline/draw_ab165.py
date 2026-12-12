@@ -370,7 +370,7 @@ s.glabel("GND", 366, 90.54, 0)
 YPW = 215
 s.text("Power supply — TR1 125P7D 320-0-320 (125P7DX export), three series silicon diodes per leg, TR2 125C1A choke behind the standby switch",
        26, 200, 1.4)
-pt = s.pt("TR1", "125P7D", 52, YPW)
+pt = s.pt("TR1", "125P7D", 52, YPW, tap=True)   # pin 6 = the bias tap (see BIAS SUPPLY)
 s.glabel("MAINS", 4, YPW - 5.08, 180)
 fl3, fr3 = s.fuse("F1", "2A slo-blo", 18, YPW - 5.08)
 s.wire(4, YPW - 5.08, fl3, YPW - 5.08)
@@ -444,10 +444,20 @@ s.wire(220, YPW, 226, YPW)
 
 # ============================ BIAS SUPPLY ============================
 YBI = 258
-s.note('Bias supply — one HT lead through 470 Ω · 1 W and a silicon diode, one filter can; the 10 kΩ-L hum-balance pot and its two 10 kΩ legs form a bridge: V5 returns to the wiper (-45 V), V6 to the legs\' junction')
-# D-FE (schematic 7087x4274, crop 4300,2050,5600,3000): the 470 1W leaves the
-# winding's upper lead (drawn here off the lower one: the two ends of the
-# centre-tapped winding are interchangeable), and the diode's negative end is
+s.note('Bias supply — a tap on the HT winding (RED-BLUE on the layout) through 470 Ω · 1 W and a silicon diode, one filter can; the 10 kΩ-L hum-balance pot and its two 10 kΩ legs form a bridge: V5 returns to the wiper (-45 V), V6 to the legs\' junction')
+# D-FE (schematic 7087x4274, crop 4850,2950,5450,3500): TR1's HT winding has
+# FOUR dotted leads: top end, a tap, the centre tap, bottom end. The 470 1W's
+# lead comes down, crosses the top end's lead with NO junction dot (inscribed
+# radius 9.2 px against 18.7-19.4 px for every dot on the sheet) and lands on
+# the second dot, the tap between the top end and the centre tap. The layout
+# (2148x1578, crop 40,380,500,860) letters that lead RED-BLUE, separate from
+# both RED 320 V AC leads. Neither page prints a voltage for the tap, so none
+# is declared. Here the bias circuit sits BELOW the winding, so the lead from
+# the tap (pin 6) crosses the LOWER end's lead (ht_b) on its way down: one
+# unbroken wire, no junction, the same plain crossing S draws over the upper
+# end. Until 2026-12-12 this sheet fed the 470 from a junction on ht_b, an HT
+# end (bias-tap reads, 2026-12-12).
+# The diode's negative end is
 # node N: ONE filter capacitor (+ to ground, no value printed)
 # and one end of the 10K-L. The pot's other end is node L, 15K to ground. Two
 # 10K legs, one from each pot end, meet at node T. V5's 220K returns to the
@@ -455,8 +465,8 @@ s.note('Bias supply — one HT lead through 470 Ω · 1 W and a silicon diode, o
 # cans, a wiper strapped to an end lug, and a 10K per tube from either pot end
 # (V1 audit, ab165.md). netlist.cir still replaces the whole supply with one
 # ideal -45 V source; at the pot's centre T and the wiper sit at one voltage.
-s.junction(65, pt["ht_b"][1])
-s.wire(65, pt["ht_b"][1], 65, YBI)
+s.wire(pt["tap"][0], pt["tap"][1], 65, pt["tap"][1])
+s.wire(65, pt["tap"][1], 65, YBI)       # crosses the ht_b lead: no junction
 bl4, br4 = s.series_h("R", "RBIAS", "470 1W", 75, YBI)
 s.wire(65, YBI, bl4, YBI)
 # cathode faces the winding: the filter charges negative
