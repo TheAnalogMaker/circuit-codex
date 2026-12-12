@@ -106,7 +106,7 @@ heaters:
       rectified B+, so neither leg is grounded and it is never on the 6.3 V
       chain.
     sockets:
-      V6: { feed: [1], return: [4] }        # 83 directly-heated filament (4C basing; the B+ leaves pin 4)
+      V6: { feed: [1], return: [4] }        # 83 directly-heated filament (4C basing; on this board the B+ leaves pin 4)
 
 # Electrolytic lead declarations: see docs/electrolytic-polarity.md for the
 # source crop register and the unresolved DC checks. a/b name actual terminals.
@@ -210,15 +210,15 @@ bus:
 
 runs:
   # --- power transformer secondary → 83 rectifier (marked colours) ---------
-  # The eight PT pigtails stack only a few px apart, so each lead leaves flat on
+  # The nine PT pigtails stack only a few px apart, so each lead leaves flat on
   # its own row before the fan spreads it to a distinct lane — no departure cuts
   # across the tip stacked beside it.
   - { from: PT.red-blue, to: D1.a, via: [[-1.6, 0.01], [-1.6, -0.75], [1.611, -0.75]] }    # bias tap → selenium rectifier
-  - { from: PT.red-yellow, to: [1.45, 1.6], via: [[-1.653, 0.065], [-1.7, 1.3], [1.511, 1.3]] }  # HT centre tap → ground bus
-  - { from: PT.red1, to: V6.pin3, via: [[-0.297, 0.119], [-0.233, 2.75], [4.4, 2.75], [4.4, 1.55]] }  # HT plate 1 (325 V AC)
-  - { from: PT.red2, to: V6.pin2, via: [[-0.45, 0.173], [-0.45, 2.55], [3.1, 2.55]] }        # HT plate 2 (325 V AC)
-  - { from: PT.yellow1, to: V6.pin1, via: [[-1.45, 0.227], [-1.45, 2.3], [1.75, 2.3]] }     # 5 V filament
-  - { from: PT.yellow2, to: V6.pin4, via: [[-1.2, 0.281], [-1.2, 3.05], [3.3, 3.05]] }     # 5 V filament / cathode
+  - { from: PT.red-yellow, to: [1.45, 1.6], via: [[-1.653, 0.057], [-1.7, 1.3], [1.511, 1.3]] }  # HT centre tap → ground bus
+  - { from: PT.red1, to: V6.pin3, via: [[-0.297, 0.105], [-0.233, 2.75], [4.4, 2.75], [4.4, 1.55]] }  # HT plate 1 (325 V AC)
+  - { from: PT.red2, to: V6.pin2, via: [[-0.45, 0.152], [-0.45, 2.55], [3.1, 2.55]] }        # HT plate 2 (325 V AC)
+  - { from: PT.yellow1, to: V6.pin1, via: [[-1.45, 0.199], [-1.45, 2.3], [1.75, 2.3]] }     # 5 V filament
+  - { from: PT.yellow2, to: V6.pin4, via: [[-1.2, 0.246], [-1.2, 3.05], [3.3, 3.05]] }     # 5 V filament / cathode
   - { from: V6.pin4, to: [1, 6], color: red, via: [[4.3, 2.5], [5.6, 1.95]] }              # B+ out (via the chassis standby switch) → B+1
 
   # --- B+ rail: choke, then the 4.7k and 10k droppers ---------------------
