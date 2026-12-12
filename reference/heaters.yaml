@@ -883,26 +883,35 @@ amps:
     findings: []
     fully_established: true
   aa764:
-    centre_tapped_sockets:
-      V1:
-        drawn_on_pins: []
-        grouping: not-drawn-as-a-pair
-        reading: not read as a pair (the drawing names 0 pin(s))
-        tube: 12ax7
-    declared: false
-    findings:
-    - detail: pins [4, 5] are one leg at 6.3 V and opposite legs at 12.6 V
-      kind: unclassified
-      pins:
-      - 4
-      - 5
-      socket: V1
-    fully_established: false
-    read_pending_because: The I-FD layout sheet exists, but every located copy is the same 2171 x 1591
-      (200 ppi) JPEG — the el34world PDF and each of its Internet Archive captures from 2016 to 2025 —
-      and it does not resolve the socket pins; the Vibro-Champ page of the same drawing family was read
-      at 708 ppi and declared, and a copy of this sheet at that class of resolution is what clears these
-      sockets.
+    centre_tapped_sockets: {}
+    circuits:
+    - grounded_leg: return
+      id: h63
+      sockets:
+        V1:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V2:
+          feed:
+          - 2
+          return:
+          - 7
+      volts: 6.3
+    - grounded_leg: none
+      id: h5
+      sockets:
+        V3:
+          feed:
+          - 2
+          return:
+          - 8
+      volts: 5.0
+    declared: true
+    findings: []
+    fully_established: true
   aa764-vibro:
     centre_tapped_sockets: {}
     circuits:
@@ -1642,13 +1651,13 @@ amps:
     findings: []
     fully_established: true
 summary:
-  declared_and_checked: 21
+  declared_and_checked: 22
   doubtful_sockets: 84
   doubtful_sockets_no_factory_sheet: 27
   doubtful_sockets_pending_a_read: 57
-  fully_established: 16
+  fully_established: 17
   layouts: 41
   layouts_with_no_factory_layout_sheet: 10
-  links_needing_a_source_read: 21
+  links_needing_a_source_read: 20
   links_that_short_the_supply: 0
-  not_established: 20
+  not_established: 19
