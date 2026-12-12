@@ -1,0 +1,279 @@
+---
+// Board ↔ schematic link (board-views PR 10). A part picked on the board drawing
+// gets "Show on schematic" in its part card, which selects its symbol in the
+// KiCanvas viewer and zooms to it. A symbol clicked in the viewer gets a line
+// under the sheet naming it, with "Show on board" where the board draws it.
+//
+// The link reaches into the vendored KiCanvas build (site/public/vendor), which
+// has no public API for this, so it is guarded twice. In CI,
+// scripts/check-kicanvas-api.mjs proves the vendored build still has every name
+// in the KC list below, so an upgrade that drops one fails the build, not the
+// page. At run time the script finds each name and makes one trial selection
+// before it shows any control; if anything is missing or throws, every control
+// stays hidden and nothing is logged. Without JavaScript nothing here shows.
+//
+// The names come from the schematic file at build time (lib/schematic-refs.js):
+// a valve the board draws once (V1) is a section per symbol on the sheet (V1A,
+// V1B), and the page offers each section the sheet carries. Nothing is guessed.
+import { schematicLinkMap } from '../lib/schematic-refs.js';
+import { jsonForScript } from '../lib/json-script.js';
+const { amp } = Astro.props;
+const map = schematicLinkMap(amp);
+---
+{map && (
+  <div class="sx-bar" hidden>
+    <p class="sx-msg" tabindex="-1"></p>
+    <span class="sx-secs" role="group" aria-label="Valve sections on the schematic" hidden></span>
+    <button type="button" class="sx-btn sx-board" hidden>Show on board</button>
+  </div>
+  <p class="sr-only sx-status" aria-live="polite"></p>
+  <script type="application/json" class="sx-map" is:inline set:html={jsonForScript(map)}></script>
+  <script is:inline>
+  // It waits for the whole page: the board and its part card come after the
+  // schematic, so they aren't parsed yet when this runs.
+  (function (init) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })(function () {
+    // Every KiCanvas name this script uses. check-kicanvas-api.mjs reads this
+    // line and asserts each name against the vendored build, so keep it one
+    // line of JSON and keep every use below to these names.
+    var KC = {"app":"kc-schematic-app","viewer":"viewer","methods":["select","zoom_to_selection","addEventListener","removeEventListener"],"props":["selected"],"events":["kicanvas:load","kicanvas:select"]}; // kicanvas-api
+    var sch = document.getElementById('schematic');
+    var bar = sch && sch.querySelector('.sx-bar');
+    var data = sch && sch.querySelector('script.sx-map');
+    // The inline viewer only: the full-screen dialog makes a second embed.
+    var embed = sch && sch.querySelector('.viewer-canvas > kicanvas-embed');
+    if (!bar || !data || !embed) return;
+    var map;
+    try { map = JSON.parse(data.textContent); } catch (e) { return; }
+    var back = {};                       // schematic ref -> board ref
+    Object.keys(map).forEach(function (b) {
+      map[b].forEach(function (s) { if (!back[s]) back[s] = b; });
+    });
+    var msg = bar.querySelector('.sx-msg'), secs = bar.querySelector('.sx-secs'),
+        toBoard = bar.querySelector('.sx-board'), live = sch.querySelector('.sx-status');
+    var layout = document.querySelector('.viewer.layout');
+    var card = layout && layout.querySelector('.bl-card');
+    var go = card && card.querySelector('.bl-go');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ok = false, own = 0, boardFor = null;
+
+    // The viewer, with every method and property this script uses, or a throw.
+    function viewer() {
+      var root = embed.shadowRoot, app = root && root.querySelector(KC.app);
+      var v = app && app[KC.viewer];
+      if (!v) throw new Error('no viewer');
+      KC.methods.forEach(function (m) { if (typeof v[m] !== 'function') throw new Error(m); });
+      KC.props.forEach(function (p) { if (!(p in v)) throw new Error(p); });
+      return v;
+    }
+    // A selection this script makes, told apart from a visitor's click: the
+    // viewer reports both through the same event.
+    function pick(v, ref) {
+      own++;
+      try { v.select(ref); } finally { own--; }
+      return !!v[KC.props[0]];
+    }
+    function off() {
+      ok = false;
+      bar.hidden = true;
+      if (btn) btn.hidden = true;
+    }
+    function rowLoc(boardRef) {
+      var rows = document.querySelectorAll('tr[data-ref]');
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].dataset.ref !== boardRef) continue;
+        var loc = rows[i].querySelector('.bom-loc');
+        if (loc && !loc.hidden) return loc;
+      }
+      return null;
+    }
+    function ref(text) {
+      var b = document.createElement('b');
+      b.textContent = text;
+      return b;
+    }
+    function write(parts) {
+      msg.textContent = '';
+      parts.forEach(function (p) { msg.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
+    }
+
+    // ---- the line under the sheet
+    // From the board: which symbol is shown, with a button per section.
+    function fromBoard(boardRef, i) {
+      var list = map[boardRef];
+      boardFor = boardRef;
+      if (list.length > 1) {
+        write([ref(boardRef), ' on the board is ']
+          .concat(list.reduce(function (a, s, n) {
+            if (n) a.push(n === list.length - 1 ? ' and ' : ', ');
+            a.push(ref(s));
+            return a;
+          }, []), [' on the schematic.']));
+        secs.textContent = '';
+        list.forEach(function (s, n) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sx-btn sx-sec';
+          b.textContent = s;
+          b.setAttribute('aria-pressed', n === i ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            if (show(boardRef, n)) say('Showing ' + s + ' on the schematic.');
+          });
+          secs.appendChild(b);
+        });
+        secs.hidden = false;
+      } else {
+        write(['Showing ', ref(list[0]), ' on the schematic.']);
+        secs.hidden = true;
+      }
+      board(boardRef);
+      bar.hidden = false;
+    }
+    // From a click on the sheet: the symbol's name, and where the board has it.
+    function fromSheet(s) {
+      secs.hidden = true;
+      if (!s) { bar.hidden = true; boardFor = null; return; }
+      var b = back[s];
+      if (b && rowLoc(b)) {
+        write(b === s ? [ref(s), ' selected on the schematic.']
+                      : [ref(s), ' selected on the schematic. On the board it is ', ref(b), '.']);
+        board(b);
+      } else {
+        // Not linked is all that is known: the board can draw an item with no
+        // parts-list ref, as the part card says of it.
+        write([ref(s), ' selected on the schematic. No part on the board drawing is linked to it.']);
+        board(null);
+      }
+      boardFor = b || null;
+      bar.hidden = false;
+      say(msg.textContent);
+    }
+    function board(boardRef) {
+      var loc = boardRef && rowLoc(boardRef);
+      toBoard.hidden = !loc;
+      // Accessible names start with the visible words, for voice control.
+      if (loc) toBoard.setAttribute('aria-label', 'Show on board: ' + boardRef);
+    }
+    function say(text) { if (live) live.textContent = text; }
+
+    // Select one schematic symbol for a board part and zoom to it.
+    function show(boardRef, i) {
+      var s = map[boardRef][i];
+      try {
+        var v = viewer();
+        if (!pick(v, s)) throw new Error('not found');
+        v.zoom_to_selection();
+      } catch (e) {
+        off();
+        say('The schematic could not show ' + s + '.');
+        return false;
+      }
+      var b = secs.querySelectorAll('.sx-sec');
+      for (var n = 0; n < b.length; n++) b[n].setAttribute('aria-pressed', n === i ? 'true' : 'false');
+      return true;
+    }
+
+    toBoard.addEventListener('click', function () {
+      var loc = boardFor && rowLoc(boardFor);
+      if (loc) loc.click();               // the parts list's own "Show on board"
+    });
+
+    // ---- "Show on schematic" in the board's part card. The card names its
+    // part through the parts-list link it carries (#part-R5), so the part is
+    // read from that link's row rather than from the board script's state.
+    var btn = null;
+    function cardRef() {
+      if (!card || card.hidden || !go || go.hidden) return null;
+      var row = document.getElementById((go.getAttribute('href') || '').slice(1));
+      return row && row.dataset.ref || null;
+    }
+    // It watches the card's attributes, its own button included, so it writes
+    // only what changed: rewriting an attribute with the same value is still a
+    // mutation, and would wake the observer forever.
+    function syncBtn() {
+      var r = ok ? cardRef() : null, hide = !(r && map[r]);
+      if (btn.hidden !== hide) btn.hidden = hide;
+      var label = hide ? null : 'Show on schematic: ' + r;
+      if (label && btn.getAttribute('aria-label') !== label) btn.setAttribute('aria-label', label);
+    }
+    if (card && go && window.MutationObserver) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sx-show';
+      btn.textContent = 'Show on schematic';
+      btn.hidden = true;
+      go.parentNode.insertBefore(btn, go.nextSibling);
+      new MutationObserver(syncBtn).observe(card,
+        { attributes: true, subtree: true, attributeFilter: ['hidden', 'href'] });
+      btn.addEventListener('click', function () {
+        var r = cardRef();
+        if (!r || !map[r]) return;
+        function run() {
+          sch.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+          if (!show(r, 0)) return;
+          fromBoard(r, 0);
+          // Focus follows, to the line that says what is shown.
+          msg.focus({ preventScroll: true });
+        }
+        // Leave the board's full screen first, as the parts-list link does.
+        if (layout && layout.hasAttribute('data-pz-full')) {
+          var full = layout.querySelector('[data-pz-act="full"]');
+          if (full) full.click();
+          setTimeout(run, 0);
+        } else run();
+      });
+    }
+
+    // ---- the guard: one trial selection, by name, once the sheet has loaded.
+    // It must select the symbol and report it through the event, or nothing
+    // is shown.
+    function probe() {
+      if (ok) return;
+      var first = map[Object.keys(map)[0]][0], seen = null;
+      function trial(e) { seen = e && e.detail && e.detail.item ? e.detail.item.reference : null; }
+      try {
+        var v = viewer();
+        v.addEventListener(KC.events[1], trial);
+        var hit;
+        try { hit = pick(v, first) && seen === first; pick(v, null); }
+        finally { v.removeEventListener(KC.events[1], trial); }
+        if (!hit) throw new Error('trial selection failed');
+        v.addEventListener(KC.events[1], function (e) {
+          if (own || !ok) return;
+          var item = e && e.detail && e.detail.item;
+          fromSheet(item && typeof item.reference === 'string' ? item.reference : null);
+        });
+        ok = true;
+        if (btn) syncBtn();
+      } catch (e) { off(); }
+    }
+    embed.addEventListener(KC.events[0], probe);
+    probe();                              // in case the sheet is already in
+  });
+  </script>
+)}
+<style is:global>
+  .sx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:8px 16px;
+    border-top:1px solid var(--line-soft);font-size:13px;line-height:1.45;color:var(--muted)}
+  .sx-bar[hidden],.sx-bar [hidden],.sx-show[hidden]{display:none}
+  .sx-msg{margin:0;flex:1 1 20ch}
+  .sx-msg b{font-family:var(--mono);color:var(--amber);font-weight:600}
+  .sx-msg:focus{outline:none}
+  .sx-msg:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .sx-secs{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .sx-btn{min-height:32px;background:var(--well);border:1px solid var(--line);color:var(--muted);
+    font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;
+    padding:4px 10px;cursor:pointer;border-radius:5px;line-height:1.5}
+  .sx-sec{font-family:var(--mono);text-transform:none;letter-spacing:0;font-size:12px}
+  .sx-btn:hover{border-color:var(--amber-dim);color:var(--amber)}
+  .sx-btn:focus-visible,.sx-show:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  /* The section on screen: a heavier border and weight as well as colour. */
+  .sx-sec[aria-pressed="true"]{color:var(--amber);border-color:var(--amber);border-width:2px;
+    padding:3px 9px;font-weight:700}
+  .bl-card .sx-show{display:inline-block;margin:3px 0 0 14px;padding:0;background:none;border:0;
+    color:var(--amber);font:inherit;font-size:13px;text-decoration:underline;
+    text-underline-offset:2px;cursor:pointer}
+  @media print{.sx-bar,.sx-show{display:none}}
+</style>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import VerificationPanel from '../../components/VerificationPanel.astro';
 import HeaterFlag from '../../components/HeaterFlag.astro';
 import DerivedBanner from '../../components/DerivedBanner.astro';
+import SchematicLink from '../../components/SchematicLink.astro';
 import { loadVerificationReports, reviewPending, REVIEW_PENDING_NOTE, DRAFT_NOTE, verificationRows } from '../../lib/verification.js';
 import { ampCorrections, archiveRevision } from '../../lib/revisions.js';
 import { loadCorpus, displayId, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, outputStageLabel, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
@@ -303,6 +304,8 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               every voltage below derives from it.</p>
           </div>
         )}
+        {/* Board ↔ schematic link (board-views PR 10); renders nothing without a board. */}
+        <SchematicLink amp={amp} />
         {/* The drawing's own equivalence claim, on the same terms as the board's
             below: the fact in view, the boundary on demand. Rendered only where
             the sheet's sch_map.yaml carries the claim that makes the gate binding
