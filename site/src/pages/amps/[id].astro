@@ -1820,6 +1820,8 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     padding:9px 36px 10px 12px;background:rgba(23,19,16,.96);border:1px solid var(--amber-dim);border-radius:8px;
     box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13.5px;line-height:1.45}
   .bl-card.bl-left{right:auto;left:8px}
+  /* Clear the layer toggles' row (PR 8) when it is there under the drawing. */
+  .bl-layers:not([hidden]) ~ .bl-card{bottom:46px}
   .bl-card[hidden],.bl-card [hidden]{display:none}
   .bl-card p{margin:0 0 3px;color:var(--muted)}
   .bl-card .bl-ref{font-family:var(--mono);color:var(--amber);font-size:14px;font-weight:600}
@@ -1853,11 +1855,12 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   .viewer.layout[data-hide-ground] .pz-stage :global(g[data-layer="ground"]),
   .viewer.layout[data-hide-wire] .pz-stage :global(g[data-layer="wire"]){display:none}
   .pz-frame.is-full .bl-layers{padding:8px 10px}
-  .pz-frame.is-full .bl-card{bottom:56px}
+  .pz-frame.is-full .bl-layers:not([hidden]) ~ .bl-card{bottom:56px}
   @media(max-width:599px){
     .bl-layers{gap:5px;padding:8px 6px 0;justify-content:flex-end}
     .bl-layers-k{display:none}
     .bl-layer{min-height:40px;padding:4px 8px;letter-spacing:.07em;gap:5px}
+    .pz-frame.is-full .bl-layers:not([hidden]) ~ .bl-card{bottom:64px}
   }
   /* A phone's drawing box can be as little as 160 px tall, which a card would
      cover, so inline the card sits under the controls instead; in full screen
