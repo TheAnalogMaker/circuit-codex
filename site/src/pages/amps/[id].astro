@@ -654,10 +654,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
                   <td style="color:var(--amber)">{i.ref}{onBoard[n] && (
                     <button type="button" class="bom-loc" hidden
                       aria-label={`Show ${String(i.ref).trim()} on the board`}
-                      title="Show on board"><svg viewBox="0 0 16 16" width="14" height="14"
-                      aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.5" fill="none"
-                      stroke="currentColor" stroke-width="1.6"/><path d="M8 0.5v4M8 11.5v4M0.5 8h4M11.5 8h4"
-                      stroke="currentColor" stroke-width="1.6"/></svg></button>
+                      title="Show on board"></button>
                   )}</td>
                   <td style="font-family:var(--body)">{i.part}</td>
                   {/* House units style joins a value to its rating with a middle
@@ -1835,7 +1832,15 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   .bom-loc{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
     margin:-6px 0 -6px 6px;padding:0;vertical-align:middle;border:1px solid var(--line);border-radius:5px;
     background:none;color:var(--muted);cursor:pointer}
+  /* The crosshair is drawn once here, as a mask over currentColor, rather than
+     as an inline <svg> in each of up to ~110 rows. The button's name is its
+     aria-label; the icon is decoration. */
+  .bom-loc::before{content:"";width:14px;height:14px;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='8' cy='8' r='4.5'/%3E%3Cpath d='M8 .5v4M8 11.5v4M.5 8h4M11.5 8h4'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='8' cy='8' r='4.5'/%3E%3Cpath d='M8 .5v4M8 11.5v4M.5 8h4M11.5 8h4'/%3E%3C/svg%3E") center/contain no-repeat}
   .bom-loc:hover{color:var(--amber);border-color:var(--amber-dim)}
+  .bom-loc:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  @media(forced-colors:active){.bom-loc::before{forced-color-adjust:none;background:ButtonText}}
   .bom-loc[hidden]{display:none}
   /* ---- layer toggles (board-views PR 8) ------------------------------------
      A hidden layer is taken out of the inline drawing. The groups are only
