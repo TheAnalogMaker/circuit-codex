@@ -74,6 +74,10 @@ function readCorpus() {
         hasLayout: !!layoutSvg,
         hasLayoutSheet,
         layoutWidth: vb ? Number(vb[1]) : null,
+        // Its height in the same units. The pan-and-zoom viewer needs both to
+        // size the drawing before the lazy image has loaded, and the SVG itself
+        // can't say: its root sets width="100%" and no height.
+        layoutHeight: vb ? Number(vb[2]) : null,
       };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
@@ -152,6 +156,12 @@ export function displayId(id, nameStyle) {
 // legend alike, since all three live inside the same viewBox. Nothing may clip
 // that box (no `overflow:hidden` ancestor, no `min-width:0` on the drawing) or
 // the legend becomes unreachable rather than merely off-screen.
+//
+// That contract is the no-JavaScript path, and the one printing uses. When the
+// page's pan-and-zoom script runs, it marks the figure `data-pz` and replaces the
+// scroll box with a clipped viewport: the drawing opens fitted whole, zooms up
+// to 2 CSS px per viewBox unit (legibility starts at this floor's 0.62), and
+// every edge, legend included, stays reachable by panning instead of scrolling.
 export const LAYOUT_MIN_SCALE = 0.62;
 
 export function layoutMinWidth(amp) {
@@ -278,9 +288,13 @@ export function boardType(layout) {
   const kind = title.includes('turret') ? 'turret'
     : title.includes('eyelet') ? 'eyelet'
     : 'circuit';
-  // "(derived)" in the title, or a "derived" note on the source, means the board
-  // diagram was reconstructed from the schematic rather than a published layout sheet.
-  const derived = /derived/i.test(title) || /derived/i.test(String(layout?.source?.desc || ''));
+  // "(derived)" in the title means the board diagram was reconstructed from the
+  // schematic rather than a published layout sheet — the documented convention
+  // (docs/layout-schema.md), and the same marker the renderer keys its derived
+  // banner on (Renderer.board_derived). The title marker alone: matching the bare
+  // word anywhere in source.desc also caught the 5G9, whose source says its board
+  // order is "not derived from the schematic".
+  const derived = title.includes('(derived)');
   return { kind, derived };
 }
 

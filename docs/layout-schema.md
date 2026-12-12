@@ -70,7 +70,7 @@ pages, BOMs, the house drawing — is house units style, unchanged.**
 | `board.cols` | int | ✓ | Eyelet columns — the horizontal grid the parts land on |
 | `board.title` | string | — | Heading drawn on the diagram (`"5E3 · eyelet board layout"`) |
 | `caption` | string | ✓ | Provenance line, in public-documentation voice — shown under the diagram on the site and used as the drawing's own credit |
-| `source.desc` / `source.url` | string | ✓ | The published layout drawing this order was read from; also cite it in `meta.yaml` sources. Where no factory layout sheet exists (`jtm45`, `m1959`, `ac15`), cite the **circuit** drawing the arrangement was derived from and say so in the `desc` — the drawing's own attribution line prints it, and `board.title` carries `(derived)` so the site's alt text stays honest |
+| `source.desc` / `source.url` | string | ✓ | The published layout drawing this order was read from; also cite it in `meta.yaml` sources. Where no factory layout sheet exists (`jtm45`, `m1959`, `ac15`), cite the **circuit** drawing the arrangement was derived from and say so in the `desc` — the drawing's own attribution line prints it, and `board.title` carries `(derived)` so the site's alt text stays honest. That title marker is the one test for a derived board: the renderer draws a banner under the title ("Arrangement derived from the schematic — not a factory layout", `Renderer.board_derived` / `derived_banner()`, both styles, with the drawing moved down by the banner's height), and the amp page repeats it (`site/src/components/DerivedBanner.astro`, via `boardType()`). Don't rely on the word "derived" elsewhere: a `source.desc` may say "not derived from the schematic" |
 | `parts` | list | ✓ | Board-mounted parts (below) |
 | `offboard` | list | — | Tubes, pots, jacks, transformers, switches drawn as labelled stubs |
 | `runs` | list | — | **v2 wiring layer** — routed hookup leads (below) |
@@ -383,8 +383,24 @@ the circuit declares, so the single-lead idiom cannot read as single-ended.
 
 Silence is printed to the gate, never counted as coverage — but a *visitor* does
 not read the gate, and a drawing with nothing on it reads as settled. So every
-layout whose heater circuit is not declared prints two markers, in both board
-styles:
+layout whose heater layer is not fully established carries these markers, in
+both board styles:
+
+- the **ink itself** is provisional: every heater conductor is drawn dashed and
+  faded (`stroke-dasharray` plus reduced opacity, butt caps; the casing stays
+  solid), and the legend keys that look as "heater wiring not yet read from the
+  factory drawing (provisional)", or, on a `heaters_unsourced` board, "heater
+  wiring with no factory layout drawing to read it from (provisional)". Dash and
+  opacity, never colour alone. The trigger is `Renderer.heater_provisional`:
+  heater runs present and `heater_fully_declared` false, which is the same
+  verdict `check_heaters.py` writes to `reference/heaters.yaml` as
+  `fully_established`. Not declared, partly declared, `heaters_pending` and
+  `heaters_unsourced` boards are all provisional; a board whose `heaters:` block
+  covers every socket its heater ink lands on keeps the solid ink. The amp page
+  reads `fully_established` from the same file and prints a one-line flag in the
+  board header (`site/src/components/HeaterFlag.astro`), so a phone visitor sees
+  the status without scrolling to the footer. Declaring the circuits and
+  re-exporting flips both, with no list to maintain;
 
 - the **legend key** for the heater ink gains `(leg grouping not established)`
   wherever a centre-tapped socket is drawn on an unestablished grouping — the
@@ -749,6 +765,54 @@ because two single green conductors are that supply's two legs and "single
 lead" alone is the single-ended idiom. The SVGs are served standalone
 (`/layouts/<id>.svg`), so each must say what its colours mean without the
 surrounding page.
+
+### Semantic groups in the SVG (`data-ref`, `data-layer`)
+
+Both styles wrap each drawn object in a `<g>` that names it, so a page script
+can find, highlight or toggle it without parsing geometry:
+
+```svg
+<g data-ref="R12" data-layer="part">…</g>
+<g data-ref="run-37" data-layer="heater">…</g>
+```
+
+| Object | `data-ref` | `data-layer` |
+|---|---|---|
+| Board-mounted part (`parts[]`), with its leads, body and two eyelets | its `ref`, the parts-list key | `part` |
+| Off-board stub (`offboard[]`): tube socket, pot, jack, transformer, lamp | its `id`, the name run endpoints use; plus `data-part` with its parts-list `ref` where it has one | `offboard` |
+| Routed run (`runs[]`) | `run-<i>`, its index in `runs[]` | `heater` if the run is heater-styled (`style: twisted` or `heater`), else `wire` |
+| Ground-bus segment (`bus[]`) | `bus-<j>`, its index in `bus[]` | `ground` |
+| Grid eyelet (the faint full grid) | `eyelet-<row>-<col>` | `board` |
+
+The vocabulary is fixed at these six layers: `board`, `part`, `offboard`,
+`wire`, `heater` and `ground`. `wire` covers signal and supply leads alike.
+Which of the two a plain run carries is a claim about its net, so the renderer
+does not guess it from paint; that split waits for net data (`data-net`, from
+the equivalence gate's `LayoutGraph`).
+
+Three rules a consumer must know:
+
+- **Groups follow paint order; they are not complete objects.** A group wraps
+  the ink where the renderer emits it today and is never moved, because paint
+  order is part of the drawing (the heater layer above the socket discs, labels
+  last). So a part's or socket's labels, its solder joints and its restruck
+  socket rim sit in their own layers, outside its group. In the sheet style a
+  part's on-body value is drawn in the late fixed-text pass, also outside it.
+- **Select with attributes, not `id`.** Both drawings of a board use the same
+  refs. A stub's `data-ref` is its layout `id`, which can differ from its
+  parts-list ref (AA864's `TR1` is `T1`), and one part can be two stubs (the
+  S1484's opto-coupler `OPTO1` is a lamp stub and a cell stub). To find every
+  piece of ink for a parts-list row, select
+  `[data-ref="T1"], [data-part="T1"]`.
+- **`run-<i>` and `bus-<j>` are positional.** They count from 0 in the order
+  `layout.yaml` lists the runs, so inserting or deleting a run renumbers every
+  run after it. Never store one as a durable identifier outside a single
+  rendered SVG; 3D PR #31 broke on exactly this. A stable run identity needs
+  its own field.
+
+A `<g>` with no presentation attributes changes nothing a renderer paints. The
+change that added these groups was checked by rasterising all 82 drawings
+before and after with `rsvg-convert`; every image was identical.
 
 ### Self-review (mandatory)
 

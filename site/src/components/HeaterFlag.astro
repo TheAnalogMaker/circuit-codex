@@ -1,0 +1,33 @@
+---
+// A short flag in the board drawing's header when its heater wiring is drawn
+// provisional (dashed and faded). The status comes from reference/heaters.yaml,
+// the file pipeline/check_heaters.py writes from the same verdict the renderer
+// uses to choose the provisional ink (Renderer.heater_fully_declared), so this
+// flag and the drawing cannot disagree. When a layout's heater circuits are
+// declared and proved, its entry turns `fully_established: true` and the flag
+// goes away with no edit here. The two wordings follow the two gaps the
+// drawing's own legend names: a factory drawing nobody has read the heater
+// wiring off yet, and a board with no factory layout drawing to read. It names
+// the DASHED ink, because on a partly declared board (AB763, 6G3, 6G4, AB763
+// Super, AC30) a proved 5 V circuit is drawn solid and is not provisional.
+import { loadVerificationReports } from '../lib/verification.js';
+const { amp } = Astro.props;
+const heater = loadVerificationReports().heaters?.amps?.[amp.id];
+const provisional = Boolean(heater) && String(heater.fully_established) !== 'true';
+const unsourced = provisional && Boolean(heater.no_factory_layout_sheet);
+---
+{provisional && (
+  <p class="heater-flag">
+    <strong>The dashed heater wiring is provisional.</strong>
+    {unsourced
+      ? ' There is no factory layout drawing to read it from.'
+      : ' It has not yet been read from the factory drawing.'}
+    {' '}<a href="#verification">See the heater wiring check</a>.
+  </p>
+)}
+<style>
+  .heater-flag{margin:0;padding:7px 16px;border-bottom:1px solid var(--line-soft);
+    font-size:13px;line-height:1.45;color:var(--muted);border-left:3px dashed var(--amber)}
+  .heater-flag strong{color:var(--amber);font-weight:600}
+  @media print{.heater-flag{color:inherit;border-left-style:solid}.heater-flag strong{color:inherit}}
+</style>
