@@ -1215,58 +1215,71 @@ amps:
       those legs legibly is what clears these sockets. The 5 V rectifier circuit is declared from the
       circuit drawing, which draws that winding.
   ab763-twin:
-    centre_tapped_sockets:
-      V1:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V2:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V3:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12at7
-      V4:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V5:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V6:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12at7
-    declared: false
-    findings:
-    - detail: pins [4, 5] are one leg at 6.3 V and opposite legs at 12.6 V
-      kind: unclassified
-      pins:
-      - 4
-      - 5
-      socket: V1
-    fully_established: false
+    centre_tapped_sockets: {}
+    circuits:
+    - grounded_leg: none
+      id: h63
+      sockets:
+        V1:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V10:
+          feed:
+          - 7
+          return:
+          - 2
+        V2:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V3:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V4:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V5:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V6:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V7:
+          feed:
+          - 7
+          return:
+          - 2
+        V8:
+          feed:
+          - 7
+          return:
+          - 2
+        V9:
+          feed:
+          - 7
+          return:
+          - 2
+      volts: 6.3
+    declared: true
+    findings: []
+    fully_established: true
   ac15:
     centre_tapped_sockets:
       V2:
@@ -1666,13 +1679,13 @@ amps:
     findings: []
     fully_established: true
 summary:
-  declared_and_checked: 23
-  doubtful_sockets: 81
+  declared_and_checked: 24
+  doubtful_sockets: 75
   doubtful_sockets_no_factory_sheet: 27
-  doubtful_sockets_pending_a_read: 54
-  fully_established: 18
+  doubtful_sockets_pending_a_read: 48
+  fully_established: 19
   layouts: 41
   layouts_with_no_factory_layout_sheet: 10
-  links_needing_a_source_read: 19
+  links_needing_a_source_read: 18
   links_that_short_the_supply: 0
-  not_established: 18
+  not_established: 17
