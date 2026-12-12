@@ -1,0 +1,24 @@
+---
+// The page's half of the derived-board banner. A derived board has no factory
+// board-layout drawing behind its arrangement; it is laid out from the
+// circuit's schematic, and the drawing carries the same banner under its title
+// (Renderer.derived_banner in pipeline/render_layouts.py). Both key on one
+// fact, the "(derived)" marker in layout.yaml's board.title, read here through
+// boardType() so the page, the drawing and the image's alt text agree.
+import { boardType } from '../lib/corpus.js';
+const { amp } = Astro.props;
+const derived = Boolean(amp.layout) && (amp.layoutBoard || boardType(amp.layout)).derived;
+---
+{derived && (
+  <p class="derived-banner">
+    <strong>Derived board.</strong> This arrangement is laid out from the schematic.
+    It is not a factory layout drawing and does not record how the factory built
+    the amplifier.
+  </p>
+)}
+<style>
+  .derived-banner{margin:0;padding:7px 16px;border-bottom:1px solid var(--line-soft);
+    font-size:13px;line-height:1.45;color:var(--muted);border-left:3px solid var(--amber)}
+  .derived-banner strong{color:var(--amber);font-weight:600}
+  @media print{.derived-banner{color:inherit}.derived-banner strong{color:inherit}}
+</style>
