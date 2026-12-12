@@ -81,6 +81,21 @@ function leadSentence(s, max = 96) {
 // What this parts list may claim about its designators, read from the amp's own
 // BOM and the presence of a redrawn schematic — see designatorScheme().
 const refs = designatorScheme(amp);
+// Each designated parts-list row is an anchor, `#part-<ref>` (#part-R12), so the
+// board, the schematic and outside links can point at one part. The ref is made
+// URL-safe (anything outside letters, digits, `_` and `-` becomes `-`) and kept
+// unique on the page; a part listed without a designator gets no anchor.
+const partAnchors = (() => {
+  const seen = new Map();
+  return (amp.bom?.items || []).map((i) => {
+    const ref = String(i.ref ?? '').trim();
+    if (!ref || ref === '—') return null;
+    const base = `part-${ref.replace(/[^A-Za-z0-9_-]/g, '-')}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return n === 1 ? base : `${base}-${n}`;
+  });
+})();
 // Small counts read as words in prose; a sentence never opens with a numeral.
 const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
   'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -540,8 +555,8 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
           <div class="tbl bom-wrap"><table class="bom">
             <thead><tr><th>Ref</th><th>Part</th><th class="val">Value / rating</th><th>Role</th></tr></thead>
             <tbody>
-              {amp.bom.items.map((i) => (
-                <tr>
+              {amp.bom.items.map((i, n) => (
+                <tr id={partAnchors[n] ?? undefined}>
                   <td style="color:var(--amber)">{i.ref}</td>
                   <td style="font-family:var(--body)">{i.part}</td>
                   {/* House units style joins a value to its rating with a middle
@@ -708,18 +723,43 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   // On a phone the parts list opens at its first 12 rows with a button for the
   // rest (CSS hides the others only while data-collapsed is set, so without this
   // script every row shows).
+  // A link to one part (#part-R40) must land on its row even when that row is
+  // one the collapsed list hides, so the list opens first and the row is then
+  // scrolled to: the browser's own jump found nothing to scroll to while the
+  // row had no box.
   (function () {
     var btn = document.querySelector('.bom-more');
     var wrap = document.querySelector('.bom-wrap');
     if (!btn || !wrap) return;
-    wrap.setAttribute('data-collapsed', '');
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
+    function expand() {
       wrap.removeAttribute('data-collapsed');
       btn.hidden = true;
+    }
+    function partTarget() {
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { /* malformed: use as typed */ }
+      if (id.indexOf('part-') !== 0) return null;
+      var row = document.getElementById(id);
+      return row && wrap.contains(row) ? row : null;
+    }
+    function reveal() {
+      var row = partTarget();
+      if (!row) return;
+      if (wrap.hasAttribute('data-collapsed')) {
+        expand();
+        row.scrollIntoView({ block: 'start' });
+      }
+    }
+    if (!partTarget()) {
+      wrap.setAttribute('data-collapsed', '');
+      btn.hidden = false;
+    }
+    btn.addEventListener('click', function () {
+      expand();
       var first = wrap.querySelector('tbody tr:nth-child(13) td');
       if (first) { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
     });
+    window.addEventListener('hashchange', reveal);
   })();
 </script>
 </Base>
@@ -899,6 +939,12 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      room for the common case and each quantity stays whole, so a narrow window
      can break the line at the separator but never inside "½ W". */
   .bom .val{min-width:14ch}
+  /* A row reached by its anchor (#part-R12) is marked by a bar down its left
+     edge and a tint, so the mark does not rest on colour alone. The scroll
+     margin keeps the row clear of the sticky site header. */
+  .bom tbody tr{scroll-margin-top:84px}
+  .bom tbody tr:target td{background:rgba(232,155,63,.12)}
+  .bom tbody tr:target td:first-child{box-shadow:inset 4px 0 0 var(--amber);font-weight:700}
   .bom .val .tok{white-space:nowrap}
   .bom .val .sep{color:var(--faint)}
   .viewer-fallback{padding:22px 18px;color:var(--muted);font-size:14.5px;margin:0}
