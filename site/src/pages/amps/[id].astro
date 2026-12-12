@@ -6,6 +6,7 @@ import DerivedBanner from '../../components/DerivedBanner.astro';
 import SchematicLink from '../../components/SchematicLink.astro';
 import { loadVerificationReports, reviewPending, REVIEW_PENDING_NOTE, DRAFT_NOTE, verificationRows } from '../../lib/verification.js';
 import { ampCorrections, archiveRevision } from '../../lib/revisions.js';
+import { jsonForScript } from '../../lib/json-script.js';
 import { loadCorpus, displayId, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, outputStageLabel, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
 
 export async function getStaticPaths() {
@@ -67,6 +68,34 @@ const revision = archiveRevision();
 // units style used elsewhere on the page (−40 V, not -40 V).
 const volts = (n) => `${String(Number(n).toFixed(1)).replace('-', '−')} V`;
 const chartVolts = (n) => `${String(n).replace('-', '−')} V`;
+// Net highlight (board-views PR 9). What the page may say about each drawn net,
+// from the drawing's net sidecar (amps/<id>/layout-nets.json) joined to this
+// page's own operating-point rows, formatted by the same two helpers the table
+// uses. A net gets figures only where a gate proves it on the DC model and it is
+// the only drawn net on its node: a chart value was read at one point, and
+// several drawn nets on one node don't say which (docs/layout-schema.md). The
+// chart and simulated figures stay two separate strings, never merged.
+const opByNode = new Map(opRows.map((r) => [r.node, r]));
+const netData = amp.layoutNets ? {
+  derived: !!(amp.layoutBoard && amp.layoutBoard.derived),
+  chartless: allChartNull,
+  heatersEstablished: !!amp.layoutNets.heaters_established,
+  nets: Object.fromEntries(Object.entries(amp.layoutNets.nets).map(([id, n]) => {
+    const r = n.proof === 'dc' && n.drawn_nets_for_node === 1 ? opByNode.get(n.node) : null;
+    return [id, {
+      node: n.node,
+      proof: n.proof,
+      why: n.why,
+      shared: n.drawn_nets_for_node,
+      heater: n.heater,
+      omits: n.omits_heater_wiring,
+      inTable: opByNode.has(n.node),
+      chart: r && r.chart !== null && !allChartNull ? chartVolts(r.chart) : null,
+      sim: r && r.sim !== null ? volts(r.sim) : null,
+      disputed: !!(r && r.disputed),
+    }];
+  })),
+} : null;
 // A long dispute note is arithmetic, not a table cell: the row shows its first
 // sentence and opens the rest on demand, so one disputed node cannot triple the
 // height of every row around it.
@@ -410,8 +439,9 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             <p class="sr-only pz-help" id={`pz-help-${amp.id}`} hidden>Use plus and minus
               to zoom, the arrow keys to move around the drawing, and zero to fit the whole
               drawing. Press Enter to pick out a part; then the arrow keys or Tab move from
-              part to part, Enter opens or closes its details, and Escape goes back to
-              moving the drawing.</p>
+              part to part, Enter opens or closes its details, N steps through the part's
+              terminals and lights each one's connection, and Escape goes back to moving
+              the drawing.</p>
             <p class="sr-only pz-status" aria-live="polite"></p>
             {/* Part lookup (board-views PR 7). The script below fills this card
                 from the parts-list row of the part under the pointer or the
@@ -423,6 +453,31 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               <p class="bl-role"></p>
               <a class="bl-go" href="#parts">Show in parts list</a>
             </div>
+            {/* Net highlight (board-views PR 9). The script below fills this card
+                for the net under a tapped lead, eyelet or terminal. The figures
+                are this page's operating-point rows, in the table's own words;
+                only nets a gate proves are lit (docs/layout-schema.md). */}
+            {netData && (
+              <div class="bl-card bl-ncard" role="group" aria-label="Connection details" hidden>
+                <button type="button" class="bl-x" aria-label="Close connection details">×</button>
+                <p class="bl-ref bl-nname"></p>
+                <p class="bl-nproof"></p>
+                <div class="bl-figs" hidden>
+                  <p class="bl-fig" data-fig="chart"><span class="bl-figk">Chart</span>
+                    <span class="bl-figv"></span><span class="flag" hidden>chart disputed</span></p>
+                  <p class="bl-fig" data-fig="sim"><span class="bl-figk">Simulated</span>
+                    <span class="bl-figv"></span></p>
+                </div>
+                <p class="bl-nnote" hidden></p>
+                <p class="bl-cite" hidden>{allChartNull
+                  ? 'Simulated from the redrawn netlist, not read from or checked against any chart.'
+                  : "Chart values read from the published drawing — or, where the drawing carries no voltage chart, from the cited published measurements (never reproduced). Simulated figures are the netlist's DC solution, not measurements from a chassis."}
+                  {' '}<a href="#op-point">Operating point</a></p>
+              </div>
+            )}
+            {netData && (
+              <script type="application/json" class="bl-nets" set:html={jsonForScript(netData)}></script>
+            )}
             <p class="sr-only bl-status" aria-live="polite"></p>
           </div>
           <p class="layout-scroll-note">
@@ -440,7 +495,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             <span data-fit="pz" hidden>Pinch or use + and − to zoom, and drag to move
               around. Use Full screen for a closer look. With a mouse, click the drawing
               first, then zoom with the scroll wheel. Tap or click a part to see its value
-              and role. You can also
+              and role, or a lead or eyelet to light its connection. You can also
               <a href={amp.hasLayoutSheet ? `/layouts/${amp.id}-sheet.svg` : `/layouts/${amp.id}.svg`}
                  target="_blank" rel="noopener"
                  data-full-current={`/layouts/${amp.id}.svg`}
@@ -1164,8 +1219,11 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
         svg = el; svgStyle = style;
         box.setAttribute('data-inline', '');
         index();
+        termPts = null; runPts = null; netOv = null;
         if (sel && !byKey[sel]) clear();
-        else if (sel) mark(sel, pinned);
+        else if (sel) mark(sel, pinned && !netSel);
+        // Net ids are the same in both styles, so a lit net survives the switch.
+        if (netSel) { lightNet(netSel); fillNet(netFrom); }
         return true;
       }).catch(function () {
         failed[style] = true;
@@ -1310,6 +1368,8 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       opts = opts || {};
       var it = byKey[key];
       if (!it) return;
+      clearNet();
+      if (sel !== key) termCursor = -1;
       sel = key; pinned = true; hover = null;
       if (opts.view) reveal(it, opts.zoom);
       if (opts.card !== false) showCard(it); else if (!card.hidden) showCard(it);
@@ -1327,8 +1387,279 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       if (opts.say !== false) say(it);
     }
     function clear() {
-      sel = null; pinned = false; hover = null;
+      sel = null; pinned = false; hover = null; termCursor = -1;
+      clearNet();
       mark(null); hideCard();
+    }
+
+    // ---- net highlight (board-views PR 9) ----------------------------------
+    // A tap on a lead, an eyelet or a part's terminal lights every run and
+    // eyelet on that drawn net and dims the rest; N does the same from a
+    // picked part's terminals. The drawing's data-net / data-terms say which
+    // net is where, and the page's JSON says what each net is: only a net a
+    // gate proves is lit, and an unproved one says so instead of lighting
+    // (docs/layout-schema.md, "Net ids and the net highlight"). The light is a
+    // dark halo under a heavy dashed line, with the rest dimmed, so it does
+    // not rely on colour.
+    var ncard = box.querySelector('.bl-ncard');
+    var NETS = null;
+    try {
+      var nj = box.querySelector('script.bl-nets');
+      NETS = nj && ncard ? JSON.parse(nj.textContent) : null;
+    } catch (e) { NETS = null; }
+    var netSel = null, netFrom = null, netOv = null, termCursor = -1;
+    var termPts = null, runPts = null;     // per inline drawing, built on first use
+    var nName = ncard && ncard.querySelector('.bl-nname'),
+        nProof = ncard && ncard.querySelector('.bl-nproof'),
+        nFigs = ncard && ncard.querySelector('.bl-figs'),
+        nNote = ncard && ncard.querySelector('.bl-nnote'),
+        nCite = ncard && ncard.querySelector('.bl-cite');
+
+    function netOpen() { return !!(ncard && !ncard.hidden); }
+    function layerHidden(g) {
+      var l = g.getAttribute('data-layer');
+      return !!l && box.hasAttribute('data-hide-' + l);
+    }
+    function netIndex() {
+      if (termPts || !svg) return;
+      termPts = []; runPts = [];
+      var gs = svg.querySelectorAll('g[data-terms]');
+      for (var i = 0; i < gs.length; i++) {
+        var g = gs[i], owner = g.getAttribute('data-ref');
+        var key = g.getAttribute('data-layer') === 'part' ? owner
+          : (g.getAttribute('data-part') || '@' + owner);
+        var list = g.getAttribute('data-terms').split(';');
+        for (var j = 0; j < list.length; j++) {
+          var f = list[j].split(' ');
+          if (f.length !== 4) continue;
+          termPts.push({ term: f[0], x: +f[1], y: +f[2], net: f[3], owner: owner, key: key });
+        }
+      }
+      var es = svg.querySelectorAll('g[data-layer="board"][data-net]');
+      for (var e = 0; e < es.length; e++) {
+        var c = es[e].querySelector('circle');
+        if (c) termPts.push({ term: null, x: +c.getAttribute('cx'), y: +c.getAttribute('cy'),
+                              net: es[e].getAttribute('data-net'), owner: null, key: null });
+      }
+      // Runs are long and cross each other's boxes, so they are hit by
+      // distance to points sampled along each run's first path.
+      var rs = svg.querySelectorAll('g[data-layer="wire"],g[data-layer="heater"],g[data-layer="ground"]');
+      for (var r = 0; r < rs.length; r++) {
+        var p = rs[r].querySelector('path,line,polyline'), len = 0;
+        if (!p) continue;
+        try { len = p.getTotalLength(); } catch (x) { continue; }
+        var n = Math.max(1, Math.ceil(len / 4));
+        for (var q = 0; q <= n; q++) {
+          var pt = p.getPointAtLength(len * q / n);
+          runPts.push({ x: pt.x, y: pt.y, g: rs[r] });
+        }
+      }
+    }
+    function termsOf(key) {
+      netIndex();
+      return (termPts || []).filter(function (t) { return t.key === key && t.term; });
+    }
+    // A terminal or eyelet first, then a run. The reach is capped in drawing
+    // units, so a fitted wide board does not turn every tap into a wire.
+    function netHit(cx, cy, tolPx) {
+      if (!svg || !NETS) return null;
+      netIndex();
+      var r = stage.getBoundingClientRect(), s = pz.scale();
+      var ux = (cx - r.left) / s, uy = (cy - r.top) / s;
+      var best = null, bestD = Math.min(tolPx / s, 12);
+      for (var i = 0; i < termPts.length; i++) {
+        var t = termPts[i], d = Math.hypot(t.x - ux, t.y - uy);
+        if (d < bestD || (d === bestD && !best)) { bestD = d; best = t; }
+      }
+      if (best) return { net: best.net, term: best.term ? best : null };
+      var g = null; bestD = Math.min(tolPx / s, 8);
+      for (var j = 0; j < runPts.length; j++) {
+        var p = runPts[j];
+        if (layerHidden(p.g)) continue;
+        var e = Math.hypot(p.x - ux, p.y - uy);
+        if (e <= bestD) { bestD = e; g = p.g; }
+      }
+      return g ? { net: g.getAttribute('data-net'), run: g } : null;
+    }
+
+    function cssq(v) { return String(v).replace(/["\\]/g, '\\$&'); }
+    function lightNet(id) {
+      if (!svg) return;
+      if (netOv) { netOv.remove(); netOv = null; }
+      var on = svg.querySelectorAll('.bl-non');
+      for (var i = 0; i < on.length; i++) on[i].classList.remove('bl-non');
+      svg.removeAttribute('data-bl-net');
+      if (!id) return;
+      netIndex();
+      var gs = svg.querySelectorAll('g[data-net="' + cssq(id) + '"]');
+      var halo = document.createElementNS(NS, 'g'), line = document.createElementNS(NS, 'g');
+      halo.setAttribute('class', 'bl-nh'); line.setAttribute('class', 'bl-nm');
+      var rr = Math.max(4.5, 7 / pz.scale());
+      function ring(x, y, layer) {
+        [halo, line].forEach(function (into) {
+          var c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', rr);
+          var w = document.createElementNS(NS, 'g');
+          w.setAttribute('class', 'bl-nl');
+          if (layer) w.setAttribute('data-layer', layer);
+          w.appendChild(c); into.appendChild(w);
+        });
+      }
+      for (var j = 0; j < gs.length; j++) {
+        var g = gs[j], layer = g.getAttribute('data-layer');
+        g.classList.add('bl-non');
+        if (layer === 'board') {
+          var c = g.querySelector('circle');
+          if (c) ring(c.getAttribute('cx'), c.getAttribute('cy'), null);
+          continue;
+        }
+        // The clones keep the run's layer, so a hidden layer hides its light too.
+        [halo, line].forEach(function (into) {
+          var w = document.createElementNS(NS, 'g');
+          w.setAttribute('class', 'bl-nl');
+          w.setAttribute('data-layer', layer);
+          var ps = g.querySelectorAll('path,line,polyline');
+          for (var k = 0; k < ps.length; k++) {
+            var cl = ps[k].cloneNode(false);
+            cl.removeAttribute('stroke'); cl.removeAttribute('stroke-width');
+            cl.removeAttribute('fill'); cl.removeAttribute('stroke-dasharray');
+            cl.removeAttribute('opacity'); cl.removeAttribute('stroke-opacity');
+            w.appendChild(cl);
+          }
+          into.appendChild(w);
+        });
+      }
+      for (var t = 0; t < termPts.length; t++)
+        if (termPts[t].net === id && termPts[t].term) ring(termPts[t].x, termPts[t].y, null);
+      netOv = document.createElementNS(NS, 'g');
+      netOv.setAttribute('class', 'bl-nov');
+      netOv.appendChild(halo); netOv.appendChild(line);
+      svg.appendChild(netOv);
+      svg.setAttribute('data-bl-net', '');
+    }
+
+    function termName(t) {
+      if (!t || !t.term) return '';
+      var m = /^(pin|lug)(\d+)$/.exec(t.term);
+      var what = m ? m[1] + ' ' + m[2]
+        : (t.term === 'a' || t.term === 'b') ? 'end ' + t.term
+        : t.term === 'body' ? 'body' : t.term + ' lead';
+      return t.owner + ' ' + what;
+    }
+    var WHY = {
+      'unclaimed': "This board's wiring isn't machine-checked, so none of its connections is lit.",
+      'outside-dc': 'It is outside the DC equivalence check: the control networks, the supply front end and the heater and AC wiring are drawn from the cited sources but not checked.',
+      'declared-only': 'The DC model reaches its node only through a link declared in the board\'s net map, not through a checked terminal.',
+      'heater-pairs': 'Heater wiring drawn as twisted pairs is not traced wire by wire.',
+      'gate-failing': "The DC equivalence check doesn't pass on this board.",
+    };
+    // What the card and the announcement say about a hit, from the page's own
+    // figures. Never a figure the page's operating-point table doesn't print.
+    function netWords(h) {
+      var id = h && h.net, n = id ? NETS.nets[id] : null, notes = [];
+      var w = { via: termName(h && h.term), name: 'Connection not proved by the checks',
+                proof: '', chart: null, sim: null, disputed: false, lit: false, notes: notes };
+      if (!n) {
+        var heaterRun = h && h.run && h.run.getAttribute('data-layer') === 'heater';
+        w.proof = heaterRun
+          ? (NETS.heatersEstablished
+            ? 'A twisted heater pair is two wires drawn as one, so it is not traced wire by wire.'
+            : "This board's heater wiring isn't established yet, so it is not traced.")
+          : WHY['outside-dc'];
+      } else if (n.proof === 'dc') {
+        w.lit = true;
+        w.name = id === '0' ? 'Ground' : 'Node ' + n.node;
+        w.proof = 'Proved by the DC equivalence check.';
+        w.chart = n.chart; w.sim = n.sim; w.disputed = n.disputed;
+        if (n.shared > 1)
+          notes.push('The netlist treats this and ' + (n.shared - 1) + ' other drawn net'
+            + (n.shared > 2 ? 's' : '') + ' as one node'
+            + (n.inTable ? ", so the table's figures for it aren't shown here." : '.'));
+        if (n.omits) notes.push("Heater wiring joined to it isn't lit, because it isn't established.");
+      } else if (n.proof === 'heater') {
+        w.lit = true;
+        w.name = 'Heater wiring';
+        w.proof = 'The declared heater circuits pass their separate wiring check. It is outside the DC equivalence check, so no voltage is shown.';
+      } else {
+        w.proof = WHY[n.why] || WHY['outside-dc'];
+      }
+      if (w.lit && svg) {
+        var gs = svg.querySelectorAll('g[data-net="' + cssq(id) + '"]');
+        for (var i = 0; i < gs.length; i++)
+          if (layerHidden(gs[i])) { notes.push('Some of it is on a layer that is hidden.'); break; }
+      }
+      if (NETS.derived && w.lit) notes.push('Derived board: laid out from the schematic, not from a factory layout drawing.');
+      return w;
+    }
+    function fillNet(h) {
+      if (!ncard) return;
+      var w = netWords(h);
+      nName.textContent = w.name;
+      nProof.textContent = (w.via ? w.via + '. ' : '') + w.proof;
+      var figs = !!(w.chart || w.sim);
+      nFigs.hidden = !figs;
+      var fc = nFigs.querySelector('[data-fig="chart"]'), fs = nFigs.querySelector('[data-fig="sim"]');
+      fc.hidden = !w.chart; fs.hidden = !w.sim;
+      fc.querySelector('.bl-figv').textContent = w.chart || '';
+      fc.querySelector('.flag').hidden = !w.disputed;
+      fs.querySelector('.bl-figv').textContent = w.sim || '';
+      nNote.textContent = w.notes.join(' ');
+      nNote.hidden = !w.notes.length;
+      nCite.hidden = !figs;
+      return w;
+    }
+    function sayNet(w) {
+      if (!live) return;
+      var figs = [w.chart && 'chart ' + w.chart + (w.disputed ? ' (chart disputed)' : ''),
+                  w.sim && 'simulated ' + w.sim].filter(Boolean).join(', ');
+      if (figs) figs = figs.charAt(0).toUpperCase() + figs.slice(1);
+      live.textContent = [w.via, w.name, w.lit ? (figs || '') : w.proof].filter(Boolean).join('. ')
+        + (w.lit ? '. Lit on the drawing.' : '');
+    }
+    function selectNet(h, opts) {
+      if (!ncard) return;
+      opts = opts || {};
+      if (opts.keepPart && sel) mark(sel, false);   // keep its ring, drop its dimming
+      else { sel = null; pinned = false; hover = null; termCursor = -1; mark(null); }
+      hideCard();
+      var n = h.net ? NETS.nets[h.net] : null, lit = !!(n && n.proof);
+      netSel = lit ? h.net : null; netFrom = h;
+      lightNet(netSel);
+      var w = fillNet(h);
+      ncard.hidden = false;
+      // Dock away from where the reader tapped.
+      var f = frame.getBoundingClientRect();
+      ncard.classList.toggle('bl-left', !!(opts.at && opts.at.x > f.left + f.width * 0.55));
+      sayNet(w);
+    }
+    function clearNet() {
+      netSel = null; netFrom = null;
+      lightNet(null);
+      if (ncard) ncard.hidden = true;
+    }
+    if (ncard) {
+      ncard.querySelector('.bl-x').addEventListener('click', function () {
+        var back = ncard.contains(document.activeElement);
+        clearNet();
+        if (sel) mark(sel, true);
+        if (back) can.focus({ preventScroll: true });
+      });
+      ncard.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Escape') return;
+        ev.preventDefault(); ev.stopPropagation();
+        clearNet();
+        if (sel) mark(sel, true);
+        can.focus({ preventScroll: true });
+      });
+      // The table link leaves full screen first, as the part card's link does.
+      var opl = ncard.querySelector('a[href="#op-point"]');
+      if (opl) opl.addEventListener('click', function (ev) {
+        if (!box.hasAttribute('data-pz-full')) return;
+        ev.preventDefault();
+        var full = box.querySelector('[data-pz-act="full"]');
+        if (full) full.click();
+        setTimeout(function () { location.hash = '#op-point'; }, 0);
+      });
     }
 
     // ---- first interaction: inline on pointerdown or focus, never before
@@ -1346,7 +1677,10 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       // hit test waits for it.
       ensure().then(function (ok) {
         if (!ok) return;
-        var it = hit(d.x, d.y, ev.pointerType === 'mouse' ? 6 : 14);
+        var tol = ev.pointerType === 'mouse' ? 6 : 14;
+        var nh = netHit(d.x, d.y, tol);
+        if (nh) { selectNet(nh, { at: d }); return; }
+        var it = hit(d.x, d.y, tol);
         if (it) select(it.key);
         else clear();
       });
@@ -1355,7 +1689,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
 
     // ---- hover (a mouse only): a preview that a click pins
     can.addEventListener('pointermove', function (ev) {
-      if (ev.pointerType !== 'mouse' || ev.buttons || pinned || !svg) return;
+      if (ev.pointerType !== 'mouse' || ev.buttons || pinned || netOpen() || !svg) return;
       var it = hit(ev.clientX, ev.clientY, 4);
       if ((it && it.key) === hover) return;
       clearTimeout(hideTimer);
@@ -1431,6 +1765,15 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     can.addEventListener('keydown', function (ev) {
       if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
       var k = ev.key, it = null;
+      // A lit connection closes first on Escape, back to the part it came
+      // from if there was one.
+      if (k === 'Escape' && netOpen()) {
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        clearNet();
+        if (sel) { mark(sel, true); if (live) live.textContent = 'Back to ' + describe(byKey[sel]).ref + '.'; }
+        else if (live) live.textContent = 'Moving the drawing.';
+        return;
+      }
       if (!sel) {
         if (k !== 'Enter') return;
         ev.preventDefault(); ev.stopImmediatePropagation();
@@ -1454,6 +1797,16 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       } else if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') {
         it = toward(k);
         if (it) select(it.key, { view: true, card: false });
+      } else if ((k === 'n' || k === 'N') && NETS) {
+        // Step through the picked part's terminals, lighting each one's
+        // connection; Shift+N steps back.
+        var ts = termsOf(sel);
+        if (!ts.length) {
+          if (live) live.textContent = describe(byKey[sel]).ref + ' has no wired terminal on this drawing.';
+        } else {
+          termCursor = (termCursor + (ev.shiftKey ? ts.length - 1 : 1)) % ts.length;
+          selectNet({ net: ts[termCursor].net, term: ts[termCursor] }, { keepPart: true });
+        }
       } else return;
       ev.preventDefault(); ev.stopImmediatePropagation();
     }, true);
@@ -1492,7 +1845,11 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
         b.setAttribute('aria-pressed', show ? 'true' : 'false');
         box.toggleAttribute('data-hide-' + k, !show);
         ensure().then(function (ok) {
-          if (ok) { if (live) live.textContent = name + (show ? ' shown.' : ' hidden.'); return; }
+          if (ok) {
+            if (netOpen()) fillNet(netFrom);
+            if (live) live.textContent = name + (show ? ' shown.' : ' hidden.');
+            return;
+          }
           b.setAttribute('aria-pressed', 'true');
           box.removeAttribute('data-hide-' + k);
           if (live) live.textContent = 'The drawing could not load, so its layers cannot be hidden.';
@@ -1816,6 +2173,22 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   .pz-stage :global(.bl-halo){fill:none;stroke:#120f0c;stroke-opacity:.85;stroke-width:9px;vector-effect:non-scaling-stroke}
   .pz-stage :global(.bl-mark){fill:none;stroke:#e89b3f;stroke-width:4px;vector-effect:non-scaling-stroke}
   .pz-stage :global(svg[data-bl-sel] g[data-layer]:not([data-layer="board"]):not(.bl-on)){opacity:.4}
+  /* Net highlight (board-views PR 9): the lit net is copied into an overlay as
+     a dark halo under a heavy dashed amber line, with rings on its eyelets and
+     terminals, and everything else is dimmed. Dash, weight and dimming carry it
+     without colour. The copies keep their run's data-layer, so a hidden layer
+     hides its light as well. */
+  .pz-stage :global(.bl-nov){pointer-events:none}
+  .pz-stage :global(svg[data-bl-net] g[data-layer]:not(.bl-non):not(.bl-on):not(.bl-nl)){opacity:.3}
+  .pz-stage :global(.bl-nh :is(path,line,polyline,circle)){fill:none;stroke:#120f0c;stroke-opacity:.85;
+    stroke-width:9px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .pz-stage :global(.bl-nm :is(path,line,polyline,circle)){fill:none;stroke:#e89b3f;stroke-width:4px;
+    stroke-dasharray:9 5;stroke-linecap:butt;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .pz-stage :global(.bl-nm circle){stroke-dasharray:none}
+  @media(forced-colors:active){
+    .pz-stage :global(.bl-nm :is(path,line,polyline,circle)){stroke:Highlight}
+    .pz-stage :global(.bl-nh :is(path,line,polyline,circle)){stroke:Canvas}
+  }
   .bl-card{position:absolute;right:8px;bottom:8px;z-index:3;width:max-content;max-width:min(320px,calc(100% - 16px));
     padding:9px 36px 10px 12px;background:rgba(23,19,16,.96);border:1px solid var(--amber-dim);border-radius:8px;
     box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13.5px;line-height:1.45}
@@ -1832,6 +2205,21 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   .bl-x{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border:1px solid transparent;
     border-radius:5px;background:none;color:var(--muted);font-size:19px;line-height:1;cursor:pointer}
   .bl-x:hover{color:var(--amber);border-color:var(--amber-dim)}
+  /* The connection card: the net's name, what proves it, then the chart and
+     simulated figures side by side, each under its own label as the
+     operating-point table heads them, never merged into one number. */
+  .bl-ncard{max-width:min(360px,calc(100% - 16px))}
+  .bl-ncard .bl-nproof{color:var(--ink)}
+  .bl-figs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 4px}
+  .bl-figs[hidden]{display:none}
+  .bl-fig{display:flex;flex-direction:column;margin:0}
+  .bl-card .bl-fig{margin:0}
+  .bl-figk{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;color:var(--faint)}
+  .bl-figv{font-family:var(--mono);font-size:15px;color:var(--ink)}
+  .bl-fig .flag{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:10px;color:var(--amber)}
+  .bl-card .bl-nnote{font-size:12.5px}
+  .bl-card .bl-cite{font-size:11.5px;color:var(--faint);margin-top:5px}
+  .bl-cite a{text-decoration:underline;text-underline-offset:2px}
   .bom-loc{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
     margin:-6px 0 -6px 6px;padding:0;vertical-align:middle;border:1px solid var(--line);border-radius:5px;
     background:none;color:var(--muted);cursor:pointer}
@@ -1973,6 +2361,8 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     .pz-stage :global(svg.bl-svg){height:auto}
     .pz-stage :global(.bl-ring){display:none}
     .pz-stage :global(svg[data-bl-sel] g[data-layer]){opacity:1}
+    .pz-stage :global(svg[data-bl-net] g[data-layer]){opacity:1}
+    .pz-stage :global(.bl-nov){display:none}
     /* Paper gets the whole drawing at the column's width, however it was
        zoomed on screen. The script sizes and moves the stage inline. */
     .viewer.layout[data-pz] .layout-canvas{aspect-ratio:auto;min-height:0;max-height:none;overflow:visible}

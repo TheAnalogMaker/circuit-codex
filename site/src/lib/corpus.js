@@ -16,6 +16,11 @@ function readIfExists(p) {
   return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
 }
 
+function readJsonIfExists(p) {
+  const raw = readIfExists(p);
+  return raw ? JSON.parse(raw) : null;
+}
+
 // Build-time memo for the whole-corpus loaders. Every amp page, and most helpers
 // below, ask for the corpus again; uncached, a build re-read and re-parsed every
 // amp's YAML and markdown 184 times, about 10 s of an 11 s build. Callers treat
@@ -40,7 +45,8 @@ export function loadCorpus() {
 
 function boardPartRefs(svg) {
   const refs = new Set();
-  const re = /<g data-ref="([^"]*)" data-layer="(part|offboard)"(?: data-part="([^"]*)")?>/g;
+  // A group may carry data-net / data-terms after data-part (board-views PR 9).
+  const re = /<g data-ref="([^"]*)" data-layer="(part|offboard)"(?: data-part="([^"]*)")?(?: [^>]*)?>/g;
   for (const m of svg.matchAll(re)) {
     const ref = m[2] === 'part' ? m[1] : m[3];
     if (ref) refs.add(ref.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
@@ -99,6 +105,11 @@ function readCorpus() {
         // The data-layer values the drawing carries, so the page offers a layer
         // toggle only for a layer that is there to hide.
         layoutLayers: layoutSvg ? [...new Set([...layoutSvg.matchAll(/data-layer="([a-z]+)"/g)].map((m) => m[1]))] : [],
+        // The drawn-net sidecar (board-views PR 9): what each net the drawing
+        // marks with data-net is, and whether a gate proves it. Generated with
+        // the drawings by pipeline/layout_nets.py; docs/layout-schema.md, "Net
+        // ids and the net highlight", has the rules.
+        layoutNets: layoutSvg ? readJsonIfExists(path.join(dir, 'layout-nets.json')) : null,
       };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
