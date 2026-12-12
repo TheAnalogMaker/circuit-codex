@@ -311,7 +311,10 @@ runs:
   - { from: RNF.a, to: RT2.b, via: [[39.9, 0.5], [38.9, -0.15], [38.1, 0.615]] }
   - { from: RNF.b, to: [1.45, 40] }
   # === bias supply (annotation layer) ======================================
-  - { from: TR1.red1, to: RBIAS.a, via: [[-0.093, 0.453], [2.593, -4.1], [25.2, -4.1]] }
+  # The 470 1W is fed from the PT's RED-BLUE bias-tap lead, as the H-FD layout
+  # letters it (2115x1548, crop 60,370,540,850), not from a RED HT lead. Until
+  # 2026-12-12 this run started at TR1.red1, the upper diode string's lead.
+  - { from: TR1.red-blue, to: RBIAS.a, via: [[-0.093, 0.15], [2.593, -4.1], [25.2, -4.1]] }
   - { from: RBIAS.b, to: DBIAS.a, via: [[26.8, -1.15]] }
   - { from: DBIAS.b, to: CB1.a, via: [[30.4, -0.85]] }
   - { from: CB1.a, to: VRBIAS.lug1, via: [[31.8, -1.8], [33.85, -1.8], [34.65, -0.62], [36.545, -0.295]] }
@@ -465,6 +468,12 @@ net_map:
     # The bias supply is replaced by an ideal -44 V source; the adjust pot's
     # wiper is the line the two 220 kOhm grid leaks return to.
     VRBIAS.lug2: NBIAS
+  # Sheet terminal -> board terminal, for what no name can match: the sheet
+  # numbers the power transformer's bias tap as T1 pin 6 (label HT_TAP), the
+  # H-FD schematic's fourth winding lead between the top end and the centre
+  # tap; the H-FD layout letters that lead RED-BLUE (2026-12-12 bias-tap read).
+  leads:
+    T1.6: TR1.red-blue
   # The 1 M input leaks hang from jack 1's tip, jack side of the jack-1 68 k
   # (H-FD, both channels); the 68 k carries no DC grid current, so the
   # netlist's RGB1 GB1 0 / RGN1 GN1 0 run the grid node through it.
