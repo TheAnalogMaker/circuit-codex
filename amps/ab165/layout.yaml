@@ -16,14 +16,82 @@
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
 # pipeline/verify_layout_nets.py — see the net_map block at the foot of this file
 # and docs/layout-schema.md. Heaters, the pilot lamp and the PT / rectifier AC
-# side are an excluded annotation layer (not in netlist.cir).
+# side are outside that DC check (not in netlist.cir); the heater layer is a
+# separate claim, declared below and proved by pipeline/check_heaters.py.
 wiring_claim: verified
+
+# What the heater circuit WIRES, stated as data rather than left to be inferred
+# from pin labels (see docs/layout-schema.md, "The `heaters:` block").
+# pipeline/check_heaters.py proves the entry against the valves' datasheets and
+# against the heater runs drawn below. Crop boxes name their frame: "layout" is
+# the layout PDF's embedded JPEG at its native 2148 x 1578 (200 ppi), the
+# primary source; "schematic" is the schematic PDF's one CCITT stencil at its
+# native 7087 x 4274, read inverted. The socket reads were measured, not read by
+# eye, at binarisation thresholds 128 and 190, which agree: each socket's rim
+# fitted by least squares with the solder-dot lobes left out of the fit
+# (coverage 0.98-1.00; the stock fit, which lets the dots pull it, gives
+# 0.78-0.90 on these hand-drawn noval rims), the rim erased and the remaining
+# ink tested for which terminals it joins, and the strokes leaving each heater
+# pin's solder dot counted on rings around it.
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, centre-tapped on the green-yellow lead, which is grounded with the red-yellow HT centre tap; neither green is"
+    grounded_leg: winding-ct
+    winding_ct: TR1.green-yellow
+    source: >-
+      Fender "BASSMAN-AMP AB165", drawing D-FE: the layout's header reads
+      FENDER MODEL "BASSMAN-AMP AB165" LAYOUT over D-FE (layout crop
+      40,20-1420,170) and the schematic's reads FENDER MODEL "BASSMAN-AMP
+      AB165" over D-FE (schematic crop 400,80-4700,650). The schematic draws
+      TR1's heater secondary with three terminals: its two ends to filled
+      arrowheads lettered "TO ALL HEATERS AND PILOT LIGHT", its centre tap to
+      an open-triangle ground, the same glyph as the HT winding's centre-tap
+      ground above it (schematic crop 4800,3050-6000,3750). The schematic
+      prints no heater voltage; the 6.3 V stated here is the layout's own
+      lettering at the pilot light, "TO ALL 6.3 VOLT HEATERS" (layout crop
+      40,230-560,620). On the layout the transformer's leads rise through a
+      chassis grommet lettered GREEN, GREEN, RED 320 V. AC twice, RED-BLUE,
+      RED-YELLOW and GREEN-YELLOW, with no yellow pair (layout crop
+      60,330-330,900). RED-YELLOW and GREEN-YELLOW end at one solder dot, from
+      which a single stroke runs to an open-triangle ground, the same glyph as
+      the bias capacitor's ground beside it (layout crop 60,600-520,900). The
+      two GREENs run up to the pilot light, one to each of its two terminals,
+      and from each terminal a straight lead leaves for an arrowhead lettered
+      "TO ALL 6.3 VOLT HEATERS"; the lower terminal's arrow crosses the upper
+      terminal's GREEN without a junction dot (layout crop 40,230-560,620).
+      The lamp therefore sits across the pair, and the chain is arrowed from
+      both of its terminals, not routed: no conductor is drawn from the lamp
+      or the transformer to any socket. At the 12AT7 and the three 7025s a bow
+      outside the socket rim ties pins 4 and 5, and the rim-erased ink of that
+      bow joins those two pins and nothing else (layout crops
+      1060,1010-1210,1160; 1320,1010-1470,1160; 1580,1010-1730,1160;
+      1840,1010-1990,1160): the 6.3 V parallel grouping. No conductor is drawn
+      on pin 9 of any of the four novals, nor on pin 2 or pin 7 of either
+      6L6GC (layout crops 400,1000-580,1180; 640,1000-820,1180): each of those
+      solder dots carries only the socket rim and its printed pin numeral,
+      with white paper between it and any passing lead. Drawn on the sheet:
+      the four 4+5 straps. Not drawn: every feed and return landing (noval
+      pin 9, the 4+5 group's tie to a leg, 6L6GC pins 2 and 7), which follow
+      the valves' basing and the arrows that stand in for them; which 6L6GC
+      pin shares a leg with the novals' 4+5 straps; and the route and socket
+      order. Those are this archive's convention. Which leg is called feed
+      and which return is this drawing's own choice and carries no claim,
+      since neither is grounded. Pin numbers are the numerals printed beside
+      each terminal.
+    sockets:
+      V5: { feed: [7], return: [2] }        # 6L6GC — two heater pins, no tap; both bare on the sheet
+      V6: { feed: [7], return: [2] }        # 6L6GC, same
+      V4: { feed: [4, 5], return: [9] }     # 12AT7 at 6.3 V — 4+5 strapped on the sheet; pin 9 bare
+      V2: { feed: [4, 5], return: [9] }     # 7025 (normal), same
+      V3: { feed: [4, 5], return: [9] }     # 7025 (mixer), same
+      V1: { feed: [4, 5], return: [9] }     # 7025 (bass instrument), same
 
 board:
   rows: 2
   cols: 73
   title: "AB165 · eyelet board layout"
-caption: "Redrawn from the published Fender 'Bassman-Amp AB165' layout drawing — principal board components, in the order the drawing shows them, following the chassis' own tube row. Both channels' tone stacks are on the board, as the published sheet draws them: beside each channel's first stage stand the treble capacitor (250 pF Normal, 330 pF Bass) and the capacitors off the foot of the 100 kΩ slope resistor (0.047 µF and 0.1 µF on the Normal channel; three 0.1 µF on the Bass channel, the third switched to ground by DEEP), and a blue, brown and white harness takes them to the Bass and Treble controls, each Bass control's wiper jumped to its Treble control and its third lug left free. The 6.8 kΩ and 8.2 kΩ legs are mounted on the Bass controls and the 120 pF BRIGHT capacitor at its switch, so those three, like the input grid stoppers and grid leaks at the jacks, are documented schematic-only here. The 470 Ω screen resistors and 1.5 kΩ grid stoppers are drawn where the sheet mounts them, at the output sockets, and the supply droppers are drawn as the chassis-mounted parts they are, with the filter cans and the rectifier / bias supply drawn minimally — the two 220 kΩ output-grid leaks return to one bias line here, as the simulated netlist models them, rather than to the BIAS BALANCE control's wiper (V5) and the junction of its two 10 kΩ legs (V6), where the schematic returns them. The two 220 kΩ local-feedback resistors ride their own terminal strip on the published sheet and are drawn here on the board. The 6.3 V heater chain (green twisted pair, PT → pilot lamp → the two 6L6GC output tubes → 12AT7 inverter → the three 7025 preamp tubes) is routed as the published sheet shows it; the amplifier is solid-state rectified, so there is no rectifier heater. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 'Bassman-Amp AB165' layout drawing — principal board components, in the order the drawing shows them, following the chassis' own tube row. Both channels' tone stacks are on the board, as the published sheet draws them: beside each channel's first stage stand the treble capacitor (250 pF Normal, 330 pF Bass) and the capacitors off the foot of the 100 kΩ slope resistor (0.047 µF and 0.1 µF on the Normal channel; three 0.1 µF on the Bass channel, the third switched to ground by DEEP), and a blue, brown and white harness takes them to the Bass and Treble controls, each Bass control's wiper jumped to its Treble control and its third lug left free. The 6.8 kΩ and 8.2 kΩ legs are mounted on the Bass controls and the 120 pF BRIGHT capacitor at its switch, so those three, like the input grid stoppers and grid leaks at the jacks, are documented schematic-only here. The 470 Ω screen resistors and 1.5 kΩ grid stoppers are drawn where the sheet mounts them, at the output sockets, and the supply droppers are drawn as the chassis-mounted parts they are, with the filter cans and the rectifier / bias supply drawn minimally — the two 220 kΩ output-grid leaks return to one bias line here, as the simulated netlist models them, rather than to the BIAS BALANCE control's wiper (V5) and the junction of its two 10 kΩ legs (V6), where the schematic returns them. The two 220 kΩ local-feedback resistors ride their own terminal strip on the published sheet and are drawn here on the board. The 6.3 V heater winding is centre-tapped and it is the tap that is grounded, not either leg: the sheet ties the green-yellow lead to the red-yellow HT centre tap and takes both to chassis, runs the two greens to the pilot lamp, one to each terminal, and from both terminals arrows the supply \"to all 6.3 volt heaters\" rather than routing it. At the sockets the sheet draws only the strap tying pins 4 and 5 of the 12AT7 and of each 7025, the 6.3 V parallel grouping; the two legs are drawn here as two green conductors from the lamp, one reaching each 6L6GC at pin 7 and each noval at its 4+5 strap, the other each 6L6GC at pin 2 and each noval's centre tap at pin 9 — landings that follow the valves' basing, in a route and socket order (the two 6L6GCs → the 12AT7 → the three 7025s) that are this archive's convention. The amplifier is solid-state rectified, so there is no rectifier heater. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Bassman-Amp AB165' layout drawing (D-FE), title block read directly: 'FENDER MODEL \"BASSMAN-AMP AB165\" LAYOUT'"
   url: "https://el34world.com/charts/Schematics/Files/Fender/Fender_bassman_ab165_layout.pdf"
@@ -138,11 +206,13 @@ offboard:
 bus:
   - { from: [1.45, -0.5], to: [1.45, 72.5] }
 
-# Wiring — read lead-by-lead from the published AB165 layout drawing. Transformer
-# leads carry the drawing's colours. The 6.3 V heater winding is the green pair;
-# it feeds the pilot lamp then daisy-chains socket to socket (style: twisted).
-# Endpoints reference board eyelets (REF.a/REF.b), tube socket pins (Vn.pinN,
-# validated against the basing data — heater pins on the twisted runs), pot lugs,
+# Wiring — read lead-by-lead from the published AB165 layout drawing, except
+# the 6.3 V heater legs, which the sheet arrows from the pilot lamp rather than
+# draws (see the heater section below). Transformer leads carry the drawing's
+# colours: the 6.3 V heater winding is the green pair, centre-tapped on the
+# green-yellow lead. Endpoints reference board eyelets (REF.a/REF.b), tube
+# socket pins (Vn.pinN, validated against the basing data — heater pins on the
+# heater runs), pot lugs,
 # jacks, off-board 2-lead parts (RD1.a/RD1.b …) and transformer leads.
 runs:
   # === B+1 (+425 V): choke output, output-tube plates through the OT primary,
@@ -296,16 +366,45 @@ runs:
   - { from: VRVN.lug1, to: [1.45, 21.5], via: [[21.5, -0.3], [21.486, 1.427]] }
   - { from: VRVB.lug1, to: [1.45, 50.5], via: [[53.281, -0.619], [52.41, -0.44], [50.5, -0.44]] }
 
-  # === power-transformer annotation: HT centre tap, 6.3 V heater chain ========
+  # === power-transformer annotation: HT centre tap ==========================
   - { from: TR1.red-yellow, to: [1.45, 0.95], via: [[-1.3, 1.1]] }
-  - { from: TR1.green, to: PL1.a, style: twisted }
-  - { from: PL1.b, to: V5.pin7, style: twisted, via: [[-1.2, 3.85], [2, 3.85]] }
-  - { from: V5.pin2, to: V6.pin7, style: twisted, via: [[2.4, 3.85], [7.2, 3.85]] }
-  - { from: V6.pin2, to: V4.pin4, style: twisted, via: [[7.6, 3.87], [16, 3.87]] }
-  - { from: V4.pin5, to: V2.pin4, style: twisted, via: [[16.4, 3.87], [27, 3.87]] }
-  - { from: V2.pin5, to: V3.pin4, style: twisted, via: [[27.4, 3.89], [44, 3.89]] }
-  - { from: V3.pin5, to: V1.pin4, style: twisted, via: [[44.4, 3.89], [57, 3.89]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
+
+  # === 6.3 V heaters — floating pair, centre tap grounded (declared above) ===
+  # The sheet ties the green-yellow centre tap to the red-yellow HT centre tap
+  # and grounds them; the two greens run to the pilot lamp, one to each
+  # terminal, and from BOTH terminals the supply is ARROWED "to all 6.3 volt
+  # heaters", not routed. So each leg is drawn here as its own conductor (the
+  # 5F6-A idiom for a floating pair), and the route, the socket order and which
+  # 6L6GC pin shares a leg with the novals' 4+5 straps are this archive's
+  # convention. Of the socket landings the sheet draws only the 4+5 strap on
+  # the 12AT7 and each 7025; the rest follow the valves' basing. This redraw
+  # grounds the green-yellow and the red-yellow at separate points on the
+  # ground bus; the sheet joins them at one solder dot first. Same net.
+  # Leg A — the green that reaches each 6L6GC at pin 7 and each noval at its
+  # 4+5 strap.
+  - { from: TR1.green1, to: PL1.a, style: heater }                                        # 6.3 V leg A → pilot lamp, one terminal
+  - { from: PL1.a, to: V5.pin7, style: heater, via: [[-1.2, 3.8], [2, 3.8]] }              # (arrowed on the sheet)
+  - { from: V5.pin7, to: V6.pin7, style: heater, via: [[2.6, 3.8], [7.2, 3.8]] }
+  - { from: V6.pin7, to: V4.pin4, style: heater, via: [[7.8, 3.8], [16, 3.8]] }
+  - { from: V4.pin4, to: V4.pin5, style: heater }                                         # 12AT7 pins 4+5 strapped for 6.3 V (drawn on the sheet)
+  - { from: V4.pin4, to: V2.pin4, style: heater, via: [[16.4, 3.8], [27, 3.8]] }
+  - { from: V2.pin4, to: V2.pin5, style: heater }                                         # 7025 pins 4+5 strapped (drawn on the sheet)
+  - { from: V2.pin4, to: V3.pin4, style: heater, via: [[27.4, 3.8], [44, 3.8]] }
+  - { from: V3.pin4, to: V3.pin5, style: heater }                                         # 7025 pins 4+5 strapped (drawn on the sheet)
+  - { from: V3.pin4, to: V1.pin4, style: heater, via: [[44.4, 3.8], [57, 3.8]] }
+  - { from: V1.pin4, to: V1.pin5, style: heater }                                         # 7025 pins 4+5 strapped (drawn on the sheet)
+  # Leg B — the other green, reaching each 6L6GC at pin 2 and each noval at its
+  # centre tap, pin 9; it runs the same lane a shade deeper.
+  - { from: TR1.green2, to: PL1.b, style: heater }                                        # 6.3 V leg B → the lamp's other terminal
+  - { from: PL1.b, to: V5.pin2, style: heater, via: [[-1.4, 4.0], [2, 4.0]] }              # (arrowed on the sheet)
+  - { from: V5.pin2, to: V6.pin2, style: heater, via: [[2.4, 4.0], [7.2, 4.0]] }
+  - { from: V6.pin2, to: V4.pin9, style: heater, via: [[7.6, 4.0], [16, 4.0]] }
+  - { from: V4.pin9, to: V2.pin9, style: heater, via: [[16.4, 4.0], [27, 4.0]] }
+  - { from: V2.pin9, to: V3.pin9, style: heater, via: [[27.4, 4.0], [44, 4.0]] }
+  - { from: V3.pin9, to: V1.pin9, style: heater, via: [[44.4, 4.0], [57, 4.0]] }
+  # The winding's own centre tap, grounded with the HT centre tap as the sheet
+  # draws it.
+  - { from: TR1.green-yellow, to: [1.45, 2.0], via: [[-1.3, 0.9]] }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
