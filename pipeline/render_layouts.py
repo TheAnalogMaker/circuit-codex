@@ -797,6 +797,48 @@ def solder_blob(x, y):
 
 
 # ---- wire-crossing geometry (hop-overs + lint) -----------------------------
+# ---- semantic groups (data-ref / data-layer) -------------------------------
+# Every part, run, ground-bus segment, off-board stub and grid eyelet is wrapped
+# in a <g> naming what it is, so a page script can find, highlight or toggle it.
+# The vocabulary is small and fixed — see docs/layout-schema.md, "Semantic
+# groups" — and a group is wrapped WHERE ITS INK IS EMITTED TODAY, never moved:
+# paint order is the drawing (the heater layer above the sockets, labels last),
+# so a ref's labels, solder joints and restruck socket rim stay in their own
+# layers and are not inside its group. A <g> with no presentation attributes
+# changes nothing a renderer paints.
+LAYER_BOARD, LAYER_PART, LAYER_OFFBOARD = "board", "part", "offboard"
+LAYER_WIRE, LAYER_HEATER, LAYER_GROUND = "wire", "heater", "ground"
+
+
+def sem_group(ref: str, layer: str, inner: str, part: str = "") -> str:
+    """Wrap `inner` in <g data-ref data-layer [data-part]>; empty ink gets no
+    group."""
+    if not inner:
+        return inner
+    extra = f' data-part="{esc(part)}"' if part else ""
+    return f'<g data-ref="{esc(ref)}" data-layer="{layer}"{extra}>{inner}</g>'
+
+
+def run_layer(spec) -> str:
+    """A run's data-layer: `heater` for heater-styled runs, else `wire`.
+    Whether a plain run carries signal or supply is a claim about its net, so
+    it is not guessed from paint here."""
+    return LAYER_HEATER if is_heater_run(spec) else LAYER_WIRE
+
+
+def stub_ref(item) -> str:
+    """An off-board item's data-ref: its layout `id`, the name every run
+    endpoint addresses it by (`V1.pin3`, `PT.green`). Unique per layout; a
+    parts-list ref is not (the S1484's opto-coupler is two stubs, lamp and
+    cell, of one part OPTO1), so the ref rides alongside as data-part."""
+    return str(item.get("id") or "")
+
+
+def stub_part(item) -> str:
+    """An off-board item's parts-list ref (data-part), or "" if it has none."""
+    return str(item.get("ref") or "")
+
+
 def _seg_len(a, b):
     return math.hypot(b[0] - a[0], b[1] - a[1])
 
@@ -3985,8 +4027,10 @@ class Renderer:
         for r in range(self.rows):
             for c in range(self.cols):
                 x, y = self.ex(c), self.ey(r)
-                els.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.4" fill="{EYELET_HOLE}" '
-                           f'opacity="0.5"/>')
+                els.append(sem_group(
+                    f"eyelet-{r}-{c}", LAYER_BOARD,
+                    f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.4" fill="{EYELET_HOLE}" '
+                    f'opacity="0.5"/>'))
         # legacy soft leads (under everything)
         for lead in self.leads:
             els.append(self.lead_run(lead))
@@ -4007,7 +4051,7 @@ class Renderer:
         # ground bus (under the coloured runs — it is the reference rail)
         for b in bus:
             svg, tp = self.bus_wire(b["spec"], b["j"], b["pts"])
-            els.append(svg)
+            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg))
             bus_pts += tp
         # routed hookup runs (twisted heater pairs are deferred below the part
         # loops — they must draw ABOVE the socket discs so the pin landing on
@@ -4020,23 +4064,23 @@ class Renderer:
                 continue
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     hops.get(("run", r["i"]), {}))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         # off-board stubs and board parts, GEOMETRY only: every label they own
         # is QUEUED (see lab()) and resolved in the final text pass below, once
         # every wire, body and terminal dot is known.
         for it in self.offboard:
             geom, _ = self.off_stub(it)
-            els.append(geom)
+            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it)))
         for p in self.parts:
             geom, _ = self.part_body(p)
-            els.append(geom)
+            els.append(sem_group(p["ref"], LAYER_PART, geom))
         # heater twisted pairs, above the sockets
         for r in twisted_runs:
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     forks=r.get("forks"), ends=r.get("ends"),
                                     single=r.get("single", False))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         # Socket rims, restruck over the wiring: a heater pair that lands on a
         # pin has to cross the rim to get there, and a conductor must never
@@ -5182,8 +5226,10 @@ class SheetRenderer(Renderer):
         for r in range(self.rows):
             for c in range(self.cols):
                 x, y = self.ex(c), self.ey(r)
-                els.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.1" fill="none" '
-                           f'stroke="{SH_FAINT}" stroke-width="0.8"/>')
+                els.append(sem_group(
+                    f"eyelet-{r}-{c}", LAYER_BOARD,
+                    f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.1" fill="none" '
+                    f'stroke="{SH_FAINT}" stroke-width="0.8"/>'))
         for lead in self.leads:
             els.append(self.lead_run(lead))
         halo_slot = len(els)          # see Renderer.render()
@@ -5194,7 +5240,7 @@ class SheetRenderer(Renderer):
         run_pts: list[tuple[float, float]] = []
         for b in bus:
             svg, tp = self.bus_wire(b["spec"], b["j"], b["pts"])
-            els.append(svg)
+            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg))
             bus_pts += tp
         twisted_runs = []
         for r in runs:
@@ -5203,19 +5249,19 @@ class SheetRenderer(Renderer):
                 continue
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     hops.get(("run", r["i"]), {}))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         for it in self.offboard:
             geom, _ = self.off_stub(it)
-            els.append(geom)
+            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it)))
         for p in self.parts:
             geom, _ = self.part_body(p)
-            els.append(geom)
+            els.append(sem_group(p["ref"], LAYER_PART, geom))
         for r in twisted_runs:
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     forks=r.get("forks"), ends=r.get("ends"),
                                     single=r.get("single", False))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         # Socket rims, restruck over the wiring: a heater pair that lands on a
         # pin has to cross the rim to get there, and a conductor must never

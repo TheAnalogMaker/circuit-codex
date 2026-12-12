@@ -766,6 +766,54 @@ lead" alone is the single-ended idiom. The SVGs are served standalone
 (`/layouts/<id>.svg`), so each must say what its colours mean without the
 surrounding page.
 
+### Semantic groups in the SVG (`data-ref`, `data-layer`)
+
+Both styles wrap each drawn object in a `<g>` that names it, so a page script
+can find, highlight or toggle it without parsing geometry:
+
+```svg
+<g data-ref="R12" data-layer="part">…</g>
+<g data-ref="run-37" data-layer="heater">…</g>
+```
+
+| Object | `data-ref` | `data-layer` |
+|---|---|---|
+| Board-mounted part (`parts[]`), with its leads, body and two eyelets | its `ref`, the parts-list key | `part` |
+| Off-board stub (`offboard[]`): tube socket, pot, jack, transformer, lamp | its `id`, the name run endpoints use; plus `data-part` with its parts-list `ref` where it has one | `offboard` |
+| Routed run (`runs[]`) | `run-<i>`, its index in `runs[]` | `heater` if the run is heater-styled (`style: twisted` or `heater`), else `wire` |
+| Ground-bus segment (`bus[]`) | `bus-<j>`, its index in `bus[]` | `ground` |
+| Grid eyelet (the faint full grid) | `eyelet-<row>-<col>` | `board` |
+
+The vocabulary is fixed at these six layers: `board`, `part`, `offboard`,
+`wire`, `heater` and `ground`. `wire` covers signal and supply leads alike.
+Which of the two a plain run carries is a claim about its net, so the renderer
+does not guess it from paint; that split waits for net data (`data-net`, from
+the equivalence gate's `LayoutGraph`).
+
+Three rules a consumer must know:
+
+- **Groups follow paint order; they are not complete objects.** A group wraps
+  the ink where the renderer emits it today and is never moved, because paint
+  order is part of the drawing (the heater layer above the socket discs, labels
+  last). So a part's or socket's labels, its solder joints and its restruck
+  socket rim sit in their own layers, outside its group. In the sheet style a
+  part's on-body value is drawn in the late fixed-text pass, also outside it.
+- **Select with attributes, not `id`.** Both drawings of a board use the same
+  refs. A stub's `data-ref` is its layout `id`, which can differ from its
+  parts-list ref (AA864's `TR1` is `T1`), and one part can be two stubs (the
+  S1484's opto-coupler `OPTO1` is a lamp stub and a cell stub). To find every
+  piece of ink for a parts-list row, select
+  `[data-ref="T1"], [data-part="T1"]`.
+- **`run-<i>` and `bus-<j>` are positional.** They count from 0 in the order
+  `layout.yaml` lists the runs, so inserting or deleting a run renumbers every
+  run after it. Never store one as a durable identifier outside a single
+  rendered SVG; 3D PR #31 broke on exactly this. A stable run identity needs
+  its own field.
+
+A `<g>` with no presentation attributes changes nothing a renderer paints. The
+change that added these groups was checked by rasterising all 82 drawings
+before and after with `rsvg-convert`; every image was identical.
+
 ### Self-review (mandatory)
 
 A wiring diagram must be **looked at**, not just generated — see `docs/REVIEW.md`.
