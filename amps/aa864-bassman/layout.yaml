@@ -50,7 +50,9 @@ heaters:
       AND PILOT LIGHT", the middle in a closed triangle (schematic crop
       3900,2800-5150,3450), the glyph the sheet uses for ground (schematic crop
       600,1600-1100,1900, a cathode network's ground). Neither page prints a
-      voltage for this winding. On the layout the GREEN-YELLOW and RED-YELLOW
+      voltage for this winding: the 6.3 V stated here rests on the 4+5 straps
+      the layout draws at every noval (below), which is how those valves are
+      wired at 6.3 V and not at 12.6 V. On the layout the GREEN-YELLOW and RED-YELLOW
       leads leave the transformer grommet and meet at one solder dot, from which
       a single stroke runs to a closed-triangle ground (layout crop
       100,700-560,900). The two GREEN leads run up to the pilot light, one to
