@@ -1132,7 +1132,12 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     // ---- inline the drawing
     function ensure(style) {
       style = style || activeStyle();
-      if (svg && svgStyle === style) return Promise.resolve(true);
+      if (svg && svgStyle === style) {
+        // Back to the drawing already inline: any fetch still out for the
+        // other style is stale now and must not replace it when it lands.
+        if (pending) { token++; pending = null; }
+        return Promise.resolve(true);
+      }
       if (pending && pending.style === style) return pending.p;
       var src = srcFor(style);
       if (!src || failed[style]) return Promise.resolve(false);
@@ -1188,10 +1193,14 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
         var it = byKey[key];
         if (!it) {
           it = byKey[key] = { key: key, ref: ref || null, name: g.getAttribute('data-ref'),
-                              gs: [], x0: b.x, y0: b.y, x1: b.x + b.width, y1: b.y + b.height };
+                              gs: [], boxes: [], x0: b.x, y0: b.y, x1: b.x + b.width, y1: b.y + b.height };
           items.push(it);
         }
+        // One part can be two stubs apart on the board (the S1484's OPTO1 is
+        // a lamp and a cell), so each keeps its own box for hits and the ring;
+        // the union is only for centring.
         it.gs.push(g);
+        it.boxes.push({ x0: b.x, y0: b.y, x1: b.x + b.width, y1: b.y + b.height });
         it.x0 = Math.min(it.x0, b.x); it.y0 = Math.min(it.y0, b.y);
         it.x1 = Math.max(it.x1, b.x + b.width); it.y1 = Math.max(it.y1, b.y + b.height);
       }
@@ -1209,14 +1218,16 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       var ux = (cx - r.left) / s, uy = (cy - r.top) / s, tol = tolPx / s;
       var best = null, bestA = Infinity, near = null, nearD = tol;
       for (var i = 0; i < items.length; i++) {
-        var it = items[i];
-        var dx = Math.max(it.x0 - ux, 0, ux - it.x1), dy = Math.max(it.y0 - uy, 0, uy - it.y1);
-        if (!dx && !dy) {
-          var a = (it.x1 - it.x0) * (it.y1 - it.y0);
-          if (a < bestA) { bestA = a; best = it; }
-        } else {
-          var d = Math.hypot(dx, dy);
-          if (d < nearD) { nearD = d; near = it; }
+        for (var j = 0; j < items[i].boxes.length; j++) {
+          var it = items[i], q = it.boxes[j];
+          var dx = Math.max(q.x0 - ux, 0, ux - q.x1), dy = Math.max(q.y0 - uy, 0, uy - q.y1);
+          if (!dx && !dy) {
+            var a = (q.x1 - q.x0) * (q.y1 - q.y0);
+            if (a < bestA) { bestA = a; best = it; }
+          } else {
+            var d = Math.hypot(dx, dy);
+            if (d < nearD) { nearD = d; near = it; }
+          }
         }
       }
       return best || near;
@@ -1240,13 +1251,15 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       ring = document.createElementNS(NS, 'g');
       ring.setAttribute('class', 'bl-ring');
       ['bl-halo', 'bl-mark'].forEach(function (c) {
-        var rc = document.createElementNS(NS, 'rect');
-        rc.setAttribute('class', c);
-        rc.setAttribute('x', it.x0 - pad); rc.setAttribute('y', it.y0 - pad);
-        rc.setAttribute('width', it.x1 - it.x0 + 2 * pad);
-        rc.setAttribute('height', it.y1 - it.y0 + 2 * pad);
-        rc.setAttribute('rx', pad);
-        ring.appendChild(rc);
+        it.boxes.forEach(function (q) {
+          var rc = document.createElementNS(NS, 'rect');
+          rc.setAttribute('class', c);
+          rc.setAttribute('x', q.x0 - pad); rc.setAttribute('y', q.y0 - pad);
+          rc.setAttribute('width', q.x1 - q.x0 + 2 * pad);
+          rc.setAttribute('height', q.y1 - q.y0 + 2 * pad);
+          rc.setAttribute('rx', pad);
+          ring.appendChild(rc);
+        });
       });
       svg.appendChild(ring);
     }
@@ -1254,7 +1267,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     // ---- the card, docked in the corner away from the part
     function describe(it) {
       var row = rowFor(it.ref);
-      if (!row) return { ref: it.name, kind: '', val: 'Not listed on its own in the parts list.',
+      if (!row) return { ref: it.name, kind: '', val: 'No parts-list row is linked to this item.',
                          role: '', row: null };
       var td = row.cells;
       var txt = function (c) { return c ? c.textContent.replace(/\s+/g, ' ').trim() : ''; };
@@ -1267,16 +1280,19 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       cRole.textContent = d.role; cRole.hidden = !d.role;
       cGo.hidden = !d.row;
       if (d.row) cGo.setAttribute('href', '#' + d.row.id);
-      var r = stage.getBoundingClientRect(), f = frame.getBoundingClientRect(), s = pz.scale();
-      var mid = r.left + (it.x0 + it.x1) / 2 * s;
-      card.classList.toggle('bl-left', mid > f.left + f.width / 2);
+      // Dock it in whichever bottom corner covers less of the part.
       card.hidden = false;
+      var r = stage.getBoundingClientRect(), f = frame.getBoundingClientRect(), s = pz.scale();
+      var pl = r.left + it.x0 * s, pr = r.left + it.x1 * s, w = card.offsetWidth + 8;
+      var overL = Math.max(0, Math.min(pr, f.left + w) - Math.max(pl, f.left));
+      var overR = Math.max(0, Math.min(pr, f.right) - Math.max(pl, f.right - w));
+      card.classList.toggle('bl-left', overL < overR);
     }
     function hideCard() { card.hidden = true; }
     function say(it) {
       if (!live || !it) return;
       var d = describe(it);
-      live.textContent = [d.ref, d.kind, d.row ? d.val : 'not listed on its own in the parts list', d.role]
+      live.textContent = [d.ref, d.kind, d.row ? d.val : 'no parts-list row is linked to this item', d.role]
         .filter(Boolean).join(', ') + '.';
     }
 
@@ -1296,9 +1312,18 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       if (!it) return;
       sel = key; pinned = true; hover = null;
       if (opts.view) reveal(it, opts.zoom);
-      // The ring's padding follows the scale, so draw it after any zoom.
-      requestAnimationFrame(function () { if (sel === key) mark(key, true); });
       if (opts.card !== false) showCard(it); else if (!card.hidden) showCard(it);
+      // The ring's padding follows the scale, so draw it after any zoom. A
+      // card docked over the drawing that hides the part moves the drawing up
+      // until the part clears it.
+      requestAnimationFrame(function () {
+        if (sel !== key) return;
+        mark(key, true);
+        if (card.hidden || !ring || getComputedStyle(card).position !== 'absolute') return;
+        var c = card.getBoundingClientRect(), g = ring.getBoundingClientRect();
+        if (g.bottom > c.top && g.top < c.bottom && g.right > c.left && g.left < c.right)
+          pz.panBy(0, c.top - g.bottom - 10);
+      });
       if (opts.say !== false) say(it);
     }
     function clear() {
@@ -1799,6 +1824,8 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   .bl-card p{margin:0 0 3px;color:var(--muted)}
   .bl-card .bl-ref{font-family:var(--mono);color:var(--amber);font-size:14px;font-weight:600}
   .bl-card .bl-val{color:var(--ink)}
+  /* A long role note is cut at three lines; the parts-list row has it whole. */
+  .bl-card .bl-role:not([hidden]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
   .bl-go{display:inline-block;margin-top:3px;font-size:13px;text-decoration:underline;text-underline-offset:2px}
   .bl-x{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border:1px solid transparent;
     border-radius:5px;background:none;color:var(--muted);font-size:19px;line-height:1;cursor:pointer}

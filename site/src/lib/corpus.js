@@ -90,8 +90,9 @@ function readCorpus() {
         layoutHeight: vb ? Number(vb[2]) : null,
         // The parts-list refs the board drawing carries, read from the semantic
         // groups the renderer writes (docs/layout-schema.md): a board part by its
-        // data-ref, an off-board item by its data-part only, since a stub's own
-        // id (PT, J1) is a layout name and not a parts-list row. The page offers
+        // data-ref, an off-board item by its data-part only: a stub's own id
+        // (PT, TR1) is a layout name, and only data-part ties it to a parts-list
+        // row, even where the two happen to match. The page offers
         // "Show on board" on exactly these rows. Both styles of a board carry the
         // same set, so the house drawing stands for both.
         layoutPartRefs: layoutSvg ? boardPartRefs(layoutSvg) : [],
