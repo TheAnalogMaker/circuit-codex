@@ -25,16 +25,99 @@
 # Machine-checked equivalence: the point-to-point wiring drawn below has been
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
 # pipeline/verify_layout_nets.py — see the net_map block at the foot of this file
-# and docs/layout-schema.md. Heaters, the pilot lamp, the tremolo oscillator, the
+# and docs/layout-schema.md. The pilot lamp, the tremolo oscillator, the
 # rectifier and the PT AC side are an excluded annotation layer (not in
-# netlist.cir).
+# netlist.cir); the heater layer is outside that DC check too, and is a separate
+# claim, declared below and proved by pipeline/check_heaters.py.
 wiring_claim: verified
+
+# What the heater circuit WIRES, stated as data rather than left to be inferred
+# from pin labels (see docs/layout-schema.md, "The `heaters:` block").
+# pipeline/check_heaters.py proves the entry against the valves' datasheets and
+# against the heater runs drawn below. Crop boxes name their frame: "layout" is
+# the layout PDF's embedded JPEG at its native 2157 x 1397 (200 ppi), the only
+# located copy; "schematic" is the schematic PDF's one CCITT stencil extracted
+# at its native 6138 x 4384 and read inverted. The socket landings were
+# measured, not read by eye, at ink thresholds 128 and 190 and on two rim fits
+# per socket: each rim fitted by least squares, refitted with the solder dots
+# suppressed (refit coverage 0.91-1.00 on every socket but the normal
+# channel's 7025, 0.78-0.87, where the copy leaves two arcs of rim unprinted,
+# neither on a heater pin's bearings; the plain fit scored as low as 0.70 at
+# threshold 128 and agrees with the refit on every result), the rim erased and
+# the remaining ink tested for which terminals it joins, the ink inside the rim
+# tested the same way, and the strokes leaving each heater pin's solder dot
+# counted. Both thresholds and both fits agree on every heater pin.
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — two green leads; the schematic grounds the winding's own centre tap at a ground it letters \"internal ground\", and the layout draws no lead for it"
+    grounded_leg: none
+    source: >-
+      Fender "TWIN REVERB-AMP AB763" LAYOUT and SCHEMATIC, drawing C-FD: the
+      layout's page-top header reads FENDER MODEL "TWIN REVERB-AMP AB763"
+      LAYOUT over C-FD (layout crop 180,40-1450,170), the schematic's reads
+      FENDER MODEL "TWIN REVERB-AMP AB763" SCHEMATIC over C-FD (schematic crop
+      0,0-5200,620); neither page has a boxed title block. The schematic
+      draws TR1's lowest secondary with three terminals: the two outer ones
+      to filled arrowheads lettered "TO ALL 6.3V. HEATERS & PILOT LIGHT" and
+      the centre tap to an open-triangle ground, the glyph the page uses for
+      the HT winding's centre tap just above it, with a leader lettered
+      "INTERNAL GROUND" (schematic crop 3850,3550-5250,4384). The layout does not draw
+      the transformer: its leads leave one chassis hole lettered GREEN,
+      GREEN, RED 340 VAC twice, RED-BLUE 48 VAC and RED-YELLOW, the last to
+      an open-triangle ground, and no third heater lead (layout crop
+      60,330-520,760). So on the drawn wiring neither green is grounded: the
+      winding is referenced through its own centre tap, at the ground the
+      schematic letters "internal", and no lead on the layout or on this
+      board represents it. Both GREENs run
+      up to the pilot light, one to each of its two drawn terminals, and
+      from each terminal an arrow leaves lettered "TO ALL 6.3 VOLT HEATERS"
+      (layout crop 110,270-215,340): the lamp sits across the pair, and the
+      chain is arrowed from both legs, not routed. The lower arrow is drawn
+      broken between its terminal and the right-hand GREEN it crosses, and
+      the crossing carries no junction dot (inscribed radius 2.2 px against
+      4.5-5.4 px for the sheet's junction dots). No conductor is drawn from
+      the lamp to any socket, so the route and the socket order drawn here
+      are this archive's convention. At all six novals a bow outside the
+      socket rim ties pins 4 and 5 and touches nothing else, and pin 9 is a
+      bare terminal (12AT7 phase inverter, layout crop 952,817-1062,927;
+      12AX7 tremolo 1145,817-1255,927; 7025 reverb recovery and mix
+      1345,817-1455,927; 12AT7 reverb driver 1542,817-1652,927; 7025
+      vibrato 1740,825-1850,935; 7025 normal 1940,827-2050,937): the 6.3 V
+      parallel grouping's strap. At all four 6L6GCs pins 2 and 7 are bare
+      terminals (layout crop 100,780-740,980). Drawn on the sheet: the six
+      4+5 straps and the lamp across the two greens. Not drawn: any supply
+      leg's landing on a socket. The noval legs on the 4+5 group and on the
+      centre tap at pin 9, and the 6L6GC legs on pins 2 and 7, follow the
+      valves' basing and the arrows that stand in for them, and which leg is
+      called feed is this drawing's own choice, since neither is grounded.
+      The three 7025s are told apart by the plate voltages printed beside
+      them (+280/+275 V reverb recovery and mix, +250/+240 V vibrato,
+      +260/+270 V normal). There is no 5 V winding: the high tension is
+      rectified by silicon, and neither sheet draws a rectifier valve.
+    sockets:
+      V7:  { feed: [7], return: [2] }        # 6L6GC — pins 2 and 7 bare on the sheet; landings by basing
+      V8:  { feed: [7], return: [2] }        # 6L6GC, same
+      V9:  { feed: [7], return: [2] }        # 6L6GC, same
+      V10: { feed: [7], return: [2] }        # 6L6GC, same
+      V6:  { feed: [4, 5], return: [9] }     # 12AT7 PI — 4+5 strapped on the sheet, pin 9 bare
+      V5:  { feed: [4, 5], return: [9] }     # 12AX7 tremolo, same
+      V4:  { feed: [4, 5], return: [9] }     # 7025 reverb recovery + mix, same
+      V3:  { feed: [4, 5], return: [9] }     # 12AT7 reverb driver, same
+      V2:  { feed: [4, 5], return: [9] }     # 7025 vibrato, same
+      V1:  { feed: [4, 5], return: [9] }     # 7025 normal, same
 
 board:
   rows: 2
   cols: 114
   title: "AB763 (Twin Reverb) · eyelet board layout"
-caption: "Redrawn from the published Fender 'TWIN REVERB-AMP AB763' layout drawing — the board's components, in the order the drawing shows them, above the socket row the sheet draws beneath the board. Deviations from the sheet, stated plainly: it mounts each output valve's 1.5 kΩ grid stopper and 470 Ω · 1 W screen resistor at the valve socket itself, and the reverb recovery's 220 kΩ grid leak at the reverb jacks, and this drawing puts all of them on the board beside the valve each serves, so that every lead stays traceable. Both channels' tone stacks, the channel mixer, the reverb send and reverb-mix network and the tremolo's oscillator and lamp driver sit on the board as the drawing places them, and the pots are wired as the schematic draws them: each bass pot's wiper strapped to its top, each middle pot's wiper strapped to its top with its other end grounded, the treble wiper alone carrying the output to the volume control. The optocoupler — a neon lamp and a photocell sealed in one body — mounts on the board across four eyelets and is not drawn: the lamp's two leads land on the 10 MΩ and 100 kΩ eyelets beside it, the photocell's on the eyelet wired to the Intensity wiper and the one wired to ground. The two rail droppers sit in the chassis with the filter cans, and the bias balance control in the chassis beside the bias supply, off the control row, as the sheet shows them. Not drawn here: the 120 pF bright caps at the Bright switches, the 68 kΩ input stoppers and 1 MΩ grid leaks at the input jacks, the reverb and footswitch jacks, and the silicon rectifier, reservoir and bias supply in the chassis — all of them documented on the schematic instead. Two 820 Ω / 25 µF cathode networks are SHARED between stages, exactly as the drawing shows: one between the two channels' second stages, one between the reverb recovery and the mix driver. The 6.3 V heater chain (green twisted pair, transformer → pilot lamp → the four 6L6GC outputs → the 12AT7 phase inverter → the 12AX7 tremolo → the 7025 recovery/mix → the 12AT7 reverb driver → the vibrato 7025 → the normal 7025) is routed as the sheet's 'TO ALL 6.3 VOLT HEATERS' run shows it; this amplifier has no rectifier tube. Not a trace or a dimensioned reproduction."
+# The heater supply floats on the drawn wiring and its return is the winding's
+# own centre tap, which the schematic grounds ("internal ground") and the layout
+# draws no lead for — which the automatic "both legs float" key cannot say. Name it in the drawing's own legend
+# so the SVG is self-describing when it is read on its own.
+wire_legend:
+  heater: "green — 6.3 V heaters (both legs float on the board; the schematic grounds the winding's centre tap, \"internal ground\", with no lead drawn)"
+caption: "Redrawn from the published Fender 'TWIN REVERB-AMP AB763' layout drawing — the board's components, in the order the drawing shows them, above the socket row the sheet draws beneath the board. Deviations from the sheet, stated plainly: it mounts each output valve's 1.5 kΩ grid stopper and 470 Ω · 1 W screen resistor at the valve socket itself, and the reverb recovery's 220 kΩ grid leak at the reverb jacks, and this drawing puts all of them on the board beside the valve each serves, so that every lead stays traceable. Both channels' tone stacks, the channel mixer, the reverb send and reverb-mix network and the tremolo's oscillator and lamp driver sit on the board as the drawing places them, and the pots are wired as the schematic draws them: each bass pot's wiper strapped to its top, each middle pot's wiper strapped to its top with its other end grounded, the treble wiper alone carrying the output to the volume control. The optocoupler — a neon lamp and a photocell sealed in one body — mounts on the board across four eyelets and is not drawn: the lamp's two leads land on the 10 MΩ and 100 kΩ eyelets beside it, the photocell's on the eyelet wired to the Intensity wiper and the one wired to ground. The two rail droppers sit in the chassis with the filter cans, and the bias balance control in the chassis beside the bias supply, off the control row, as the sheet shows them. Not drawn here: the 120 pF bright caps at the Bright switches, the 68 kΩ input stoppers and 1 MΩ grid leaks at the input jacks, the reverb and footswitch jacks, and the silicon rectifier, reservoir and bias supply in the chassis — all of them documented on the schematic instead. Two 820 Ω / 25 µF cathode networks are SHARED between stages, exactly as the drawing shows: one between the two channels' second stages, one between the reverb recovery and the mix driver. The 6.3 V heater supply floats: neither green transformer lead is grounded, and the schematic grounds the winding's own centre tap at a ground it letters 'internal ground', for which the layout draws no lead. The sheet runs the two greens to the pilot lamp, one to each terminal, and from each terminal arrows the supply 'TO ALL 6.3 VOLT HEATERS' rather than routing it. At every noval it draws pins 4 and 5 strapped for 6.3 V, and it draws no other heater landing. Here the two legs run as two green conductors from the lamp's two terminals: one leg to each 6L6GC's pin 7 and each noval's strapped 4+5, the other to each 6L6GC's pin 2 and each noval's centre tap, pin 9. Those landings follow the valves' basing, and the order, left to right along the socket row (the four 6L6GC outputs → the 12AT7 phase inverter → the 12AX7 tremolo → the 7025 recovery/mix → the 12AT7 reverb driver → the vibrato 7025 → the normal 7025), is this archive's convention. This amplifier has no rectifier tube and no 5 V winding. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'TWIN REVERB-AMP AB763' LAYOUT drawing (C-FD, Fender Musical Instruments, Fullerton)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_twin_reverb_ab763_layout.pdf"
@@ -197,11 +280,12 @@ offboard:
 bus:
   - { from: [1.45, -0.5], to: [1.45, 112.5] }
 
-# Wiring — read lead-by-lead from the published AB763 Twin Reverb layout drawing.
-# Transformer leads carry the drawing's colours. The 6.3 V winding is the green
-# pair; it feeds the pilot lamp and then daisy-chains socket to socket
-# (style: twisted). Endpoints reference board eyelets (REF.a/REF.b), tube socket
-# pins (Vn.pinN, validated against the basing data — heater pins on the twisted
+# Wiring — read lead-by-lead from the published AB763 Twin Reverb layout drawing,
+# except the heater legs, which the sheet arrows rather than routes (see the
+# heater section at the foot of runs:). Transformer leads carry the drawing's
+# colours; the 6.3 V winding is the green pair, one lead to each pilot-lamp
+# terminal. Endpoints reference board eyelets (REF.a/REF.b), tube socket pins
+# (Vn.pinN, validated against the basing data — heater pins on the heater
 # runs), pot lugs, jacks, the off-board pilot lamp and transformer leads.
 runs:
   # === +458 V node [B]: the screen resistors chain along a lane between the two
@@ -369,24 +453,46 @@ runs:
   # the normal channel's second stage shares the [A] cathode network with the
   # vibrato channel's — one 820 Ω and one 25 µF for both, drawn on the vibrato side
   - { from: V1.pin3, to: RKA.a, via: [[108, 2.4], [109.8, 1.26], [95.8, 1.26], [95.4, 0.8]] }
-  # === 6.3 V heater chain (green twisted pair) =================================
-  # The sheet's 'TO ALL 6.3 VOLT HEATERS' run: transformer green pair → pilot lamp
-  # → the four 6L6GC outputs → the phase inverter → the tremolo valve → the
-  # recovery/mix valve → the reverb driver → vibrato → normal. There is no
-  # rectifier valve on this amplifier. Twisted runs land only on heater pins
-  # (6L6GC octal 2/7; noval 4/5) — validated.
-  - { from: T1.green, to: PL1.a, style: twisted }
-  - { from: PL1.b, to: V7.pin7, style: twisted, via: [[-1.2, 3.75], [4, 3.75]] }
-  - { from: V7.pin2, to: V8.pin7, style: twisted, via: [[4, 3.75], [9, 3.75]] }
-  - { from: V8.pin2, to: V9.pin7, style: twisted, via: [[9, 3.75], [14, 3.75]] }
-  - { from: V9.pin2, to: V10.pin7, style: twisted, via: [[14, 3.75], [19, 3.75]] }
-  - { from: V10.pin2, to: V6.pin4, style: twisted, via: [[19, 3.75], [29, 3.75]] }
-  - { from: V6.pin5, to: V5.pin4, style: twisted, via: [[29, 3.78], [45.5, 3.78]] }
-  - { from: V5.pin5, to: V4.pin4, style: twisted, via: [[45.5, 3.78], [61, 3.78]] }
-  - { from: V4.pin5, to: V3.pin4, style: twisted, via: [[61, 3.78], [72, 3.78]] }
-  - { from: V3.pin5, to: V2.pin4, style: twisted, via: [[72, 3.78], [90, 3.78]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[90, 3.78], [107, 3.78]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
+  # === 6.3 V heaters — a floating pair, drawn as two chains (declared above) ==
+  # The sheet runs both GREENs to the pilot lamp, one to each terminal, and from
+  # each terminal ARROWS the supply "to all 6.3 volt heaters"; it routes no
+  # conductor to any socket. So the two legs drawn here, socket to socket, and
+  # the order they reach the sockets in (the sheet's own left-to-right socket
+  # row) are this archive's convention. Of the socket landings the sheet draws
+  # only the 4+5 strap at each of the six novals; pin 9 and the 6L6GC pins 2 and
+  # 7 are bare terminals there, and the leg landings on them follow the valves'
+  # basing. Neither leg is grounded: the winding's centre tap is, at the ground
+  # the schematic letters "internal", and the sheet draws no lead for it.
+  - { from: T1.green1, to: PL1.a, style: heater }                                   # one GREEN → the lamp's first terminal
+  - { from: T1.green2, to: PL1.b, style: heater, via: [[-1.75, 0.6], [-1.75, 1.45]] }   # the other GREEN → its second terminal
+  # leg A: 6L6GC pin 7s, then each noval's strapped 4+5
+  - { from: PL1.a, to: V7.pin7, style: heater, via: [[-1.2, 3.62], [4, 3.62]] }
+  - { from: V7.pin7, to: V8.pin7, style: heater, via: [[4, 3.62], [9, 3.62]] }
+  - { from: V8.pin7, to: V9.pin7, style: heater, via: [[9, 3.62], [14, 3.62]] }
+  - { from: V9.pin7, to: V10.pin7, style: heater, via: [[14, 3.62], [19, 3.62]] }
+  - { from: V10.pin7, to: V6.pin4, style: heater, via: [[19, 3.62], [29, 3.62]] }
+  - { from: V6.pin4, to: V5.pin4, style: heater, via: [[29, 3.65], [45.5, 3.65]] }
+  - { from: V5.pin4, to: V4.pin4, style: heater, via: [[45.5, 3.65], [61, 3.65]] }
+  - { from: V4.pin4, to: V3.pin4, style: heater, via: [[61, 3.65], [72, 3.65]] }
+  - { from: V3.pin4, to: V2.pin4, style: heater, via: [[72, 3.65], [90, 3.65]] }
+  - { from: V2.pin4, to: V1.pin4, style: heater, via: [[90, 3.65], [107, 3.65]] }
+  - { from: V6.pin4, to: V6.pin5, style: heater }   # 12AT7 pins 4+5 strapped (drawn on the sheet)
+  - { from: V5.pin4, to: V5.pin5, style: heater }   # 12AX7, same
+  - { from: V4.pin4, to: V4.pin5, style: heater }   # 7025, same
+  - { from: V3.pin4, to: V3.pin5, style: heater }   # 12AT7, same
+  - { from: V2.pin4, to: V2.pin5, style: heater }   # 7025, same
+  - { from: V1.pin4, to: V1.pin5, style: heater }   # 7025, same
+  # leg B: 6L6GC pin 2s, then each noval's centre tap, pin 9
+  - { from: PL1.b, to: V7.pin2, style: heater, via: [[-1.5, 3.95], [4, 3.95]] }
+  - { from: V7.pin2, to: V8.pin2, style: heater, via: [[4, 3.95], [9, 3.95]] }
+  - { from: V8.pin2, to: V9.pin2, style: heater, via: [[9, 3.95], [14, 3.95]] }
+  - { from: V9.pin2, to: V10.pin2, style: heater, via: [[14, 3.95], [19, 3.95]] }
+  - { from: V10.pin2, to: V6.pin9, style: heater, via: [[19, 3.95], [29, 3.95]] }
+  - { from: V6.pin9, to: V5.pin9, style: heater, via: [[29, 3.98], [45.5, 3.98]] }
+  - { from: V5.pin9, to: V4.pin9, style: heater, via: [[45.5, 3.98], [61, 3.98]] }
+  - { from: V4.pin9, to: V3.pin9, style: heater, via: [[61, 3.98], [72, 3.98]] }
+  - { from: V3.pin9, to: V2.pin9, style: heater, via: [[72, 3.98], [90, 3.98]] }
+  - { from: V2.pin9, to: V1.pin9, style: heater, via: [[90, 3.98], [107, 3.98]] }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
@@ -395,7 +501,7 @@ net_map:
   # neither half has a static DC operating point, so netlist.cir excludes both
   # (see notes.md). Declared here so its socket is an annotation-layer exclusion
   # printed loudly, like a rectifier — never a silently dropped valve. Its 6.3 V
-  # heater is still validated onto heater pins by the twisted-run check.
+  # heater is still validated onto heater pins, and declared in `heaters:`.
   excluded_tubes:
     V5: "12AX7 tremolo oscillator + neon-lamp driver — no static DC operating point for either half (excluded from netlist.cir); its phase-shift network, lamp driver and the optocoupler's eyelets are drawn on the board. No signal pin is DC-checked."
   anchors:
