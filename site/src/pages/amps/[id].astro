@@ -102,6 +102,12 @@ const partAnchors = (() => {
 // get a "Show on board" button. Only the first row of a repeated ref does, since
 // the board draws a ref once.
 const boardRefs = new Set(amp.layoutPartRefs || []);
+// Layer toggles (board-views PR 8): one per wiring layer the drawing carries.
+// Only heater and ground are split out of the wiring (docs/layout-schema.md);
+// every other run is `wire`, signal and supply alike, so "Other wiring" is as
+// far as a toggle can honestly go until runs carry net data.
+const LAYER_TOGGLES = [['heater', 'Heaters'], ['ground', 'Ground bus'], ['wire', 'Other wiring']];
+const layerToggles = LAYER_TOGGLES.filter(([k]) => (amp.layoutLayers || []).includes(k));
 const onBoard = (amp.bom?.items || []).map((i, n) => {
   const ref = String(i.ref ?? '').trim();
   return !!partAnchors[n] && partAnchors[n] === `part-${ref.replace(/[^A-Za-z0-9_-]/g, '-')}`
@@ -387,6 +393,17 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               <button type="button" class="pz-btn pz-word" data-pz-act="fit" aria-label="Fit whole drawing" title="Fit the whole drawing (0)">Fit</button>
               <button type="button" class="pz-btn pz-word" data-pz-act="full"><span data-pz-full="off">Full screen</span><span data-pz-full="on" hidden>Close full screen</span></button>
             </div>
+            {/* Layer toggles (board-views PR 8). They act on the inline drawing,
+                so the first press puts it inline; without JavaScript they stay
+                hidden. State lasts for this page view only. */}
+            {layerToggles.length > 0 && (
+              <div class="bl-layers" role="group" aria-label="Board drawing layers" hidden>
+                <span class="bl-layers-k" aria-hidden="true">Show</span>
+                {layerToggles.map(([k, label]) => (
+                  <button type="button" class="sbtn bl-layer" data-bl-layer={k} aria-pressed="true">{label}</button>
+                ))}
+              </div>
+            )}
             <p class="sr-only pz-help" id={`pz-help-${amp.id}`} hidden>Use plus and minus
               to zoom, the arrow keys to move around the drawing, and zero to fit the whole
               drawing. Press Enter to pick out a part; then the arrow keys or Tab move from
@@ -1050,7 +1067,10 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       if (!full) return;
       if (ev.key === 'Escape') { ev.preventDefault(); setFull(false); return; }
       if (ev.key !== 'Tab') return;
-      var f = [can].concat(Array.from(bar.querySelectorAll('button')));
+      // The drawing, then every visible control in the frame: the bar, and the
+      // layer toggles and part card that later board-views PRs add.
+      var f = [can].concat(Array.from(frame.querySelectorAll('button, a[href]'))
+        .filter(function (el) { return el.getClientRects().length > 0; }));
       var i = f.indexOf(document.activeElement);
       ev.preventDefault();
       f[(i + (ev.shiftKey ? f.length - 1 : 1) + f.length) % f.length].focus();
@@ -1431,6 +1451,38 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       });
     }
 
+    // ---- layer toggles (board-views PR 8). State is an attribute on the
+    // figure, so it outlives a re-inline on a style switch; CSS does the
+    // hiding. A press puts the drawing inline first, and a failed fetch puts
+    // the button back, since the <img> cannot hide a layer.
+    var layers = box.querySelector('.bl-layers');
+    if (layers) {
+      var lbtns = layers.querySelectorAll('button[data-bl-layer]');
+      layers.hidden = false;
+      layers.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button[data-bl-layer]');
+        if (!b) return;
+        var k = b.dataset.blLayer, show = b.getAttribute('aria-pressed') !== 'true';
+        var name = b.textContent.trim();
+        b.setAttribute('aria-pressed', show ? 'true' : 'false');
+        box.toggleAttribute('data-hide-' + k, !show);
+        ensure().then(function (ok) {
+          if (ok) { if (live) live.textContent = name + (show ? ' shown.' : ' hidden.'); return; }
+          b.setAttribute('aria-pressed', 'true');
+          box.removeAttribute('data-hide-' + k);
+          if (live) live.textContent = 'The drawing could not load, so its layers cannot be hidden.';
+        });
+      });
+      // Left and right move along the group, as in the style toggle.
+      layers.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+        var list = [].slice.call(lbtns), i = list.indexOf(document.activeElement);
+        if (i < 0) return;
+        ev.preventDefault();
+        list[(i + (ev.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length].focus();
+      });
+    }
+
     // ---- the style toggle: re-inline the other drawing, keeping the part
     var mo = window.MutationObserver && new MutationObserver(function () {
       if (svg || pending) ensure(activeStyle());
@@ -1756,6 +1808,30 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     background:none;color:var(--muted);cursor:pointer}
   .bom-loc:hover{color:var(--amber);border-color:var(--amber-dim)}
   .bom-loc[hidden]{display:none}
+  /* ---- layer toggles (board-views PR 8) ------------------------------------
+     A hidden layer is taken out of the inline drawing. The groups are only
+     hidden, never restyled, so the provisional heater ink comes back dashed
+     exactly as it was drawn. Pressed and unpressed differ by a filled or an
+     empty box as well as by colour. */
+  .bl-layers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px 0}
+  .bl-layers[hidden]{display:none}
+  .bl-layers-k{color:var(--faint);font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+  .bl-layer{display:inline-flex;align-items:center;gap:6px;min-height:30px}
+  .bl-layer::before{content:"";width:9px;height:9px;border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box}
+  .bl-layer[aria-pressed="true"]{border-color:var(--amber-dim);color:var(--ink)}
+  .bl-layer[aria-pressed="true"]::before{background:currentColor}
+  .bl-layer[aria-pressed="false"]{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
+  @media(hover:hover){.bl-layer:hover{border-color:var(--amber);color:var(--amber)}}
+  .viewer.layout[data-hide-heater] .pz-stage :global(g[data-layer="heater"]),
+  .viewer.layout[data-hide-ground] .pz-stage :global(g[data-layer="ground"]),
+  .viewer.layout[data-hide-wire] .pz-stage :global(g[data-layer="wire"]){display:none}
+  .pz-frame.is-full .bl-layers{padding:8px 10px}
+  .pz-frame.is-full .bl-card{bottom:56px}
+  @media(max-width:599px){
+    .bl-layers{gap:5px;padding:8px 6px 0;justify-content:flex-end}
+    .bl-layers-k{display:none}
+    .bl-layer{min-height:40px;padding:4px 8px;letter-spacing:.07em;gap:5px}
+  }
   /* A phone's drawing box can be as little as 160 px tall, which a card would
      cover, so inline the card sits under the controls instead; in full screen
      it spans the foot of the window. */
@@ -1855,7 +1931,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      already a light-ground drawing sized to its own viewBox, so a browser
      prints it directly.) */
   @media print{
-    .layout-tools,.scroll-flag,.pz-bar,.bl-card,.bom-loc{display:none}
+    .layout-tools,.scroll-flag,.pz-bar,.bl-card,.bom-loc,.bl-layers{display:none}
     .pz-stage :global(svg.bl-svg){height:auto}
     .pz-stage :global(.bl-ring){display:none}
     .pz-stage :global(svg[data-bl-sel] g[data-layer]){opacity:1}

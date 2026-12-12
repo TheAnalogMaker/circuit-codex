@@ -95,6 +95,9 @@ function readCorpus() {
         // "Show on board" on exactly these rows. Both styles of a board carry the
         // same set, so the house drawing stands for both.
         layoutPartRefs: layoutSvg ? boardPartRefs(layoutSvg) : [],
+        // The data-layer values the drawing carries, so the page offers a layer
+        // toggle only for a layer that is there to hide.
+        layoutLayers: layoutSvg ? [...new Set([...layoutSvg.matchAll(/data-layer="([a-z]+)"/g)].map((m) => m[1]))] : [],
       };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
