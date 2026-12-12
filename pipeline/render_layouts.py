@@ -797,6 +797,48 @@ def solder_blob(x, y):
 
 
 # ---- wire-crossing geometry (hop-overs + lint) -----------------------------
+# ---- semantic groups (data-ref / data-layer) -------------------------------
+# Every part, run, ground-bus segment, off-board stub and grid eyelet is wrapped
+# in a <g> naming what it is, so a page script can find, highlight or toggle it.
+# The vocabulary is small and fixed — see docs/layout-schema.md, "Semantic
+# groups" — and a group is wrapped WHERE ITS INK IS EMITTED TODAY, never moved:
+# paint order is the drawing (the heater layer above the sockets, labels last),
+# so a ref's labels, solder joints and restruck socket rim stay in their own
+# layers and are not inside its group. A <g> with no presentation attributes
+# changes nothing a renderer paints.
+LAYER_BOARD, LAYER_PART, LAYER_OFFBOARD = "board", "part", "offboard"
+LAYER_WIRE, LAYER_HEATER, LAYER_GROUND = "wire", "heater", "ground"
+
+
+def sem_group(ref: str, layer: str, inner: str, part: str = "") -> str:
+    """Wrap `inner` in <g data-ref data-layer [data-part]>; empty ink gets no
+    group."""
+    if not inner:
+        return inner
+    extra = f' data-part="{esc(part)}"' if part else ""
+    return f'<g data-ref="{esc(ref)}" data-layer="{layer}"{extra}>{inner}</g>'
+
+
+def run_layer(spec) -> str:
+    """A run's data-layer: `heater` for heater-styled runs, else `wire`.
+    Whether a plain run carries signal or supply is a claim about its net, so
+    it is not guessed from paint here."""
+    return LAYER_HEATER if is_heater_run(spec) else LAYER_WIRE
+
+
+def stub_ref(item) -> str:
+    """An off-board item's data-ref: its layout `id`, the name every run
+    endpoint addresses it by (`V1.pin3`, `PT.green`). Unique per layout; a
+    parts-list ref is not (the S1484's opto-coupler is two stubs, lamp and
+    cell, of one part OPTO1), so the ref rides alongside as data-part."""
+    return str(item.get("id") or "")
+
+
+def stub_part(item) -> str:
+    """An off-board item's parts-list ref (data-part), or "" if it has none."""
+    return str(item.get("ref") or "")
+
+
 def _seg_len(a, b):
     return math.hypot(b[0] - a[0], b[1] - a[1])
 
@@ -1356,6 +1398,11 @@ class Renderer:
         # wiring already clears both keep their geometry exactly as it was.
         self.board_y = max(MARGIN_TOP, int(math.ceil(52 + rise + 84)),
                            self._top_lane_y())
+        # A derived board's banner sits under the title (see derived_banner());
+        # the whole drawing moves down by exactly its height, so every clearance
+        # measured from the title above is kept below the banner instead. A
+        # board drawn from a factory layout sheet gets 0 and is unchanged.
+        self.board_y += self._banner_headroom()
         # ---- page-chrome type scale -------------------------------------
         # Board geometry is a fixed px grid (CW/ROWGAP), so a 50-column board
         # renders 2.4x wider than a 20-column one at a near-constant height.
@@ -1599,8 +1646,17 @@ class Renderer:
                 f'y2="{fmt(y - 3*s)}" stroke="{colour}" stroke-width="{fmt(width*s)}" '
                 f'stroke-linecap="round"/>')
 
+    # The neutral lead tone means THIS DRAWING RECORDS NO COLOUR for that
+    # lead, not that the wire is bare or colourless. "lead (uncoloured)" read
+    # as the second, a colour fact the drawing does not have. Nor can the key
+    # say the source letters no colour: some sheets letter colours not yet
+    # transcribed, and a derived board's published wiring diagram (DR103)
+    # carries colours that belong to a different board order. So it says only
+    # what is true of every board: no colour is recorded here.
+    NEUTRAL_LEAD_LABEL = "lead (colour not recorded)"
+
     def _wiring_entries(self, fs):
-        out = [self._entry("lead (uncoloured)", 24.0,
+        out = [self._entry(self.NEUTRAL_LEAD_LABEL, 24.0,
                            lambda cx, y, s: self._rule(cx, y, s, WIRE_NEUTRAL, 2.4), fs)]
         for key in self._colours_used:
             col = WIRE.get(key, WIRE_NEUTRAL)
@@ -1614,10 +1670,16 @@ class Renderer:
             out.append(self._entry(self.heater_legend_label("twisted pair"),
                                    26.0, self._twist_swatch, fs))
         if self._has_heater_single:
-            out.append(self._entry(self.heater_legend_label("single lead"),
-                                   24.0,
-                                   lambda cx, y, s: self._rule(cx, y, s, HEATER, 2.0),
-                                   fs))
+            out.append(self._entry(
+                self.heater_legend_label("single lead"), 24.0,
+                (lambda cx, y, s: self._provisional_rule(cx, y, s, HEATER, 2.0))
+                if self.heater_provisional else
+                (lambda cx, y, s: self._rule(cx, y, s, HEATER, 2.0)), fs))
+        if self.heater_provisional and (self._has_heater_pair or self._has_heater_single):
+            out.append(self._entry(
+                self.heater_provisional_label(), 32.0,
+                lambda cx, y, s: self._provisional_rule(cx, y, s, HEATER, 2.0, 26.0),
+                fs))
         return out
 
     def heater_legend_label(self, idiom: str) -> str:
@@ -1656,6 +1718,62 @@ class Renderer:
             return f"{label} — {idiom} ({clause})" + self._heater_legend_caveat()
         return f"{label} — {idiom}" + self._heater_legend_caveat()
 
+    # ---- provisional heater ink ---------------------------------------------
+    # A heater layer nothing has established used to be drawn in exactly the
+    # ink of one that has been read and proved: solid green, top layer, same
+    # stroke. The caveat lived only in a legend suffix and a footer line — and
+    # on a phone the footer is off the right edge of the screen. The V2 reads
+    # found two boards whose heater wiring was wrong in kind, and both were
+    # already marked "not established" in reference/heaters.yaml; the drawing
+    # just did not show it where the eye goes. So the STATUS IS IN THE INK:
+    # where heater_fully_declared is false (the same verdict check_heaters.py
+    # records as `fully_established`), every heater conductor is dashed and
+    # faded, in both styles, and the legend keys that look. Dash AND opacity —
+    # never colour alone. Butt caps, because a round cap on a 1.5 px stroke
+    # eats most of a short gap.
+    HEATER_PROVISIONAL_DASH = (5.0, 3.5)
+    HEATER_PROVISIONAL_OPACITY = 0.7
+
+    @property
+    def heater_provisional(self) -> bool:
+        """Is this drawing's heater ink drawn provisional? True wherever the
+        layout carries heater runs and its heater layer is not fully declared —
+        not declared at all, declared in part, pending a legible copy, or with
+        no factory board-layout sheet to read (`heaters_unsourced`)."""
+        cached = getattr(self, "_heater_provisional", None)
+        if cached is None:
+            cached = bool(self._layout_has_twisted and not self.heater_fully_declared)
+            self._heater_provisional = cached
+        return cached
+
+    def heater_ink(self, s: float = 1.0) -> str:
+        """Extra stroke attributes for heater ink: empty on an established
+        layer (today's look, untouched), dash + opacity + butt caps on a
+        provisional one. `s` scales the dash for legend swatches."""
+        if not self.heater_provisional:
+            return ""
+        a, b = self.HEATER_PROVISIONAL_DASH
+        return (f' stroke-dasharray="{fmt(a * s)} {fmt(b * s)}"'
+                f' opacity="{fmt(self.HEATER_PROVISIONAL_OPACITY)}"')
+
+    def heater_linecap(self) -> str:
+        return "butt" if self.heater_provisional else "round"
+
+    def heater_provisional_label(self) -> str:
+        """The legend key for the provisional look. Two different gaps, two
+        different sentences: a board with a factory sheet nobody has read the
+        heater legs off yet, and a board with no factory board-layout sheet at
+        all, where "not yet read" would imply a drawing waiting to be read."""
+        if self.heaters_unsourced:
+            return ("heater wiring with no factory layout drawing to read it "
+                    "from (provisional)")
+        return "heater wiring not yet read from the factory drawing (provisional)"
+
+    def _provisional_rule(self, cx, y, s, colour, width, length=18.0):
+        return (f'<line x1="{fmt(cx)}" y1="{fmt(y - 3*s)}" x2="{fmt(cx + length*s)}" '
+                f'y2="{fmt(y - 3*s)}" stroke="{colour}" stroke-width="{fmt(width*s)}" '
+                f'stroke-linecap="butt"{self.heater_ink(s)}/>')
+
     def _heater_legend_caveat(self) -> str:
         """The legend is where a reader goes to learn what the green ink means,
         so it is where an unestablished leg grouping has to be said. The footer
@@ -1670,10 +1788,11 @@ class Renderer:
         colour = colour or HEATER
         d1, d2 = twisted_strands([(cx, y - 3 * s), (cx + 20 * s, y - 3 * s)],
                                  amp=2.6 * s, wavelen=8.0 * s)
+        ink, cap = self.heater_ink(s), self.heater_linecap()
         return (f'<path d="{d1}" fill="none" stroke="{colour}" '
-                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="round"/>'
+                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="{cap}"{ink}/>'
                 f'<path d="{d2}" fill="none" stroke="{colour}" '
-                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="round"/>')
+                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="{cap}"{ink}/>')
 
     def _hop_swatch(self, cx, y, s, colour):
         hd = hopped_path([(cx, y - 3 * s), (cx + 34 * s, y - 3 * s)],
@@ -2242,6 +2361,11 @@ class Renderer:
         right = self.board_x + max(
             text_width(title, house_ts, spacing="0.08em"),
             text_width(title.upper(), sheet_ts, spacing="0.14em"))
+        # The derived banner hangs under the title and the drawing is pushed
+        # down by its height afterwards, so a lane passing under the BANNER
+        # (wider than the title on some boards) must be held clear too.
+        if self.board_derived:
+            right = max(right, self.board_x + self._banner_box(cs)[2])
         need = 0
         for row, c_lo, c_hi in segs:
             # (a) the lane has to be on the sheet at all
@@ -2251,6 +2375,64 @@ class Renderer:
                 need = max(need, bottom + TITLE_LANE_CLEAR - BOARD_TOP_PAD
                            - row * ROWGAP)
         return int(math.ceil(need))
+
+    # ---- derived-board banner ----------------------------------------------
+    # Twelve boards have no factory board-layout drawing behind their
+    # arrangement: it is derived from the circuit's schematic, and their titles
+    # say "(derived)" (the documented convention, docs/layout-schema.md). That
+    # tag was the only marker and it is easy to miss, while the drawing itself
+    # looks exactly like a board redrawn from a factory sheet. So a derived
+    # board carries a banner under its title, in both styles, and the amp page
+    # repeats it. The test is the title marker alone: a source description
+    # can say "not derived from the schematic" (the 5G9's does).
+    BANNER_TEXT = "Arrangement derived from the schematic — not a factory layout"
+
+    @property
+    def board_derived(self) -> bool:
+        title = str((self.layout.get("board", {}) or {}).get("title") or "")
+        return "(derived)" in title.lower()
+
+    def _banner_box(self, cs):
+        """(x0, y0, x1, y1, text_size) of the banner, shared by both styles so
+        the two drawings of one board keep a common geometry. It sits below
+        the lower of the two titles (the sheet's underline included)."""
+        size = round(11 * cs, 2)
+        title_bottom = 20 + max(round(17 * cs, 2) * 1.22,
+                                round(18 * cs, 2) + 7.5 + 0.6 * cs)
+        y0 = title_bottom + 8 * cs
+        pad = 9 * cs
+        w = max(text_width(self.BANNER_TEXT, size, spacing="0.06em"),
+                text_width(self.BANNER_TEXT.upper(), size, spacing="0.1em"))
+        return (self.board_x, y0, self.board_x + w + 2 * pad, y0 + size * 2.0, size)
+
+    def _banner_headroom(self) -> int:
+        if not self.board_derived:
+            return 0
+        cs = min(1.62, max(0.92, self.width / CHROME_REF_W))
+        x0, y0, x1, y1, _size = self._banner_box(cs)
+        title_bottom = 20 + max(round(17 * cs, 2) * 1.22,
+                                round(18 * cs, 2) + 7.5 + 0.6 * cs)
+        return int(math.ceil(y1 - title_bottom))
+
+    def derived_banner(self, els, *, stroke, fill, ink, upper=False,
+                       spacing="0.06em"):
+        """Draw the banner (a ruled box with one line of type) on a derived
+        board; nothing otherwise. Both pieces are recorded as chrome, so the
+        bounds lint measures them."""
+        if not self.board_derived:
+            return
+        x0, y0, _x1, y1, size = self._banner_box(self.cs)
+        s = self.BANNER_TEXT.upper() if upper else self.BANNER_TEXT
+        # Height and position are shared by both styles; the box is as wide as
+        # this style's own lettering (the shared box allows for the wider one).
+        x1 = x0 + text_width(s, size, spacing=spacing) + 18 * self.cs
+        els.append(f'<rect x="{fmt(x0)}" y="{fmt(y0)}" width="{fmt(x1 - x0)}" '
+                   f'height="{fmt(y1 - y0)}" rx="{fmt(2 * self.cs)}" fill="{fill}" '
+                   f'stroke="{stroke}" stroke-width="{fmt(1.4 * self.cs)}"/>')
+        self.chrome_mark(x0, y0, x1, y1, "chrome banner")
+        self.chrome_text(els, x0 + 9 * self.cs, y0 + (y1 - y0) / 2 + size * 0.36, s,
+                         ink, size, font=FONT_DISP, weight=700, spacing=spacing,
+                         tag="chrome banner")
 
     def _top_label_rise(self, item):
         """How far above a TOP-edge item's centre its label band's cap-top
@@ -3811,9 +3993,13 @@ class Renderer:
             casing = (f'<path d="{center}" fill="none" stroke="{WIRE_CASING}" '
                       f'stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round" '
                       f'opacity="0.6"/>')
+            # An unestablished layer's strands are dashed and faded (see
+            # heater_provisional); the casing stays solid, so the run still
+            # reads as one conductor through its gaps.
             strands = "".join(
                 f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="1.7" '
-                f'stroke-linecap="round" stroke-linejoin="round"/>'
+                f'stroke-linecap="{self.heater_linecap()}" stroke-linejoin="round"'
+                f'{self.heater_ink()}/>'
                 for d in (d1, d2) if d)
             return casing + strands, (ends or [pts[0], pts[-1]])
         stroke = colour_hex(colour) if colour else WIRE_NEUTRAL
@@ -3909,8 +4095,10 @@ class Renderer:
         for r in range(self.rows):
             for c in range(self.cols):
                 x, y = self.ex(c), self.ey(r)
-                els.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.4" fill="{EYELET_HOLE}" '
-                           f'opacity="0.5"/>')
+                els.append(sem_group(
+                    f"eyelet-{r}-{c}", LAYER_BOARD,
+                    f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.4" fill="{EYELET_HOLE}" '
+                    f'opacity="0.5"/>'))
         # legacy soft leads (under everything)
         for lead in self.leads:
             els.append(self.lead_run(lead))
@@ -3931,7 +4119,7 @@ class Renderer:
         # ground bus (under the coloured runs — it is the reference rail)
         for b in bus:
             svg, tp = self.bus_wire(b["spec"], b["j"], b["pts"])
-            els.append(svg)
+            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg))
             bus_pts += tp
         # routed hookup runs (twisted heater pairs are deferred below the part
         # loops — they must draw ABOVE the socket discs so the pin landing on
@@ -3944,23 +4132,23 @@ class Renderer:
                 continue
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     hops.get(("run", r["i"]), {}))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         # off-board stubs and board parts, GEOMETRY only: every label they own
         # is QUEUED (see lab()) and resolved in the final text pass below, once
         # every wire, body and terminal dot is known.
         for it in self.offboard:
             geom, _ = self.off_stub(it)
-            els.append(geom)
+            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it)))
         for p in self.parts:
             geom, _ = self.part_body(p)
-            els.append(geom)
+            els.append(sem_group(p["ref"], LAYER_PART, geom))
         # heater twisted pairs, above the sockets
         for r in twisted_runs:
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     forks=r.get("forks"), ends=r.get("ends"),
                                     single=r.get("single", False))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         # Socket rims, restruck over the wiring: a heater pair that lands on a
         # pin has to cross the rim to get there, and a conductor must never
@@ -3996,6 +4184,7 @@ class Renderer:
         ts = self.cz(17)
         self.chrome_text(els, bx, 20 + ts, title, INK, ts, font=FONT_DISP,
                          weight=600, spacing="0.08em", tag="chrome title")
+        self.derived_banner(els, stroke=AMBER, fill=WELL, ink=AMBER)
         # attribution, footnotes and the legends, as one measured stack
         self._draw_footer(els)
         body = "\n".join(els)
@@ -5050,7 +5239,8 @@ class SheetRenderer(Renderer):
                       f'stroke-linejoin="round"/>')
             strands = "".join(
                 f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="1.5" '
-                f'stroke-linecap="round" stroke-linejoin="round"/>'
+                f'stroke-linecap="{self.heater_linecap()}" stroke-linejoin="round"'
+                f'{self.heater_ink()}/>'
                 for d in (d1, d2) if d)
             return casing + strands, (ends or [pts[0], pts[-1]])
         stroke = SHEET_WIRE.get(str(colour).lower(), SH_NEUTRAL) if colour else SH_NEUTRAL
@@ -5105,8 +5295,10 @@ class SheetRenderer(Renderer):
         for r in range(self.rows):
             for c in range(self.cols):
                 x, y = self.ex(c), self.ey(r)
-                els.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.1" fill="none" '
-                           f'stroke="{SH_FAINT}" stroke-width="0.8"/>')
+                els.append(sem_group(
+                    f"eyelet-{r}-{c}", LAYER_BOARD,
+                    f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.1" fill="none" '
+                    f'stroke="{SH_FAINT}" stroke-width="0.8"/>'))
         for lead in self.leads:
             els.append(self.lead_run(lead))
         halo_slot = len(els)          # see Renderer.render()
@@ -5117,7 +5309,7 @@ class SheetRenderer(Renderer):
         run_pts: list[tuple[float, float]] = []
         for b in bus:
             svg, tp = self.bus_wire(b["spec"], b["j"], b["pts"])
-            els.append(svg)
+            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg))
             bus_pts += tp
         twisted_runs = []
         for r in runs:
@@ -5126,19 +5318,19 @@ class SheetRenderer(Renderer):
                 continue
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     hops.get(("run", r["i"]), {}))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         for it in self.offboard:
             geom, _ = self.off_stub(it)
-            els.append(geom)
+            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it)))
         for p in self.parts:
             geom, _ = self.part_body(p)
-            els.append(geom)
+            els.append(sem_group(p["ref"], LAYER_PART, geom))
         for r in twisted_runs:
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     forks=r.get("forks"), ends=r.get("ends"),
                                     single=r.get("single", False))
-            els.append(svg)
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
             run_pts += tp
         # Socket rims, restruck over the wiring: a heater pair that lands on a
         # pin has to cross the rim to get there, and a conductor must never
@@ -5168,6 +5360,8 @@ class SheetRenderer(Renderer):
         els.append(f'<line x1="{fmt(bx)}" y1="{fmt(ty + 7.5)}" '
                    f'x2="{fmt(bx + 0.88 * text_width(title, ts, spacing="0.14em"))}" '
                    f'y2="{fmt(ty + 7.5)}" stroke="{SH_INK}" stroke-width="{fmt(1.2 * self.cs)}"/>')
+        self.derived_banner(els, stroke=SH_INK, fill=SH_PAPER, ink=SH_INK,
+                            upper=True, spacing="0.1em")
         self._draw_footer(els)
         body = "\n".join(els)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {fmt(self.width)} '
@@ -5186,7 +5380,7 @@ class SheetRenderer(Renderer):
     LEADER_INK = SH_INK2
 
     def _wiring_entries(self, fs):
-        out = [self._entry("lead (uncoloured)", 24.0,
+        out = [self._entry(self.NEUTRAL_LEAD_LABEL, 24.0,
                            lambda cx, y, s: self._rule(cx, y, s, SH_NEUTRAL, 2.0), fs)]
         for key in self._colours_used:
             col = SHEET_WIRE.get(key, SH_NEUTRAL)
@@ -5206,7 +5400,14 @@ class SheetRenderer(Renderer):
         if self._has_heater_single:
             out.append(self._entry(
                 self.heater_legend_label("single lead"), 24.0,
-                lambda cx, y, s: self._rule(cx, y, s, SH_HEATER, 1.8), fs))
+                (lambda cx, y, s: self._provisional_rule(cx, y, s, SH_HEATER, 1.8))
+                if self.heater_provisional else
+                (lambda cx, y, s: self._rule(cx, y, s, SH_HEATER, 1.8)), fs))
+        if self.heater_provisional and (self._has_heater_pair or self._has_heater_single):
+            out.append(self._entry(
+                self.heater_provisional_label(), 32.0,
+                lambda cx, y, s: self._provisional_rule(cx, y, s, SH_HEATER, 1.8, 26.0),
+                fs))
         return out
 
     def _joints_entries(self, fs):
