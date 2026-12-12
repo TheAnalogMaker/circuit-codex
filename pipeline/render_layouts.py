@@ -1599,8 +1599,17 @@ class Renderer:
                 f'y2="{fmt(y - 3*s)}" stroke="{colour}" stroke-width="{fmt(width*s)}" '
                 f'stroke-linecap="round"/>')
 
+    # The neutral lead tone means THIS DRAWING RECORDS NO COLOUR for that
+    # lead, not that the wire is bare or colourless. "lead (uncoloured)" read
+    # as the second, a colour fact the drawing does not have. Nor can the key
+    # say the source letters no colour: some sheets letter colours not yet
+    # transcribed, and a derived board's published wiring diagram (DR103)
+    # carries colours that belong to a different board order. So it says only
+    # what is true of every board: no colour is recorded here.
+    NEUTRAL_LEAD_LABEL = "lead (colour not recorded)"
+
     def _wiring_entries(self, fs):
-        out = [self._entry("lead (uncoloured)", 24.0,
+        out = [self._entry(self.NEUTRAL_LEAD_LABEL, 24.0,
                            lambda cx, y, s: self._rule(cx, y, s, WIRE_NEUTRAL, 2.4), fs)]
         for key in self._colours_used:
             col = WIRE.get(key, WIRE_NEUTRAL)
@@ -5254,7 +5263,7 @@ class SheetRenderer(Renderer):
     LEADER_INK = SH_INK2
 
     def _wiring_entries(self, fs):
-        out = [self._entry("lead (uncoloured)", 24.0,
+        out = [self._entry(self.NEUTRAL_LEAD_LABEL, 24.0,
                            lambda cx, y, s: self._rule(cx, y, s, SH_NEUTRAL, 2.0), fs)]
         for key in self._colours_used:
             col = SHEET_WIRE.get(key, SH_NEUTRAL)
