@@ -23,7 +23,7 @@
 * than driven; voltages.yaml gates it against the layout sheet's +380 V and
 * records the circuit sheet's +340 V as the figure that does not close.
 *
-* Fixed-bias supply (305 V AC tap + 470 Ohm-1W + silicon diode + 25 uF/50 V can +
+* Fixed-bias supply (HT-winding bias tap + 470 Ohm-1W + silicon diode + 25 uF/50 V can +
 * 10k-L / 15k divider) is replaced by an ideal -44 V source, exactly as its
 * AC/ripple-filtering role warrants. The 820 Ohm negative-feedback resistor from
 * the OT secondary sits at ~0 V DC and is omitted, as in the corpus's other

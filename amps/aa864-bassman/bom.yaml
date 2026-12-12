@@ -101,7 +101,7 @@ items:
   - { ref: RD2, part: "Wirewound resistor",   value: "4.7 kΩ · 1 W",  role: "Rail dropper, phase-inverter rail → preamp rail" }
   - { ref: C14, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, preamp rail (+380 V on the layout sheet — see the operating-point table)" }
   # --- Bias supply ---
-  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor, off the 305 V AC tap" }
+  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor, fed from a tap on the HT winding between one end and the centre tap — the schematic's fourth winding lead, lettered RED-BLUE on the layout; no tap voltage is printed (the 305 V AC legends belong to the end leads)" }
   - { ref: DBIAS, part: "Rectifier diode",    value: "silicon",       role: "Bias-supply rectifier" }
   - { ref: CB1, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter" }
   - { ref: VRBIAS, part: "Linear potentiometer", value: "10 kΩ-L",    role: "Bias adjust — wiper feeds the 220 kΩ grid leaks" }
