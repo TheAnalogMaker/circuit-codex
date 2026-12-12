@@ -1,0 +1,268 @@
+{
+ "schema": 1,
+ "generated_by": "pipeline/render_layouts.py (pipeline/layout_nets.py)",
+ "amp": "5d3",
+ "wiring_claim_verified": true,
+ "dc_gate_passes": true,
+ "heaters_established": false,
+ "heater_pairs": 5,
+ "coverage": {
+  "nets": 31,
+  "proved_dc": 22,
+  "proved_heater": 0,
+  "not_proved": 9,
+  "runs": 77,
+  "runs_with_net": 71,
+  "runs_proved": 61
+ },
+ "nets": {
+  "0": {
+   "node": "0",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "BP1~C11.a": {
+   "node": "BP1",
+   "drawn_nets_for_node": 3,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "BP1~T2.green": {
+   "node": "BP1",
+   "drawn_nets_for_node": 3,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "BP1~T2.plate": {
+   "node": "BP1",
+   "drawn_nets_for_node": 3,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "BP2": {
+   "node": "BP2",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "BP3": {
+   "node": "BP3",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G2A": {
+   "node": "G2A",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G6A": {
+   "node": "G6A",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G6B": {
+   "node": "G6B",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "GAY1": {
+   "node": "GAY1",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "GAY2": {
+   "node": "GAY2",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "GPI": {
+   "node": "GPI",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "J2A": {
+   "node": "J2A",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "J2B": {
+   "node": "J2B",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K2A": {
+   "node": "K2A",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K2B": {
+   "node": "K2B",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K66": {
+   "node": "K66",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "KAY": {
+   "node": "KAY",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P2A": {
+   "node": "P2A",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P2B": {
+   "node": "P2B",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "PAY1": {
+   "node": "PAY1",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "PAY2": {
+   "node": "PAY2",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C2.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C3.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C5.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C6.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PT.red1": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PT.red2": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PT.yellow1": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~SPK.sleeve": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~SPK.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  }
+ }
+}

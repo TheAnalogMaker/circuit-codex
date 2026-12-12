@@ -786,9 +786,9 @@ can find, highlight or toggle it without parsing geometry:
 
 The vocabulary is fixed at these six layers: `board`, `part`, `offboard`,
 `wire`, `heater` and `ground`. `wire` covers signal and supply leads alike.
-Which of the two a plain run carries is a claim about its net, so the renderer
-does not guess it from paint; that split waits for net data (`data-net`, from
-the equivalence gate's `LayoutGraph`).
+Which of the two a plain run carries is a claim about its net, and the net data
+below can't make that split honestly. See
+[Why there is no supply/signal layer](#why-there-is-no-supplysignal-layer).
 
 Three rules a consumer must know:
 
@@ -813,6 +813,102 @@ Three rules a consumer must know:
 A `<g>` with no presentation attributes changes nothing a renderer paints. The
 change that added these groups was checked by rasterising all 82 drawings
 before and after with `rsvg-convert`; every image was identical.
+
+### Net ids and the net highlight (`data-net`, `data-terms`)
+
+The amp page lets a reader tap a lead or an eyelet and see every run on that
+net. A highlight is a claim about the board, so what carries a net, what the
+net is called and which nets the page may light are fixed here, in
+`pipeline/layout_nets.py`, and nowhere else.
+
+**What carries a net.**
+
+| Object | Attribute |
+|---|---|
+| Routed run (`run-<i>`) | `data-net="<id>"` |
+| Ground-bus segment (`bus-<j>`) | `data-net` of the ground net |
+| Grid eyelet (`eyelet-<row>-<col>`) | `data-net`, where a part lead or a run lands on it |
+| Part or off-board stub | `data-terms="<term> <x> <y> <id>;…"`: each terminal the drawing wires, its point in this drawing's coordinates and its net, sorted by terminal. `<term>` is `a`/`b` for a two-lead part, `pin6`, `lug2`, `tip`, a lead colour (`red-yellow`), or `body` for a bare jack. |
+
+An object with no net carries no attribute.
+
+**What a net is.** A net is the set of terminals the drawing joins: a fresh
+`LayoutGraph` over the board as drawn, before any `net_map` contraction. A
+`series_bridge` grid stopper, or two co-anchored transformer leads, makes two
+drawn nets into one netlist node. They stay two nets here, because lighting
+both would show copper that the board doesn't join.
+
+**Heater wiring.** A heater run carries a net only where the board's heater
+layer is established (`heater_fully_declared`, the DECLARED state that
+`check_heaters.py` proves). On a board whose layer isn't established, heater
+runs carry no net, and the graph is built without them, so not even the ground
+net lights an unestablished heater lead. A twisted pair never carries a net. It
+is two conductors drawn as one run, and the graph can't name its legs.
+
+**Net ids.** An id is stable across regenerations and is never positional:
+
+| The net | Its id |
+|---|---|
+| The DC gate ties it to node `N`, and no other drawn net is on `N` | `N` (for example `P1A`) |
+| The ground bus | `0` |
+| The DC gate ties it to node `N`, which other drawn nets share | `N~<lowest terminal>` (for example `BP1~T2.blue`) |
+| The DC gate ties it to no node | `~<lowest terminal>` (for example `~V1.pin4`) |
+
+The lowest terminal is the first part terminal in sorted order. A bare eyelet
+coordinate (`@0,3`) is used only for a net that has no part terminal at all.
+A node name never contains `~`, so the three forms can't collide.
+
+**Which nets are proved.** Only a proved net lights up.
+
+- `dc`: the board claims `wiring_claim: verified`, the equivalence gate
+  passes, and the net holds at least one terminal whose node the gate checks:
+  the ground bus, an anchored tube pin, or a lead of a modelled two-lead part.
+  A net that reaches its node only through a `net_map` anchor is declared, not
+  proved.
+- `heater`: an established heater layer's own net, on a board that claims its
+  wiring and draws no twisted pairs, so the highlight is the whole leg.
+  `check_heaters.py` proves it, not the DC gate, and the page says so.
+- Anything else isn't proved. The sidecar records why: `unclaimed` (the
+  board's wiring isn't claimed, so the gate is report-only), `outside-dc` (the
+  DC model leaves it out: the supply front end, controls, AC wiring),
+  `declared-only` (above), `heater-pairs` or `gate-failing`.
+
+5F8-A, 5G9 and S1484 solve cleanly but carry no wiring claim, so none of
+their nets is proved.
+
+**The sidecar.** `amps/<id>/layout-nets.json` is generated with the SVGs and
+gated by `check_layouts.py` in the same way. It lists each net's id, node,
+proof, reason, `drawn_nets_for_node` and `omits_heater_wiring` (the drawing
+joins heater wiring to the net that the net leaves out, so the page says so),
+plus the board's coverage counts. It never lists runs, because run indices are
+positional.
+
+**Voltages.** The page shows a net's published chart voltage and its
+simulated voltage only where both of these hold:
+
+- the net is proved `dc` and its node has a row in the page's operating-point
+  table;
+- `drawn_nets_for_node` is 1.
+
+A chart value was read at one point, and several drawn nets on one node don't
+say which point that was. The output-transformer primary is the usual case:
+the netlist puts the plates on the B+ node, but a chart's B+ figure was not
+read at a plate. Where several drawn nets share a node, the page names the node
+and points to the table. The two figures are shown side by side and never
+merged or rounded together.
+
+#### Why there is no supply/signal layer
+
+The layer toggles split out heaters and the ground bus only. A power-supply
+layer would have to come from the netlist, and the netlist can't say which
+nodes are supply nodes. The only supplies it marks are its ideal sources: B+1
+and, in most amps, the bias supply. Some netlists also use zero-volt sources as
+current probes on plate nodes. Dropper nodes (B+2, B+3) are ordinary nodes,
+and the output plates sit on the B+1 node itself, because the DC model leaves
+out the transformer winding. Naming supply nodes by a `BP` prefix would be a
+guess about names, not a fact. And a third to a half of each board's drawn nets
+have no node at all, so a "signal" layer would file every one of them as
+signal by default.
 
 ### Self-review (mandatory)
 

@@ -12,7 +12,9 @@ gated the same way. For each layout and each style it checks that:
   * the committed SVG exists;
   * that SVG is well-formed XML with an <svg> root;
   * the committed SVG matches a fresh render (the renderer is deterministic, so
-    a stale checked-in SVG is a failure — regenerate with render_layouts.py); and
+    a stale checked-in SVG is a failure — regenerate with render_layouts.py);
+  * the committed drawn-net sidecar (amps/<id>/layout-nets.json) matches a
+    fresh one (pipeline/layout_nets.py); and
   * the wiring layer passes the collision lint (render_layouts.lint_layout) —
     near-parallel overlaps and terminal ambiguity. See lint_layout's docstring.
 
@@ -41,7 +43,8 @@ from xml.dom import minidom
 
 import yaml
 
-from render_layouts import lint_layout, render_layout
+from render_layouts import (layout_nets_sidecar_name, lint_layout, render_layout,
+                            render_net_sidecar)
 
 ROOT = Path(__file__).resolve().parent.parent
 WAIVERS_PATH = Path(__file__).resolve().parent / "lint_waivers.yaml"
@@ -87,6 +90,19 @@ def check_one(yml: Path) -> tuple[list[str], list[str]]:
         if committed != rendered:
             errs.append(f"{rel}: {filename} is stale — regenerate with "
                         f"pipeline/render_layouts.py{flag}")
+    # The drawn-net sidecar (board-views PR 9) is generated with the SVGs and
+    # gated the same way: missing or stale is a failure.
+    side = amp_dir / layout_nets_sidecar_name()
+    try:
+        fresh = render_net_sidecar(amp_dir)
+    except Exception as exc:                           # noqa: BLE001
+        errs.append(f"{rel}: net sidecar failed — {exc}")
+    else:
+        if not side.exists():
+            errs.append(f"{rel}: {side.name} missing — run pipeline/render_layouts.py")
+        elif side.read_text() != fresh:
+            errs.append(f"{rel}: {side.name} is stale — regenerate with "
+                        f"pipeline/render_layouts.py")
     return (errs, [])
 
 

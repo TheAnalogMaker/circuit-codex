@@ -810,12 +810,19 @@ LAYER_BOARD, LAYER_PART, LAYER_OFFBOARD = "board", "part", "offboard"
 LAYER_WIRE, LAYER_HEATER, LAYER_GROUND = "wire", "heater", "ground"
 
 
-def sem_group(ref: str, layer: str, inner: str, part: str = "") -> str:
-    """Wrap `inner` in <g data-ref data-layer [data-part]>; empty ink gets no
-    group."""
+def sem_group(ref: str, layer: str, inner: str, part: str = "",
+              net: str = "", terms: str = "") -> str:
+    """Wrap `inner` in <g data-ref data-layer [data-part] [data-net]
+    [data-terms]>; empty ink gets no group. `net` is the drawn net a run,
+    bus segment or eyelet is on; `terms` lists a part's or stub's terminals
+    with their nets (see Renderer.net_attrs and docs/layout-schema.md)."""
     if not inner:
         return inner
     extra = f' data-part="{esc(part)}"' if part else ""
+    if net:
+        extra += f' data-net="{esc(net)}"'
+    if terms:
+        extra += f' data-terms="{esc(terms)}"'
     return f'<g data-ref="{esc(ref)}" data-layer="{layer}"{extra}>{inner}</g>'
 
 
@@ -4079,8 +4086,31 @@ class Renderer:
         return compute_hops(wires)
 
     # ---- assemble -----------------------------------------------------------
+    # ---- drawn nets (board-views PR 9) ---------------------------------------
+    def net_table(self) -> dict:
+        """The board's drawn nets, from pipeline/layout_nets.py: an id per
+        run, eyelet and terminal, scoped to what the gates prove. Both styles
+        read the same table, so a net keeps its id across the style switch."""
+        if getattr(self, "_net_table", None) is None:
+            import layout_nets   # lazy: it imports verify_layout_nets, which imports this
+            self._net_table = layout_nets.board_nets(self.amp_id, self.layout, self.bom)
+        return self._net_table
+
+    def net_terms(self, owner: str) -> str:
+        """`data-terms` for one part or stub: `term x y net` per terminal the
+        drawing wires, `;`-separated, sorted by terminal. The position is the
+        terminal's own point in this drawing, so a page can hit-test it."""
+        out = []
+        for term, member, nid in self.net_table()["terms"].get(owner, []):
+            pos = self.resolve(member, "net_terms")
+            if pos is None:
+                continue
+            out.append(f"{term} {fmt(pos[0])} {fmt(pos[1])} {nid}")
+        return ";".join(out)
+
     def render(self) -> str:
         els = []
+        nets = self.net_table()
         term_pts: list[tuple[float, float]] = []
         # board panel
         bx, by, bw, bh = self.board_x, self.board_y, self.board_w, self.board_h
@@ -4098,7 +4128,8 @@ class Renderer:
                 els.append(sem_group(
                     f"eyelet-{r}-{c}", LAYER_BOARD,
                     f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.4" fill="{EYELET_HOLE}" '
-                    f'opacity="0.5"/>'))
+                    f'opacity="0.5"/>',
+                    net=nets["eyelets"].get(f"{r}-{c}", "")))
         # legacy soft leads (under everything)
         for lead in self.leads:
             els.append(self.lead_run(lead))
@@ -4119,7 +4150,8 @@ class Renderer:
         # ground bus (under the coloured runs — it is the reference rail)
         for b in bus:
             svg, tp = self.bus_wire(b["spec"], b["j"], b["pts"])
-            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg))
+            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg,
+                                 net=nets["bus"] or ""))
             bus_pts += tp
         # routed hookup runs (twisted heater pairs are deferred below the part
         # loops — they must draw ABOVE the socket discs so the pin landing on
@@ -4132,23 +4164,27 @@ class Renderer:
                 continue
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     hops.get(("run", r["i"]), {}))
-            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg,
+                                 net=nets["runs"].get(r["i"], "")))
             run_pts += tp
         # off-board stubs and board parts, GEOMETRY only: every label they own
         # is QUEUED (see lab()) and resolved in the final text pass below, once
         # every wire, body and terminal dot is known.
         for it in self.offboard:
             geom, _ = self.off_stub(it)
-            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it)))
+            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it),
+                                 terms=self.net_terms(stub_ref(it))))
         for p in self.parts:
             geom, _ = self.part_body(p)
-            els.append(sem_group(p["ref"], LAYER_PART, geom))
+            els.append(sem_group(p["ref"], LAYER_PART, geom,
+                                 terms=self.net_terms(p["ref"])))
         # heater twisted pairs, above the sockets
         for r in twisted_runs:
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     forks=r.get("forks"), ends=r.get("ends"),
                                     single=r.get("single", False))
-            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg,
+                                 net=nets["runs"].get(r["i"], "")))
             run_pts += tp
         # Socket rims, restruck over the wiring: a heater pair that lands on a
         # pin has to cross the rim to get there, and a conductor must never
@@ -5277,6 +5313,7 @@ class SheetRenderer(Renderer):
     # ---- assemble -----------------------------------------------------------
     def render(self) -> str:
         els = []
+        nets = self.net_table()
         bx, by, bw, bh = self.board_x, self.board_y, self.board_w, self.board_h
         # drafting-sheet page frame: a double rule around the whole sheet
         els.append(f'<rect x="6" y="6" width="{fmt(self.width - 12)}" '
@@ -5298,7 +5335,8 @@ class SheetRenderer(Renderer):
                 els.append(sem_group(
                     f"eyelet-{r}-{c}", LAYER_BOARD,
                     f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="2.1" fill="none" '
-                    f'stroke="{SH_FAINT}" stroke-width="0.8"/>'))
+                    f'stroke="{SH_FAINT}" stroke-width="0.8"/>',
+                    net=nets["eyelets"].get(f"{r}-{c}", "")))
         for lead in self.leads:
             els.append(self.lead_run(lead))
         halo_slot = len(els)          # see Renderer.render()
@@ -5309,7 +5347,8 @@ class SheetRenderer(Renderer):
         run_pts: list[tuple[float, float]] = []
         for b in bus:
             svg, tp = self.bus_wire(b["spec"], b["j"], b["pts"])
-            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg))
+            els.append(sem_group(f"bus-{b['j']}", LAYER_GROUND, svg,
+                                 net=nets["bus"] or ""))
             bus_pts += tp
         twisted_runs = []
         for r in runs:
@@ -5318,19 +5357,23 @@ class SheetRenderer(Renderer):
                 continue
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     hops.get(("run", r["i"]), {}))
-            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg,
+                                 net=nets["runs"].get(r["i"], "")))
             run_pts += tp
         for it in self.offboard:
             geom, _ = self.off_stub(it)
-            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it)))
+            els.append(sem_group(stub_ref(it), LAYER_OFFBOARD, geom, stub_part(it),
+                                 terms=self.net_terms(stub_ref(it))))
         for p in self.parts:
             geom, _ = self.part_body(p)
-            els.append(sem_group(p["ref"], LAYER_PART, geom))
+            els.append(sem_group(p["ref"], LAYER_PART, geom,
+                                 terms=self.net_terms(p["ref"])))
         for r in twisted_runs:
             svg, tp = self.run_wire(r["spec"], r["i"], r["pts"],
                                     forks=r.get("forks"), ends=r.get("ends"),
                                     single=r.get("single", False))
-            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg))
+            els.append(sem_group(f"run-{r['i']}", run_layer(r["spec"]), svg,
+                                 net=nets["runs"].get(r["i"], "")))
             run_pts += tp
         # Socket rims, restruck over the wiring: a heater pair that lands on a
         # pin has to cross the rim to get there, and a conductor must never
@@ -5806,9 +5849,27 @@ def render_all(write: bool = True, style: str = "house",
         out = yml.parent / ("layout-sheet.svg" if style == "sheet" else "layout.svg")
         if write:
             out.write_text(svg)
+            # The net sidecar is the same for both styles; either run writes it.
+            side = yml.parent / layout_nets_sidecar_name()
+            side.write_text(render_net_sidecar(yml.parent))
         written.append(out)
         print(f"rendered {out.relative_to(ROOT)} ({len(svg)} bytes)")
     return written
+
+
+def layout_nets_sidecar_name() -> str:
+    import layout_nets
+    return layout_nets.SIDECAR
+
+
+def render_net_sidecar(amp_dir: Path) -> str:
+    """amps/<id>/layout-nets.json: what each drawn net is and whether a gate
+    proves it (pipeline/layout_nets.py). Checked for staleness by
+    check_layouts.py, like the SVGs."""
+    import layout_nets
+    layout = yaml.safe_load((amp_dir / "layout.yaml").read_text())
+    return layout_nets.sidecar_text(
+        layout_nets.board_nets(amp_dir.name, layout, load_bom(amp_dir)))
 
 
 # ---- --png debug mode ------------------------------------------------------

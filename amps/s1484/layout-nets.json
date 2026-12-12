@@ -1,0 +1,676 @@
+{
+ "schema": 1,
+ "generated_by": "pipeline/render_layouts.py (pipeline/layout_nets.py)",
+ "amp": "s1484",
+ "wiring_claim_verified": false,
+ "dc_gate_passes": true,
+ "heaters_established": true,
+ "heater_pairs": 0,
+ "coverage": {
+  "nets": 82,
+  "proved_dc": 0,
+  "proved_heater": 0,
+  "not_proved": 82,
+  "runs": 208,
+  "runs_with_net": 208,
+  "runs_proved": 0
+ },
+ "nets": {
+  "0": {
+   "node": "0",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "BSCR": {
+   "node": "BSCR",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G1A": {
+   "node": "G1A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G1B": {
+   "node": "G1B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G2A": {
+   "node": "G2A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G2B": {
+   "node": "G2B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G3A": {
+   "node": "G3A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G3B": {
+   "node": "G3B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G7": {
+   "node": "G7",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "G8": {
+   "node": "G8",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K1": {
+   "node": "K1",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K2A": {
+   "node": "K2A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K2B": {
+   "node": "K2B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K3A": {
+   "node": "K3A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "K3B": {
+   "node": "K3B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "NA": {
+   "node": "NA",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "NBIAS": {
+   "node": "NBIAS",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P1A": {
+   "node": "P1A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P1B": {
+   "node": "P1B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P2A": {
+   "node": "P2A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P2B": {
+   "node": "P2B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P3A": {
+   "node": "P3A",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "P3B": {
+   "node": "P3B",
+   "drawn_nets_for_node": 1,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "PLATE~T2.p7": {
+   "node": "PLATE",
+   "drawn_nets_for_node": 2,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "PLATE~T2.p8": {
+   "node": "PLATE",
+   "drawn_nets_for_node": 2,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C10.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C11.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C12.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C16.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C16.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C17.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C18.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C18.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C19.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C2.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C20.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C20.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C21.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C22.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C23.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C24.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C25b.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C25c.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C26.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C26.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C27.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C28.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C3.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C4.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C4.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C5.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C6.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C6.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C7.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C8.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C9.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~C9.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~D1.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~D3.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~D5.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~JA1.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~JA2.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~JB1.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~JB2.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~JTO.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~OL.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PL1.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": true,
+   "omits_heater_wiring": false
+  },
+  "~PL1.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": true,
+   "omits_heater_wiring": false
+  },
+  "~R16.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R17.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R26.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R37.lug2": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R40.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R40.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R42.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R44.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R47.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R49.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R51.lug1": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R55.lug2": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~R56.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~SPK.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  }
+ }
+}

@@ -798,6 +798,13 @@ class Result:
         self.polarity: list = []          # board_polarity() verdicts
         self.electrolytics: list = []     # board_electrolytics() verdicts
         self.shorted_parts: list = []     # shorted_parts() on the drawn board
+        # Board terminals whose node the solve CHECKS, not merely assigns: the
+        # ground bus, every anchored tube pin (check 3) and both leads of every
+        # modelled two-lead part (check 2). A net_map anchor is a declaration
+        # and is not in here. Read by pipeline/layout_nets.py, which marks a
+        # drawn net proved only where it holds one of these.
+        self.checked_terms: set = set()
+        self.gate_uf = None               # the union-find whose roots key node_of_root
 
 
 def _invert_basing(basing: dict) -> dict:
@@ -1049,6 +1056,7 @@ def _check_layout(amp_id: str, layout: dict, bom: dict, net_map=None,
         if score == 0:
             break
     res = best[1]
+    res.gate_uf = uf
     # Rectifier polarity, judged once on the winning trial's node map. It lands
     # in res.polarity, not in the trials' errors, so it cannot sway which
     # half-assignment trial wins; POLARITY_BLOCKING (set since 2026-09-11) then
@@ -1137,6 +1145,7 @@ def _solve(amp_id, layout, R, LG, uf, comps, nodes, net_map, part_terms,
 
     # anchors: ground bus, net_map, tube pins
     assign(GND, "0", "ground bus")
+    res.checked_terms.add(GND)
     for term, node in anchors.items():
         t = LG.term(term, "net_map")
         if t is not None:
@@ -1153,9 +1162,12 @@ def _solve(amp_id, layout, R, LG, uf, comps, nodes, net_map, part_terms,
             if pin is None:
                 continue
             assign(f"{sid}.pin{pin}", node, f"{sid}.pin{pin} ({role})")
+            res.checked_terms.add(f"{sid}.pin{pin}")
 
     # constraint propagation across 2-terminal components present on the board
     two_term = [c for c in comps if c.kind in ("R", "C", "L") and c.ref in part_terms]
+    for c in two_term:
+        res.checked_terms.update(part_terms[c.ref])
     changed = True
     while changed:
         changed = False
