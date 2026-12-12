@@ -13,7 +13,7 @@ board:
   rows: 2
   cols: 56
   title: "5F6 · eyelet board layout"
-caption: "Redrawn from the published Fender 5F6 layout drawing (F-EG) — the principal board components in the order the drawing shows them, with their hookup. Parts the sheet mounts on the tube sockets rather than the board are drawn where they sit: the 1.5 kΩ output grid stoppers and 100 Ω screen resistors at the 5881 sockets, and the 100 kΩ V2A plate load across the 12AX7 socket, between the plate pin and the cathode-follower plate pin that already carries +325 V. The 1 MΩ input grid leaks sit at their input jacks and the 0.1 µF presence capacitor at the presence pot, as the sheet draws them. Each of the four input jacks has its own 68 kΩ grid stopper on the board (R1s/R3s Bright, R2s/R4s Normal), the two of a channel joined at its grid; the jack-normalling contacts have no board terminal and are not drawn. The three 20 µF plate, screen and phase-inverter filter capacitors are in the chassis filter pan, not on the board — the sheet feeds the +432 V and +430 V eyelets from there through a chassis grommet — so only the 8 µF preamp filter appears here. The board's several chassis-ground returns are drawn as one bare ground bus in the house style. The 6.3 V heater chain (green twisted pair, power transformer → pilot lamp → the 5881 pair → the two 12AX7s → the 12AY7) follows the daisy order of the sheet's pin-by-pin heater marks, with the winding centre tap grounded at the chassis; the 83 is directly heated from the 5 V winding and off the 6.3 V chain. The power-transformer primary leads land on chassis switches, off the board. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5F6 layout drawing (F-EG) — the principal board components in the order the drawing shows them, with their hookup. Parts the sheet mounts on the tube sockets rather than the board are drawn where they sit: the 1.5 kΩ output grid stoppers and 100 Ω screen resistors at the 5881 sockets, and the 100 kΩ V2A plate load across the 12AX7 socket, between the plate pin and the cathode-follower plate pin that already carries +325 V. The 1 MΩ input grid leaks sit at their input jacks and the 0.1 µF presence capacitor at the presence pot, as the sheet draws them. Each of the four input jacks has its own 68 kΩ grid stopper on the board (R1s/R3s Bright, R2s/R4s Normal), the two of a channel joined at its grid; the jack-normalling contacts have no board terminal and are not drawn. The three 20 µF plate, screen and phase-inverter filter capacitors are in the chassis filter pan, not on the board — the sheet feeds the +432 V and +430 V eyelets from there through a chassis grommet — so only the 8 µF preamp filter appears here. The board's several chassis-ground returns are drawn as one bare ground bus in the house style. The 6.3 V heater supply floats about the winding's own centre tap, which is grounded. The schematic grounds the winding's middle lead and arrows both ends \"to all 6.3 volt heaters and pilot light\"; the layout letters that lead green-yellow and takes it to one ground lug with the red-yellow HT centre tap. The two green leads land one on each pilot-lamp terminal, and from each terminal the sheet arrows the supply to an x, the mark it puts beside every heater landing, rather than routing it. It is drawn here as two green conductors, one per leg: power transformer → pilot lamp → the two 5881s → the two 12AX7s → the 12AY7. That socket order, and which landing sits on which leg, are this archive's convention. The landings the sheet marks: pins 2 and 7 of each 5881, both bare terminals; and at each noval a strap tying pins 4 and 5, with the centre-tap pin 9 a bare terminal (the 6.3 V parallel grouping). The 83 is directly heated from the separate 5 V winding, its yellow pair on the two filament pins, and is off the 6.3 V chain. The power-transformer primary leads land on chassis switches, off the board. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Bassman' Model 5F6 layout drawing (F-EG), page 1"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_5f6.pdf"
@@ -24,9 +24,89 @@ source:
 # anchor by basing (0 UNANCHORED), and the PI-plate→output-grid couplers
 # (C8/C9), the output grid stoppers (RGS1/RGS2) and the screen resistors
 # (RS1/RS2) are checked as real parts, so a coupler on the wrong grid or a
-# crossed phase-inverter output would fail. Twisted heater runs are validated
-# onto heater pins.
+# crossed phase-inverter output would fail. Heaters, the pilot lamp and the
+# PT/rectifier AC side are outside that DC check (not modelled in netlist.cir);
+# the heater layer is a separate claim, declared below and proved by
+# pipeline/check_heaters.py.
 wiring_claim: verified
+
+# What the heater circuits WIRE, stated as data rather than left to be inferred
+# from pin labels (see docs/layout-schema.md, "The `heaters:` block").
+# pipeline/check_heaters.py proves each entry against the valves' datasheets and
+# against the heater runs drawn below. Crop boxes are native pixels of the two
+# CCITT stencils in the cited PDF, extracted unresampled with pdfimages:
+# "layout" is page 1 (6286 x 3564, 672 ppi), "schematic" page 2 (6039 x 3508,
+# 644 ppi). The socket landings were measured, not read by eye: each socket's
+# rim fitted by least squares (coverage 0.94-1.00), the rim erased and the
+# remaining ink tested for which terminals it joins, the strokes leaving each
+# heater pin's solder dot counted on rings around it, and each "x" mark tested
+# for ink connection to the socket (none is joined).
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, centre-tapped on the green-yellow lead, which is grounded with the red-yellow HT centre tap; neither green leg is grounded"
+    grounded_leg: winding-ct
+    winding_ct: PT.green-yellow
+    source: >-
+      Fender "Bassman" Model 5F6 drawing (F-EG). Page 1's header reads
+      FENDER "BASSMAN" LAYOUT / MODEL 5F6 (layout crop 0,0-3300,450) with
+      F-EG beside it (layout crop 2850,250-3400,450); page 2's reads
+      FENDER "BASSMAN" SCHEMATIC / MODEL 5F6 / F-EG (schematic crop
+      0,0-3300,500). Neither page has a boxed title block. The schematic
+      draws the lowest secondary with three leads: the middle one runs to an
+      open-triangle ground, the glyph the page hangs under the 8-450 filter
+      capacitor (schematic crop 2200,2300-2500,2700), and the two ends to
+      open arrowheads lettered "TO ALL 6.3 VOLT HEATERS AND PILOT LIGHT",
+      with no resistor, pot or ground on either end lead (schematic crop
+      3250,3080-5250,3340). On the layout the GREEN-YELLOW lead and the
+      RED-YELLOW HT centre tap meet at one small open-circle lug, from which
+      a single stroke runs to an open-triangle ground (layout crop
+      450,1550-1050,2340). The two GREEN leads run up to the PILOT LIGHT,
+      one to each of its two terminals; from each terminal a second stroke
+      ends in an arrowhead pointing at an "x" (layout crops 300,450-2400,2450
+      and 1980,640-2380,1060). That x is the mark the sheet puts beside
+      every heater landing, and no conductor is drawn from the lamp to any
+      socket: the chain is arrowed, not routed, so the route, the socket
+      order and which landing sits on which green leg are this archive's
+      convention. At each 5881, pins 2 and 7 are bare terminals, each with
+      an x beside it (layout crops 1550,2450-2150,3000 and
+      2325,2440-2925,2990). At the two 12AX7s and the 12AY7 a short bow
+      outside the socket rim ties pins 4 and 5, touching nothing else, with
+      an x beside it, and pin 9 is a bare terminal with its own x (layout
+      crops 3900,2490-4500,3040; 4625,2490-5225,3040; 5450,2490-6050,3040):
+      the 6.3 V parallel grouping. The x-shaped mark at the middle 12AX7's
+      upper left is the plus sign of its rotated "+180 V." label, whose
+      arrow lands on pin 7, not a heater mark. The 12AY7's keyway measures
+      64.5°, a little narrower than the usual 67-75°; its pin numbers are the
+      numerals printed beside each terminal.
+    sockets:
+      V5: { feed: [7], return: [2] }        # 5881 — pins 2 and 7 bare, each marked x
+      V4: { feed: [7], return: [2] }        # 5881, same
+      V3: { feed: [4, 5], return: [9] }     # 12AX7 at 6.3 V — 4+5 strapped and marked, pin 9 marked
+      V2: { feed: [4, 5], return: [9] }     # 12AX7, same
+      V1: { feed: [4, 5], return: [9] }     # 12AY7, same
+  - id: h5
+    volts: 5.0
+    winding: "5 V rectifier-filament secondary — the transformer's yellow pair"
+    grounded_leg: none
+    source: >-
+      The schematic runs both leads of the top secondary to the 83's
+      filament, the upper one also joining the B+ line toward the standby
+      switch, and puts no ground symbol on that winding (schematic crop
+      3250,2620-4400,3100). On the layout the 83's socket prints no pin
+      numbers. Its two left terminals are small solder dots (inscribed radius
+      about 14 px) that take the two REDs lettered "325 V. AC", the plates;
+      its two right terminals are fat dots (about 21 px). One YELLOW lands on
+      the upper fat terminal, which also sends a lead up toward the standby
+      switch, the B+ out; the other YELLOW curves round the socket's right
+      flank to the lower fat terminal, crossing that B+ lead without a
+      junction dot; there is no ground at either (layout crops
+      675,2450-1275,3000 and 600,1650-1500,3000). The filament pin numbers 1
+      and 4 are the 83's 4C basing, not a print. The filament carries the
+      rectified B+, so neither leg is grounded and it is never on the 6.3 V
+      chain.
+    sockets:
+      V6: { feed: [1], return: [4] }        # 83 directly-heated filament (4C basing; on this board the B+ leaves pin 4)
 
 # Electrolytic lead declarations: see docs/electrolytic-polarity.md for the
 # source crop register and the unresolved DC checks. a/b name actual terminals.
@@ -130,15 +210,15 @@ bus:
 
 runs:
   # --- power transformer secondary → 83 rectifier (marked colours) ---------
-  # The eight PT pigtails stack only a few px apart, so each lead leaves flat on
+  # The nine PT pigtails stack only a few px apart, so each lead leaves flat on
   # its own row before the fan spreads it to a distinct lane — no departure cuts
   # across the tip stacked beside it.
   - { from: PT.red-blue, to: D1.a, via: [[-1.6, 0.01], [-1.6, -0.75], [1.611, -0.75]] }    # bias tap → selenium rectifier
-  - { from: PT.red-yellow, to: [1.45, 1.6], via: [[-1.653, 0.065], [-1.7, 1.3], [1.511, 1.3]] }  # HT centre tap → ground bus
-  - { from: PT.red1, to: V6.pin3, via: [[-0.297, 0.119], [-0.233, 2.75], [4.4, 2.75], [4.4, 1.55]] }  # HT plate 1 (325 V AC)
-  - { from: PT.red2, to: V6.pin2, via: [[-0.45, 0.173], [-0.45, 2.55], [3.1, 2.55]] }        # HT plate 2 (325 V AC)
-  - { from: PT.yellow1, to: V6.pin1, via: [[-1.45, 0.227], [-1.45, 2.3], [1.75, 2.3]] }     # 5 V filament
-  - { from: PT.yellow2, to: V6.pin4, via: [[-1.2, 0.281], [-1.2, 3.05], [3.3, 3.05]] }     # 5 V filament / cathode
+  - { from: PT.red-yellow, to: [1.45, 1.6], via: [[-1.653, 0.057], [-1.7, 1.3], [1.511, 1.3]] }  # HT centre tap → ground bus
+  - { from: PT.red1, to: V6.pin3, via: [[-0.297, 0.105], [-0.233, 2.75], [4.4, 2.75], [4.4, 1.55]] }  # HT plate 1 (325 V AC)
+  - { from: PT.red2, to: V6.pin2, via: [[-0.45, 0.152], [-0.45, 2.55], [3.1, 2.55]] }        # HT plate 2 (325 V AC)
+  - { from: PT.yellow1, to: V6.pin1, via: [[-1.45, 0.199], [-1.45, 2.3], [1.75, 2.3]] }     # 5 V filament
+  - { from: PT.yellow2, to: V6.pin4, via: [[-1.2, 0.246], [-1.2, 3.05], [3.3, 3.05]] }     # 5 V filament / cathode
   - { from: V6.pin4, to: [1, 6], color: red, via: [[4.3, 2.5], [5.6, 1.95]] }              # B+ out (via the chassis standby switch) → B+1
 
   # --- B+ rail: choke, then the 4.7k and 10k droppers ---------------------
@@ -269,21 +349,34 @@ runs:
   - { from: C3.a, to: RK1.a }                      # cathode bypass across the 820 Ω
   - { from: C3.b, to: [1.45, 53.2], via: [[53.2, 0.55]] }
 
-  # --- 6.3 V heater chain (green twisted pair) ----------------------------
-  # Read from the published 5F6 sheet (F-EG), whose heater wiring is marked pin
-  # by pin rather than drawn: the power transformer's green pair feeds the pilot
-  # lamp and then daisy-chains socket to socket in the drawing's physical order —
-  # the two 5881 outputs, the two 12AX7s, the 12AY7 input. The 83 is directly
-  # heated from the 5 V winding, so it is not on this chain; the winding's
-  # green-yellow centre tap is grounded at the chassis.
-  - { from: PT.green, to: PL1.a, style: twisted }
-  - { from: PL1.b, to: V5.pin7, style: twisted, via: [[-1.4, 3.78], [10.6, 3.78], [10.6, 2.6]] }
-  - { from: V5.pin2, to: V4.pin7, style: twisted, via: [[8.4, 2.6], [8.4, 3.8], [18.1, 3.8], [18.1, 2.6]] }
-  - { from: V4.pin2, to: V3.pin4, style: twisted, via: [[15.9, 2.6], [15.9, 3.82], [28, 3.82]] }
-  - { from: V3.pin5, to: V2.pin4, style: twisted, via: [[28, 3.78], [38.5, 3.78]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[38.5, 3.76], [49.5, 3.76]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
-  - { from: PT.green-yellow, to: [1.45, 0.7], via: [[-0.95, 0.39], [-0.95, 1.15], [0.7, 1.15]] }  # heater winding centre tap → ground
+  # --- 6.3 V heaters — a floating pair about the winding's grounded centre
+  # tap (declared above) ---------------------------------------------------
+  # The sheet takes the green-yellow centre tap to ground and lands the two
+  # greens one on each pilot-lamp terminal; from each terminal it ARROWS the
+  # supply to an "x", the mark beside every heater landing, rather than
+  # routing it. So each leg is drawn here as its own green conductor
+  # (style: heater), and the socket order (V5 → V4 → V3 → V2 → V1) and which
+  # landing sits on which leg are this archive's convention. The landings are
+  # the ones the sheet marks: 5881 pins 2 and 7, and at each noval the 4+5
+  # strap (drawn on the sheet) and pin 9. The sheet joins the green-yellow and
+  # the red-yellow at one lug before its ground; this redraw grounds them at
+  # separate points on the ground bus. Same net.
+  - { from: PT.green1, to: PL1.a, style: heater, via: [[-1.95, 0.5], [-1.95, 2.3]] }
+  - { from: PT.green2, to: PL1.b, style: heater, via: [[-2.15, 0.56], [-2.15, 2.62]] }
+  - { from: PL1.a, to: V5.pin7, style: heater, via: [[-1.75, 2.43], [10.4, 2.43]] }
+  - { from: PL1.b, to: V5.pin2, style: heater, via: [[-1.4, 2.55], [8.5, 2.55]] }
+  - { from: V5.pin7, to: V4.pin7, style: heater }
+  - { from: V5.pin2, to: V4.pin2, style: heater }
+  - { from: V4.pin7, to: V3.pin4, style: heater }
+  - { from: V4.pin2, to: V3.pin9, style: heater }
+  - { from: V3.pin4, to: V3.pin5, style: heater }   # 12AX7 pins 4+5 strapped (drawn on the sheet)
+  - { from: V3.pin4, to: V2.pin4, style: heater }
+  - { from: V3.pin9, to: V2.pin9, style: heater }
+  - { from: V2.pin4, to: V2.pin5, style: heater }   # 12AX7 pins 4+5 strapped (drawn on the sheet)
+  - { from: V2.pin4, to: V1.pin4, style: heater }
+  - { from: V2.pin9, to: V1.pin9, style: heater }
+  - { from: V1.pin4, to: V1.pin5, style: heater }   # 12AY7 pins 4+5 strapped (drawn on the sheet)
+  - { from: PT.green-yellow, to: [1.45, 0.7], via: [[-0.95, 0.39], [-0.95, 1.15], [0.7, 1.15]] }  # heater winding centre tap → ground (with the HT centre tap on the sheet)
 
 # net_map — the reviewable data layer reconciling the drawn wiring with the DC
 # netlist for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
