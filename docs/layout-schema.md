@@ -380,16 +380,18 @@ What the gate does with it (`pipeline/check_heaters.py`):
 
 - **`source:` is required and must quote the sheet's marking.** It must
   contain a double-quoted phrase with the word "internal" in it ("INTERNAL
-  GROUND", "INTERNALLY GROUNDED"). No conductor is drawn, so the sheet is the
-  only evidence for the ground, and the declaration has to say where it read it.
+  GROUND", "INTERNALLY GROUNDED"). Quotes are paired left to right, so the
+  word must sit inside one quoted phrase. No conductor is drawn, so the sheet
+  is the only evidence for the ground, and the declaration has to say where it
+  read it.
 - **A drawn centre-tap lead contradicts it.** The two legs must leave one
   transformer's leads, which is where the drawing marks the tap. If that
   transformer also has a heater centre-tap lead drawn, the gate fails: "no lead
   brought out" and a drawn lead cannot both be true. A heater centre-tap lead
   is one whose colour is green-yellow (`PT.green-yellow`, `TR1.green-yellow`),
-  or one named by function, `hct` or `htct` (`T1.hct`). A bare `ct` is not
-  counted, because on these transformers it names the high-tension centre tap
-  or an output transformer's.
+  or one named by function, `hct` (`T1.hct`). A bare `ct` and `htct` are not
+  counted, because on these transformers they name the high-tension centre
+  tap (`PT.htct`) or an output transformer's.
 - **Both legs must stay off the ground bus**, as for any `winding-ct` circuit.
 - The circuit is reported **DECLARED**, with a note that says what was and was
   not proved. The drawing cannot prove an internal ground, because there is
@@ -413,11 +415,8 @@ transformer the factory sheet specifies. Modern drop-in replacements for the
 125P34A (the Hammond 290FX, and the ClassicTone 40-18004, whose title block
 reads "FENDER P/N: 022756 / 125P34A") letter only GRN – GRN for the heater
 winding: they bring out no centre tap, and neither drawing shows one grounded
-internally. A builder must check the transformer actually fitted. If its heater
-winding has no internal ground and no centre-tap lead, the supply floats, and it
-needs an artificial centre tap (two 100 Ω resistors to the chassis, or a
-humdinger) or one leg grounded. If a centre-tap lead is brought out, ground it
-as the blackface boards ground their green-yellow.
+internally. A builder must check the transformer actually fitted, because the
+drawing describes the factory part and not a replacement.
 
 `pipeline/check_heaters.py` proves each declaration against the valve's
 datasheet **and** against the runs actually drawn: supply voltage,

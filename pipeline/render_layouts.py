@@ -624,10 +624,11 @@ def is_heater_run(spec) -> bool:
 
 # The names this corpus gives a HEATER winding's centre-tap lead: the era's
 # green-yellow striped lead (`PT.green-yellow`, `TR1.green-yellow`), or a
-# lead named by function where the sheet records no colour (`T1.hct`,
-# `PT.htct`). A bare `ct` is NOT one of them: on these transformers it names
-# the high-tension centre tap, or an output transformer's.
-HEATER_CT_LEAD_NAMES = {"hct", "htct", "heater-ct", "heater_ct"}
+# lead named by function where the sheet records no colour (`T1.hct`, the
+# S1484's). NOT a bare `ct`, and NOT `htct`: on these transformers those
+# name the high-tension centre tap (`PT.htct` on the JTM100 and Model 1987)
+# or an output transformer's.
+HEATER_CT_LEAD_NAMES = {"hct", "heater-ct", "heater_ct"}
 
 
 def is_heater_ct_lead(lead: str) -> bool:

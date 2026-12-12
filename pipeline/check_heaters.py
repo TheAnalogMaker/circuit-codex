@@ -75,8 +75,8 @@ Checks, each with a planted fault in --selftest:
       `winding_ct: internal` instead. Nothing is drawn to trace, so its
       `source:` must quote the sheet's marking, and the one thing the drawing
       CAN show is checked: the legs leave one transformer, and that
-      transformer has no heater centre-tap lead drawn (a green-yellow, `hct`
-      or `htct` lead would contradict "no lead brought out").
+      transformer has no heater centre-tap lead drawn (a green-yellow or
+      `hct` lead would contradict "no lead brought out").
   W4  the pilot lamp sits ACROSS the supply: both of its terminals are reached
       by a drawn conductor and they sit on the two different legs (on a
       single-ended supply the grounded leg IS the chassis, so a terminal on
@@ -142,7 +142,14 @@ HEATER_ELEMENTS = {"heater", "heater-ct", "filament"}
 # `winding_ct: internal` rests on the sheet's own marking, so the circuit's
 # `source:` must quote it: a double-quoted phrase carrying the word, as the
 # C-FD Twin sheet's "INTERNAL GROUND" or the Showman's "INTERNALLY GROUNDED".
-INTERNAL_QUOTE = re.compile(r'"[^"]*\binternal[^"]*"', re.IGNORECASE)
+# Quotes are PAIRED left to right before the word is looked for, so the gap
+# between one quoted phrase and the next can never pass for a quotation.
+QUOTED = re.compile(r'"([^"]*)"')
+INTERNAL_WORD = re.compile(r"\binternal", re.IGNORECASE)
+
+
+def quotes_internal_marking(source) -> bool:
+    return any(INTERNAL_WORD.search(q) for q in QUOTED.findall(str(source or "")))
 
 
 # ---------------------------------------------------------------------------
@@ -381,7 +388,7 @@ def check_layout(amp_id: str, layout: dict, bom: dict,
         internal_ct = str(winding_ct or "").strip().lower() == "internal"
         if internal_ct:
             winding_ct = "internal"
-            if not INTERNAL_QUOTE.search(str(circuit.get("source", "") or "")):
+            if not quotes_internal_marking(circuit.get("source")):
                 res.errors.append(
                     f"{tag}: winding_ct: internal must quote the sheet's marking "
                     f"in `source:` (a double-quoted phrase such as \"INTERNAL "
@@ -1347,6 +1354,12 @@ def selftest() -> int:
     def unquote_source(m):
         m["heaters"][0]["source"] = "The schematic grounds the centre tap internally."
 
+    def straddle_source(m):
+        # "internally" sits BETWEEN two quoted phrases; a pattern that let a
+        # closing quote pair with the next opening one would pass this
+        m["heaters"][0]["source"] = ('The "AB763" sheet grounds the tap internally, '
+                                     'see "C-FD".')
+
     def f6a_internal(m):
         m["heaters"][0]["winding_ct"] = "internal"
         m["heaters"][0]["source"] = 'The schematic letters the tap "INTERNAL GROUND".'
@@ -1358,6 +1371,9 @@ def selftest() -> int:
         ("internal: source unquoted", twin_layout, twin_bom, "ab763-twin",
          "the source says 'internally' but quotes no marking off the sheet",
          unquote_source, "must quote the sheet's marking"),
+        ("internal: word between quotes", twin_layout, twin_bom, "ab763-twin",
+         "the source quotes two unrelated phrases with 'internally' between them",
+         straddle_source, "must quote the sheet's marking"),
         ("internal but CT lead drawn", f6a_layout, f6a_bom, "5f6a",
          "the 5F6-A declares its tap internal while still drawing PT.green-yellow "
          "to the chassis",
