@@ -38,6 +38,16 @@ export function loadCorpus() {
   return cached('corpus', readCorpus);
 }
 
+function boardPartRefs(svg) {
+  const refs = new Set();
+  const re = /<g data-ref="([^"]*)" data-layer="(part|offboard)"(?: data-part="([^"]*)")?>/g;
+  for (const m of svg.matchAll(re)) {
+    const ref = m[2] === 'part' ? m[1] : m[3];
+    if (ref) refs.add(ref.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+  }
+  return [...refs];
+}
+
 function readCorpus() {
   const amps = fs.readdirSync(AMPS_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
@@ -78,6 +88,17 @@ function readCorpus() {
         // size the drawing before the lazy image has loaded, and the SVG itself
         // can't say: its root sets width="100%" and no height.
         layoutHeight: vb ? Number(vb[2]) : null,
+        // The parts-list refs the board drawing carries, read from the semantic
+        // groups the renderer writes (docs/layout-schema.md): a board part by its
+        // data-ref, an off-board item by its data-part only: a stub's own id
+        // (PT, TR1) is a layout name, and only data-part ties it to a parts-list
+        // row, even where the two happen to match. The page offers
+        // "Show on board" on exactly these rows. Both styles of a board carry the
+        // same set, so the house drawing stands for both.
+        layoutPartRefs: layoutSvg ? boardPartRefs(layoutSvg) : [],
+        // The data-layer values the drawing carries, so the page offers a layer
+        // toggle only for a layer that is there to hide.
+        layoutLayers: layoutSvg ? [...new Set([...layoutSvg.matchAll(/data-layer="([a-z]+)"/g)].map((m) => m[1]))] : [],
       };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
