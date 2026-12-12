@@ -1398,6 +1398,11 @@ class Renderer:
         # wiring already clears both keep their geometry exactly as it was.
         self.board_y = max(MARGIN_TOP, int(math.ceil(52 + rise + 84)),
                            self._top_lane_y())
+        # A derived board's banner sits under the title (see derived_banner());
+        # the whole drawing moves down by exactly its height, so every clearance
+        # measured from the title above is kept below the banner instead. A
+        # board drawn from a factory layout sheet gets 0 and is unchanged.
+        self.board_y += self._banner_headroom()
         # ---- page-chrome type scale -------------------------------------
         # Board geometry is a fixed px grid (CW/ROWGAP), so a 50-column board
         # renders 2.4x wider than a 20-column one at a near-constant height.
@@ -2356,6 +2361,11 @@ class Renderer:
         right = self.board_x + max(
             text_width(title, house_ts, spacing="0.08em"),
             text_width(title.upper(), sheet_ts, spacing="0.14em"))
+        # The derived banner hangs under the title and the drawing is pushed
+        # down by its height afterwards, so a lane passing under the BANNER
+        # (wider than the title on some boards) must be held clear too.
+        if self.board_derived:
+            right = max(right, self.board_x + self._banner_box(cs)[2])
         need = 0
         for row, c_lo, c_hi in segs:
             # (a) the lane has to be on the sheet at all
@@ -2365,6 +2375,64 @@ class Renderer:
                 need = max(need, bottom + TITLE_LANE_CLEAR - BOARD_TOP_PAD
                            - row * ROWGAP)
         return int(math.ceil(need))
+
+    # ---- derived-board banner ----------------------------------------------
+    # Twelve boards have no factory board-layout drawing behind their
+    # arrangement: it is derived from the circuit's schematic, and their titles
+    # say "(derived)" (the documented convention, docs/layout-schema.md). That
+    # tag was the only marker and it is easy to miss, while the drawing itself
+    # looks exactly like a board redrawn from a factory sheet. So a derived
+    # board carries a banner under its title, in both styles, and the amp page
+    # repeats it. The test is the title marker alone: a source description
+    # can say "not derived from the schematic" (the 5G9's does).
+    BANNER_TEXT = "Arrangement derived from the schematic — not a factory layout"
+
+    @property
+    def board_derived(self) -> bool:
+        title = str((self.layout.get("board", {}) or {}).get("title") or "")
+        return "(derived)" in title.lower()
+
+    def _banner_box(self, cs):
+        """(x0, y0, x1, y1, text_size) of the banner, shared by both styles so
+        the two drawings of one board keep a common geometry. It sits below
+        the lower of the two titles (the sheet's underline included)."""
+        size = round(11 * cs, 2)
+        title_bottom = 20 + max(round(17 * cs, 2) * 1.22,
+                                round(18 * cs, 2) + 7.5 + 0.6 * cs)
+        y0 = title_bottom + 8 * cs
+        pad = 9 * cs
+        w = max(text_width(self.BANNER_TEXT, size, spacing="0.06em"),
+                text_width(self.BANNER_TEXT.upper(), size, spacing="0.1em"))
+        return (self.board_x, y0, self.board_x + w + 2 * pad, y0 + size * 2.0, size)
+
+    def _banner_headroom(self) -> int:
+        if not self.board_derived:
+            return 0
+        cs = min(1.62, max(0.92, self.width / CHROME_REF_W))
+        x0, y0, x1, y1, _size = self._banner_box(cs)
+        title_bottom = 20 + max(round(17 * cs, 2) * 1.22,
+                                round(18 * cs, 2) + 7.5 + 0.6 * cs)
+        return int(math.ceil(y1 - title_bottom))
+
+    def derived_banner(self, els, *, stroke, fill, ink, upper=False,
+                       spacing="0.06em"):
+        """Draw the banner (a ruled box with one line of type) on a derived
+        board; nothing otherwise. Both pieces are recorded as chrome, so the
+        bounds lint measures them."""
+        if not self.board_derived:
+            return
+        x0, y0, _x1, y1, size = self._banner_box(self.cs)
+        s = self.BANNER_TEXT.upper() if upper else self.BANNER_TEXT
+        # Height and position are shared by both styles; the box is as wide as
+        # this style's own lettering (the shared box allows for the wider one).
+        x1 = x0 + text_width(s, size, spacing=spacing) + 18 * self.cs
+        els.append(f'<rect x="{fmt(x0)}" y="{fmt(y0)}" width="{fmt(x1 - x0)}" '
+                   f'height="{fmt(y1 - y0)}" rx="{fmt(2 * self.cs)}" fill="{fill}" '
+                   f'stroke="{stroke}" stroke-width="{fmt(1.4 * self.cs)}"/>')
+        self.chrome_mark(x0, y0, x1, y1, "chrome banner")
+        self.chrome_text(els, x0 + 9 * self.cs, y0 + (y1 - y0) / 2 + size * 0.36, s,
+                         ink, size, font=FONT_DISP, weight=700, spacing=spacing,
+                         tag="chrome banner")
 
     def _top_label_rise(self, item):
         """How far above a TOP-edge item's centre its label band's cap-top
@@ -4116,6 +4184,7 @@ class Renderer:
         ts = self.cz(17)
         self.chrome_text(els, bx, 20 + ts, title, INK, ts, font=FONT_DISP,
                          weight=600, spacing="0.08em", tag="chrome title")
+        self.derived_banner(els, stroke=AMBER, fill=WELL, ink=AMBER)
         # attribution, footnotes and the legends, as one measured stack
         self._draw_footer(els)
         body = "\n".join(els)
@@ -5291,6 +5360,8 @@ class SheetRenderer(Renderer):
         els.append(f'<line x1="{fmt(bx)}" y1="{fmt(ty + 7.5)}" '
                    f'x2="{fmt(bx + 0.88 * text_width(title, ts, spacing="0.14em"))}" '
                    f'y2="{fmt(ty + 7.5)}" stroke="{SH_INK}" stroke-width="{fmt(1.2 * self.cs)}"/>')
+        self.derived_banner(els, stroke=SH_INK, fill=SH_PAPER, ink=SH_INK,
+                            upper=True, spacing="0.1em")
         self._draw_footer(els)
         body = "\n".join(els)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {fmt(self.width)} '

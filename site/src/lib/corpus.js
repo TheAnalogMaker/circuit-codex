@@ -288,9 +288,13 @@ export function boardType(layout) {
   const kind = title.includes('turret') ? 'turret'
     : title.includes('eyelet') ? 'eyelet'
     : 'circuit';
-  // "(derived)" in the title, or a "derived" note on the source, means the board
-  // diagram was reconstructed from the schematic rather than a published layout sheet.
-  const derived = /derived/i.test(title) || /derived/i.test(String(layout?.source?.desc || ''));
+  // "(derived)" in the title means the board diagram was reconstructed from the
+  // schematic rather than a published layout sheet — the documented convention
+  // (docs/layout-schema.md), and the same marker the renderer keys its derived
+  // banner on (Renderer.board_derived). The title marker alone: matching the bare
+  // word anywhere in source.desc also caught the 5G9, whose source says its board
+  // order is "not derived from the schematic".
+  const derived = title.includes('(derived)');
   return { kind, derived };
 }
 

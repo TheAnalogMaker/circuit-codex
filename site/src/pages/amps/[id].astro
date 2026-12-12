@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import VerificationPanel from '../../components/VerificationPanel.astro';
 import HeaterFlag from '../../components/HeaterFlag.astro';
+import DerivedBanner from '../../components/DerivedBanner.astro';
 import { loadVerificationReports, reviewPending, REVIEW_PENDING_NOTE, DRAFT_NOTE, verificationRows } from '../../lib/verification.js';
 import { ampCorrections, archiveRevision } from '../../lib/revisions.js';
 import { loadCorpus, displayId, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, outputStageLabel, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
@@ -343,6 +344,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               </span>
             )}
           </div>
+          <DerivedBanner amp={amp} />
           <HeaterFlag amp={amp} />
           {/* The drawing's own scroll container. Its scrollable width is the whole
               drawing — board, caption and the colour/joint/body legend beneath it,
