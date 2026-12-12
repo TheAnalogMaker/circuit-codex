@@ -375,7 +375,9 @@ s.text("2×12 cabinet + EXT SPKR jack", 352, 180, 1.3)
 YPW = 235
 s.text("Power supply — TR1 125P7D 305-0-305 (125P7DX export), three series silicon diodes per phase, "
        "125C1A choke; no rectifier tube", 26, 205, 1.4)
-s.pt("T1", "125P7D", 50, YPW)
+pt = s.pt("T1", "125P7D", 50, YPW, tap=True)   # pin 6 = the bias tap (see BIAS SUPPLY)
+s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 2, pt["tap"][1])
+s.glabel("HT_TAP", pt["tap"][0] + 2, pt["tap"][1], 0)
 # The AC switch and the fuse sit on OPPOSITE legs of the line, as H-FD draws
 # them: the schematic runs one leg through the AC SWITCH and the other through
 # the 2 AMP SLO-BLO fuse to the primary (6061x3777, crop 2350,2850,4300,3500),
@@ -398,9 +400,6 @@ s.gnd(63, YPW)                                # HT centre tap
 s.wire(58.89, YPW - 5.08, 63, YPW - 5.08)
 s.wire(63, YPW - 5.08, 63, 218)
 s.wire(63, 218, 69.92, 218)
-s.junction(63, 218)
-s.wire(63, 218, 63, 212)
-s.glabel("HT-A", 63, 212, 90)
 for i, ref in enumerate(["D1", "D2", "D3"]):
     x = 75 + 14 * i
     s.sym("DIODE_SS", ref, "Si", x, 218, lx=-2.0, ly=-5.4)
@@ -468,11 +467,22 @@ s.sym("C", "C14", "20u 525V", 256, YPW + 3.81)
 s.gnd(256, YPW + 7.62)
 
 # ============================ BIAS SUPPLY ============================
-s.text("Bias supply — off the 305 V HT lead: 470 Ω · 1 W, one diode, a 25 µF can,",
+s.text("Bias supply — a tap on the HT winding (RED-BLUE on the layout), 470 Ω · 1 W,",
        282, 224, 1.3)
-s.text("then a 10 kΩ-L adjust over a 15 kΩ leg, out at −44 V", 282, 229, 1.3)
+s.text("one diode, a 25 µF can, then a 10 kΩ-L adjust over a 15 kΩ leg, out at −44 V", 282, 229, 1.3)
+# H-FD (schematic 6061x3777, crop 4100,2550,4650,3200): TR1's HT winding has
+# FOUR dotted leads: top end, a tap, the centre tap, bottom end. The 470 1W's
+# lead comes down, crosses the top end's lead with NO junction dot (inscribed
+# radius 8.5 px against 16.3-17.0 px for every dot on the sheet) and lands on
+# the second dot, the tap between the top end and the centre tap. The layout
+# (2115x1548, crop 60,370,540,850) letters that lead RED-BLUE, separate from
+# both RED 305 V AC leads. The sheet's "305 V AC" legends belong to the end
+# leads; neither page prints a voltage for the tap, so none is declared. Here
+# the tap is T1 pin 6, carried by the HT_TAP label, so no wire crosses an end
+# lead. Until 2026-12-12 this sheet fed the 470 from the HT-A label, the upper
+# diode string's end lead (bias-tap reads, 2026-12-12).
 YBS = 250
-s.glabel("HT-A", 282, YBS, 180)
+s.glabel("HT_TAP", 282, YBS, 180)
 s.wire(282, YBS, 291.19, YBS)
 brl, brr = s.series_h("R", "RBIAS", "470 1W", 295, YBS)
 s.wire(brr, YBS, 302.92, YBS)
