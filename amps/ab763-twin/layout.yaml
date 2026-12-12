@@ -43,10 +43,13 @@ wiring_claim: verified
 # suppressed (refit coverage 0.91-1.00 on every socket but the normal
 # channel's 7025, 0.78-0.87, where the copy leaves two arcs of rim unprinted,
 # neither on a heater pin's bearings; the plain fit scored as low as 0.70 at
-# threshold 128 and agrees with the refit on every result), the rim erased and
-# the remaining ink tested for which terminals it joins, the ink inside the rim
-# tested the same way, and the strokes leaving each heater pin's solder dot
-# counted. Both thresholds and both fits agree on every heater pin.
+# threshold 128), the rim erased and the remaining ink tested for which
+# terminals it joins, the ink inside the rim tested the same way, and the
+# strokes leaving each heater pin's solder dot counted. Both thresholds and both
+# fits agree on every conclusion. Where a raw measure did not, the conclusion
+# rests on a further test: leads passing 2.0-3.0 px clear of a 6L6GC's pin 2
+# counted as joins until the dot's own component showed the gap, and one plain
+# fit needed a terminal-assignment fallback before it found the 4+5 strap.
 heaters:
   - id: h63
     volts: 6.3
@@ -76,7 +79,7 @@ heaters:
       chain is arrowed from both legs, not routed. The lower arrow is drawn
       broken between its terminal and the right-hand GREEN it crosses, and
       the crossing carries no junction dot (inscribed radius 2.2 px against
-      4.5-5.4 px for the sheet's junction dots). No conductor is drawn from
+      4.5-5.4 px for the solder and eyelet dots elsewhere on the sheet). No conductor is drawn from
       the lamp to any socket, so the route and the socket order drawn here
       are this archive's convention. At all six novals a bow outside the
       socket rim ties pins 4 and 5 and touches nothing else, and pin 9 is a
