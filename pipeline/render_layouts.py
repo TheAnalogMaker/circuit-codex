@@ -1614,10 +1614,16 @@ class Renderer:
             out.append(self._entry(self.heater_legend_label("twisted pair"),
                                    26.0, self._twist_swatch, fs))
         if self._has_heater_single:
-            out.append(self._entry(self.heater_legend_label("single lead"),
-                                   24.0,
-                                   lambda cx, y, s: self._rule(cx, y, s, HEATER, 2.0),
-                                   fs))
+            out.append(self._entry(
+                self.heater_legend_label("single lead"), 24.0,
+                (lambda cx, y, s: self._provisional_rule(cx, y, s, HEATER, 2.0))
+                if self.heater_provisional else
+                (lambda cx, y, s: self._rule(cx, y, s, HEATER, 2.0)), fs))
+        if self.heater_provisional and (self._has_heater_pair or self._has_heater_single):
+            out.append(self._entry(
+                self.heater_provisional_label(), 32.0,
+                lambda cx, y, s: self._provisional_rule(cx, y, s, HEATER, 2.0, 26.0),
+                fs))
         return out
 
     def heater_legend_label(self, idiom: str) -> str:
@@ -1656,6 +1662,62 @@ class Renderer:
             return f"{label} — {idiom} ({clause})" + self._heater_legend_caveat()
         return f"{label} — {idiom}" + self._heater_legend_caveat()
 
+    # ---- provisional heater ink ---------------------------------------------
+    # A heater layer nothing has established used to be drawn in exactly the
+    # ink of one that has been read and proved: solid green, top layer, same
+    # stroke. The caveat lived only in a legend suffix and a footer line — and
+    # on a phone the footer is off the right edge of the screen. The V2 reads
+    # found two boards whose heater wiring was wrong in kind, and both were
+    # already marked "not established" in reference/heaters.yaml; the drawing
+    # just did not show it where the eye goes. So the STATUS IS IN THE INK:
+    # where heater_fully_declared is false (the same verdict check_heaters.py
+    # records as `fully_established`), every heater conductor is dashed and
+    # faded, in both styles, and the legend keys that look. Dash AND opacity —
+    # never colour alone. Butt caps, because a round cap on a 1.5 px stroke
+    # eats most of a short gap.
+    HEATER_PROVISIONAL_DASH = (5.0, 3.5)
+    HEATER_PROVISIONAL_OPACITY = 0.7
+
+    @property
+    def heater_provisional(self) -> bool:
+        """Is this drawing's heater ink drawn provisional? True wherever the
+        layout carries heater runs and its heater layer is not fully declared —
+        not declared at all, declared in part, pending a legible copy, or with
+        no factory board-layout sheet to read (`heaters_unsourced`)."""
+        cached = getattr(self, "_heater_provisional", None)
+        if cached is None:
+            cached = bool(self._layout_has_twisted and not self.heater_fully_declared)
+            self._heater_provisional = cached
+        return cached
+
+    def heater_ink(self, s: float = 1.0) -> str:
+        """Extra stroke attributes for heater ink: empty on an established
+        layer (today's look, untouched), dash + opacity + butt caps on a
+        provisional one. `s` scales the dash for legend swatches."""
+        if not self.heater_provisional:
+            return ""
+        a, b = self.HEATER_PROVISIONAL_DASH
+        return (f' stroke-dasharray="{fmt(a * s)} {fmt(b * s)}"'
+                f' opacity="{fmt(self.HEATER_PROVISIONAL_OPACITY)}"')
+
+    def heater_linecap(self) -> str:
+        return "butt" if self.heater_provisional else "round"
+
+    def heater_provisional_label(self) -> str:
+        """The legend key for the provisional look. Two different gaps, two
+        different sentences: a board with a factory sheet nobody has read the
+        heater legs off yet, and a board with no factory board-layout sheet at
+        all, where "not yet read" would imply a drawing waiting to be read."""
+        if self.heaters_unsourced:
+            return ("heater wiring with no factory layout drawing to read it "
+                    "from (provisional)")
+        return "heater wiring not yet read from the factory drawing (provisional)"
+
+    def _provisional_rule(self, cx, y, s, colour, width, length=18.0):
+        return (f'<line x1="{fmt(cx)}" y1="{fmt(y - 3*s)}" x2="{fmt(cx + length*s)}" '
+                f'y2="{fmt(y - 3*s)}" stroke="{colour}" stroke-width="{fmt(width*s)}" '
+                f'stroke-linecap="butt"{self.heater_ink(s)}/>')
+
     def _heater_legend_caveat(self) -> str:
         """The legend is where a reader goes to learn what the green ink means,
         so it is where an unestablished leg grouping has to be said. The footer
@@ -1670,10 +1732,11 @@ class Renderer:
         colour = colour or HEATER
         d1, d2 = twisted_strands([(cx, y - 3 * s), (cx + 20 * s, y - 3 * s)],
                                  amp=2.6 * s, wavelen=8.0 * s)
+        ink, cap = self.heater_ink(s), self.heater_linecap()
         return (f'<path d="{d1}" fill="none" stroke="{colour}" '
-                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="round"/>'
+                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="{cap}"{ink}/>'
                 f'<path d="{d2}" fill="none" stroke="{colour}" '
-                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="round"/>')
+                f'stroke-width="{fmt(1.5*s)}" stroke-linecap="{cap}"{ink}/>')
 
     def _hop_swatch(self, cx, y, s, colour):
         hd = hopped_path([(cx, y - 3 * s), (cx + 34 * s, y - 3 * s)],
@@ -3811,9 +3874,13 @@ class Renderer:
             casing = (f'<path d="{center}" fill="none" stroke="{WIRE_CASING}" '
                       f'stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round" '
                       f'opacity="0.6"/>')
+            # An unestablished layer's strands are dashed and faded (see
+            # heater_provisional); the casing stays solid, so the run still
+            # reads as one conductor through its gaps.
             strands = "".join(
                 f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="1.7" '
-                f'stroke-linecap="round" stroke-linejoin="round"/>'
+                f'stroke-linecap="{self.heater_linecap()}" stroke-linejoin="round"'
+                f'{self.heater_ink()}/>'
                 for d in (d1, d2) if d)
             return casing + strands, (ends or [pts[0], pts[-1]])
         stroke = colour_hex(colour) if colour else WIRE_NEUTRAL
@@ -5050,7 +5117,8 @@ class SheetRenderer(Renderer):
                       f'stroke-linejoin="round"/>')
             strands = "".join(
                 f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="1.5" '
-                f'stroke-linecap="round" stroke-linejoin="round"/>'
+                f'stroke-linecap="{self.heater_linecap()}" stroke-linejoin="round"'
+                f'{self.heater_ink()}/>'
                 for d in (d1, d2) if d)
             return casing + strands, (ends or [pts[0], pts[-1]])
         stroke = SHEET_WIRE.get(str(colour).lower(), SH_NEUTRAL) if colour else SH_NEUTRAL
@@ -5206,7 +5274,14 @@ class SheetRenderer(Renderer):
         if self._has_heater_single:
             out.append(self._entry(
                 self.heater_legend_label("single lead"), 24.0,
-                lambda cx, y, s: self._rule(cx, y, s, SH_HEATER, 1.8), fs))
+                (lambda cx, y, s: self._provisional_rule(cx, y, s, SH_HEATER, 1.8))
+                if self.heater_provisional else
+                (lambda cx, y, s: self._rule(cx, y, s, SH_HEATER, 1.8)), fs))
+        if self.heater_provisional and (self._has_heater_pair or self._has_heater_single):
+            out.append(self._entry(
+                self.heater_provisional_label(), 32.0,
+                lambda cx, y, s: self._provisional_rule(cx, y, s, SH_HEATER, 1.8, 26.0),
+                fs))
         return out
 
     def _joints_entries(self, fs):

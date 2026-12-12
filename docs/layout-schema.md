@@ -383,8 +383,24 @@ the circuit declares, so the single-lead idiom cannot read as single-ended.
 
 Silence is printed to the gate, never counted as coverage — but a *visitor* does
 not read the gate, and a drawing with nothing on it reads as settled. So every
-layout whose heater circuit is not declared prints two markers, in both board
-styles:
+layout whose heater layer is not fully established carries these markers, in
+both board styles:
+
+- the **ink itself** is provisional: every heater conductor is drawn dashed and
+  faded (`stroke-dasharray` plus reduced opacity, butt caps; the casing stays
+  solid), and the legend keys that look as "heater wiring not yet read from the
+  factory drawing (provisional)", or, on a `heaters_unsourced` board, "heater
+  wiring with no factory layout drawing to read it from (provisional)". Dash and
+  opacity, never colour alone. The trigger is `Renderer.heater_provisional`:
+  heater runs present and `heater_fully_declared` false, which is the same
+  verdict `check_heaters.py` writes to `reference/heaters.yaml` as
+  `fully_established`. Not declared, partly declared, `heaters_pending` and
+  `heaters_unsourced` boards are all provisional; a board whose `heaters:` block
+  covers every socket its heater ink lands on keeps the solid ink. The amp page
+  reads `fully_established` from the same file and prints a one-line flag in the
+  board header (`site/src/components/HeaterFlag.astro`), so a phone visitor sees
+  the status without scrolling to the footer. Declaring the circuits and
+  re-exporting flips both, with no list to maintain;
 
 - the **legend key** for the heater ink gains `(leg grouping not established)`
   wherever a centre-tapped socket is drawn on an unestablished grouping — the
