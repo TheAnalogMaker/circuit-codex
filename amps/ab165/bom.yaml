@@ -102,7 +102,7 @@ items:
   - { ref: RD3, part: "Carbon comp resistor", value: "27 kΩ · 1 W",   role: "Rail dropper, +390 → input-stage node" }
   - { ref: C15, part: "Electrolytic capacitor", value: "8 µF · 450 V", role: "Filter, input-stage node (+320)" }
   # --- Bias supply ---
-  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor off the HT winding" }
+  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor, fed from a tap on the HT winding between one end and the centre tap — the schematic's fourth winding lead, lettered RED-BLUE on the layout; no tap voltage is printed" }
   - { ref: DBIAS, part: "Rectifier (bias)",   value: "silicon diode", role: "Bias-supply rectifier" }
   - { ref: CB1, part: "Electrolytic capacitor", value: "50 µF · 50 V", role: "Bias-supply filter, the diode's negative node to ground (+ to ground). The D-FE layout page letters it '50 | 50' with + and − marks, the one electrolytic on its bias board (layout 2148x1578, crop 170,400,920,680); the schematic draws the one capacitor and prints no value (crop 4500,2450,5700,3300)" }
   - { ref: RBB1, part: "Carbon comp resistor", value: "10 kΩ · ½ W",  role: "Bias bridge leg, the balance pot's 15 kΩ end → V6's grid-leak return" }
