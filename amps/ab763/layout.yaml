@@ -275,9 +275,9 @@ runs:
   # with no filament supply. See the `heaters:` block at the head of the file.
   - { from: T1.red1, to: V9.pin4, via: [[1.5, 0.32]] }
   - { from: T1.red2, to: V9.pin6, via: [[2.7, 0.58]] }
-  - { from: T1.red-yellow, to: [1.45, 1.4], via: [[0.5, 1.25]] }   # HT centre tap → ground (clear of the C10.b drop)
-  - { from: T1.yellow1, to: V9.pin2, via: [[0.55, 1.45], [1.1, 2.15]] }
-  - { from: T1.yellow2, to: V9.pin8, via: [[-0.15, 1.85], [0.57, 2.68], [3.1, 2.68]] }
+  - { from: T1.red-yellow, to: [1.45, 1.4], via: [[-1.694, 0.451], [0.47, 1.25]] }   # HT centre tap → ground (clear of the C10.b drop)
+  - { from: T1.yellow1, to: V9.pin2, via: [[-0.806, 0.634], [0.55, 1.45], [1.1, 2.15]] }
+  - { from: T1.yellow2, to: V9.pin8, via: [[-0.806, 0.688], [-0.15, 1.85], [0.57, 2.68], [3.1, 2.68]] }
   - { from: V9.pin8, to: C10.a, color: red, via: [[1.6, 1.2]] }    # B+ out → reservoir
 
   # === B+1 (+420 V, reservoir C10.a) and B+2 (+415 V, node [B], C11.a): two
@@ -470,7 +470,7 @@ runs:
   # with the novals' 4+5 straps are this archive's convention. Of the socket
   # landings the sheet draws only the 4+5 strap on each of the six novals; the
   # rest follow the valves' basing. Reads: docs/reviews/2026-12-18-ab763-delegate-reads.md.
-  - { from: T1.green-yellow, to: [1.45, 1.4], via: [[0.42, 1.32]] }   # heater winding centre tap → ground (with the red-yellow HT centre tap on the sheet)
+  - { from: T1.green-yellow, to: [1.45, 0.22], via: [[-0.806, 0.742]] }   # heater winding centre tap → ground (with the red-yellow HT centre tap on the sheet)
   - { from: T1.green1, to: PL1.a, style: heater }                      # one GREEN → the lamp's first terminal
   - { from: T1.green2, to: PL1.b, style: heater, via: [[-1.75, 0.6], [-1.75, 1.45]] }   # the other GREEN → its second terminal
   # Leg A — the green that reaches each 6V6GT at pin 7 and each noval at its 4+5 strap.
