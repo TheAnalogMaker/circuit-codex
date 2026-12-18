@@ -34,7 +34,7 @@ board:
 heaters:
   - id: h63
     volts: 6.3
-    winding: "6.3 V secondary — the transformer's green pair, centre-tapped on the green-yellow lead, which is grounded with the red-yellow HT centre tap; neither green is"
+    winding: "6.3 V secondary — the transformer's green pair, centre-tapped on the green-yellow lead, which is grounded with the red-yellow HT centre tap; neither green is grounded"
     grounded_leg: winding-ct
     winding_ct: T1.green-yellow
     source: >-
