@@ -1,0 +1,53 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "m1974"
+name_style: "British 18-watt 1974-style"
+family: british
+era:
+  start: 1965
+  end: 1967
+wattage: 18
+tubes: [ECC83, ECC83, ECC83, EL84, EL84, EZ81]
+topology:
+  rectifier: { kind: tube, type: "EZ81" }
+  bias: cathode
+  phase_inverter: long-tailed-pair
+  tone_stack: single-knob   # each channel carries its own Tone + Volume; no shared FMV stack
+lineage:
+  derived_from: []   # no documented derivation from another circuit in this corpus
+  influenced: []
+conventions:
+  designators: functional   # the archived sheet letters no reliable reference designators
+  notation: uk    # British drafting: RKM infix resistors (4k7) and nanofarad film caps (1n0 / 5n0)
+sources:
+  - desc: "Marshall, hand-drawn schematic titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\". Supplies the shared non-reverb circuit for the three 18 W combo catalog numbers (1958 2×10\", 1973 2×12\", 1974 1×12\"): three ECC83, two EL84 and an EZ81; the paralleled Normal-channel input pair; the Tremolo channel with its phase-shift oscillator; the long-tailed-pair phase inverter; the cathode-biased EL84 pair; and the EZ81 supply with circled working voltages at the reservoir and the preamp rail. The published copy shows no factory title-block date, no drawing number and no tabulated valve-pin voltage chart. Not reproduced here; archived at Dr. Tube."
+    url: "https://www.drtube.com/schematics/marshall/18w.gif"
+  - desc: "Dr. Tube, \"Marshall 18W Schematics\". Supplies the dating and identity frame for the sheet above: Marshall introduced the 18 W practice combos in 1965 as models 1958, 1973 and 1974 with tremolo (and optional reverb); the complement is 3× ECC83, 2× EL84 and an EZ81; the line was discontinued in 1967 and succeeded by the 20 W Marshalls. The archive page links the older schematic used here separately from a later redraw of the same circuit."
+    url: "https://www.drtube.com/marshall-18w/"
+  - desc: "Philips/Mullard, EL84 data sheet, January 1969 (\"A.F. Output Pentode\"). The anchor for the site's open (CC0) EL84 tube model and its noval basing: Va = 250 V, Vg2 = 250 V and Vg1 = −7.3 V give Ia = 48 mA, Ig2 = 5.5 mA, S = 11.3 mA/V and µ(g1-g2) = 19."
+    url: "https://frank.pocnet.net/sheets/010/e/EL84.pdf"
+  - desc: "Philips, EZ81 data sheet, January 1970 (\"Double Anode Rectifying Tube\"). Supplies the basing and the anode characteristic behind the site's open (CC0) EZ81 tube model. The sheet tabulates no voltage drop per anode, only rows for the whole rectifier, so that model's anchor is read from the published curve and labelled as such."
+    url: "https://frank.pocnet.net/sheets/010/e/EZ81.pdf"
+  - desc: "Wikipedia, \"Marshall Amplification\". Supplies independent dating for the early combo line that carried these catalog numbers, and the broader context that the 18 W practice amplifiers sit beside the larger lead heads rather than on that line's plexi evolution."
+    url: "https://en.wikipedia.org/wiki/Marshall_Amplification"
+verification:
+  status: draft   # Three reasons, all stated rather than tuned away.
+                  # (1) The archived sheet prints circled supply voltages
+                  # (reservoir and preamp rail) but no tabulated valve-pin
+                  # voltage chart and no stated measurement convention.
+                  # (2) The sheet carries no readable factory date or drawing
+                  # number; provenance is the Dr. Tube archive's identity for
+                  # the 1958/1973/1974 non-reverb circuit.
+                  # (3) One dense region of the scan (shared EL84 cathode
+                  # resistor) is soft; that value is assumed and labelled in
+                  # the parts list rather than forced into a false certainty.
+                  # The sheet prints no resistor wattages and no capacitor
+                  # working voltages except the 0.05 µF · 600 V mains part.
+                  # No factory board-layout drawing was located, so this page
+                  # has no layout drawing and no machine-checked heater
+                  # declaration.
+# Day the circuit landed in the corpus — the feed's pubDate for a draft.
+added: 2026-12-19
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate
+  V2: "excluded — the Tremolo channel's gain stage and phase-shift oscillator (both sections of the bottle): a running oscillator has no static operating point, and the gain stage shares its derived supply node with that oscillator"
