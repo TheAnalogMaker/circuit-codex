@@ -53,8 +53,9 @@ wiring_claim: verified
 heaters:
   - id: h63
     volts: 6.3
-    winding: "6.3 V secondary — two green leads; the schematic grounds the winding's own centre tap at a ground it letters \"internal ground\", and the layout draws no lead for it"
-    grounded_leg: none
+    winding: "6.3 V secondary — two green leads; the centre tap is grounded inside the transformer (the schematic's \"INTERNAL GROUND\") and no lead is brought out"
+    grounded_leg: winding-ct
+    winding_ct: internal
     source: >-
       Fender "TWIN REVERB-AMP AB763" LAYOUT and SCHEMATIC, drawing C-FD: the
       layout's page-top header reads FENDER MODEL "TWIN REVERB-AMP AB763"
@@ -69,11 +70,10 @@ heaters:
       the transformer: its leads leave one chassis hole lettered GREEN,
       GREEN, RED 340 VAC twice, RED-BLUE 48 VAC and RED-YELLOW, the last to
       an open-triangle ground, and no third heater lead (layout crop
-      60,330-520,760). So on the drawn wiring neither green is grounded: the
-      winding is referenced through its own centre tap, at the ground the
-      schematic letters "internal", and no lead on the layout or on this
-      board represents it. A second printing of the C-FD schematic (legend
-      "a division of Columbia Records Distribution Corp.") carries the same
+      60,330-520,760). So neither green is grounded, and the winding's own
+      centre tap is grounded inside the transformer. A second printing of
+      the C-FD schematic (legend "a division of Columbia Records
+      Distribution Corp.") carries the same
       "INTERNAL GROUND", and its layout likewise letters only two GREEN
       heater leads. Fender's Showman AB763 schematic, which lists the same
       TR1 125P34A, letters this tap "INTERNALLY GROUNDED". Where inside the
@@ -120,12 +120,6 @@ board:
   rows: 2
   cols: 114
   title: "AB763 (Twin Reverb) · eyelet board layout"
-# The heater supply floats on the drawn wiring and its return is the winding's
-# own centre tap, which the schematic grounds ("internal ground") and the layout
-# draws no lead for — which the automatic "both legs float" key cannot say. Name it in the drawing's own legend
-# so the SVG is self-describing when it is read on its own.
-wire_legend:
-  heater: "green — 6.3 V heaters (both legs float on the board; the schematic grounds the winding's centre tap, \"internal ground\", with no lead drawn)"
 caption: "Redrawn from the published Fender 'TWIN REVERB-AMP AB763' layout drawing — the board's components, in the order the drawing shows them, above the socket row the sheet draws beneath the board. Deviations from the sheet, stated plainly: it mounts each output valve's 1.5 kΩ grid stopper and 470 Ω · 1 W screen resistor at the valve socket itself, and the reverb recovery's 220 kΩ grid leak at the reverb jacks, and this drawing puts all of them on the board beside the valve each serves, so that every lead stays traceable. Both channels' tone stacks, the channel mixer, the reverb send and reverb-mix network and the tremolo's oscillator and lamp driver sit on the board as the drawing places them, and the pots are wired as the schematic draws them: each bass pot's wiper strapped to its top, each middle pot's wiper strapped to its top with its other end grounded, the treble wiper alone carrying the output to the volume control. The optocoupler — a neon lamp and a photocell sealed in one body — mounts on the board across four eyelets and is not drawn: the lamp's two leads land on the 10 MΩ and 100 kΩ eyelets beside it, the photocell's on the eyelet wired to the Intensity wiper and the one wired to ground. The two rail droppers sit in the chassis with the filter cans, and the bias balance control in the chassis beside the bias supply, off the control row, as the sheet shows them. Not drawn here: the 120 pF bright caps at the Bright switches, the 68 kΩ input stoppers and 1 MΩ grid leaks at the input jacks, the reverb and footswitch jacks, and the silicon rectifier, reservoir and bias supply in the chassis — all of them documented on the schematic instead. Two 820 Ω / 25 µF cathode networks are SHARED between stages, exactly as the drawing shows: one between the two channels' second stages, one between the reverb recovery and the mix driver. The 6.3 V heater supply floats: neither green transformer lead is grounded, and the schematic grounds the winding's own centre tap at a ground it letters 'internal ground', for which the layout draws no lead. The sheet runs the two greens to the pilot lamp, one to each terminal, and from each terminal arrows the supply 'TO ALL 6.3 VOLT HEATERS' rather than routing it. At every noval it draws pins 4 and 5 strapped for 6.3 V, and it draws no other heater landing. Here the two legs run as two green conductors from the lamp's two terminals: one leg to each 6L6GC's pin 7 and each noval's strapped 4+5, the other to each 6L6GC's pin 2 and each noval's centre tap, pin 9. Those landings follow the valves' basing, and the order, left to right along the socket row (the four 6L6GC outputs → the 12AT7 phase inverter → the 12AX7 tremolo → the 7025 recovery/mix → the 12AT7 reverb driver → the vibrato 7025 → the normal 7025), is this archive's convention. This amplifier has no rectifier tube and no 5 V winding. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'TWIN REVERB-AMP AB763' LAYOUT drawing (C-FD, Fender Musical Instruments, Fullerton)"

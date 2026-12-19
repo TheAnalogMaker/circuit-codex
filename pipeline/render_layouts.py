@@ -120,6 +120,11 @@ heaters:
   pipeline/check_heaters.py against the valve's own datasheet grouping
   (reference/tubes/<tube>.yaml `heater.supplies`) and against the drawn runs.
   A layout without the block is not checked and claims nothing.
+  `winding_ct: internal` (with `grounded_leg: winding-ct`) declares a centre
+  tap grounded INSIDE the transformer, no lead brought out: the drawing marks
+  it inside the transformer's box (a "CT" mark, a dotted drop, a ground
+  glyph), captions it beside the box and keys it in the legend — decoration
+  only, never a run, net or terminal (Renderer.internal_ct).
 
 --- wire_legend: colour-swatch overrides ---------------------------------------
 wire_legend:  { <colour name> | "heater": "<legend entry>" }
@@ -615,6 +620,22 @@ def run_style(spec) -> str:
 def is_heater_run(spec) -> bool:
     """Is this run heater wiring — either idiom?"""
     return run_style(spec) in HEATER_STYLES
+
+
+# The names this corpus gives a HEATER winding's centre-tap lead: the era's
+# green-yellow striped lead (`PT.green-yellow`, `TR1.green-yellow`), or a
+# lead named by function where the sheet records no colour (`T1.hct`, the
+# S1484's). NOT a bare `ct`, and NOT `htct`: on these transformers those
+# name the high-tension centre tap (`PT.htct` on the JTM100 and Model 1987)
+# or an output transformer's.
+HEATER_CT_LEAD_NAMES = {"hct", "heater-ct", "heater_ct"}
+
+
+def is_heater_ct_lead(lead: str) -> bool:
+    """Is this transformer-lead suffix a heater winding's centre-tap lead?"""
+    s = str(lead).strip().lower()
+    return (lead_base(s) == "green-yellow"
+            or re.sub(r"\d+$", "", s) in HEATER_CT_LEAD_NAMES)
 
 
 def load_tube_basing_elements(slug: str) -> dict | None:
@@ -1687,6 +1708,10 @@ class Renderer:
                 self.heater_provisional_label(), 32.0,
                 lambda cx, y, s: self._provisional_rule(cx, y, s, HEATER, 2.0, 26.0),
                 fs))
+        if self.internal_ct:
+            out.append(self._entry(
+                self.internal_ct_legend_label(), 20.0,
+                lambda cx, y, s: self._internal_ct_swatch(cx, y, s, MUTED), fs))
         return out
 
     def heater_legend_label(self, idiom: str) -> str:
@@ -1714,9 +1739,12 @@ class Renderer:
         # supply. Where every drawn circuit declares the same floating return
         # the key states it; a single-ended circuit keeps the bare idiom, and
         # a board mixing kinds says nothing rather than something half-true.
-        grounded = {c.get("grounded") for c in drawn}
+        grounded = {("winding-ct-internal" if c.get("internal") else c.get("grounded"))
+                    for c in drawn}
         floating = {"none": "both legs float",
                     "winding-ct": "both legs float; the winding's centre tap is grounded",
+                    "winding-ct-internal": "both legs float; the winding's centre "
+                                           "tap is grounded inside the transformer",
                     "humdinger": "both legs float; the return is an artificial centre tap"}
         clause = ""
         if len(grounded) == 1:
@@ -1862,7 +1890,51 @@ class Renderer:
                                  # the legend (heater_legend_label): a floating
                                  # pair drawn as two single conductors must not
                                  # be lettered as a single-ended supply
-                                 "grounded": str(circuit.get("grounded_leg", "")).lower()}
+                                 "grounded": str(circuit.get("grounded_leg", "")).lower(),
+                                 # a centre tap grounded INSIDE the transformer,
+                                 # no lead brought out (`winding_ct: internal`)
+                                 "internal": str(circuit.get("winding_ct", "")
+                                                 ).strip().lower() == "internal"}
+        return out
+
+    @property
+    def internal_ct(self) -> dict:
+        """Transformer id -> {"leads": [the two heater lead suffixes],
+        "volts": supply volts} for each heater circuit declaring
+        `winding_ct: internal` — a winding whose centre tap is grounded inside
+        the transformer, with no lead brought out.
+
+        The transformer is the one whose leads START the heater-styled runs:
+        that is where the drawing marks the tap. This is decoration on the
+        transformer glyph and nothing else — it names no endpoint, so it adds
+        no run, no net and no terminal (check_heaters.py proves the
+        declaration, including that no centre-tap lead is drawn)."""
+        cached = getattr(self, "_internal_ct", None)
+        if cached is not None:
+            return cached
+        out: dict = {}
+        volts_internal = [float(c.get("volts")) for c in self.heaters
+                          if isinstance(c, dict)
+                          and str(c.get("winding_ct", "")).strip().lower() == "internal"
+                          and isinstance(c.get("volts"), (int, float))]
+        if volts_internal:
+            leads: dict = {}
+            for spec in self.runs:
+                if not is_heater_run(spec):
+                    continue
+                for key in ("from", "to"):
+                    ep = spec.get(key)
+                    if not isinstance(ep, str) or "." not in ep:
+                        continue
+                    name, suffix = ep.split(".", 1)
+                    if (self.off_by_id.get(name) or {}).get("kind") == "xfmr":
+                        got = leads.setdefault(name, [])
+                        if suffix not in got:
+                            got.append(suffix)
+            for name, got in leads.items():
+                if len(got) >= 2:
+                    out[name] = {"leads": got[:2], "volts": volts_internal[0]}
+        self._internal_ct = out
         return out
 
     # ---- pre-render scans (data the page size depends on) -------------------
@@ -2659,6 +2731,135 @@ class Renderer:
                  group=f"lead:{item.get('id', '')}.{colour}",
                  keep_in=self.canvas_box())
 
+    # ---- a centre tap grounded INSIDE the transformer -----------------------
+    # `winding_ct: internal`: the sheet grounds the heater winding's centre
+    # tap inside the transformer and brings no lead out (the AB763 Twin's C-FD
+    # schematic letters it "INTERNAL GROUND"). Drawn as decoration INSIDE the
+    # transformer's own box — a "CT" mark between the heater winding's two
+    # pigtail roots, a short DOTTED line, a small ground glyph — because that
+    # is where the ground is made. No terminal dot, no endpoint, no data-net:
+    # nothing here is a conductor a builder could solder, and nothing here may
+    # reach the eyelet board. Registered as obstacles so the label placer and
+    # the lint measure it like any other ink.
+    INTERNAL_CT_INSET = 9.5      # px from the board-facing face to the CT mark
+    INTERNAL_CT_DROP = 12.5      # px from the CT mark to the ground glyph
+
+    def _internal_ct_geometry(self, item):
+        """(mid, ct, t, n_in) for the internal-CT mark on this transformer, or
+        None. `mid` is midway between the heater winding's pigtail roots, `ct`
+        the mark inset from it, `t` the unit vector along the lead stack (the
+        way the dotted line drops), `n_in` the unit vector into the box."""
+        spec = self.internal_ct.get(item.get("id"))
+        if not spec:
+            return None
+        b1 = self.xfmr_lead_pos(item, spec["leads"][0])[2]
+        b2 = self.xfmr_lead_pos(item, spec["leads"][1])[2]
+        mx, my = (b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2
+        nx, ny = BOARD_NORMAL.get(item.get("edge", "left"), BOARD_NORMAL["left"])
+        n_in = (-nx, -ny)
+        # along the stack, pointing down (or right, on a top/bottom face)
+        t = (abs(ny), abs(nx))
+        ct = (mx + n_in[0] * self.INTERNAL_CT_INSET, my + n_in[1] * self.INTERNAL_CT_INSET)
+        return (mx, my), ct, t, n_in
+
+    def _internal_ct_glyph(self, els, item, ink, halo, size=6.0, rise=3.2,
+                           letter_ink=None):
+        geo = self._internal_ct_geometry(item)
+        if geo is None:
+            return
+        (mx, my), (cx, cy), (tx, ty), (ix, iy) = geo
+        iid = item.get("id", "")
+        # the CT mark: a short solid tick off the winding's face, ending in a dot
+        els.append(f'<line x1="{fmt(mx)}" y1="{fmt(my)}" x2="{fmt(cx)}" y2="{fmt(cy)}" '
+                   f'stroke="{ink}" stroke-width="1.2" stroke-linecap="round"/>')
+        els.append(f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="1.5" fill="{ink}"/>')
+        # its letters, on the far side of the mark from the ground glyph
+        if tx == 0:                       # leads stacked vertically: letters above
+            lx, ly, anchor = cx, cy - rise, "middle"
+        else:                             # stacked horizontally: letters before
+            lx, ly, anchor = cx - 3.0, cy + size * CAP_RISE / 2, "end"
+        els.append(text(lx, ly, "CT", letter_ink or ink, size, anchor=anchor,
+                        weight=700, halo=halo, halo_width=1.6))
+        bx = text_box(lx, ly, "CT", size, anchor=anchor)
+        self.obst_rect(bx[0], bx[1], bx[2], bx[3], f"internal-ct {iid} mark")
+        # the dotted line down to the ground glyph
+        d0 = (cx + tx * 2.2, cy + ty * 2.2)
+        gx, gy = cx + tx * self.INTERNAL_CT_DROP, cy + ty * self.INTERNAL_CT_DROP
+        els.append(f'<line x1="{fmt(d0[0])}" y1="{fmt(d0[1])}" x2="{fmt(gx)}" '
+                   f'y2="{fmt(gy)}" stroke="{ink}" stroke-width="1.1" '
+                   f'stroke-dasharray="1.1 1.9" stroke-linecap="round"/>')
+        # the ground glyph: three bars across the drop, shortening away from it
+        px_, py_ = ty, tx                 # perpendicular to the drop
+        for k, half in enumerate((4.5, 3.0, 1.5)):
+            ox, oy = gx + tx * 2.5 * k, gy + ty * 2.5 * k
+            els.append(f'<line x1="{fmt(ox - px_ * half)}" y1="{fmt(oy - py_ * half)}" '
+                       f'x2="{fmt(ox + px_ * half)}" y2="{fmt(oy + py_ * half)}" '
+                       f'stroke="{ink}" stroke-width="1.2" stroke-linecap="round"/>')
+        ex, ey = gx + tx * 5.0, gy + ty * 5.0
+        self.obst_rect(min(cx, ex) - 4.5 * px_ - 1, min(cy, ey) - 4.5 * py_ - 1,
+                       max(cx, ex) + 4.5 * px_ + 1, max(cy, ey) + 4.5 * py_ + 1,
+                       f"internal-ct {iid} ground")
+
+    INTERNAL_CT_CAPTION = ("CT grounded inside", "transformer — no lead")
+
+    def _internal_ct_caption(self, item, ink, halo, size=8.0):
+        """Queue the two-line caption beside the box: "6.3 V CT grounded
+        inside / transformer — no lead". Placed on the box's far side from its
+        name band (above it, on a left- or right-edge transformer), aligned to
+        the canvas-safe edge, as one group so the two lines move together."""
+        spec = self.internal_ct.get(item.get("id"))
+        if not spec:
+            return
+        x, y = self.off_pos(item)
+        w, h = 46, 56
+        iid = item.get("id", "")
+        line1 = f"{spec['volts']:g} V {self.INTERNAL_CT_CAPTION[0]}"
+        line2 = self.INTERNAL_CT_CAPTION[1]
+        edge = item.get("edge", "left")
+        # Flush with the box's outer side, a step out from it, and never nearer
+        # the page edge than the canvas margin plus a frame's width — the sheet
+        # style rules a double border there.
+        margin = self.canvas_box()[0] + 12
+        if edge == "left":
+            lx, anchor = max(margin, x - w / 2 - 7), "start"
+        elif edge == "right":
+            lx, anchor = min(self.width - margin, x + w / 2 + 7), "end"
+        else:
+            longer = line1 if len(line1) >= len(line2) else line2
+            lx, anchor = self._edge_safe(x, longer, size, False)
+        sgn = self._label_side(item)
+        if sgn < 0:                       # name band above: caption below
+            y1, y2 = y + h / 2 + 14, y + h / 2 + 27
+        else:
+            y1, y2 = y - h / 2 - 23, y - h / 2 - 10
+        for k, (ly, s) in enumerate(((y1, line1), (y2, line2))):
+            self.lab(lx, ly, s, ink, size, anchor=anchor, weight=600,
+                     halo=halo, halo_width=2.8,
+                     tag=f"xfmr {iid} internal-ct caption {k + 1}",
+                     group=f"internal-ct:{iid}", keep_in=self.canvas_box())
+
+    def _internal_ct_swatch(self, cx, y, s, ink):
+        """Legend glyph: the CT dot, a dotted drop, the three-bar ground."""
+        x0 = cx + 6 * s
+        out = [f'<circle cx="{fmt(x0)}" cy="{fmt(y - 10 * s)}" r="{fmt(1.4 * s)}" fill="{ink}"/>',
+               f'<line x1="{fmt(x0)}" y1="{fmt(y - 8.4 * s)}" x2="{fmt(x0)}" '
+               f'y2="{fmt(y - 3 * s)}" stroke="{ink}" stroke-width="{fmt(1.1 * s)}" '
+               f'stroke-dasharray="{fmt(1.1 * s)} {fmt(1.9 * s)}" stroke-linecap="round"/>',
+               text(x0 + 3.2 * s, y - 7.6 * s, "CT", ink, round(5.5 * s, 2),
+                    anchor="start", weight=700)]
+        for k, half in enumerate((4.5, 3.0, 1.5)):
+            yy = y - 3 * s + 2.2 * k * s
+            out.append(f'<line x1="{fmt(x0 - half * s)}" y1="{fmt(yy)}" '
+                       f'x2="{fmt(x0 + half * s)}" y2="{fmt(yy)}" stroke="{ink}" '
+                       f'stroke-width="{fmt(1.2 * s)}" stroke-linecap="round"/>')
+        return "".join(out)
+
+    def internal_ct_legend_label(self) -> str:
+        volts = sorted({v["volts"] for v in self.internal_ct.values()})
+        named = " and ".join(f"{v:g} V" for v in volts)
+        return (f"{named} winding's centre tap grounded inside the transformer — "
+                f"no lead brought out")
+
     def xfmr_lead_pos(self, item, colour):
         cx, cy = self.off_pos(item)
         edge = item.get("edge", "left")
@@ -3131,6 +3332,8 @@ class Renderer:
                                max(base[0], ex_) + 1.5, max(base[1], ey_) + 1.5,
                                f"pigtail {item.get('id', '')}.{colour}")
                 self._lead_callout(item, colour, ex_, ey_, base, MUTED, BOARD)
+            if kind == "xfmr":
+                self._internal_ct_glyph(els, item, MUTED, PANEL)
             # Edge-safe placement: an off-board transformer near a side border can
             # carry a sublabel wider than the gap to the canvas edge (the OT on the
             # right edge). Keep the pair centred under the body where it fits; when
@@ -3162,6 +3365,8 @@ class Renderer:
                                      tag=f"{kind} {item.get('id', '')} value",
                                      group=f"{kind}:{item.get('id', '')}",
                                      keep_in=self.canvas_box()))
+            if kind == "xfmr":
+                self._internal_ct_caption(item, MUTED, WELL)
         elif kind == "part":
             g, l = self._part_glyph(item, x, y, label, val)
             els += g
@@ -5052,8 +5257,14 @@ class SheetRenderer(Renderer):
             # name lettered INSIDE the double-line body, stacked
             words = [wd.upper() for wd in label.split()]
             ty = y - (len(words) - 1) * 5.5
+            # An internal centre-tap mark takes the box's board-facing strip;
+            # the name steps 5 px clear of it, a size down (only on such a transformer).
+            wx, wsize = x, 8.5
+            if kind == "xfmr" and item.get("id") in self.internal_ct:
+                wx = x - 5 * BOARD_NORMAL.get(item.get("edge", "left"), (1.0, 0.0))[0]
+                wsize = 7.5
             for wd in words:
-                self._fixed_text(x, ty + 3, wd, 8.5, weight=700, halo=SH_PAPER)
+                self._fixed_text(wx, ty + 3, wd, wsize, weight=700, halo=SH_PAPER)
                 ty += 11
             for colour in self.xfmr_leads.get(item.get("id"), []):
                 ex_, ey_, base = self.xfmr_lead_pos(item, colour)
@@ -5068,6 +5279,10 @@ class SheetRenderer(Renderer):
                                max(base[0], ex_) + 1.5, max(base[1], ey_) + 1.5,
                                f"pigtail {item.get('id', '')}.{colour}")
                 self._lead_callout(item, colour, ex_, ey_, base, SH_INK2, SH_PAPER)
+            if kind == "xfmr":
+                self._internal_ct_glyph(els, item, SH_INK, SH_PAPER, size=5.5,
+                                        rise=5.5, letter_ink=SH_INK2)
+                self._internal_ct_caption(item, SH_INK2, SH_PAPER)
             if val:
                 val_x, val_anchor = self._edge_safe(x, val, 9.5, False)
                 val_y = (y - h / 2 - 10) if sgn < 0 else (y + h / 2 + 13)
@@ -5451,6 +5666,10 @@ class SheetRenderer(Renderer):
                 self.heater_provisional_label(), 32.0,
                 lambda cx, y, s: self._provisional_rule(cx, y, s, SH_HEATER, 1.8, 26.0),
                 fs))
+        if self.internal_ct:
+            out.append(self._entry(
+                self.internal_ct_legend_label(), 20.0,
+                lambda cx, y, s: self._internal_ct_swatch(cx, y, s, SH_INK), fs))
         return out
 
     def _joints_entries(self, fs):

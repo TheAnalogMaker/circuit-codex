@@ -144,6 +144,28 @@ def _pin(kind: str, x: float, y: float, rot: int, length: float, name: str, num:
 PT_TAP_GFX = _poly("(xy 6.35 2.54) (xy 2.286 2.54)")
 PT_TAP_PIN = _pin("passive", 8.89, 2.54, 180, 2.54, "HT_TAP", "6")
 
+# A heater winding whose centre tap is grounded INSIDE the transformer, with
+# no lead brought out — the AB763 Twin's TR1, which the C-FD schematic letters
+# "INTERNAL GROUND". Drawn as GRAPHICS ONLY on cx:PT, below the HT secondary:
+# the winding, its two ends as short stubs, and the centre tap dropping to an
+# open-triangle ground, all inside the symbol. It carries NO pin: there is no
+# lead, so there is no terminal, no wire and no GND label, and the sheet's
+# nets are exactly what they were. Optional like the bias tap
+# (`s.pt(..., heater_ct="internal")`); a sheet drawn without it is
+# byte-identical. Not in LIB, the extents table: it hangs below the box every
+# other sheet's PT reserves, and putting it there would move their placement.
+# check_schematics measures it from the sheet's own lib_symbols.
+PT_HCT_GFX = "\n        ".join([
+    _poly("(xy -0.762 -7.62) (xy -0.762 -15.24)"),          # the core, carried down
+    _poly("(xy 0.762 -7.62) (xy 0.762 -15.24)"),
+    _coil_v(2.286, -7.62, -15.24, 2, +1),                    # the 6.3 V winding
+    _poly("(xy 2.286 -7.62) (xy 6.35 -7.62)"),               # its two ends
+    _poly("(xy 2.286 -15.24) (xy 6.35 -15.24)"),
+    _poly("(xy 2.286 -11.43) (xy 5.588 -11.43) (xy 5.588 -12.446)"),  # the tap
+    _poly("(xy 4.699 -12.446) (xy 6.477 -12.446) (xy 5.588 -13.589) "
+          "(xy 4.699 -12.446)"),                             # open-triangle ground
+])
+
 
 def _core_v(half_h: float) -> str:
     return "\n        ".join(
@@ -319,6 +341,7 @@ _LIB_TEMPLATE = f"""  (lib_symbols
         {_poly("(xy 6.35 5.08) (xy 2.286 5.08)")}
         {_poly("(xy 6.35 0) (xy 2.286 0)")}
         @PT_TAP_GFX@
+        @PT_HCT_GFX@
         {_poly("(xy 6.35 -5.08) (xy 2.286 -5.08)")}
         {_coil_v(2.286, 5.08, 0, 2, +1)}
         {_coil_v(2.286, 0, -5.08, 2, +1)})
@@ -502,17 +525,20 @@ def junction_d(width: float, height: float) -> float:
                      max(JUNCTION_MIN, JUNCTION_TARGET_PX / fit_scale(width, height))), 3)
 
 
-def lib_text(width: float = DEFAULT_INK, extras=(), pt_tap: bool = False) -> str:
+def lib_text(width: float = DEFAULT_INK, extras=(), pt_tap: bool = False,
+             pt_hct: bool = False) -> str:
     """The symbol library, stamped with one sheet's outline weight.
 
     `extras` names the library extensions (`_LIB_EXTENSIONS` keys) this sheet
     places; they are appended inside the same `(lib_symbols …)` block, in the
     table's own order. `pt_tap` carries the optional bias-tap pin on cx:PT
     (PT_TAP_PIN). A sheet that uses neither is byte-for-byte what it was
-    before either existed."""
+    before either existed. `pt_hct` draws a heater winding whose centre tap is
+    grounded inside the transformer (PT_HCT_GFX): graphics, no pin."""
     t = _LIB_TEMPLATE
     t = t.replace("\n        @PT_TAP_GFX@", "\n        " + PT_TAP_GFX if pt_tap else "")
     t = t.replace("\n        @PT_TAP_PIN@", "\n        " + PT_TAP_PIN if pt_tap else "")
+    t = t.replace("\n        @PT_HCT_GFX@", "\n        " + PT_HCT_GFX if pt_hct else "")
     base = t.rstrip()
     assert base.endswith(")"), "library template must close (lib_symbols"
     want = [n for n in _LIB_EXTENSIONS if n in set(extras)]
@@ -1119,6 +1145,7 @@ class Sch:
         self._mute: set = set()     # (ref, pin key) numbers a shared bottle owns
         self._units: dict = {}      # ref -> the datasheet unit the drawing means
         self._pt_tap = False        # a PT on this sheet wires its bias tap
+        self._pt_hct = False        # ...or draws an internally grounded heater CT
 
     # ---- primitives -----------------------------------------------------
     def sym(self, lib: str, ref: str, val: str, x: float, y: float, rot: int = 0,
@@ -1244,12 +1271,19 @@ class Sch:
 
     def pt(self, ref: str, val: str, x: float, y: float,
            lx: float = -6.35, ly: float = -11.9, spec: str | None = None,
-           tap: bool = False) -> dict:
+           tap: bool = False, heater_ct: str | None = None) -> dict:
         """Power transformer: primary (2 pins, left), HT centre-tapped (3, right).
 
         `tap=True` adds the bias tap (pin 6, between HT_A and the centre tap)
         to this sheet's symbol and returns its point as "tap"; a sheet that
-        asks for it must wire it."""
+        asks for it must wire it.
+
+        `heater_ct="internal"` draws the 6.3 V heater winding below the HT
+        secondary with its centre tap grounded INSIDE the transformer
+        (PT_HCT_GFX) — graphics only, no pin, nothing to wire. Returns the
+        ground glyph's foot as "hct_gnd", for the sheet's own lettering."""
+        if heater_ct not in (None, "internal"):
+            raise ValueError(f"pt(heater_ct={heater_ct!r}): only 'internal' is drawn")
         self.sym("PT", ref, val, x, y, lx=lx, ly=ly, spec=spec)
         pins = {"pri1": (x - 8.89, y - 5.08), "pri2": (x - 8.89, y + 5.08),
                 "ht_a": (x + 8.89, y - 5.08), "ht_ct": (x + 8.89, y),
@@ -1257,6 +1291,9 @@ class Sch:
         if tap:
             self._pt_tap = True
             pins["tap"] = (x + 8.89, y - 2.54)
+        if heater_ct == "internal":
+            self._pt_hct = True
+            pins["hct_gnd"] = (x + 5.588, y + 13.589)
         return pins
 
     def ot_se(self, ref: str, val: str, x: float, y: float,
@@ -1827,7 +1864,7 @@ class Sch:
   (uuid "{_u()}")
   {paper_sexpr}
 {tb}
-{lib_text(self.ink, extras=self.libs_used(), pt_tap=self._pt_tap)}
+{lib_text(self.ink, extras=self.libs_used(), pt_tap=self._pt_tap, pt_hct=self._pt_hct)}
 {body}
 {note_sexprs}
   (sheet_instances (path "/" (page "1")))

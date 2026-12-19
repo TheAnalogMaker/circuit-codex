@@ -1093,50 +1093,58 @@ amps:
     findings: []
     fully_established: true
   ab763:
-    centre_tapped_sockets:
-      V1:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V2:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V3:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V4:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12at7
-      V5:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12ax7
-      V6:
-        drawn_on_pins:
-        - 4
-        - 5
-        grouping: opposite-legs
-        reading: pins [4, 5] drawn on opposite legs — the 12.6 V grouping; at 6.3 V they are ONE leg instead
-        tube: 12at7
+    centre_tapped_sockets: {}
     circuits:
+    - grounded_leg: winding-ct
+      id: h63
+      sockets:
+        V1:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V2:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V3:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V4:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V5:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V6:
+          feed:
+          - 4
+          - 5
+          return:
+          - 9
+        V7:
+          feed:
+          - 7
+          return:
+          - 2
+        V8:
+          feed:
+          - 7
+          return:
+          - 2
+      volts: 6.3
     - grounded_leg: none
       id: h5
       sockets:
@@ -1147,14 +1155,8 @@ amps:
           - 8
       volts: 5.0
     declared: true
-    findings:
-    - detail: pins [4, 5] are one leg at 6.3 V and opposite legs at 12.6 V
-      kind: unclassified
-      pins:
-      - 4
-      - 5
-      socket: V1
-    fully_established: false
+    findings: []
+    fully_established: true
   ab763-super:
     centre_tapped_sockets:
       V1:
@@ -1227,7 +1229,7 @@ amps:
   ab763-twin:
     centre_tapped_sockets: {}
     circuits:
-    - grounded_leg: none
+    - grounded_leg: winding-ct
       id: h63
       sockets:
         V1:
@@ -1287,6 +1289,7 @@ amps:
           return:
           - 2
       volts: 6.3
+      winding_ct: internal
     declared: true
     findings: []
     fully_established: true
@@ -1690,12 +1693,12 @@ amps:
     fully_established: true
 summary:
   declared_and_checked: 26
-  doubtful_sockets: 67
+  doubtful_sockets: 61
   doubtful_sockets_no_factory_sheet: 27
-  doubtful_sockets_pending_a_read: 40
-  fully_established: 21
+  doubtful_sockets_pending_a_read: 34
+  fully_established: 22
   layouts: 41
   layouts_with_no_factory_layout_sheet: 10
-  links_needing_a_source_read: 16
+  links_needing_a_source_read: 15
   links_that_short_the_supply: 0
   not_established: 15
