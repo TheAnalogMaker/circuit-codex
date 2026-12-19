@@ -4,16 +4,16 @@
  "amp": "ab763",
  "wiring_claim_verified": true,
  "dc_gate_passes": true,
- "heaters_established": false,
- "heater_pairs": 9,
+ "heaters_established": true,
+ "heater_pairs": 0,
  "coverage": {
-  "nets": 69,
+  "nets": 71,
   "proved_dc": 38,
-  "proved_heater": 0,
+  "proved_heater": 2,
   "not_proved": 31,
-  "runs": 147,
-  "runs_with_net": 137,
-  "runs_proved": 99
+  "runs": 162,
+  "runs_with_net": 162,
+  "runs_proved": 124
  },
  "nets": {
   "0": {
@@ -486,6 +486,22 @@
    "proof": null,
    "why": "outside-dc",
    "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PL1.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
+   "omits_heater_wiring": false
+  },
+  "~PL1.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
    "omits_heater_wiring": false
   },
   "~RLAMP.b": {

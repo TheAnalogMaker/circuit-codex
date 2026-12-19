@@ -13,7 +13,8 @@
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
 # pipeline/verify_layout_nets.py — see the net_map block at the foot of this file
 # and docs/layout-schema.md. Heaters, the pilot lamp, the tremolo oscillator, and
-# the PT/rectifier AC side are an excluded annotation layer (not in netlist.cir).
+# the PT/rectifier AC side are not in netlist.cir; the heater wiring is its own
+# claim, declared in the `heaters:` block below and proved by check_heaters.py.
 wiring_claim: verified
 
 board:
@@ -22,12 +23,79 @@ board:
   title: "AB763 · eyelet board layout"
 
 # The heater circuits this drawing establishes against the amplifier's own
-# sheet — the 5 V rectifier filament only. The C-FD layout page draws that
-# winding lead by lead (two YELLOW leads from TR1 to the GZ34 socket) but only
-# ARROWS the 6.3 V chain, "TO ALL 6.3 V. HEATERS AND PILOT LIGHT", and its
-# 6V6GT sockets carry no heater lead at all — so the 6.3 V daisy below stays
-# undeclared and the drawing keeps its "not established" markers for it.
+# sheets — both of them. The 5 V rectifier filament: the C-FD layout page draws
+# that winding lead by lead (two YELLOW leads from TR1 to the GZ34 socket). The
+# 6.3 V supply: a floating pair about the winding's own centre tap, which the
+# layout letters GREEN-YELLOW and grounds with the RED-YELLOW. The sheet ARROWS
+# that chain from the pilot lamp's two terminals rather than routing it, so its
+# route and socket order are this archive's convention; what the sheet draws at
+# the sockets — a 4+5 strap on every noval — is the 6.3 V parallel grouping.
+# Reads: docs/reviews/2026-12-18-ab763-delegate-reads.md.
 heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, centre-tapped on the green-yellow lead, which is grounded with the red-yellow HT centre tap; neither green is grounded"
+    grounded_leg: winding-ct
+    winding_ct: T1.green-yellow
+    source: >-
+      Fender "DELUXE REVERB-AMP AB763", drawing C-FD (sha1 567ad924;
+      coordinates on the pdfimages stencils, page 1 6026 x 3650, page 2
+      6070 x 4274): the layout's header reads FENDER MODEL "DELUXE
+      REVERB-AMP AB763" LAYOUT over C-FD (p1 crop 250,60-3950,380) and the
+      schematic's reads FENDER MODEL "DELUXE REVERB-AMP AB763" SCHEMATIC
+      over C-FD (p2 crop 100,80-4150,450); neither page has a boxed title
+      block. The schematic draws TR1's lowest secondary with three
+      terminals: the two outer ones to filled arrowheads (ink fraction 1.00)
+      lettered "TO ALL 6.3V. HEATERS AND PILOT LIGHT", the centre tap to an
+      open triangle (ink fraction 0.51), the glyph the page uses for the HT
+      winding's centre tap directly above it (0.48) (p2 crop
+      4400,3500-6070,4274). No "internal ground" is lettered. On the layout
+      the transformer's leads leave one grommet lettered YELLOW, RED 330 V.
+      AC twice, YELLOW, BLACK twice, RED-WHITE, RED-YELLOW, GREEN-YELLOW and
+      GREEN twice (p1 crops 150,1700-1000,2850 and 100,580-1250,1900).
+      RED-YELLOW and GREEN-YELLOW end at one solder dot (1060,1778), from
+      which a short stroke runs to an open triangle (p1 crop
+      1088,1750-1150,1815, ink fraction 0.53), the glyph the sheet also
+      puts on each 6V6GT's cathode pin 8 (p1 crop 1075,2635-1130,2690).
+      The two GREENs run up to the pilot light, one to each of its two
+      terminals (dots at 404,785 and 308,848, inscribed radius 16.3 and
+      16.5 px), and from each terminal a lead leaves for a filled arrowhead
+      lettered "TO ALL 6.3 VOLT HEATERS" (p1 crop 260,720-1210,900). The
+      lower terminal's lead crosses the right-hand GREEN at (391,844) with
+      no junction (inscribed radius 4.5 px against 12.1-16.5 px for solder
+      dots on the page). The lamp therefore sits across the pair, and the
+      chain is arrowed from both of its terminals, not routed: no conductor
+      is drawn from the lamp or the transformer to any socket. At all six
+      novals a bow outside the socket rim ties pins 4 and 5 and nothing
+      else, and pin 9 is a bare dot, measured on a least-squares rim fit
+      with the rim erased outside the dots, at thresholds 128 and 190 alike
+      (12AT7 phase inverter, rim centre 2555,2505; 12AX7 tremolo 3143,2512;
+      7025 reverb recovery and mix 3740,2512; 12AT7 reverb driver
+      4328,2514; 7025 vibrato 4915,2515; 7025 normal 5511,2510; each R 104
+      to 105 px): the 6.3 V parallel grouping's strap. At both 6V6GTs pins
+      2 and 7 are bare dots (rim centres 982,2493 and 1624,2490, R 138 px).
+      The novals are told apart by the type lettered beneath each socket
+      and the voltages printed beside it (+170/+77 V phase inverter,
+      +270/+2.1 V tremolo, +180/+170/+1.3 V reverb recovery and mix,
+      +410/+8.7 V reverb driver, +170/+1.3 V vibrato, +180/+1.3 V normal).
+      Drawn on the sheet: the six 4+5 straps, the lamp across the two
+      greens, and the green-yellow tied to the red-yellow and grounded. Not
+      drawn: any supply leg's landing on a socket (noval pin 9, the 4+5
+      group's tie to a leg, 6V6GT pins 2 and 7), which follow the valves'
+      basing and the arrows that stand in for them; which 6V6GT pin shares
+      a leg with the novals' 4+5 straps; and the route and socket order.
+      Those are this archive's convention. Which leg is called feed and
+      which return is this drawing's own choice and carries no claim, since
+      neither is grounded.
+    sockets:
+      V7: { feed: [7], return: [2] }        # 6V6GT — pins 2 and 7 bare on the sheet; landings by basing
+      V8: { feed: [7], return: [2] }        # 6V6GT, same
+      V6: { feed: [4, 5], return: [9] }     # 12AT7 PI — 4+5 strapped on the sheet, pin 9 bare
+      V4: { feed: [4, 5], return: [9] }     # 12AT7 reverb driver, same
+      V5: { feed: [4, 5], return: [9] }     # 12AX7 tremolo, same
+      V3: { feed: [4, 5], return: [9] }     # 7025 reverb recovery + mix, same
+      V2: { feed: [4, 5], return: [9] }     # 7025 vibrato, same
+      V1: { feed: [4, 5], return: [9] }     # 7025 normal, same
   - id: h5
     volts: 5.0
     winding: "5 V rectifier-filament secondary — the transformer's yellow pair"
@@ -43,7 +111,7 @@ heaters:
       winding floats at B+ and neither leg is grounded.
     sockets:
       V9: { feed: [2], return: [8] }   # GZ34 — 5 V across the two heater pins, B+ out of 8
-caption: "Redrawn from the published Fender AB763 Deluxe Reverb-Amp layout drawing — the board's components, in the order the drawing shows them: both tone stacks beside their channels' plate loads, the reverb send and mix, the phase inverter's input and feedback networks, and the tremolo network beside the roach. The roach itself, a four-lead part, is not drawn; the 68 kΩ input stoppers, the 6.8 kΩ tone-stack bleeds and the 47 pF bright cap sit at the jacks and on the pots, and the bias supply on its own small board, as the drawing mounts them. The GZ34's own 5 V filament winding is drawn as the sheet letters it — two yellow transformer leads to the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside them (the rectifier is indirectly heated, but its cathode is strapped to the heater inside the envelope). The 6.3 V heater chain (green twisted pair, PT → pilot lamp → the two 6V6 output tubes → 12AT7 PI → 12AT7 reverb driver → 12AX7 tremolo → the three 12AX7 preamp tubes) is drawn in the conventional daisy order and is NOT established: the sheet arrows it \"TO ALL 6.3 V. HEATERS AND PILOT LIGHT\" and draws no heater lead at any socket. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender AB763 Deluxe Reverb-Amp layout drawing — the board's components, in the order the drawing shows them: both tone stacks beside their channels' plate loads, the reverb send and mix, the phase inverter's input and feedback networks, and the tremolo network beside the roach. The roach itself, a four-lead part, is not drawn; the 68 kΩ input stoppers, the 6.8 kΩ tone-stack bleeds and the 47 pF bright cap sit at the jacks and on the pots, and the bias supply on its own small board, as the drawing mounts them. The GZ34's own 5 V filament winding is drawn as the sheet letters it — two yellow transformer leads to the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside them (the rectifier is indirectly heated, but its cathode is strapped to the heater inside the envelope). The 6.3 V heater winding is centre-tapped and it is the tap that is grounded, not either leg: the sheet ties the green-yellow lead to the red-yellow HT centre tap and takes both to chassis, runs the two greens to the pilot lamp, one to each terminal, and from both terminals arrows the supply \"to all 6.3 volt heaters\" rather than routing it. At the sockets the sheet draws only the strap tying pins 4 and 5 on each of the six novals, the 6.3 V parallel grouping; the two legs are drawn here as two green conductors from the lamp, one reaching each 6V6GT at pin 7 and each noval at its 4+5 strap, the other each 6V6GT at pin 2 and each noval's centre tap at pin 9 — landings that follow the valves' basing, in a route and socket order (the two 6V6GTs → the 12AT7 phase inverter → the 12AT7 reverb driver → the 12AX7 tremolo → the 7025 reverb recovery and mix → the 7025 vibrato → the 7025 normal) that are this archive's convention. The 12AX7-family preamp bottles are the 7025s the sheet letters. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Deluxe Reverb-Amp AB763' layout drawing (C-FD), page 1"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_reverb_ab763.pdf"
@@ -191,11 +259,12 @@ bus:
   - { from: [1.45, -0.5], to: [1.45, 75.5] }
 
 # Wiring — read lead-by-lead from the published AB763 layout drawing. Transformer
-# leads carry the drawing's colours. The 6.3 V heater winding is the green pair;
-# it feeds the pilot lamp then daisy-chains socket to socket (style: twisted),
-# skipping the indirectly-5V-heated GZ34. Endpoints reference board eyelets
+# leads carry the drawing's colours. The 6.3 V heater winding is the green pair,
+# floating about its grounded green-yellow centre tap: the two greens land one
+# on each pilot-lamp terminal and run on as two conductors (style: heater), one
+# per leg, skipping the GZ34, which has its own 5 V winding. Endpoints reference board eyelets
 # (REF.a/REF.b), tube socket pins (Vn.pinN, validated against the basing data —
-# heater pins on the twisted runs), pot lugs, jacks, off-board 2-lead parts
+# heater pins on the heater runs), pot lugs, jacks, off-board 2-lead parts
 # (PL1.a/PL1.b), and transformer leads.
 runs:
   # === power transformer HT → GZ34 rectifier → reservoir (annotation layer) ====
@@ -206,9 +275,9 @@ runs:
   # with no filament supply. See the `heaters:` block at the head of the file.
   - { from: T1.red1, to: V9.pin4, via: [[1.5, 0.32]] }
   - { from: T1.red2, to: V9.pin6, via: [[2.7, 0.58]] }
-  - { from: T1.red-yellow, to: [1.45, 1.4], via: [[0.5, 1.25]] }   # HT centre tap → ground (clear of the C10.b drop)
-  - { from: T1.yellow1, to: V9.pin2, via: [[0.55, 1.45], [1.1, 2.15]] }
-  - { from: T1.yellow2, to: V9.pin8, via: [[-0.15, 1.85], [0.57, 2.68], [3.1, 2.68]] }
+  - { from: T1.red-yellow, to: [1.45, 1.4], via: [[-1.694, 0.451], [0.47, 1.25]] }   # HT centre tap → ground (clear of the C10.b drop)
+  - { from: T1.yellow1, to: V9.pin2, via: [[-0.806, 0.634], [0.55, 1.45], [1.1, 2.15]] }
+  - { from: T1.yellow2, to: V9.pin8, via: [[-0.806, 0.688], [-0.15, 1.85], [0.57, 2.68], [3.1, 2.68]] }
   - { from: V9.pin8, to: C10.a, color: red, via: [[1.6, 1.2]] }    # B+ out → reservoir
 
   # === B+1 (+420 V, reservoir C10.a) and B+2 (+415 V, node [B], C11.a): two
@@ -391,20 +460,43 @@ runs:
   - { from: VRVV.lug1, to: [1.45, 57.6] }
   - { from: VRREV.lug1, to: [1.45, 48.6], via: [[51.489, -0.578]] }
 
-  # === 6.3 V heater chain (green twisted pair) =================================
-  # PT green pair → pilot lamp → V7 → V8 → V6 → V4 → V5 → V3 → V2 → V1, in the
-  # drawing's daisy order (the GZ34 is indirectly 5V-heated, off this chain).
-  # Twisted runs land only on heater pins (6V6 octal 2/7; noval 4/5) — validated.
-  - { from: T1.green, to: PL1.a, style: twisted }
-  - { from: PL1.b, to: V7.pin7, style: twisted, via: [[-1.2, 3.6], [11, 3.6]] }
-  - { from: V7.pin2, to: V8.pin7, style: twisted, via: [[11, 3.6], [15, 3.6]] }
-  - { from: V8.pin2, to: V6.pin4, style: twisted, via: [[15, 3.62], [20, 3.62]] }
-  - { from: V6.pin5, to: V4.pin4, style: twisted, via: [[20, 3.62], [33, 3.62]] }
-  - { from: V4.pin5, to: V5.pin4, style: twisted, via: [[33, 3.64], [39, 3.64]] }
-  - { from: V5.pin5, to: V3.pin4, style: twisted, via: [[39, 3.64], [51, 3.64]] }
-  - { from: V3.pin5, to: V2.pin4, style: twisted, via: [[51, 3.64], [63, 3.64]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[63, 3.64], [74, 3.64]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
+  # === 6.3 V heaters — floating pair, centre tap grounded (declared above) ===
+  # The C-FD layout ties the GREEN-YELLOW centre tap to the RED-YELLOW HT
+  # centre tap at one solder dot and takes it to ground; the two GREENs run to
+  # the pilot lamp, one to each of its two terminals, and from BOTH terminals
+  # the supply is ARROWED "to all 6.3 volt heaters", not routed. So each leg is
+  # drawn here as its own conductor (the 5F6-A / AB165 idiom for a floating
+  # pair), and the route, the socket order and which 6V6GT pin shares a leg
+  # with the novals' 4+5 straps are this archive's convention. Of the socket
+  # landings the sheet draws only the 4+5 strap on each of the six novals; the
+  # rest follow the valves' basing. Reads: docs/reviews/2026-12-18-ab763-delegate-reads.md.
+  - { from: T1.green-yellow, to: [1.45, 0.22], via: [[-0.806, 0.742]] }   # heater winding centre tap → ground (with the red-yellow HT centre tap on the sheet)
+  - { from: T1.green1, to: PL1.a, style: heater }                      # one GREEN → the lamp's first terminal
+  - { from: T1.green2, to: PL1.b, style: heater, via: [[-1.75, 0.6], [-1.75, 1.45]] }   # the other GREEN → its second terminal
+  # Leg A — the green that reaches each 6V6GT at pin 7 and each noval at its 4+5 strap.
+  - { from: PL1.a, to: V7.pin7, style: heater, via: [[-1.2, 3.62], [11, 3.62]] }
+  - { from: V7.pin7, to: V8.pin7, style: heater, via: [[11, 3.62], [15, 3.62]] }
+  - { from: V8.pin7, to: V6.pin4, style: heater, via: [[15, 3.62], [20, 3.62]] }
+  - { from: V6.pin4, to: V4.pin4, style: heater, via: [[20, 3.62], [33, 3.62]] }
+  - { from: V4.pin4, to: V5.pin4, style: heater, via: [[33, 3.62], [39, 3.62]] }
+  - { from: V5.pin4, to: V3.pin4, style: heater, via: [[39, 3.62], [51, 3.62]] }
+  - { from: V3.pin4, to: V2.pin4, style: heater, via: [[51, 3.62], [63, 3.62]] }
+  - { from: V2.pin4, to: V1.pin4, style: heater, via: [[63, 3.62], [74, 3.62]] }
+  - { from: V6.pin4, to: V6.pin5, style: heater }   # 12AT7 PI pins 4+5 strapped (drawn on the sheet)
+  - { from: V4.pin4, to: V4.pin5, style: heater }   # 12AT7 reverb driver, same
+  - { from: V5.pin4, to: V5.pin5, style: heater }   # 12AX7 tremolo, same
+  - { from: V3.pin4, to: V3.pin5, style: heater }   # 7025 reverb recovery + mix, same
+  - { from: V2.pin4, to: V2.pin5, style: heater }   # 7025 vibrato, same
+  - { from: V1.pin4, to: V1.pin5, style: heater }   # 7025 normal, same
+  # Leg B — the other green: each 6V6GT at pin 2 and each noval's centre tap at pin 9.
+  - { from: PL1.b, to: V7.pin2, style: heater, via: [[-1.5, 3.95], [11, 3.95]] }
+  - { from: V7.pin2, to: V8.pin2, style: heater, via: [[11, 3.95], [15, 3.95]] }
+  - { from: V8.pin2, to: V6.pin9, style: heater, via: [[15, 3.95], [20, 3.95]] }
+  - { from: V6.pin9, to: V4.pin9, style: heater, via: [[20, 3.95], [33, 3.95]] }
+  - { from: V4.pin9, to: V5.pin9, style: heater, via: [[33, 3.95], [39, 3.95]] }
+  - { from: V5.pin9, to: V3.pin9, style: heater, via: [[39, 3.95], [51, 3.95]] }
+  - { from: V3.pin9, to: V2.pin9, style: heater, via: [[51, 3.95], [63, 3.95]] }
+  - { from: V2.pin9, to: V1.pin9, style: heater, via: [[63, 3.95], [74, 3.95]] }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
