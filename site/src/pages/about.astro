@@ -24,7 +24,7 @@ const disputedPhrase = nDisputed === 0 ? 'no circuit here currently documents a 
 
 const title = 'About & how to contribute · Circuit Codex';
 const description =
-  'What Circuit Codex is, what its verification does and does not prove, how the archive is built with AI under human review, and how to contribute.';
+  'Circuit Codex is an open-source, AI-friendly archive of classic tube-amp circuits — built to be studied, audited, and extended with AI and an open-source community under human review.';
 // This page describes the corpus, so it carries the same Dataset record the home
 // page does — the two are the entry points a data catalogue is likely to land on.
 const dataset = datasetJsonLd(Astro.site);
@@ -33,8 +33,9 @@ const dataset = datasetJsonLd(Astro.site);
 <div class="wrap">
   <header class="page-head">
     <h1>About Circuit Codex</h1>
-    <p class="lede">What this archive is, what it can and cannot promise, how it is built,
-      and how to help. If you are new here, this page is the place to start.</p>
+    <p class="lede">An open-source, AI-friendly archive of classic tube-amp circuits — what it
+      can and cannot promise, how it is built with AI under human review, and how to
+      help study, audit, and extend it. If you are new here, this page is the place to start.</p>
     <nav class="toc" aria-label="On this page">
       <a href="#what">What this is</a>
       <a href="#map">What's on the site</a>
@@ -49,13 +50,14 @@ const dataset = datasetJsonLd(Astro.site);
 
   <section id="what">
     <h2>What this is</h2>
-    <p>Circuit Codex is an open, structured archive of vintage guitar tube-amplifier
-      circuits. Every circuit here is <strong>redrawn</strong>: its component values,
-      connections and voltage chart are read off the published factory drawings and drawn
-      again from scratch — no drawing is scanned, traced or reproduced — and republished as
-      structured data:
-      an interactive schematic, a board-layout diagram, a simulation-checked operating
-      point, a parts list, and a sourced circuit story.</p>
+    <p>Circuit Codex is an open-source, structured archive of vintage guitar tube-amplifier
+      circuits — meant to be used with AI and an open-source community to study, audit, and
+      extend classic schematics, not merely to browse them. Every circuit here is
+      <strong>redrawn</strong>: its component values, connections and voltage chart are read
+      off the published factory drawings and drawn again from scratch — no drawing is
+      scanned, traced or reproduced — and republished as structured data: an interactive
+      schematic, a board-layout diagram, a simulation-checked operating point, a parts list,
+      and a sourced circuit story.</p>
     <p>The archive currently documents <strong>{nCircuits} circuits</strong>
       ({nVerified} verified, {nDraft} draft) with an open-licensed tube SPICE model set.
       Everything is free and stays free: circuit data CC-BY-SA&nbsp;4.0, code MIT,
@@ -197,9 +199,12 @@ const dataset = datasetJsonLd(Astro.site);
 
   <section id="ai">
     <h2>Built with AI — and audited like it</h2>
-    <p>This archive is researched, drawn, and maintained by AI agents working under human
-      direction. That is how a corpus this dense gets built with this much cross-checking,
-      and we state it plainly rather than leave you to wonder.</p>
+    <p>Circuit Codex is deliberately AI-friendly: an open corpus of machine-readable
+      circuit data, redrawn schematics, and gated checks, meant to be studied, audited,
+      and extended by AI agents working alongside an open-source community. The archive
+      itself is researched, drawn, and maintained that way under human direction. That is
+      how a corpus this dense gets built with this much cross-checking, and we state it
+      plainly rather than leave you to wonder.</p>
     <p>The engineering assumption is that <strong>every author — human or AI — makes
       mistakes</strong>, so nothing merges on trust. Every change passes the full CI gate
       suite; adversarial review passes deliberately try to break the site's claims; and a

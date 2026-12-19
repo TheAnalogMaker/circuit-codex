@@ -265,7 +265,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       ogImage={`og/${amp.id}.png`}
       ogImageAlt={amp.hasLayout
         ? `${displayId(amp.id)} — ${m.name_style}, ${m.wattage} W: Circuit Codex card, with a detail of the redrawn board layout drawing`
-        : undefined}>
+        : `${displayId(amp.id)} — ${m.name_style}, ${m.wattage} W: Circuit Codex card with a short circuit summary`}>
 
 <div class="wrap wrap-wide">
   <header class="amp-head">
