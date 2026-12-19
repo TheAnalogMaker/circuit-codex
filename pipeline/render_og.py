@@ -67,6 +67,9 @@ ROOT = Path(__file__).resolve().parent.parent
 AMPS = ROOT / "amps"
 OUT_DIR = ROOT / "site" / "public" / "og"
 MANIFEST = Path(__file__).resolve().parent / "og_manifest.json"
+# Same worklist site/src/lib/verification.js reads: verified circuits whose
+# facts no longer match the maintainer's stamp, or that were never stamped.
+FRESHNESS = ROOT / "reference" / "verification-freshness.yaml"
 
 # ---- card geometry ---------------------------------------------------------
 CARD_W, CARD_H = 1200, 630
@@ -105,14 +108,130 @@ def txt(x, y, s, fill, size, *, weight=600, spacing=0.0, anchor="start",
 # ---- corpus reading --------------------------------------------------------
 def amp_ids() -> list[str]:
     """Every published amp gets a card. A layout-backed entry carries a crop of
-    its own board drawing; a data-core entry (no layout.yaml — the s1484 shipped
-    as netlist/voltages/parts-list/story with no drawings) gets the layout-less
-    card: same header, and the opening of its own netlist where the board band
-    would be — so a shared link still previews as the amp page it is, not as
+    its own board drawing; a data-core entry (no layout.yaml) gets the same
+    header with a human-readable circuit summary in the board band — never the
+    raw netlist — so a shared link still previews as the amp page it is, not as
     the generic brand image."""
     return sorted(d.name for d in AMPS.iterdir()
                   if d.is_dir() and not d.name.startswith("_")
                   and (d / "meta.yaml").exists())
+
+
+def pending_verified_ids() -> set[str]:
+    """Ids listed in reference/verification-freshness.yaml. Presence alone is
+    the contract (mirrors reviewPending() in site/src/lib/verification.js)."""
+    if not FRESHNESS.exists():
+        return set()
+    data = yaml.safe_load(FRESHNESS.read_text()) or {}
+    return set((data.get("amps") or {}).keys())
+
+
+def verification_chip(meta: dict, amp_id: str, pending: set[str]) -> tuple[str, str, str]:
+    """(label, fill, stroke) for the card's verification chip.
+
+    A circuit whose facts have moved since the maintainer's stamp — or that was
+    never stamped — must not show an unqualified '✓ VERIFIED' on a social
+    preview. The site cards say 'verified · re-review pending'; the OG chip
+    uses the same wording, without the check mark that would read as a clean
+    pass in a 40-pixel badge.
+    """
+    v = meta.get("verification") or {}
+    if v.get("status") != "verified":
+        return "DRAFT", MUTED, LINE
+    if amp_id in pending:
+        return "VERIFIED · RE-REVIEW PENDING", MUTED, LINE
+    date = v.get("date")
+    label = f"✓  VERIFIED  {date}" if date else "✓  VERIFIED"
+    return label, OK, OK
+
+
+def _notes_lede(amp_dir: Path) -> str | None:
+    """Opening prose paragraph of notes.md, markdown decoration stripped."""
+    path = amp_dir / "notes.md"
+    if not path.exists():
+        return None
+    blocks = re.split(r"\n\s*\n", path.read_text().strip())
+    for block in blocks:
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        # Skip the H1 title and any later headings.
+        if all(ln.startswith("#") for ln in lines):
+            continue
+        text = " ".join(ln.lstrip("#").strip() for ln in lines)
+        text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+        text = re.sub(r"\*([^*]+)\*", r"\1", text)
+        text = re.sub(r"`([^`]+)`", r"\1", text)
+        text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+        text = re.sub(r"\s+", " ", text).strip()
+        if text:
+            return text
+    return None
+
+
+def _wrap_words(text: str, width: int) -> list[str]:
+    """Greedy word wrap to at most `width` characters per line."""
+    words = text.split()
+    if not words:
+        return []
+    lines: list[str] = []
+    cur = words[0]
+    for w in words[1:]:
+        if len(cur) + 1 + len(w) <= width:
+            cur = f"{cur} {w}"
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    return lines
+
+
+def layoutless_band_lines(amp_dir: Path, meta: dict) -> list[str]:
+    """Human-readable lines for a card with no board drawing.
+
+    Prefer the circuit's own notes lede; fall back to a compact metadata
+    summary. Never paste the SPICE netlist into a social preview.
+    """
+    name = str(meta.get("name_style") or "")
+    era = meta.get("era") or {}
+    yrs = ""
+    if era.get("start"):
+        yrs = f"{era['start']}–{era.get('end', era['start'])}"
+    watts = meta.get("wattage")
+    head = " · ".join(p for p in (name, yrs, f"{watts} W" if watts is not None else "") if p)
+
+    topo = meta.get("topology") or {}
+    bits: list[str] = []
+    if topo.get("bias"):
+        bits.append(BIAS.get(topo["bias"], f"{topo['bias']} bias"))
+    out = topo.get("output_stage")
+    if out == "parallel-single-ended":
+        bits.append("Parallel single-ended")
+    elif out and out != "single-ended":
+        bits.append(str(out).replace("-", " ").title())
+    ts = topo.get("tone_stack")
+    if ts:
+        bits.append(TONE.get(ts, f"{ts} tone control"))
+    if (topo.get("rectifier") or {}).get("kind"):
+        kind = topo["rectifier"]["kind"]
+        bits.append(RECT.get(kind, f"{kind} rectifier"))
+    tubes = tube_line(meta)
+    status = "Draft" if (meta.get("verification") or {}).get("status") != "verified" \
+        else "Verified"
+    meta_lines = [head]
+    if tubes:
+        meta_lines.append(tubes)
+    if bits:
+        meta_lines.append(" · ".join(bits))
+    meta_lines.append(f"{status} circuit · redrawn schematic, simulated operating point")
+
+    lede = _notes_lede(amp_dir)
+    if not lede:
+        return meta_lines
+    # Keep the headline facts, then the story's opening — truncate so the band
+    # stays a preview, not a wall of type.
+    wrapped = _wrap_words(lede, 78)
+    return meta_lines[:3] + [""] + wrapped[:6]
 
 
 # A qualified id — `<designation>-<model>`, e.g. `ab763-twin` — marks a designation
@@ -331,9 +450,9 @@ def card_svg(amp_id: str) -> str:
     if qual and qual.lower() in name.lower():
         qual = None
     era = meta.get("era") or {}
-    v = meta.get("verification") or {}
-    verified = v.get("status") == "verified"
     tubes = tube_line(meta)
+    pending = pending_verified_ids()
+    chip, chip_col, chip_edge = verification_chip(meta, amp_id, pending)
 
     e: list[str] = []
     e.append(f'<rect width="{CARD_W}" height="{CARD_H}" fill="{GROUND}"/>')
@@ -357,10 +476,10 @@ def card_svg(amp_id: str) -> str:
     id_w = adv(did, id_size, 2)
     e.append(txt(PAD_L - 4, 212, did, AMBER, id_size, weight=700, spacing=2))
 
-    chip = f"✓  VERIFIED  {v.get('date')}" if verified and v.get("date") else \
-           ("✓  VERIFIED" if verified else "DRAFT")
-    chip_col, chip_edge = (OK, OK) if verified else (MUTED, LINE)
-    cwid = adv(chip, 21, 2.6) + 44
+    # Pending chips are longer ("VERIFIED · RE-REVIEW PENDING"); shrink tracking
+    # slightly so the badge still fits beside a long qualified designation.
+    chip_size, chip_sp = (19, 1.8) if len(chip) > 18 else (21, 2.6)
+    cwid = adv(chip, chip_size, chip_sp) + 44
     chip_x = PAD_R - cwid
 
     if qual:
@@ -378,7 +497,8 @@ def card_svg(amp_id: str) -> str:
 
     e.append(f'<rect x="{fmt(chip_x)}" y="171" width="{fmt(cwid)}" height="40" '
              f'rx="20" fill="none" stroke="{chip_edge}" stroke-width="1.5"/>')
-    e.append(txt(PAD_R - 22, 198, chip, chip_col, 21, spacing=2.6, anchor="end"))
+    e.append(txt(PAD_R - 22, 198, chip, chip_col, chip_size, spacing=chip_sp,
+                 anchor="end"))
 
     # A signal rail runs from the designation to the chip — the brand card's
     # motif, and it keeps the space between them from reading as a hole. Drawn
@@ -426,7 +546,7 @@ def card_svg(amp_id: str) -> str:
         e.append(txt(PAD_R, 337, tubes, FAINT, size, weight=600, spacing=sp,
                      anchor="end"))
 
-    # --- the board band (or, for a data-core entry, its own netlist) --------
+    # --- the board band (or, for a data-core entry, a human summary) --------
     if has_layout:
         e.append(f'<g clip-path="url(#band)">'
                  f'<rect x="0" y="{BAND_Y}" width="{CARD_W}" height="{BAND_H}" fill="#e9dcba"/>'
@@ -435,24 +555,23 @@ def card_svg(amp_id: str) -> str:
                  f'font-family="{DISP}">{sheet_inner(amp_dir / "layout-sheet.svg")}</g></g>')
     else:
         # No board is drawn for this entry, and a card may never show a board
-        # the corpus does not draw — so the band carries the entry's own
-        # netlist, verbatim from the top of the file. A real artifact of the
-        # data core, under the same honesty rule as the board crops.
-        mono = "'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace"
-        raw = (amp_dir / "netlist.cir").read_text().splitlines()
-        # Title line, then the deck itself: the header banner is file-keeping
-        # (licence, sibling-file pointers) while the element lines ARE the
-        # circuit — which is the thing the card exists to preview.
-        first = next((i for i, ln in enumerate(raw)
-                      if ln.strip() and not ln.lstrip().startswith("*")), 0)
-        lines = raw[:1] + [""] + raw[first:]
+        # the corpus does not draw — so the band carries a human-readable
+        # summary of the circuit (notes lede + topology), never the raw
+        # SPICE deck. A shared link should preview as the amp page it is.
         body_lines = []
-        ty = BAND_Y + 33.0
-        for ln in lines[:12]:
+        ty = BAND_Y + 38.0
+        for i, ln in enumerate(layoutless_band_lines(amp_dir, meta)):
+            if not ln:
+                ty += 10.0
+                continue
+            # Headline facts a touch larger; the story lede reads as body copy.
+            size = 22 if i < 3 else 18
+            weight = 700 if i == 0 else 600
+            fill = "#2a2118" if i < 3 else "#4a3d2c"
             body_lines.append(
-                f'<text x="{PAD_L}" y="{fmt(ty)}" fill="#4a3d2c" font-size="16.5" '
-                f'font-family="{mono}" xml:space="preserve">{esc(ln[:100])}</text>')
-            ty += 20.5
+                f'<text x="{PAD_L}" y="{fmt(ty)}" fill="{fill}" font-size="{fmt(size)}" '
+                f'font-family="{DISP}" font-weight="{weight}">{esc(ln[:110])}</text>')
+            ty += 26.0 if i < 3 else 22.0
         e.append(f'<g clip-path="url(#band)">'
                  f'<rect x="0" y="{BAND_Y}" width="{CARD_W}" height="{BAND_H}" fill="#e9dcba"/>'
                  + "".join(body_lines) + '</g>')
@@ -466,7 +585,7 @@ def card_svg(amp_id: str) -> str:
                f"with a detail of the redrawn {board}-board layout drawing.")
     else:
         alt = (f"{did} — {name}. Circuit Codex card: {spec_bits(meta)[0].lower()}, "
-               f"with the opening lines of the circuit's SPICE netlist.")
+               f"with a short summary of the circuit.")
     body = "\n".join(e)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" '
             f'viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-label="{esc(alt)}">\n'
