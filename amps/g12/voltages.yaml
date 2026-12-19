@@ -1,0 +1,49 @@
+# The Ampeg G-12 factory sheet dated 668 prints DC voltages beside the circuit,
+# not in a table, under the notes:
+#   "D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED"
+#   "VOLTAGE READING WITH 20 000 Ω/ VOLT METER."
+# Every printed figure used below was read from that 6-68 sheet. The other
+# official G-12 drawing (marked 267) is a different revision and is not mixed in.
+#
+# RAILS. Rail A (365 V) is DRIVEN — the bridge and reservoir are not modelled.
+# Rails B–E are DERIVED through the drawing's own droppers. The tremolo
+# oscillator is excluded (meta.yaml sections:), so its 470 kΩ plate load is
+# absent from rail C; the sheet's own OFF reading puts that load at about
+# 0.3 mA, which moves rail C by a fraction of a volt through the 1 kΩ dropper.
+#
+# OUTPUT PLATES. The sheet prints 360 V at both 7591 plates against 365 V on
+# rail A. This netlist omits output-transformer primary DCR, so both plates sit
+# on the driven 365 V rail; the 5 V difference is that winding's drop and is
+# not gate-compared.
+#
+# METER LOADING. A 20,000 Ω/V meter on a 300 V range is 6 MΩ. The highest-
+# impedance charted nodes here are the 12AX7 plates (about 50–80 kΩ looking in)
+# and the 7199 pentode plate (270 kΩ load). Meter loading is a few percent at
+# most on those plates and is not corrected.
+source: "Ampeg MODEL G 12 factory drawing, date box 668. Printed DC annotations, no signal inserted, 20,000 Ω/V meter. Rails A 365 V, B 355 V, C 345 V, D 280 V, E 260 V; V5/V4 plates 170 V and 185 V, cathodes 1.6 V and 1.5 V; V6 plates 100 V and 205 V, cathodes 3.5 V and 4.5 V; V7 recovery plate 100 V, cathode 0.6 V; V3 pentode plate 120 V, cathode 1.5 V; V3 triode plate 190 V, cathode 84 V; 7591 plates 360 V, screens 355 V, shared cathode 15 V. The link is under Sources."
+nodes:
+  B:     { chart: 355, tol_pct: 20, note: "screen rail, below the 470 Ω · 2 W dropper from rail A" }
+  C:     { chart: 345, tol_pct: 20, note: "rail below the 1 kΩ · 10 W dropper from rail A; feeds the reverb-driver plate load and the excluded tremolo oscillator" }
+  D:     { chart: 280, tol_pct: 20, note: "rail below the 10 kΩ · 2 W dropper from rail C; feeds the 7199 and the first reverb stage" }
+  E:     { chart: 260, tol_pct: 20, note: "preamp rail below the 10 kΩ · 1 W dropper from rail D" }
+  P5A:   { chart: 170, tol_pct: 20, note: "channel-1 first 12AX7 plate, 270 kΩ load off rail E" }
+  K5A:   { chart: 1.6, tol_pct: 20, note: "channel-1 first 12AX7 cathode, 5.6 kΩ unbypassed" }
+  P5B:   { chart: 185, tol_pct: 20, note: "channel-1 second 12AX7 plate, 150 kΩ load off rail E" }
+  K5B:   { chart: 1.5, tol_pct: 20, note: "channel-1 second 12AX7 cathode, 3.3 kΩ bypassed by 0.1 µF · 250 V" }
+  P4A:   { chart: 170, tol_pct: 20, note: "channel-2 first 12AX7 plate, same network as channel 1" }
+  K4A:   { chart: 1.6, tol_pct: 20, note: "channel-2 first 12AX7 cathode" }
+  P4B:   { chart: 185, tol_pct: 20, note: "channel-2 second 12AX7 plate" }
+  K4B:   { chart: 1.5, tol_pct: 20, note: "channel-2 second 12AX7 cathode" }
+  P6A:   { chart: 100, tol_pct: 20, note: "6CG7 reverb input plate, 120 kΩ load off rail D" }
+  K6A:   { chart: 3.5, tol_pct: 20, note: "6CG7 reverb input cathode, 2.2 kΩ" }
+  P6B:   { chart: 205, tol_pct: 20, note: "6CG7 reverb driver plate, 10 kΩ · 5 W load off rail C" }
+  K6B:   { chart: 4.5, tol_pct: 20, note: "6CG7 reverb driver cathode, 330 Ω · 2 W" }
+  P7A:   { chart: 100, tol_pct: 20, note: "12AX7 reverb-recovery plate, 270 kΩ load off rail E" }
+  K7A:   { chart: 0.6, tol_pct: 20, note: "12AX7 reverb-recovery cathode, 1 kΩ bypassed by 10 µF · 12 V" }
+  P3A:   { chart: 120, tol_pct: 20, note: "7199 pentode plate, 270 kΩ load off rail D, 500 pF to ground" }
+  K3A:   { chart: 1.5, tol_pct: 20, note: "7199 pentode cathode, 2.2 kΩ, with the 270 kΩ NFB resistor returning to the speaker ground at DC" }
+  SG3A:  { chart: null, note: "informational — 7199 pentode screen, 470 kΩ from rail D over 150 kΩ to ground, bypassed to the cathode by 0.1 µF. The sheet prints no screen voltage" }
+  P3B:   { chart: 190, tol_pct: 20, note: "7199 triode plate, 47 kΩ · 5% load off rail D — the split-load inverter's plate half" }
+  K3B:   { chart: 84, tol_pct: 20, note: "7199 triode cathode, 47 kΩ · 5% to ground — the split-load inverter's cathode half" }
+  G3B:   { chart: null, note: "informational — 7199 triode grid, biased by the 3.9 MΩ / 1.5 MΩ divider from rail D" }
+  KOUT:  { chart: 15, tol_pct: 20, note: "shared 7591 cathode over the 140 Ω · 10 W resistor, bypassed by 25 µF · 25 V" }

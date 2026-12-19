@@ -218,6 +218,9 @@ UNCHECKED_NETWORKS = {
              "input, whose foot goes to ground through 0.01 uF and whose wiper is that same "
              "Volume-top node (all three Treble terminals used; factory sheet 185.11040). "
              "No lab model.",
+    "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
+                     "rheostat and the CL1110-M LDR before the board input, so the "
+                     "coupler does not land on the board. Channel 2 is walked.",
 }
 
 

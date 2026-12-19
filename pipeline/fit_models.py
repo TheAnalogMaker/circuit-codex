@@ -826,6 +826,78 @@ Cak A K 4p
         emit_pentode(p5879, {"cin": 2.7, "cgp": 0.11, "cout": 2.4}) + "\n"
     (MODELS_DIR / "5879.inc").write_text(txt)
 
+    # ---- 7199 (RCA medium-mu triode + sharp-cutoff pentode, the Ampeg Gemini
+    #      driver/phase-inverter bottle): TWO dissimilar amplifying sections in
+    #      one envelope. Each is fitted independently and emitted as its own
+    #      .subckt in models/7199.inc — 7199P (P G2 G1 K) and 7199T (P G K).
+    #      Never alias another tube.
+    #
+    # Triode unit: Class A1 characteristics print Va=215 V, Vg1=-8.5 V → Ia=9 mA,
+    # gm=2100 µmho, µ=17, rp=8.1 kΩ. Single-anchor fit at that point.
+    t7199 = fit_triode("7199T", mu=17.0, vp=215.0, vg=-8.5, ia=9.0e-3, gm=2100e-6)
+    #
+    # Pentode unit: the sheet's Class A1 block tabulates two cathode-bias columns.
+    # The high-current column (Va=220, Vg2=130, Rk=62 → Vg1=−Ik·Rk=−0.992 V →
+    # Ia=12.5 mA, Ig2=3.5 mA, gm=7000 µmho) is the anchor. The sheet prints NO
+    # grid-No.1-to-grid-No.2 amplification factor. The low-current column
+    # (Va=100, Vg2=50, Rk=1000 → Vg1=−1.45 V) is unreachable in this model form
+    # once the anchor's gm/Ia is honoured: MU must exceed
+    # Vg2/(EX/(gm/Ia)+|Vg1|)=35.42 at the anchor, but any MU above 50/1.45=34.5
+    # puts the low-current column past cutoff. So MU is solved instead from the
+    # sheet's own average-characteristics family at the SAME screen voltage as
+    # the anchor (Ec2=130 V; RCA chart 92CS-9701T / RC-30 92CS-9701T), reading
+    # the plateau currents at Ec1=0/−2/−3 V — fixed-bias rows that measure MU.
+    # Curve readings are approximate (±½ mA); residuals are published, not tuned
+    # away. Capacitances from the sheet.
+    p7199_vg1 = -62.0 * (12.5e-3 + 3.5e-3)  # −0.992 V from Rk·Ik at the anchor
+    p7199_anchor = dict(vp=220.0, vg2=130.0, vg1=p7199_vg1,
+                        ia=12.5e-3, ig2=3.5e-3, gm=7000e-6)
+    p7199_ia_rows = [(220.0, 130.0, p7199_vg1, 12.5e-3),
+                     (220.0, 130.0, 0.0, 21.0e-3),
+                     (220.0, 130.0, -2.0, 6.5e-3),
+                     (220.0, 130.0, -3.0, 3.0e-3)]
+    p7199_ig2_rows = [(130.0, p7199_vg1, 3.5e-3),
+                      (130.0, 0.0, 6.5e-3),
+                      (130.0, -1.0, 4.0e-3),
+                      (130.0, -3.0, 1.0e-3)]
+    mu7199 = solve_pentode_mu(**p7199_anchor,
+                              ia_rows=p7199_ia_rows, ig2_rows=p7199_ig2_rows)
+    p7199 = fit_pentode("7199P", mu=mu7199, **p7199_anchor)
+    src_7199 = ("RCA 7199 data sheet, DATA 1–2, 7-63 (Medium-Mu Triode—Sharp-Cutoff "
+                "Pentode); https://frank.pocnet.net/sheets/049/7/7199.pdf — corroborated "
+                "by RCA Receiving Tube Manual RC-30 entry (same Class A1 block and "
+                "average-characteristics charts 92CS-9693T / 92CS-9701T); "
+                "https://www.r-type.org/pdfs/7199.pdf")
+    txt = common_header(
+        "7199 medium-mu triode / sharp-cutoff pentode (TWO sections)",
+        "triode Va=215 V, Vg=-8.5 V -> Ia=9 mA, gm=2100 umho, mu=17; "
+        "pentode Va=220 V, Vg2=130 V, Vg1=-0.992 V (Rk=62) -> Ia=12.5 mA, "
+        "Ig2=3.5 mA, gm=7000 umho",
+        [f"Pentode mu={mu7199:.4g} is SOLVED, not read: the data sheet prints no",
+         "grid-No.1-to-grid-No.2 amplification factor. It is fitted to the sheet's",
+         "own average-characteristics family at Ec2=130 V (plateau readings at",
+         "Ec1=0/-2/-3 V from chart 92CS-9701T), which hold the screen fixed and so",
+         "measure it; the tabulated Class A1 anchor above is still reproduced",
+         "exactly. Curve readings are approximate. Residuals on those rows: plate",
+         "about -4%/-4%/-28% at 0/-2/-3 V; screen about -13%/-13%/-60%.",
+         "The sheet's second Class A1 cathode-bias column (Va=100, Vg2=50, Rk=1000)",
+         "is unreachable in this model form once the anchor's gm/Ia is honoured",
+         f"(MU must exceed 35.42 at the anchor, but MU>34.5 cuts that column off)",
+         "and is recorded rather than force-fitted.",
+         "Triode mu=17 is the printed amplification factor on the same Class A1 row.",
+         "Capacitances from the sheet: triode Cg-p=2 pF, Cin=2.3 pF, Cout=0.3 pF;",
+         "pentode Cg1-p=0.06 pF max, Cin=5 pF, Cout=2 pF.",
+         "Physical basing 9JT (bottom view): 1 triode plate, 2 pentode plate,",
+         "3 pentode g2, 4/5 heater, 6 pentode k+g3+internal shield, 7 pentode g1,",
+         "8 triode cathode, 9 triode grid. Suppressor/g3 is strapped to the",
+         "pentode cathode inside the envelope (pin 6), so it is not a model node.",
+         "Node orders: 7199P P G2 G1 K ; 7199T P G K"],
+        source=src_7199) + "\n" + \
+        emit_pentode(p7199, {"cin": 5.0, "cgp": 0.06, "cout": 2.0}) + "\n" + \
+        emit_triode(t7199, {"cgk": 2.3, "cgp": 2.0, "cpk": 0.3}, "") + "\n"
+    # emit_pentode/emit_triode use fit.name as the .subckt name (7199P / 7199T).
+    (MODELS_DIR / "7199.inc").write_text(txt)
+
     # ---- EZ81: the Philips sheet tabulates NO per-anode tube drop — only whole-
     #      rectifier system rows (transformer volts in, DC volts out). The only
     #      per-anode datum published is the Ia-Va anode characteristic, fig.
@@ -945,6 +1017,8 @@ Cak A K 4p
     print(f"  7591:  MU={p7591.mu:g} KP={p7591.kp:.6g} KG1={p7591.kg1:.6g} KG2={p7591.kg2:.6g}")
     print(f"  6SJ7:  MU={sj7.mu:g} KP={sj7.kp:.6g} KG1={sj7.kg1:.6g} KG2={sj7.kg2:.6g} KVB={sj7.kvb:.6g} (KVB fitted)")
     print(f"  5879:  MU={p5879.mu:g} KP={p5879.kp:.6g} KG1={p5879.kg1:.6g} KG2={p5879.kg2:.6g}")
+    print(f"  7199P: MU={p7199.mu:.6g} KP={p7199.kp:.6g} KG1={p7199.kg1:.6g} KG2={p7199.kg2:.6g} (MU solved from Ec2=130 V family)")
+    print(f"  7199T: MU={t7199.mu:g} KP={t7199.kp:.6g} KG1={t7199.kg1:.6g}")
     print(f"  EZ81:  PERV={perv_ez:.6g}")
     print(f"  GZ34:  PERV={perv_gz:.6g}")
     print(f"  5U4G:  PERV={perv_5u4:.6g}")

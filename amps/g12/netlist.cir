@@ -1,0 +1,134 @@
+* G-12 (Gemini I G-12-style, Ampeg factory sheet 6-68) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of the Ampeg factory drawing whose title block reads "MODEL G 12" and
+* whose date box reads "668" (see meta.yaml). No drawing reproduced.
+*
+* Designators are the factory sheet's own sequential numbers (R1…R64, C1…C39,
+* VR1…VR10, V1…V7). PEC-unit internals are drawn with values but no designators;
+* they are listed in bom.yaml under corpus designators and stay out of this
+* DC netlist (open or pot-loaded at DC).
+*
+* TEST CONDITIONS preserved from the sheet's NOTE block:
+*   "D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED"
+*   "VOLTAGE READING WITH 20 000 Ω/ VOLT METER."
+* No input signal is applied. Meter loading is discussed in voltages.yaml.
+*
+* SCOPE — this netlist covers both preamp channels, the 6CG7 reverb driver, the
+* 12AX7 reverb-recovery half, the 7199 pentode mixer/driver and split-load
+* triode phase inverter, and the cathode-biased 7591 pair.
+*
+* EXCLUDED:
+*   - V7B, the tremolo phase-shift oscillator. A running oscillator has no
+*     static operating point; the sheet itself prints two readings
+*     ("190V OFF / 130V ON"). Declared in meta.yaml sections:.
+*   - The CL1110-M lamp/LDR optical coupler and the after-beat network: AC /
+*     optical, no DC operating point.
+*   - PEC tone networks, volume/intensity/speed/dim pots, Ultra High bleeds:
+*     AC signal path.
+*
+* RAILS. The bridge and reservoir are not simulated. Rail A is DRIVEN at the
+* printed 365 V. Rails B–E are DERIVED through the drawing's own droppers.
+* Because the tremolo oscillator's plate load (R56 470 kΩ from rail C) is
+* excluded, rails C/D/E sit a little high of the chart; that residual is
+* reported rather than hidden by driving the printed rails.
+*
+* Output-transformer primary DCR is omitted, so both 7591 plates sit on rail A
+* (chart prints 360 V). NFB resistor R36 returns the 7199 pentode cathode to
+* the speaker node, which is ground at DC.
+.include models/12ax7.inc
+.include models/6cg7.inc
+.include models/7199.inc
+.include models/7591.inc
+
+VA A 0 DC 365
+
+* --- supply droppers and cans (C22 = 20+20 µF, C23 = 70+40+40 µF) ----------
+R41 A B 470
+R42 A C 1k
+R43 C D 10k
+R44 D E 10k
+C23A A 0 70u
+C23B B 0 40u
+C23C C 0 40u
+C22A D 0 20u
+C22B E 0 20u
+
+* --- V5 channel 1 (12AX7) ---------------------------------------------------
+R3  G5A 0 5.6meg
+R4  E P5A 270k
+XV5A P5A G5A K5A 12AX7
+R5  K5A 0 5.6k
+R8  E P5B 150k
+XV5B P5B G5B K5B 12AX7
+R9  K5B 0 3.3k
+C7  K5B 0 0.1u
+* volume pot DC: grid of V5B sits at 0 through the 1 MΩ track
+RVR1 G5B 0 1meg
+
+* --- V4 channel 2 (12AX7) ---------------------------------------------------
+R13 G4A 0 5.6meg
+R14 E P4A 270k
+XV4A P4A G4A K4A 12AX7
+R15 K4A 0 5.6k
+R18 E P4B 150k
+XV4B P4B G4B K4B 12AX7
+R19 K4B 0 3.3k
+C14 K4B 0 0.1u
+RVR4 G4B 0 1meg
+
+* --- V6 6CG7 reverb driver --------------------------------------------------
+* Grid returns to ~0 through the channel-1 tone stack DC path (bass leg 22 kΩ
+* to ground plus the treble track). Modelled as a 1 MΩ leak so the node exists.
+RTO G6A 0 1meg
+R45 D P6A 120k
+XV6A P6A G6A K6A 6CG7
+R46 K6A 0 2.2k
+C28 P6A G6B 0.047u
+R47 G6B 0 47k
+R49 C P6B 10k
+XV6B P6B G6B K6B 6CG7
+R48 K6B 0 330
+C29 P6B 0 0.02u
+
+* --- V7A 12AX7 reverb recovery ---------------------------------------------
+* Tank output: R51 22 kΩ to ground, R50 10 kΩ on to the recovery grid.
+R51 TOUT 0 22k
+R50 TOUT G7A 10k
+R53 E P7A 270k
+XV7A P7A G7A K7A 12AX7
+R52 K7A 0 1k
+C32 K7A 0 10u
+
+* --- V3A 7199 pentode mixer / driver ---------------------------------------
+* DC leak: R54 150 kΩ into R55 150 kΩ to ground (C34 open).
+R54 G3A NREV 150k
+R55 NREV 0 150k
+R23 D P3A 270k
+R24 D SG3A 470k
+R29 SG3A 0 150k
+C16 SG3A K3A 0.1u
+XV3A P3A SG3A G3A K3A 7199P
+R28 K3A 0 2.2k
+* NFB: R36 from cathode to speaker node N; secondary DCR ~0 so N = 0 at DC
+R36 K3A 0 270k
+C17 P3A G3B 0.02u
+
+* --- V3B 7199 triode split-load phase inverter ------------------------------
+R25 D G3B 3.9meg
+R30 G3B 0 1.5meg
+R26 D P3B 47k
+XV3B P3B G3B K3B 7199T
+R31 K3B 0 47k
+C19 P3B G2A 0.1u
+C20 K3B G1A 0.1u
+
+* --- V1 / V2 7591 push-pull, cathode bias ----------------------------------
+* Grid leaks return to ground; cathodes sit on R37 at ~15 V, so Vgk ≈ −15 V.
+R35 G2A G2 1k
+R34 G2A 0 150k
+R32 G1A G1 1k
+R33 G1A 0 150k
+XV2 A B G2 KOUT 7591
+XV1 A B G1 KOUT 7591
+R37 KOUT 0 140
+C21 KOUT 0 25u

@@ -482,6 +482,11 @@ def _valve_alias_map() -> dict:
                 s = tube_slug(str(aka))
                 if s:
                     amap.setdefault(s, canon_slug)
+            # Dissimilar dual-section SPICE names (7199P / 7199T) share one basing.
+            for sec in ((data.get("model") or {}).get("sections") or []):
+                s = tube_slug(str(sec.get("subckt") or ""))
+                if s:
+                    amap.setdefault(s, canon_slug)
     for alias, canon in _VALVE_ALIAS_SUPPLEMENT.items():
         # only trust the supplement when its target basing actually exists
         if (tubes_dir / f"{canon}.yaml").exists():

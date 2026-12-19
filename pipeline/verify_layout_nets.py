@@ -375,16 +375,36 @@ class Comp:
 
 
 def _subckt_roles(name: str) -> list[str] | None:
-    """Ordered roles for a subckt's pins, read from models/<name>.inc header."""
-    path = MODELS / f"{name.lower()}.inc"
-    if not path.exists():
-        return None
-    for line in path.read_text().splitlines():
-        s = line.strip()
-        if s.lower().startswith(".subckt"):
+    """Ordered roles for a subckt's pins, read from models/<name>.inc header.
+
+    Dissimilar dual-section bottles (7199P / 7199T) share one file
+    ``models/7199.inc`` containing both ``.subckt`` definitions. Search every
+    ``models/*.inc`` for a matching ``.subckt`` name first; if none matches,
+    fall back to the first ``.subckt`` in ``models/<name>.inc`` (legacy
+    single-section files where the filename and the subckt name agree).
+    """
+    want = name.upper()
+    paths: list[Path] = []
+    direct = MODELS / f"{name.lower()}.inc"
+    if direct.exists():
+        paths.append(direct)
+    paths.extend(p for p in sorted(MODELS.glob("*.inc")) if p not in paths)
+
+    for path in paths:
+        for line in path.read_text().splitlines():
+            s = line.strip()
+            if not s.lower().startswith(".subckt"):
+                continue
             toks = s.split()[1:]  # drop .subckt
-            # toks[0] = subckt name, rest = pin names
-            return [_ROLE_OF_HEADER.get(t.upper(), t.lower()) for t in toks[1:]]
+            if toks and toks[0].upper() == want:
+                return [_ROLE_OF_HEADER.get(t.upper(), t.lower()) for t in toks[1:]]
+
+    if direct.exists():
+        for line in direct.read_text().splitlines():
+            s = line.strip()
+            if s.lower().startswith(".subckt"):
+                toks = s.split()[1:]
+                return [_ROLE_OF_HEADER.get(t.upper(), t.lower()) for t in toks[1:]]
     return None
 
 
