@@ -189,49 +189,34 @@ def _wrap_words(text: str, width: int) -> list[str]:
 def layoutless_band_lines(amp_dir: Path, meta: dict) -> list[str]:
     """Human-readable lines for a card with no board drawing.
 
-    Prefer the circuit's own notes lede; fall back to a compact metadata
-    summary. Never paste the SPICE netlist into a social preview.
+    The header above the band already carries the designation, name, years,
+    wattage, valve line and spec bits, so the band does not repeat them. Line 0
+    is a headline — the output stage (the one topology fact the header's spec
+    line leaves out), the circuit's status and what the page offers — then a
+    blank, then the circuit's own notes lede. Without notes the band falls back
+    to a compact metadata summary. Never the SPICE netlist.
     """
-    name = str(meta.get("name_style") or "")
-    era = meta.get("era") or {}
-    yrs = ""
-    if era.get("start"):
-        yrs = f"{era['start']}–{era.get('end', era['start'])}"
-    watts = meta.get("wattage")
-    head = " · ".join(p for p in (name, yrs, f"{watts} W" if watts is not None else "") if p)
-
     topo = meta.get("topology") or {}
-    bits: list[str] = []
-    if topo.get("bias"):
-        bits.append(BIAS.get(topo["bias"], f"{topo['bias']} bias"))
     out = topo.get("output_stage")
+    stage = None
     if out == "parallel-single-ended":
-        bits.append("Parallel single-ended")
-    elif out and out != "single-ended":
-        bits.append(str(out).replace("-", " ").title())
-    ts = topo.get("tone_stack")
-    if ts:
-        bits.append(TONE.get(ts, f"{ts} tone control"))
-    if (topo.get("rectifier") or {}).get("kind"):
-        kind = topo["rectifier"]["kind"]
-        bits.append(RECT.get(kind, f"{kind} rectifier"))
-    tubes = tube_line(meta)
+        stage = "Parallel single-ended output"
+    elif out:
+        stage = str(out).replace("-", " ").capitalize() + " output"
     status = "Draft" if (meta.get("verification") or {}).get("status") != "verified" \
         else "Verified"
-    meta_lines = [head]
-    if tubes:
-        meta_lines.append(tubes)
-    if bits:
-        meta_lines.append(" · ".join(bits))
-    meta_lines.append(f"{status} circuit · redrawn schematic, simulated operating point")
+    headline = " · ".join(p for p in (
+        stage, f"{status.lower()} circuit",
+        "redrawn schematic, simulated operating point") if p)
+    headline = headline[0].upper() + headline[1:]
 
     lede = _notes_lede(amp_dir)
-    if not lede:
-        return meta_lines
-    # Keep the headline facts, then the story's opening — truncate so the band
-    # stays a preview, not a wall of type.
-    wrapped = _wrap_words(lede, 78)
-    return meta_lines[:3] + [""] + wrapped[:6]
+    if lede:
+        # Truncate so the band stays a preview, not a wall of type.
+        return [headline, ""] + _wrap_words(lede, 78)[:7]
+
+    tubes = tube_line(meta)
+    return [headline] + ([""] + [tubes] if tubes else [])
 
 
 # A qualified id — `<designation>-<model>`, e.g. `ab763-twin` — marks a designation
@@ -564,14 +549,14 @@ def card_svg(amp_id: str) -> str:
             if not ln:
                 ty += 10.0
                 continue
-            # Headline facts a touch larger; the story lede reads as body copy.
-            size = 22 if i < 3 else 18
+            # The headline a touch larger; the story lede reads as body copy.
+            size = 22 if i == 0 else 18
             weight = 700 if i == 0 else 600
-            fill = "#2a2118" if i < 3 else "#4a3d2c"
+            fill = "#2a2118" if i == 0 else "#4a3d2c"
             body_lines.append(
                 f'<text x="{PAD_L}" y="{fmt(ty)}" fill="{fill}" font-size="{fmt(size)}" '
                 f'font-family="{DISP}" font-weight="{weight}">{esc(ln[:110])}</text>')
-            ty += 26.0 if i < 3 else 22.0
+            ty += 30.0 if i == 0 else 22.0
         e.append(f'<g clip-path="url(#band)">'
                  f'<rect x="0" y="{BAND_Y}" width="{CARD_W}" height="{BAND_H}" fill="#e9dcba"/>'
                  + "".join(body_lines) + '</g>')
