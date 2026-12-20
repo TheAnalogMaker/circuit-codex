@@ -16,10 +16,10 @@ lineage:
   derived_from: []   # no documented derivation from another circuit in this corpus
   influenced: []
 conventions:
-  designators: functional   # the archived sheet letters no reliable reference designators
+  designators: functional   # the sheet letters valve designators (V1A…V6, used as lettered) but none on resistors or capacitors
   notation: uk    # British drafting: RKM infix resistors (4k7) and nanofarad film caps (1n0 / 5n0)
 sources:
-  - desc: "Hand-drawn schematic attributed to Marshall (no title block, no drawing number), titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\". Supplies the shared non-reverb circuit for the three 18 W combo catalog numbers (1958 2×10\", 1973 2×12\", 1974 1×12\"): three ECC83, two EL84 and an EZ81; the paralleled Normal-channel input pair; the Tremolo channel with its phase-shift oscillator; the long-tailed-pair phase inverter; the cathode-biased EL84 pair; and the EZ81 supply with circled working voltages at the reservoir and the preamp rail. The published copy shows no factory title-block date, no drawing number and no tabulated valve-pin voltage chart. Not reproduced here; archived at Dr. Tube."
+  - desc: "Hand-drawn schematic attributed to Marshall (no title block, no drawing number), titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\". Supplies the shared non-reverb circuit for the three 18 W combo catalog numbers (1958 2×10\", 1973 2×12\", 1974 1×12\"): three ECC83, two EL84 and an EZ81; the paralleled Normal-channel input pair; the Tremolo channel with its phase-shift oscillator; the long-tailed-pair phase inverter; the cathode-biased EL84 pair; and the EZ81 supply with three circled working voltages — at the reservoir (325 V), the output/screen rail (only \"3…V\" legible, read as 300 V) and the preamp rail (280 V). It letters the valve designators V1A–V6 but none on resistors or capacitors, and no control, channel or jack names. The published copy shows no factory title-block date, no drawing number and no tabulated valve-pin voltage chart. Not reproduced here; archived at Dr. Tube."
     url: "https://www.drtube.com/schematics/marshall/18w.gif"
   - desc: "Dr. Tube, \"Marshall 18W Schematics\". Supplies the dating and identity frame for the sheet above: Marshall introduced the 18 W practice combos in 1965 as models 1958, 1973 and 1974 with tremolo (and optional reverb); the complement is 3× ECC83, 2× EL84 and an EZ81; the line was discontinued in 1967 and succeeded by the 20 W Marshalls. The archive page links the older schematic used here separately from a later redraw of the same circuit."
     url: "https://www.drtube.com/marshall-18w/"
@@ -30,9 +30,10 @@ sources:
   - desc: "Wikipedia, \"Marshall Amplification\". Supplies independent dating for the early combo line that carried these catalog numbers, and the broader context that the 18 W practice amplifiers sit beside the larger lead heads rather than on that line's plexi evolution."
     url: "https://en.wikipedia.org/wiki/Marshall_Amplification"
 verification:
-  status: draft   # Three reasons, all stated rather than tuned away.
-                  # (1) The archived sheet prints circled supply voltages
-                  # (reservoir and preamp rail) but no tabulated valve-pin
+  status: draft   # Five reasons, all stated rather than tuned away.
+                  # (1) The archived sheet circles three supply voltages
+                  # (reservoir, output/screen rail, preamp rail; the middle
+                  # one only partly legible) but prints no tabulated valve-pin
                   # voltage chart and no stated measurement convention.
                   # (2) The sheet carries no readable factory date or drawing
                   # number; provenance is the Dr. Tube archive's identity for
@@ -41,6 +42,13 @@ verification:
                   # middle digit illegible. The deck runs a labelled 130 Ω
                   # modelling value; notes.md publishes the operating point
                   # at both bracket ends. No sibling amp is used as evidence.
+                  # (4) As drawn, the 1.5 kΩ dropper feeds the OT centre tap
+                  # as well as the screens, which cannot give the circled
+                  # 325 → 300 V at the amp's current; the deck drives the
+                  # 300 V node and notes.md states the effect.
+                  # (5) The sheet draws no coupling capacitor between the
+                  # Tremolo volume and V3A's grid; the deck assumes one (a
+                  # declared inference, notes.md and bom.yaml).
                   # The sheet prints no resistor wattages and no capacitor
                   # working voltages except the 0.05 µF · 600 V mains part.
                   # No factory board-layout drawing was located, so this page
@@ -51,4 +59,4 @@ added: 2026-12-19
 contributors: [TheAnalogMaker]
 
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate
-  V2: "excluded — the Tremolo channel's gain stage and phase-shift oscillator (both sections of the bottle): a running oscillator has no static operating point, and the gain stage shares its derived supply node with that oscillator"
+  V2: "excluded — the Tremolo channel's gain stage (V2B) and phase-shift oscillator (V2A), both sections of the bottle: a running oscillator has no static operating point, and the gain stage shares its derived supply node with that oscillator"

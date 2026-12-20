@@ -1110,10 +1110,10 @@ stages:
   bias: cathode
   plate_node: BP1
   plate_v: 300.0
-  screen_node: S4
-  screen_v: 299.613
+  screen_node: S45
+  screen_v: 299.227
   cathode_node: KOUT
-  cathode_v: 10.579
+  cathode_v: 10.563
   rk_total: 130.0
   rk_per_tube: 260.0
   grid_node: G4
@@ -1125,9 +1125,9 @@ stages:
   ot_primary_z: null
   ot_primary_approx: false
   ot_primary_note: OT — Push-pull output transformer for the EL84 pair. The sheet prints no primary or
-    secondary impedance
-  sim_ip_ma: 36.8187
-  sim_ig2_ma: 3.8691
+    secondary impedance and draws the secondary as two bare leads, with no jack and no ground lettered
+  sim_ip_ma: 36.765
+  sim_ig2_ma: 3.8639
 - amp: 'm1987'
   name_style: Plexi lead 50-style
   tube: 'EL34'

@@ -1,87 +1,95 @@
 # Parts list for the Marshall 18 W circuit shared by catalog numbers 1958, 1973
-# and 1974 (non-reverb). Designators are FUNCTIONAL — the corpus's own, not the
-# archived sheet's: that copy does not resolve reference designators reliably
-# enough to reuse them, and asserting a wrong designator would be worse than
-# using none.
+# and 1974 (non-reverb). The VALVE designators (V1A/V1B, V2A/V2B, V3A/V3B, V4,
+# V5, V6) are the archived sheet's own lettering and are used as lettered. The
+# sheet letters no designators on resistors, capacitors, controls or jacks, so
+# those are FUNCTIONAL — the corpus's own.
 #
 # A designator here means the redrawn schematic asserts that part's connections.
-# Parts the published scan resolves as VALUES but not as wiring (or that belong
-# only to the excluded Tremolo channel) are listed with ref "—" (annotation
-# only), the same convention sibling entries use for their presence, feedback
-# and tremolo networks.
-notes: "Values are read from the archived sheet, attributed to Marshall, titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\" (cited under Sources). The sheet prints resistances and capacitances; it prints no resistor wattages, no capacitor working voltages except the 0.05 µF · 600 V mains capacitor, and no potentiometer tapers, so none of those is stated here. Where a digit on that scan is soft, the parts list says so rather than inventing certainty. Coupling and cathode-bypass capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. Parts belonging to the Tremolo channel are marked — that channel is outside the DC netlist's scope (see the circuit story), so its values are read from the drawing but not simulated."
+# Parts the published scan resolves as VALUES but that belong only to the
+# excluded Tremolo channel are listed with ref "—" (annotation only), the same
+# convention sibling entries use for their presence, feedback and tremolo
+# networks.
+#
+# The sheet letters no control names (no Volume, Tone, Speed or Intensity), no
+# channel names (no Normal or Tremolo) and no jack names (no HI or LO). The
+# names used below are functional descriptions; the later redraw on the same
+# archive letters such names, and it is corroboration only, never a source.
+notes: "Values are read from the archived sheet, attributed to Marshall, titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\" (cited under Sources). The sheet prints resistances and capacitances; it prints no resistor wattages, no capacitor working voltages except the 0.05 µF · 600 V mains capacitor, and no potentiometer tapers, so none of those is stated here. Where a digit on that scan is soft, the parts list says so rather than inventing certainty; where a value is not lettered or not legible, no value is given. The later redraw on the same archive is never a value source: where it letters something the primary does not, that is noted as corroboration only. Coupling and cathode-bypass capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. Parts belonging to the Tremolo channel are marked — that channel is outside the DC netlist's scope (see the circuit story), so its values are read from the drawing but not simulated."
 items:
-  # --- Normal-channel inputs ---
-  - { ref: JN1, part: "Jack socket", value: "1/4 in", role: "Normal channel input (HI)" }
-  - { ref: JN2, part: "Jack socket", value: "1/4 in", role: "Normal channel input (LO)" }
+  # --- first channel (no oscillator; called Normal here): inputs ---
+  - { ref: JN1, part: "Jack socket", value: "1/4 in", role: "Normal-channel input jack, upper of the pair — into V1A's grid. The sheet letters no HI/LO and draws the two jacks identically, each into its own grid" }
+  - { ref: JN2, part: "Jack socket", value: "1/4 in", role: "Normal-channel input jack, lower of the pair — into V1B's grid" }
   - { ref: RG1A, part: "Carbon comp resistor", value: "1 MΩ", role: "Normal channel grid leak (V1A)" }
   - { ref: RG1B, part: "Carbon comp resistor", value: "1 MΩ", role: "Normal channel grid leak (V1B)" }
   # --- Normal channel: paralleled ECC83 ---
   - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ", role: "shared V1 anode load (both sections paralleled)" }
   - { ref: RK1, part: "Carbon comp resistor", value: "820 Ω", role: "shared V1 cathode bias" }
   - { ref: CK1, part: "Electrolytic capacitor", value: "25 µF", role: "shared V1 cathode bypass" }
-  - { ref: CO1, part: "Coupling capacitor", value: "0.1 µF", role: "V1 anode → Normal tone/volume network" }
-  - { ref: CT1, part: "Film capacitor", value: "0.005 µF", role: "Normal-channel tone network" }
-  - { ref: RT1, part: "Carbon comp resistor", value: "100 kΩ", role: "Normal-channel tone network" }
-  - { ref: VR1, part: "Potentiometer", value: "500 kΩ", role: "Normal channel Tone — the sheet letters no taper" }
-  - { ref: VR2, part: "Potentiometer", value: "500 kΩ", role: "Normal channel Volume — the sheet letters no taper" }
-  - { ref: CIN1, part: "Coupling capacitor", value: "0.01 µF", role: "Normal volume → phase-inverter grid (driven side)" }
-  # --- phase inverter (ECC83 long-tailed pair) ---
-  - { ref: RLA, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load (driven side)" }
-  - { ref: RLB, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load (returned side)" }
-  - { ref: RGA, part: "Carbon comp resistor", value: "470 kΩ", role: "Phase-inverter grid leak (driven side), returned to the tail junction" }
-  - { ref: RGB, part: "Carbon comp resistor", value: "470 kΩ", role: "Phase-inverter grid leak (returned side), returned to the tail junction" }
+  # --- Normal channel tone and volume (the sheet letters no control names) ---
+  - { ref: CT1, part: "Film capacitor", value: "0.005 µF", role: "Paralleled V1 anode → top of the Normal-channel volume pot (the direct path, which passes treble whatever the tone pot does)" }
+  - { ref: CO1, part: "Coupling capacitor", value: "0.1 µF", role: "Paralleled V1 anode → one end of the Normal-channel tone pot" }
+  - { ref: VR1, part: "Potentiometer", value: "500 kΩ", role: "Normal-channel tone control: one end from CO1, the other end to RT1, wiper to chassis. The sheet letters no taper and no control name" }
+  - { ref: RT1, part: "Carbon comp resistor", value: "100 kΩ", role: "Far end of the Normal-channel tone pot → top of the volume pot (in series with the 0.1 µF path)" }
+  - { ref: VR2, part: "Potentiometer", value: "500 kΩ", role: "Normal-channel volume control: top from CT1 and RT1, bottom to chassis, wiper → CIN1 → V3B's grid. The sheet letters no taper and no control name" }
+  - { ref: CIN1, part: "Coupling capacitor", value: "not printed", role: "Normal-channel volume wiper → V3B grid coupler. Drawn on the sheet with no value lettered beside it, so no value is given (the later redraw letters .022 µF here — corroboration only, never a value source). DC-open, so not in the DC model" }
+  - { ref: "—", part: "Coupling capacitor", value: "not drawn", role: "INFERRED, NOT ON THE SHEET: a blocking capacitor between the Tremolo-channel volume pot and V3A's grid. The sheet runs that pot straight to the grid, which taken literally returns V3A's grid to chassis through the pot's 500 kΩ track and cuts V3A off, so the inverter could not work as drawn. The DC deck assumes the grid is isolated from the pot — a declared inference, not a reading. No designator and no value on the sheet (the later redraw letters .01 µF here — corroboration only)" }
+  # --- phase inverter (ECC83 long-tailed pair; both grids driven) ---
+  - { ref: RLA, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, V3A — the half whose grid the Tremolo-channel volume drives; its anode feeds V4" }
+  - { ref: RLB, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, V3B — the half whose grid the Normal-channel volume drives; its anode feeds V5" }
+  - { ref: RGA, part: "Carbon comp resistor", value: "470 kΩ", role: "V3A grid leak, returned to the tail junction" }
+  - { ref: RGB, part: "Carbon comp resistor", value: "470 kΩ", role: "V3B grid leak, returned to the tail junction" }
   - { ref: RTAIL, part: "Carbon comp resistor", value: "820 Ω", role: "Phase-inverter shared cathode resistor" }
   - { ref: RT2, part: "Carbon comp resistor", value: "56 kΩ", role: "Phase-inverter tail (junction → ground)" }
   # --- output stage (EL84 pair, cathode bias) ---
-  - { ref: CC1, part: "Coupling capacitor", value: "0.01 µF", role: "Phase inverter → EL84 grid (V4)" }
-  - { ref: CC2, part: "Coupling capacitor", value: "0.01 µF", role: "Phase inverter → EL84 grid (V5)" }
+  - { ref: CC1, part: "Coupling capacitor", value: "0.01 µF", role: "V3A anode → EL84 grid network (V4)" }
+  - { ref: CC2, part: "Coupling capacitor", value: "0.01 µF", role: "V3B anode → EL84 grid network (V5)" }
   - { ref: RGL1, part: "Carbon comp resistor", value: "470 kΩ", role: "EL84 grid leak (V4), returned to ground" }
-  - { ref: RGL2, part: "Carbon comp resistor", value: "470 kΩ", role: "EL84 grid leak (V5), returned to ground" }
+  - { ref: RGL2, part: "Carbon comp resistor", value: "470 kΩ", role: "EL84 grid leak (V5), returned to ground. SOFT READING: the rotated lettering reads \"47?K\" on the archived copy; 470 kΩ is the reading" }
   - { ref: RST1, part: "Carbon comp resistor", value: "8.2 kΩ", role: "EL84 grid stopper (V4)" }
-  - { ref: RST2, part: "Carbon comp resistor", value: "8.2 kΩ", role: "EL84 grid stopper (V5)" }
-  - { ref: RSC1, part: "Resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V4)" }
-  - { ref: RSC2, part: "Resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V5)" }
+  - { ref: RST2, part: "Carbon comp resistor", value: "8.2 kΩ", role: "EL84 grid stopper (V5). SOFT READING: the rotated lettering reads \"?.2K\" on the archived copy; 8.2 kΩ is the reading" }
+  - { ref: RSC, part: "Resistor", value: "100 Ω", role: "ONE screen resistor shared by both EL84 screens, from the +300 V rail; the two screens are joined below it. SOFT READING: lettered \"10…\", with the tail overdrawn by the resistor body; 100 Ω is the reading (the later redraw also draws one shared 100 Ω here — corroboration only)" }
   - { ref: RKOUT, part: "Resistor", value: "130 Ω", role: "SHARED EL84 cathode bias resistor — the whole bias arrangement for the pair. NOT A READING: the archived sheet letters it 1?0 Ω, middle digit illegible (it matches neither the sheet's own open 0s nor its 3s), so nothing between 100 Ω and 190 Ω is ruled out. 130 Ω is a modelling value, the preferred value nearest the middle of that bracket, and no sibling amplifier is used as evidence for it. The later redraw on the same archive letters 125 Ω (corroboration only; it does not fit the 1?0 pattern). The operating point at the bracket ends is published in notes.md and on the KOUT node." }
-  - { ref: CKO, part: "Electrolytic capacitor", value: "50 µF", role: "EL84 cathode bypass" }
+  - { ref: CKO, part: "Electrolytic capacitor", value: "not legible", role: "EL84 shared-cathode bypass. Its value lettering is a blob against the cathode line on the archived copy, so no value is given (the later redraw letters 50 µF — corroboration only). DC-open, so not in the DC model" }
   # --- power supply (modelled from the +300 V rail down) ---
   - { ref: RD1, part: "Resistor", value: "8.2 kΩ", role: "Rail dropper, +300 V → preamp rail" }
   - { ref: CF1, part: "Electrolytic capacitor", value: "16 µF", role: "Preamp-rail smoothing (+280 V)" }
-  - { ref: RD0, part: "Resistor", value: "1.5 kΩ", role: "First HT dropper, reservoir → +300 V rail (ahead of the driven node; not in the DC netlist)" }
+  - { ref: RD0, part: "Resistor", value: "1.5 kΩ", role: "First HT dropper, reservoir → +300 V rail. As drawn it feeds the OT centre tap as well as the screen resistor, which at the amp's ~84 mA could not give the circled 325 → 300 V — see notes.md (ahead of the driven node; not in the DC netlist)" }
   - { ref: CR1, part: "Electrolytic capacitor", value: "32 µF", role: "Reservoir at the EZ81 cathode (+325 V; not in the DC netlist)" }
-  - { ref: CR2, part: "Electrolytic capacitor", value: "16 µF", role: "Smoothing at the +300 V rail (not in the DC netlist — the rail is driven)" }
-  - { ref: CM1, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Mains suppression across the primary — the sheet letters 600 VAC" }
-  # --- iron / sockets / valves ---
-  - { ref: T1, part: "Power transformer", value: "18 W PT", role: "Mains transformer — primary taps 200/220/240 V; HT secondary 300-0-300 V AC; 6.3 V heater winding. The sheet prints no maker or part number" }
-  - { ref: T2, part: "Output transformer", value: "OT", role: "Push-pull output transformer for the EL84 pair. The sheet prints no primary or secondary impedance" }
-  - { ref: V1, part: "ECC83", value: "ECC83", role: "Normal channel — both sections paralleled" }
-  - { ref: V2, part: "ECC83", value: "ECC83", role: "Tremolo channel gain + phase-shift oscillator — excluded from the DC netlist" }
-  - { ref: V3, part: "ECC83", value: "ECC83", role: "Long-tailed-pair phase inverter" }
+  - { ref: CR2, part: "Electrolytic capacitor", value: "not legible", role: "Smoothing at the +300 V rail. Its value lettering is illegible on the archived copy, so no value is given (the later redraw letters 16 µF — corroboration only). Not in the DC netlist — the rail is driven" }
+  - { ref: CM1, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Mains suppression from the switched mains conductor (the primary's top end) to the mains earth conductor, which the sheet draws with an earth symbol — line to earth, not across the primary. Lettered .05 and 600 VAC" }
+  # --- iron / switch / fuse / valves ---
+  - { ref: T1, part: "Power transformer", value: "18 W PT", role: "Mains transformer — mains lettered 200-245 V 50/60 Hz, primary taps 200/220/240 V; centre-tapped HT secondary lettered \"300 A.C.\" once, which does not say whether 300 V is each half or end to end (the later redraw letters 300 V on each half — corroboration only); 6.3 V heater winding. The sheet prints no maker or part number" }
+  - { ref: T2, part: "Output transformer", value: "OT", role: "Push-pull output transformer for the EL84 pair. The sheet prints no primary or secondary impedance and draws the secondary as two bare leads, with no jack and no ground lettered" }
+  - { ref: V1, part: "ECC83", value: "ECC83", role: "Normal channel — both sections (V1A, V1B) paralleled" }
+  - { ref: V2, part: "ECC83", value: "ECC83", role: "Tremolo channel: V2B is the input gain stage, V2A the phase-shift oscillator (the sheet's lettering) — excluded from the DC netlist" }
+  - { ref: V3, part: "ECC83", value: "ECC83", role: "Long-tailed-pair phase inverter and two-channel mixer" }
   - { ref: V4, part: "EL84", value: "EL84", role: "Output pentode" }
   - { ref: V5, part: "EL84", value: "EL84", role: "Output pentode" }
   - { ref: V6, part: "EZ81", value: "EZ81", role: "Full-wave rectifier — supply not simulated; rail is driven" }
-  - { ref: PL1, part: "Pilot lamp", value: "6.3 V", role: "Panel pilot across the heater winding" }
-  - { ref: F1, part: "Fuse", value: "slow-blow", role: "Mains fuse" }
-  - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Mains on/off" }
-  - { ref: JSPK1, part: "Jack socket", value: "1/4 in", role: "Speaker output" }
+  - { ref: F1, part: "Fuse", value: "slow-blow", role: "Mains fuse, in the conductor to the primary tap selector (lettered SLOW BLOW)" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Mains switch, in the conductor to the primary's top end (the sheet draws a single-pole switch and letters no type)" }
   # --- Tremolo channel — NOT in the DC netlist (see notes.md) ---
-  - { ref: JT1, part: "Jack socket", value: "1/4 in", role: "Tremolo channel input (HI)" }
-  - { ref: JT2, part: "Jack socket", value: "1/4 in", role: "Tremolo channel input (LO)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "68 kΩ", role: "Tremolo input grid stopper (annotation; dual-jack arrangement)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "68 kΩ", role: "Tremolo input grid stopper (annotation; dual-jack arrangement)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "1 MΩ", role: "Tremolo input grid leak (annotation)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "100 kΩ", role: "Tremolo stage anode load (annotation)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "220 kΩ", role: "Tremolo inter-stage / plate coupling resistor (annotation)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "820 Ω", role: "Tremolo stage cathode bias (annotation)" }
-  - { ref: "—", part: "Electrolytic capacitor", value: "25 µF", role: "Tremolo stage cathode bypass (annotation)" }
-  - { ref: "—", part: "Film capacitor", value: "0.01 µF", role: "Tremolo oscillator phase-shift ladder (annotation; three caps)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "470 kΩ", role: "Tremolo oscillator network (annotation)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "2.2 MΩ", role: "Tremolo oscillator network (annotation)" }
-  - { ref: "—", part: "Carbon comp resistor", value: "1 MΩ", role: "Tremolo oscillator network (annotation)" }
-  - { ref: "—", part: "Potentiometer", value: "2 MΩ", role: "Tremolo Speed (annotation; Tremolo channel) — the sheet letters no taper" }
-  - { ref: "—", part: "Potentiometer", value: "1 kΩ", role: "Tremolo Intensity (annotation; Tremolo channel) — the sheet letters no taper" }
-  - { ref: "—", part: "Potentiometer", value: "500 kΩ", role: "Tremolo channel Tone (annotation) — the sheet letters no taper" }
-  - { ref: "—", part: "Potentiometer", value: "500 kΩ", role: "Tremolo channel Volume (annotation) — the sheet letters no taper" }
-  - { ref: "—", part: "Film capacitor", value: "0.005 µF", role: "Tremolo tone network (annotation)" }
-  - { ref: "—", part: "Capacitor", value: "470 pF", role: "Tremolo tone network (annotation)" }
-  - { ref: "—", part: "Footswitch jack", value: "1/4 in", role: "Tremolo footswitch (annotation; on the Tremolo channel)" }
+  - { ref: JT1, part: "Jack socket", value: "1/4 in", role: "Tremolo-channel input jack, upper of the pair (the sheet letters no HI/LO)" }
+  - { ref: JT2, part: "Jack socket", value: "1/4 in", role: "Tremolo-channel input jack, lower of the pair" }
+  - { ref: "—", part: "Carbon comp resistor", value: "68 kΩ", role: "From the upper Tremolo jack's tip to the common V2B grid node (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "68 kΩ", role: "From the lower Tremolo jack's tip to the common V2B grid node (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "1 MΩ", role: "Tremolo input leak, on the jacks' switching contacts (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "100 kΩ", role: "V2 anode load: V2A's anode directly, V2B's anode through the 220 kΩ (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "220 kΩ", role: "Between the V2A anode / 100 kΩ node and V2B's anode (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "not printed", role: "V2 shared cathode → the 2.2 MΩ / 1 kΩ-control node; drawn with no value lettered (the later redraw letters 820 Ω — corroboration only) (annotation)" }
+  - { ref: "—", part: "Electrolytic capacitor", value: "25 µF", role: "V2 shared cathode bypass (annotation)" }
+  - { ref: "—", part: "Film capacitor", value: "0.01 µF", role: "Phase-shift ladder from V2A's anode to V2A's grid, first of three (annotation)" }
+  - { ref: "—", part: "Film capacitor", value: "0.01 µF", role: "Phase-shift ladder, second of three (annotation)" }
+  - { ref: "—", part: "Film capacitor", value: "0.01 µF", role: "Phase-shift ladder, third of three, into V2A's grid (annotation)" }
+  - { ref: "—", part: "Capacitor", value: "not printed", role: "From the V2A anode node to chassis; drawn with no value lettered (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "470 kΩ", role: "Ladder shunt, in series with the 2 MΩ control (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "1 MΩ", role: "Ladder shunt to chassis (annotation)" }
+  - { ref: "—", part: "Carbon comp resistor", value: "2.2 MΩ", role: "V2A grid → the cathode / 1 kΩ-control node (annotation; the later redraw letters 2 M — corroboration only)" }
+  - { ref: "—", part: "Potentiometer", value: "2 MΩ", role: "Oscillator rate control in the phase-shift ladder (annotation). The sheet letters no control name (the later redraw names it Speed) and no taper" }
+  - { ref: "—", part: "Potentiometer", value: "1 kΩ", role: "Depth control in the V2 cathode return (annotation). The sheet letters no control name (the later redraw names it Intensity) and no taper" }
+  - { ref: "—", part: "Film capacitor", value: "0.005 µF", role: "V2B anode → Tremolo-channel tone network, first of three 0.005 µF (annotation)" }
+  - { ref: "—", part: "Film capacitor", value: "0.005 µF", role: "Tremolo-channel tone network, from the node after the first 0.005 µF to the two pot wipers (annotation)" }
+  - { ref: "—", part: "Capacitor", value: "470 pF", role: "Tremolo-channel tone network, from the node after the first 0.005 µF to the top of the tone pot (annotation)" }
+  - { ref: "—", part: "Film capacitor", value: "0.005 µF", role: "Tremolo-channel tone pot foot → chassis, third 0.005 µF (annotation)" }
+  - { ref: "—", part: "Potentiometer", value: "500 kΩ", role: "Tremolo-channel tone control: top from the 470 pF, foot through 0.005 µF to chassis, wiper on the network (annotation). No taper, no control name lettered" }
+  - { ref: "—", part: "Potentiometer", value: "500 kΩ", role: "Tremolo-channel volume control: drawn from V3A's grid to chassis with its wiper on the tone network (annotation). No taper, no control name lettered — see the inferred coupler above" }

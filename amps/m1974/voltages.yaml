@@ -1,11 +1,14 @@
 # Voltages annotated on the archived sheet, attributed to Marshall, titled "18 WATT AMPLIFIER"
-# and lettered "1958, 1973, 1974". The drawing prints circled working voltages
-# beside the supply — +325 V at the EZ81 reservoir, +300 V at the output-
+# and lettered "1958, 1973, 1974". The drawing circles three working voltages
+# beside the supply — +325 V at the EZ81 reservoir, a figure at the output-
 # transformer / screen node, and +280 V at the preamp rail after the 8.2 kΩ
-# dropper — but no tabulated valve-pin voltage chart of the kind Fender
-# printed, so there is no per-pin table and no stated measurement convention. The figures are treated here as chart values at the
-# era's ±20% tube-pin convention where they name a DERIVED node; every other
-# node is reported informationally (simulated only, never gated).
+# dropper — but prints no tabulated valve-pin voltage chart of the kind Fender
+# printed, so there is no per-pin table and no stated measurement convention.
+# The middle circle is SOFT: only "3…V" is legible on the archived copy (the
+# middle digits are ink-filled); +300 V is the reading, bracketed by the two
+# legible circles. The figures are treated here as chart values at the era's
+# ±20% tube-pin convention where they name a DERIVED node; every other node is
+# reported informationally (simulated only, never gated).
 #
 # Two of the three printed figures are outside the comparison by construction.
 # The +325 V reservoir sits ahead of the first dropper, in the EZ81 supply this
@@ -13,15 +16,21 @@
 # node, so comparing it would prove nothing — only nodes the simulation DERIVES
 # appear below as gated chart rows. The +280 V preamp rail is the one derived
 # figure the sheet prints that this netlist can be asked about.
-source: "Archived sheet attributed to Marshall, titled '18 WATT AMPLIFIER' and lettered '1958, 1973, 1974' — circled working voltages beside the supply: +325 V reservoir, +300 V output/screen rail, +280 V preamp rail. No tabulated valve-pin voltage chart is printed."
+#
+# Declared inconsistency: as drawn, the OT centre tap and the screen resistor
+# hang off the rail after the 1.5 kΩ dropper, which at the deck's ~84 mA would
+# drop ~126 V — not the 25 V between the 325 V and 300 V circles. The deck
+# follows the drawn wiring and honours the circled figure by driving the node
+# (see netlist.cir and notes.md; the later redraw puts the centre tap on the
+# 325 V node, corroboration only).
+source: "Archived sheet attributed to Marshall, titled '18 WATT AMPLIFIER' and lettered '1958, 1973, 1974' — three circled working voltages beside the supply: +325 V reservoir, the output/screen rail (only '3…V' legible; read as +300 V), +280 V preamp rail. No tabulated valve-pin voltage chart is printed. As drawn, the 1.5 kΩ dropper feeds the OT centre tap as well as the screens, which cannot give 325 → 300 V at the deck's current; the 300 V node is driven, honouring the circle."
 nodes:
   BPN:  { chart: 280, tol_pct: 20, note: "preamp rail after the 8.2 kΩ dropper from the +300 V rail (16 µF smoothed) — feeds the Normal channel and the phase inverter; the excluded Tremolo bottle also returns here on the sheet" }
   P1:   { chart: null, note: "paralleled V1 anodes (100 kΩ load on the 280 V rail)" }
   K1:   { chart: null, note: "shared V1 cathode over the single 820 Ω resistor (25 µF bypass)" }
-  PPIA: { chart: null, note: "phase-inverter anode, driven side (100 kΩ load)" }
-  PPIB: { chart: null, note: "phase-inverter anode, returned side (100 kΩ load)" }
+  PPIA: { chart: null, note: "phase-inverter anode, V3A (100 kΩ load) — the half whose grid the Tremolo-channel volume drives; feeds V4" }
+  PPIB: { chart: null, note: "phase-inverter anode, V3B (100 kΩ load) — the half whose grid the Normal-channel volume drives; feeds V5" }
   KPI:  { chart: null, note: "phase-inverter shared cathode, above the 820 Ω resistor" }
   JPI:  { chart: null, note: "tail junction over the 56 kΩ tail — the return for both 470 kΩ grid leaks" }
-  S4:   { chart: null, note: "EL84 screen grid (V4), through its 100 Ω stopper from the +300 V rail" }
-  S5:   { chart: null, note: "EL84 screen grid (V5), through its 100 Ω stopper from the +300 V rail" }
-  KOUT: { chart: null, note: "shared EL84 cathode over the single cathode resistor (50 µF bypass) — the amp's entire bias arrangement. The resistor is lettered 1?0 Ω (middle digit illegible), so the modelled 10.58 V at the 130 Ω modelling value is one point in a bracket: 9.86 V at 100 Ω, 11.42 V at 180 Ω" }
+  S45:  { chart: null, note: "both EL84 screen grids, joined, below the ONE shared screen resistor from the +300 V rail (lettered '10…', tail overdrawn; 100 Ω is the reading, soft)" }
+  KOUT: { chart: null, note: "shared EL84 cathode over the single cathode resistor (bypass value illegible) — the amp's entire bias arrangement. The resistor is lettered 1?0 Ω (middle digit illegible), so the modelled 10.56 V at the 130 Ω modelling value is one point in a bracket: 9.84 V at 100 Ω, 11.40 V at 180 Ω" }

@@ -6,20 +6,25 @@ Values per the archived sheet (attributed to Marshall) titled "18 WATT AMPLIFIER
 never a trace of a factory drawing.
 
 The sheet reads left to right. The Normal channel runs along the top: two
-input jacks into a paralleled ECC83 (V1), out through Tone and Volume to the
-phase inverter. The Tremolo channel (V2) runs below it as named interfaces —
-its oscillator and gain stage are inventoried in the parts list but not
-asserted here, matching the AC15 treatment of an unscanned tremolo network.
-Both channels arrive at the ECC83 long-tailed pair (V3) in the centre. The
-cathode-biased EL84 pair and the output transformer sit on the right; the
-EZ81 supply runs along the bottom.
+input jacks into a paralleled ECC83 (V1), out through its tone and volume
+network to the phase inverter. The Tremolo channel (V2: V2B the input gain
+stage, V2A the phase-shift oscillator, as the archived sheet letters them)
+runs below it as named interfaces — the archived sheet draws that network in
+full, and its values are inventoried in the parts list, but the bottle is
+excluded from the DC netlist (a running oscillator has no static operating
+point), so this sheet does not assert the ladder. Both channels arrive at the
+ECC83 long-tailed pair (V3) in the centre: the Tremolo volume on V3A, the
+Normal volume on V3B. The cathode-biased EL84 pair and the output transformer
+sit on the right; the EZ81 supply runs along the bottom.
 
 There is no shared FMV tone stack, no bias supply and no negative-feedback
 loop: all three absences are visible on the sheet.
 
-Rails: B+1 = +300 V (OT centre tap and EL84 screens), B+N = +280 V preamp rail
-behind the 8.2 kOhm dropper. Designators are this archive's own (functional).
-Schematic lettering follows the amp's declared UK idiom (RKM / nanofarad).
+Rails: B+1 = +300 V (OT centre tap and the shared EL84 screen resistor), B+N =
++280 V preamp rail behind the 8.2 kOhm dropper. Valve designators are the
+archived sheet's own lettering; resistor and capacitor designators are this
+archive's own (functional), since the sheet letters none. Schematic lettering
+follows the amp's declared UK idiom (RKM / nanofarad).
 """
 from pathlib import Path
 
@@ -35,22 +40,39 @@ s.note(
     "(+280 V)."
 )
 s.note(
-    "Heaters, the 6.3 V winding and the pilot-lamp wiring are an annotation "
-    "layer — see the netlist, the parts list and the circuit story. No factory "
+    "Heaters and the 6.3 V winding are not drawn. The archived sheet draws no "
+    "pilot lamp, no footswitch, no speaker jack and no ground on the output "
+    "secondary: its two leads are left bare here as there. No factory "
     "board-layout drawing was located for this amplifier."
 )
 s.note(
-    "The Tremolo channel's phase-shift oscillator, intensity network and "
-    "footswitch are listed in the parts list. A running oscillator has no "
-    "static operating point, so that bottle is excluded from the DC netlist "
-    "and this sheet names its interfaces rather than asserting the ladder."
+    "The Tremolo channel's phase-shift ladder, cathode network and tone/volume "
+    "network are listed in the parts list. A running oscillator has no static "
+    "operating point, so that bottle is excluded from the DC netlist and this "
+    "sheet names its interfaces rather than asserting the ladder. The archived "
+    "sheet letters no control, channel or jack names; the names here are "
+    "functional."
 )
 s.note(
-    "Designators are this archive's own; the archived sheet letters none "
-    "reliably. RL is a plate load, RK a cathode resistor, RD a rail dropper, "
-    "CF a filter can. The shared EL84 cathode resistor is lettered 1?0 Ω, "
-    "middle digit illegible: 130 Ω is a modelling value, not a reading "
-    "(bracket in notes). The sheet prints no OT impedance."
+    "The archived sheet draws NO coupling capacitor between the Tremolo volume "
+    "and V3A's grid, and it is drawn so here. Taken literally that pot would "
+    "return V3A's grid to chassis and cut V3A off; the DC model assumes a "
+    "blocking capacitor the sheet omits — a declared inference (the later "
+    "redraw letters .01 µF, corroboration only). CIN1 is drawn with no value "
+    "lettered, so none is given."
+)
+s.note(
+    "Valve designators are the archived sheet's own; resistor and capacitor "
+    "designators are this archive's (RL plate load, RK cathode resistor, RD "
+    "rail dropper, CF filter can). The shared EL84 cathode resistor is "
+    "lettered 1?0 Ω, middle digit illegible: 130 Ω is a modelling value, not a "
+    "reading (bracket in notes). CKO and CR2 values are illegible. The sheet "
+    "prints no OT impedance."
+)
+s.note(
+    "As drawn, the 1.5 kΩ dropper feeds the OT centre tap as well as the screen "
+    "resistor, which cannot give the circled 325 → 300 V at the amp's current; "
+    "the DC model drives the 300 V node, honouring the circle (see notes)."
 )
 
 # ====================== NORMAL CHANNEL — paralleled ECC83 ==================
@@ -96,70 +118,74 @@ s.junction(90, v1b["k"][1])
 s.wire(90, v1b["k"][1], 90, 80)
 s.shunt_rc("RK1", "820", "CK1", "25u", 90, 80, dx=10.16)
 
-# anode → coupler → volume (tone hangs off the volume hot end)
+# Tone and volume, as the archived sheet wires them: 5n0 from the anode
+# straight to the volume pot's top; 100n from the anode into one end of the
+# tone pot, whose other end returns to the volume top through 100k and whose
+# wiper goes to chassis. The volume wiper leaves for V3B through CIN1.
 s.wire(68, TEE_N, 104, TEE_N)
 s.junction(68, TEE_N)
-cl, cr = s.series_h("C", "CO1", "100n", 110, TEE_N)
+cl, cr = s.series_h("C", "CT1", "5n0", 110, TEE_N)
 s.wire(104, TEE_N, cl, TEE_N)
-s.wire(cr, TEE_N, 128, TEE_N)
-s.junction(128, TEE_N)
-s.sym("POT", "VR2", "500k vol", 128, TEE_N + 3.81)
-s.wire(128, TEE_N + 7.62, 128, TEE_N + 12)
-s.gnd(128, TEE_N + 12)
-s.wire(133.08, TEE_N + 3.81, 168, TEE_N + 3.81)
+s.wire(cr, TEE_N, 150, TEE_N)
+s.sym("POT", "VR2", "500k vol", 150, TEE_N + 3.81, lx=4.4, ly=-6.8)
+s.wire(150, TEE_N + 7.62, 150, TEE_N + 12)
+s.gnd(150, TEE_N + 12)
+s.wire(155.08, TEE_N + 3.81, 168, TEE_N + 3.81)
 s.glabel("NORM VOL", 168, TEE_N + 3.81, 0)
-# tone: from the volume hot end through 5n0 to the tone pot, 100k to ground
-TX, TY = 148, TEE_N + 16
-s.wire(128, TEE_N, 128, TY)
-s.junction(128, TEE_N)
-cl2, cr2 = s.series_h("C", "CT1", "5n0", 136, TY)
-s.wire(128, TY, cl2, TY)
-s.wire(cr2, TY, 148, TY)
-s.sym("POT", "VR1", "500k tone", 148, TY + 3.81, lx=-2.0, ly=5.2)
-s.wire(148, TY + 7.62, 148, TY + 12)
-s.sym("R", "RT1", "100k", 148, TY + 15.81, lx=2.4)
-s.gnd(148, TY + 19.62)
-s.wire(153.08, TY + 3.81, 153.08, TY)  # wiper returned to the tone hot (variable R)
-s.wire(153.08, TY, 148, TY)
-s.junction(148, TY)
+# 100n branch → tone pot → 100k → volume top
+TY = TEE_N + 16
+s.junction(104, TEE_N)
+s.wire(104, TEE_N, 104, TY)
+cl2, cr2 = s.series_h("C", "CO1", "100n", 110, TY)
+s.wire(104, TY, cl2, TY)
+s.wire(cr2, TY, 122, TY)
+s.sym("POT", "VR1", "500k tone", 122, TY + 3.81, lx=-14.0, ly=4.6)
+s.wire(127.08, TY + 3.81, 132, TY + 3.81)   # tone wiper → chassis
+s.gnd(132, TY + 3.81)
+s.wire(122, TY + 7.62, 122, TY + 14)
+s.wire(122, TY + 14, 142, TY + 14)
+s.wire(142, TY + 14, 142, TEE_N + 7.62)
+s.sym("R", "RT1", "100k", 142, TEE_N + 3.81, lx=-8.6, ly=-1.2)
+s.junction(142, TEE_N)
 
 # ================== TREMOLO CHANNEL (not asserted) =========================
-s.caption("Tremolo channel — gain + phase-shift oscillator (V2)", 16, 104, 1.6)
+s.caption("Tremolo channel — V2B gain + V2A phase-shift oscillator", 16, 104, 1.6)
+# Each jack tip reaches V2B's grid through its own 68k (parts list); the sheet
+# does not tie the tips together, so neither does this one.
 j = s.jack("JT1", "1/4 in", 20, 118 + 2.54, mirror=True)
-s.wire(j["tip"][0], 118, 48, 118)
+s.wire(j["tip"][0], 118, 40, 118)
+s.glabel("TREM IN 1", 40, 118, 0)
 s.wire(j["sleeve"][0], 118 + 5.08, 30, 118 + 5.08)
 s.wire(30, 118 + 5.08, 30, 118 + 8.08)
 s.gnd(30, 118 + 8.08)
 j2 = s.jack("JT2", "1/4 in", 20, 132 + 2.54, mirror=True)
-s.wire(j2["tip"][0], 132, 48, 132)
+s.wire(j2["tip"][0], 132, 40, 132)
+s.glabel("TREM IN 2", 40, 132, 0)
 s.wire(j2["sleeve"][0], 132 + 5.08, 30, 132 + 5.08)
 s.wire(30, 132 + 5.08, 30, 132 + 8.08)
 s.gnd(30, 132 + 8.08)
-s.wire(48, 118, 48, 132)
-s.junction(48, 132)
-s.glabel("TREM IN", 48, 118, 90)
 
-v2a = s.triode("V2A", "ECC83", 76, 124)
-s.wire(48, 124, v2a["g"][0], 124)
-s.junction(48, 124)
+v2b = s.triode("V2B", "ECC83 gain", 76, 124)
+s.wire(60, 124, v2b["g"][0], 124)
+s.glabel("TREM GRID", 60, 124, 180)
 s.wire(76, 116.38, 76, 112)
-s.glabel("OSC-NET a", 76, 112, 90)
+s.glabel("TREM-NET pB", 76, 112, 90)
 s.wire(76, 131.62, 76, 138)
-s.glabel("OSC-NET k", 76, 138, 270)
+s.glabel("TREM-NET k", 76, 138, 270)
 
-v2b = s.triode("V2B", "ECC83 osc", 120, 124)
+v2a = s.triode("V2A", "ECC83 osc", 120, 124)
 s.wire(120, 116.38, 120, 108)
-s.glabel("OSC-NET a2", 120, 108, 90)
+s.glabel("TREM-NET pA", 120, 108, 90)
 s.wire(112.38, 124, 104, 124)
-s.glabel("OSC-NET g", 104, 124, 180)
+s.glabel("TREM-NET gA", 104, 124, 180)
 s.wire(120, 131.62, 120, 138)
-s.glabel("OSC-NET k2", 120, 138, 270)
+s.glabel("TREM-NET k", 120, 138, 270)
 
+s.wire(152, 124, 160, 124)
 s.glabel("TREM VOL", 160, 124, 0)
-s.wire(160, 124, 168, 124)
 s.text(
-    "Speed 2M · Intensity 1k · Tone 500k · Volume 500k · footswitch — "
-    "parts list; oscillator network not asserted",
+    "68k ×2 from the jacks · ladder 3 × 10n · rate 2M · depth 1k · tone/volume "
+    "500k — parts list; not asserted",
     148, 148, 1.1,
 )
 
@@ -168,15 +194,15 @@ s.caption(
     "Phase inverter — long-tailed pair",
     188, 18, 1.6,
 )
-s.glabel("NORM VOL", 188, 48, 180)
-s.wire(188, 48, 194, 48)
-cl, cr = s.series_h("C", "CIN1", "10n", 202, 48)
-s.wire(194, 48, cl, 48)
-s.wire(cr, 48, 224, 48)
+s.glabel("TREM VOL", 188, 48, 180)
+s.wire(188, 48, 224, 48)
+s.text("(no coupler drawn — see notes)", 190, 42, 1.0)
 
-s.glabel("TREM VOL", 188, 96, 180)
-s.wire(188, 96, 224, 96)
-s.text("(tremolo coupler — see parts list)", 190, 90, 1.0)
+s.glabel("NORM VOL", 188, 96, 180)
+s.wire(188, 96, 194, 96)
+cl, cr = s.series_h("C", "CIN1", "C", 202, 96)
+s.wire(194, 96, cl, 96)
+s.wire(cr, 96, 224, 96)
 
 v3a = s.triode("V3A", "ECC83", 240, 48)
 v3b = s.triode("V3B", "ECC83", 240, 96)
@@ -216,9 +242,9 @@ s.caption(
     "Output — EL84 pair, shared cathode, no NFB",
     292, 18, 1.6,
 )
-for tee, cref, vref, glref, stref, scref, g1y in [
-    (TEE_A, "CC1", "V4", "RGL1", "RST1", "RSC1", 42),
-    (TEE_B, "CC2", "V5", "RGL2", "RST2", "RSC2", 98),
+for tee, cref, vref, glref, stref, g1y in [
+    (TEE_A, "CC1", "V4", "RGL1", "RST1", 42),
+    (TEE_B, "CC2", "V5", "RGL2", "RST2", 98),
 ]:
     s.wire(240, tee, 268, tee)
     s.junction(240, tee)
@@ -234,14 +260,22 @@ for tee, cref, vref, glref, stref, scref, g1y in [
     p = s.pentode(vref, "EL84", 320, g1y, lx=-15.4, ly=-12.4)
     s.wire(r, g1y, p["g1"][0], g1y)
     s.wire(p["g2"][0], p["g2"][1], 338, p["g2"][1])
-    l, r = s.series_h("R", scref, "100", 344, p["g2"][1])
-    s.wire(338, p["g2"][1], l, p["g2"][1])
-    s.wire(r, p["g2"][1], 358, p["g2"][1])
-    s.glabel("B+1", 358, p["g2"][1], 0)
     if vref == "V4":
         p4 = p
     else:
         p5 = p
+
+# ONE screen resistor for both screens (lettered "10…", tail overdrawn — 100
+# is the reading, soft). The two screens are joined by the SCREENS label.
+g2y4, g2y5 = p4["g2"][1], p5["g2"][1]
+s.junction(338, g2y4)
+l, r = s.series_h("R", "RSC", "100", 344, g2y4)
+s.wire(338, g2y4, l, g2y4)
+s.wire(r, g2y4, 358, g2y4)
+s.glabel("B+1", 358, g2y4, 0)
+s.wire(338, g2y4, 338, g2y4 + 6)
+s.glabel("SCREENS", 338, g2y4 + 6, 270)
+s.glabel("SCREENS", 338, g2y5, 0)
 
 # shared cathode: 1?0 Ohm lettered (middle digit illegible); 130 = modelling value; see notes
 s.wire(p4["k"][0], p4["k"][1], p4["k"][0], 56)
@@ -251,12 +285,12 @@ s.wire(p5["k"][0], 112, 336, 112)
 s.wire(336, 56, 336, 118)
 s.junction(336, 112)
 s.sym("R", "RKOUT", "130", 336, 121.81, lx=-14.2, ly=-0.4)
-s.sym("C", "CKO", "50u", 344.62, 121.81, lx=2.6, ly=-0.4)
+s.sym("C", "CKO", "C", 344.62, 121.81, lx=2.6, ly=-0.4)
 s.wire(336, 118, 344.62, 118)
 s.wire(336, 125.62, 344.62, 125.62)
 s.gnd(336, 125.62)
 
-# output transformer + speaker
+# output transformer — secondary drawn as two bare leads, as on the sheet
 s.sym("OT_PP", "T2", "OT", 386, 64)
 s.wire(p4["p"][0], p4["p"][1], p4["p"][0], 30)
 s.wire(p4["p"][0], 30, 368, 30)
@@ -269,41 +303,40 @@ s.wire(364, 69.08, 377.11, 69.08)
 s.wire(377.11, 64, 360, 64)
 s.wire(360, 64, 360, 50)
 s.glabel("B+1", 360, 50, 90)
-s.wire(394.89, 66.54, 404, 66.54)
-s.wire(404, 66.54, 404, 74)
-s.gnd(404, 74)
-s.wire(394.89, 61.46, 420, 61.46)
-j = s.jack("JSPK1", "1/4 in", 406, 84 + 2.54, lx=-12.0, ly=-8.4, mirror=True)
-s.wire(420, 61.46, 420, 84)
-s.wire(420, 84, j["tip"][0], 84)
-s.wire(j["sleeve"][0], 84 + 5.08, 414, 84 + 5.08)
-s.wire(414, 84 + 5.08, 414, 84 + 9)
-s.gnd(414, 84 + 9)
+s.wire(394.89, 61.46, 402, 61.46)
+s.glabel("OT SEC A", 402, 61.46, 0)
+s.wire(394.89, 66.54, 402, 66.54)
+s.glabel("OT SEC B", 402, 66.54, 0)
 
 # ======================= POWER SUPPLY — EZ81 rectifier =====================
 s.caption(
-    "Power — 300-0-300 V HT, EZ81 rectifier; preamp rail after 8k2",
+    "Power — HT lettered 300 A.C., EZ81 rectifier; preamp rail after 8k2",
     16, 164, 1.6,
 )
-s.glabel("MAINS L", 16, 182.92, 180)
+# The sheet's three mains conductors: one through the switch to the primary's
+# top end, one through the slow-blow fuse to the tap selector, and the earth
+# conductor (earth symbol), which takes the 0.05 µF from the switched side.
+# It letters no live or neutral, so neither does this sheet.
+s.glabel("MAINS A", 16, 182.92, 180)
 s.wire(16, 182.92, 20, 182.92)
-l, r = s.fuse("F1", "slow-blow", 28, 182.92)
-s.wire(20, 182.92, l, 182.92)
-l2, r2 = s.switch("SW1", "SPST", 50, 182.92)
-s.wire(r, 182.92, l2, 182.92)
+l2, r2 = s.switch("SW1", "SPST", 40, 182.92)
+s.wire(20, 182.92, l2, 182.92)
 t1 = s.pt("T1", "18W PT", 88, 188)
 s.wire(r2, 182.92, t1["pri1"][0], 182.92)
-s.glabel("MAINS N", 16, 193.08, 180)
-s.wire(16, 193.08, t1["pri2"][0], 193.08)
+s.glabel("MAINS B", 16, 193.08, 180)
+s.wire(16, 193.08, 20, 193.08)
+l, r = s.fuse("F1", "slow-blow", 40, 193.08)
+s.wire(20, 193.08, l, 193.08)
+s.wire(r, 193.08, t1["pri2"][0], 193.08)
 s.text(
-    "Primary taps 200 / 220 / 240 V, 50/60 Hz; T1 also carries the 6.3 V "
-    "heater winding (heaters not drawn)",
+    "Mains 200-245 V 50/60 Hz; primary taps 200 / 220 / 240 V by selector; "
+    "T1 also carries the 6.3 V heater winding (heaters not drawn)",
     16, 202, 1.15,
 )
 s.junction(64, 182.92)
 s.wire(64, 182.92, 64, 186.81 - 3.81)  # land on CM1's top pin
 s.sym("C", "CM1", "50n 600V", 64, 186.81, lx=-4.0)
-s.gnd(64, 190.62)
+s.gnd(64, 190.62)   # the sheet's earth conductor (earth symbol), line to earth
 
 for pin, label in [("ht_a", "HT_A"), ("ht_ct", "GND"), ("ht_b", "HT_B")]:
     x, y = t1[pin]
@@ -322,15 +355,16 @@ s.sym("C", "CR1", "32u", 160, 191.81)
 s.gnd(160, 195.62)
 s.text("+325 V", 152, 182, 1.15)
 
-# 1.5k to B+1, then 8k2 to B+N
+# 1.5k to B+1 (as drawn it feeds the OT centre tap too — see notes), then 8k2
+# to B+N
 s.wire(172.38, 188, 186, 188)
 l, r = s.series_h("R", "RD0", "1k5", 196, 188)
 s.wire(186, 188, l, 188)
 s.wire(r, 188, 230, 188)
 s.junction(214, 188)
-s.sym("C", "CR2", "16u", 214, 191.81)
+s.sym("C", "CR2", "C", 214, 191.81)
 s.gnd(214, 195.62)
-s.text("+300 V", 220, 182, 1.15)
+s.text("+300 V (circle soft)", 220, 182, 1.15)
 s.wire(230, 188, 230, 176)
 s.glabel("B+1", 230, 176, 90)
 
@@ -345,10 +379,6 @@ s.gnd(284, 195.62)
 s.text("+280 V", 290, 182, 1.15)
 s.glabel("B+N", 300, 188, 0)
 
-s.glabel("6.3V", 320, 168, 180)
-s.wire(320, 168, 334, 168)
-s.lamp("PL1", "6.3 V", 334, 173.08)
-s.gnd(334, 178.16)
 
 s.write(OUT)
 print(f"wrote {OUT}")
