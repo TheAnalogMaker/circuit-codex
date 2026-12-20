@@ -77,8 +77,12 @@ C14 K4B 0 0.1u
 RVR4 G4B 0 1meg
 
 * --- V6 6CG7 reverb driver --------------------------------------------------
-* Grid returns to ~0 through the channel-1 tone stack DC path (bass leg 22 kΩ
-* to ground plus the treble track). Modelled as a 1 MΩ leak so the node exists.
+* The grid (terminal To, the channel-1 Treble wiper) returns to ground through
+* R10 120 kΩ -> PEC pin 4 -> part of the Bass track -> pin 5 -> 22 kΩ -> pin 7,
+* which is grounded; both ends of the Treble track end on capacitors. Modelled
+* as a 1 MΩ leak so the node exists. R22 (270 kΩ) also ties this grid to the
+* 7199 grid (Z), as R21 does on channel 2; the deck omits both. With no grid
+* current neither moves a DC node.
 RTO G6A 0 1meg
 R45 D P6A 120k
 XV6A P6A G6A K6A 6CG7

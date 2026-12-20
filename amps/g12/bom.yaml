@@ -9,9 +9,8 @@
 #   (1) The six internals of each PEC-UNIT 6470000, drawn with a value and a
 #       pin number and no R/C number. Channel 1 uses R65/R66 and C40–C43;
 #       channel 2 uses R67/R68 and C44–C47.
-#   (2) The channel-1 Ultra High 500 pF capacitor, whose designator is washed
-#       out on the scan. It is listed as C5, the unused number between C2 and
-#       C6, and the role says the factory number is unreadable.
+#   (2) The channel-1 Ultra High 500 pF capacitor, whose designator box is
+#       faded on the scan; a legible "5" remains, consistent with C5.
 # Sequential numbering is kept wherever the sheet letters a part. The can
 # sections take C23A/B/C and C22A/B, which is why the list as a whole reads
 # as functional: the sequential rule accepts a trailing letter only in
@@ -27,7 +26,7 @@ items:
   - { ref: V6, part: "Tube", value: "6CG7", role: "Reverb driver — input stage and tank driver" }
   - { ref: V7, part: "Tube", value: "12AX7", role: "Reverb recovery (one half) and tremolo oscillator (the other half)" }
   # --- iron and supply ---
-  - { ref: T1, part: "Power transformer", value: "Ampeg (PT 110V lettered)", role: "Mains transformer. The sheet letters the HT winding PT 110V and the heater winding 6.3 V AC" }
+  - { ref: T1, part: "Power transformer", value: "Ampeg (PT 110V lettered)", role: "Mains transformer, labelled PT 110V on the sheet (as the output transformer is labelled OT 151A). Its HT secondary is two red leads into the bridge with no centre tap; the heater winding is lettered 6.3V A.C." }
   - { ref: T2, part: "Output transformer", value: "OT 151A", role: "Push-pull output transformer into an 8 Ω speaker" }
   - { ref: D1, part: "Silicon diode", value: "800 PIV", role: "Bridge rectifier, one of four lettered 800 PIV .6A F8 (4)" }
   - { ref: D2, part: "Silicon diode", value: "800 PIV", role: "Bridge rectifier, 0.6 A" }
@@ -43,7 +42,7 @@ items:
   - { ref: R43, part: "Power resistor", value: "10 kΩ · 2 W", role: "Rail C to rail D" }
   - { ref: R44, part: "Power resistor", value: "10 kΩ · 1 W", role: "Rail D to preamp rail E" }
   - { ref: C24, part: "Film capacitor", value: "0.047 µF · 1000 V", role: "Polarity-switch capacitor from the chassis switch network to ground" }
-  - { ref: VR10, part: "Linear potentiometer", value: "100 Ω-L", role: "Hum balance across the heater winding, wiper to chassis" }
+  - { ref: VR10, part: "Potentiometer", value: "100 Ω", role: "Hum balance across the heater winding, wiper to chassis. The sheet prints 100Ω and HUM CONT. with no taper (every other pot on it is lettered LIN or LOG)" }
   # --- channel 1 ---
   - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel 1 Bright input" }
   - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Channel 1 Normal input" }
@@ -55,11 +54,11 @@ items:
   - { ref: R5, part: "Carbon comp resistor", value: "5.6 kΩ", role: "V5A cathode, unbypassed" }
   - { ref: C2, part: "Film capacitor", value: "0.1 µF", role: "V5A plate to the channel 1 Volume control" }
   - { ref: VR1, part: "Linear potentiometer", value: "1 MΩ-L", role: "Channel 1 Volume" }
-  - { ref: C5, part: "Mica capacitor", value: "500 pF", role: "Channel 1 Ultra High bleed. The factory designator is washed out on the scan; C5 is the unused number between C2 and C6" }
+  - { ref: C5, part: "Capacitor", value: "500 pF", role: "Channel 1 Ultra High bleed. The designator box is faded on the scan; a legible 5 remains. The sheet prints 500pf and no dielectric" }
   - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Channel 1 Ultra High" }
   - { ref: R8, part: "Carbon comp resistor", value: "150 kΩ", role: "V5B plate load, off rail E" }
   - { ref: R9, part: "Carbon comp resistor", value: "3.3 kΩ", role: "V5B cathode" }
-  - { ref: C7, part: "Electrolytic capacitor", value: "0.1 µF · 250 V", role: "V5B cathode bypass" }
+  - { ref: C7, part: "Capacitor", value: "0.1 µF · 250 V", role: "V5B cathode bypass. Drawn with no + mark (the sheet's electrolytics carry one), so not an electrolytic; no dielectric printed" }
   - { ref: C6, part: "Film capacitor", value: "0.1 µF", role: "V5B plate to the Intensity / LDR node" }
   - { ref: VR7, part: "Linear potentiometer", value: "4 MΩ-L", role: "Tremolo Intensity, rheostat across the LDR" }
   - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ-A", role: "Channel 1 Bass, on PEC pins 3/5/4" }
@@ -83,11 +82,11 @@ items:
   - { ref: R15, part: "Carbon comp resistor", value: "5.6 kΩ", role: "V4A cathode, unbypassed" }
   - { ref: C9, part: "Film capacitor", value: "0.1 µF", role: "V4A plate to the channel 2 Volume control" }
   - { ref: VR4, part: "Linear potentiometer", value: "1 MΩ-L", role: "Channel 2 Volume" }
-  - { ref: C12, part: "Mica capacitor", value: "500 pF", role: "Channel 2 Ultra High bleed" }
+  - { ref: C12, part: "Capacitor", value: "500 pF", role: "Channel 2 Ultra High bleed. The sheet prints 500pf and no dielectric" }
   - { ref: SW2, part: "Toggle switch", value: "SPST", role: "Channel 2 Ultra High" }
   - { ref: R18, part: "Carbon comp resistor", value: "150 kΩ", role: "V4B plate load, off rail E" }
   - { ref: R19, part: "Carbon comp resistor", value: "3.3 kΩ", role: "V4B cathode" }
-  - { ref: C14, part: "Electrolytic capacitor", value: "0.1 µF · 250 V", role: "V4B cathode bypass" }
+  - { ref: C14, part: "Capacitor", value: "0.1 µF · 250 V", role: "V4B cathode bypass. Drawn with no + mark, so not an electrolytic; no dielectric printed" }
   - { ref: C13, part: "Film capacitor", value: "0.1 µF", role: "V4B plate to channel 2 PEC pin 1" }
   - { ref: VR5, part: "Audio-taper potentiometer", value: "1 MΩ-A", role: "Channel 2 Bass" }
   - { ref: VR6, part: "Audio-taper potentiometer", value: "1 MΩ-A", role: "Channel 2 Treble" }
@@ -123,7 +122,7 @@ items:
   - { ref: R54, part: "Carbon comp resistor", value: "150 kΩ", role: "Reverb return into the 7199 pentode grid" }
   # --- 7199 and output ---
   - { ref: R23, part: "Carbon comp resistor", value: "270 kΩ", role: "7199 pentode plate load, off rail D" }
-  - { ref: C18, part: "Mica capacitor", value: "500 pF", role: "7199 pentode plate to ground" }
+  - { ref: C18, part: "Capacitor", value: "500 pF", role: "7199 pentode plate to ground. The sheet prints 500 pf and no dielectric" }
   - { ref: C17, part: "Film capacitor", value: "0.02 µF", role: "7199 pentode plate to triode grid" }
   - { ref: R24, part: "Carbon comp resistor", value: "470 kΩ", role: "7199 pentode screen feed from rail D" }
   - { ref: R29, part: "Carbon comp resistor", value: "150 kΩ", role: "7199 pentode screen to ground" }
@@ -144,9 +143,9 @@ items:
   - { ref: C21, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared 7591 cathode bypass" }
   # --- tremolo / after-beat / optical ---
   - { ref: R56, part: "Carbon comp resistor", value: "470 kΩ", role: "V7B tremolo oscillator plate load, off rail C" }
-  - { ref: R58, part: "Carbon comp resistor", value: "3.3 kΩ", role: "V7B cathode" }
-  - { ref: C38, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V7B cathode bypass" }
-  - { ref: SW4, part: "Foot switch", value: "SPST", role: "Tremolo foot switch, cathode return to ground" }
+  - { ref: R58, part: "Carbon comp resistor", value: "3.3 kΩ", role: "V7B cathode, returned to ground through terminal M and the tremolo foot switch" }
+  - { ref: C38, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V7B cathode bypass, straight to ground (only R58 returns through the tremolo foot switch)" }
+  - { ref: SW4, part: "Foot switch", value: "SPST", role: "Tremolo foot switch: R58's return to ground (open stops the oscillator)" }
   - { ref: C35, part: "Film capacitor", value: "0.047 µF", role: "Tremolo phase-shift, plate to first node" }
   - { ref: R60, part: "Carbon comp resistor", value: "120 kΩ", role: "Tremolo phase-shift, first node to ground" }
   - { ref: C37, part: "Film capacitor", value: "0.047 µF · 250 V", role: "Tremolo phase-shift, first node to node T" }
@@ -155,9 +154,9 @@ items:
   - { ref: C36, part: "Film capacitor", value: "0.047 µF · 250 V", role: "Tremolo phase-shift, node T to V7B grid" }
   - { ref: R59, part: "Carbon comp resistor", value: "270 kΩ", role: "V7B grid leak" }
   - { ref: R57, part: "Carbon comp resistor", value: "390 kΩ", role: "Tremolo plate to the lamp node" }
-  - { ref: R62, part: "Carbon comp resistor", value: "1.5 MΩ", role: "Lamp node shunt, paralleled by C39" }
-  - { ref: C39, part: "Film capacitor", value: "0.22 µF · 250 V", role: "Lamp node shunt, paralleled by R62" }
-  - { ref: R63, part: "Carbon comp resistor", value: "22 kΩ", role: "After-beat series resistor from the lamp node" }
+  - { ref: R62, part: "Carbon comp resistor", value: "1.5 MΩ", role: "After-beat leg, from the lamp node TR, paralleled by C39; R63 hangs from their far junction" }
+  - { ref: C39, part: "Film capacitor", value: "0.22 µF · 250 V", role: "After-beat leg, from the lamp node TR, paralleled by R62" }
+  - { ref: R63, part: "Carbon comp resistor", value: "22 kΩ", role: "After-beat leg: from the R62/C39 junction to the After-beat switch" }
   - { ref: SW5, part: "Toggle switch", value: "SPST", role: "After-beat, R63 to ground" }
   - { ref: R64, part: "Carbon comp resistor", value: "1 MΩ", role: "Lamp node to ground" }
   - { ref: OPTO1, part: "Optical coupler", value: "CL1110-M #6440021", role: "Lamp and LDR in one sealed module. The lamp sits on the tremolo drive node; the LDR sits across channel 1 Intensity. No discrete values are printed inside the box" }
@@ -167,4 +166,5 @@ items:
   - { ref: PL1, part: "Pilot lamp", value: "P.L.", role: "Pilot lamp across the mains primary" }
   - { ref: SW6, part: "Toggle switch", value: "SPDT", role: "Polarity switch" }
   - { ref: SW8, part: "Switch", value: "SPST", role: "Bridge negative return to chassis; the sheet prints SW8 and no function name" }
+  - { ref: "—", part: "Mains outlet", value: "A.C. OUTLET", role: "Convenience outlet on the plug side of the 3AMP fuse (annotation only — no designator printed)" }
   - { ref: "—", part: "Speaker", value: "8 Ω", role: "Speaker on the OT 151A secondary (annotation only — the sheet letters SPEAKER 8Ω and gives no designator)" }

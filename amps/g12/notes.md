@@ -4,7 +4,7 @@ Ampeg's Gemini I is a two-channel guitar combo with reverb, tremolo, a 7199 driv
 
 ## What the drawing is
 
-The title block reads MODEL G 12, U.S. PATENT 3388257, with the tube-location strip 7591 7591 7199 12AX7 12AX7 / 6CG7 12AX7. It is drawn by C.W. and dated 668. The drawing-number box is washed out on the published scan and is not guessed. The notes set the measurement conditions: DC voltages with no signal inserted, read with a 20,000 Ω/V meter; capacitors in µF and 400 V unless stated; resistors ½ W 10% unless stated.
+The title block reads MODEL G 12, U.S. PATENT 3388257, with the tube-location strip 7591 7591 7199 12AX7 12AX7 / 6CG7 12AX7. It is drawn by C.W. and dated 668. The drawing-number box is partly legible (its leading digit is lost on the published scan), so the number is not guessed. The notes set the measurement conditions: DC voltages with no signal inserted, read with a 20,000 Ω/V meter; capacitors in µF and 400 V unless stated; resistors ½ W 10% unless stated.
 
 The supply rails are printed A 365 V, B 355 V, C 345 V, D 280 V and E 260 V. Both 7591 plates read 360 V, the screens 355 V, and the shared cathode 15 V.
 
@@ -30,7 +30,7 @@ The rectifier is four silicon diodes lettered 800 PIV .6A F8 (4). Filter cans ar
 
 Reverb is sent from channel 1 only. A 6CG7 drives the tank: 120 kΩ from the 280 V rail, then 10 kΩ · 5 W from the 345 V rail. The recovery stage is half a 12AX7, returned through a 500 kΩ Dim control into the 7199 mixer.
 
-Tremolo is a phase-shift oscillator on the other half of that 12AX7, driving a CL1110-M lamp/LDR module (#6440021). The LDR sits across the channel-1 Intensity control. After-beat switches a 22 kΩ leg on the lamp node. The oscillator has no single DC operating point: the sheet prints 190 V OFF / 130 V ON at its plate. That half is left out of the DC simulation.
+Tremolo is a phase-shift oscillator on the other half of that 12AX7, driving a CL1110-M lamp/LDR module (#6440021). The LDR sits across the channel-1 Intensity control. After-beat switches a leg off the lamp node: 1.5 MΩ in parallel with 0.22 µF, then 22 kΩ to the switch and ground. The sheet prints that half twice: 190 V OFF / 130 V ON at the plate and 3 V OFF / 1.5 V ON at the cathode. The OFF readings are the oscillator stopped by the foot switch, which opens its cathode return; running, it has no single DC operating point. That half is left out of the DC simulation.
 
 ## Abstractions
 
