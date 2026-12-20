@@ -636,32 +636,55 @@ function hostOf(url) {
 // there is no load line to draw.
 
 const FITTED = /^\*\s*fitted:\s*(.+)$/m;
-const SUBCKT = /^\.subckt\s+(\S+)\s+(.+)$/m;
+const SUBCKT = /^\.subckt\s+(\S+)\s+(.+)$/gm;
 const ANCHOR = /^\*\s*Anchor\s*\(([^)]*)\):\s*(.+)$/m;
 
+// One .inc file may define several .subckt blocks (the 7199's pentode and triode
+// sections). Walk each .subckt with the *fitted line that follows it, so both
+// sections reach the load-line explorer.
 function parseModelFile(text, file) {
-  const sub = text.match(SUBCKT);
-  const fit = text.match(FITTED);
-  if (!sub || !fit) return null;
-  const nodes = sub[2].trim().split(/\s+/);
-  const kind = nodes.length === 4 ? 'pentode' : nodes.length === 3 ? 'triode' : 'diode';
-  if (kind === 'diode') return null;
-  const params = {};
-  for (const [, k, v] of fit[1].matchAll(/([A-Z0-9]+)=([-\d.eE+]+)/g)) {
-    params[k.toLowerCase()] = Number(v);
-  }
-  if (!isFinite(params.kg1) || !isFinite(params.mu)) return null;
-  if (kind === 'pentode' && !isFinite(params.kg2)) return null;
   const anchor = text.match(ANCHOR);
-  return {
-    name: sub[1],
-    kind,
-    nodes,
-    params,
-    file,
-    anchor: anchor ? anchor[2].trim() : null,
-    anchorSource: anchor ? anchor[1].trim() : null,
-  };
+  const out = [];
+  const re = /^\.subckt\s+(\S+)\s+(.+)$/gm;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    // Bound the section to the next .subckt so a dual-section file (7199P then
+    // 7199T) pairs each header with its own * fitted line, not the first one.
+    const rest = text.slice(m.index);
+    const next = rest.slice(m[0].length).search(/^\.subckt\s+/m);
+    const section = next === -1 ? rest : rest.slice(0, m[0].length + next);
+    const fit = section.match(FITTED);
+    if (!fit) continue;
+    const nodes = m[2].trim().split(/\s+/);
+    const kind = nodes.length === 4 ? 'pentode' : nodes.length === 3 ? 'triode' : 'diode';
+    if (kind === 'diode') continue;
+    const params = {};
+    for (const [, k, v] of fit[1].matchAll(/([A-Z0-9]+)=([-\d.eE+]+)/g)) {
+      params[k.toLowerCase()] = Number(v);
+    }
+    if (!isFinite(params.kg1) || !isFinite(params.mu)) continue;
+    if (kind === 'pentode' && !isFinite(params.kg2)) continue;
+    out.push({
+      name: m[1],
+      kind,
+      nodes,
+      params,
+      file,
+      anchor: anchor ? anchor[2].trim() : null,
+      anchorSource: anchor ? anchor[1].trim() : null,
+    });
+  }
+  return out;
+}
+
+function resolveTubeRef(byName, modelName) {
+  const upper = String(modelName).toUpperCase();
+  if (byName.has(upper)) return byName.get(upper);
+  // Dissimilar dual-section SPICE names (7199P / 7199T) share one reference page.
+  for (const [name, ref] of byName) {
+    if (upper.startsWith(name) && upper.length > name.length) return ref;
+  }
+  return null;
 }
 
 // Every amplifying tube model in models/, keyed for the explorer. Each is joined to
@@ -672,23 +695,27 @@ export function loadTubeModels() {
   const byName = new Map(tubes.map((t) => [String(t.name).toUpperCase(), t]));
   return fs.readdirSync(MODELS_DIR)
     .filter((f) => f.endsWith('.inc'))
-    .map((f) => parseModelFile(fs.readFileSync(path.join(MODELS_DIR, f), 'utf8'), `models/${f}`))
-    .filter(Boolean)
+    .flatMap((f) => parseModelFile(fs.readFileSync(path.join(MODELS_DIR, f), 'utf8'), `models/${f}`))
     .map((m) => {
-      const ref = byName.get(m.name.toUpperCase()) || null;
+      const ref = resolveTubeRef(byName, m.name);
       // reference/tubes/5881.yaml carries `tube: 5881`, which js-yaml reads as a
       // number — force the slug back to text so the /reference/tubes/ link works.
       const slug = ref?.tube != null ? String(ref.tube) : m.name.toLowerCase();
       // Model headers append the datasheet URL to the anchor source; the page links
       // the sheet separately, so keep the citation prose on its own.
       const anchorSource = m.anchorSource ? m.anchorSource.split(/;\s*https?:/)[0].trim() : null;
+      // Prefer a per-section anchor from the tube YAML when the bottle has two
+      // fitted sections; otherwise the shared header anchor / YAML model.anchor.
+      const sectionAnchor = Array.isArray(ref?.model?.sections)
+        ? ref.model.sections.find((s) => String(s.subckt).toUpperCase() === m.name.toUpperCase())?.anchor
+        : null;
       return {
         ...m,
         slug,
         anchorSource,
         // The tube's own reference entry writes the anchor in house notation
         // (→, µmho); the .inc header is plain ASCII for SPICE. Prefer the former.
-        anchor: ref?.model?.anchor ?? m.anchor,
+        anchor: sectionAnchor ?? ref?.model?.anchor ?? m.anchor,
         role: ref?.role ?? null,
         limits: ref?.max_ratings?.limits ?? null,
         // Which rating system the sheet uses is recorded as a field on the tube
@@ -1376,6 +1403,13 @@ const TONE_STACK_GATE_EXTRAS = [
   {
     id: '6g5', kind: 'tb', wiring: 'bass-divider', channel: 'channel 2',
     refs: { coupler: 'CC2T', slope: 'RS2T', trebleCap: 'CT2', treblePot: 'VRT2', bassCap: 'CF2', bassPot: 'VRB2', bassFoot: 'RF2' },
+  },
+  {
+    // G-12 channel 2 is the same James PEC board as the B-15N, fed straight
+    // from the second-stage coupler. Channel 1 is named in UNCHECKED_NETWORKS:
+    // Intensity and the LDR sit between its coupler and the board.
+    id: 'g12', kind: 'james', wiring: 'james', channel: 'channel 2',
+    refs: { coupler: 'C13', bassSeries: 'R67', bassPot: 'VR5', bassTopCap: 'C45', bassFootCap: 'C46', bassFoot: 'R68', link: 'R20', trebleCap: 'C44', treblePot: 'VR6', trebleFootCap: 'C47' },
   },
 ];
 

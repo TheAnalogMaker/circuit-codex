@@ -292,6 +292,22 @@ def main() -> int:
     failures += check("5879", "Ig2", r["ig2"], 0.4e-3, TOL_I)
     failures += check("5879", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1000e-6, TOL_GM)
 
+    # 7199: dissimilar dual-section bottle — both subckts live in models/7199.inc.
+    print("7199P @ Va=220, Vg2=130, Vg1=-0.992 (Rk=62 cathode-bias anchor):")
+    r = run_bench(PENTODE_BENCH.format(name="7199P", inc=MODELS / "7199.inc",
+                                       vp=220, vg2=130, vg1=-0.992,
+                                       vg_hi=-0.942, vg_lo=-1.042))
+    failures += check("7199P", "Ia", r["ia0"], 12.5e-3, TOL_I)
+    failures += check("7199P", "Ig2", r["ig2"], 3.5e-3, TOL_I)
+    failures += check("7199P", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 7000e-6, TOL_GM)
+
+    print("7199T @ Va=215, Vg=-8.5:")
+    r = run_bench(TRIODE_BENCH.format(name="7199T", inc=MODELS / "7199.inc",
+                                      vp=215, vg=-8.5,
+                                      vg_hi=-8.45, vg_lo=-8.55))
+    failures += check("7199T", "Ia", r["ia0"], 9.0e-3, TOL_I)
+    failures += check("7199T", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2100e-6, TOL_GM)
+
     print("EZ81 @ Va=10 (per anode):")
     r = run_bench(RECT_BENCH.format(name="EZ81", inc=MODELS / "ez81.inc", va=10))
     failures += check("EZ81", "Ia", r["ia0"], 60e-3, TOL_I)

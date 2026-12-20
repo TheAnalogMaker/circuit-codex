@@ -1,0 +1,99 @@
+tube: "7199"
+name: "7199"
+also_known_as: []
+role: >-
+  Medium-mu triode and sharp-cutoff pentode in one 9-pin miniature envelope —
+  RCA's high-fidelity audio bottle, built for low hum and noise. Ampeg used it
+  as the mixer/driver and split-load phase inverter ahead of a 7591 pair on the
+  Gemini I G-12. The two sections are electrically dissimilar, so this corpus
+  fits each independently (7199P and 7199T) rather than aliasing another tube.
+model:
+  file: models/7199.inc
+  anchor: >-
+    triode Va=215 V, Vg=−8.5 V → Ia=9 mA, gm=2100 µmho, µ=17;
+    pentode Va=220 V, Vg2=130 V, Vg1=−0.992 V (Rk=62 Ω) → Ia=12.5 mA, Ig2=3.5 mA, gm=7000 µmho
+  anchor_source: >-
+    RCA 7199 data sheet, DATA 1–2, 7-63, Class A1 amplifier characteristics;
+    corroborated by RCA Receiving Tube Manual RC-30 (same block)
+  anchor_source_url: https://frank.pocnet.net/sheets/049/7/7199.pdf
+  sections:
+    - subckt: 7199P
+      kind: pentode
+      anchor: "Va=220 V, Vg2=130 V, Vg1=−0.992 V → Ia=12.5 mA, Ig2=3.5 mA, gm=7000 µmho"
+    - subckt: 7199T
+      kind: triode
+      anchor: "Va=215 V, Vg=−8.5 V → Ia=9 mA, gm=2100 µmho, µ=17"
+  note: >-
+    Triode µ=17 is the printed amplification factor on the Class A1 row.
+    Pentode µ is solved: the sheet prints no grid-No.1-to-grid-No.2 factor.
+    It is fitted to the sheet's own average-characteristics family at Ec2=130 V
+    (plateau readings at Ec1=0/−2/−3 V from chart 92CS-9701T), with the tabulated
+    Class A1 anchor still reproduced exactly. The sheet's second Class A1
+    cathode-bias column (Va=100 V, Vg2=50 V, Rk=1000 Ω) is unreachable in this
+    model form once the anchor's gm/Ia is honoured, and is recorded rather than
+    force-fitted. EX=1.5 and KVB at the project defaults per METHODOLOGY.md.
+  known_limitation: >-
+    Single-anchor fits at the Class A1 points. Curve-family residuals on the
+    Ec2=130 V plateaus are a few percent at Ec1=0 and −2 V, larger near cutoff.
+    No grid-current model; heater not modelled.
+max_ratings:
+  note: >-
+    Design-maximum values, Class A1 amplifier, each unit. Plate dissipation is
+    2.4 W for the triode and 3 W for the pentode; grid-No.2 input is 0.6 W up to
+    165 V. Grid-No.1-circuit resistance is tighter on the pentode under fixed
+    bias (0.25 MΩ) than on the triode (0.5 MΩ); both allow 1 MΩ with cathode bias.
+  items:
+    - { label: "Plate voltage, either unit", value: "330 V" }
+    - { label: "Grid-No.2 supply voltage", value: "330 V" }
+    - { label: "Plate dissipation, triode unit", value: "2.4 W" }
+    - { label: "Plate dissipation, pentode unit", value: "3 W" }
+    - { label: "Grid-No.2 input (up to 165 V)", value: "0.6 W" }
+    - { label: "Grid-No.1-circuit resistance, fixed bias", value: "0.5 MΩ triode · 0.25 MΩ pentode" }
+    - { label: "Grid-No.1-circuit resistance, cathode bias", value: "1 MΩ either unit" }
+    - { label: "Peak heater-cathode voltage, each unit", value: "200 V either polarity" }
+  limits:
+    plate_dissipation_w: 3
+    screen_dissipation_w: 0.6
+    plate_voltage_v: 330
+    screen_voltage_v: 330
+  rating_system: design-maximum
+  source: "RCA 7199 data sheet, DATA 2, 7-63 — Maximum Ratings (Design-Maximum Values)"
+  source_url: https://frank.pocnet.net/sheets/049/7/7199.pdf
+basing:
+  code: 9JT
+  base: noval-b9a
+  view: bottom
+  source: >-
+    RCA 7199 data sheet — "Base . . . Small-Button Noval 9-Pin (JEDEC No. E9-1),
+    Basing Designation for BOTTOM VIEW . . . 9JT", with the printed pin list.
+    Confirmed against the RCA RC-30 9JT diagram (PT / PP / G2P / H / H /
+    Kp·G3p·IS / G1P / KT / GT).
+  pins:
+    1: { element: plate, unit: 2, hv: true, note: "triode plate" }
+    2: { element: plate, unit: 1, hv: true, note: "pentode plate" }
+    3: { element: screen-grid, unit: 1, hv: true, note: "pentode g2" }
+    4: { element: heater }
+    5: { element: heater }
+    6: { element: cathode, unit: 1, note: "pentode cathode, g3 and internal shield — strapped in the envelope" }
+    7: { element: grid, unit: 1, note: "pentode g1" }
+    8: { element: cathode, unit: 2, note: "triode cathode" }
+    9: { element: grid, unit: 2, note: "triode grid" }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.45
+      legs: [[4], [5]]
+  source: >-
+    RCA 7199 data sheet — heater 6.3 ± 0.6 V, 0.450 A at 6.3 V. No heater centre
+    tap: pins 4 and 5 are the two supply legs.
+  source_url: https://frank.pocnet.net/sheets/049/7/7199.pdf
+used_in: ["g12"]
+datasheets:
+  - publisher: RCA
+    designation: 7199
+    url: https://frank.pocnet.net/sheets/049/7/7199.pdf
+    confidence: high
+  - publisher: RCA (RC-30)
+    designation: 7199
+    url: https://www.r-type.org/pdfs/7199.pdf
+    confidence: high

@@ -1,0 +1,49 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: g12
+name_style: "Gemini I G-12-style"
+family: other
+era:
+  # The factory sheet documented here is dated 6-68 in the title block. The
+  # model chronology used for the era bracket is the one the Ampeg history
+  # page already cites: the Gemini I as a 1964–1968 two-channel combo.
+  start: 1964
+  end: 1968
+wattage: 22
+tubes: [7591, 7591, 7199, 12AX7, 12AX7, 6CG7, 12AX7]
+topology:
+  rectifier: { kind: solid-state, type: "800 PIV 0.6 A bridge" }
+  bias: cathode
+  phase_inverter: cathodyne   # 7199 triode, equal 47 kΩ plate and cathode loads
+  tone_stack: per-channel-tb  # each channel has its own Bass + Treble PEC network
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: us
+  designators: functional   # the factory sheet's own R1… / C1… / VR1… numbers
+                            # are kept; the filter-can sections take C23A/B/C
+                            # and C22A/B because those sections sit on different
+                            # rails, and the sequential regex accepts only a
+                            # lowercase trailing letter (see bom.yaml)
+sources:
+  - desc: "Ampeg, \"MODEL G 12\" factory drawing (date box 668). This is the revision documented here. The title block reads \"MODEL G 12 / U.S. PATENT 3388257 / TUBE LOCATION / 7591 7591 7199 12AX7 12AX7 / 6CG7 12AX7\", with \"DWN C.W.\" and \"668\" beneath it, an illegible DWG NO. box, and an unlabelled \"4010150\" box, plus the Ampeg roundel, \"POST OFFICE BOX 515\", \"AREA CODE (201) 925-6700\" and \"LINDEN, NEW JERSEY 07036\". The sheet's notes read \"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED\", \"VOLTAGE READING WITH 20 000 Ω/ VOLT METER.\", \"ALL CAPACITORS IN MFD & 400V UNLESS OTHERWISE STATED\" and \"ALL RESISTORS ½ W 10% UNLESS OTHERWISE STATED\". Supplies the component values, the annotated voltages, the PEC-UNIT 6470000 tone networks, the CL1110-M #6440021 lamp/LDR tremolo coupler, the OT 151A output transformer and the four-diode \"800 PIV .6A F8 (4)\" bridge. Not reproduced here."
+    url: "https://ampeg.com/data/6/0a0005091adb66203d01b720a/application/pdf/"
+  - desc: "Ampeg, the other official G-12 factory drawing, marked 267. A different revision: it differs in component and voltage details from the 6-68 sheet. Cited only to keep the two apart; no value or voltage on this page is taken from it."
+    url: "https://ampeg.com/data/6/0a0005091abf66203cf70c190/application/pdf/"
+  - desc: "RCA, 7199 data sheet (DATA 1–2, dated 7-63), \"Medium-Mu Triode—Sharp-Cutoff Pentode\". The anchor for the site's 7199 tube model, built only from published data: triode Class A1, Va = 215 V and Vg = −8.5 V give Ia = 9 mA, gm = 2100 µmho and µ = 17; pentode Class A1, Va = 220 V, Vg2 = 130 V and Rk = 62 Ω give Ia = 12.5 mA, Ig2 = 3.5 mA and gm = 7000 µmho. Basing 9JT. See the 7199 reference page for the model and its method."
+    url: "https://frank.pocnet.net/sheets/049/7/7199.pdf"
+  - desc: "RCA Receiving Tube Manual RC-30, 7199 entry. Corroborates the same Class A1 block and prints the average-characteristics charts 92CS-9693T (triode) and 92CS-9701T (pentode at Ec2 = 130 V) used as unfitted checks on the pentode fit."
+    url: "https://www.r-type.org/pdfs/7199.pdf"
+  - desc: "Tung-Sol, 7591 data sheet (March 1, 1961). The anchor for the site's 7591 output-tube model. See the 7591 reference page."
+    url: "https://frank.pocnet.net/sheets/127/7/7591.pdf"
+  - desc: "RCA, 6CG7 data sheet (8-59, DATA 1). The anchor for the site's 6CG7 model, used here as the reverb driver. See the 6CG7 reference page."
+    url: "https://frank.pocnet.net/sheets/127/6/6CG7.pdf"
+  - desc: "Blue Book of Guitar Values, \"Ampeg Electric Tube Amps: Gemini Series\". Supplies the series' 1964 introduction, the G-12 Gemini I as a 22 W two-channel 1×12 combo with two 7591As and a silicon rectifier, reverb and tremolo, made 1964–1968."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-gemini-series/models"
+verification:
+  status: draft
+added: 2026-12-19
+contributors: [TheAnalogMaker]
+
+sections:
+  V7B: "excluded — the tremolo oscillator half of V7: a running three-stage RC phase-shift oscillator whose plate the sheet prints as \"190V OFF / 130V ON\"; it has no static operating point"
