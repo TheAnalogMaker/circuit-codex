@@ -265,6 +265,7 @@ RECT = {"tube": "Tube rectifier", "solid-state": "Solid-state rectifier"}
 TONE = {"cathode-follower-fmv": "Cathode-follower FMV stack",
         "cathode-follower-tb": "Cathode-follower treble/bass",
         "tb": "Treble/bass stack",
+        "per-channel-tb": "Per-channel treble/bass",
         "single-knob": "Single tone control",
         "none": "No tone stack"}
 

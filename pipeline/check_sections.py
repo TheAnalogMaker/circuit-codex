@@ -59,6 +59,20 @@ def designation_token(s) -> str:
     return re.sub(r"[^A-Za-z0-9]", "", text).upper()
 
 
+def model_token(name, table) -> str:
+    """Tube-table key for a netlist model name.
+
+    Dissimilar dual-section bottles instantiate one subckt per section
+    (7199P / 7199T). Those names are not bottle designations; the stem is.
+    """
+    tok = designation_token(name)
+    if tok in table:
+        return tok
+    if len(tok) > 1 and tok[-1] in "PT" and tok[:-1] in table:
+        return tok[:-1]
+    return tok
+
+
 def tube_table(root: Path) -> dict[str, tuple[str, int | None]]:
     """token -> (canonical name, sections supplied), off reference/tubes/*.yaml."""
     table: dict[str, tuple[str, int | None]] = {}
@@ -115,7 +129,7 @@ def load_amp(amp_dir: Path, table) -> dict:
     instances = []
     for line in (amp_dir / "netlist.cir").read_text().splitlines():
         m = re.match(r"^\s*X(\S+)\s+.*\s(\S+)\s*$", line)
-        if m and designation_token(m.group(2)) in table and table[designation_token(m.group(2))][1]:
+        if m and model_token(m.group(2), table) in table and table[model_token(m.group(2), table)][1]:
             instances.append((m.group(1), m.group(2)))
     sch_map = amp_dir / "sch_map.yaml"
     symbols = {}

@@ -939,6 +939,32 @@ stages:
     consulted
   sim_ip_ma: 94.5341
   sim_ig2_ma: 5.0238
+- amp: 'g12'
+  name_style: Gemini I G-12-style
+  tube: '7591'
+  tube_lettered: '7591'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: A
+  plate_v: 365.0
+  screen_node: B
+  screen_v: 359.828
+  cathode_node: KOUT
+  cathode_v: 14.437
+  rk_total: 140.0
+  rk_per_tube: 280.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: OT 151A — Push-pull output transformer into an 8 Ω speaker
+  sim_ip_ma: 46.0578
+  sim_ig2_ma: 5.5023
 - amp: 'ga40'
   name_style: Gibson GA-40 Les Paul-style
   tube: '6V6GT'

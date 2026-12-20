@@ -24,7 +24,7 @@
 #         reason: <one sentence>
 #         added: YYYY-MM-DD
 
-updated: 2026-10-02
+updated: 2026-12-19
 amps:
   ga40:
     - pin: V2.1
@@ -99,3 +99,14 @@ amps:
     - pin: R51.1
       reason: "Tremolo Speed is a rheostat on the factory drawing: the wiper goes to the junction of C21 and C22, one end goes on through R52 to the ground bus, and the other end is drawn with no lead at all, so that lug is free in the amplifier as well as on the sheet."
       added: 2026-12-09
+
+  g12:
+    - pin: T1.4
+      reason: "The factory HT winding is two red leads into the bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
+      added: 2026-12-19
+    - pin: VR8.1
+      reason: "Tremolo Speed is a rheostat: R61 feeds the wiper, the foot lug is grounded, and the unused top lug is left open."
+      added: 2026-12-19
+    - pin: SW3.1
+      reason: "The echo foot switch is drawn open: closed, it would short the tank input coil, and the winding check treats a switch as closed."
+      added: 2026-12-19
