@@ -20,7 +20,7 @@
 # impedance charted nodes here are the 12AX7 plates (about 50–80 kΩ looking in)
 # and the 7199 pentode plate (270 kΩ load). Meter loading is a few percent at
 # most on those plates and is not corrected.
-source: "Ampeg MODEL G 12 factory drawing, date box 668. Printed DC annotations, no signal inserted, 20,000 Ω/V meter. Rails A 365 V, B 355 V, C 345 V, D 280 V, E 260 V; V5/V4 plates 170 V and 185 V, cathodes 1.6 V and 1.5 V; V6 plates 100 V and 205 V, cathodes 3.5 V and 4.5 V; V7 recovery plate 100 V, cathode 0.6 V; V3 pentode plate 120 V, cathode 1.5 V; V3 triode plate 190 V, cathode 84 V; 7591 plates 360 V, screens 355 V, shared cathode 15 V. The link is under Sources."
+source: "Ampeg MODEL G 12 factory drawing, date box 668. Printed DC annotations, no signal inserted, 20,000 Ω/V meter. Rails A 365 V, B 355 V, C 345 V, D 280 V, E 260 V; V5/V4 plates 170 V and 185 V, cathodes 1.6 V and 1.5 V; V6 plates 100 V and 205 V, cathodes 3.5 V and 4.5 V; V7 recovery plate 100 V, cathode 0.6 V; V3 pentode plate 120 V, cathode 1.5 V; V3 triode plate 190 V, cathode 84 V; 7591 plates 360 V, screens 355 V, shared cathode 15 V; V7B (the excluded tremolo oscillator) plate 190 V OFF / 130 V ON and cathode 3 V OFF / 1.5 V ON. The link is under Sources."
 nodes:
   B:     { chart: 355, tol_pct: 20, note: "screen rail, below the 470 Ω · 2 W dropper from rail A" }
   C:     { chart: 345, tol_pct: 20, note: "rail below the 1 kΩ · 10 W dropper from rail A; feeds the reverb-driver plate load and the excluded tremolo oscillator" }

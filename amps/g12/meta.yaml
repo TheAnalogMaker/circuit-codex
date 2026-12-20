@@ -4,11 +4,14 @@ name_style: "Gemini I G-12-style"
 family: other
 era:
   # The factory sheet documented here is dated 6-68 in the title block. The
-  # model chronology used for the era bracket is the one the Ampeg history
-  # page already cites: the Gemini I as a 1964–1968 two-channel combo.
+  # era bracket is the Blue Book's (listed under Sources): the Gemini I made
+  # 1964–1968. A collector page cited in history/families/ampeg-portaflex.yaml
+  # reports it in the range until 1972. The sheet itself prints no model name
+  # beyond MODEL G 12, no wattage and no cabinet format.
   start: 1964
   end: 1968
-wattage: 22
+wattage: 22   # Blue Book of Guitar Values; the collector page in the Ampeg history
+              # family gives 20 W RMS, and the factory sheet prints no rating
 tubes: [7591, 7591, 7199, 12AX7, 12AX7, 6CG7, 12AX7]
 topology:
   rectifier: { kind: solid-state, type: "800 PIV 0.6 A bridge" }
@@ -46,4 +49,4 @@ added: 2026-12-19
 contributors: [TheAnalogMaker]
 
 sections:
-  V7B: "excluded — the tremolo oscillator half of V7: a running three-stage RC phase-shift oscillator whose plate the sheet prints as \"190V OFF / 130V ON\"; it has no static operating point"
+  V7B: "excluded — the tremolo oscillator half of V7: a running three-stage RC phase-shift oscillator whose plate the sheet prints as \"190V OFF / 130V ON\" and cathode \"3V OFF / 1.5V ON\". The OFF pair is the oscillator stopped by the foot switch; running, it has no static operating point, so the half is excluded"
