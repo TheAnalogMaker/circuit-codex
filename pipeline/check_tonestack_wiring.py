@@ -199,6 +199,10 @@ UNCHECKED_NETWORKS = {
                       "linear tone pot's wiper sits on the volume's top lug, one end bleeds "
                       "to ground through 0.0047 uF and the other reaches the volume wiper "
                       "through 500 pF (the Gibson drawing lettered GA-8). No lab model.",
+    "m1974": "Per-channel Tone + Volume on the Normal channel: 0.1 uF from the paralleled "
+             "V1 anodes into the volume pot, with a 0.005 uF tone branch and 100 k series "
+             "return off the volume hot end. The Tremolo channel carries its own Tone + "
+             "Volume as annotation only. No shared FMV stack and no lab model.",
 
     # --- networks the lab has no `kind` for at all.
     "6g6b:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "

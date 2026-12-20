@@ -1,0 +1,66 @@
+family: marshall-18w
+title: "The Marshall 18-watt practice combos"
+maker_style: "British-style"
+summary: >
+  Marshall's mid-1960s practice combos — catalog numbers 1958, 1973 and 1974 —
+  share one non-reverb circuit: three ECC83 bottles, a cathode-biased EL84 pair,
+  an EZ81 rectifier and tremolo on one channel. The three numbers are cabinet
+  and speaker configurations of the same electronics (2×10″, 2×12″ and 1×12″),
+  not three different amplifiers. The line sat beside the larger lead heads
+  rather than on their plexi evolution, and Marshall dropped it in 1967 for the
+  20-watt successors.
+models:
+  - designation: "1974"
+    name: "Lead & Bass 18 W (1×12″ combo)"
+    years: { start: 1965, end: 1967 }
+    wattage: 18
+    output: "push-pull 2xEL84"
+    tubes: [ECC83, ECC83, ECC83, EL84, EL84, EZ81]
+    key_change: >
+      The 1×12″ cabinet of the shared 18-watt non-reverb circuit. The corpus's
+      m1974 entry documents that circuit from the archived sheet titled
+      "18 WATT AMPLIFIER" and lettered "1958, 1973, 1974": paralleled Normal-
+      channel input pair, Tremolo channel with a phase-shift oscillator,
+      long-tailed-pair phase inverter, cathode-biased EL84 pair and EZ81
+      supply. The 1958 and 1973 catalog numbers are the same electronics in
+      2×10″ and 2×12″ cabinets.
+    circuit_ref: m1974
+    sources:
+      - desc: "Archived sheet attributed to Marshall, titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\" — same schematic already read for the corpus's m1974 circuit entry; confirms the shared non-reverb complement and topology"
+        url: "https://www.drtube.com/schematics/marshall/18w.gif"
+      - desc: "Dr. Tube, \"Marshall 18W Schematics\" — 1965 introduction of the 1958 / 1973 / 1974 practice combos, the 3×ECC83 + 2×EL84 + EZ81 complement, tremolo with optional reverb, and 1967 discontinuation ahead of the 20 W line"
+        url: "https://www.drtube.com/marshall-18w/"
+  - designation: "1958"
+    name: "Lead 18 W (2×10″ combo)"
+    years: { start: 1965, end: 1967 }
+    wattage: 18
+    output: "push-pull 2xEL84"
+    tubes: [ECC83, ECC83, ECC83, EL84, EL84, EZ81]
+    key_change: >
+      The 2×10″ cabinet of the same non-reverb 18-watt circuit documented under
+      the 1974 entry. No separate circuit page: the archived sheet letters all
+      three catalog numbers on one drawing.
+    circuit_ref: null
+    sources:
+      - desc: "Dr. Tube, \"Marshall 18W Schematics\" — lists the JMP 1958 Lead 18 W 2×10″ combo on the same 3×ECC83 + 2×EL84 + EZ81 circuit as the 1973 and 1974"
+        url: "https://www.drtube.com/marshall-18w/"
+  - designation: "1973"
+    name: "Lead & Bass 18 W (2×12″ combo)"
+    years: { start: 1965, end: 1967 }
+    wattage: 18
+    output: "push-pull 2xEL84"
+    tubes: [ECC83, ECC83, ECC83, EL84, EL84, EZ81]
+    key_change: >
+      The 2×12″ cabinet of the same non-reverb 18-watt circuit documented under
+      the 1974 entry. No separate circuit page: the archived sheet letters all
+      three catalog numbers on one drawing.
+    circuit_ref: null
+    sources:
+      - desc: "Dr. Tube, \"Marshall 18W Schematics\" — lists the JMP 1973 Lead & Bass 18 W 2×12″ combo on the same circuit as the 1958 and 1974"
+        url: "https://www.drtube.com/marshall-18w/"
+notes: >
+  This family is the practice-combo line, not the lead-head line documented in
+  marshall-lead.yaml. The three catalog numbers share one circuit; only the
+  1974 designation has a circuit entry in this corpus so far, standing for the
+  shared non-reverb electronics. Optional-reverb builds that added an ECL86
+  are a different complement and are not claimed here.
