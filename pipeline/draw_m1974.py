@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate amps/m1974/schematic.kicad_sch from the stage-template library.
 
-Values per the Marshall sheet titled "18 WATT AMPLIFIER" and lettered
+Values per the archived sheet (attributed to Marshall) titled "18 WATT AMPLIFIER" and lettered
 "1958, 1973, 1974" — see amps/m1974/meta.yaml. Redrawn from circuit facts;
 never a trace of a factory drawing.
 
@@ -48,9 +48,9 @@ s.note(
 s.note(
     "Designators are this archive's own; the archived sheet letters none "
     "reliably. RL is a plate load, RK a cathode resistor, RD a rail dropper, "
-    "CF a filter can. The shared EL84 cathode resistor's hundreds digit is "
-    "soft on the published scan — 130 Ω is assumed, not read. The sheet "
-    "prints no OT impedance."
+    "CF a filter can. The shared EL84 cathode resistor is lettered 1?0 Ω, "
+    "middle digit illegible: 130 Ω is a modelling value, not a reading "
+    "(bracket in notes). The sheet prints no OT impedance."
 )
 
 # ====================== NORMAL CHANNEL — paralleled ECC83 ==================
@@ -243,7 +243,7 @@ for tee, cref, vref, glref, stref, scref, g1y in [
     else:
         p5 = p
 
-# shared cathode: 130 Ohm with 50 uF — assumed value; see notes
+# shared cathode: 1?0 Ohm lettered (middle digit illegible); 130 = modelling value; see notes
 s.wire(p4["k"][0], p4["k"][1], p4["k"][0], 56)
 s.wire(p4["k"][0], 56, 336, 56)
 s.wire(p5["k"][0], p5["k"][1], p5["k"][0], 112)

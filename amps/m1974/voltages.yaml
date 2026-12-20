@@ -1,4 +1,4 @@
-# Voltages annotated on the archived Marshall sheet titled "18 WATT AMPLIFIER"
+# Voltages annotated on the archived sheet, attributed to Marshall, titled "18 WATT AMPLIFIER"
 # and lettered "1958, 1973, 1974". The drawing prints circled working voltages
 # beside the supply — +325 V at the EZ81 reservoir, +300 V at the output-
 # transformer / screen node, and +280 V at the preamp rail after the 8.2 kΩ
@@ -13,7 +13,7 @@
 # node, so comparing it would prove nothing — only nodes the simulation DERIVES
 # appear below as gated chart rows. The +280 V preamp rail is the one derived
 # figure the sheet prints that this netlist can be asked about.
-source: "Marshall sheet titled '18 WATT AMPLIFIER' and lettered '1958, 1973, 1974' — circled working voltages beside the supply: +325 V reservoir, +300 V output/screen rail, +280 V preamp rail. No tabulated valve-pin voltage chart is printed."
+source: "Archived sheet attributed to Marshall, titled '18 WATT AMPLIFIER' and lettered '1958, 1973, 1974' — circled working voltages beside the supply: +325 V reservoir, +300 V output/screen rail, +280 V preamp rail. No tabulated valve-pin voltage chart is printed."
 nodes:
   BPN:  { chart: 280, tol_pct: 20, note: "preamp rail after the 8.2 kΩ dropper from the +300 V rail (16 µF smoothed) — feeds the Normal channel and the phase inverter; the excluded Tremolo bottle also returns here on the sheet" }
   P1:   { chart: null, note: "paralleled V1 anodes (100 kΩ load on the 280 V rail)" }
@@ -24,4 +24,4 @@ nodes:
   JPI:  { chart: null, note: "tail junction over the 56 kΩ tail — the return for both 470 kΩ grid leaks" }
   S4:   { chart: null, note: "EL84 screen grid (V4), through its 100 Ω stopper from the +300 V rail" }
   S5:   { chart: null, note: "EL84 screen grid (V5), through its 100 Ω stopper from the +300 V rail" }
-  KOUT: { chart: null, note: "shared EL84 cathode over the single cathode resistor (50 µF bypass) — the amp's entire bias arrangement" }
+  KOUT: { chart: null, note: "shared EL84 cathode over the single cathode resistor (50 µF bypass) — the amp's entire bias arrangement. The resistor is lettered 1?0 Ω (middle digit illegible), so the modelled 10.58 V at the 130 Ω modelling value is one point in a bracket: 9.86 V at 100 Ω, 11.42 V at 180 Ω" }

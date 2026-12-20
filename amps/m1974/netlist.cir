@@ -1,6 +1,6 @@
 * m1974 (British 18-watt 1974-style) — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
-* values of the Marshall sheet titled "18 WATT AMPLIFIER" and lettered
+* values of the archived sheet (attributed to Marshall) titled "18 WATT AMPLIFIER" and lettered
 * "1958, 1973, 1974" (see meta.yaml). No drawing reproduced.
 *
 * Designators are functional (the corpus's own): the archived sheet does not
@@ -82,9 +82,11 @@ RT2 JPI 0 56k
 * named nodes — so the push-pull phase is fixed in the data. Each 470 kOhm grid
 * leak returns to ground at the junction ahead of the 8.2 kOhm grid stopper.
 *
-* SHARED CATHODE RESISTOR: the hundreds digit at this node is soft on the
-* published scan. This netlist uses 130 Ohm — assumed, not read — matching the
-* value the contemporaneous Vox AC15 prints for the same EL84 pair. See bom.yaml.
+* SHARED CATHODE RESISTOR: NOT A READING. The archived sheet letters it 1?0
+* Ohm with the middle digit illegible, so 100-190 Ohm is open. 130 Ohm is a
+* modelling value (the preferred value nearest the bracket's middle), not taken
+* from any sibling amplifier. KOUT is informational (chart: null), so no gate
+* rests on it; the bracket-end operating points are in notes.md. See bom.yaml.
 CC1 PPIA NG4 0.01u
 RGL1 NG4 0 470k
 RST1 NG4 G4 8.2k

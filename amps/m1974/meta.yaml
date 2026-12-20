@@ -19,7 +19,7 @@ conventions:
   designators: functional   # the archived sheet letters no reliable reference designators
   notation: uk    # British drafting: RKM infix resistors (4k7) and nanofarad film caps (1n0 / 5n0)
 sources:
-  - desc: "Marshall, hand-drawn schematic titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\". Supplies the shared non-reverb circuit for the three 18 W combo catalog numbers (1958 2×10\", 1973 2×12\", 1974 1×12\"): three ECC83, two EL84 and an EZ81; the paralleled Normal-channel input pair; the Tremolo channel with its phase-shift oscillator; the long-tailed-pair phase inverter; the cathode-biased EL84 pair; and the EZ81 supply with circled working voltages at the reservoir and the preamp rail. The published copy shows no factory title-block date, no drawing number and no tabulated valve-pin voltage chart. Not reproduced here; archived at Dr. Tube."
+  - desc: "Hand-drawn schematic attributed to Marshall (no title block, no drawing number), titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\". Supplies the shared non-reverb circuit for the three 18 W combo catalog numbers (1958 2×10\", 1973 2×12\", 1974 1×12\"): three ECC83, two EL84 and an EZ81; the paralleled Normal-channel input pair; the Tremolo channel with its phase-shift oscillator; the long-tailed-pair phase inverter; the cathode-biased EL84 pair; and the EZ81 supply with circled working voltages at the reservoir and the preamp rail. The published copy shows no factory title-block date, no drawing number and no tabulated valve-pin voltage chart. Not reproduced here; archived at Dr. Tube."
     url: "https://www.drtube.com/schematics/marshall/18w.gif"
   - desc: "Dr. Tube, \"Marshall 18W Schematics\". Supplies the dating and identity frame for the sheet above: Marshall introduced the 18 W practice combos in 1965 as models 1958, 1973 and 1974 with tremolo (and optional reverb); the complement is 3× ECC83, 2× EL84 and an EZ81; the line was discontinued in 1967 and succeeded by the 20 W Marshalls. The archive page links the older schematic used here separately from a later redraw of the same circuit."
     url: "https://www.drtube.com/marshall-18w/"
@@ -37,9 +37,10 @@ verification:
                   # (2) The sheet carries no readable factory date or drawing
                   # number; provenance is the Dr. Tube archive's identity for
                   # the 1958/1973/1974 non-reverb circuit.
-                  # (3) One dense region of the scan (shared EL84 cathode
-                  # resistor) is soft; that value is assumed and labelled in
-                  # the parts list rather than forced into a false certainty.
+                  # (3) The shared EL84 cathode resistor is lettered 1?0 Ω,
+                  # middle digit illegible. The deck runs a labelled 130 Ω
+                  # modelling value; notes.md publishes the operating point
+                  # at both bracket ends. No sibling amp is used as evidence.
                   # The sheet prints no resistor wattages and no capacitor
                   # working voltages except the 0.05 µF · 600 V mains part.
                   # No factory board-layout drawing was located, so this page

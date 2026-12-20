@@ -59,10 +59,23 @@ convention. The sheet also carries no readable factory date or drawing number;
 identity and dating come from the archive that publishes it as the shared
 1958 / 1973 / 1974 non-reverb circuit.
 
-One dense region of the scan — the shared EL84 cathode resistor — is soft. This
-page records 130 Ω as an assumed value, matching the contemporaneous Vox
-AC15 print for the same pair, and says so in the parts list rather than forcing
-a false certainty.
+The shared EL84 cathode resistor — the amplifier's whole bias arrangement — is
+lettered **1?0 Ω**: the middle digit is illegible on the archived copy and
+matches neither the sheet's own 0s nor its 3s, so nothing from 100 Ω to 190 Ω
+is ruled out. The netlist runs **130 Ω as a modelling value**, the preferred
+value nearest the middle of that bracket; it is not a reading, and no sibling
+amplifier is taken as evidence for it. The later redraw on the same archive
+letters 125 Ω, which is corroboration only and does not fit the 1?0 pattern.
+The bracket matters, so both ends are published (simulated at the driven
++300 V rail; plate dissipation per EL84, whose maximum is 12 W):
+
+| Cathode resistor | Shared cathode | Plate current, each | Plate dissipation, each |
+|---|---|---|---|
+| 100 Ω | 9.86 V | 44.5 mA | 12.9 W — over the 12 W maximum |
+| 130 Ω (modelling value) | 10.58 V | 36.8 mA | 10.7 W |
+| 180 Ω | 11.42 V | 28.9 mA | 8.3 W |
+
+No gated node moves across the bracket: the preamp rail stays at 277 V.
 
 The circuit is therefore published as a **draft**. Its topology and the part
 values the scan resolves are read from the archived sheet; its operating point

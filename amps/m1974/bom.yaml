@@ -9,7 +9,7 @@
 # only to the excluded Tremolo channel) are listed with ref "—" (annotation
 # only), the same convention sibling entries use for their presence, feedback
 # and tremolo networks.
-notes: "Values are read from the Marshall sheet titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\" (cited under Sources). The sheet prints resistances and capacitances; it prints no resistor wattages, no capacitor working voltages except the 0.05 µF · 600 V mains capacitor, and no potentiometer tapers, so none of those is stated here. Where a digit on that scan is soft, the parts list says so rather than inventing certainty. Coupling and cathode-bypass capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. Parts belonging to the Tremolo channel are marked — that channel is outside the DC netlist's scope (see the circuit story), so its values are read from the drawing but not simulated."
+notes: "Values are read from the archived sheet, attributed to Marshall, titled \"18 WATT AMPLIFIER\" and lettered \"1958, 1973, 1974\" (cited under Sources). The sheet prints resistances and capacitances; it prints no resistor wattages, no capacitor working voltages except the 0.05 µF · 600 V mains capacitor, and no potentiometer tapers, so none of those is stated here. Where a digit on that scan is soft, the parts list says so rather than inventing certainty. Coupling and cathode-bypass capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. Parts belonging to the Tremolo channel are marked — that channel is outside the DC netlist's scope (see the circuit story), so its values are read from the drawing but not simulated."
 items:
   # --- Normal-channel inputs ---
   - { ref: JN1, part: "Jack socket", value: "1/4 in", role: "Normal channel input (HI)" }
@@ -42,7 +42,7 @@ items:
   - { ref: RST2, part: "Carbon comp resistor", value: "8.2 kΩ", role: "EL84 grid stopper (V5)" }
   - { ref: RSC1, part: "Resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V4)" }
   - { ref: RSC2, part: "Resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V5)" }
-  - { ref: RKOUT, part: "Resistor", value: "130 Ω", role: "SHARED EL84 cathode bias resistor — the whole bias arrangement for the pair. The hundreds digit is soft on the published scan; 130 Ω is assumed, not read, matching the value the contemporaneous Vox AC15 prints for the same pair." }
+  - { ref: RKOUT, part: "Resistor", value: "130 Ω", role: "SHARED EL84 cathode bias resistor — the whole bias arrangement for the pair. NOT A READING: the archived sheet letters it 1?0 Ω, middle digit illegible (it matches neither the sheet's own open 0s nor its 3s), so nothing between 100 Ω and 190 Ω is ruled out. 130 Ω is a modelling value, the preferred value nearest the middle of that bracket, and no sibling amplifier is used as evidence for it. The later redraw on the same archive letters 125 Ω (corroboration only; it does not fit the 1?0 pattern). The operating point at the bracket ends is published in notes.md and on the KOUT node." }
   - { ref: CKO, part: "Electrolytic capacitor", value: "50 µF", role: "EL84 cathode bypass" }
   # --- power supply (modelled from the +300 V rail down) ---
   - { ref: RD1, part: "Resistor", value: "8.2 kΩ", role: "Rail dropper, +300 V → preamp rail" }

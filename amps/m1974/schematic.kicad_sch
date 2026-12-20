@@ -974,7 +974,7 @@
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "e49ae550-c655-5c81-991c-f8db66a01901"))
   (text "The Tremolo channel's phase-shift oscillator, intensity network and footswitch are listed in the parts list. A running oscillator has no static operating point, so that bottle is excluded from the DC netlist and this sheet names its interfaces rather than asserting the ladder." (at 12.7 216.723 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "7b4fc918-6f0a-5f1c-83a6-7dd0d2f3d267"))
-  (text "Designators are this archive's own; the archived sheet letters none reliably. RL is a plate load, RK a cathode resistor, RD a rail dropper, CF a filter can. The shared EL84 cathode resistor's hundreds digit is soft on the published scan — 130 Ω is assumed, not read. The sheet prints no OT impedance." (at 12.7 221.123 0)
+  (text "Designators are this archive's own; the archived sheet letters none reliably. RL is a plate load, RK a cathode resistor, RD a rail dropper, CF a filter can. The shared EL84 cathode resistor is lettered 1?0 Ω, middle digit illegible: 130 Ω is a modelling value, not a reading (bracket in notes). The sheet prints no OT impedance." (at 12.7 221.123 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "d8be61a7-802f-5f6d-88dc-9c6b544843bf"))
   (sheet_instances (path "/" (page "1")))
 )
