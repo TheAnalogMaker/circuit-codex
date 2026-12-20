@@ -241,18 +241,21 @@ models:
     years: { start: 1964, end: 1968 }
     wattage: null
     output: "push-pull 2×7591A"
-    tubes: null
+    tubes: [7591, 7591, 7199, 12AX7, 12AX7, 6CG7, 12AX7]
     key_change: >
       Not a Portaflex. The Gemini series, named after the space programme, was
       Ampeg's first guitar line with its controls on the front, as the
       Portaflex already had them. The
       Gemini I is a two-channel 1×12 combo with separate bass and treble on
       each channel, reverb and tremolo, two 7591A output valves and a silicon
-      rectifier. Its preamp valves are listed differently by the two sources
-      used here, and so is its power: 22 W in one, 20 W RMS in the other.
-      Neither is given in the timeline. One collector reports the model in the
-      Ampeg range until 1972; the reference used here dates it 1964-1968.
-    circuit_ref: null
+      rectifier. The two secondary sources list its preamp valves differently;
+      the factory drawing dated 6-68 settles the complement for that revision
+      (7591, 7591, 7199, 12AX7, 12AX7, 6CG7, 12AX7), and the circuit page
+      documents that drawing. Its power is still given two ways, 22 W in one
+      source and 20 W RMS in the other, and the drawing prints no rating, so
+      the timeline gives none. One collector reports the model in the Ampeg
+      range until 1972; the reference used here dates it 1964-1968.
+    circuit_ref: g12
     sources:
       - desc: >-
           Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Gemini Series".
@@ -266,6 +269,11 @@ models:
           12AX7, a 7199 and a 6CG7, silicon rectifier), its place as a step up
           from the Reverberocket, and the model staying in the range until 1972.
         url: "https://www.ggjaguar.com/gem1.htm"
+      - desc: >-
+          Ampeg, "MODEL G 12" factory drawing, date box 668 — the title block's
+          tube-location strip reads 7591 7591 7199 12AX7 12AX7 / 6CG7 12AX7.
+          Documented on the g12 circuit page. Not reproduced here.
+        url: "https://ampeg.com/data/6/0a0005091adb66203d01b720a/application/pdf/"
 
   - designation: "B-15NF"
     name: "B-15NF Portaflex (shared drawing with the B-12NF)"

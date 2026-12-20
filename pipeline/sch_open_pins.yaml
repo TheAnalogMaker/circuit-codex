@@ -108,5 +108,5 @@ amps:
       reason: "Tremolo Speed is a rheostat: R61 feeds the wiper, the foot lug is grounded, and the unused top lug is left open."
       added: 2026-12-19
     - pin: SW3.1
-      reason: "The echo foot switch is drawn open: closed, it would short the tank input coil, and the winding check treats a switch as closed."
+      reason: "The factory sheet draws the echo foot switch open with its second terminal wired to ground. That ground lead is left off here only because the winding check treats a switch as closed, and closed it would short the tank input coil."
       added: 2026-12-19
