@@ -24,15 +24,67 @@ board:
   title: "6G3 · eyelet board layout"
 
 # The heater circuits this drawing establishes against the amplifier's own
-# sheet. ONE of the two is here, deliberately: the I-FA sheet draws the 5 V
-# rectifier-filament winding lead by lead — two YELLOW leads from TR1, one to
-# each of the GZ34's heater pins — but it does NOT route the 6.3 V chain at
-# all; it arrows one winding "TO ALL 6.3 VOLT HEATERS" and leaves the reader to
-# it. The 6V6GT sockets on that page carry no heater lead whatever. So the
-# 6.3 V chain below is drawn in the conventional daisy order and stays
-# UNDECLARED, and the drawing keeps its "not established" markers for it. See
-# docs/layout-schema.md, "Heater wiring is its own claim".
+# sheet: both of them. The I-FA sheet draws the 5 V rectifier-filament winding
+# lead by lead. For the 6.3 V winding it draws the centre tap grounded, the
+# pilot light across the two greens, and the 4+5 strap on each noval; it does
+# NOT route the chain, which it arrows "TO ALL 6.3 VOLT HEATERS" from both lamp
+# terminals. Until 2026-12-22 the 6.3 V chain was drawn here undeclared, with
+# the lamp in series, no centre tap and the novals' pins 4 and 5 on opposite
+# legs, none of which the sheet shows. See docs/layout-schema.md, "Heater
+# wiring is its own claim".
 heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, centre-tapped on the green-yellow lead, which is grounded with the red-yellow HT centre tap; neither green is grounded"
+    grounded_leg: winding-ct
+    winding_ct: T1.green-yellow
+    source: >-
+      Fender "DELUXE" Model 6G3, drawing I-FA (sha1 9855bc90; coordinates on
+      the pdfimages stencils, page 1 6428 x 4213, page 2 6404 x 4370): page 1
+      is headed FENDER "DELUXE" LAYOUT / MODEL 6G3 / I-FA (p1 crop
+      240,80-2440,420) and page 2 FENDER DELUXE" SCHEMATIC / MODEL 6G3 / I-FA
+      (p2 crop 240,40-3300,440). The schematic draws TR1's lowest secondary
+      with three terminals: the two outer ones to open two-stroke arrowheads
+      lettered "TO ALL 6.3 VOLT HEATERS", the centre tap to a closed hollow
+      triangle, the glyph the page uses for the HT winding's centre tap
+      directly above it (p2 crop 4100,3400-5650,4300). No "internal ground" is
+      lettered. On the layout RED-YELLOW and GREEN-YELLOW leave the
+      transformer's grommet together and end at one solder dot (1701,2290),
+      from which a single stroke runs to the same hollow triangle (p1 crop
+      480,1700-2000,3300), the glyph the sheet also puts on each 6V6GT's
+      cathode pin 8. The two GREENs run up to the pilot light, one to each of
+      its two terminals (dots at 403,852 and 276,933, inscribed radius 20.8
+      and 20.9 px), and from each terminal a lead leaves for an open arrowhead,
+      the pair lettered "TO ALL 6.3 VOLT HEATERS" (p1 crop 100,640-1500,1100).
+      The lower terminal's lead crosses the right-hand GREEN at (372,939) with
+      no junction (inscribed radius 5.7 px). The lamp therefore sits across the
+      pair, and the chain is arrowed from both of its terminals, not routed: no
+      conductor is drawn from the lamp or the transformer to any 6.3 V socket.
+      At all three novals a bow outside the socket rim ties pins 4 and 5: on
+      a circle fitted to each rim (coverage 1.00 at all six sockets), rays
+      between the two pins cross two strokes, the rim and the bow, on 41 of 41,
+      and between pins 3 and 4 and pins 5 and 6 one stroke with none outside
+      the rim. Pin 9 is a bare dot, with only the rim's own two strokes leaving
+      it (12AX7 inverter, rim centre 3683,3075; 12AX7 driver and tremolo
+      4788,3075; 7025 5884,3080; R 137 to 138 px): the 6.3 V parallel
+      grouping's strap. At both 6V6GTs pins 2 and 7 are bare dots by the same
+      count (rim centres 1806,3071 and 2650,3071, R 170 and 169 px); the bow
+      those sockets do carry ties pins 1 and 8, the cathode's ground, and is no
+      heater feature. Drawn on the sheet: the three 4+5 straps, the lamp across
+      the two greens, and the green-yellow tied to the red-yellow and grounded.
+      Not drawn: any supply leg's landing on a socket (noval pin 9, the 4+5
+      group's tie to a leg, 6V6GT pins 2 and 7), which follow the valves'
+      basing and the arrows that stand in for them; which 6V6GT pin shares a
+      leg with the novals' 4+5 straps; and the route and socket order. Those
+      are this archive's convention. Which leg is called feed and which return
+      is this drawing's own choice and carries no claim, since neither is
+      grounded.
+    sockets:
+      V4: { feed: [7], return: [2] }        # 6V6GT — pins 2 and 7 bare on the sheet; landings by basing
+      V5: { feed: [7], return: [2] }        # 6V6GT, same
+      V3: { feed: [4, 5], return: [9] }     # 12AX7 inverter — 4+5 strapped on the sheet, pin 9 bare
+      V2: { feed: [4, 5], return: [9] }     # 12AX7 driver + tremolo, same
+      V1: { feed: [4, 5], return: [9] }     # 7025, same
   - id: h5
     volts: 5.0
     winding: "5 V rectifier-filament secondary — the transformer's yellow pair"
@@ -49,7 +101,7 @@ heaters:
       leg is grounded, and it is never on the 6.3 V chain.
     sockets:
       V6: { feed: [2], return: [8] }   # GZ34 — 5 V across the two heater pins, B+ out of 8
-caption: "Redrawn from the published Fender 6G3 'Deluxe' layout drawing (I-FA), page 1 — principal board components and their hookup, in the order the drawing shows them. Off the board: the tone capacitors, the Speed control's 100 kΩ end resistor and the Intensity control's 0.05 µF mount at their pots, and the bias-supply group is the small sub-board the sheet draws in its own box. The 68 kΩ grid stoppers and the two 1 MΩ input grid leaks mount at the jacks (the chassis carries two jacks per channel; one is drawn per channel). The three dropping resistors sit with the 16-16-16-8 µF filter can in the filter housing rather than on the eyelet board — they are drawn here as off-board stubs so every supply rail stays traceable, and the can itself is not drawn. The GZ34's own 5 V filament winding is drawn as the sheet letters it — two yellow transformer leads to the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside them (the cathode is strapped to the heater inside the envelope). The 6.3 V heater chain (green twisted pair, PT → pilot lamp → the two 6V6 output tubes → the three small bottles) is drawn in the conventional daisy order and is NOT established: the sheet annotates it \"to all 6.3 volt heaters\" rather than routing it, and its output sockets carry no heater lead at all. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 6G3 'Deluxe' layout drawing (I-FA), page 1 — principal board components and their hookup, in the order the drawing shows them. Off the board: the tone capacitors, the Speed control's 100 kΩ end resistor and the Intensity control's 0.05 µF mount at their pots, and the bias-supply group is the small sub-board the sheet draws in its own box. The 68 kΩ grid stoppers and the two 1 MΩ input grid leaks mount at the jacks (the chassis carries two jacks per channel; one is drawn per channel). The three dropping resistors sit with the 16-16-16-8 µF filter can in the filter housing rather than on the eyelet board — they are drawn here as off-board stubs so every supply rail stays traceable, and the can itself is not drawn. The GZ34's own 5 V filament winding is drawn as the sheet letters it — two yellow transformer leads to the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside them (the cathode is strapped to the heater inside the envelope). The 6.3 V heater winding is centre-tapped and it is the tap that is grounded, not either leg: the sheet ties the green-yellow lead to the red-yellow HT centre tap and takes both to chassis, runs the two greens to the pilot lamp, one to each terminal, and from both terminals arrows the supply \"to all 6.3 volt heaters\" rather than routing it. At the sockets the sheet draws only the strap tying pins 4 and 5 on each of the three novals, the 6.3 V parallel grouping; the two legs are drawn here as two green conductors from the lamp, one reaching each 6V6GT at pin 7 and each noval at its 4+5 strap, the other each 6V6GT at pin 2 and each noval's centre tap at pin 9 — landings that follow the valves' basing, in a route and socket order (the two 6V6GTs → the 12AX7 phase inverter → the 12AX7 driver and tremolo → the 7025) that are this archive's convention. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Deluxe' Model 6G3 drawing (I-FA), page 1 of 2 (layout; page 2 is the schematic redrawn in this amp's schematic.kicad_sch)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_6g3.pdf"
@@ -156,7 +208,7 @@ bus:
 # leads carry the drawing's colours, as do the Intensity control's two board
 # leads (yellow to the bias line, brown from the oscillator). Endpoints
 # reference board eyelets (REF.a/REF.b), tube socket pins (Vn.pinN, validated
-# against the basing data — heater pins on the twisted runs), pot lugs, jacks,
+# against the basing data — heater pins on the heater runs), pot lugs, jacks,
 # off-board 2-lead parts and transformer leads.
 runs:
   # === power transformer → GZ34 → the rail chain (annotation layer) ========
@@ -170,9 +222,9 @@ runs:
   # rectifier AC side by rule; see the `heaters:` block at the head of the file.
   - { from: T1.red1, to: V6.pin4, via: [[0.9, 0.35], [1.5, 1.3]] }
   - { from: T1.red2, to: V6.pin6, via: [[1.2, 0.58], [2.2, 1.36]] }
-  - { from: T1.red-yellow, to: [1.45, 0.4], via: [[0.15, 0.92]] }
-  - { from: T1.yellow1, to: V6.pin2, via: [[0.5, 1.45], [1.04, 2.05]] }
-  - { from: T1.yellow2, to: V6.pin8, via: [[0.18, 1.55], [0.62, 2.62], [3, 2.62]] }
+  - { from: T1.red-yellow, to: [1.45, 0.4], via: [[-0.806, 0.55], [0.15, 1.0]] }
+  - { from: T1.yellow1, to: V6.pin2, via: [[-0.806, 0.604], [0.5, 1.45], [1.04, 2.05]] }
+  - { from: T1.yellow2, to: V6.pin8, via: [[-0.806, 0.658], [0.18, 1.55], [0.62, 2.62], [3, 2.62]] }
   - { from: V6.pin8, to: RD1.a, color: red, via: [[1, 2.45], [1, -0.55]] }
 
   # === B+1 (+375 V): reservoir node — OT centre tap and oscillator plate ===
@@ -291,25 +343,35 @@ runs:
   - { from: VR1.lug1, to: [1.45, 75.2], via: [[73.132, -1.021], [75.2, -0.5], [75.2, 0.55]] }
   - { from: VR3.lug1, to: [1.45, 60.6], via: [[63.723, -0.488], [60.6, 0.62]] }
 
-  # === 6.3 V heater chain (green twisted pair) ============================
-  # PT green pair → pilot lamp → V4 → V5 → V3 → V2 → V1. The sheet annotates
-  # this chain ("to all 6.3 volt heaters") rather than routing it, so the daisy
-  # order is the conventional one. The GZ34 takes the 5 V winding and is off
-  # this chain. Twisted runs land only on heater pins (octal 2/7, noval 4/5).
-  - { from: T1.green, to: PL1.a, style: twisted }
-  # The chain enters each octal at the lug NEAREST the lead's approach and
-  # leaves by the far one (pin 2 = the socket's left flank, pin 7 = its right),
-  # so it walks the socket row left to right without doubling back. Entered at
-  # pin 7 and left at pin 2 — as it was — the pair crossed itself in a wide
-  # open X under every power socket. The 6.3 V winding has no polarity, so
-  # which of the two heater lugs a leg lands on is a drafting choice, not a
-  # circuit claim; both remain heater pins (validated against the basing data).
-  - { from: PL1.b, to: V4.pin2, style: twisted, via: [[-1.2, 3.56], [5, 3.56]] }
-  - { from: V4.pin7, to: V5.pin2, style: twisted, via: [[6.9, 3.56], [9, 3.56]] }
-  - { from: V5.pin7, to: V3.pin4, style: twisted, via: [[10.9, 3.6], [19.4, 3.6]] }
-  - { from: V3.pin5, to: V2.pin4, style: twisted, via: [[20.6, 3.6], [41.4, 3.6]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[42.6, 3.6], [67.4, 3.6]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
+  # === 6.3 V heaters — floating pair, centre tap grounded (declared above) ===
+  # I-FA's layout ties the GREEN-YELLOW centre tap to the RED-YELLOW HT centre
+  # tap at one solder dot and takes it to ground. The two GREENs run to the
+  # pilot light, one to each of its two terminals, and from BOTH terminals the
+  # supply is ARROWED "to all 6.3 volt heaters", not routed. So each leg is
+  # drawn here as its own conductor (the 5F6-A / AB763 idiom for a floating
+  # pair), and the route, the socket order and which 6V6GT pin shares a leg with
+  # the novals' 4+5 straps are this archive's convention. Of the socket landings
+  # the sheet draws only the 4+5 strap on each of the three novals; the rest
+  # follow the valves' basing. The GZ34 takes the 5 V winding and is off this
+  # chain. Reads: docs/reviews/2026-12-22-6g3-delegate-reads.md.
+  - { from: T1.green-yellow, to: [1.45, -0.2], via: [[-0.806, 0.712]] }   # heater winding centre tap → ground (with the red-yellow HT centre tap on the sheet)
+  - { from: T1.green1, to: PL1.a, style: heater }                      # one GREEN → the lamp's first terminal
+  - { from: T1.green2, to: PL1.b, style: heater, via: [[-1.75, 0.9], [-1.75, 1.6]] }   # the other GREEN → its second terminal
+  # Leg A — the green that reaches each 6V6GT at pin 7 and each noval at its 4+5 strap.
+  - { from: PL1.b, to: V4.pin7, style: heater, via: [[-1.2, 2.485], [6.7, 2.485]] }
+  - { from: V4.pin7, to: V5.pin7, style: heater }
+  - { from: V5.pin7, to: V3.pin4, style: heater }
+  - { from: V3.pin4, to: V2.pin4, style: heater }
+  - { from: V2.pin4, to: V1.pin4, style: heater }
+  - { from: V3.pin4, to: V3.pin5, style: heater }   # 12AX7 inverter pins 4+5 strapped (drawn on the sheet)
+  - { from: V2.pin4, to: V2.pin5, style: heater }   # 12AX7 driver + tremolo, same
+  - { from: V1.pin4, to: V1.pin5, style: heater }   # 7025, same
+  # Leg B — the other green: each 6V6GT at pin 2 and each noval's centre tap at pin 9.
+  - { from: PL1.a, to: V4.pin2, style: heater, via: [[-1.0, 2.415], [4.9, 2.415]] }
+  - { from: V4.pin2, to: V5.pin2, style: heater }
+  - { from: V5.pin2, to: V3.pin9, style: heater }
+  - { from: V3.pin9, to: V2.pin9, style: heater }
+  - { from: V2.pin9, to: V1.pin9, style: heater }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
