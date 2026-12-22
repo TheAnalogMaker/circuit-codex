@@ -15,13 +15,13 @@ const TUBES9A = [
     dsurl: 'https://frank.pocnet.net/sheets/049/5/5751.pdf', corpus: null },
   { tube: '12at7', name: '12AT7', aka: 'ECC81', mu: 60, gm: 5500, rp: 10900,
     anchor: '250 V, Rk 200 Ω', ia: 10, ds: 'RCA 12AT7',
-    dsurl: 'https://frank.pocnet.net/sheets/049/1/12AT7.pdf', corpus: null },
+    dsurl: 'https://frank.pocnet.net/sheets/049/1/12AT7.pdf', corpus: '/reference/tubes/12at7/' },
   { tube: '12ay7', name: '12AY7', aka: '6072', mu: 44, gm: 1750, rp: 25000,
     anchor: '250 V, −4 V', ia: 3.0, ds: 'Tung-Sol 12AY7',
     dsurl: 'https://frank.pocnet.net/sheets/127/1/12AY7.pdf', corpus: '/reference/tubes/12ay7/' },
   { tube: '12au7', name: '12AU7', aka: 'ECC82', mu: 17, gm: 2200, rp: 7700,
     anchor: '250 V, −8.5 V', ia: 10.5, ds: 'RCA 12AU7-A',
-    dsurl: 'https://frank.pocnet.net/sheets/049/1/12AU7A.pdf', corpus: null },
+    dsurl: 'https://frank.pocnet.net/sheets/049/1/12AU7A.pdf', corpus: '/reference/tubes/12au7/' },
 ];
 
 // The stage the guide is built around: a 100 kΩ plate load, cathode bypassed.
@@ -55,7 +55,7 @@ const POWER = [
   { name: '6L6GC', fam: '6L6 family', pa: '30 W', heat: '6.3 V / 0.9 A',
     pair: '1.8 A', vmax: '500 V', load: '≈ 3.8–6.6 kΩ', out: '≈ 40–55 W',
     ds: 'RCA 6L6GC', dsurl: 'https://frank.pocnet.net/sheets/049/6/6L6GC.pdf',
-    corpus: null },
+    corpus: '/reference/tubes/6l6gc/' },
   { name: 'KT66', fam: 'British', pa: '25 W (30 W abs.)', heat: '6.3 V / 1.3 A',
     pair: '2.6 A', vmax: '500 V (550 abs.)', load: '≈ 8 kΩ', out: '≈ 30 W',
     ds: 'GEC KT66', dsurl: 'https://frank.pocnet.net/sheets/084/k/KT66_GEC.pdf',
