@@ -1,6 +1,138 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: m1974-primary-sheet-2026-12-19
+    date: '2026-12-19'
+    amps: ['m1974']
+    title: 1974 channel routing, tone network, and Tremolo sections
+    description: 'Parts drawn only from a modern redraw were removed and the schematic was corrected against the primary 18-watt drawing: the Normal volume drives V3B (feeding V5) and the Tremolo volume drives V3A (feeding V4), which had been swapped; the Normal tone network connects 0.005 µF to the volume top and 0.1 µF through the tone pot and 100 kΩ back to the volume top with the wiper grounded; a single shared screen resistor replaces two; V2B is the Tremolo input stage and V2A the oscillator; and the mains switch and slow-blow fuse sit on separate conductors with 0.05 µF from line to earth.'
+    commit: a6dcdb70989dc39ff9d6e50cc1d5b09886dc019e
+  - id: g12-sheet-wiring-2026-12-19
+    date: '2026-12-19'
+    amps: ['g12']
+    title: G-12 schematic wiring and normalling jacks
+    description: 'Four schematic wiring fixes against the 6-68 factory drawing: C33 lands on VR9 (Dim) wiper while the top lug runs to C34; C31 connects the tank-out node to the V7A cathode junction rather than R52''s grounded foot; C38 runs from the V7B cathode straight to ground; and the Normal input jacks (J2/J4) carry normalling contacts. VR10 no longer states an unprinted taper.'
+    commit: 02e34dbd22e478b4cce8f749d1e5b3dc404eda8e
+  - id: ab763-twin-internal-ct-2026-12-19
+    date: '2026-12-19'
+    amps: ['ab763-twin']
+    title: AB763 Twin Reverb internal heater centre tap
+    description: 'The 6.3 V heater centre tap is now marked as grounded inside the power transformer, matching the printed factory lettering, instead of drawing an external chassis lead.'
+    commit: 4d967bb89dcc00a2c4dbcd34a071c06aab2b4d64
+  - id: ab763-heater-wiring-2026-12-19
+    date: '2026-12-19'
+    amps: ['ab763']
+    title: AB763 Deluxe Reverb 6.3 V heater wiring
+    description: 'The 6.3 V heater layer on the board diagram was read from the factory drawing and redrawn with its declared winding, pilot-lamp connection, and socket pin grouping, replacing the previously undeclared layout wiring.'
+    commit: cee130c2d9dfdb5ad4e52fb3685ec3d399a7248d
+  - id: ab165-bias-tap-2026-12-12
+    date: '2026-12-12'
+    amps: ['ab165']
+    title: AB165 bias supply feed tap
+    description: 'The bias supply is now fed from the high-voltage winding''s dedicated tap, as the factory drawing shows, rather than from an end of the winding.'
+    commit: e2ff84a097b54f71610f360930534808d977d5c2
+  - id: ab165-heater-wiring-2026-12-12
+    date: '2026-12-12'
+    amps: ['ab165']
+    title: AB165 heater wiring
+    description: 'The board diagram''s heater wiring was read from the factory drawings and redrawn with explicit socket pin groupings and return declarations.'
+    commit: b5ac46d9b1e7f1309e228a8004bf653c43a889b8
+  - id: aa864-bias-tap-2026-12-12
+    date: '2026-12-12'
+    amps: ['aa864-bassman']
+    title: AA864 Bassman bias supply feed tap
+    description: 'The bias supply is now fed from the red-blue high-voltage winding tap, as the factory drawing shows, rather than from the 305 V lead.'
+    commit: 9bea1a38067656c8348c67beba91b89a8024731a
+  - id: aa864-heater-wiring-2026-12-12
+    date: '2026-12-12'
+    amps: ['aa864-bassman']
+    title: AA864 Bassman heater wiring
+    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with explicit socket pin groupings and source notes stating where the 6.3 V figure comes from (no AA864 print letters the voltage).'
+    commit: 4dcddd34ce0b39d44f19360abd20d11abf5f7e49
+  - id: ab763-twin-heater-wiring-2026-12-12
+    date: '2026-12-12'
+    amps: ['ab763-twin']
+    title: AB763 Twin Reverb heater wiring
+    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with explicit socket pin groupings and return declarations.'
+    commit: 1047886f1568ccce8a0bb21ce6d66d51f45cd341
+  - id: 5f6-heater-wiring-2026-12-12
+    date: '2026-12-12'
+    amps: ['5f6']
+    title: 5F6 Bassman heater wiring
+    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with explicit socket pin groupings and return declarations.'
+    commit: ad3346dc6b3a92663aca99b6184587293a962204
+  - id: aa764-heater-wiring-2026-12-12
+    date: '2026-12-12'
+    amps: ['aa764']
+    title: AA764 Champ heater wiring declared
+    description: 'The AA764 heater pins and winding connections were resolved from the factory drawing and declared explicitly on the board diagram.'
+    commit: a00534a4d409f8b8257548240f27acc8fb9b6ab5
+  - id: 6161-source-reread-2026-12-09
+    date: '2026-12-09'
+    amps: ['6161']
+    title: 6161 unprinted values, switching jacks, and heater centre tap
+    description: 'Against the Valco drawing, an unprinted output-resistor wattage and unprinted pot tapers were removed, the Bass input jacks are drawn as switching jacks that ground the tip when unplugged, mains annotations follow the sheet, and the heater winding centre tap connects to the output cathode rather than chassis ground.'
+    commit: 45ec15473e5772901d591d42f9cfc67c9560ecca
+  - id: ac30-source-corrections-2026-12-09
+    date: '2026-12-09'
+    amps: ['ac30']
+    title: AC30/6 input leaks, inverter pins, Cut placement, and GZ34 heater
+    description: 'Against drawing OS/065, the 1 MΩ input leaks sit on jack 2''s tip instead of the grid, the phase-inverter sections use the printed pin numbers, the Cut control bridges the EL84 grid-drive lines after the 0.15 µF couplers (C6 and C9), the GZ34 5 V heater wiring is declared, and an open finding records the output-transformer centre-tap position.'
+    commit: d7fd8a0fe11a1d0c1e1f4f15a95cc7c191cbcf70
+  - id: dr103-source-corrections-2026-12-09
+    date: '2026-12-09'
+    amps: ['dr103']
+    title: DR103 presence, HT filter stack, input leaks, and heater declaration
+    description: 'Updated against the published wiring diagram: presence pot and HT2/HT3 filter stack corrected, input leaks moved, unprinted 2 W rating removed from the bias series resistor, RB5/RB6 kept at the printed 220 kΩ, and the heater wiring declared.'
+    commit: 78f41f084da4d4e74a0cd2107f53c7d53e24d960
+  - id: 5g9-source-corrections-2026-12-09
+    date: '2026-12-09'
+    amps: ['5g9']
+    title: 5G9 input leaks, tapers, lead colours, and single-ended heaters
+    description: 'Against drawing B-EI, input leaks sit at jack 1''s tip, unprinted pot tapers were removed, lead colours appear only where the drawing letters them, and the heater layer was redrawn as single-ended instead of a floating 12.6 V-style pair.'
+    commit: 24169568f98ef10181a42db6621866b62b3a72f9
+  - id: 6g6b-source-corrections-2026-12-09
+    date: '2026-12-09'
+    amps: ['6g6b']
+    title: 6G6-B input leaks, missing parts, and Presence rheostat
+    description: 'Corrected against the factory drawing: input leaks placed at jack 1, phantom grid leaks removed, seven missing parts added, and the Presence control drawn as a rheostat.'
+    commit: 1520d42183cddddd7c32b8463e020d670b7c842f
+  - id: 5f2a-tone-blend-2026-12-09
+    date: '2026-12-09'
+    amps: ['5f2a']
+    title: 5F2-A tone control is a blend network
+    description: 'Both drawings were corrected to show the 5F2-A tone control as a blend network rather than a treble cut, and V1B''s cathode and feedback resistors were placed on the board. The tone-stack lab preset was withdrawn because the lab does not yet model the blend topology.'
+    commit: a1e7f6950c0a7b66ea83f82cdc87dce85152a8be
+  - id: aa1164-ot-colours-2026-12-09
+    date: '2026-12-09'
+    amps: ['aa1164']
+    title: AA1164 output-transformer primary lead colours
+    description: 'The output-transformer primary leads on the board diagram now carry the colours printed on the factory drawing.'
+    commit: 62ba8b2860f676050f8ff27bdb40726c9387adc3
+  - id: aa1164-heater-wiring-2026-12-09
+    date: '2026-12-09'
+    amps: ['aa1164']
+    title: AA1164 heater wiring
+    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with its grounded centre tap, hum-balance resistors, and explicit socket pin groupings, replacing the previous undeclared wiring.'
+    commit: 122b6e5851e852b751da2c414b64aa9e47bd1b8b
+  - id: ot-unprinted-impedances-2026-11-13
+    date: '2026-11-13'
+    amps: ['5f6a', '5f1', '5e3']
+    title: Unprinted output-transformer impedances labelled
+    description: 'Output-transformer impedance figures that are not printed on the 5F6-A, 5F1, and 5E3 factory drawings are now explicitly labelled as not printed instead of appearing as drawing specifications.'
+    commit: 342c2478219f81bcf2c8e6302403fce0cede404c
+  - id: 5e4a-v5-ot-lead-2026-11-13
+    date: '2026-11-13'
+    amps: ['5e4a']
+    title: 5E4-A V5 plate output-transformer lead colour
+    description: 'The output-transformer lead to V5 plate (pin 3) is now drawn green, matching the factory layout lettering, instead of blue.'
+    commit: b1d099826db1a36620e56488d85f67e64bf75183
+  - id: 5e4a-heater-wiring-2026-11-13
+    date: '2026-11-13'
+    amps: ['5e4a']
+    title: 5E4-A heater wiring
+    description: 'The 5E4-A heater layer was read from the factory drawing and redrawn as a single-ended 6.3 V chain with strapped noval pins 4 and 5, pin 9 grounded, and a one-terminal pilot lamp, replacing the previous floating 12.6 V-style pair.'
+    commit: 754936ea0c6fc359501eb63b363241645d2db9f3
   - id: jtm45-channels-2026-10-03
     date: '2026-10-03'
     amps: ['jtm45']
