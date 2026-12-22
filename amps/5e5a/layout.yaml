@@ -121,7 +121,7 @@ parts:
 offboard:
   - { id: PT,   kind: xfmr,  edge: left,   at: 0.2, label: "Power trans" }
   - { id: RCHOKE, ref: RCHOKE, kind: choke, edge: left, at: 1.5, label: "Choke" }
-  - { id: PL1,  kind: part, glyph: lamp, edge: left, at: 2.7, label: "Pilot lamp" }
+  - { id: PL1, ref: PL1, kind: part, glyph: lamp, edge: left, at: 2.7, label: "Pilot lamp" }
   - { id: V6,   ref: V6, kind: tube, edge: bottom, at: 2.5,  label: "V6 · 5U4GA" }
   - { id: V4,   ref: V4, kind: tube, edge: bottom, at: 7,    label: "V4 · 6L6GB" }
   - { id: V5,   ref: V5, kind: tube, edge: bottom, at: 11.5, label: "V5 · 6L6GB" }

@@ -157,7 +157,7 @@ offboard:
   - { id: T2, ref: T2, kind: xfmr, edge: bottom, at: 13.5, label: "Output trans" }
   - { id: SPK, kind: jack, edge: bottom, at: 16.5, label: "Spkr" }
   - { id: V2, ref: V2, kind: tube, edge: bottom, at: 20, label: "V2 · 12AX7 inverter+tremolo" }
-  - { id: JTR, kind: jack, edge: bottom, at: 42.2, label: "Tremolo pedal" }
+  - { id: JTR, ref: JTR, kind: jack, edge: bottom, at: 42.2, label: "Tremolo pedal" }
   - { id: V1, ref: V1, kind: tube, edge: bottom, at: 64, label: "V1 · 7025 driver+input" }
   # --- rail-dropper chain: sits in the sheet's own small sub-box. Ordered to
   #     match the rail topology itself (BP · C11 -> RD1 -> BS · C12 -> RD2 ->
