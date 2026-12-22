@@ -215,8 +215,9 @@ UNCHECKED_NETWORKS = {
             "phase-inverter outputs — not a stack fed from one stage. The Vibrato "
             "channel's switched TONE I / TONE II voicing network is annotation only. "
             "A model for either would have to be written first.",
-    "ac30": "The Cut control is the AC15's differential top cut (250 kOhm, 0.0047 uF "
-            "across the phase-inverter outputs). No lab model.",
+    "ac30": "The Cut control is a differential top cut (250 kOhm, 0.0047 uF) bridged "
+            "between the two EL84 grid-drive lines, after the 0.15 uF phase-inverter "
+            "coupling capacitors (C6 and C9). No lab model.",
     "s1484": "One Bass + Treble network per channel, the same network drawn twice between "
              "V1 and V2: 100 kOhm into a 1 MOhm Bass pot bridged by 0.0015 uF and 0.02 uF "
              "with a 68 kOhm foot, 100 kOhm from the Bass wiper to the top of the Volume "
