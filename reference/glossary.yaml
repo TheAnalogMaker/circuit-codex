@@ -542,7 +542,7 @@ terms:
       The two status values this archive assigns a circuit's metadata. Every new
       circuit lands as draft; verified is set only once its simulated DC operating
       point falls within the published chart's own tolerance and a maintainer signs
-      off — Automated checks can verify the numbers, but only a maintainer can promote the badge.
+      off — automated tests can check the numbers, but only a maintainer can promote the badge.
     related: [operating-point, tolerance, anchor]
     appears:
       - { label: "5F6-A — Tweed Bassman-style (verified)", href: "/amps/5f6a/" }

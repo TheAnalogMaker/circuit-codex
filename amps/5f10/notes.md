@@ -49,8 +49,8 @@ Both F-EF pages draw the same network, lug for lug: the 0.02 µF coupler lands
 on the volume's input lug, and the 1 MΩ tone pot's **wiper** is strapped to that
 same lug. One end of the tone track bleeds to ground through 0.005 µF; the other
 reaches the volume's **wiper**, the driver grid, through 500 pF. Turning the
-knob slides between the cut path and the treble path. An earlier version of this page read the
-sheet drew a 500 pF bright cap across the volume plus a separate 0.005 µF and
+knob slides between the cut path and the treble path. An earlier version of the
+schematic here drew a 500 pF bright cap across the volume plus a separate 0.005 µF and
 rheostat to ground, and the board ran the coupler into one end of the tone
 track and grounded the other bare. The two drawings disagreed with each other
 as well as with the source, which is what the sheet-to-board check had been

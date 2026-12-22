@@ -53,7 +53,7 @@ that rolls off above about 1.5 kHz — and that feeds **V3b**, a third 100 kΩ /
 1.5 kΩ stage whose cathode resistor is the only one of the sheet's five preamp
 cathodes with **no bypass capacitor** (the phase inverter's shared 470 Ω cathode
 resistor is the sheet's other unbypassed one), and whose plate load carries
-**0.003 µF straight across it** (the layout letters ".003"; until
+**0.003 µF straight across it** (the layout letters ".003";
 an earlier version of this page read 0.005), a corner near 1.3 kHz. Attenuate, amplify again with local
 degeneration, then roll the top off at the plate: gain restored without the
 brightness that would come with it. V3b's plate then meets the Normal channel
