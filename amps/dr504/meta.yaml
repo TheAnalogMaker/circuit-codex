@@ -1,0 +1,55 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "dr504"
+name_style: "Hiwatt Custom 50-style"
+family: british
+era:
+  start: 1969
+  end: 1981
+wattage: 50
+tubes: [ECC83, ECC83, ECC83, ECC81, EL34, EL34]
+topology:
+  rectifier: { kind: solid-state, type: "2×BYX94" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: hiwatt-passive
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional   # role-coded designators (RL plate load, RK cathode, RD dropper, RB bias/balance, RS stopper)
+  notation: uk    # Hiwatt factory drafting: RKM infix resistors (2k2, 1k5) and nanofarad film caps (47n, 22n)
+sources:
+  - desc: "Hiwatt, three hand-drawn factory-lineage sheets signed \"HIWATT JULY 79\": \"HIWATT / PREAMP AND DRIVE\" (\"PAGE. 2\", covering \"DR504 DR405 DR103 DR201 ALL COMBO'S\"), \"OUTPUT STAGE\" (\"DR504 SA112 SA115 SA212\", code partially cut off as \"825-\"), and \"POWER SUPPLY\" (\"DR504 SA212 SA112 SA115\", code \"287-568\"). Supplies every component value, the Partridge transformer types (mains transformer TH 7550, output transformer TG 6556 / TH 7551), the printed HT1 figure (460 V) and fixed bias (−36 V). Several caveats apply. First, the sheets carry no tabulated valve-pin voltage chart. Second, the preamp page draws one input per channel and a later common-plate mixer and plate-driven tone stack that differ from the four-input S/N 903 DR103 redraw documented on this site. Third, the preamp page literally boxes \"ECC83\" above all four preamp valves, including the phase inverter; this page records ECC81 for V4 to match the DR103 specification page, the S/N 903 drawing and the early-1970s layout. Fourth, the preamp page prints a range (\"16-32u 450V\") for the two preamp filter capacitors rather than a single value, clips the right-hand digit of the top-right HT label and the \"V\" of the 0.1 µF · 160 V capacitor, leaves only \"10…\" legible on the negative-feedback resistor, and carries a faint \"47K?\" annotation beside the master-volume label. Fifth, the output and supply pages include combo-only extras marked \"SA212\" (a slave output, a mains polarity switch and a standby neon) that are omitted from the DR504 head schematic. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_50w_dr504.pdf"
+  - desc: "Mark Huss, \"HIWATT / Late 60s Four-Input Preamp / Preamp from DR103 S/N 903\" (drawing rev. 1.0). Cross-reference only, for comparison against the earlier four-input preamp topology and for the 10 kΩ negative-feedback resistor value where the July 1979 DR504 scan is faded (\"10…\"). Not reproduced here; archived at the MHuss Hiwatt pages."
+    url: "https://hiwatt.org/Schematics/DR103sn903pre.pdf"
+  - desc: "Biacrown Ltd, Hiwatt DR103 owner's manual specification page (archived with the 1994–95 DR103 factory sheets). Cross-reference only, confirming the canonical Hiwatt preamp valve complement (3 × ECC83 for V1–V3, 1 × ECC81 for V4) against the \"ECC83\" box drawn over V4 on the July 1979 preamp page. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_100w_dr103.pdf"
+  - desc: "Wikipedia, \"Hiwatt\". Supplies the maker history and the Reeves-era production bracket (1969–1981) used here because no introduction year for the DR504 appears on the July 1979 sheets."
+    url: "https://en.wikipedia.org/wiki/Hiwatt"
+  - desc: "Mullard/Philips, EL34 data sheet, January 1969 (\"A.F. Output Pentode\"). The anchor for the site's open (CC0) EL34 tube model and its octal basing: Va = 250 V, Vg2 = 250 V and Vg1 = −13.5 V give Ia = 100 mA, Ig2 = 14.9 mA, gm = 12.5 mA/V and µ(g1-g2) = 11."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+  - desc: "RCA, 12AT7 data sheet (March 1, 1954). The tabulated Class A1 characteristics behind the site's open (CC0) 12AT7 tube model, used for the ECC81 phase inverter: Va = 250 V with 200 Ω cathode bias gives Ia = 10 mA, gm = 5500 µmho and µ = 60. Basing 9A."
+    url: "https://frank.pocnet.net/sheets/049/1/12AT7.pdf"
+  - desc: "RCA, Receiving Tube Manual RC-19 (1959), 12AX7 average characteristics. The two-point anchor for the site's open (CC0) 12AX7 tube model, used for the three ECC83 stages: Va = 250 V and Vg = −2 V give 1.2 mA at 1600 µmho; Va = 100 V and Vg = −1 V give 0.5 mA; µ = 100."
+    url: "https://frank.pocnet.net/sheets/093/1/12AX7.pdf"
+verification:
+  status: draft   # Four independent reasons, each stated honestly rather than tuned away.
+                  # (1) The July 1979 sheets print 460 V at HT1 and -36 V fixed
+                  # bias, but no tabulated valve-pin voltage chart for the amp.
+                  # (2) The preamp page literally boxes ECC83 above all four
+                  # preamp valves (including V4); V4 is modelled as ECC81 per
+                  # canonical Hiwatt DR504/DR103 practice (the ECC83 variant is
+                  # also reported in notes.md).
+                  # (3) Several annotations on the scan are soft, ranged, or
+                  # clipped: "16-32u 450V" for C21/C22, faded "10..." on the NFB
+                  # resistor (modelled at 10 kOhm), clipped "HT_" rail label and
+                  # clipped "V" on C11's "160V" rating, and faint "47K?" beside
+                  # the Master Volume label.
+                  # (4) At the printed -36 V bias and ~452 V screen, the
+                  # single-anchor EL34 model predicts ~97 mA per valve (~44 W
+                  # plate dissipation against the 25 W design-centre limit) —
+                  # an extrapolation artefact of the model, not the amplifier.
+                  # No factory board-layout drawing was read for this entry.
+added: 2026-12-22
+contributors: [TheAnalogMaker]

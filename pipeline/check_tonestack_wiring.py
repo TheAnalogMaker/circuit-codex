@@ -205,6 +205,12 @@ UNCHECKED_NETWORKS = {
              "returns to the volume top through 100 k and whose wiper goes to chassis. The "
              "Tremolo channel carries its own tone + volume as annotation only. No shared "
              "FMV stack and no lab model.",
+    "dr504": "Plate-driven Hiwatt passive tone stack from the July 1979 preamp sheet: "
+             "100 kOhm slope resistor into two 0.047 uF caps (one to the middle/bass "
+             "junction, one to ground), 1000 pF and 220 pF treble branch with 220 kOhm "
+             "across the 220 kOhm linear treble pot, 22 kOhm down to a 100 kOhm linear "
+             "middle rheostat shunted by 1000 pF, and a 470 kOhm log bass rheostat. "
+             "No lab model.",
 
     # --- networks the lab has no `kind` for at all.
     "6g6b:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
