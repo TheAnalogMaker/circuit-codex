@@ -1180,6 +1180,34 @@ stages:
   ot_primary_note: Marshall 789-139 · 16/8/4 Ω taps — Push-pull EL34 output transformer
   sim_ip_ma: 37.5694
   sim_ig2_ma: 0.0
+- amp: 'or120'
+  name_style: 120-watt Graphic OR120-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: A
+  plate_v: 480.0
+  screen_node: S3
+  screen_v: 463.768
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G3
+  grid_v: -37.0
+  grid_supply_node: D
+  grid_supply_v: -37.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: OT — Push-pull output transformer for the EL34 quartet; primary centre tap to terminal
+    A; secondary taps 3.75 Ω, 7.5 Ω and 15 Ω (negative feedback terminal C off 15 Ω tap). No primary impedance
+    or part number printed
+  sim_ip_ma: 100.2003
+  sim_ig2_ma: 6.2322
 - amp: 's1484'
   name_style: Silvertone Twin Twelve-style
   tube: '6L6GC'

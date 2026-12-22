@@ -228,6 +228,11 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "or120": "James-style Bass + Treble network ahead of the Volume pot (100 kOhm into "
+             "1 MOhm log Bass bridged by 0.0022 uF and 0.022 uF over 22 kOhm; 0.0015 uF into "
+             "Treble pot of unprinted value over 0.01 uF; 100 kOhm linking the two wipers "
+             "to the top of the 1 MOhm log Volume pot) plus a 6-position FAC series-cap "
+             "selector after V1B. No lab model.",
 }
 
 

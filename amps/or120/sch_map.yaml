@@ -1,0 +1,20 @@
+# amps/or120/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: A                  # OT primary, V3/V4 plate end — primary DCR omitted
+  T2.2: A                  # OT primary centre tap (terminal A)
+  T2.3: A                  # OT primary, V5/V6 plate end
+  T2.4: "0"                # OT secondary hot (15 ohm NFB tap C) — DCR folded into ground
+
+netlist_undrawn:
+  RVR3: "V1B's DC grid return through the 1 MΩ Volume track; the sheet draws VR3, not a discrete leak."
+  RVR4: "V2A's DC cathode path through the 1 kΩ Boost pot track; the sheet draws VR4, not a discrete resistor."
+
+winding_labels:
+  BIAS_100V: bias          # separate 100 V bias winding on T1; feeds D9
+
+# Draft landing: leave unclaimed until the sheet is clean against netlist.cir
+# under maintainer review. verify_schematic_nets.py is report-only without this.
+# schematic_claim: verified
