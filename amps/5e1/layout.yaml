@@ -69,7 +69,7 @@ heaters:
       6.3 V chain.
     sockets:
       V3: { feed: [2], return: [8] }        # 5Y3GT directly-heated filament
-caption: "Redrawn from the published Fender 5E1 layout drawing (H-EE), page 1 — principal board components and point-to-point wiring, in the order and connections the drawing shows. Filter and bypass electrolytics are drawn axially in the house style (the sheet stands them vertically, B+ at the bottom). The choke L1 is a chassis-mounted iron part — the sheet draws only its B+1->B+2 leads, no body — so it is shown here as an off-board choke. The 1 MΩ input leak R3 is mounted at the input jacks on the sheet, from jack 1's tip to ground; it is drawn on the board's input end here, wired to jack 1's tip as the sheet wires it (jack side of R1). Transformer-lead colours (5Y3 red/yellow/red-yellow, OT blue/red) are marked as on the drawing. The 6.3 V heater supply is single-ended: one green transformer lead is grounded alongside the red-yellow HT centre tap, and the other feeds the pilot lite and both heaters, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel with the centre tap at pin 9 to ground, matching the sheet's own ground mark there — no CT resistors are shown or in the BOM; 6V6GT fed at pin 7, pin 2 bowed to the base sleeve at pin 1 and out to ground). The 5Y3GT rectifier is directly heated off the 5 V winding, the transformer's yellow pair, and off this chain. The AC-line/fuse/switch wiring remains omitted, as it isn't modeled elsewhere in this amp's data. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5E1 layout drawing (H-EE), page 1 — principal board components and point-to-point wiring, in the order and connections the drawing shows. Filter and bypass electrolytics are drawn axially in the house style (the sheet stands them vertically, B+ at the bottom). The choke L1 is a chassis-mounted iron part — the sheet draws only its B+1->B+2 leads, no body — so it is shown here as an off-board choke. The 1 MΩ input leak R3 is mounted at the input jacks on the sheet, from jack 1's tip to ground; it is drawn on the board's input end here, wired to jack 1's tip as the sheet wires it (jack side of R1). The jacks' switching contacts (jack 1's to ground, jack 2's onto jack 1's tip) have no board terminal and are not drawn. Transformer-lead colours (5Y3 red/yellow/red-yellow, OT blue/red) are marked as on the drawing. The 6.3 V heater supply is single-ended: one green transformer lead is grounded alongside the red-yellow HT centre tap, and the other feeds the pilot lite and both heaters, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel with the centre tap at pin 9 to ground, matching the sheet's own ground mark there — no CT resistors are shown or in the BOM; 6V6GT fed at pin 7, pin 2 bowed to the base sleeve at pin 1 and out to ground). The 5Y3GT rectifier is directly heated off the 5 V winding, the transformer's yellow pair, and off this chain. The AC-line/fuse/switch wiring remains omitted, as it isn't modeled elsewhere in this amp's data. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Champ-Amp' Model 5E1 layout drawing (H-EE), page 1"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_champ_5e1.pdf"
@@ -93,12 +93,12 @@ parts:
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C4.a: K2 = +19.0 V (op-points); lead C4.b: 0 = +0.0 V (ground); more-positive lead is C4.a.
   - { ref: C4,  a: [0, 10], b: [0, 11] , plus: a }   # 25 µF 6V6 cathode bypass
   - { ref: R9,  a: [1, 11], b: [1, 12] }   # 220k 6V6 grid leak
-  # V1B driver stage (12AX7, second half) — nearest the 6V6
+  # V1B driver stage (12AX7 pins 6-7-8) — nearest the 6V6
   - { ref: R6,  a: [0, 13], b: [1, 13] }   # 1.5k V1B cathode (vertical leg)
   - { ref: C3,  a: [0, 14], b: [0, 16] }   # 0.02 µF coupler, V1B -> 6V6 grid
   - { ref: R7,  a: [1, 14], b: [1, 15] }   # 100k V1B plate load
   - { ref: R11, a: [1, 17], b: [1, 18] }   # 22k negative feedback (speaker -> V1B cathode)
-  # V1A input stage (12AX7, first half) + volume coupler
+  # V1A input stage (12AX7 pins 1-2-3) + volume coupler
   - { ref: R5,  a: [1, 19], b: [1, 20] }   # 100k V1A plate load
   - { ref: C2,  a: [0, 19], b: [0, 21] }   # 0.02 µF coupler, V1A -> volume
   - { ref: R4,  a: [0, 27], b: [1, 27] }   # 1.5k V1A cathode (vertical leg)
@@ -183,24 +183,24 @@ runs:
   - { from: R9.a, to: V2.pin5, via: [[11, 1.5]] }        # grid leak -> 6V6 grid
   - { from: R9.b, to: [1.45, 12] }                       # grid leak -> ground bus
 
-  # --- V1B driver stage (12AX7, second half) --------------------------------
-  - { from: V1.pin1, to: R7.a, via: [[23.951, 1.6], [15, 1.6]] }   # V1B plate -> 100k load
+  # --- V1B driver stage (12AX7 pins 6-7-8, as the sheet numbers them) -------
+  - { from: V1.pin6, to: R7.a, via: [[24.42, 1.6], [14.5, 1.6]] }   # V1B plate -> 100k load
   - { from: C3.a, to: R7.a }                             # plate node -> coupler
   - { from: R7.b, to: C7.a, via: [[13.32, 1.535], [3.6, 1.62]] }   # plate load -> B+3 (approach from the left)
   - { from: C3.b, to: R9.a, via: [[16, -0.4], [12, -0.4]] }    # coupler -> 6V6 grid node
-  - { from: V1.pin3, to: R6.a, via: [[23.253, 1.68], [13.465, 1.68]] } # V1B cathode -> 1.5k
+  - { from: V1.pin8, to: R6.a, color: yellow, via: [[25.3, 2.07], [25.3, 1.67], [13.465, 1.67]] }   # V1B cathode -> 1.5k
   - { from: R6.b, to: [1.45, 13] }                       # 1.5k -> ground bus
-  - { from: SPK.tip, to: R11.a, via: [[16.2, 1.9], [17, 1.9]] }    # speaker hot -> NFB resistor
+  - { from: SPK.tip, to: R11.a, via: [[15.35, 1.95], [15.35, 1.76], [17, 1.76]] }   # speaker hot -> NFB resistor
   - { from: R11.b, to: R6.a, via: [[18, 2.6], [12.3, 2.6], [12.3, 0.5]] } # NFB resistor -> V1B cathode (deep lane, own column)
-  - { from: VR1.lug2, to: V1.pin2, via: [[14, -0.77], [20.05, -0.3]] }  # volume wiper -> V1B grid
+  - { from: VR1.lug2, to: V1.pin7, color: red, via: [[14, -0.62], [22.2, -0.5], [22.2, 1.53], [25, 1.53]] }   # volume wiper -> V1B grid
   - { from: VR1.lug1, to: [1.45, 14], via: [[12.383, 0.183]] } # volume ground (bowed clear of the C3/R7 eyelet stack at col14)
 
-  # --- V1A input stage (12AX7, first half) ----------------------------------
-  - { from: V1.pin6, to: R5.a, via: [[24.3, 1.5], [20, 1.5]] } # V1A plate -> 100k load
+  # --- V1A input stage (12AX7 pins 1-2-3, as the sheet numbers them) --------
+  - { from: V1.pin1, to: R5.a, via: [[19, 2.2]] }   # V1A plate -> 100k load
   - { from: R5.b, to: C7.a, via: [[19, 1.15], [7.2, 1.15]] }  # plate load -> B+3 (approach from the right)
-  - { from: V1.pin6, to: C2.a, via: [[23.3, 0.935], [21, 0.95]] } # V1A plate -> volume coupler
-  - { from: C2.b, to: VR1.lug3, via: [[19.56, -0.71], [14, -0.798]] }  # coupler -> volume top
-  - { from: V1.pin8, to: R4.a, via: [[23.57, 2.52], [26.6, 1.72]] } # V1A cathode -> 1.5k
+  - { from: R5.a, to: C2.a }   # plate node → volume coupler, one connection as on the sheet
+  - { from: C2.b, to: VR1.lug3, via: [[21, -0.3], [19.56, -0.71], [13.9, -0.76]] }   # coupler -> volume top
+  - { from: V1.pin3, to: R4.a, via: [[23, 1.96], [23, 2.42], [26.5, 2.42], [26.5, 0.3]] }   # V1A cathode -> 1.5k
   - { from: R4.b, to: [1.45, 27] }                       # 1.5k -> ground bus
   - { from: C1.a, to: R4.a }                             # cathode bypass across 1.5k
   - { from: C1.b, to: [1.45, 29], via: [[29.4, 1.4]] }  # bowed clear of R3.a's eyelet (same column)
@@ -211,14 +211,14 @@ runs:
   # board wired it to the V1A grid (V1 audit, 5e1.md).
   - { from: J1, to: R1.a, via: [[24, -0.45]] }           # In 1 -> 68k stopper
   - { from: J2, to: R2.a, via: [[27, -0.45]] }           # In 2 -> 68k stopper
-  - { from: R1.b, to: V1.pin7, via: [[24.5, 1.6]] }      # stopper -> V1A grid
-  - { from: R2.b, to: V1.pin7, via: [[26, 1.6]] }        # stopper -> V1A grid
+  - { from: R1.b, to: V1.pin2, via: [[23.9, 1.25], [22.7, 1.6], [22.7, 2.07]] }   # stopper -> V1A grid
+  - { from: R2.b, to: R1.b, via: [[26, 1.22], [24.2, 1.22]] }   # the two stoppers meet, as on the sheet
   - { from: R3.a, to: J1, via: [[29.5, 0.6], [29.5, -0.3], [25, -0.3], [24.3, -0.95]] }  # input leak -> jack 1 tip (own column between C1.b and R3.b)
   - { from: R3.b, to: [1.45, 30] }                       # input leak -> ground bus
 
   # --- output transformer secondary -> speaker jack -------------------------
-  - { from: T1.sec, to: SPK.tip, via: [[30.6, 2.3], [16, 2.3]] }   # OT secondary -> speaker hot
-  - { from: SPK.sleeve, to: [1.45, 16] }                 # speaker return -> ground bus
+  - { from: T1.sec, to: SPK.tip, via: [[30.6, 2.3], [15.86, 2.3]] }   # OT secondary -> speaker hot
+  - { from: SPK.sleeve, to: [1.45, 16.6], via: [[16.6, 1.95]] }   # speaker return -> ground bus
 
   # --- 6.3 V heaters -- single-ended, one green leg grounded ----------------
   # Read pin by pin off the H-EE sheet at its full published resolution; the

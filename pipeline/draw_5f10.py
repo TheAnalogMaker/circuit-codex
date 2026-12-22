@@ -100,7 +100,9 @@ s.wire(92, tee + 8, 92, 110)
 s.wire(92, 110, 106.38, 110)
 
 # ---- V2A 12AX7 driver ---------------------------------------------------
-t2a = s.triode("V2A", "12AX7", 114, 110)
+# The factory layout numbers this socket: the driver is on pins 1-2-3 and the
+# cathodyne on 6-7-8. So V2A is the valve's unit 2 and V2B its unit 1.
+t2a = s.triode("V2A", "12AX7", 114, 110, unit=2)
 s.wire(106.38, 110, t2a["g"][0], 110)
 s.plate_load("RL2", "100k", t2a["p"], "B+3")
 # unbypassed 1.5k cathode; 56k NFB from the speaker returns here
@@ -123,7 +125,7 @@ dl, dr = s.series_h("C", "C5", ".02u", 128, ptee)
 s.wire(124, ptee, dl, ptee)
 s.wire(dr, ptee, 132.38, ptee)
 s.wire(132.38, ptee, 132.38, 110)
-t2b = s.triode("V2B", "12AX7", 140, 110)
+t2b = s.triode("V2B", "12AX7", 140, 110, unit=1)
 s.wire(132.38, 110, t2b["g"][0], 110)
 s.plate_load("RL3", "56k", t2b["p"], "B+3")
 # cathode stack: K -> 1.5k -> J -> 56k -> gnd; grid leak 1M to J
@@ -226,7 +228,7 @@ s.gnd(124.46, 185.42)
 # F-EF (schematic page 6378x3898; crop tmp/boards2/crops/5f10-schem-bias.png)
 # draws the bias feed from the HT winding's own tap between the top end and the
 # centre tap, through the 6800 INTO the selenium rectifier's "+" end, with the
-# 56K bleeder and the two 25 uF cans on the -27 V side. Until 2026-09-10 this
+# 56K bleeder and the one 25 uF can on the -27 V side. Until 2026-09-10 this
 # row hung the rectifier on a 5Y3GT plate (HT_B) and put the resistor after it.
 s.text("Bias supply — HT tap -> 6.8k -> selenium rectifier -> -27 V (25u)", 138, 160, 1.3)
 s.glabel("HT_TAP", 138, 168, 180)

@@ -7,14 +7,14 @@ top, the reverb + tremolo block below them, the long-tailed-pair phase inverter 
 6V6 output on the right, and the power / bias supply along the bottom. Drawn on A3
 to keep every block clear of its neighbours and of the title block (bottom-right).
 
-Redrawn from circuit facts — never a trace of a factory drawing. Rails: B+1 = +415
-(6V6 plates, OT centre tap), B+2 = +415 the drawing's node [B] (post-choke: screens,
+Redrawn from circuit facts — never a trace of a factory drawing. Rails: B+1 = +420
+at the OT centre tap (+415 at the 6V6 plates), B+2 = +415 the drawing's node [B] (post-choke: screens,
 the reverb driver via T4, the tremolo),
 B+3 = +325, the drawing's node [C] (the PI plates only), B+4 = the drawing's node
 [D], which the chart gives no voltage (every 100k preamp stage: both channel
 inputs, both second stages, the reverb recovery and the mix driver); -35 V is the
-fixed-bias line. Heaters, PT primary/mains, and
-pilot lamp omitted here (annotation layer) — see netlist.cir, meta.yaml, and the
+fixed-bias line. Heaters, the mains
+switching, the standby switch and the jacks are omitted here (annotation layer) — see netlist.cir, meta.yaml, and the
 board layout (layout.yaml).
 
 Two cathode networks are SHARED, and the sheet draws each of them once, under the
@@ -75,7 +75,9 @@ def input_stage(y, j1, j2, r1, r2, rleak, vref, vval, rload, rk, ck, ckval, rail
 
 
 # ============================ TITLE ==================================
-s.note('Heaters, PT primary/mains, pilot lamp omitted here — see the netlist, the sources list and the board drawing. Rails: B+1 +415 · B+2 +415 screens · B+3 +325, node [C] · B+4 node [D], no printed voltage · bias -35 V')
+s.note('Not drawn: the heaters and the rectifier filament winding, the pilot light, the AC switch, the ground switch, the fuse, the AC outlet and the standby switch.')
+s.note('Also not drawn: the input, reverb, pedal and speaker jacks. Labels mark where they connect. The first speaker jack has a shorting contact on the drawing.')
+s.note('Rails: B+1 +420 at the output transformer centre tap, +415 at the 6V6 plates · B+2 +415 screens · B+3 +325, node [C] · B+4 node [D], no printed voltage · bias -35 V')
 s.note('KA / KE are the drawing\'s boxed [A] / [E]: V1B and V2B share the one 820 / 25u drawn at V2B, V3A and V3B the one drawn at V3B')
 
 # ============================ NORMAL CHANNEL (top row) ================
@@ -85,7 +87,7 @@ t1 = input_stage(YN, "NORM 1", "NORM 2", "R1n", "R2n", "RGN1", "V1A", "12AX7",
                  "RLN1", "RKN1", "CKN1", "25u", "B+4", unit=2)
 
 # normal two-knob tone stack + volume, wired as the C-FD sheet draws it — the
-# same ladder the blackface AA964 prints. The plate feeds the network directly:
+# two channels alike. The plate feeds the network directly:
 # nothing blocks DC ahead of it, so the slope resistor's foot sits at plate
 # potential and the three capacitors do all the blocking.
 #   node A: plate -> CTN 250 pF AND RSN 100k;
@@ -461,9 +463,9 @@ s.sym("R", "RLAMP", "100k", 118, op["l1"][1] - 3.81, lx=2.6)
 s.glabel("B+2", 118, op["l1"][1] - 7.62, 90)
 s.wire(op["p2"][0], op["p2"][1], op["p2"][0], op["p2"][1] + 3.5)
 s.gnd(op["p2"][0], op["p2"][1] + 3.5)
-# Intensity 50K-RA, drawn turned over so its wiper faces the photocell: top
-# (lug 3) takes the mix output, wiper to the photocell, bottom (lug 1) to ground
-s.sym("POT", "VRINT", "50k int", 152, 212, rot=180, lx=4.4, ly=-2.0)
+# Intensity 50K-RA, mirrored so its wiper faces the photocell: top (the
+# clockwise end) takes the mix output, wiper to the photocell, bottom to ground
+s.sym("POT", "VRINT", "50k int", 152, 212, mirror="y", lx=4.4, ly=-2.0)
 s.wire(op["p1"][0], op["p1"][1], 143.5, op["p1"][1])
 s.wire(143.5, op["p1"][1], 143.5, 212)
 s.wire(143.5, 212, 146.92, 212)
@@ -618,8 +620,10 @@ s.glabel("GND", 363.43, 118.54, 0)
 
 # ============================ POWER SUPPLY (bottom) ==================
 YPW = 250
-s.note('Power supply — PT 125P33A 330-0-330, GZ34 full-wave, choke 125C3A · standby/mains AC switch omitted')
-pt = s.pt("T1", "125P33A", 40, YPW)
+s.note('Power supply: PT 125P23B 330-0-330 (125P33A on the export model), GZ34 full-wave, choke 125C3A. The standby switch sits between C10 and the output transformer centre tap.')
+pt = s.pt("T1", "125P23B", 40, YPW, tap=True)   # pin 6 = the bias tap (see BIAS SUPPLY)
+s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 2, pt["tap"][1])
+s.glabel("HT_TAP", pt["tap"][0] + 2, pt["tap"][1], 0)
 s.wire(pt["pri1"][0], pt["pri1"][1], pt["pri1"][0] - 4, pt["pri1"][1])
 s.glabel("MAINS", pt["pri1"][0] - 4, pt["pri1"][1], 180)
 s.wire(pt["pri2"][0], pt["pri2"][1], pt["pri2"][0] - 4, pt["pri2"][1])
@@ -679,14 +683,15 @@ s.gnd(164, YPW + 11.81 + 3.81)
 
 # ============================ BIAS SUPPLY ===========================
 YB = YPW - 6
-s.text("Bias supply — off an HT tap → -35 V (25u 50 V, 10k-L divider)", 190, 229, 1.3)
-s.glabel("HT_B", 190, YB, 180)
-s.wire(190, YB, 193.92, YB)
-s.sym("DIODE_SS", "DBIAS", "Si", 199, YB, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
-s.wire(204, YB, 208, YB)
-l, r = s.series_h("R", "RBIAS", "470 1W", 212, YB)
-s.wire(208, YB, l, YB)
-s.wire(r, YB, 224, YB)
+s.text("Bias supply, from its own tap on the HT winding, to -35 V (25u 50 V, + to ground; 10k-L divider)", 190, 229, 1.3)
+# C-FD order: the tap (the layout's RED-WHITE lead, between one HT end and the
+# centre tap), then the 470 1W, then the diode, cathode toward the 470.
+s.glabel("HT_TAP", 190, YB, 180)
+l, r = s.series_h("R", "RBIAS", "470 1W", 197, YB)
+s.wire(190, YB, l, YB)
+s.wire(r, YB, 203.92, YB)
+s.sym("DIODE_SS", "DBIAS", "Si", 209, YB, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
+s.wire(214.08, YB, 224, YB)
 s.junction(218, YB)
 s.sym("C", "CB1", "25u", 218, YB + 3.81)
 s.gnd(218, YB + 7.62)
@@ -712,8 +717,8 @@ s.wire(227, YB, 227, YB - 6)
 s.glabel("BIAS RAW", 227, YB - 6, 90)
 
 # ============================ DEATH CAP =============================
-s.note('Period ground-switch cap (not in modern builds)')
-s.glabel("MAINS", 190, YB + 16, 180)
+s.note('CDEATH hangs from the pole of the ground switch, which joins it to either mains lead ahead of the AC switch and the fuse. Modern builds leave it out.')
+s.glabel("GND SW POLE", 190, YB + 16, 180)
 s.wire(190, YB + 16, 194.19, YB + 16)
 s.sym("C", "CDEATH", ".047u", 198, YB + 16, rot=90, lx=-3.2, ly=-6.2)
 s.wire(201.81, YB + 16, 206, YB + 16)

@@ -7,13 +7,13 @@
  "heaters_established": true,
  "heater_pairs": 0,
  "coverage": {
-  "nets": 74,
+  "nets": 76,
   "proved_dc": 45,
   "proved_heater": 2,
-  "not_proved": 27,
-  "runs": 176,
-  "runs_with_net": 176,
-  "runs_proved": 141
+  "not_proved": 29,
+  "runs": 179,
+  "runs_with_net": 179,
+  "runs_proved": 145
  },
  "nets": {
   "0": {
@@ -24,7 +24,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "0~RFB2.a": {
+  "0~JEXT.tip": {
    "node": "0",
    "drawn_nets_for_node": 2,
    "proof": "dc",
@@ -56,9 +56,17 @@
    "heater": false,
    "omits_heater_wiring": false
   },
+  "BP1~T2.black1": {
+   "node": "BP1",
+   "drawn_nets_for_node": 3,
+   "proof": null,
+   "why": "declared-only",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
   "BP1~T3.blue": {
    "node": "BP1",
-   "drawn_nets_for_node": 2,
+   "drawn_nets_for_node": 3,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -66,7 +74,7 @@
   },
   "BP1~T3.brown": {
    "node": "BP1",
-   "drawn_nets_for_node": 2,
+   "drawn_nets_for_node": 3,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -513,6 +521,14 @@
    "omits_heater_wiring": false
   },
   "~CTV.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~JRI.tip": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,

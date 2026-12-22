@@ -38,7 +38,10 @@ s.sym("R", "R3", "1M", 26, 90.19, lx=-7.4)
 s.gnd(26, 86.38, 90)
 
 # ---- V1A input stage ----------------------------------------------------
-t1a = s.triode("V1A", "12AX7", 62, 100)
+# The factory layout wires the input stage to this socket's pins 1-2-3 and the
+# driver to 6-7-8 (its pin 4-5 strap and grounded pin 9 identify the dots). So
+# V1A is the valve's unit 2 and V1B its unit 1.
+t1a = s.triode("V1A", "12AX7", 62, 100, unit=2)
 s.wire(44, 100, t1a["g"][0], 100)     # grid tee -> V1A grid
 # cathode 1.5k bypassed by 25u
 s.wire(62, 107.62, 62, 110)
@@ -79,7 +82,7 @@ s.sym("C", "C4", "500p", 92, 100, lx=2.8, ly=-1.6)      # lug 1 -> C4 -> Y
 s.junction(92, 103.81)
 
 # ---- V1B driver stage (unbypassed cathode carries the feedback) ---------
-t1b = s.triode("V1B", "12AX7", 110, 100)
+t1b = s.triode("V1B", "12AX7", 110, 100, unit=1)
 s.wire(102, 100, t1b["g"][0], 100)    # Y -> V1B grid (102.38,100)
 # cathode 1.5k, UNbypassed
 s.wire(110, 107.62, 110, 110)

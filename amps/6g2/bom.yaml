@@ -2,9 +2,7 @@
 # layout). Reference designators follow the DC netlist where a part is
 # modeled and are descriptive otherwise. The drawing's notice sets 1/2 W 10%
 # resistors and 400 V capacitors unless a part is marked otherwise, and every
-# value below is the drawing's own — except the two flagged in their own role
-# line, which lean on the sibling 5F10/AA964 cathodyne family pattern where
-# this sheet's own scan is faint (see meta.yaml sources).
+# value below is the drawing's own.
 notes: "Each input jack has its own 68 kΩ stopper into the grid; the 1 MΩ leak hangs at jack 1's tip, jack side of its stopper (jack 2's contact → jack 1's tip, jack 1's contact → ground), as both H-FA pages draw it. The tremolo oscillator's own parts are listed for the record; its DC operating point is excluded from the netlist (see the circuit story). Parts drawn only as annotations — mains cap, fuse, switches, pilot lamp — are listed without designators. The two transformers are numbered T1 (power) and T2 (output) under the archive's convention; the drawing's own labels are TR1 and TR2."
 items:
   # --- Input (V1A) ---
@@ -23,13 +21,13 @@ items:
   # --- V1B second stage ---
   - { ref: RG2, part: "—",                    value: "—",              role: "V1B grid sits directly on the Volume wiper and returns to ground through the Volume pot's own track — no discrete leak resistor; modelled in the DC netlist as a nominal 1 MΩ, since no grid current flows and the pot's own value is not load-bearing" }
   - { ref: RL2, part: "Carbon comp resistor", value: "100 kΩ · ½ W",   role: "V1B plate load" }
-  - { ref: RK2, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W",   role: "V1B cathode bias, unbypassed — the drawing's only 25 µF cathode can is V1A's" }
+  - { ref: RK2, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W",   role: "V1B cathode bias, unbypassed; the feedback resistor lands here" }
   - { ref: RNFB, part: "Carbon comp resistor", value: "56 kΩ · ½ W",  role: "Global negative feedback, speaker line → V1B cathode" }
   - { ref: C6,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "V1B plate → cathodyne grid" }
   # --- V2A cathodyne phase inverter ---
   - { ref: RL3,  part: "Carbon comp resistor", value: "56 kΩ · ½ W",   role: "Cathodyne plate load" }
   - { ref: RGPI, part: "Carbon comp resistor", value: "1 MΩ · ½ W",    role: "Cathodyne grid leak, returned to the tail junction (not ground)" }
-  - { ref: RKA,  part: "Carbon comp resistor", value: "1 kΩ · ½ W",  role: "Cathodyne cathode resistor, into the tail junction. The H-FA layout page prints 1000 (crop 3760,2600,4000,2850; it matches the same page's 1000 Ω dropper, not V1A's 1500); the 72 ppi schematic is too coarse to decide. Until the 2026-10-03 V1 audit (6g2.md) the corpus carried 1.5 kΩ, a value chosen to fit the printed +56.5 V / +55 V chart pair, not read from the drawing" }
+  - { ref: RKA,  part: "Carbon comp resistor", value: "1 kΩ · ½ W",  role: "Cathodyne cathode resistor, into the tail junction; printed 1000 on both H-FA pages" }
   - { ref: RKB,  part: "Carbon comp resistor", value: "56 kΩ · ½ W",   role: "Cathodyne tail-to-ground resistor; printed 56K on both H-FA pages, crisp on the 800 ppi layout (crop 3400,2050,4500,3750)" }
   - { ref: C7,   part: "Coupling capacitor",  value: "0.1 µF · 400 V", role: "Cathodyne plate → V3's coupler node" }
   - { ref: C8,   part: "Coupling capacitor",  value: "0.1 µF · 400 V", role: "Cathodyne cathode pin (+56.5 V) → V4's coupler node; taken off the cathode, not the tail junction, on both pages" }
@@ -38,7 +36,7 @@ items:
   - { ref: RKTO, part: "Carbon comp resistor", value: "3.3 kΩ · ½ W", role: "Oscillator cathode bias" }
   - { ref: CKTO, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Oscillator cathode bypass" }
   - { ref: CTO1, part: "Coupling capacitor",  value: "0.02 µF · 400 V", role: "Phase-shift ladder: plate → the Speed node" }
-  - { ref: VR3, part: "Reverse-audio potentiometer", value: "3 MΩ-RA", role: "Speed — a rheostat from the Speed node, its wiper strapped to the far lug" }
+  - { ref: VR3, part: "Reverse-audio potentiometer", value: "3 MΩ-RA", role: "Speed: a rheostat from the Speed node at its clockwise lug, the wiper strapped to the other end, where R3 connects" }
   - { ref: R3,  part: "Carbon comp resistor", value: "100 kΩ · ½ W",   role: "Speed rheostat's series resistor to ground" }
   - { ref: CTO2, part: "Coupling capacitor",  value: "0.01 µF · 400 V", role: "Phase-shift ladder: Speed node → the pedal node" }
   - { ref: RTO1, part: "Carbon comp resistor", value: "1 MΩ · ½ W",   role: "Phase-shift ladder: pedal node → oscillator cathode" }
@@ -76,6 +74,6 @@ items:
   - { ref: T2,  part: "Output transformer",   value: "125A10B",       role: "Push-pull output, centre-tapped primary" }
   - { ref: —,   part: "Fuse",                 value: "2 A",           role: "AC mains fuse (annotation only)" }
   - { ref: —,   part: "Switch",               value: "SPST",          role: "AC power switch (annotation only)" }
-  - { ref: —,   part: "Switch",               value: "SPST",          role: "Ground (polarity) switch (annotation only)" }
+  - { ref: —,   part: "Switch",               value: "SPDT",          role: "Ground switch: connects the 0.05 µF · 600 V capacitor to either side of the mains; the schematic draws two contacts, the layout three lugs (annotation only)" }
   - { ref: —,   part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Mains-to-chassis cap on the ground switch (annotation only)" }
   - { ref: —,   part: "Pilot lamp",           value: "6.3 V",         role: "Pilot light (annotation only)" }

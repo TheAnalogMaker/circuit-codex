@@ -67,7 +67,7 @@ heaters:
       rectified B+, so neither leg is grounded and it is never on the 6.3 V chain.
     sockets:
       V3: { feed: [2], return: [8] }        # 5Y3GT directly-heated filament
-caption: "Redrawn from the published Fender 5F1 layout drawing (K-EE), page 2 — principal board components and point-to-point wiring, in the order and connections the drawing shows. Each input jack has its own 68 kΩ (R3 for jack 1, R2 for jack 2), the two joined at the V1A grid, as the drawing shows; the jack-normalling contacts (jack 2's onto jack 1's tip, jack 1's to ground) have no board terminal and are not drawn. The 6.3 V heater supply is single-ended: one green transformer lead is grounded and the other feeds the pilot lamp and both heaters, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel, centre tap at pin 9 to ground; 6V6GT fed at pin 7, pin 2 to ground). The 5Y3GT keeps its own 5 V filament winding. The pilot lamp is drawn with the single terminal the sheet gives it, the feed passing through on its way to the heaters; its return is the lamp's own shell to the chassis. The chassis-mounted 1 MΩ grid leak (R1) at the input jacks is routed as the published sheet shows it. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5F1 layout drawing (K-EE), page 2 — principal board components and point-to-point wiring, in the order and connections the drawing shows. Each input jack has its own 68 kΩ (R3 for jack 1, R2 for jack 2), the two joined at the V1A grid, as the drawing shows; the jack-normalling contacts (jack 2's onto jack 1's tip, jack 1's to ground) have no board terminal and are not drawn. The 6.3 V heater supply is single-ended: one green transformer lead is grounded and the other feeds the pilot lamp and both heaters, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel, centre tap at pin 9 to ground; 6V6GT fed at pin 7, pin 2 to ground). The 5Y3GT keeps its own 5 V filament winding. The pilot lamp is drawn with the single terminal the sheet gives it, the feed passing through on its way to the heaters; its return is the lamp's own shell to the chassis. The chassis-mounted 1 MΩ grid leak (R1) at the input jacks is routed as the published sheet shows it. The layout page draws one output-transformer secondary lead, to the speaker jack's tip. The grounded end of that winding and the jack's grounded sleeve follow the schematic page. The Volume control's grounded lug also follows the schematic page; the layout page leaves that lug bare. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Champ-Amp' Model 5F1 layout drawing (K-EE), page 2"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_champ_5f1_schem.pdf"
@@ -90,8 +90,8 @@ parts:
   # 6V6 output stage
   - { ref: R8,  a: [0, 9],  b: [1, 9] }    # 470 Ω 5W cathode (vertical leg)
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C6.a: K2 = +18.0 V (op-points); lead C6.b: 0 = +0.0 V (ground); more-positive lead is C6.a.
-  - { ref: C6,  a: [0, 10], b: [0, 11] , plus: a }   # 25 µF cathode bypass
-  - { ref: R9,  a: [1, 10], b: [1, 11] }   # 220k grid leak
+  - { ref: C6,  a: [0, 10], b: [0, 11] , plus: a, value_nudge: [-6, 0] }   # 25 µF cathode bypass
+  - { ref: R9,  a: [1, 10], b: [1, 11], value_nudge: [-54, 0] }   # 220k grid leak
   - { ref: C3,  a: [0, 13], b: [0, 15] }   # 0.02 µF coupler, V1B → 6V6 grid
   # preamp: two 12AX7 gain stages
   - { ref: R7,  a: [1, 13], b: [1, 14] }   # 100k V1B plate load
@@ -125,7 +125,7 @@ offboard:
 # the bottom eyelet row; cathode, filter, grid-leak, and pot grounds all tie
 # to it.
 bus:
-  - { from: [1.45, -0.4], to: [1.45, 19.4] }
+  - { from: [1.45, -0.4], to: [1.45, 22.01] }
 
 # Wiring — read lead-by-lead from the published 5F1 layout drawing (K-EE,
 # page 2). The power-transformer secondary leads carry the colours marked on
@@ -168,29 +168,34 @@ runs:
   # The output-transformer plate/B+ and the speaker NFB loop run in a deep
   # harness band below the sockets (as under a real chassis); the socket
   # feeds spring up from a lane held clear of the pin ring.
-  - { from: V2.pin8, to: R8.a, via: [[8.6, 1.5]] }      # 6V6 cathode → 470 Ω
-  - { from: R8.b, to: [1.45, 9.4] }                     # 470 Ω → ground bus
+  - { from: V2.pin8, to: R8.a, via: [[8.55, 1.5], [8.52, 1.05]] }   # 6V6 cathode → 470 Ω
+  - { from: R8.b, to: [1.45, 8.77], via: [[8.77, 1.12]] }   # 470 Ω → ground bus
   - { from: C6.a, to: R8.a }                            # cathode bypass across 470 Ω
-  - { from: C6.b, to: [1.45, 10.6] }
+  - { from: C6.b, to: [1.45, 10.6], via: [[10.56, 0.45]] }
   - { from: V2.pin4, to: C7.a, via: [[8.009, 1.55], [2.317, 1.55], [2, 0.5]] }  # screen → B+2 (from left)
-  - { from: V2.pin3, to: T2.blue, via: [[8.4, 2.3], [19.6, 2.3], [19.6, 0.44]] }  # plate → OT primary (blue, from left)
-  - { from: T2.bplus, to: C5.a, via: [[20, 2.44], [-0.4, 2.44], [-0.4, 0.7]] }  # OT primary → B+1
-  - { from: R9.a, to: V2.pin5, via: [[10.2, 1.5]] }     # grid leak → 6V6 grid
+  - { from: V2.pin3, to: T2.blue, via: [[8.4, 2.3], [21.3, 2.3], [21.3, 0.32]] }   # plate → OT primary (blue, from left)
+  - { from: T2.bplus, to: C5.a, via: [[21.48, 0.44], [21.48, 2.44], [-0.4, 2.44], [-0.4, 0.7]] }   # OT primary → B+1
+  # The layout page draws one secondary lead, to the jack's tip. The schematic
+  # page grounds the winding's other end and the jack's sleeve.
+  - { from: T2.sec_h, to: SPK.tip, via: [[21.66, 0.56], [21.66, 2.68], [12.36, 2.68]] }
+  - { from: T2.sec_c, to: [1.45, 21.86], via: [[21.86, 0.68]] }
+  - { from: SPK.sleeve, to: [1.45, 12.64] }
+  - { from: R9.a, to: V2.pin5, via: [[10.16, 1.12], [10.16, 1.5]] }   # grid leak → 6V6 grid
   - { from: R9.b, to: [1.45, 11] }                       # grid leak → ground bus
 
-  # --- V1B driver stage (12AX7, second half) --------------------------------
-  - { from: V1.pin1, to: R7.a, via: [[16.8, 1.679]] }      # V1B plate → 100k load
+  # --- V1B driver stage (12AX7 pins 6-7-8, as the sheet wires them) ---------
+  - { from: V1.pin6, to: R7.a, via: [[17.42, 1.68], [12.9, 1.68], [12.9, 1.15]] }   # V1B plate → 100k load
   - { from: R7.a, to: C3.a }                             # plate node → coupler
-  - { from: R7.b, to: C8.a, via: [[13, 1.613], [5.2, 1.585], [4.9, 0.62]] }  # plate load → B+3 (from lower-left)
-  - { from: C3.b, to: R9.a, via: [[19.4, -0.55], [11, -0.55]] }  # coupler → grid-leak node
-  - { from: V1.pin3, to: R6.a, via: [[15.77, 1.5], [12.9, 1.5]] }  # V1B cathode → 1.5k (from lower-right)
+  - { from: R7.b, to: C8.a, via: [[14.1, 1.15], [14.1, 1.613], [5.2, 1.585], [4.9, 0.62]] }   # plate load → B+3 (from lower-left)
+  - { from: C3.b, to: R9.a, via: [[15, -0.55], [11, -0.55]] }   # coupler → grid-leak node
+  - { from: V1.pin8, to: R6.a, via: [[18.4, 2.1], [18.4, 2.86], [11.83, 2.86], [11.83, 0.6]] }   # V1B cathode → 1.5k (from lower-right)
   - { from: R6.b, to: [1.45, 12] }                       # 1.5k → ground bus
-  - { from: SPK, to: R13.a, via: [[12.5, 2.597], [1, 2.58]] }   # speaker → NFB resistor
-  - { from: R13.b, to: R6.a, via: [[0.6, 2.72], [11.5, 2.72], [11.5, 0.5]] } # NFB resistor → V1B cathode (from lower-left)
-  - { from: VR1.lug2, to: V1.pin2, via: [[10, -0.35], [17.45, -0.3], [17.75, 1.6]] }  # volume wiper → V1B grid
-  - { from: VR1.lug1, to: [1.45, 9.7], via: [[12.356, -0.898]] }                  # volume ground
+  - { from: SPK.tip, to: R13.a, via: [[11.98, 2.05], [11.98, 2.6], [1, 2.58]] }   # speaker → NFB resistor
+  - { from: R13.b, to: R6.a, via: [[0.6, 2.72], [11.62, 2.72], [11.62, 0.15]] }   # NFB resistor → V1B cathode (from lower-left)
+  - { from: VR1.lug2, to: V1.pin7, color: red, via: [[10, -0.35], [19.65, -0.3], [19.65, 1.62], [18.1, 1.7]] }   # volume wiper → V1B grid
+  - { from: VR1.lug1, to: [1.45, 8.33], via: [[10.31, -0.62], [8.33, -0.62]] }   # volume ground (the schematic page grounds this lug; the layout page leaves it bare)
 
-  # --- V1A input stage (12AX7, first half) ----------------------------------
+  # --- V1A input stage (12AX7 pins 1-2-3, as the sheet wires them) ----------
   # K-EE (layout page 1147x988, crop 800,150,300,300) gives each jack its own
   # 68 K, the two joined at the V1A grid; jack 2's contact rests on jack 1's
   # tip and jack 1's on ground (no board terminal, not drawn). Until
@@ -199,13 +204,13 @@ runs:
   - { from: J2, to: R2.a, via: [[18.3, -0.85], [20, -0.85]] }              # In 2 → its own grid stopper
   - { from: R1.a, to: R3.a, via: [[19.306, 0.55]] }            # 1 MΩ grid leak → input node
   - { from: R1.b, to: [1.45, 19.3] }                         # grid leak → ground bus
-  - { from: R3.b, to: V1.pin7, via: [[19, 1.55]] }       # grid stopper → V1A grid
-  - { from: R2.b, to: V1.pin7, via: [[21, 2.0], [18.4, 2.0]] }   # input-2 stopper → V1A grid
-  - { from: V1.pin6, to: R5.a, via: [[16.6, 1.55]] }     # V1A plate → 100k load
+  - { from: R3.b, to: V1.pin2, via: [[19, 1.52], [15.85, 1.52], [15.85, 2.07]] }   # grid stopper → V1A grid
+  - { from: R2.b, to: R3.b, via: [[21, 1.2], [19.2, 1.2]] }   # the two stoppers meet at the V1A grid
+  - { from: V1.pin1, to: R5.a, via: [[14.7, 2.2], [14.7, 1.3]] }   # V1A plate → 100k load
   - { from: R5.b, to: C8.a, via: [[15.03, 1.62], [15.2, 2.51], [4, 2.55], [3.33, 0.45]] }  # plate load → B+3 (deep lane, from left)
-  - { from: V1.pin6, to: C1.a, via: [[17.5, 1.2]] }      # V1A plate → volume coupler
+  - { from: R5.a, to: C1.a, via: [[15.2, 0.25], [16.7, 0.25]] }   # plate node → volume coupler, one connection as on the sheet
   - { from: C1.b, to: VR1.lug3, via: [[14.67, -0.12]] }      # coupler → volume input
-  - { from: V1.pin8, to: R4.a, via: [[18.4, 1.567]] }     # V1A cathode → 1.5k (clear of pin 7)
+  - { from: V1.pin3, to: R4.a, via: [[16.05, 1.9], [16.05, 1.6], [17.5, 1.6], [17.5, 1]] }   # V1A cathode → 1.5k
   - { from: R4.b, to: [1.45, 16] }                        # 1.5k → ground bus
 
   # --- 6.3 V heaters — single-ended, one green leg grounded ------------------
@@ -228,9 +233,9 @@ runs:
   #
   # One reading is stated as read: the pin-9 ground lead comes in across the top
   # of the socket, and at the resolution of the published copy its left end is
-  # not separable from the pin-8 landing beside it. Pin 8 is the V1A cathode the
+  # not separable from the pin-8 landing beside it. Pin 8 is the V1B cathode the
   # same sheet letters +1.5 V, which a grounded pin cannot be, so the lead is
-  # read as landing on pin 9 alone and pin 8 keeps its cathode lead to R4.
+  # read as landing on pin 9 alone and pin 8 keeps its cathode lead to R6.
   - { from: PT.green1, to: [1.45, 2.1], style: heater, via: [[0.92, 1.3]] }    # grounded 6.3 V leg
   - { from: PT.green2, to: PL1.a, style: heater, via: [[-0.55, 1.04]] }        # 6.3 V feed → pilot lamp
   - { from: PL1.a, to: V2.pin7, style: heater, via: [[-0.85, 2.5], [8.422, 2.5]] }   # feed → 6V6 heater
@@ -251,7 +256,7 @@ net_map:
   anchors:
     T2.blue:  BP1    # OT primary, plate lead — netlist omits OT primary DCR (plate node = B+1)
     T2.bplus: BP1    # OT primary, B+ lead
-    SPK: "0"         # speaker jack — the netlist folds the OT-secondary DCR (~0 Ω) into ground,
+    SPK.tip: "0"     # speaker jack — the netlist folds the OT-secondary DCR (~0 Ω) into ground,
                      #   so the negative-feedback return (R13) reads as ground at DC
   # DC-transparent series parts the netlist omits (no DC grid current -> zero
   # drop): their two leads are shorted so the netlist node runs through them.

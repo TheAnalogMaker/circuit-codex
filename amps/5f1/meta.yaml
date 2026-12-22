@@ -16,7 +16,7 @@ lineage:
   derived_from: ["5e1"]   # 5E1 is the direct ancestor (mid-1950s tweed Champ)
   influenced: ["aa764"]   # the blackface Champ is this circuit restyled and re-rail'd
 conventions:
-  designators: sequential   # parts numbered straight through (R1…R13), as the source sheet does
+  designators: sequential   # numbering is this site's own; the source sheet prints no designators
 sources:
   - desc: "Rob Robinette, \"How Amps Work\" (a walkthrough based on the 5F1). Supplies the role of each component, the 325-0-325 V power transformer and the structure of the B+ nodes. Its filter and dropper figures (16 µF capacitors, two 10 kΩ droppers) differ from the drawing, which gives 16/8/8 µF and 10 kΩ + 22 kΩ; this page uses the drawing's values."
     url: "https://robrobinette.com/How_Amps_Work.htm"

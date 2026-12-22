@@ -64,7 +64,9 @@ s.junction(56.13, 137)
 s.shunt_rc("RK1", "820", "C3", "250u", 56.13, 140)
 
 # ---- V2A + DC-coupled cathode follower ---------------------------------
-t2a = s.triode("V2A", "12AX7", 101.6, 109)
+# The I-EG layout puts the gain stage on pins 1/2/3 and the follower on 6/7/8
+# (6402x3641, crop 4600,2300,5500,3150): V2A is datasheet unit 2, V2B unit 1.
+t2a = s.triode("V2A", "12AX7", 101.6, 109, unit=2)
 s.wire(91.44, 109, t2a["g"][0], 109)
 s.wire(101.6, 116.62, 101.6, 119)
 s.sym("R", "RK2", "820", 101.6, 122.81)
@@ -74,7 +76,7 @@ s.plate_load("RL3", "100k", t2a["p"], "B+4")
 tee = 109 - 7.62 - 3.48
 s.wire(101.6, tee, 108.9, tee)
 s.junction(101.6, tee)
-tcf = s.triode("V2B", "12AX7 CF", 116.84, 109)
+tcf = s.triode("V2B", "12AX7 CF", 116.84, 109, unit=1)
 s.wire(108.9, tee, 108.9, 109)
 s.wire(108.9, 109, tcf["g"][0], 109)
 s.wire(116.84, 101.38, 116.84, 98.5)
@@ -94,8 +96,8 @@ s.gnd(116.84, 127.12)
 #   the ladder, and the stack's output is the TREBLE WIPER ALONE.
 # Unlike the 5F6, the middle pot's foot runs straight to ground — the presence
 # control moved to the phase-inverter tail. The factory 5F6-A layout sheet
-# wires the pots the same way (bass wiper strapped into the treble-lug node,
-# middle wiper fed from the second 0.02 uF, treble wiper out).
+# puts the pots on the same nodes (treble lead on the bass wiper, the bass
+# pot's far lug bare; the strap here is the same rheostat, middle wiper fed from the second 0.02 uF, treble wiper out).
 s.wire(116.84, 119.5, 124.46, 119.5)
 s.junction(124.46, 119.5)
 s.wire(124.46, 119.5, 124.46, 94)      # node A up to the 250 pF branch
@@ -169,7 +171,12 @@ s.sym("R", "RGB", "1M", 168.91, 118.19, lx=-9.4)
 s.sym("C", "C7", ".1u", 168.91, 129.81, lx=-5.9)
 s.wire(168.91, 133.62, 168.91, 140)
 s.wire(168.91, 140, 187.96, 140)
-s.note('47 pF balance cap V3A grid-plate omitted (AC only)')
+# 47 pF across the two plates
+s.junction(190, 80.9)
+s.wire(190, 80.9, 190, 93)
+s.sym("C", "C17", "47p", 190, 96.81)
+s.wire(190, 100.62, 190, 114.9)
+s.junction(190, 114.9)
 
 # ---- negative feedback + presence, at the phase-inverter tail's foot ----
 # This is the 5F6-A's headline change from the 5F6: the presence pot and the
@@ -224,7 +231,7 @@ for y, pref, cref, glref, sref in [(84, "V4", "C8", "RGL1", "RS1"), (136, "V5", 
     s.gnd(215.9, p["k"][1] + 0)
 
 # ---- output transformer -------------------------------------------------
-s.sym("OT_PP", "T3", "2R sec", 243.84, 110)
+s.sym("OT_PP", "T3", "45249", 243.84, 110)
 s.wire(215.9, 84 - 0.635 - 7.62, 215.9, 73.5)
 s.wire(215.9, 73.5, 234.95, 73.5)
 s.wire(234.95, 73.5, 234.95, 104.92)

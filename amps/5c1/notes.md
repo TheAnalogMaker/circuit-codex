@@ -22,8 +22,8 @@ the screen a 2 MΩ dropper bypassed by 0.05 µF) → 0.02 µF coupling → 1 MΩ
 volume pot → **V2** 6V6GT (cathode-biased, 500 Ω with 25 µF bypass, grid
 returned to ground through the volume pot) → single-ended output transformer
 (≈5 kΩ : 8 Ω, typical for a single-ended 6V6; the drawing doesn't mark it)
-→ speaker. No negative feedback loop on this circuit (the 5E1 does not add
-one either; NFB into the Champ line waits for the 5F1).
+→ speaker. This circuit has no negative feedback loop. The 5E1 that follows
+adds one: 22 kΩ from the speaker jack to the second triode's cathode.
 
 Power: a center-tapped HT winding feeds the 5Y3GT full-wave rectifier into a
 reservoir at **+340 V**. There is no choke here (the 5E1 that follows adds
@@ -50,7 +50,10 @@ this stage the cheapest way available: **grid-leak (contact) bias**. The
 cathode ties straight to ground, and a single 5 MΩ resistor returns the grid
 to ground too — with no cathode resistor anywhere in the stage. A real 6SJ7
 run this way self-biases to a small negative grid voltage from grid contact
-potential and rectified grid current, not from a cathode voltage drop. It is
+potential and rectified grid current, not from a cathode voltage drop. The
+factory schematic also shows the suppressor grid strapped to the cathode. The
+pentode symbol on this page's schematic has no suppressor, so that strap appears
+only on the board drawing. Contact bias is
 a real, period-correct circuit — the printed chart puts its grid at −0.5 V
 with the cathode at ground — and it
 disappears from the Champ line entirely once the 5E1's 12AX7 arrives with

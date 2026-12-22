@@ -205,9 +205,10 @@ runs:
   - { from: V5.pin8, to: [1.45, 39], via: [[38.9, 1.62]] } # V5 cathode -> ground
   - { from: V4.pin3, to: T1.pa, via: [[29.4, 2], [28.9, 2.88], [79.4, 2.88], [79.4, 0.867]] }  # V4 plate -> OT
   - { from: V5.pin3, to: T1.pb, via: [[36.4, 2], [35.9, 3], [79.6, 3], [79.761, 0.41]] }    # V5 plate -> OT
-  - { from: T1.sa, to: SPK, via: [[80.5, 0.6], [80.5, 3.36], [41.4, 3.36], [41.4, 2.15]] } # OT secondary -> speaker
-  - { from: T1.sb, to: SPK, via: [[80.7, 0.7], [80.7, 3.48], [40.6, 3.48]] } # OT secondary -> speaker
-  - { from: SPK, to: RNFB.a, via: [[41.2, 2.32], [42.8, 2.72]] }            # speaker node -> NFB
+  - { from: T1.sa, to: SPK.tip, via: [[80.5, 0.6], [80.5, 3.36], [41.4, 3.36], [41.4, 2.15]] } # OT secondary -> speaker
+  - { from: T1.sb, to: SPK.sleeve, via: [[80.7, 0.7], [80.7, 3.48], [40.6, 3.48]] } # OT secondary -> speaker
+  - { from: SPK.sleeve, to: [1.45, 41.4] }   # speaker return -> ground bus
+  - { from: SPK.tip, to: RNFB.a, via: [[41.2, 2.32], [42.8, 2.72]] }            # speaker node -> NFB
   - { from: RNFB.b, to: RT2.b, via: [[43.4, 2.7], [43.4, 3.24], [53.2, 3.24]] } # NFB -> tail foot
 
   # --- long-tailed-pair phase inverter (V3) ----------------------------------
@@ -315,7 +316,7 @@ net_map:
     T1.pa: BP1       # V4 EL34 plate -> OT primary
     T1.pb: BP1       # V5 EL34 plate -> OT primary
     T1.ct: BP1       # OT primary centre tap -> B+1
-    SPK: "0"         # speaker jack — OT-secondary DCR folded into ground (NFB return reads as ground at DC)
+    SPK.tip: "0"         # speaker jack — OT-secondary DCR folded into ground (NFB return reads as ground at DC)
   # Netlist elements realised off the board or by a control — reported in
   # coverage, never a failure (their nodes still have to check out).
   not_on_board:

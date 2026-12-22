@@ -93,7 +93,7 @@ board:
   rows: 2
   cols: 101
   title: "AA864 · eyelet board layout"
-caption: "Redrawn from the published Fender AA864 Bassman-Amp layout drawing — the principal board components, in the order the drawing shows them, with the point-to-point wiring drawn to the circuit sheet and machine-verified equivalent to the simulated netlist. The five filter cans, the whole negative-bias supply, the mains switches and fuse, the two 470 Ω · 1 W screen stoppers and the six rectifier diodes are chassis-mounted at their own terminals and are drawn as off-board parts; the 68 kΩ input stoppers and the two 1 MΩ grid leaks mount at the input jacks; the tone, volume, Deep and Bright networks reach their pots. The 6.3 V heater winding is centre-tapped and it is the tap that is grounded, not either leg: the sheet takes the green-yellow lead to ground with the red-yellow HT centre tap and runs the two greens to the pilot lamp, one to each terminal, from which it arrows the supply \"to all heaters\" rather than routing it. The only heater conductor the sheet draws at a socket is the strap tying pins 4 and 5 on the 12AT7 and on each 7025, for 6.3 V; the two legs are drawn here as two green conductors from the lamp, to the 6L6GCs' pins 7 and 2 and to the novals' strapped 4+5 and centre-tap pin 9, landings that follow the valves' basing, in an order (the two 6L6GCs → the 12AT7 → the three 7025s) that is this archive's convention. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender AA864 Bassman-Amp layout drawing — the principal board components, in the order the drawing shows them, with the point-to-point wiring drawn to the circuit sheet and machine-verified equivalent to the simulated netlist. The five filter cans, the whole negative-bias supply, the mains switches and fuse, the two 470 Ω · 1 W screen stoppers and the six rectifier diodes are chassis-mounted at their own terminals and are drawn as off-board parts; the 68 kΩ input stoppers and the two 1 MΩ grid leaks mount at the input jacks; the tone, volume, Deep and Bright networks reach their pots and switches, and each Bass control's third lug is left free, as the sheet leaves it. The jacks' switching contacts have no terminal here and are not drawn. Two placements are this drawing's own: the sheet mounts the two 1.5 kΩ grid stoppers on the 6L6GC sockets, and it does not show the two supply droppers or the two 220 kΩ · 1 W balancing resistors at all, but all six are drawn here on the board. The 6.3 V heater winding is centre-tapped and it is the tap that is grounded, not either leg: the sheet takes the green-yellow lead to ground with the red-yellow HT centre tap and runs the two greens to the pilot lamp, one to each terminal, from which it arrows the supply \"to all heaters\" rather than routing it. The only heater conductor the sheet draws at a socket is the strap tying pins 4 and 5 on the 12AT7 and on each 7025, for 6.3 V; the two legs are drawn here as two green conductors from the lamp, to the 6L6GCs' pins 7 and 2 and to the novals' strapped 4+5 and centre-tap pin 9, landings that follow the valves' basing, in an order (the two 6L6GCs → the 12AT7 → the three 7025s) that is this archive's convention. Not a trace or a dimensioned reproduction."
 source:
   # The drawing's identity, not the reading of it: this string prints across the
   # bottom of both published figures, where AGENTS.md's editorial voice applies.
@@ -109,10 +109,10 @@ parts:
   - { ref: RD1,  a: [0, 5], b: [0, 7] }    # 1k-1W   +420 screen rail → +410 (BSC→BPI)
   - { ref: RD2,  a: [0, 7], b: [0, 9] }    # 4.7k-1W +410 → the preamp rail (BPI→BPR)
   # --- output stage: inverter couplers, grid leaks onto the −44 V line, stoppers
-  - { ref: C1,   a: [0, 12], b: [0, 14] }  # 0.1 µF PI hot plate → V5 grid (PPA→GG1)
+  - { ref: C1,   a: [0, 12], b: [0, 14] }  # 0.1 µF PI pin-6 plate (100k side) → V5 grid (PPB→GG1)
   - { ref: RGL1, a: [0, 14], b: [1, 14] }  # 220k-5% V5 grid leak (GG1→ −44 V)
   - { ref: RGS1, a: [0, 14], b: [0, 16] }  # 1.5k V5 grid stopper (GG1→G61)
-  - { ref: C2,   a: [0, 18], b: [0, 20] }  # 0.1 µF PI cold plate → V6 grid (PPB→GG2)
+  - { ref: C2,   a: [0, 18], b: [0, 20] }  # 0.1 µF PI pin-1 plate (82k side) → V6 grid (PPA→GG2)
   - { ref: RGL2, a: [0, 20], b: [1, 20] }  # 220k-5% V6 grid leak (GG2→ −44 V)
   - { ref: RGS2, a: [0, 20], b: [0, 22] }  # 1.5k V6 grid stopper (GG2→G62)
   # --- phase inverter: plate loads, mix pair, tail, feedback ---
@@ -208,8 +208,8 @@ offboard:
   - { id: VRBN, ref: VRBN, kind: pot,  edge: top, at: 50.0, label: "Bass (Normal)" }
   - { id: VRTN, ref: VRTN, kind: pot,  edge: top, at: 53.5, label: "Treble (Normal)" }
   - { id: VRVN, ref: VRVN, kind: pot,  edge: top, at: 57.0, label: "Volume (Normal)" }
-  - { id: SWBRT, ref: SWBRT, kind: switch, edge: top, at: 60.0, label: "Bright" }
-  - { id: CBRN, ref: CBRN, kind: part, edge: top, at: 62.5, label: "Bright cap" }
+  - { id: CBRN, ref: CBRN, kind: part, edge: top, at: 60.0, label: "Bright cap" }
+  - { id: SWBRT, ref: SWBRT, kind: part, edge: top, at: 62.5, label: "Bright" }
   - { id: JN2,  kind: jack, edge: top, at: 65.0, label: "Normal 2" }
   - { id: JN1,  kind: jack, edge: top, at: 67.5, label: "Normal 1" }
   - { id: R1n,  ref: R1n, kind: part, edge: top, at: 70.0, label: "Norm stopper 1" }
@@ -222,7 +222,7 @@ offboard:
   - { id: VRVB, ref: VRVB, kind: pot,  edge: top, at: 84.0, label: "Volume (Bass)" }
   - { id: VRTB, ref: VRTB, kind: pot,  edge: top, at: 91.0, label: "Treble (Bass)" }
   - { id: VRBB, ref: VRBB, kind: pot,  edge: top, at: 94.5, label: "Bass (Bass)" }
-  - { id: SWDEEP, ref: SWDEEP, kind: switch, edge: top, at: 98.0, label: "Deep" }
+  - { id: SWDEEP, ref: SWDEEP, kind: part, edge: top, at: 98.0, label: "Deep" }
   - { id: JB2,  kind: jack, edge: bottom, at: 92.0, label: "Bass 2" }
   - { id: JB1,  kind: jack, edge: bottom, at: 95.5, label: "Bass 1" }
   - { id: R1b,  ref: R1b, kind: part, edge: bottom, at: 98.5, label: "Bass stopper 1" }
@@ -282,7 +282,7 @@ runs:
   - { from: TR3.brown, to: V5.pin3, via: [[16.55, 0.85], [17.35, 1.4], [17.894, 1.84]] }
   - { from: TR3.blue, to: V6.pin3, via: [[17.45, 0.35], [25.9, 0.35], [26.394, 1.84]] }
   - { from: TR3.green, to: SPK.tip, via: [[17.99, 0.4], [21.9, 0.95], [21.9, 5.85], [30.2, 5.85], [31.15, 2.6]] }
-  - { from: TR3.black, to: SPK.sleeve, via: [[18.6, -0.7], [22.9, -0.7], [22.9, 6.3], [32.7, 6.3]] }
+  - { from: TR3.black, to: JEXT.sleeve, via: [[18.6, -0.7], [22.9, -0.7], [22.9, 6.3], [36.2, 6.3]] }
   - { from: SPK.sleeve, to: [1.45, 32.8] }
   - { from: SPK.tip, to: JEXT.tip, via: [[31.9, 3.75], [35.15, 3.75]] }
   - { from: JEXT.sleeve, to: [1.45, 37.6], via: [[36.3, 2.85], [37.6, 2.85]] }
@@ -297,9 +297,12 @@ runs:
   - { from: RGL2.b, to: VRBIAS.lug2, via: [[19.24, 1.45], [23.4, 6.15], [36.6, 6.15], [36.6, -0.2], [35.5, -0.62]] }
   # === phase inverter ======================================================
   - { from: RLPA.b, to: V4.pin1, via: [[25.6, 0.5], [24.9, 3.5], [37.2, 3.5], [39.25, 2.36]] }
-  - { from: RLPA.b, to: C1.a, via: [[27.6, -2.35], [12.4, -2.35], [12, -0.6]] }
+  # The layout runs pin 6 and the 100K to the left-hand .1 and the BROWN 6L6GC,
+  # pin 1 and the 82K to the right-hand .1 and the BLUE one (2115x1548, crops
+  # 400,640,1000,1180 and 860,760,1260,1180).
+  - { from: RLPA.b, to: C2.a, via: [[27.4, -1.75], [17.4, -1.75], [18, -0.5]] }
   - { from: RLPB.b, to: V4.pin6, via: [[27.6, 1.3], [43.4, 1.2], [40.75, 1.716]] }
-  - { from: RLPB.b, to: C2.a, via: [[28.9, 1.15], [30.4, -1.75], [17.4, -1.75], [18, -0.5]] }
+  - { from: RLPB.b, to: C1.a, via: [[28.9, 1.15], [30.4, -2.35], [12.4, -2.35], [12, -0.6]] }
   - { from: CPI.b, to: V4.pin2, via: [[30, 2.9], [38.783, 2.16]] }
   - { from: RGPA.b, to: RTAIL.b, via: [[32.4, 0.55], [34, 0.35]] }
   - { from: RGPA.b, to: RGPB.b, via: [[33.536, -2.462], [36.207, -2.6]] }
@@ -339,21 +342,21 @@ runs:
   - { from: RKN1.a, to: V2.pin3, via: [[48.4, 1.35], [51.783, 1.916]] }
   - { from: RLN1.a, to: V2.pin1, via: [[50.439, 2.9], [51.4, 2.9], [52.25, 2.36]] }
   - { from: RLN1.a, to: CTN.a, via: [[48.25, 0.35], [49.6, 1.3]] }
-  - { from: CTN.b, to: VRTN.lug1, via: [[51, -0.5], [52.75, -0.5], [52.75, -0.62]] }
+  - { from: CTN.b, to: VRTN.lug3, via: [[51, -0.49], [53, -0.49]] }
   - { from: RLN1.a, to: RSN.a, via: [[50.5, 0.35], [52, 1.05]] }
   - { from: RSN.b, to: CBN.a, via: [[53.379, 1.85], [53.422, 1.85]] }
   - { from: RSN.b, to: CBN2.a, via: [[53.5, 0.75], [56.1, 1.55], [56, 1.1]] }
-  - { from: CBN.b, to: VRTN.lug3, via: [[55.35, 0.75], [54.6, -0.2], [54.25, -0.62]] }
-  - { from: CBN.b, to: VRBN.lug2, via: [[55.4, -0.8], [50.112, -0.826]] }
-  - { from: CBN2.b, to: VRBN.lug3, via: [[57.2, -0.15], [51.4, -0.75], [50.036, -0.807]] }
-  - { from: CBN2.b, to: RSLN.a, via: [[57.35, 1.45], [58, 1.45]] }
+  - { from: CBN.b, to: VRBN.lug2, via: [[55.3, -0.38], [49.7, -0.38], [49.7, -0.55]] }
+  - { from: VRBN.lug2, to: VRTN.lug1, via: [[50.45, -0.6], [53.5, -0.6]] }
+  - { from: CBN2.b, to: VRBN.lug1, via: [[57, 0.52], [49.3, 0.52], [49.3, -0.12], [50.5, -0.3]] }
+  - { from: CBN2.b, to: RSLN.a, via: [[57.2, 1.28], [57.8, 1.28]] }
   - { from: RSLN.b, to: [1.45, 59] }
-  - { from: VRBN.lug1, to: VRBN.lug2 }
-  - { from: VRTN.lug2, to: VRVN.lug1, via: [[53.72, -0.93], [55.43, -0.997], [57.092, -0.757]] }
-  - { from: VRVN.lug3, to: [1.45, 58.6], via: [[56.39, -0.45], [58.6, 1.9], [57.747, 1.636]] }
-  - { from: VRVN.lug2, to: V2.pin7, via: [[56.797, -0.173], [59.935, 1.35], [55.9, 2.95], [54.217, 1.916]] }
-  - { from: VRVN.lug1, to: CBRN.a, via: [[56.05, -1.5], [61.9, -1.3]] }
-  - { from: CBRN.b, to: SWBRT, via: [[63.1, -1.15], [60.6, -1.15]] }
+  - { from: VRTN.lug2, to: VRVN.lug3, via: [[53.8, -0.52], [56.4, -0.52]] }
+  - { from: VRVN.lug1, to: [1.45, 57.55], via: [[57.55, -0.4]] }
+  - { from: VRVN.lug2, to: V2.pin7, via: [[57, -0.3], [55.65, 0.2], [55.65, 1.7]] }
+  - { from: VRVN.lug3, to: CBRN.a, via: [[56.9, -0.61], [58.6, -0.61]] }
+  - { from: CBRN.b, to: SWBRT.a }
+  - { from: SWBRT.b, to: VRVN.lug2, via: [[63.4, -0.42], [57.3, -0.42]] }
   - { from: RLN2.b, to: V2.pin6, via: [[55.989, 1.143], [54.9, 2.55], [53.75, 1.716]] }
   - { from: RKN2.a, to: CKN2.a, via: [[60, -0.35], [62, -0.35]] }
   - { from: RKN2.b, to: [1.45, 60] }
@@ -398,19 +401,19 @@ runs:
   - { from: RKB1.a, to: V1.pin3, via: [[87.6, 0.65], [83.4, 1.15], [84.783, 1.916]] }
   - { from: RLB1.b, to: CTB.a, via: [[85.9, 1.75], [91, 1.75]] }
   - { from: CTB.b, to: RTB.a, via: [[92.4, 1.35], [93, 1.35]] }
-  - { from: RTB.b, to: VRTB.lug1, via: [[94.367, -0.363], [90.25, -0.5], [90.25, -0.555]] }
+  - { from: RTB.b, to: VRTB.lug3, via: [[94, -0.38], [91, -0.38]] }
   - { from: RLB1.b, to: RSB1.a, via: [[85.216, 0.15], [94.3, 0.15], [96, 1.05]] }
   - { from: RSB1.b, to: CBB1.a, via: [[97.15, 0.55], [96.4, -0.25], [96, -0.25]] }
   - { from: RSB1.b, to: CBB2.a, via: [[97.2, 1.55], [98, 1.55]] }
   - { from: RSB1.b, to: CBB3.a, via: [[97.7, 0.9], [98.4, 0.4]] }
-  - { from: CBB1.b, to: VRTB.lug3, via: [[97.35, -0.8], [91.75, -0.25], [91.75, -0.62]] }
-  - { from: CBB1.b, to: VRBB.lug2, via: [[96.4, -0.55], [94.5, -0.55]] }
-  - { from: CBB2.b, to: VRBB.lug3, via: [[100.45, 1.35], [101.9, -3.55], [95.9, -3.55], [93.478, -0.592]] }
+  - { from: CBB1.b, to: VRBB.lug2, via: [[96.6, -0.5], [94.7, -0.5]] }
+  - { from: VRBB.lug2, to: VRTB.lug1, via: [[94.2, -0.59], [91.6, -0.59]] }
+  - { from: VRBB.lug1, to: [1.45, 95.3], via: [[95.3, -0.3]] }
   - { from: CBB2.b, to: [1.45, 99.9] }
-  - { from: CBB3.b, to: SWDEEP, via: [[99.4, -0.75], [98.9, -0.85]] }
-  - { from: VRBB.lug1, to: VRBB.lug2 }
-  - { from: VRTB.lug2, to: VRVB.lug1, via: [[91, -2.35], [83.25, -2.35], [83.25, -1.47], [84.937, -1.162]] }
-  - { from: VRVB.lug3, to: [1.45, 83.4], via: [[83.999, -0.45], [83.4, 1.35]] }
+  - { from: CBB3.b, to: SWDEEP.b, via: [[99.3, -0.4]] }
+  - { from: SWDEEP.a, to: [1.45, 97.5], via: [[97.5, -0.4]] }
+  - { from: VRTB.lug2, to: VRVB.lug3, via: [[90.7, -0.56], [84, -0.56]] }
+  - { from: VRVB.lug1, to: [1.45, 85.5], via: [[85.75, -0.3], [85.75, 1.1]] }
   - { from: VRVB.lug2, to: V1.pin7, via: [[84.147, 0.125], [91.908, 0.412], [90.362, 2.063], [87.408, 1.952]] }
   # === Bass input jacks ==================================================
   - { from: JB1.tip, to: R1b.a, via: [[95.5, 2.9], [97.8, 2.9]] }

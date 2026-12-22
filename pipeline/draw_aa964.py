@@ -83,8 +83,8 @@ s.wire(cr, TEE + 6, 96, TEE + 6)
 s.wire(96, TEE - 0.38, 96, TEE + 6)                       # treble bottom lug -> bass node
 s.sym("POT", "VRB", "250k bass", 96, TEE + 6 + 3.81)      # pins TEE+6 / TEE+13.62
 # bass pot wired as a rheostat: wiper strapped to its hot lug (the drawing's
-# arrow-through-body variable resistor); the stack's output is the treble
-# wiper alone
+# arrow-through-body variable resistor); the layout leaves that lug bare, which
+# is the same circuit. The stack's output is the treble wiper alone
 s.wire(101.08, TEE + 9.81, 108, TEE + 9.81)
 s.wire(108, TEE + 9.81, 108, TEE + 6)
 s.wire(108, TEE + 6, 96, TEE + 6)
@@ -224,9 +224,11 @@ s.wire(cr, PTEE, 90, PTEE)                                 # N2
 s.wire(90, PTEE, 94.19, PTEE)
 s.sym("POT", "VRSPD", "3M speed", 98, PTEE, rot=90, lx=-3.2, ly=6.4)
 s.wire(101.81, PTEE, 106, PTEE)
-s.wire(98, PTEE - 5.08, 94.19, PTEE - 5.08)               # rheostat: wiper to lug 1
-s.wire(94.19, PTEE - 5.08, 94.19, PTEE)
-s.junction(94.19, PTEE)
+# rheostat: the wiper is strapped to the end the 100k leaves, as the layout
+# draws it (left lug = counter-clockwise end; the network node is on the other)
+s.wire(98, PTEE - 5.08, 103.5, PTEE - 5.08)
+s.wire(103.5, PTEE - 5.08, 103.5, PTEE)
+s.junction(103.5, PTEE)
 sl, sr = s.series_h("R", "RSPD", "100k", 112, PTEE)
 s.wire(106, PTEE, sl, PTEE)
 s.wire(sr, PTEE, 120, PTEE)
@@ -324,7 +326,7 @@ for rref, rval, xr, nxt, cref, xlab in [("RD1", "1k 1W", 109, 124, "CB", "B+2"),
 
 # ============================ BIAS SUPPLY =============================
 YB = 168
-s.text("Bias supply — off the HT winding → -34 V", 200, 158, 1.3)
+s.text("Bias supply — off the HT winding → -34 V (25 µF: + to ground)", 200, 158, 1.3)
 s.glabel("HT_B", 200, YB, 180)
 s.wire(200, YB, 206.19, YB)
 l, r = s.series_h("R", "RBF", "100k 5%", 210, YB)
@@ -340,26 +342,36 @@ s.gnd(241, YB + 7.62)
 s.glabel("BIAS", 246, YB, 0)
 
 # ============================ MAINS · FUSE · SWITCHES =================
-s.text("Mains, fuse and switches — the period ground-switch cap is not fitted in modern builds",
+# Both L-FD pages put the AC switch in one mains lead and the 1A fuse in the
+# other. The ground switch is a pole and two contacts, one contact on each lead
+# ahead of the switch and the fuse; its pole carries the .047-600 to ground.
+# SW2 is drawn resting on the upper contact, as the schematic page draws it.
+s.text("Mains: the AC switch is in one lead and the fuse in the other", 200, 192, 1.3)
+s.text("The ground switch joins its capacitor to either lead (not fitted in modern builds)",
        200, 196, 1.3)
-s.glabel("AC 117 V", 200, 206, 180)
-s.wire(200, 206, 204.92, 206)
-s.sym("FUSE", "FUSE", "1A SB", 210, 206, lx=-3.2, ly=-6.0)
-s.wire(215.08, 206, 220.92, 206)
-s.sym("SWITCH", "SW1", "AC sw", 226, 206, lx=-3.2, ly=-6.0)
-s.wire(231.08, 206, 240, 206)
-s.glabel("MAINS", 240, 206, 0)
-s.glabel("AC N", 200, 214, 180)
-s.wire(200, 214, 240, 214)
-s.glabel("MAINS N", 240, 214, 0)
-s.junction(210, 214)
-s.wire(210, 214, 210, 224)
-s.wire(210, 224, 216.92, 224)
-s.sym("SWITCH", "SW2", "gnd sw", 222, 224, lx=-3.2, ly=-6.0)
-s.wire(227.08, 224, 234.19, 224)
-s.sym("C", "CDEATH", ".047u 600V", 238, 224, rot=90, lx=-3.2, ly=-6.2)
-s.wire(241.81, 224, 246, 224)
-s.gnd(246, 224)
+YA, YF, YG = 206, 230, 218                     # switch lead, fuse lead, ground switch
+XG = 220.08                                    # the two contacts' column
+s.glabel("AC 117 V", 200, YA, 180)
+s.wire(200, YA, XG, YA)
+s.junction(XG, YA)
+s.sym("SWITCH", "SW1", "AC sw", 232, YA, lx=-3.2, ly=-6.0)
+s.wire(XG, YA, 226.92, YA)
+s.wire(237.08, YA, 244, YA)
+s.glabel("MAINS", 244, YA, 0)
+s.glabel("AC N", 200, YF, 180)
+s.wire(200, YF, XG, YF)
+s.junction(XG, YF)
+s.sym("FUSE", "FUSE", "1A SB", 232, YF, lx=-3.2, ly=-6.0)
+s.wire(XG, YF, 226.92, YF)
+s.wire(237.08, YF, 244, YF)
+s.glabel("MAINS N", 244, YF, 0)
+s.gnd(196, YG)
+s.sym("C", "CDEATH", ".047u 600V", 203, YG, rot=90, lx=-3.2, ly=-6.2)
+s.wire(196, YG, 199.19, YG)
+s.sym("SWITCH", "SW2", "gnd sw", 215, YG, lx=-3.2, ly=-6.0)
+s.wire(206.81, YG, 209.92, YG)
+s.wire(XG, YG, XG, YA)                         # upper contact
+s.wire(XG, YF, XG, YG + 4)                     # lower contact: an open end
 
 s.write(OUT)
 print(f"wrote {OUT}")
