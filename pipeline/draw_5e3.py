@@ -80,7 +80,9 @@ s.sym("C", "C6", ".005u", TX, 109.22, lx=-7.4, ly=1.0)
 s.gnd(TX, 113.03)
 
 # ---- V2A 12AX7 second stage --------------------------------------------
-t2a = s.triode("V2A", "12AX7", 96.52, 108)
+# The factory layout numbers this socket: the second stage is on pins 1-2-3 and
+# the cathodyne on 6-7-8. So V2A is the valve's unit 2 and V2B its unit 1.
+t2a = s.triode("V2A", "12AX7", 96.52, 108, unit=2)
 s.wire(86.36, 108, t2a["g"][0], 108)
 s.shunt_rc("RK2", "1.5k", "C4", "25u", 96.52, t2a["k"][1] + 1.5)
 s.wire(96.52, t2a["k"][1], 96.52, t2a["k"][1] + 1.5)
@@ -88,15 +90,15 @@ s.plate_load("RL3", "100k", t2a["p"], "B+3")
 
 # ---- cathodyne PI ------------------------------------------------------
 # V2A plate -> PI grid: F-EE draws a coupling capacitor here with no value on
-# the schematic (crop 2300,800,2000,1600) and ".02 .1FD. / 600 VOLTS" on the
-# layout (crop 4450,1900,300,650), a revision whose digit cannot be decided.
-# Lettered as no value, the JTM45 C20 precedent. (Added 2026-10-03, V1 audit.)
+# the schematic (crop 2300,800,2000,1600) and ".02 MFD. / 600 VOLTS" on the
+# layout (crop 4490,1960,4700,2590), whose M is broken: its left foot stands
+# apart from the rest.
 s.wire(t2a["p"][0], t2a["p"][1], 106.68, t2a["p"][1])   # tee off the plate PIN
 s.junction(t2a["p"][0], t2a["p"][1])
-s.sym("C", "C3", "C", 110.49, t2a["p"][1], rot=90, lx=-3.2, ly=-6.2)
+s.sym("C", "C3", ".02u", 110.49, t2a["p"][1], rot=90, lx=-3.2, ly=-6.2)
 s.wire(114.3, t2a["p"][1], 128.27, t2a["p"][1])
 s.wire(128.27, t2a["p"][1], 128.27, 112)
-tpi = s.triode("V2B", "12AX7", 138.43, 112)
+tpi = s.triode("V2B", "12AX7", 138.43, 112, unit=1)
 s.wire(128.27, 112, tpi["g"][0], 112)
 s.plate_load("RL4", "56k", tpi["p"], "B+3")
 # cathodyne bias stack: K -> 1.5k -> J -> 56k -> gnd; grid leak 1M to J

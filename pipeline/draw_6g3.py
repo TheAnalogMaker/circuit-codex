@@ -41,7 +41,7 @@ def cathode_rc(rref, rval, cref, cval, x, ytop, dx=7.62):
     s.gnd(x, ytop + 7.62)
 
 
-def input_stage(y, j1, j2, r1, r2, rleak, vref, vval):
+def input_stage(y, j1, j2, r1, r2, rleak, vref, vval, unit):
     """Two-jack channel input: 68k stoppers -> grid -> triode, with the 1M leak
     at jack 1's tip. The cathode is left on a KIN label: both halves share ONE
     cathode RC (drawing)."""
@@ -65,7 +65,7 @@ def input_stage(y, j1, j2, r1, r2, rleak, vref, vval):
     s.wire(r, y + 4, GB, y + 4)
     s.wire(GB, y - 4, GB, y + 4)
     s.junction(GB, y)
-    t = s.triode(vref, vval, VX, y)
+    t = s.triode(vref, vval, VX, y, unit=unit)
     s.wire(GB, y, t["g"][0], y)
     s.wire(VX, y + 7.62, VX, y + 11)
     s.glabel("KIN", VX, y + 11, 270)
@@ -127,19 +127,21 @@ def tone_volume(tee, cc, cval, vrv, vrt, ccut, cutval, cbright, mixer):
 
 # ============================ TITLE ==================================
 s.note('Rails: B+1 +375 (reservoir · OT centre tap · tremolo oscillator) · B+2 +365 screens · B+3 +325 phase inverter · B+4 +270 preamp · bias -26 V')
-s.note('Heaters, PT primary/mains, pilot lamp, chassis switches and the tremolo footswitch jack are omitted here — see the netlist, the sources list and the board drawing. The drawing prints the first bottle 7025, a low-noise 12AX7.')
+s.note('Heaters, PT primary/mains, pilot lamp, chassis switches, the speaker jacks and the tremolo footswitch jack are omitted here — see the netlist, the sources list and the board drawing. The drawing prints the first bottle 7025, a low-noise 12AX7.')
 
 # ============================ NORMAL CHANNEL =========================
 YN = 62
 s.text("Normal channel", 12, 45, 1.6)
-t1a = input_stage(YN, "NORM 1", "NORM 2", "R1n", "R2n", "RG1", "V1A", "7025")
+# Socket basing from the factory layout (6428×4213): the Normal half, with the
+# .003, is on pins 1/2/3 of the 7025 and the Bright half on 6/7/8.
+t1a = input_stage(YN, "NORM 1", "NORM 2", "R1n", "R2n", "RG1", "V1A", "7025", unit=2)
 teeN = plate_load_220k("RL1", t1a["p"], shunt="C3")
 tone_volume(teeN, "C1", ".02u", "VR1", "VR2", "C5", ".01u", "C6", "R5")
 
 # ============================ BRIGHT CHANNEL =========================
 YB = 104
 s.caption('Bright channel — no treble shunt across the plate load', 12, 90, 1.6)
-t1b = input_stage(YB, "BRIGHT 1", "BRIGHT 2", "R3n", "R4n", "RG2", "V1B", "7025")
+t1b = input_stage(YB, "BRIGHT 1", "BRIGHT 2", "R3n", "R4n", "RG2", "V1B", "7025", unit=1)
 teeB = plate_load_220k("RL2", t1b["p"])
 tone_volume(teeB, "C2", ".02u", "VR3", "VR4", "C7", ".02u", "C8", "R6")
 
@@ -154,7 +156,9 @@ YD = 82
 s.text("Driver — the 100k plate load returns to B+4 through a 15k; the coupler is taken from their junction",
        134, 44, 1.4)
 s.glabel("MIXG", 134, YD, 180)
-t2a = s.triode("V2A", "12AX7", 150, YD)
+# The same page puts the driver (+165 V, +1.4 V) on pins 1/2/3 of this 12AX7 and
+# the tremolo oscillator (+205 V, +2 V) on 6/7/8.
+t2a = s.triode("V2A", "12AX7", 150, YD, unit=2)
 s.wire(134, YD, t2a["g"][0], YD)
 s.wire(150, YD - 7.62, 150, YD - 10)
 s.sym("R", "RL3", "100k", 150, YD - 13.81)
@@ -289,7 +293,7 @@ s.text("Bias-vary tremolo — V2B phase-shift oscillator; the Intensity control 
        26, 174, 1.5)
 s.text("Its DC point alone is excluded from the netlist — a running oscillator has no static operating point (see the circuit story)",
        26, 179, 1.3)
-t2b = s.triode("V2B", "12AX7", 100, YT)
+t2b = s.triode("V2B", "12AX7", 100, YT, unit=1)
 s.wire(100, YT - 7.62, 100, PT_)
 s.sym("R", "RL4", "220k", 100, PT_ - 3.81)
 s.wire(100, PT_ - 7.62, 100, PT_ - 10.16)
@@ -309,8 +313,9 @@ s.wire(cr, PT_, 60, PT_)
 s.wire(40, PT_, cl, PT_)                           # node N2 -> grid
 s.junction(40, PT_)
 # N3: the Speed control, wired as a rheostat, and its 100k end resistor
-# mirrored: the I-FA layout straps the wiper to the lug carrying the 100k (lug 3)
-# and runs lug 1 to the board on the blue lead
+# mirrored: the I-FA layout straps the wiper to the counter-clockwise lug, which
+# carries the 100k, and runs the clockwise lug to the board on the blue lead. The
+# symbol's pin 1 is the clockwise end, as on the volume controls.
 s.sym("POT", "VR5", "3.5M-RA", 80, PT_ - 3.81, mirror="x", lx=8.0, ly=-8.6)
 s.wire(85.08, PT_ - 3.81, 85.08, PT_ - 7.62)
 s.wire(85.08, PT_ - 7.62, 80, PT_ - 7.62)
@@ -417,7 +422,9 @@ s.gnd(328, BY + 7.62)
 YBI = 254
 s.text("Bias supply — a 100k feed off one HT leg, a rectifier, 25 uF and a 22k bleeder: a fixed -26 V, no trimmer",
        196, 246, 1.4)
-s.glabel("HT_B", 196, YBI, 180)
+# I-FA takes this feed from the upper HT end (schematic page), which the layout
+# page lands on GZ34 pin 4.
+s.glabel("HT_A", 196, YBI, 180)
 l, r = s.series_h("R", "R11", "100k 5%", 210, YBI)
 s.wire(196, YBI, l, YBI)
 s.wire(r, YBI, 219.92, YBI)

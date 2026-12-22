@@ -16,7 +16,7 @@ lineage:
   derived_from: ["5c1"]   # the wide-panel 6SJ7-preamp Champ; 5D1 sits between as an undocumented component revision of the same circuit (history/families/champ.yaml), with no landed circuit page of its own
   influenced: ["5f1"]   # the 5F1 is the late-tweed revision of this circuit
 conventions:
-  designators: sequential   # parts numbered straight through (R1…R13), as the source sheet does
+  designators: sequential   # numbering is this site's own; the source sheet prints no designators
 sources:
   - desc: "Fender, \"Champ-Amp\" Model 5E1 drawing (drawing code H-EE). Supplies the layout, the component values and the printed voltage chart. The drawing prints no transformer or choke part numbers. Not reproduced here; archived at EL34World."
     url: "https://el34world.com/charts/Schematics/files/Fender/Fender_champ_5e1.pdf"

@@ -103,7 +103,8 @@ s.gnd(116.84, 127.12)
 #            other 0.02 uF to the MIDDLE POT'S WIPER;
 #   the bass pot is a rheostat (wiper strapped to its hot lug) in series down
 #   the ladder, and the stack's output is the TREBLE WIPER ALONE.
-# The factory 5F6 layout sheet wires the pots the same way (bass wiper strapped,
+# The factory 5F6 layout sheet puts the pots on the same nodes (treble lead on the
+# bass wiper, the bass pot's far lug bare; the strap here is the same rheostat,
 # middle wiper fed by the second 0.02 uF, treble wiper out).
 s.wire(116.84, 119.5, 124.46, 119.5)
 s.junction(124.46, 119.5)
@@ -231,7 +232,7 @@ for y, pref, cref, glref, gsref, sref in [(84, "V4", "C8", "RGL1", "RGS1", "RS1"
     s.gnd(224, p["k"][1] + 0)
 
 # ---- output transformer -------------------------------------------------
-s.sym("OT_PP", "T3", "2R sec", 252, 110)
+s.sym("OT_PP", "T3", "45249", 252, 110)
 s.wire(224, 84 - 0.635 - 7.62, 224, 73.5)
 s.wire(224, 73.5, 243.11, 73.5)
 s.wire(243.11, 73.5, 243.11, 104.92)

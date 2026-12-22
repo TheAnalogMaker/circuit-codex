@@ -98,9 +98,9 @@ preamp values, so the differences are narrow and specific:
 
 One thing to watch when reading the two parts lists together: the resistor and
 pot designators are shared, but the capacitor numbers are not. This amp carries
-two capacitors the 5F6-A does not — the 25 µF on V2A's cathode and the 47 pF
-across the phase-inverter plates — so the C run diverges from C4 onward and the
-same number names a different part on each page. Compare capacitors by role.
+one capacitor the 5F6-A does not, the 25 µF on V2A's cathode. It takes C4 here,
+so the numbers diverge from C4 onward and the same number names a different part
+on each page. Compare capacitors by role.
 
 ## Verification — against the printed factory chart
 

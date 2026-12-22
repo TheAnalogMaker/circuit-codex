@@ -1,7 +1,7 @@
 # The published 5E3 (F-EE) drawing carries NO voltage chart — verification uses
 # Rob Robinette's published DC measurements as the reference (source in
 # meta.yaml), under the same ±20% convention Fender printed on its charts.
-source: "Rob Robinette's published 5E3 DC measurements (B+ 370/295/250; stage drops 110/83/47 V; 6V6 cathode 19 V); F-EE drawing supplies all component values but no chart"
+source: "Rob Robinette's published 5E3 DC measurements (B+ 370/295/250; stage drops 110/83/47 V; 6V6 cathode 19 V); F-EE drawing supplies the component values but no chart"
 nodes:
   BP2:  { chart: 295, tol_pct: 15, note: "screens node (after the 5 kΩ dropper)" }
   BP3:  { chart: 250, tol_pct: 15, note: "preamp node (after the 22 kΩ dropper)" }

@@ -101,8 +101,8 @@ items:
   - { ref: CPIB, part: "Coupling capacitor",  value: "0.1 µF · 200 V", role: "PI cold-grid reference to the feedback node" }
   - { ref: RFB2, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Negative feedback, OT secondary → feedback node" }
   - { ref: RFB1, part: "Carbon comp resistor", value: "100 Ω · ½ W",  role: "Feedback divider leg to ground" }
-  - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI hot plate → the V7/V8 grid pair" }
-  - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI cold plate → the V9/V10 grid pair" }
+  - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI cold plate (100 kΩ side) → the V7/V8 grid pair" }
+  - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI hot plate (82 kΩ side) → the V9/V10 grid pair" }
   # --- Output stage (four 6L6GC) ---
   - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "Grid leak for the V7/V8 pair, from the −52 V bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "Grid leak for the V9/V10 pair, from the −52 V bias line" }
@@ -114,7 +114,7 @@ items:
   - { ref: RSC2, part: "Wirewound resistor",  value: "470 Ω · 1 W",   role: "V8 screen resistor" }
   - { ref: RSC3, part: "Wirewound resistor",  value: "470 Ω · 1 W",   role: "V9 screen resistor" }
   - { ref: RSC4, part: "Wirewound resistor",  value: "470 Ω · 1 W",   role: "V10 screen resistor" }
-  - { ref: T3,  part: "Output transformer",   value: "Fender 125A29A", role: "Parallel push-pull primary for four 6L6GC; 4 Ω secondary into two speakers, with the feedback tap" }
+  - { ref: T3,  part: "Output transformer",   value: "Fender 125A29A", role: "Parallel push-pull primary for four 6L6GC; 4 Ω secondary into two speakers; its hot end also feeds the 820 Ω feedback resistor" }
   # --- Power supply ---
   - { ref: T1,  part: "Power transformer",    value: "Fender 125P34A · 340-0-340 V", role: "HT (with bias tap) + 6.3 V heaters" }
   - { ref: T2,  part: "Filter choke",         value: "Fender 125C1A", role: "Reservoir → screen/post-choke node [B]" }
@@ -136,7 +136,7 @@ items:
   - { ref: RB2, part: "Carbon comp resistor", value: "27 kΩ · ½ W",   role: "Bias divider leg to ground" }
   # --- Mains (period parts) ---
   - { ref: CDEATH, part: "Ceramic capacitor", value: "0.047 µF · 600 V", role: "Ground-switch cap (period; not in modern builds)" }
-  - { ref: "—", part: "Fuse", value: "2½ A slo-blo", role: "Mains fuse (schematic '2½ AMP SLO. BLO.'; layout '2.5 AMP SLO BLO FUSE')" }
+  - { ref: "—", part: "Fuse", value: "2½ A slo-blo", role: "Mains fuse (schematic '2½ AMP SLO. BLO.'; the layout's figure is not fully legible)" }
   # --- Tubes ---
   - { ref: V1,  part: "Preamp tube",          value: "12AX7 (7025)",   role: "Normal channel input + 2nd stage" }
   - { ref: V2,  part: "Preamp tube",          value: "12AX7 (7025)",   role: "Vibrato channel input + 2nd stage" }
@@ -144,7 +144,7 @@ items:
   - { ref: V4,  part: "Preamp tube",          value: "12AX7 (7025)",   role: "Reverb recovery + reverb/dry mix driver" }
   - { ref: V5,  part: "Preamp tube",          value: "12AX7",          role: "Tremolo oscillator + lamp driver (DC point excluded)" }
   - { ref: V6,  part: "Preamp/driver tube",   value: "12AT7",          role: "Long-tailed-pair phase inverter" }
-  - { ref: V7,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (hot phase)" }
-  - { ref: V8,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (hot phase)" }
-  - { ref: V9,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (cold phase)" }
-  - { ref: V10, part: "Power tube",           value: "6L6GC",          role: "Push-pull output (cold phase)" }
+  - { ref: V7,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (cold phase)" }
+  - { ref: V8,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (cold phase)" }
+  - { ref: V9,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (hot phase)" }
+  - { ref: V10, part: "Power tube",           value: "6L6GC",          role: "Push-pull output (hot phase)" }

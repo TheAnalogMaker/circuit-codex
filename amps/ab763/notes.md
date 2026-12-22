@@ -35,18 +35,17 @@ the box is a single point.
 
 ## The tone stacks, as the sheet wires them
 
-Both channels draw the same two-knob ladder the blackface AA964 prints — not
-the textbook redrawing of these parts — and the schematic here follows the
-sheet, lug for lug:
+Both channels draw the same two-knob ladder, which is not the textbook
+redrawing of these parts. The schematic here follows the sheet:
 
 - The 250 pF treble capacitor and the 100 kΩ slope resistor both leave the
   plate node; the three capacitors do all the DC blocking.
 - The 0.1 µF runs from the slope foot to the node shared by the treble pot's
-  **lower lug** and the bass pot — the treble pot's cold end sits on the far
-  side of that capacitor, not on the slope foot.
-- The bass pot is a **rheostat** above the fixed leg, and the 0.047 µF runs
-  from the slope foot to the bass pot's foot, where the 6.8 kΩ bleed takes the
-  network to ground.
+  **counter-clockwise end** and the bass pot's wiper. That end of the treble pot
+  sits on the far side of the capacitor, not on the slope foot.
+- The bass pot is a **rheostat** above the fixed leg. The 0.047 µF runs from
+  the slope foot to the pot's counter-clockwise end, where the 6.8 kΩ bleed
+  takes the network to ground. The layout leaves the pot's clockwise end bare.
 - The stack's output is the treble pot's **wiper alone**, into the volume
   control. The tone-stack lab plots the normal channel with this wiring.
 
@@ -84,13 +83,21 @@ to ground: the tail current and the feedback share that node.
 
 ## Power
 
-330-0-330 V (power transformer 125P33A) → **GZ34** → **+415 V** at the 6V6
+330-0-330 V (power transformer 125P23B; the drawing lists 125P33A for the
+export model) → **GZ34** → **+415 V** at the 6V6
 plates (the output transformer centre tap sits at +420 V) → filter choke →
 **+415 V** screens → a 10 kΩ dropper → **+325 V** at the phase-inverter plates
 → a second 10 kΩ dropper → the preamp rail every 100 kΩ-loaded 12AX7 stage
 hangs from — both channels' input and second stages, the reverb recovery and the
-mix driver — which the chart gives no voltage of its own. A separate negative supply — a 470 Ω · 1 W feed, a rectifier, one 25 µF · 50 V
-can and a 10 kΩ divider — provides the **−35 V** fixed bias.
+mix driver — which the chart gives no voltage of its own.
+
+A separate negative supply provides the **−35 V** fixed bias. It starts at its
+own tap on the high-voltage winding, between one end and the centre tap, and
+runs through a 470 Ω · 1 W resistor, then a rectifier, to one 25 µF · 50 V
+capacitor with its + end to ground and a 10 kΩ divider.
+
+The 0.047 µF · 600 V capacitor hangs from the pole of the ground switch, which
+joins it to either side of the mains ahead of the AC switch and the fuse.
 
 ## Bias and lineage
 

@@ -43,7 +43,7 @@ schematic and layout here follow the sheets, lug for lug:
   by the treble pot's **lower lug** and the bass pot — the treble pot's cold
   end sits on the far side of that capacitor, not on the slope foot.
 - The bass pot is a **rheostat** in series down the ladder: the factory layout
-  straps its wiper into the treble-lug node.
+  lands the treble pot's lead on its wiper and leaves its far lug bare.
 - The other 0.02 µF runs from the slope foot to the middle pot's **wiper**, so
   the Middle control slides the capacitor's injection point along a 25 kΩ leg
   that never leaves the circuit.
@@ -82,32 +82,31 @@ specific:
   25 µF; here the same resistor runs unbypassed.
 
 The two parts lists share their resistor and pot designators, so those read
-side by side. The capacitor numbers do not: the 5F6 carries two capacitors this
-revision drops — the 25 µF on V2A's cathode and the 47 pF across the
-phase-inverter plates — so the C run diverges from C4 onward and the same
-number names a different part on each page. Compare capacitors by role.
+side by side. The capacitor numbers do not: the 5F6 carries one capacitor this
+revision drops, the 25 µF on V2A's cathode. It takes C4 there, so the numbers
+diverge from C4 onward and the same number names a different part on each page.
+Compare capacitors by role.
 
 ## The heater circuit, and a supply that grounds neither leg
 
-This is the first amplifier in the archive whose 6.3 V winding is centre-tapped
-and grounded *at the tap*. The tweeds either side of it run a single-ended
-supply — one green lead grounded at the transformer, the other feeding
-everything, each socket returning to chassis on its own. Here the green-yellow
-lead goes to the chassis and the two greens float about it, half a supply either
-side of ground. Nothing is grounded at a socket at all.
+The 6.3 V winding is centre-tapped and grounded *at the tap*, as it is on the
+[5F6](/amps/5f6/). The green-yellow lead goes to the chassis and the two greens
+float about it, half a supply either side of ground. No heater pin is grounded
+at a socket. The [5F4](/amps/5f4/) does it the other way: one green lead is
+grounded at the transformer and each socket returns to chassis on its own.
 
 The sheet does not route the heater leads. Instead it names each socket's
-landings with a short stub marked X, which is a stronger statement than the
+landings with an x beside the pin, which is a stronger statement than the
 "to all 6.3 volt heaters" arrow the blackface drawings use, because it says
 *which pins* even though it does not say by what path. At all three nine-pin
 bottles a bow outside the socket rim ties pins 4 and 5 together and carries one
-X, with the second X at the centre tap on pin 9: the 6.3 V parallel arrangement,
+x, with the second x at the centre tap on pin 9: the 6.3 V parallel arrangement,
 in which the two heater ends are one leg and the centre tap is the other. At
-both 5881 sockets the two X stubs sit on pins 2 and 7, that valve's only heater
+both 5881 sockets the two x marks sit beside pins 2 and 7, that valve's only heater
 pins.
 
 The two greens run up to the pilot light, one to each of its terminals, and
-from each terminal an X-marked arrow leaves for the heaters: the lamp sits
+from each terminal an arrow leaves for the heaters: the lamp sits
 across the pair, and the chain is arrowed from both of its terminals, which is
 how the board draws it.
 
@@ -118,12 +117,12 @@ cathode strapped to the heater inside the envelope at pin 8.
 
 ## Verification — against the printed factory chart
 
-The I-EG drawing prints a full voltage chart. Simulation matches 11 of its 13
+The I-EG drawing prints a full voltage chart. Simulation matches 12 of its 16
 compared nodes (S51 carries no chart value and is informational only): rails
-within 0.7 %, every gated tube pin within 9.8 % (the chart's own convention is
-±20 %). The other two, the phase-inverter cathodes and the tail junction, are
-shown as disputed, because the chart's tail figures fit a circuit the drawing
-does not show:
+within 0.7 %, every other matched tube pin within 9.8 % (the chart's own
+convention is ±20 %). The other four are shown as disputed. Two of them, the
+phase-inverter cathodes and the tail junction, fit a circuit the drawing does
+not show:
 
 - The phase-inverter tail is **10k** (with a 470 Ω bias resistor), as the
   drawing letters it — not the 6.8k sometimes quoted.
@@ -139,3 +138,9 @@ does not show:
   current would put the junction near 48 V. The page prints the chart's figures
   beside the simulation and marks them disputed, rather than bending the circuit
   to fit them.
+
+The other two are the phase-inverter grids, printed +22 V and +23 V. Each grid
+reaches the tail junction through a 1 MΩ leak and nothing else, so with no grid
+current it sits at the junction's own potential, which the same sheet prints as
++32.5 V. The printed figures are 68 % and 71 % of that. A meter of about 2 MΩ
+input resistance reads that fraction through a 1 MΩ leak.

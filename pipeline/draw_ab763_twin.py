@@ -59,7 +59,9 @@ def input_stage(y, j1, j2, r1, r2, rleak, vref, vval, rload, rk, ck, rail, x=52)
     s.wire(r, y + 4, gb, y + 4)
     s.wire(gb, y - 4, gb, y + 4)
     s.junction(gb, y)
-    t = s.triode(vref, vval, x, y)
+    # C-FD's layout sheet (2157x1397, crop 1540,560,2100,1040) puts both
+    # channels' input stage on pins 1/2/3 and their second stage on 6/7/8.
+    t = s.triode(vref, vval, x, y, unit=2)
     s.wire(gb, y, t["g"][0], y)
     s.plate_load(rload, "100k", t["p"], rail)
     s.wire(x, y + 7.62, x, y + 9)
@@ -149,7 +151,7 @@ tone_stack(teeN, "CTN", "RSN", "CBN", "CBN2", "VRTN", "VRBN", "VRMN", "VRVN",
            "CBRN", 140)
 
 # normal second stage: 100k plate load off B+4, cathode on the SHARED [A] node
-t1b = s.triode("V1B", "12AX7 (7025)", 140, YN)
+t1b = s.triode("V1B", "12AX7 (7025)", 140, YN, unit=1)
 s.plate_load("RLN2", "100k", t1b["p"], "B+4")
 # V1B plate -> 0.047 coupler -> the normal channel's 220k mixing resistor
 s.wire(140, teeN, 146, teeN)
@@ -172,7 +174,7 @@ tone_stack(teeV, "CTV", "RSV", "CBV", "CBV2", "VRTV", "VRBV", "VRMV", "VRVV",
            "CBRV", 140)
 
 
-t2b = s.triode("V2B", "12AX7 (7025)", 140, YV)
+t2b = s.triode("V2B", "12AX7 (7025)", 140, YV, unit=1)
 s.plate_load("RLV2", "100k", t2b["p"], "B+4")
 # V2B plate -> 0.02 coupler -> the dry node, which feeds both the reverb send
 # and (through 3.3M || 10 pF) the mix driver's grid, in the block below
@@ -360,14 +362,14 @@ cl, cr = s.series_h("C", "CTO3", ".02u", XA + 10, tee5)
 s.wire(XA, tee5, cl, tee5)
 s.wire(cr, tee5, XA + 18, tee5)                 # S
 s.junction(XA + 18, tee5)
-# Speed control: a 3 MΩ-RA pot used as a RHEOSTAT, wiper strapped back to its
-# hot lug (the same idiom the AA1164's speed control is drawn with). Without
-# the strap the wiper is a floating third terminal and the part is a fixed 3 M.
+# Speed control: a 3 MΩ-RA pot used as a RHEOSTAT. The layout sheet (crop
+# 440,170,880,480) straps the wiper to the left lug, the one the 100k leaves
+# from, and takes the blue lead to the .01/.02 from the right lug.
 s.sym("POT", "VRSPD", "3M-RA speed", XA + 26, tee5, rot=90, lx=-4.6, ly=6.4)
 s.wire(XA + 18, tee5, XA + 22.19, tee5)
-s.wire(XA + 26, tee5 - 5.08, XA + 22.19, tee5 - 5.08)
-s.wire(XA + 22.19, tee5 - 5.08, XA + 22.19, tee5)
-s.junction(XA + 22.19, tee5)
+s.wire(XA + 26, tee5 - 5.08, XA + 29.81, tee5 - 5.08)
+s.wire(XA + 29.81, tee5 - 5.08, XA + 29.81, tee5)
+s.junction(XA + 29.81, tee5)
 sl, sr = s.series_h("R", "RTOSP", "100k", XA + 36, tee5)
 s.wire(XA + 29.81, tee5, sl, tee5)
 s.wire(sr, tee5, XA + 42, tee5)
@@ -434,8 +436,10 @@ s.glabel("MIXER", 300, YPH, 180)
 cl, cr = s.series_h("C", "CPIA", ".001u", 312, YPH)
 s.wire(300, YPH, cl, YPH)
 s.wire(cr, YPH, XPI - 7.62, YPH)
-t6a = s.triode("V6A", "12AT7", XPI, YPH)
-t6b = s.triode("V6B", "12AT7", XPI, YPB)
+# The layout sheet (crop 820,560,1140,960) puts the 82k half on pins 1/2/3 and
+# the 100k half on 6/7/8.
+t6a = s.triode("V6A", "12AT7", XPI, YPH, unit=2)
+t6b = s.triode("V6B", "12AT7", XPI, YPB, unit=1)
 s.plate_load("RLPA", "82k 5%", t6a["p"], "B+3")
 s.plate_load("RLPB", "100k 5%", t6b["p"], "B+3")
 # Joined cathodes -> 470 -> tail junction -> 22k -> the feedback node.
@@ -495,36 +499,40 @@ s.wire(280, YPB, 280, JY)
 s.text("Output quartet — 6L6GC, fixed bias at -52 V through two 220 kΩ leaks, "
        "one per phase and one 1.5 kΩ stopper per grid", 372, 46, 1.6)
 XO = 408
-# hot phase: PI hot plate -> 0.1 -> the V7/V8 grid line
+# The layout sheet (crops 820,560,1140,960 and 80,680,900,1000) drives the right
+# pair, the BLUE plate lead, from the inverter's pin 1 (82k) plate, and the left
+# pair, the BROWN lead, from its pin 6 (100k) plate. V9/V10 are therefore the
+# upper pair here.
+# hot phase: PI hot plate -> 0.1 -> the V9/V10 grid line
 teeA = YPH - 7.62 - 3.48
 s.wire(XPI, teeA, XPI + 10, teeA)
 s.junction(XPI, teeA)
-al, ar = s.series_h("C", "C1", ".1u 400V", XPI + 18, teeA)
+al, ar = s.series_h("C", "C2", ".1u 400V", XPI + 18, teeA)
 s.wire(XPI + 10, teeA, al, teeA)
 s.wire(ar, teeA, 366, teeA)
 s.wire(366, teeA, 366, 62)
 s.junction(366, 62)
-s.sym("R", "RGL1", "220k 5%", 366, 62 - 3.81, label_rot=0, lx=2.2, ly=-3.2)
+s.sym("R", "RGL2", "220k 5%", 366, 62 - 3.81, label_rot=0, lx=2.2, ly=-3.2)
 s.wire(366, 62 - 7.62, 366, 54)
 s.glabel("-52V", 366, 54, 90)
 # cold phase
 teeB = YPB - 7.62 - 3.48
 s.wire(XPI, teeB, XPI + 10, teeB)
 s.junction(XPI, teeB)
-kl, kr = s.series_h("C", "C2", ".1u 400V", XPI + 18, teeB)
+kl, kr = s.series_h("C", "C1", ".1u 400V", XPI + 18, teeB)
 s.wire(XPI + 10, teeB, kl, teeB)
 s.wire(kr, teeB, 372, teeB)
 s.wire(372, teeB, 372, 208)
 s.junction(372, 208)
-s.sym("R", "RGL2", "220k 5%", 372, 208 + 3.81)
+s.sym("R", "RGL1", "220k 5%", 372, 208 + 3.81)
 s.wire(372, 208 + 7.62, 372, 220)
 s.glabel("-52V", 372, 220, 270)
 
 VOUT = {}
-for gy, y, vref, stop, screen in [(62, 76, "V7", "RST1", "RSC1"),
-                                  (62, 106, "V8", "RST2", "RSC2"),
-                                  (208, 170, "V9", "RST3", "RSC3"),
-                                  (208, 200, "V10", "RST4", "RSC4")]:
+for gy, y, vref, stop, screen in [(62, 76, "V9", "RST3", "RSC3"),
+                                  (62, 106, "V10", "RST4", "RSC4"),
+                                  (208, 170, "V7", "RST1", "RSC1"),
+                                  (208, 200, "V8", "RST2", "RSC2")]:
     gx = 366 if gy == 62 else 372
     s.wire(gx, gy, 380, gy)
     s.junction(gx, gy)
@@ -547,23 +555,22 @@ s.junction(380, 76)
 s.wire(380, 170, 380, 200)
 s.junction(380, 170)
 
-# output transformer T3 (parallel push-pull primary, 4 Ω secondary + feedback tap)
+# output transformer T3 (parallel push-pull primary, 4 Ω secondary)
 s.sym("OT_PP", "T3", "125A29A", 470, 138)
-s.wire(XO, VOUT["V7"]["p"][1], XO, 60)
+s.wire(XO, VOUT["V9"]["p"][1], XO, 60)
 s.wire(XO, 60, 461.11, 60)
-s.wire(461.11, 60, 461.11, 132.92)              # V7/V8 plates -> PRI_A
-s.wire(XO, VOUT["V8"]["p"][1], XO, 94)
+s.wire(461.11, 60, 461.11, 132.92)              # V9/V10 plates -> PRI_A
+s.wire(XO, VOUT["V10"]["p"][1], XO, 94)
 s.wire(XO, 94, 452, 94)
 s.wire(452, 94, 452, 60)
 s.junction(452, 60)
-# V9/V10 plates -> PRI_B. Each lead now rises clear of its own bottle. The old
-# run dropped from y=192 to y=232 straight down the valve column, THROUGH V10's
-# envelope and out its grounded cathode pin: V9's plate and the transformer's
-# cold primary sat on ground, and V10's plate floated 0.64 mm from its lead.
-s.wire(XO, VOUT["V9"]["p"][1], XO, 158)
+# V7/V8 plates -> PRI_B. Each lead rises clear of its own bottle: a run straight
+# down the valve column would pass through the lower envelope and out its
+# grounded cathode pin.
+s.wire(XO, VOUT["V7"]["p"][1], XO, 158)
 s.wire(XO, 158, 461.11, 158)
 s.wire(461.11, 158, 461.11, 143.08)
-s.wire(XO, VOUT["V10"]["p"][1], XO, 186)
+s.wire(XO, VOUT["V8"]["p"][1], XO, 186)
 s.wire(XO, 186, 452, 186)
 s.wire(452, 186, 452, 158)
 s.junction(452, 158)
@@ -574,14 +581,14 @@ s.wire(478.89, 135.46, 486, 135.46)
 s.glabel("SPKR", 486, 135.46, 0)
 s.wire(478.89, 140.54, 486, 140.54)
 s.glabel("GND", 486, 140.54, 0)
-s.text("Speaker jack and extension jack: two 12-inch speakers on the 4 Ω secondary; "
-       "the 820 Ω feedback resistor is tapped from the same winding", 424, 250, 1.4)
+s.text("Speaker jack and extension jack: two 12-inch speakers on the 4 Ω secondary.", 424, 246, 1.4)
+s.text("The 820 Ω feedback resistor comes from the winding's hot end", 424, 250, 1.4)
 
 # ============================ POWER SUPPLY (bottom) ==================
 YPW = 350
 s.text("Power supply — TR1 125P34A 340-0-340 V, silicon full-wave rectification (three series "
-       "diodes per leg), TR2 125C1A choke. The standby switch sits between the rectifier and "
-       "the reservoir and is not drawn.", 246, 296, 1.5)
+       "diodes per leg), TR2 125C1A choke. The standby switch comes after the reservoir, "
+       "feeds the output transformer's centre tap and the choke, and is not drawn.", 246, 296, 1.5)
 pt = s.pt("T1", "125P34A · 340-0-340 V", 268, YPW, lx=-6.35, ly=-13.5,
           heater_ct="internal")
 s.wire(pt["pri1"][0], pt["pri1"][1], pt["pri1"][0] - 6, pt["pri1"][1])

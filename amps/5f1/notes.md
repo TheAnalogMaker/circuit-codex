@@ -16,9 +16,14 @@ neither page marks the transformer's impedance or the speaker's — both figures
 Negative feedback: 22k from the speaker jack into V1B's cathode (at DC this
 parallels the 1.5k through the secondary's near-zero DCR).
 
-Power: 325-0-325 PT → 5Y3GT full-wave → filter nodes 16 µF / 8 µF / 8 µF (450 V)
-separated by a 10k and a 22k dropper (all confirmed in print on the K-EE sheet):
+Power: a center-tapped HT winding → 5Y3GT full-wave → filter nodes
+16 µF / 8 µF / 8 µF (450 V) separated by a 10k and a 22k dropper:
 B+1 340 V (output plate) → B+2 295 V (screen) → B+3 250 V (preamp plates).
+The K-EE sheet prints all of those values. It does not print the HT voltage. The
+325-0-325 V in the parts list comes from Rob Robinette's "How Amps Work".
+
+The two factory pages differ at the Volume control. The schematic grounds its
+low end, and the layout leaves that lug bare. This page follows the schematic.
 
 ## How simulation pinned down the rail dropper
 

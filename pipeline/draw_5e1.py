@@ -38,7 +38,9 @@ s.gnd(30, Y + 7.62)
 s.wire(49.53, Y, 53.34, Y)                 # to V1A grid
 
 # ---- V1A input stage ----------------------------------------------------
-v1a = s.triode("V1A", "12AX7", 60.96, Y)
+# The factory layout numbers this socket: the input stage is on pins 1-2-3 and
+# the driver on 6-7-8. So V1A is the valve's unit 2 and V1B its unit 1.
+v1a = s.triode("V1A", "12AX7", 60.96, Y, unit=2)
 # cathode: 1.5k bypassed by 25u
 s.wire(60.96, Y + 7.62, 60.96, Y + 10)
 s.shunt_rc("R4", "1.5k", "C1", "25u", 60.96, Y + 10)
@@ -57,7 +59,7 @@ s.wire(82.55, 92.71, 82.55, Y)
 s.wire(82.55, Y, 99.06, Y)
 
 # ---- V1B driver stage (unbypassed cathode, NFB into it) -----------------
-v1b = s.triode("V1B", "12AX7", 106.68, Y)
+v1b = s.triode("V1B", "12AX7", 106.68, Y, unit=1)
 s.wire(106.68, Y + 7.62, 106.68, Y + 10)
 s.junction(106.68, Y + 10)
 s.sym("R", "R6", "1.5k", 106.68, Y + 13.81)

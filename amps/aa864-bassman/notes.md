@@ -53,10 +53,9 @@ that rolls off above about 1.5 kHz — and that feeds **V3b**, a third 100 kΩ /
 1.5 kΩ stage whose cathode resistor is the only one of the sheet's five preamp
 cathodes with **no bypass capacitor** (the phase inverter's shared 470 Ω cathode
 resistor is the sheet's other unbypassed one), and whose plate load carries
-**0.003 µF straight across it** (the layout letters ".003";
-an earlier version of this page read 0.005), a corner near 1.3 kHz. Attenuate, amplify again with local
-degeneration, then roll the top off at the plate: gain restored without the
-brightness that would come with it. V3b's plate then meets the Normal channel
+**0.003 µF straight across it**. Attenuate, amplify again with local degeneration,
+then roll the top off at the plate: gain restored without the brightness that
+would come with it. V3b's plate then meets the Normal channel
 through its own 220 kΩ.
 
 ## Phase inverter
@@ -75,8 +74,9 @@ the tail junction through its 1 MΩ leak.
 
 ## Output
 
-0.1 µF couplers into 220 kΩ · 5 % grid leaks returned to the **−44 V** bias line,
-then 1.5 kΩ grid stoppers, into the **6L6GC** pair: cathodes to ground, screens off
+The phase inverter's 100 kΩ plate drives one **6L6GC** and its 82 kΩ plate the
+other. Each goes through a 0.1 µF coupler into a 220 kΩ · 5 % grid leak returned
+to the **−44 V** bias line, then a 1.5 kΩ grid stopper. The pair runs with cathodes to ground, screens off
 the +420 V rail through 470 Ω · 1 W stoppers, plates printed at +420 V into the
 **125A13A** transformer, whose centre tap the sheet marks +422 V, and out to the
 cabinet's two speakers, with an EXT SPKR jack in parallel.
@@ -111,14 +111,11 @@ printed +220 and +205 V, with +89 V cathodes and a +87 V tail junction against
 +95 and +93 V. The worst node is about 12 % out, inside the sheet's own
 tolerance.
 
-**One node is printed twice, differently.** The circuit sheet marks the preamp
-rail — the node below the 4.7 kΩ · 1 W dropper — **+340 V**. The layout sheet
-marks the same eyelet **+380 V**. Only one of them can be right, and the drawn
-resistor says which: seventy volts across 4.7 kΩ is 14.9 mA, but the node's only
-load is five 100 kΩ plate loads, and the sheets' own plate voltages price their
-draw at 6.9 mA — a 32 V drop, which lands at +378 V. The entry carries the layout
-sheet's **+380 V** and records the circuit sheet's +340 V beside it as the figure
-that does not close. The simulation solves the node at +379 V.
+**The preamp rail agrees with its dropper.** Both sheets mark the node below the
+4.7 kΩ · 1 W resistor **+380 V**. That node feeds five 100 kΩ plate loads, and
+the printed plate voltages put their total draw at 6.9 mA. The resistor drops
+32 V at that current, which lands at +378 V. The simulation solves the node at
++379 V.
 
 ## Tube models
 

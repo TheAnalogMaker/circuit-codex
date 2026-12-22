@@ -26,7 +26,7 @@
 wiring_claim: verified
 
 wire_legend:
-  green: "green — output transformer, V5 plate lead (lettered GREEN on the sheet; not a heater)"
+  green: "green — output transformer, V4 plate lead (lettered GREEN on the sheet; not a heater)"
   heater: "green — 6.3 V heaters (single-ended; one leg grounded at the transformer)"
 
 # What the heater circuits WIRE, stated as data rather than left to be inferred
@@ -103,7 +103,7 @@ board:
   rows: 2
   cols: 51
   title: "5E4-A · eyelet board layout"
-caption: "Redrawn from the published Fender 5E4-A 'Super-Amp' layout drawing (G-EE), page 1 — principal board components and their hookup, in the order the drawing shows them. The chassis has four input jacks (two per channel); each jack has its own 68 kΩ grid stopper, as the drawing's board carries four (R1s and R3s for the Instrument jacks, R2s and R4s for the Mic jacks), the two of a channel joined at its grid; the two 1 MΩ input leaks (RG1, RG2) mount at each channel's jack 1 as the sheet shows, and the jack-normalling contacts have no board terminal and are not drawn. The tone network is wired as the sheet draws it: the 250 pF treble cap, 0.1 µF bass coupler and its 220 kΩ leak sit on the board; the 0.01 µF (C6) hangs at the treble pot and the 0.005 µF (C7) at the bass pot, whose other end lug is grounded to its case; the bass branch lands on the bass pot's WIPER, and the second 220 kΩ (RSR) is strung pot-to-pot from the bass wiper to the treble wiper, whose lead alone carries the output to the phase inverter. The 5 kΩ presence pot is wired as the layout sheet draws it: a rheostat from the driver's cathode, its far lug strapped to the wiper, with the 0.1 µF from that lug to chassis mounted at the pot. The 56 kΩ negative-feedback resistor (which also lands at the driver's cathode), the 100 pF bright cap, and the two AC-line caps are chassis wiring drawn schematically or off the board. The negative-bias supply takes the power transformer's own bias tap — the red-blue lead — onto the 18 kΩ, which feeds the selenium rectifier beside the board; the rectifier's other terminal is the −32 V line, the order the drawing shows. The power-transformer primary (black) lands on chassis switches, off the board; the 6.3 V heater supply is single-ended, as both sheets draw it: one green transformer lead is grounded with the red-yellow HT centre tap, and the other feeds the pilot lamp and then one green conductor on to the two 6V6GT output tubes (pin 7 to pin 7), the 12AX7 phase inverter and the two 12AY7s (pin 4 to pin 4). Each socket returns to ground on its own: the 6V6GTs at pin 2, and the three novals with pins 4+5 strapped for 6.3 V parallel and the centre tap at pin 9 to ground. The sheet draws the pilot lamp with a single terminal, the feed passing through it on its way to the heaters; only that lug is wired here (the lamp glyph's second lug is left unconnected), and the lamp's return is not drawn on the sheet. The sheet draws no twisting or lead dress. The directly-heated 5U4GA rectifier runs off the 5 V winding, not the 6.3 V chain. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5E4-A 'Super-Amp' layout drawing (G-EE), page 1 — principal board components and their hookup, in the order the drawing shows them. The chassis has four input jacks (two per channel); each jack has its own 68 kΩ grid stopper, as the drawing's board carries four (R1s and R3s for the Instrument jacks, R2s and R4s for the Mic jacks), the two of a channel joined at its grid; the two 1 MΩ input leaks (RG1, RG2) mount at each channel's jack 1 as the sheet shows, and the jack-normalling contacts have no board terminal and are not drawn. The tone network is wired as the sheet draws it: the 250 pF treble cap, 0.1 µF bass coupler and its 220 kΩ leak sit on the board; the 0.01 µF (C6) hangs at the treble pot and the 0.005 µF (C7) at the bass pot, whose other end lug is grounded to its case; the bass branch lands on the bass pot's WIPER, and the second 220 kΩ (RSR) is strung pot-to-pot from the bass wiper to the treble wiper, whose lead alone carries the output to the phase inverter. The 5 kΩ presence pot is wired as the layout sheet draws it: a rheostat from the driver's cathode, its far lug strapped to the wiper, with the 0.1 µF from that lug to chassis mounted at the pot. The 56 kΩ negative-feedback resistor (RNF) mounts on the board, as the sheet draws it, between the driver's cathode and the speaker jacks' tips. The left 6V6GT (V5) takes the 0.1 µF · 200 V coupler from the inverter's cathode and the right one (V4) the 0.1 µF · 400 V coupler from its plate; each 220 kΩ bias resistor joins on the coupler side of its 1.5 kΩ stopper. The sheet mounts the two stoppers at the 6V6GT sockets, across pins 5 and 6; they are drawn on the board here. The 100 kΩ plate load of the second 12AY7 (RL3) is drawn on the board too; the sheet mounts it inside that socket, from pin 1 to pin 6. The layout page draws one output-transformer secondary lead, to the speaker jack's tip, with the external-speaker jack's tip linked to it; the two jacks are drawn here as one. The grounded end of that winding and the grounded sleeve follow the schematic page. The speaker jack's shorting contact, which grounds its tip when no plug is in, is not drawn. The standby switch is left out, so the rectifier runs straight to the first filter; the 0.05 µF capacitor from that switch to ground, the 0.05 µF capacitor at the ground switch and the 100 pF bright cap at the Instrument volume are left out too. The negative-bias supply takes the power transformer's own bias tap — the red-blue lead — onto the 18 kΩ, which feeds the selenium rectifier beside the board; the rectifier's other terminal is the −32 V line, the order the drawing shows. The power-transformer primary (black) lands on chassis switches, off the board; the 6.3 V heater supply is single-ended, as both sheets draw it: one green transformer lead is grounded with the red-yellow HT centre tap, and the other feeds the pilot lamp and then one green conductor on to the two 6V6GT output tubes (pin 7 to pin 7), the 12AX7 phase inverter and the two 12AY7s (pin 4 to pin 4). Each socket returns to ground on its own: the 6V6GTs at pin 2, and the three novals with pins 4+5 strapped for 6.3 V parallel and the centre tap at pin 9 to ground. The sheet draws the pilot lamp with a single terminal, the feed passing through it on its way to the heaters; only that lug is wired here (the lamp glyph's second lug is left unconnected), and the lamp's return is not drawn on the sheet. The sheet draws no twisting or lead dress. The directly-heated 5U4GA rectifier runs off the 5 V winding, not the 6.3 V chain. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Super-Amp' Model 5E4-A layout drawing (G-EE), page 1 — the factory's own board sheet, printing part values, the tube row and a second set of measured voltages (+245 at the cathodyne plate, +190 at the driver plate, +250 at the preamp can, +130 at the cathode follower, +125 at each 12AY7 plate, +1.9 at both cathode cans, -32 at the bias filter)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_super_5e4a.pdf"
@@ -128,14 +128,18 @@ parts:
   - { ref: RD1,  a: [1, 4],  b: [1, 5] }    # 10k dropper B+2->B+3
   - { ref: RD2,  a: [1, 6],  b: [1, 7] }    # 10k dropper B+3->B+4
   # --- 6V6GT output support: grid leaks (from -32 V) + 1.5k grid stoppers -----
-  - { ref: RGL1, a: [1, 8],  b: [1, 9] }    # 220k V4 grid leak
-  - { ref: R5s,  a: [1, 10], b: [1, 11] }   # 1.5k V4 grid stopper
-  - { ref: RGL2, a: [1, 12], b: [1, 13] }   # 220k V5 grid leak
-  - { ref: R6s,  a: [1, 14], b: [1, 15] }   # 1.5k V5 grid stopper
+  - { ref: RGL2, a: [1, 9],  b: [1, 8] }    # 220k V5 bias feed — its a end joins the coupler, ahead of the stopper
+  - { ref: R6s,  a: [1, 10], b: [1, 11] }   # 1.5k V5 grid stopper
+  - { ref: RGL1, a: [1, 13], b: [1, 12] }   # 220k V4 bias feed — likewise
+  - { ref: R5s,  a: [1, 14], b: [1, 15] }   # 1.5k V4 grid stopper
   # --- cathodyne -> 6V6GT grid couplers ---------------------------------------
-  - { ref: C9,   a: [0, 16], b: [0, 18] }   # 0.1 µF cathodyne PLATE -> V4 grid
-  - { ref: C10,  a: [0, 19], b: [0, 21] }   # 0.1 µF cathodyne CATHODE -> V5 grid
+  - { ref: C10,  a: [0, 16], b: [0, 18] }   # 0.1 µF · 200 V cathodyne CATHODE -> V5 grid (left 6V6GT)
+  - { ref: C9,   a: [0, 19], b: [0, 21] }   # 0.1 µF · 400 V cathodyne PLATE -> V4 grid (right 6V6GT)
   # --- phase inverter: driver (V3A) + split-load cathodyne (V3B) --------------
+  # G-EE stands the 56 K feedback resistor on the board, from the driver's +1.6 V
+  # joint down to the wire to the EXT. SPKR. JACK's tip (6210 x 3501, crop
+  # 2600,1650,2800,2450), left of the .1-200.
+  - { ref: RNF,  a: [0, 14], b: [0, 13], nudge: [0, -2] }   # 56k negative feedback, driver cathode -> speaker jack tip
   - { ref: RLA,  a: [1, 16], b: [1, 17] }   # 100k driver plate load (V3A)
   - { ref: RLB,  a: [1, 18], b: [1, 19] }   # 56k cathodyne plate load (V3B)
   - { ref: RK3,  a: [1, 20], b: [1, 21] }   # 1.5k driver cathode bias (NFB/presence land here)
@@ -182,9 +186,12 @@ offboard:
   - { id: L1,  ref: L1, kind: choke, edge: left, at: 1.5, label: "Choke" }
   - { id: PL1, kind: part, glyph: lamp, edge: left, at: 2.7, label: "Pilot lamp" }
   - { id: V6,  ref: V6, kind: tube, edge: bottom, at: 2.5,  label: "V6 · 5U4GA" }
-  - { id: V4,  ref: V4, kind: tube, edge: bottom, at: 6.5,  label: "V4 · 6V6GT" }
-  - { id: V5,  ref: V5, kind: tube, edge: bottom, at: 10.5, label: "V5 · 6V6GT" }
-  - { id: SPK, kind: jack, edge: bottom, at: 15, label: "Spkr jacks" }
+  # G-EE's left 6V6GT (BROWN plate lead) is the cathodyne's cathode-side one
+  # (.1-200) and its right one (GREEN) the plate-side (.1-400). The schematic
+  # draws the plate-side valve on top, which is V4, so V5 stands on the left.
+  - { id: V5,  ref: V5, kind: tube, edge: bottom, at: 6.5,  label: "V5 · 6V6GT", label_nudge: [70, 0] }   # clear of the lamp's heater lead
+  - { id: V4,  ref: V4, kind: tube, edge: bottom, at: 10.5, label: "V4 · 6V6GT" }
+  - { id: SPK, kind: jack, edge: bottom, at: 15.6, label: "Spkr jacks" }
   - { id: V3,  ref: V3, kind: tube, edge: bottom, at: 20,   label: "V3 · 12AX7 (PI)" }
   - { id: V2,  ref: V2, kind: tube, edge: bottom, at: 33,   label: "V2 · 12AY7" }
   - { id: V1,  ref: V1, kind: tube, edge: bottom, at: 44,   label: "V1 · 12AY7" }
@@ -196,9 +203,9 @@ offboard:
   # under the 56K (the 100 MFD 25 V can and the two 220K grid leaks share that
   # node). The G-EE schematic draws the same order — tap, 18K, rectifier,
   # -32 V. Band at b: b is the terminal the layout letters "+" (the
-  # rectifier's cathode, which faces the winding in a negative supply) — read
-  # off the factory layout, where schematic.kicad_sch at cdc5afd draws D1 with
-  # its anode (DIODE_SS pin 1) on HT_TAP instead.
+  # rectifier's cathode, which faces the winding in a negative supply). Both
+  # pages letter the signs that way. The schematic's arrow points from the 18K
+  # to the bias line, the other way; the signs are followed.
   - { id: D1, ref: D1, kind: part, edge: top, at: 0.5, label: "D1", cathode: b }
   - { id: VRP, ref: VRP, kind: pot, edge: top, at: 4,  label: "Presence" }
   - { id: CP,  ref: CP, kind: part, edge: top, at: 2.0, label: "Presence cap" }   # 0.1 µF at the pot (G-EE layout): strapped lug -> chassis
@@ -229,7 +236,7 @@ bus:
 # Wiring — read lead-by-lead from the published 5E4-A layout drawing (G-EE). The
 # transformer leads carry the colours marked on that drawing: the PT secondary
 # (RED/RED HT plates, YELLOW/YELLOW 5 V filament, RED-YELLOW HT centre tap) to
-# the 5U4G, and the output-transformer primary (V4 plate BROWN, V5 plate GREEN,
+# the 5U4G, and the output-transformer primary (V5 plate BROWN, V4 plate GREEN,
 # centre tap RED to B+2, onto a 6V6GT screen pin as the sheet letters it). The PT primary (BLACK) lands on the chassis switches,
 # off the board, so it is not drawn. The 6.3 V heater winding is the GREEN pair
 # (the sheet shows plain green/green — no centre tap on this transformer) and
@@ -279,36 +286,37 @@ runs:
   - { from: C15.b, to: [1.45, 0.5], via: [[0.65, 1.1]] }   # bias filter -> ground bus (clear of RGL1.b return approach)
   - { from: RB2.a, to: C15.a, via: [[1.6, 0.5]] }         # 56k bleeder across -32 V
   - { from: RB2.b, to: [1.45, 3] }
-  - { from: RGL1.b, to: RB2.a, via: [[9, 1.62], [2.3, 1.62]] }   # grid leaks return to -32 V
-  - { from: RGL2.b, to: RB2.a, via: [[13, 1.52], [2.8, 1.52]] }
+  - { from: RGL2.b, to: RB2.a, via: [[8, 1.62], [2.3, 1.62]] }   # grid leaks return to -32 V
+  - { from: RGL1.b, to: RB2.a, via: [[12, 1.52], [2.8, 1.52]] }
 
   # --- 6V6GT output: grids, screens, plates, cathodes, OT --------------------
   # OT primary / B+ / plate leads run in a harness band below the sockets.
-  - { from: C9.b, to: R5s.a, via: [[18, 0.42], [11, 0.42]] }   # PI coupler -> V4 grid stopper
-  - { from: R5s.b, to: V4.pin5, via: [[10.35, 1.18], [6.4, 1.18]] }  # -> V4 grid (breaks left above the pin row, clear of V5.pin5)
-  - { from: RGL1.a, to: V4.pin5, via: [[8, 2.1], [5.4, 2.1]] }    # grid leak -> V4 grid
-  - { from: C10.b, to: R6s.a, via: [[21, 0.62], [15, 0.62]] }  # PI coupler -> V5 grid stopper
-  - { from: R6s.b, to: V5.pin5, via: [[14.5, 2.28], [11.6, 2.28]] } # -> V5 grid (drops left of the Spkr jack at col15)
-  - { from: RGL2.a, to: V5.pin5, via: [[12, 2.083], [9.458, 2.1]] }  # grid leak -> V5 grid
-  - { from: V4.pin4, to: C12.a, via: [[5.7, 1.5]] } # V4 screen -> +385 (B+2) (rises clear of V4.pin3, approaches C12.a from the left)
-  - { from: V5.pin4, to: C12.a, via: [[7.4, 1.75], [6.3, 0.5]] } # V5 screen -> +385 (B+2) (breaks left above the plate pin, clear of V4 cathode drop)
-  - { from: V4.pin3, to: T3.brown, via: [[4.5, 2.68], [49.1, 2.68], [49.1, 1.058]] }  # V4 plate -> OT primary (brown), rises at the right margin clear of R2s/RG2
-  # The V5 plate lead is lettered GREEN on the G-EE layout (page 1): of the two
-  # OT leads that reach V5, RED is lettered just above the line that lands on
+  - { from: C10.b, to: R6s.a, via: [[18, 0.42], [11, 0.42]] }   # cathode-side coupler -> V5 grid stopper
+  - { from: R6s.b, to: V5.pin5, via: [[10.35, 1.18], [6.4, 1.18]] }  # -> V5 grid (breaks left above the pin row, clear of V4.pin5)
+  - { from: RGL2.a, to: R6s.a }    # 220k bias feed joins on the coupler side of the stopper
+  - { from: C9.b, to: R5s.a, via: [[21, 0.62], [15, 0.62]] }  # plate-side coupler -> V4 grid stopper
+  - { from: R5s.b, to: V4.pin5, via: [[15, 1.62], [11, 1.62]] } # -> V4 grid
+  - { from: RGL1.a, to: R5s.a }    # 220k bias feed joins on the coupler side of the stopper
+  - { from: V5.pin4, to: C12.a, via: [[5.7, 1.5]] } # V5 screen -> +385 (B+2) (rises clear of V5.pin3, approaches C12.a from the left)
+  - { from: V4.pin4, to: C12.a, via: [[7.4, 1.75], [6.3, 0.5]] } # V4 screen -> +385 (B+2) (breaks left above the plate pin, clear of V5 cathode drop)
+  - { from: V5.pin3, to: T3.brown, via: [[4.5, 2.68], [49.1, 2.68], [49.1, 1.058]] }  # V5 plate -> OT primary (brown), rises at the right margin clear of R2s/RG2
+  # The V4 plate lead is lettered GREEN on the G-EE layout (page 1): of the two
+  # OT leads that reach V4, RED is lettered just above the line that lands on
   # pin 4 and GREEN just above the line that lands on pin 3, each label on its
   # own wire as the sheet letters the PT's GREEN and RED-BLUE (crops
   # 1480,2640-1780,2900 and 1450,2500-2500,3420). Drawn blue until 2026-11-13.
-  - { from: V5.pin3, to: T3.green, via: [[9, 2.85], [49.4, 2.85], [50.55, 0.63]] }   # V5 plate -> OT primary (green, as G-EE letters it), rises right of brown
+  - { from: V4.pin3, to: T3.green, via: [[9, 2.85], [49.4, 2.85], [50.55, 0.63]] }   # V4 plate -> OT primary (green, as G-EE letters it), rises right of brown
   # G-EE letters the OT's RED lead onto the right 6V6GT's pin 4, the screen
   # line on B+2 (layout 6210x3501, crop 1150,2400,2300,3150), and the schematic
   # runs the centre tap into the screen line (6232x3528, crop 4900,750,5450,1650).
   # Until 2026-10-03 this lead went to C11, the reservoir side (V1 audit).
   - { from: T3.red, to: C12.a, color: red, via: [[49.32, 0.808], [49.406, 2.5], [6.4, 2.5], [6.488, 0.4]] } # OT centre tap -> B+2 (rises at the far right margin, climbs col6.4 at the left)
-  - { from: V4.pin8, to: [1.45, 6.9], via: [[7.045, 2.427]] }             # V4 cathode -> ground (fixed bias)
-  - { from: V5.pin8, to: [1.45, 10.9], via: [[11.115, 2.392]] }            # V5 cathode -> ground
-  - { from: T3.sec1, to: SPK, via: [[48.5, 0.63], [48.5, 3.05], [15, 3.05], [15, 1.9]] }   # OT secondary -> speaker (vertical approach from directly above)
-  - { from: T3.sec2, to: SPK, via: [[48.8, 0.74], [48.8, 3.2], [17.3, 3.2], [17.3, 1.8]] }     # OT secondary -> speaker (diagonal approach from the right, clear of sec1)
-  - { from: SPK, to: RK3.a, via: [[17.5, 2.018], [17.5, 3.35], [20.011, 3.35], [19.9, 1.35]] }  # 56k NFB (off-board) -> the driver's cathode (exits jack upper-right, rises left of the V3 socket)
+  - { from: V5.pin8, to: [1.45, 6.9], via: [[7.045, 2.427]] }             # V5 cathode -> ground (fixed bias)
+  - { from: V4.pin8, to: [1.45, 10.9], via: [[11.115, 2.392]] }            # V4 cathode -> ground
+  - { from: T3.sec1, to: SPK.tip, via: [[48.5, 0.63], [48.5, 3.05], [15.46, 3.05]] }   # OT secondary hot -> speaker jacks' tips
+  - { from: T3.sec2, to: SPK.sleeve, via: [[48.8, 0.74], [48.8, 3.2], [15.74, 3.2]] }     # OT secondary's other end -> jack sleeves
+  - { from: SPK.sleeve, to: [1.45, 15.75] }   # sleeves and that end of the winding -> ground (schematic page)
+  - { from: RNF.b, to: SPK.tip, via: [[13.5, 0.3], [13.5, 1.8], [15.2, 1.8]] }  # 56k feedback <- the speaker jacks' tips
 
   # --- phase inverter: driver (V3A) + split-load cathodyne (V3B) -------------
   - { from: RLA.a, to: C13.a, via: [[16, 0.55], [9, 0.55]] }    # 100k driver plate load -> B+3
@@ -316,41 +324,43 @@ runs:
   - { from: RLB.a, to: C13.a, via: [[18, 0.8], [9.6, 0.8]] } # 56k cathodyne plate load -> B+3
   - { from: RLB.b, to: V3.pin6, via: [[19, 1.72], [19.698, 1.72]] }  # -> V3B (cathodyne) plate
   - { from: V3.pin1, to: C8.a, via: [[19.54, 1.75], [24.7, 1.73], [24.7, 0.45]] }   # driver plate -> 0.02 coupler (rises right of RKA.b, lands C8.a from below-left)
-  - { from: V3.pin6, to: C9.a, via: [[20.8, 1.85], [16.2, 1.85], [16.2, 0.55]] } # cathodyne plate -> 0.1 coupler to V4 (climbs clear of RLA.a)
+  - { from: RLB.b, to: C9.a } # cathodyne plate -> 0.1 coupler to V4, at the plate load's eyelet
   - { from: C8.b, to: V3.pin7, via: [[26.7, 1.3], [20.8, 1.3], [20.8, 2]] }   # 0.02 coupler -> cathodyne grid (drops left of RGB.a, approaches pin7 from below)
   - { from: RGB.a, to: V3.pin7, via: [[22, 1.9], [20, 1.9]] }   # 1M grid leak -> cathodyne grid
   - { from: V3.pin3, to: RK3.a, via: [[20, 1.68], [19.6, 1.68], [19.6, 1.05]] } # driver cathode -> 1.5k (lands RK3.a from below-left)
   - { from: RK3.b, to: [1.45, 20.3], via: [[20.3, 1.15]] }        # driver cathode bias -> ground bus
   - { from: V3.pin8, to: RKA.a, via: [[21, 2.35], [24.3, 2.35], [24.3, 0.55]] } # cathodyne cathode -> 1.5k (RKA)
-  - { from: C10.a, to: RKA.a, via: [[19, -0.35], [24, -0.35]] }  # 0.1 coupler to V5 taps the cathode node (top lane)
+  - { from: C10.a, to: RKA.a, via: [[16.4, -0.35], [24, -0.35]] }  # 0.1 coupler to V5 taps the cathode node (top lane)
   - { from: RKA.b, to: RKB.a }                   # cathode 1.5k -> junction
   - { from: RGB.b, to: RKB.a, via: [[23, 1.62], [24.3, 1.62]] }     # grid-leak return -> junction (approach from lower-left)
   - { from: RKB.b, to: [1.45, 26] }                # 56k junction leg -> ground bus
 
-  # --- V2A gain stage + V2B cathode follower ---------------------------------
+  # --- V2A gain stage (pins 1/2/3) + V2B cathode follower (pins 6/7/8) --------
+  # G-EE straps pin 1 to pin 7 and hangs the gain stage's 100 K from pin 1 to the
+  # +250 V at pin 6 inside the socket; the 100 K is drawn on the board here.
   - { from: RL3.a, to: C14.a }                     # V2A plate load -> B+4
-  - { from: RL3.b, to: V2.pin6, via: [[37, 1.565], [34.558, 1.5]] }    # -> V2A plate
-  - { from: V2.pin6, to: V2.pin2, via: [[33.2, 2.4], [32.4, 2.4]] }           # V2A plate -> V2B grid (DC-coupled, dips down-left clear of pin8)
-  - { from: V2.pin1, to: C14.a, via: [[33, 1.65], [35.5, 1.65]] }   # V2B (CF) plate -> B+4 (own lane below RL3.b feed)
-  - { from: V2.pin8, to: RK2.a, via: [[34.5, 2.3], [34.2, 2.3], [34.2, 0.35]] } # V2A cathode -> 1.5k (riser clear of RK2.b, lands from lower-right)
-  - { from: RK2.b, to: [1.45, 34.4] }                # 1.5k -> ground bus
+  - { from: RL3.b, to: V2.pin1, via: [[38, 2.38], [32.4, 2.38]] }    # V2A plate load -> V2A plate
+  - { from: V2.pin1, to: V2.pin7, via: [[32.58, 2.31], [34.1, 2.31], [34.1, 1.93]] }           # V2A plate -> V2B grid (DC-coupled)
+  - { from: V2.pin6, to: C14.a, via: [[33.42, 1.6], [34.75, 1.6], [34.75, 0.7]] }   # V2B (CF) plate -> B+4
+  - { from: V2.pin3, to: RK2.a, via: [[32.1, 1.93], [32.1, 1.71], [34.3, 1.71], [34.3, 0.35]] } # V2A cathode -> 1.5k
+  - { from: RK2.b, to: [1.45, 34] }                # 1.5k -> ground bus
   # C4's + lead shares RK2's top eyelet (an eyelet is one solder point)
-  - { from: C4.b, to: [1.45, 33.8], via: [[33.5, 0.6]] }  # 25 µF bypass negative -> ground bus (row-1 gap at 33.5, landing clear of the mixer dive)
-  - { from: RF1.b, to: V2.pin7, via: [[31.5, 2], [33, 2]] }   # 5M grid reference -> V2A grid (approaches pin7 from below, clear of pin3)
+  - { from: C4.b, to: [1.45, 33.5], via: [[33.5, 0.6]] }  # 25 µF bypass negative -> ground bus (row-1 gap at 33.5)
+  - { from: RF1.b, to: RM1.b, via: [[31.2, 1.28], [32.8, 1.28]] }   # 5M grid reference -> the V2A grid joint
 
-  # --- split treble/bass tone network, as the C-EG sheet wires it -------------
+  # --- split treble/bass tone network, as the G-EE sheet wires it -------------
   # (250 pF + 0.1 coupler + 220k leak on the board; 0.01 at the treble pot and
   # 0.005 at the bass pot; the bass pot's other end lug grounded to its case;
   # the branch injected at the bass WIPER; RSR 220k strung bass wiper -> treble
   # wiper; the treble wiper's lead alone carries the output to the PI grid.)
-  - { from: V2.pin3, to: RKCF.a, via: [[32, 1.6], [29.4, 1.5]] } # CF cathode (node A) -> 100k load (leaves pin3 steeply up-left)
+  - { from: V2.pin8, to: RKCF.a, via: [[34.35, 2.07], [34.35, 2.44], [29.5, 2.44], [29.5, 0.4]] } # CF cathode (node A) -> 100k load
   - { from: RKCF.b, to: [1.45, 28.6] }               # CF load -> ground bus
-  - { from: C5.a, to: VR3.lug3, via: [[28.3, -0.6]] } # 250 pF -> treble hot lug (the sheet's RED lead)
+  - { from: C5.a, to: VR3.lug3, via: [[28.3, -0.6]] } # 250 pF -> treble hot lug (the sheet's WHITE lead)
   - { from: VR3.lug1, to: C6.a, via: [[28.889, -1.2], [29.9, -1.2]] } # treble cold lug -> 0.01 at the pot (high lane, above the lug row)
   - { from: C6.b, to: [1.45, 30.6], via: [[30.55, -0.6]] }      # 0.01 -> chassis ground (drawn to the bus)
   - { from: C16.b, to: RKCF.a, via: [[23.4, -0.5], [28.5, -0.5]] } # node A -> 0.1 bass coupler (top lane; lands the shared CF eyelet)
   - { from: C16.a, to: RSL.a, via: [[21.6, 1.25], [26.5, 1.25]] }   # 0.1 coupler -> node B (the 100k's feed)
-  - { from: RSL.a, to: RF1.a, via: [[27.6, 1.3], [29.6, 1.3]] }     # node B -> the 4.7M feedback's eyelet
+  - { from: RSL.a, to: RF1.a, via: [[27.6, 1.3], [29.6, 1.3]] }     # node B -> the 5M grid return's eyelet
   - { from: RSH.a, to: RF1.a, via: [[30.6, 0.5]] }                  # 220k leak -> node B
   - { from: RSH.b, to: [1.45, 31.5], via: [[32.5, 0.5], [31.5, 0.85]] } # 220k -> ground bus (row-0 gap at 32.5, row-1 gap at 31.5)
   - { from: RSL.b, to: VR4.lug2, via: [[26, 0.857], [24.047, -0.3]] } # 100k -> the bass pot's WIPER (the sheet's YELLOW lead)
@@ -359,14 +369,14 @@ runs:
   - { from: VR4.lug3, to: C7.a, via: [[22.1, -1.05]] } # bass end lug -> 0.005 at the pot
   - { from: C7.b, to: [1.45, 21.2], via: [[21.2, -0.7], [21.2, 0.6]] } # 0.005 -> chassis ground (drawn to the bus, down the row-0 gap left of C16)
   - { from: VR4.lug1, to: [1.45, 23.7], via: [[24.532, -0.862], [23.476, 0.139]] }           # bass end lug grounded to the case -> bus
-  - { from: VR3.lug2, to: V3.pin2, via: [[28.6, -0.6], [21.5, -0.6], [21.5, 2.3]] } # treble wiper -> driver grid (the sheet's WHITE lead: below the lug row, then down the row-0/row-1 gap at col 21.5)
+  - { from: VR3.lug2, to: V3.pin2, via: [[28.6, -0.6], [21.5, -0.6], [21.5, 2.3]] } # treble wiper -> driver grid (the sheet's RED lead: below the lug row, then down the row-0/row-1 gap at col 21.5)
 
   # --- channel volumes + mixers -> V2A grid ----------------------------------
   - { from: VR1.lug2, to: RM1.a, via: [[38.83, -0.45], [31.3, -0.45], [31.3, 0.85]] } # ch1 wiper -> mixer (drops clear of C4.b eyelet/ground)
-  - { from: RM1.b, to: V2.pin7, via: [[33.9, 2], [34.2, 1.95]] }    # mixer -> V2A grid (approaches pin7 from the right, clear of pin6/pin8)
+  - { from: RM1.b, to: V2.pin2, via: [[33, 1.56], [31.7, 1.56], [31.7, 2.07]] }    # mixer joint -> V2A grid
   - { from: VR1.lug1, to: [1.45, 38.7] }           # ch1 volume ground (clear of RL1.a eyelet)
   - { from: VR2.lug2, to: RM2.a, via: [[43.06, -0.86], [35.847, -0.5]] } # ch2 wiper -> mixer
-  - { from: RM2.b, to: V2.pin7, via: [[36, 1.9], [34.4, 1.9]] } # mixer -> V2A grid (approaches pin7 from the right, clear of pin6)
+  - { from: RM2.b, to: RM1.b, via: [[36, 1.28], [33.3, 1.28]] } # mixer -> the V2A grid joint
   - { from: VR2.lug1, to: [1.45, 43] }             # ch2 volume ground
 
   # --- 12AY7 input pair (V1): channel 1 + channel 2 --------------------------
@@ -398,7 +408,8 @@ runs:
   - { from: C3.b, to: [1.45, 48.25], via: [[48.25, 0.9]] }   # cathode-bypass negative -> ground (right of R2s.b, clear of the sec1 rise)
 
   # --- presence control (5k), on the driver's cathode -------------------------
-  - { from: VRP.lug3, to: RK3.a, via: [[3.8, -0.83], [18.5, -0.82], [18.5, 0.55]] } # presence -> the driver's cathode (down the row-0 gap left of C10)
+  - { from: VRP.lug3, to: RNF.a, via: [[3.8, -0.83], [14, -0.82]] } # presence -> the driver's cathode node, at the 56k's eyelet
+  - { from: RNF.a, to: RK3.a, via: [[14.4, -0.55], [18.5, -0.55], [18.5, 0.55]] } # ... -> the driver's cathode (down the row-0 gap between C10 and C9)
   - { from: VRP.lug1, to: VRP.lug2 }   # far lug strapped to the wiper, as the layout sheet wires it
   - { from: CP.b, to: VRP.lug1, via: [[2.4, -0.62], [3.7, -0.62]] }       # 0.1 µF at the pot ...
   - { from: CP.a, to: C15.b, via: [[1.6, -0.3], [2, -0.3]] }   # ... -> chassis, at the bias can's grounded eyelet
@@ -409,7 +420,7 @@ runs:
   # other "TO ALL 6.3 VOLT FILAMENTS AND PILOT LITE"; the layout (page 1) takes
   # one GREEN lead to a ground symbol together with the RED-YELLOW HT centre
   # tap, and runs the other GREEN to the pilot lite's ONE drawn terminal, on
-  # through it to V4 pin 7 -> V5 pin 7 -> V3 pin 4 -> V2 pin 4 -> V1 pin 4.
+  # through it to V5 pin 7 -> V4 pin 7 -> V3 pin 4 -> V2 pin 4 -> V1 pin 4.
   # Each noval's pins 4 and 5 are bowed together (6.3 V parallel) and pin 9 is
   # stubbed to its own ground symbol; each 6V6GT's pin 2 is bowed to pins 1 and
   # 8 and taken to a ground symbol (pin 8's own ground run is drawn above). So
@@ -420,9 +431,9 @@ runs:
   # directly heated off the 5 V winding and is not on this chain.
   - { from: PT.green1, to: [1.45, 1.4], style: heater, via: [[-1.73, 0.35], [-1.695, 1.003]] }   # grounded 6.3 V leg (with the red-yellow, as the sheet draws it)
   - { from: PT.green2, to: PL1.a, style: heater, via: [[-1.604, 2.331]] }                        # 6.3 V feed -> pilot lite's one terminal
-  - { from: PL1.a, to: V4.pin7, style: heater, via: [[-1.2, 3.7], [6.5, 3.7]] }     # feed passes through the lamp terminal -> V4 6V6GT pin 7
-  - { from: V4.pin7, to: V5.pin7, style: heater, via: [[6.5, 3.72], [10.5, 3.72]] } # V4 pin 7 -> V5 pin 7
-  - { from: V5.pin7, to: V3.pin4, style: heater, via: [[10.5, 3.74], [20, 3.74]] }  # V5 pin 7 -> V3 12AX7 pin 4 (under the speaker jacks on the sheet)
+  - { from: PL1.a, to: V5.pin7, style: heater, via: [[-1.2, 3.7], [6.5, 3.7]] }     # feed passes through the lamp terminal -> V5 6V6GT pin 7
+  - { from: V5.pin7, to: V4.pin7, style: heater, via: [[6.5, 3.72], [10.5, 3.72]] } # V5 pin 7 -> V4 pin 7
+  - { from: V4.pin7, to: V3.pin4, style: heater, via: [[10.5, 3.74], [20, 3.74]] }  # V4 pin 7 -> V3 12AX7 pin 4 (under the speaker jacks on the sheet)
   - { from: V3.pin4, to: V3.pin5, style: heater }   # 12AX7 pins 4+5 bowed together (6.3 V parallel)
   - { from: V3.pin4, to: V2.pin4, style: heater, via: [[20.4, 3.72], [33, 3.72]] }  # V3 pin 4 -> V2 12AY7 pin 4
   - { from: V2.pin4, to: V2.pin5, style: heater }   # 12AY7 pins 4+5 bowed together
@@ -430,8 +441,8 @@ runs:
   - { from: V1.pin4, to: V1.pin5, style: heater }   # 12AY7 pins 4+5 bowed together
   # Returns: each socket's grounded leg to the ground bus, as the sheet grounds
   # each one locally.
-  - { from: V4.pin2, to: [1.45, 6.1], style: heater, via: [[5.43, 1.591]] }  # 6V6GT heater return -> ground
-  - { from: V5.pin2, to: [1.45, 10.1], style: heater }                       # 6V6GT heater return -> ground
+  - { from: V5.pin2, to: [1.45, 6.1], style: heater, via: [[5.43, 1.591]] }  # 6V6GT heater return -> ground
+  - { from: V4.pin2, to: [1.45, 10.1], style: heater }                       # 6V6GT heater return -> ground
   - { from: V3.pin9, to: [1.45, 20.6], style: heater }                       # 12AX7 centre tap -> ground
   - { from: V2.pin9, to: [1.45, 33.6], style: heater }                       # 12AY7 centre tap -> ground
   - { from: V1.pin9, to: [1.45, 44.6], style: heater }                       # 12AY7 centre tap -> ground
@@ -444,14 +455,14 @@ net_map:
   # Terminals the netlist gives no discrete node to reach on their own — anchored
   # to the netlist node they belong to. Co-anchoring the three OT-primary leads
   # to BP2 declares the DC bridge the netlist collapses (OT primary DCR omitted,
-  # so both 6V6GT plates and the centre tap read as B+2, the choke's output). The OT secondary /
-  # speaker and the off-board 56 k NFB + 5 k presence sit at ~0 V DC and are the
-  # netlist's excluded annotation layer (RKB already carries the cathodyne's junction-to-ground
-  # 56 k), so they are deliberately NOT anchored — folding them to ground would
-  # wrongly short the cathodyne's cathode junction (JPI) to ground.
+  # so both 6V6GT plates and the centre tap read as B+2, the choke's output). The OT secondary's hot
+  # end (SPK.tip) and the 56 k feedback resistor RNF are not in the netlist: at
+  # DC the 56 k parallels the driver's 1.5 k, a stated -2.6% shift that is not
+  # modelled. So SPK.tip is not anchored, and RNF is reported as a part the
+  # netlist does not carry.
   anchors:
-    T3.brown: BP2    # OT primary, V4 plate lead — netlist omits OT primary DCR (plate node = B+2)
-    T3.green: BP2    # OT primary, V5 plate lead (lettered GREEN on G-EE page 1)
+    T3.brown: BP2    # OT primary, V5 plate lead — netlist omits OT primary DCR (plate node = B+2)
+    T3.green: BP2    # OT primary, V4 plate lead (lettered GREEN on G-EE page 1)
     T3.red:   BP2    # OT primary centre tap → second filter (B+2, with the screens)
   # DC-transparent series parts the netlist omits (no DC grid current → zero
   # drop): their two leads are shorted so the netlist node runs through them.

@@ -12,7 +12,7 @@
 # the sheet draws rather than a long-tailed pair, are self-consistent and
 # gate cleanly — the earlier "mutually inconsistent" dispute was an artifact
 # of forcing a different circuit onto the printed chart.
-source: "Fender 5F4 (C-EG) drawing, printed voltages: rails +415/+410/+332/+280, bias -40; 12AY7 plates +140, cathode +2.2; V2A plate +140, cathode +2.2, cathode-follower +140; PI driver plate +213 with +1.7 cathode; cathodyne plate +270, cathode +55, 1.5k/56k junction +53.3"
+source: "Fender 5F4 (C-EG) drawing, printed voltages: rails +415/+410/+332/+280, bias -40; 6L6G plates +410 (the layout page letters it at pin 3 of both sockets); 12AY7 plates +140, cathode +2.2; V2A plate +140, cathode +2.2, cathode-follower +140; PI driver plate +213 with +1.7 cathode; cathodyne plate +270, cathode +55, 1.5k/56k junction +53.3"
 nodes:
   BP2:  { chart: 410, tol_pct: 8, note: "screens and output-transformer centre tap, after the choke — both pages put the centre tap here (schematic: into the screen line; layout: the OT's RED lead on a 6L6G screen pin). The printed 415 → 410 drop is taken by the full plate + screen current; this netlist omits output-transformer primary DCR, so the plates sit on this node too. The choke's DCR is entered at a 130 Ω estimate, not fitted." }
   BP3:  { chart: 332, tol_pct: 8, note: "PI supply node after the first 10 kΩ dropper" }

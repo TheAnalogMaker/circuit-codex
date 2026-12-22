@@ -74,7 +74,9 @@ s.junction(44, 60)
 s.junction(44, 72)
 s.junction(44, 66)
 
-t1a = s.triode("V1A", "7025", 62, 66)
+# The H-FA layout lands the 68Ks on pin 2 and the Volume wiper on pin 7 of the
+# 7025: the input stage is pins 1/2/3 (unit 2), the second stage 6/7/8 (unit 1).
+t1a = s.triode("V1A", "7025", 62, 66, unit=2)
 s.wire(44, 66, t1a["g"][0], 66)
 s.wire(62, 73.62, 62, 76)
 s.shunt_rc("RK1", "1.5k", "C1", "25u", 62, 76)
@@ -115,7 +117,7 @@ s.wire(96, tapA[1] + 11.43, 96, 69.81)
 s.text("Tone", 100, tapA[1] + 2.6, 1.2)
 
 # ============================ V1B SECOND STAGE ==========================
-t1b = s.triode("V1B", "7025", 122, 66)
+t1b = s.triode("V1B", "7025", 122, 66, unit=1)
 s.wire(108, 66, t1b["g"][0], 66)
 # RG2 — no discrete part on the drawing: the grid returns to ground at the
 # Volume pot's own ground lug. Drawn as a nominal resistor so the netlist's
@@ -130,8 +132,8 @@ s.text("  returns to ground at the Volume pot's own ground lug (see the circuit 
        t1b["g"][0] + 4, 74.2, 1.0)
 
 s.wire(122, 73.62, 122, 76)
-# Unbypassed: the drawing's only 25-25 is V1A's. The global negative feedback
-# lands here instead — RNFB 56k from the speaker line (the SPKR label at T2).
+# Unbypassed: the two 25-25 cathode cans are V1A's and the oscillator's. The
+# global negative feedback lands here instead — RNFB 56k from the speaker line (the SPKR label at T2).
 s.shunt_r("RK2", "1.5k", 122, 76)
 s.junction(122, 76)
 s.wire(122, 76, 130, 76)
@@ -174,7 +176,7 @@ s.wire(GX, 87.43, JPI_X, 87.43)
 s.wire(JPI_X, 87.43, JPI_X, JPI_Y)
 
 # ============================ OUTPUT COUPLERS + 6V6 PAIR =================
-s.caption('Output pair — grounded cathodes; each grid behind a 1.5k stopper, fixed bias through a 220k 5% leak off the -35 V line', 200, 44, 1.4)
+s.caption('Output pair: grounded cathodes, fixed bias', 200, 44, 1.4)
 GY3 = 50          # V3 grid row (plate-side output)
 GY4 = JPI_Y        # V4 grid row (tail-junction output)
 
@@ -259,12 +261,12 @@ s.wire(60, PTEE, 70, PTEE)
 cl, cr = s.series_h("C", "CTO1", ".02u", 78, PTEE)
 s.wire(70, PTEE, cl, PTEE)
 s.wire(cr, PTEE, 90, PTEE)                                 # N2
-# Speed VR3 (3M-RA) wired as a rheostat, wiper strapped to its far lug, then
-# R3 100k to ground.
+# Speed VR3 (3M-RA) wired as a rheostat: the Speed node on lug 3, the wiper
+# strapped to lug 1, which carries R3 100k to ground, as the layout lands them.
 s.wire(90, PTEE, 94.19, PTEE)
 s.sym("POT", "VR3", "3M-RA", 98, PTEE, rot=90, lx=-3.2, ly=6.4)
 s.wire(101.81, PTEE, 106, PTEE)
-s.wire(98, PTEE - 5.08, 101.81, PTEE - 5.08)               # rheostat: wiper to lug 3
+s.wire(98, PTEE - 5.08, 101.81, PTEE - 5.08)               # rheostat: wiper to lug 1
 s.wire(101.81, PTEE - 5.08, 101.81, PTEE)
 s.junction(101.81, PTEE)
 sl, sr = s.series_h("R", "R3", "100k", 112, PTEE)

@@ -96,11 +96,11 @@ s.wire(113, 56, 113, 70)
 s.wire(113, 70, v1b["g"][0], 70)
 s.plate_load("R8", "100k", v1b["p"], "B+3")      # tee at (124, 58.9)
 
-# V1B cathode sits above the feedback divider: 1.5 kΩ (bypassed by 25 µF) down to
+# V1B cathode sits above the feedback divider: 1.5 kΩ (bypassed by 2 µF) down to
 # node KFB, then 47 Ω to ground; the 2.7 kΩ feedback leg lands on KFB.
 s.wire(124, 77.62, 124, 80)
 s.sym("R", "R9", "1.5k", 124, 83.81)
-s.sym("C", "C5", "25u", 132, 83.81)
+s.sym("C", "C5", "2u", 132, 83.81)
 s.wire(124, 80, 132, 80)
 s.wire(124, 87.62, 132, 87.62)
 s.junction(124, 87.62)

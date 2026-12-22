@@ -29,9 +29,12 @@
 * in voltages.yaml with the arithmetic, never force-fitted (see notes.md):
 *   - the bass channel's second-stage plate load is drawn on the +320 V rail
 *     while the normal channel's identical stage is drawn on +390 V, yet the
-*     chart prints +260 V at both plates;
+*     schematic prints +260 V at both plates. The layout draws the same rail
+*     and prints +220 V at the bass channel's plate, close to this solution;
 *   - the two channel-input stages are identical part for part on the same
-*     +320 V rail, yet the chart prints +220 V (bass) and +280 V (normal).
+*     +320 V rail, yet the schematic prints +220 V (bass) and what reads as
+*     +280 V (normal; its middle digit is blotted). The layout prints +260 V
+*     at the normal channel's plate.
 *
 * OMITTED. The 47 kOhm / 0.1 uF negative-feedback loop from the output
 * transformer secondary to the phase inverter's hot grid: the capacitor is in
