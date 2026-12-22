@@ -13,7 +13,7 @@ Three things make it worth documenting. It is an all-octal front end at a date
 when nearly everyone else had gone noval. Its phase inverter is a
 **self-balancing paraphase** built from two resistors strung across the driver's
 own plates. And its published voltage annotations contain a contradiction that
-this entry records rather than resolves.
+this page records rather than resolves.
 
 ## What the title block actually says
 
@@ -29,7 +29,7 @@ specifies **7591** output tubes. The B-15N, B-15NC and B-15NF sheets all print
 of the same years, not to the Portaflex. Second, it dates what is drawn. The
 model left the catalogue in 1964 and this issue is from **1974** — it documents
 the B-15N circuit as Ampeg last issued it, not necessarily as the first 1961
-chassis left the bench. The era bracket on this entry is the model's production
+chassis left the bench. The era bracket on this page is the model's production
 window; the component values are revision C's.
 
 ## Reading the sheet: the hop-overs
@@ -145,7 +145,7 @@ range that instrument is a 5 MΩ load hung on whatever node it reads. Across the
 first stage's 470 kΩ plate load the meter's own 36 µA adds about 17 V of extra
 drop, turning a 181 V node into a ~164 V reading — the sheet prints 165 V. The
 second stage's 220 kΩ load gives about 8 V of the same effect: 187 V simulated,
-~179 V read, 175 V printed. The corpus simulates the circuit and not the
+~179 V read, 175 V printed. This site simulates the circuit and not the
 instrument, so the meter is not modelled; it is simply why a +10 % deviation
 here is the expected sign and size.
 
@@ -195,7 +195,7 @@ the ordinary Fender-style negative-bias tap, drawn off the rectifier plate
 rather than off a dedicated winding.
 
 The −50 V line is still **driven at the value the sheet prints** in the
-simulated deck, exactly as the 450 V reservoir is: no deck in this corpus
+simulated deck, exactly as the 450 V reservoir is: no deck on this site
 simulates a supply, and an AC-fed half-wave rectifier has no place in a DC
 operating-point model. The exclusion is a matter of scope, not doubt — and
 the schematic draws the block whole.

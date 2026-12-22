@@ -20,13 +20,13 @@ pair of 6V6GTs.
 The GA-40 ran from 1952 to late 1962, and the model number covers at least three
 different amplifiers. The 1954 drawing is a genuinely different machine: three
 octal 6SJ7s, a 6SN7 phase inverter, **three** 6V6GTs — two on the output and one
-doing the tremolo — and a 5V4G rectifier. This entry documents the later, 5879
+doing the tremolo — and a 5V4G rectifier. This page documents the later, 5879
 circuit: two 5879 pentodes, a 6SQ7 tremolo oscillator, a 12AX7 paraphase
 inverter, two 6V6GTs and a 5Y3GT. Published accounts put that front end from 1956
 and count no fewer than five Les Paul GA-40 variants across the model's life, so
 the 5879 circuit itself covers more than one drawing.
 
-This sheet is undated and carries no revision box, so this entry cannot say which
+This sheet is undated and carries no revision box, so this page cannot say which
 of those it is. The era bracket runs from the earliest year the cited sources put
 the 5879 front end to the last year the model was catalogued: an outer bound over
 the 5879 revisions, and labelled as one.
@@ -58,7 +58,7 @@ and no bias supply anywhere in the amplifier. The screens are not dropped at all
 they sit straight on the post-choke supply node, the same node as the
 output-transformer centre tap, which is why the chart prints +310 V for both. The
 anodes read +305 V — the 5 V is the half-primary's own resistance, which this
-corpus's netlists do not carry.
+archive's netlists do not carry.
 
 18.5 V over 200 Ω is 92.5 mA of cathode current for the pair, 46 mA each — and a
 few of those milliamps are screen current, so the anodes take roughly 42 mA at
@@ -94,7 +94,7 @@ at all, which is why the operating point is unmoved either way. The schematic
 and the board layout draw it as the sheet draws it.
 
 The simulation is the part that misses, and the operating-point table on this
-page records it node by node. The corpus's 5879 model is a single-anchor fit
+page records it node by node. This site's 5879 model is a single-anchor fit
 at Va = 250 V, Vg2 = 100 V, and in this model form
 the screen-current law has no plate-voltage term at all. Run at the screen
 voltage this circuit uses it draws roughly a third of the screen current the real
@@ -141,7 +141,7 @@ What is *not* legible is the resistor that feeds channel 2's screen, and how the
 Depth network loads it. The factory chart makes the consequence unmissable:
 channel 2's screen prints **+32 V** where channel 1's prints +95 V, off the same
 +265 V rail. Nothing about channel 2's operating point can be derived without
-that resistor, and this entry will not invent it.
+that resistor, and this page will not invent it.
 
 The chart's channel-2 row does not close on any reading of the drawing this scan
 supports, and that is worth stating plainly rather than quietly. Take the row as

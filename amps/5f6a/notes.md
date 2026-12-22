@@ -20,7 +20,7 @@ TMB tone stack (56k slope, 250 pF treble, 0.02 µF caps; 250k/1M/25k pots) →
 tail, both 1M grid leaks returned to the tail junction, 47 pF across the
 plates →
 0.1 µF couplers → **5881 pair**, fixed-biased at −48 V through 220k leaks,
-**470 Ω 1W screen resistors** → the 45249 output transformer into four speakers in parallel
+**470 Ω 1 W screen resistors** → the 45249 output transformer into four speakers in parallel
 (2 Ω if each is 8 Ω — neither page prints an impedance), with 27 kΩ of
 negative feedback returning to the foot of the phase-inverter tail — the far
 end of its 10k, which is not grounded — alongside the 5 kΩ presence pot's
@@ -35,7 +35,7 @@ choke (14684) → **+430 V** screens → 4.7 kΩ → **+385 V** PI (20 µF) → 
 
 The published 5F6-A schematic and its factory layout sheet draw the same
 ladder the 5F6 prints — not the textbook redrawing of these parts — and the
-schematic and layout here follow the sheets (re-read at lug level 2026-08-03):
+schematic and layout here follow the sheets, lug for lug:
 
 - The 250 pF treble capacitor and the 56 kΩ slope resistor both leave the
   cathode-follower output.

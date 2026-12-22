@@ -72,12 +72,12 @@ reservoir, so no 350 V part sees the whole rail. HT3 then drops hard — 47 kΩ 
 second-stage plate load, another 22 kΩ · 2 W to the input valve and the driver —
 which is why the first stages idle around 160 V off a rail that starts near 480.
 The bias supply is its own diode, a 1 kΩ series resistor, 100 µF and 47 kΩ, and
-on every drawing read for this entry it is **fixed, with no trimmer**.
+on every drawing read for this page it is **fixed, with no trimmer**.
 
 ## Lineage
 
 The documented ancestor is a customised Sound City L100, which has no entry in
-this corpus, so `lineage.derived_from` is empty rather than pointed at a guess.
+this archive, so `lineage.derived_from` is empty rather than pointed at a guess.
 The DR103's siblings are the rest of the Hiwatt line — the 50-watt DR504, the
 200-watt DR201 and the 400-watt DR405 — and one of the factory-lineage hand
 sheets makes the relationship explicit: it is headed "HIWATT PREAMP AND DRIVE"
@@ -94,7 +94,7 @@ amplifier:
   Drawing rev. 1.0 - Mark Huss"** — a published redraw taken off a specific
   early amplifier. **This is the circuit documented here.**
 - **"HIWATT DR103 LAYOUT, EARLY 1970'S"**, credited to Mark Huss with updates
-  from Jukka K. and Brian Haberman, 2007 — the wiring diagram this entry's
+  from Jukka K. and Brian Haberman, 2007 — the wiring diagram this page's
   output stage, supply and control complement are read from.
 - **"HIWATT DR103 PREAMPLIFIER CIRCUIT DIAGRAM  Drawn 19/05/95  Issue 4.
   S/No. AB0309 Onwards"**, with **"...POWER SUPPLY...  Drawn 22/11/94
@@ -104,7 +104,7 @@ amplifier:
   and they letter every preamp valve ECC83.
 
 The four-input amplifier is the one people mean by "Hiwatt DR103", and no
-factory drawing of it was found for this entry. That is stated rather than
+factory drawing of it was found for this page. That is stated rather than
 papered over: the preamp values here come from a redraw, and a redraw is not a
 factory document.
 
@@ -119,7 +119,7 @@ This page follows the S/N 903 drawing there as well. And the manual contradicts 
 its specification page lists "Preamp valve V4  1 x ECC81 (12AT7)(6201)" while
 the Issue-4 drawing letters "VALVES V1,V2,V3,V4 = ECC83". The specification, the
 early wiring diagram and the S/N 903 drawing all say ECC81, so ECC81 is what
-this entry records.
+this page records.
 
 ## A note on verification
 
@@ -144,7 +144,7 @@ sheet, and the DR103's supply is the larger one. Every other rail is derived
 through the drawn dropper chain, so exactly one number is assumed.
 
 **The EL34 model breaks down here.** At the −38 V bias the factory Issue-3 sheet
-prints, and a screen at 467 V, the corpus's EL34 model returns about 95 mA per
+prints, and a screen at 467 V, this site's EL34 model returns about 95 mA per
 valve — roughly 45 W of plate dissipation against the valve's 25 W rating, and
 about twice what these amplifiers are actually set to. The model is a
 single-anchor fit taken at a 250 V screen; the DR103 runs its screens nearly

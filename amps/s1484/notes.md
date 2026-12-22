@@ -1,7 +1,7 @@
 # s1484 — Silvertone Twin Twelve-style
 
 This is a department-store amplifier, and it is one of the largest circuits in
-the corpus. Sears sold it; Danelectro built it; the drawing calls it neither, and
+the archive. Sears sold it; Danelectro built it; the drawing calls it neither, and
 identifies it the way a service department would — **SCHEMATIC DIAGRAM OF
 SILVERTONE CHASSIS 185.11040**, with the model number boxed on the parts page as
 "USED IN MODEL 1484". Eight bottles: four 12AX7s, two 6CG7s, two 6L6GCs, and no
@@ -14,7 +14,7 @@ The **power supply** is not one rectifier on one winding — it is two voltage
 doublers stacked, building a 480 V rail out of four 150-volt capacitors.
 The **phase inverter** is a cathodyne, drawn in a way that makes the printed
 chart look self-contradictory until you notice a wire crossing. And the maker
-published a **parts list**, which almost none of the makers in this corpus did —
+published a **parts list**, which almost none of the makers on this site did —
 so the tolerances and working voltages in the parts list below are the factory's
 own, not this project's era conventions.
 
@@ -110,7 +110,7 @@ does not.
 
 V3A's cathode is the miss, and it is a real one: the model idles that 6CG7 at
 about 2.1 mA where the printed 4 V across 1.5 kΩ implies 2.7 mA. It sits just
-outside the ±20% convention this corpus applies to a tube pin, and it is the
+outside the ±20% convention this site applies to a tube pin, and it is the
 second reason the entry is a draft. The 6CG7 model is fitted to a
 single datasheet operating point, the sheet's 250 V column — and it is running at
 100 V in this socket, a long way from that point. The residual runs in the
@@ -293,7 +293,7 @@ reporting.
 
 ## A note on the id
 
-This corpus names circuit-number-first, and the designation on this title block is
+This site names circuit-number-first, and the designation on this title block is
 a **chassis** number: 185.11040. An id may not contain a dot, so the id here is
 built from the model number the same manual page boxes — "USED IN MODEL 1484" —
 prefixed to keep it a designation token rather than a bare number. Match a chassis

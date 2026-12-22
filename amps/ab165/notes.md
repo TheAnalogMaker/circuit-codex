@@ -110,7 +110,7 @@ contradicts the drawing's own numbers rather than this simulation's:
   over 1.5 kΩ is +0.9 V, not +1.8 V. On **+390 V** the same parts give +268 V —
   the value the chart prints, and the value it also prints for the normal
   channel's second stage. The likeliest reading is a drafting slip in the rail
-  routing, but this corpus documents the drawing as drawn: the netlist keeps
+  routing, but this site documents the drawing as drawn: the netlist keeps
   the load on +320 V, and the printed +260 V is carried as a disputed node with
   the arithmetic above rather than quietly rewired to make it fit.
 
@@ -121,7 +121,7 @@ compared, the worst of them the inverter plate pair above.
 ## Lineage
 
 The AB165 is the second revision letter on the blackface piggyback chassis, and
-this corpus documents the circuit it supersedes: the [AA864](/amps/aa864-bassman/)
+this site documents the circuit it supersedes: the [AA864](/amps/aa864-bassman/)
 of 1964, whose Bass/Normal split, 12AT7 long-tailed pair, solid-state supply and
 fixed-bias 6L6GC pair all carry straight through. What the AB165 changes is the
 Bass channel — the blend network and the 220 kΩ local feedback from each output

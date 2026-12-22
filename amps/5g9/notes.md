@@ -7,7 +7,7 @@ Deluxe splits phase with a cathodyne, this uses a **long-tailed pair**; and it
 carries a tremolo that modulates the output tubes' bias directly. It is a tweed
 amplifier with most of a brownface amplifier inside it.
 
-The drawing's own title block says **5G9**, and that is how this entry is filed.
+The drawing's own title block says **5G9**, and that is how this page is filed.
 A note on the same sheet reads *"Late 5E9-A models are similar to this model."*
 Similar is not the same, and a note about a neighbouring designation is not a
 licence to merge two of them: the 5E9-A has its own published drawing, and if it
@@ -143,7 +143,7 @@ recorded rather than smoothed over:
   does not give. It happens to be a small lean: at the ~14 mA this model draws,
   130 Ω costs 1.8 V against the sheet's own +370 → +368 step.
 * **Every value here was read at 700 ppi, and it took a second copy to get
-  there.** The drawing survives in at least two scans. The one this entry is
+  there.** The drawing survives in at least two scans. The one this page is
   read from is a CCITT stencil whose pages are 6518 × 4128 and 6376 × 4450
   pixels; the other, easier to reach, is 1064 × 775 and 1494 × 976. On the
   coarse copy two figures could not be separated — the inverter's tail junction
@@ -152,7 +152,7 @@ recorded rather than smoothed over:
   first correctly and the second **wrongly**, arguing for 1.8 kΩ where the
   drawing plainly letters **1500 Ω**. Both now read unambiguously at full
   resolution. The lesson is recorded rather than quietly fixed: a chart value
-  read from a blurred digit passes every gate this project has, because the
+  read from a blurred digit passes every automated check this site runs, because the
   simulation is then calibrated to it.
 * **The output tubes are modelled well outside their ratings.** With +370 V on
   the plates, +367 V on the screens and −28 V on the grids, the clean-room
@@ -168,14 +168,14 @@ recorded rather than smoothed over:
 The drawing letters the rectifier **5U4GB**, and so do the parts list, the
 schematic and this page. The tube model in `models/` is an explicit
 5U4G / 5U4GA / 5U4GB class approximation, and it is not instantiated in the
-simulation at all: as with every rectifier in this corpus, the power-supply
+simulation at all: as with every rectifier on this site, the power-supply
 front end is replaced by an ideal source at the first rail. The mapping is
 stated in the netlist header so nobody has to work out why a bottle the drawing
 calls a 5U4GB resolves to a model file named for its older sibling.
 
 ## Lineage
 
-No ancestry arrow is drawn from this entry. The Tremolux's own chronological
+No ancestry arrow is drawn from this page. The Tremolux's own chronological
 chain — 5E9, 5E9-A, 5G9, and the piggyback circuits that follow — is recorded in
 the history tier, where a sequence of models is what the page is for. A drawn
 lineage edge is a derivation claim, and the resemblance between this preamp and

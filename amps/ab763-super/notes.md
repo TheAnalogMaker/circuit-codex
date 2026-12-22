@@ -41,19 +41,19 @@ ordinary 10 kΩ audio-taper part, the same value the [Twin
 Reverb](/amps/ab763-twin/) fits; what is unusual is having it on one channel
 and a fixed resistor on the other, on one chassis.
 
-That leaves this circuit straddling a distinction the corpus's topology field
+That leaves this circuit straddling a distinction this site's topology field
 draws in one value. The field names the Vibrato channel — a full FMV stack,
 which is what a player means by a Super Reverb, and which puts this amp beside
 the [Twin](/amps/ab763-twin/) rather than beside the two-knob
 [Deluxe Reverb](/amps/ab763/) on the tone-stack cross-cut. The Normal channel's
 fixed bleed is the exception, and it is documented here rather than averaged
-away. Until 2026-09-09 the field said treble/bass, which contradicted this
+away. An earlier version of this page listed treble/bass, which contradicted this
 circuit's own parts list.
 
 **Reverb.** The dry Vibrato signal drives a **12AT7 with both triodes in
 parallel** (2.2 kΩ shared cathode) into the 125A20B transformer and the
 spring tank — the same reverb-transformer part number the Deluxe Reverb and
-Twin Reverb entries in this corpus cite. The returned signal comes back
+Twin Reverb pages on this site cite. The returned signal comes back
 through a 12AX7 recovery stage (100 kΩ plate, 820 Ω cathode; the tank's output lands on
 the grid, which a 220 kΩ leak returns to ground), is set by the 100 kΩ Reverb control, and returns through
 470 kΩ onto the mix driver's grid.

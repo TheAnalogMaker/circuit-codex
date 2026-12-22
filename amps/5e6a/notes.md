@@ -56,7 +56,7 @@ from a tap on the HT winding through 3,300 Ω and a selenium rectifier to
 
 - **Two rectifier tubes.** The 5E6-A keeps the paralleled pair of 5U4GAs the
   Bassman family history describes for the 5D6 line, where the 5F4, 5F6 and
-  5F6-A in this corpus each run one rectifier tube.
+  5F6-A on this site each run one rectifier tube.
 - **The choke sits ahead of the output transformer.** On the 5F4 the centre tap
   takes the first filter node and the choke feeds only the screens and the
   preamp. On the 5E6-A the centre tap and the screens both sit after the choke,
@@ -133,6 +133,6 @@ drawing.
 
 The Bassman family history records the 5F6/5F6-A's long-tailed-pair phase
 inverter as a revision of "the cathodyne splitter" that came before it. This
-circuit is that predecessor: the corpus carries the edge in both directions,
+circuit is that predecessor: this site links the pair in both directions,
 5E6-A → 5F6. Behind the 5E6-A stand the plain 5E6 and the 5D6, neither of them
-a documented circuit here, so this entry claims no ancestor of its own.
+a documented circuit here, so this page claims no ancestor of its own.

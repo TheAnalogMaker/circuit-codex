@@ -82,7 +82,7 @@ The drawing letters the input valve's sections, and that fixes which channel is
 which: V1A's plate feeds the plain volume and V1B's plate feeds the volume
 carrying the 100 pF, so V1B is the bright channel. V1A's printed load reads
 "1■0K", its middle digit a solid blob that cannot be told from a 0 or an 8 on
-this drawing. The corpus keeps 100 kΩ because the chart prints both input
+this drawing. This page keeps 100 kΩ because the chart prints both input
 plates at 220 V on one shared cathode, which a 180 kΩ / 100 kΩ pair could not
 give; that rules 180 kΩ out, it does not read the digit.
 
@@ -108,7 +108,7 @@ hundred milliamps and drag the 440 V rail to about 380 V. The chart's own cell
 for the KT66 grids is an illegible handwritten note.
 
 So the DC model holds the grid line at an ideal −50 V. Nothing on the drawing
-supplies that figure; it is the corpus's earlier assumption, kept so the model
+supplies that figure; it is an earlier modelling assumption, kept so the model
 has a bias at all. The gated rails depend on it through the plate current the
 choke carries. The 0.05 µF that the earlier model treated as a bias filter is
 on the rectifier side of the standby switch, from the GZ34 cathode to the

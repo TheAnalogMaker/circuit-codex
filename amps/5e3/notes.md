@@ -15,7 +15,7 @@ bypassed cathode) → 0.1 µF couplers into the **wipers** of the two 1M volume
 pots, whose grounded ends and joined grid ends make the interactive pair →
 **V2A** 12AX7 (100k plate, 1.5k bypassed cathode) → coupling cap (value not
 legible on the drawing) → **V2B cathodyne phase inverter** → 0.1 µF couplers →
-**V3/V4** 6V6GT pair (220k grid leaks, 1.5k stoppers, shared 250 Ω 5W
+**V3/V4** 6V6GT pair (220k grid leaks, 1.5k stoppers, shared 250 Ω 5 W
 bypassed cathode) → output transformer (8 Ω secondary, as the schematic's "EXTRA 8-Ω SPKR."
 jack implies; the ≈8 kΩ primary is a typical 6V6 push-pull figure, not printed on either page).
 
@@ -31,7 +31,7 @@ channel's wiper node and ground: 500 pF from that node to one end of the tone
 track, and 0.005 µF from the other end to ground. Its wiper sits on the shared
 grid line. It is a treble/cut blend that takes its signal from the instrument
 channel's coupler and feeds the second stage's input. Both pages of the F-EE
-drawing show it this way. Until the 2026-10-03 source audit, the corpus drew
+drawing show it this way. An earlier version of this page drew
 the conventional wiring instead: couplers on the pot ends, the grid off the
 wipers, and the tone network between the V2A plate and the phase-inverter
 grid.
@@ -64,7 +64,7 @@ green from the transformer into one terminal, the chain leaving from the other
 lamp with one terminal, the feed arriving and the chain leaving on it, and its
 return is the holder's shell to the chassis, which the sheet does not draw; the
 board now draws what the sheet draws and declares the chassis return, and the
-heater gate proves every pilot lamp sits across the supply's two legs.
+heater check proves every pilot lamp sits across the supply's two legs.
 
 ## Verification
 

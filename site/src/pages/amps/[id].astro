@@ -341,7 +341,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             — a sheet without it is report-only in CI and says nothing here. */}
         {schematicNetsChecked && (
           <div class="fig-note">
-            <p><strong>Machine-checked drawing.</strong> This sheet is checked in CI against
+            <p><strong>Machine-checked drawing.</strong> This sheet is checked automatically against
               the netlist the simulation solves: every component the netlist models is proved to
               have its terminals on the same nodes in this drawing as in that netlist, so the
               picture and the maths cannot drift apart.</p>
@@ -357,7 +357,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
                 Separate checks cover drawing-to-board agreement, declared heater circuits and
                 polarity where the model can decide it; see <a href="#verification">Verification details</a>
                 for their coverage and findings. Every abstraction this circuit relies on is declared as reviewable data in its
-                own <a href={`${ghDir}/sch_map.yaml`}>sch_map.yaml</a>, and the CI report
+                own <a href={`${ghDir}/sch_map.yaml`}>sch_map.yaml</a>, and the automated check report
                 enumerates each terminal left unchecked.</p>
             </details>
           </div>
@@ -523,7 +523,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             <p>
               {wiringVerified && (
                 <><strong>Machine-checked wiring.</strong> Every modelled part the operating-point
-                netlist places on this board has been verified in CI, terminal for terminal, to be
+                netlist places on this board has been checked automatically, terminal for terminal, to be
                 electrically equivalent to {isVerified
                   ? 'the simulated netlist this circuit is verified against'
                   : "the circuit's simulated netlist"}. </>
@@ -618,7 +618,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
                 published as a draft.</p>
             : <p class="sub">Chart values read from the published drawing — or, where the drawing carries no voltage chart, from the cited published measurements (never reproduced).
                 The simulated column is this circuit's own netlist solved in ngspice by the run
-                that gates it; every deviation beside it is those two numbers compared, not a
+                that governs it; every deviation beside it is those two numbers compared, not a
                 separately stated figure. Tolerances are this project's verification targets:
                 tube-pin nodes carry the
                 tolerance the cited source states, or ±20% — the era's printed convention —
@@ -697,7 +697,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
           <p class="sub">
             {refs.crossChecked
               ? "Every designator in this list appears on the schematic above, and every designator on the schematic appears here — the two are checked against each other in both directions, a valve's two halves counting as one bottle (V1A and V1B are both V1)."
-              : "Reference designators follow the corpus convention; the redrawn schematic is in progress, so this list is not yet checked against one."}
+              : "Reference designators follow the archive convention; the redrawn schematic is not yet complete, so this list is not yet checked against one."}
             {refs.undesignated > 0 && (refs.undesignated === 1
               ? ' One part the drawing carries as an annotation rather than a numbered symbol is listed here without a designator, and stands outside that check.'
               : ` ${countWord(refs.undesignated)} parts the drawing carries as annotations rather than numbered symbols are listed here without designators, and stand outside that check.`)}

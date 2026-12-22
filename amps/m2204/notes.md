@@ -77,7 +77,7 @@ the panel link the drawing labels 'R14'.
 Both sheets of the 2204 STD factory drawing print component values only; neither
 carries a valve-voltage chart. The DC operating points shown for this circuit are
 simulated from the redrawn netlist rather than compared against a published chart,
-and the output-stage operating point in particular is an estimate: the corpus's
+and the output-stage operating point in particular is an estimate: this site's
 CC0 EL34 model is fitted to a single 250 V datasheet anchor, and this circuit runs
 its plates near 470 V. Two artefacts of that extrapolation are visible in the
 figures — a colder-than-real modelling bias is needed to land a physical idle
@@ -91,7 +91,7 @@ An earlier Marshall drawing of the same model number does print voltages — a
 '50W MASTER MODEL / MODEL NO. 2204' sheet dated 11/11/76 — but it draws a
 different circuit: the input triodes still sit in parallel as two channels, and
 the output valves are a 6550 pair for the US market. That revision predates the
-series-connected front end this entry documents, so its figures are cited as
+series-connected front end this page documents, so its figures are cited as
 history, not used as a chart.
 
 ## Which valves

@@ -132,7 +132,7 @@ off a small rotated label beside the two output grid leaks, from a
 bias-tap rectifier, 8 µF, 10 kΩ, then 8 µF with a 56 kΩ bleeder; that one
 figure is read with a wider margin than the horizontal prints.
 
-## Why this entry is draft
+## Why this circuit is a draft
 
 The chain from the plate rail down to every stage is derived through
 resistors the drawing letters, and every printed stage voltage is compared
@@ -158,10 +158,10 @@ Intensity wiper's 0.05 µF, and the Presence control's 1.5 kΩ and 0.1 µF.
 ## Lineage
 
 The 6G5's predecessor is the narrow-panel tweed Pro, the **5E5-A**, which this
-corpus documents — and the metadata carries the derivation edge. The brown
+site documents — and the metadata carries the derivation edge. The brown
 circuit keeps the tweed Pro's 40 W-class output pair and its Presence control,
 and replaces the tube rectifier with silicon diodes, the split-load cathodyne
 with a long-tailed pair, and the single channel with two plus a harmonic
 vibrato. It is the same shape of redesign the 6G3 applies to the tweed
 Deluxe. Behind the 5E5-A stand the earlier tweed Pros, the 5C5 and 5D5, which
-are history-tier entries rather than documented circuits.
+appear on the family timeline rather than as documented circuits.
