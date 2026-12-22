@@ -17,13 +17,13 @@ corrections:
     date: '2026-12-19'
     amps: ['ab763-twin']
     title: AB763 Twin Reverb internal heater centre tap
-    description: 'The 6.3 V heater centre tap is now marked as grounded inside the power transformer, matching the printed factory lettering, instead of drawing an external chassis lead.'
+    description: 'The factory schematic grounds the 6.3 V heater winding''s centre tap inside the power transformer. The board and schematic now show that mark. Before, the board drew no centre tap and only its notes mentioned the internal ground. No lead or connection changed.'
     commit: 4d967bb89dcc00a2c4dbcd34a071c06aab2b4d64
   - id: ab763-heater-wiring-2026-12-19
     date: '2026-12-19'
     amps: ['ab763']
     title: AB763 Deluxe Reverb 6.3 V heater wiring
-    description: 'The 6.3 V heater layer on the board diagram was read from the factory drawing and redrawn with its declared winding, pilot-lamp connection, and socket pin grouping, replacing the previously undeclared layout wiring.'
+    description: 'The board had the pilot lamp in series with the heater chain and pins 4 and 5 of each nine-pin tube on opposite legs, which is the 12.6 V arrangement; pin 9 was not wired and no centre tap was drawn. It now follows the factory drawing: a 6.3 V winding with its centre tap grounded, the lamp across the pair, and pins 4 and 5 tied together. The drawing marks the heater runs with arrows, so the route and socket order remain this site''s own.'
     commit: cee130c2d9dfdb5ad4e52fb3685ec3d399a7248d
   - id: ab165-bias-tap-2026-12-12
     date: '2026-12-12'
@@ -35,7 +35,7 @@ corrections:
     date: '2026-12-12'
     amps: ['ab165']
     title: AB165 heater wiring
-    description: 'The board diagram''s heater wiring was read from the factory drawings and redrawn with explicit socket pin groupings and return declarations.'
+    description: 'The board had the pilot lamp in series with the heater chain and pins 4 and 5 of each nine-pin tube on opposite legs, which is the 12.6 V arrangement; pin 9 was not wired and no centre tap was drawn. It now follows the factory drawing: a 6.3 V winding with its centre tap grounded, the lamp across the pair, and pins 4 and 5 tied together. The drawing marks the heater runs with arrows, so the route and socket order remain this site''s own.'
     commit: b5ac46d9b1e7f1309e228a8004bf653c43a889b8
   - id: aa864-bias-tap-2026-12-12
     date: '2026-12-12'
@@ -47,25 +47,25 @@ corrections:
     date: '2026-12-12'
     amps: ['aa864-bassman']
     title: AA864 Bassman heater wiring
-    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with explicit socket pin groupings and source notes stating where the 6.3 V figure comes from (no AA864 print letters the voltage).'
+    description: 'The board had the pilot lamp in series with the heater chain and pins 4 and 5 of each nine-pin tube on opposite legs, which is the 12.6 V arrangement; pin 9 was not wired. It now follows the factory drawing: a winding with its centre tap grounded, the lamp across the pair, and pins 4 and 5 tied together. Neither factory page prints the heater voltage; 6.3 V follows from how those pins are tied. The drawing marks the heater runs with arrows, so the route and socket order remain this site''s own.'
     commit: 4dcddd34ce0b39d44f19360abd20d11abf5f7e49
   - id: ab763-twin-heater-wiring-2026-12-12
     date: '2026-12-12'
     amps: ['ab763-twin']
     title: AB763 Twin Reverb heater wiring
-    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with explicit socket pin groupings and return declarations.'
+    description: 'The board had the pilot lamp in series with the heater chain and pins 4 and 5 of each nine-pin tube on opposite legs, which is the 12.6 V arrangement; pin 9 was not wired. It now follows the factory drawing: the lamp across the 6.3 V pair, pins 4 and 5 tied together, and neither leg grounded on the board. The drawing marks the heater runs with arrows, so the route and socket order remain this site''s own.'
     commit: 1047886f1568ccce8a0bb21ce6d66d51f45cd341
   - id: 5f6-heater-wiring-2026-12-12
     date: '2026-12-12'
     amps: ['5f6']
     title: 5F6 Bassman heater wiring
-    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with explicit socket pin groupings and return declarations.'
+    description: 'The board had the pilot lamp in series with the heater chain and pins 4 and 5 of each nine-pin tube on opposite legs, which is the 12.6 V arrangement; pin 9 was not wired. It now follows the factory drawing: the lamp across the 6.3 V pair, pins 4 and 5 tied together, and the winding''s centre tap grounded. The drawing marks the heater runs with arrows, so the route and socket order remain this site''s own.'
     commit: ad3346dc6b3a92663aca99b6184587293a962204
   - id: aa764-heater-wiring-2026-12-12
     date: '2026-12-12'
     amps: ['aa764']
-    title: AA764 Champ heater wiring declared
-    description: 'The AA764 heater pins and winding connections were resolved from the factory drawing and declared explicitly on the board diagram.'
+    title: AA764 Champ heater wiring confirmed
+    description: 'The heater wiring on the board did not change. A closer reading of the factory drawing confirmed it at all three sockets, so the page no longer lists it as awaiting a clearer copy.'
     commit: a00534a4d409f8b8257548240f27acc8fb9b6ab5
   - id: 6161-source-reread-2026-12-09
     date: '2026-12-09'
@@ -113,7 +113,7 @@ corrections:
     date: '2026-12-09'
     amps: ['aa1164']
     title: AA1164 heater wiring
-    description: 'The board diagram''s heater wiring was read from the factory drawing and redrawn with its grounded centre tap, hum-balance resistors, and explicit socket pin groupings, replacing the previous undeclared wiring.'
+    description: 'The board had the pilot lamp in series with the heater chain and pins 4 and 5 of each nine-pin tube on opposite legs, which is the 12.6 V arrangement; pin 9 was not wired. It now follows the factory drawing: a 6.3 V winding with its centre tap grounded, the lamp across the pair, and pins 4 and 5 tied together. The drawing also has a 100 Ω resistor from each heater lead to ground; those are in the parts list but not on the board diagram. The drawing marks the heater runs with arrows, so the route and socket order remain this site''s own.'
     commit: 122b6e5851e852b751da2c414b64aa9e47bd1b8b
   - id: ot-unprinted-impedances-2026-11-13
     date: '2026-11-13'
