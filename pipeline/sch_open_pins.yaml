@@ -24,7 +24,7 @@
 #         reason: <one sentence>
 #         added: YYYY-MM-DD
 
-updated: 2026-12-22
+updated: 2026-12-19
 amps:
   ga40:
     - pin: V2.1
@@ -110,8 +110,3 @@ amps:
     - pin: SW3.1
       reason: "The factory sheet draws the echo foot switch open with its second terminal wired to ground. That ground lead is left off here only because the winding check treats a switch as closed, and closed it would short the tank input coil."
       added: 2026-12-19
-
-  aa1164:
-    - pin: VRB.1
-      reason: "Bass is a rheostat: the schematic page draws it with two terminals, and the layout page leaves the control's clockwise lug (the symbol's top pin) with no lead, so that lug is free in the amplifier as well as on the sheet."
-      added: 2026-12-22
