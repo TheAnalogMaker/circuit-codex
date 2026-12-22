@@ -1,8 +1,13 @@
 # 6G3 Deluxe — heater-circuit reads (V2 partial), 2026-12-22
 
-Delegate reads for the 6.3 V heater circuit of `amps/6g3`, made from the factory drawing
-without sight of the second reader's notes. The corpus board's text had been seen before the
-pages were read; the pin results below rest on measurement, not on it.
+Delegate reads for the 6.3 V heater circuit of `amps/6g3`, made from the factory drawing. The
+second reader's notes were not opened.
+
+**The read was not fully blind.** The delegate's session opened with a list of recent commits, and
+one headline summarised the second reader's result: centre tap grounded, green pair, pilot across
+the pair, chain arrowed. Agreement on those points is therefore weaker evidence than two blind
+reads. The headline said nothing about socket pins, glyph shapes or coordinates. The corpus
+board's own text had also been seen before the pages were read.
 
 ## Source and coordinate frame
 
