@@ -54,7 +54,7 @@ that rolls off above about 1.5 kHz — and that feeds **V3b**, a third 100 kΩ /
 cathodes with **no bypass capacitor** (the phase inverter's shared 470 Ω cathode
 resistor is the sheet's other unbypassed one), and whose plate load carries
 **0.003 µF straight across it** (the layout letters ".003"; until
-2026-10-03 this entry read 0.005), a corner near 1.3 kHz. Attenuate, amplify again with local
+an earlier version of this page read 0.005), a corner near 1.3 kHz. Attenuate, amplify again with local
 degeneration, then roll the top off at the plate: gain restored without the
 brightness that would come with it. V3b's plate then meets the Normal channel
 through its own 220 kΩ.
@@ -123,7 +123,7 @@ that does not close. The simulation solves the node at +379 V.
 ## Tube models
 
 The sheet's **7025** is a 12AX7 and uses that model. The **6L6GC** pair runs the
-corpus's own 6L6GC model, fitted to the RCA 6L6-GC data sheet's Class A1
+archive's own 6L6GC model, fitted to the RCA 6L6-GC data sheet's Class A1
 characteristics — so the ratings the load-line explorer draws over this circuit
 are the 6L6GC's 30 W plate dissipation on a 500 V ceiling, which is the headroom
 a +422 V plate rail is asking for.

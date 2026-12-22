@@ -138,7 +138,7 @@ oscillator supply excepted, for the reason above. A separate bias-tap
 rectifier, 8 µF, 10 kΩ, then 8 µF with a 56 kΩ bleeder deliver the fixed
 **−55 V**.
 
-## Why this entry is draft
+## Why this circuit is a draft
 
 The chain from the plate rail down to every stage is derived through
 resistors the drawing letters, and every printed stage voltage is compared
@@ -153,7 +153,7 @@ Schematic Heaven, Prowess Amplifiers — serves the same single 2002 scan:
 byte-identical files, or re-saves of the identical embedded page images with
 no new information in them. Several archives carry only the *following*
 production revision, the 6G4-A (a 2× 5881 output pair and a different preamp
-complement — a different drawing, and the one this entry's own sources
+complement — a different drawing, and the one this page's own sources
 distinguish it from). That one scan is enough: at its full resolution it
 letters every dropper and every rail this circuit uses.
 

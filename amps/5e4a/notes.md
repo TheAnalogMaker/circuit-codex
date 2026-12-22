@@ -114,7 +114,7 @@ sheet's 390 → 385 V drop across the choke is taken by the whole output stage's
 current. This netlist omits output-transformer primary DCR, so the plates sit
 on that node too. The choke's DCR is entered as a plain 60 Ω estimate, not
 fitted; with the whole current crossing it, it lands the +385 V node within a
-tenth of a volt. Until 2026-10-03 this entry drew the centre tap on the
+tenth of a volt. An earlier version of this page drew the centre tap on the
 reservoir side of the choke, a misreading both pages contradict.
 
 ## A note on the drawings

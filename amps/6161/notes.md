@@ -142,7 +142,7 @@ this drawing's bottle numbers cannot be proved.
 The DC netlist covers both channels, the inverter, the output pair and the
 tremolo follower. The tremolo **oscillator** is left out: a running phase-shift
 oscillator's quiescent point is shifted by grid-leak detection and is not a
-static operating point, which is how the corpus treats the AB763 and 6G3
+static operating point, which is how this site treats the AB763 and 6G3
 oscillators too. Here the exclusion is not quite free — that oscillator's
 270 kΩ plate load taps the rail this netlist *derives* rather than drives, so
 the rail and everything under it reads a few volts high by construction. The
@@ -157,6 +157,6 @@ preamp and tremolo, and a 12AX7 inverter — already a paraphase, and already
 biasing its output pair on one shared cathode resistor, at 330 Ω. The revision
 documented here is the one the title-block drawing shows: three 12AX7s, two
 6973s and a 5Y3-GT. The drawing carries no date and no revision box, so the era
-bracket on this entry is an outer bound — the earliest year a dated example of
+bracket on this page is an outer bound — the earliest year a dated example of
 this complement can be cited, to the year Valco folded — rather than a record of
 what was built when.

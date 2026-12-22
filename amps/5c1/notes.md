@@ -1,6 +1,6 @@
 # 5C1 — Wide-panel Champ-style
 
-The earliest circuit-numbered Champ, and the corpus's first octal-preamp
+The earliest circuit-numbered Champ, and the archive's first octal-preamp
 circuit: a single 6SJ7 sharp-cutoff pentode giving one stage of voltage gain,
 one 1 MΩ volume control, a cathode-biased 6V6 single-ended output, and a
 5Y3GT rectifier — no tone control and no phase inverter. Wide-panel tweed
@@ -60,7 +60,7 @@ conventional cathode-biased stages.
 
 The project's tube models are fitted from datasheet anchor points in the
 Koren model form and explicitly carry no grid-current path — a stated
-limitation of the corpus's tube models, and confirmed in the 6SJ7 model's own
+limitation of the archive's tube models, and confirmed in the 6SJ7 model's own
 subcircuit, which ties the grid node only to the plate/cathode through AC-only
 Miller capacitances. Contact bias is exactly
 the mechanism that gap can't reach: with nothing but a capacitor and a
@@ -105,7 +105,7 @@ A genuine factory layout page exists for this circuit — page 2 of the same F-D
 sheet — so the board order and the point-to-point wiring here are read from it
 rather than derived. It runs 6SJ7 preamp stage, 6V6GT output, resistor-dropped
 B+ chain, 5Y3GT rectifier, left to right: the reverse of the rectifier-first
-reading order the four later Champs in this corpus (5E1, 5F1, AA764 and the
+reading order the four later Champs on this site (5E1, 5F1, AA764 and the
 Vibro Champ AA764) all use.
 
 The drawn wiring is proved electrically equivalent to the simulated netlist,

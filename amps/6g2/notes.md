@@ -29,7 +29,7 @@ Tone pot bleeds to ground through 0.005 µF; the other reaches the Volume wiper
 through 500 pF. It is a single-knob blend, the network the 5F10 Harvard draws,
 not a simple treble cut. The Volume wiper is V1B's grid, with no second
 coupler. This network is not in the DC netlist — the grid draws no current, so
-the pots' resistance never sets an operating point, exactly as the corpus
+the pots' resistance never sets an operating point, exactly as this site
 treats every other volume/tone network. V1B, the second stage, has a 100 kΩ
 plate load and a 1.5 kΩ cathode resistor left unbypassed, because the global
 feedback lands there (see Output below).
@@ -43,7 +43,7 @@ ground** — so the grid floats at the tail's own quiescent voltage rather than
 0 V, since no grid current flows to drop anything across the leak. This is the
 identical wiring the sibling **5F10 Harvard** and the descendant **AA964**
 Princeton both use for their own cathodynes (56 kΩ plate, small cathode
-resistor into a 56 kΩ tail, 1 MΩ leak to the junction) — a recipe this corpus
+resistor into a 56 kΩ tail, 1 MΩ leak to the junction) — a recipe this site
 now has three independent factory drawings for. The plate output couples
 0.1 µF into one 6V6's grid; the other 0.1 µF is taken off the cathode pin
 (+56.5 V), not the tail junction, on both pages of the drawing — the way the
@@ -89,7 +89,7 @@ A 125P1A power transformer feeds a 5Y3GT full-wave rectifier, delivering
 tap and the oscillator's own plate load sit on. From there: 1000 Ω · 1 W to
 **+312 V** at the 6V6 screens, then 10 kΩ · 1 W to **+280 V** at the preamp
 and cathodyne rail. A separate 100 kΩ · 5 % feed, a rectifier, a 25 µF · 50 V
-can and a 30 kΩ · 5 % bleeder make the **-35 V** fixed bias.
+can and a 30 kΩ · 5 % bleeder make the **−35 V** fixed bias.
 
 ## The heater circuit, and a correction to the transformer leads
 
@@ -107,7 +107,7 @@ stands in for. The board drawing on this page now states that circuit as data
 and it is machine-checked, both against the valves' own datasheet groupings and
 against the leads drawn.
 
-The same read settles two things this entry had recorded as unresolved. The
+The same read settles two things previously marked as unresolved on this page. The
 transformer's six-lead fan letters, left to right, **yellow · red · red ·
 yellow · black · black**: the reds go to the 5Y3GT's plates, the *yellows* are
 the rectifier's own 5 V filament winding at pins 2 and 8, and the blacks are the
@@ -118,7 +118,7 @@ drawing now letters them as the sheet does. And nothing on the sheet joins the
 short across the 5 V winding, invisible to the equivalence check because that
 winding is not in the simulated netlist. It is gone, and the bias supply's
 100 kΩ feed, which had reached its node only through that link, is now drawn
-from the high-tension leg at plate pin 4, where this entry's parts list and
+from the high-tension leg at plate pin 4, where this page's parts list and
 netlist both say it belongs.
 
 ## Reading against the printed chart
@@ -145,7 +145,7 @@ and 183 V.
 The cathodyne's cathode resistor is read as printed: **1000 Ω**. The 800 ppi
 layout page settles it: its "1000" matches the 1000 Ω dropper's lettering on
 the same page and not V1A's "1500". The 72 ppi schematic is too coarse to
-decide on its own. Until the 2026-10-03 source audit this corpus carried
+decide on its own. An earlier version of this page carried
 1.5 kΩ: an early read of the coarse schematic gave "700", which simulated over 20 % high,
 and 1.5 kΩ was then chosen because it reproduced the printed +56.5 V / +55 V
 pair within 4 %. That was a fit to the chart, not a reading of the ink, and
@@ -174,7 +174,7 @@ the schematic and on the board.
 
 ## Lineage
 
-No ancestor lands in this corpus: the 5F2-A is the Princeton this circuit
+No ancestor appears on this site: the 5F2-A is the Princeton this circuit
 replaces, but it is explicitly not a derivation of it (see above). Forward,
 the AA964 blackface Princeton keeps this circuit's fixed-bias 6V6 pair and its
 cathodyne almost unchanged, refining only the rectifier (5Y3GT → GZ34) and the

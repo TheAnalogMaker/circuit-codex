@@ -56,7 +56,7 @@ circuit with the wiring the sheets draw.
 
 ## The 83, and what a mercury-vapour rectifier does to a supply
 
-The 83 is the only mercury-vapour tube in the corpus, and it behaves nothing
+The 83 is the only mercury-vapour tube on this site, and it behaves nothing
 like the vacuum rectifiers around it. A 5Y3 or a 5U4 is a space-charge device:
 its forward drop climbs steeply with current, so the B+ falls away on loud
 notes — the sag that tweed amps are loved for. The 83 instead strikes an arc in

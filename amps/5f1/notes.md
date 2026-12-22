@@ -36,7 +36,7 @@ With 22k, the downstream stage voltages fall into line as well.
 this circuit get wrong — and the schematic's printed 22K marking confirms
 it.
 
-## A correction: the heater wiring this entry drew, and what the sheet shows
+## A correction: the heater wiring this page drew, and what the sheet shows
 
 The board drawing on this page shipped its 6.3 V heater wiring wrong, and the
 correction is recorded here rather than quietly made.

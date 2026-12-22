@@ -72,7 +72,7 @@ factory never built.
 
 The JTM100 is the JTM45 with its output section doubled, and through the JTM45
 it descends from the tweed 5F6-A Bassman. Forward, it is the circuit Marshall
-catalogued as the **1959** Super Lead: the corpus's `m1959` entry documents the
+catalogued as the **1959** Super Lead: this site's `m1959` page documents the
 July-1970 factory drawing of that model, by which point the KT66 quartet had
 become four EL34s and the choke-and-dropper supply had been rearranged. The
 100-watt line's 50-watt sibling took the same path from JTM50 to the
@@ -103,7 +103,7 @@ The entry is nonetheless published as a **draft**, for two reasons that have
 nothing to do with the chart.
 
 The first is the output stage. The KT66 model is an anchor-point fit taken at
-250 V, a stated limitation of the corpus's tube models; this circuit runs its
+250 V, a stated limitation of this site's tube models; this circuit runs its
 screens at 559 V, and at that operating point the model idles each valve near
 72 mA — about 40 W against
 the KT66's published 25 W rating. Real amplifiers of this type are set far
@@ -122,7 +122,7 @@ reported informationally rather than gated.
 
 The title block reads "BASIC SCHEMATIC FOR MARSHALL 100 WATT SUPER TREM AMP /
 TYPE 1959T", and it is the tremolo version of the head — the same relationship
-the corpus's `jtm45` entry has to its own factory sheet, which is likewise a
+this site's `jtm45` page has to its own factory sheet, which is likewise a
 trem drawing read for the plain head. The sheet's V2 tremolo valve and the
 transistor-driven depth network that shunts the V3A grid node are omitted here,
 which is why the valve numbering skips from V1 to V3. The circuit is filed under

@@ -157,7 +157,7 @@ out in signal order along the chassis on the house eyelet grid — a builder's
 reference for the circuit rather than a record of the factory's tag-strip
 construction, which is what the amplifier actually used. Its point-to-point
 wiring is nonetheless machine-checked: every part the operating-point netlist
-models is verified in CI, terminal for terminal, to sit on the same nets the
+models is checked automatically, terminal for terminal, to sit on the same nets the
 simulation solves. Two details of the drawing are worth naming, because both are
 the factory's own choices rather than the archive's: the designators are OS/065's
 throughout, which means **T2 is the mains transformer and T1 the output
@@ -169,4 +169,4 @@ feedback loop, drawn in by some previous owner from the output transformer back
 towards the front end, with a 1 MΩ resistor and a 0.1 µF capacitor. It is not
 part of the circuit JMI built, it is not in the parts list, and it is not
 modelled. The archive that hosts the sheet flags it as an addition, and so does
-this entry — an amplifier is not defined by what a later hand wished it did.
+this page — an amplifier is not defined by what a later hand wished it did.

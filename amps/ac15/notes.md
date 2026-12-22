@@ -118,7 +118,7 @@ out in signal order along the chassis on the house eyelet grid — a builder's
 reference for the circuit rather than a record of the factory's tag-strip
 construction, which is what the amplifier actually used. Its point-to-point
 wiring is nonetheless machine-checked: every part the operating-point netlist
-models is verified in CI, terminal for terminal, to sit on the same nets the
+models is checked automatically, terminal for terminal, to sit on the same nets the
 simulation solves.
 
 ## The heater layer: a link removed

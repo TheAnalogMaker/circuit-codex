@@ -9,7 +9,7 @@ circuit that reintroduced negative feedback (and the Presence control) after
 the immediately preceding 5E5 had removed both. Mic and instrument each get
 their own gain stage before they are mixed, and the mixed signal gets a
 second gain stage and a cathode follower before the tone controls — the shape
-the 5F4 Super, 5E4-A Super and 5F6-A Bassman in this corpus also use.
+the 5F4 Super, 5E4-A Super and 5F6-A Bassman on this site also use.
 
 ## Circuit walkthrough (short form)
 
@@ -114,7 +114,7 @@ MODEL 5E5-A"), and the board diagram on this page is redrawn from it, left to
 right as the sheet reads. The bias supply, the three 16 µF cans and the
 fixed-bias 6L6GB support sit at the power end, then the driver and cathodyne,
 then the tone network, the second 12AY7 and the 12AY7 input pair. Column
-positions are this entry's own placement of that sequence, not a dimensioned
+positions are this page's own placement of that sequence, not a dimensioned
 transfer of the sheet's grid.
 
 The drawn point-to-point wiring is proved electrically equivalent to the

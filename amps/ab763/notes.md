@@ -37,7 +37,7 @@ the box is a single point.
 
 Both channels draw the same two-knob ladder the blackface AA964 prints — not
 the textbook redrawing of these parts — and the schematic here follows the
-sheet (re-read at lug level 2026-08-03):
+sheet, lug for lug:
 
 - The 250 pF treble capacitor and the 100 kΩ slope resistor both leave the
   plate node; the three capacitors do all the DC blocking.

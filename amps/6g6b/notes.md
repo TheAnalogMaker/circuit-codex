@@ -129,7 +129,7 @@ look at high magnification.
   cold lug and this one lands on a tap part-way up the element, with the
   cold lug bled separately. An earlier drawing here ran the 0.05 µF from the
   plate, had no slope resistor and no 0.1 µF, and tied the tap, the slope
-  foot and the Bass foot into one node; the sheet was re-read lug by lug and
+  foot and the Bass foot into one node; the sheet was read lug by lug and
   the network redrawn with all six parts.
 
 Both readings are corroborated by arithmetic already on the sheet.
