@@ -158,7 +158,7 @@ sign and drift-gates `reference/electrolytics.yaml`.
 | Field | Notes |
 |---|---|
 | `id` | Stub identifier (a `leads[]` endpoint may reference it) |
-| `ref` | Optional BOM ref; when present its value is shown under the label |
+| `ref` | Optional BOM ref; when present its value is shown under the label, and the parts list offers "Show on board" for it. A transformer or choke whose BOM value says only that none is printed ("no number printed") is linked but letters nothing |
 | `kind` | `tube` · `pot` · `jack` · `xfmr` · `choke` · `switch` · `part` |
 | `edge` | `top` · `bottom` · `left` · `right` — which side of the board it sits on |
 | `at` | Position along that edge: a column coordinate for top/bottom, a row coordinate for left/right (fractions allowed) |

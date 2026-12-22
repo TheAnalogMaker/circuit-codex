@@ -146,7 +146,7 @@ offboard:
   - { id: VRINT, ref: VRINT, kind: pot, edge: top, at: 35,   label: "Intensity" }
   - { id: VRSPD, ref: VRSPD, kind: pot, edge: top, at: 38,   label: "Speed" }
   - { id: RSPD,  ref: RSPD,  kind: part, edge: top, at: 41.5, label: "Speed series R" }
-  - { id: JVIB, kind: jack, edge: bottom, at: 36.9, label: "Vibrato pedal" }
+  - { id: JVIB, ref: JVIB, kind: jack, edge: bottom, at: 36.9, label: "Vibrato pedal" }
   - { id: SPK,  ref: JSPK, kind: jack, edge: bottom, at: 45, label: "Spkr" }
   - { id: VRV, ref: VRV, kind: pot, edge: top, at: 51,   label: "Volume" }
   - { id: VRT, ref: VRT, kind: pot, edge: top, at: 56.5, label: "Treble" }

@@ -154,7 +154,7 @@ offboard:
   - { id: V3,   ref: V3,  kind: tube, edge: bottom, at: 22,  label: "V3 · 6V6GT", label_nudge: [0, 16] }   # clear of run[21] along the caption band
   - { id: V4,   ref: V4,  kind: tube, edge: bottom, at: 28,  label: "V4 · 6V6GT", label_nudge: [0, 16] }   # clear of run[21] along the caption band
   - { id: SPK,  kind: jack,  edge: bottom, at: 35,  label: "Spkr jack" }
-  - { id: T1,   kind: xfmr,  edge: right,  at: 0.3, label: "Output trans" }
+  - { id: T1, ref: T1, kind: xfmr,  edge: right,  at: 0.3, label: "Output trans" }
   - { id: V2,   ref: V2,  kind: tube, edge: bottom, at: 41,  label: "V2 · 12AX7" }
   - { id: V1,   ref: V1,  kind: tube, edge: bottom, at: 53,  label: "V1 · 6AT6" }
   - { id: VR2,  ref: VR2, kind: pot,  edge: top, at: 24,  label: "Tone" }
@@ -164,9 +164,9 @@ offboard:
   # pot's right lug to the Volume wiper (V1 audit 2026-10-03, 5f10.md).
   - { id: C4,   ref: C4,  kind: part, edge: top, at: 20.5, label: "C4" }
   - { id: C3,   ref: C3,  kind: part, edge: top, at: 28,   label: "C3" }
-  - { id: JI1,  kind: jack,  edge: top, at: 48,  label: "Input 1" }
-  - { id: JI2,  kind: jack,  edge: top, at: 51,  label: "Input 2" }
-  - { id: JI3,  kind: jack,  edge: top, at: 54,  label: "Input 3" }
+  - { id: JI1, ref: JI1, kind: jack,  edge: top, at: 48,  label: "Input 1" }
+  - { id: JI2, ref: JI2, kind: jack,  edge: top, at: 51,  label: "Input 2" }
+  - { id: JI3, ref: JI3, kind: jack,  edge: top, at: 54,  label: "Input 3" }
 
 # Ground bus — the bare-wire rail just below the bottom eyelet row; cathode,
 # filter, and pot grounds all tie to it.
