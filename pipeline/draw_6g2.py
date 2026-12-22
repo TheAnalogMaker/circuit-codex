@@ -176,8 +176,7 @@ s.wire(GX, 87.43, JPI_X, 87.43)
 s.wire(JPI_X, 87.43, JPI_X, JPI_Y)
 
 # ============================ OUTPUT COUPLERS + 6V6 PAIR =================
-s.caption('Output pair: grounded cathodes, each grid behind a 1.5k stopper.', 200, 40, 1.4)
-s.caption('Fixed bias through a 220k 5% leak off the -35 V line', 200, 44, 1.4)
+s.caption('Output pair: grounded cathodes, fixed bias', 200, 44, 1.4)
 GY3 = 50          # V3 grid row (plate-side output)
 GY4 = JPI_Y        # V4 grid row (tail-junction output)
 
