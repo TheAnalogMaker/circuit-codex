@@ -1,0 +1,29 @@
+# Printed voltages read from the published 5E9-A Tremolux layout sheet
+# (drawing code D-EE, page 2). Page 1 (schematic) carries no voltage labels;
+# page 2 carries Fender's standard notice: "Voltages read to ground with
+# electronic voltmeter. Values shown + or - 20%."
+#
+# One node is driven: BP1 = +395 V (the reservoir / output-transformer centre
+# tap printed on page 2). All other nodes are solved by ngspice.
+#
+# TREMOLO EXCLUSION NOTE. The tremolo bottle (V3) is excluded from netlist.cir
+# because V3A is a running phase-shift oscillator and V3B is direct-coupled to
+# V3A's swinging plate. Unlike the fixed-bias 5G9, V3B DOES couple DC straight
+# into the phase inverter's shared cathode (KP) through the 250 kΩ Depth
+# control, so the unassisted DC solution drops KP (and raises V2A/V2B current,
+# pulling P2A/P2B down). The circuit notes report the static sensitivity check
+# with V3B held at the layout's printed +235 V grid voltage.
+source: "Fender 'Tremolux' Model 5E9-A layout (D-EE, page 2), printed voltages: +395 (reservoir / OT centre tap, driven), +370 (post-2.5 kΩ screen and V3B plate node), +290 (post-22 kΩ preamp and PI feed), +150/+150 (12AY7 plates), +2.4 (shared 12AY7 cathode), +230/+230 (phase-inverter plates), +2.4 (shared phase-inverter cathode), +22.5 (shared 6V6GT cathode; slanted label, decimal faint — could also read +23.5), and on the excluded tremolo bottle +235 (V3A plate / V3B grid), +25 (V3A grid with footswitch open), +205 (V3B cathode), and a slanted arrow note \"+2.1 V. depth cont. min. / +4.5 V. depth cont. max.\""
+nodes:
+  BP2:  { chart: 370, tol_pct: 8,  note: "post-2.5 kΩ screen and V3B plate node — internal target, tighter than the drawing's ±20%" }
+  BP3:  { chart: 290, tol_pct: 8,  note: "post-22 kΩ preamp and phase-inverter feed — internal target" }
+  PAY1: { chart: 150, tol_pct: 20, note: "Channel 1 12AY7 plate, 100 kΩ from +290 V" }
+  PAY2: { chart: 150, tol_pct: 20, note: "Channel 2 12AY7 plate, 100 kΩ from +290 V" }
+  KAY:  { chart: 2.4, tol_pct: 20, note: "shared 12AY7 cathode — both halves over one 820 Ω" }
+  P2A:  { chart: 230, tol_pct: 20, note: "V2A paraphase plate, 220 kΩ from +290 V. Simulated low (+164 V) with V3 excluded because V3B injects DC into KP through the Depth pot; sensitivity run with V3B held at +235 V gives +217 V" }
+  P2B:  { chart: 230, tol_pct: 20, note: "V2B paraphase plate, 220 kΩ from +290 V. Same V3B DC-injection effect as P2A" }
+  KP:   { chart: 2.4, tol_pct: 20, note: "shared 12AX7 paraphase cathode (1.5 kΩ). Simulated low (+1.62 V) with V3 excluded because V3B injects DC into KP through the Depth pot; sensitivity run with V3B held at +235 V gives +2.39 V at minimum depth (250 kΩ)" }
+  K66:  { chart: 22.5, tol_pct: 20, note: "shared 6V6GT cathode across 250 Ω · 5 W. Slanted label on page 2 has a faint decimal point and the second digit could read 2 or 3 (+22.5 V or +23.5 V)" }
+  G2B:  { chart: null, note: "paraphase feedback tap (220 kΩ / 6.8 kΩ junction, V2B grid). The layout prints no voltage here; idles at 0 V with no grid-current model" }
+  G6A:  { chart: null, note: "V4 grid, returned to G2B through 220 kΩ. No voltage printed" }
+  G6B:  { chart: null, note: "V5 grid, returned to ground through 220 kΩ. No voltage printed" }

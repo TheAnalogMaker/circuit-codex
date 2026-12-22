@@ -176,6 +176,9 @@ UNCHECKED_NETWORKS = {
            "the V2A grid line the two volumes' end lugs feed (the volumes are fed on their "
            "wipers). Drawn plate-to-PI-grid until the 2026-10-03 V1 audit found both "
            "drawings had it wrong (F-EE, both pages). No lab model.",
+    "5e9a": "Single-knob blend as the 5E3 and 5G9 draw it (500 pF treble path, "
+            "0.005 uF cut), wiper on the mixing node feeding V2A's grid directly. "
+            "No lab model.",
     "5g9": "Single-knob blend as the 5D3 draws it (500 pF treble path, 0.005 uF cut), "
            "wiper on the mixing node. No lab model.",
     "6g3:normal": "Single-knob blend, one per channel — the 6G3 draws the 5D3 network "

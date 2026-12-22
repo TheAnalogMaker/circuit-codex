@@ -223,6 +223,32 @@ stages:
   ot_primary_note: no number printed — Push-pull output into four 10-inch speakers
   sim_ip_ma: 40.3964
   sim_ig2_ma: 1.9566
+- amp: '5e9a'
+  name_style: Tweed Tremolux-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 395.0
+  screen_node: BP2
+  screen_v: 367.391
+  cathode_node: K66
+  cathode_v: 24.077
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G6A
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: unnumbered — Push-pull output — no part number or impedance printed on either page
+  sim_ip_ma: 44.5473
+  sim_ig2_ma: 3.6069
 - amp: '5f1'
   name_style: Tweed Champ-style
   tube: '6V6GT'
