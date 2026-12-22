@@ -228,6 +228,13 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "6g16:normal": "Tapped-treble two-knob ladder on the Normal channel (100 kOhm slope, "
+                   "250 pF treble, 350 kOhm-A Treble pot with a 70 kOhm tap bled to ground "
+                   "through 0.005 uF, 0.1 uF to the tap and 250 kOhm-A Bass rheostat, "
+                   "0.05 uF and 6.8 kOhm foot; D-FC pages 1 and 3). No lab model yet.",
+    "6g16:bright": "The second of the 6G16's two tapped-treble ladders, on the Bright "
+                   "channel (identical values; the 47 pF bright cap sits across the "
+                   "1 MOhm-A Volume control after the stack). No lab model yet.",
 }
 
 

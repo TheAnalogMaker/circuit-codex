@@ -1,0 +1,132 @@
+* 6G16 (Brown Vibroverb-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from pages 1 (schematic)
+* and 3 (layout) of the published Fender "Vibroverb-Amp" Model 6G16 (D-FC)
+* drawing (see meta.yaml). No drawing reproduced.
+*
+* Preamp bottles V1, V2, V3 and phase inverter V6 are lettered 7025 on the
+* drawing — an alias for the 12AX7 (reference/tubes/12ax7.yaml also_known_as)
+* — so every small-signal stage uses the clean-room 12AX7 model. Note that the
+* reverb driver V4 is a paralleled 12AX7 (NOT a 12AT7 as on later blackface
+* reverb circuits). The output pair is 6L6GC, on models/6l6gc.inc.
+*
+* SHARED CATHODE [A]. Both channels' second stages (V1B Normal and V2B Bright)
+* return their cathodes to boxed [A], a single 820 Ohm / 25 uF network drawn
+* once at the Bright second stage (page 3 links pin 8 of V1 to pin 8 of V2).
+*
+* DC conventions. Two +440 V nodes are DRIVEN: BR (ahead of choke TR2-125C1A,
+* where the 6L6GC plates and OT centre tap sit; OT primary DCR omitted) and BB
+* (boxed [B], after TR2, feeding the 6L6GC screens, the reverb driver via
+* TR4, the tremolo bottle, and the dropper chain). Choke DCR is not printed.
+* Every lower rail is DERIVED through the drawing's own droppers:
+*   BB -> 10k    -> BC (boxed [C], +360 V on layout page 3, phase inverter)
+*   BC -> 10k-1W -> BD (boxed [D], no printed voltage, all preamp stages)
+*
+* Fixed-bias supply (bias tap -> 1k-1W 5% -> silicon diode -> 33k-1/2W 5% ||
+* 25 uF 50 V -> 250k-L Intensity) is replaced by an ideal -62 V source, matching
+* page 1's printed "-62V." at the junction of the two 220k 5% output grid
+* leaks. Page 3's bias box prints "-52V"; that discrepancy is documented in
+* voltages.yaml and notes.md (at -62 V each 6L6GC idles at 6.3 mA; at -52 V
+* each idles at 22.4 mA). The 250k-L Intensity pot carries zero DC grid
+* current so it moves no static operating point.
+*
+* The 10k negative-feedback resistor returns from the speaker hot lead (~0 V DC
+* through TR3 secondary) so at DC it parallels the 4.7k resistor at the foot
+* of the phase-inverter tail. DC-open capacitors are modelled where both leads
+* land on named DC nodes (cathode bypasses, 100 pF fizz cap from page 3, PI
+* output couplers, cold-grid bypass). Controls, tone stacks, reverb send/mix
+* caps, and the excluded tremolo bottle V5 stay omitted.
+*
+* EXCLUDED — tremolo bottle V5 (12AX7): V5A is a running phase-shift oscillator
+* (+230 V plate, +2.0 V cathode) and V5B is its direct-coupled cathode-follower
+* output-bias modulator (+440 V plate on [B]). Neither has a static DC point.
+* Both connect to driven node BB ([B]), so leaving V5 out moves no derived
+* node below it.
+.include models/12ax7.inc
+.include models/6l6gc.inc
+
+VBR BR 0 DC 440
+VBB BB 0 DC 440
+VBIAS NBIAS 0 DC -62
+
+* --- Rail dropper chain: [B] -> 10k -> [C] -> 10k-1W -> [D] ---
+RD1 BB BC 10k
+RD2 BC BD 10k
+
+* --- V1 (7025 = 12AX7) Normal channel ---
+* V1A first stage: 100k plate off [D], 1500 / 25u cathode, 1M grid leak.
+RLN1 BD PN1 100k
+XV1A PN1 GN1 KN1 12AX7
+RGN1 GN1 0 1meg
+RKN1 KN1 0 1500
+CKN1 KN1 0 25u
+* V1B second stage: 220k plate off [D], grid returned via 1M-A volume pot,
+* cathode on shared node KA (boxed [A]).
+RLN2 BD PN2 220k
+XV1B PN2 GN2 KA 12AX7
+RGN2 GN2 0 1meg
+
+* --- V2 (7025 = 12AX7) Bright channel ---
+* V2A first stage: 100k plate off [D], 1500 / 25u cathode, 1M grid leak.
+RLB1 BD PB1 100k
+XV2A PB1 GB1 KB1 12AX7
+RGB1 GB1 0 1meg
+RKB1 KB1 0 1500
+CKB1 KB1 0 25u
+* V2B second stage: 82k plate load + 22k decoupler to [D] (node PB1D feeds
+* the .02 + 470k send to the mix stage V3A); cathode on shared node KA.
+RLB2 PB1D PB2 82k
+RDB2 BD PB1D 22k
+XV2B PB2 GB2 KA 12AX7
+RGB2 GB2 0 1meg
+
+* --- Shared cathode [A]: single 820 Ohm / 25 uF carrying V1B + V2B ---
+RKA KA 0 820
+CKA KA 0 25u
+
+* --- V3 (7025 = 12AX7) Reverb recovery (V3B) + Bright/Reverb mix (V3A) ---
+* V3B reverb recovery: 100k off [D], 1500 / 25u cathode, 220k grid leak.
+RLR1 BD PR1 100k
+XV3B PR1 GR1 KR1 12AX7
+RGR1 GR1 0 220k
+RKR1 KR1 0 1500
+CKR1 KR1 0 25u
+* V3A mix amp: 100k off [D], 1500 unbypassed cathode, grid returned via 470k
+* from the 100k-L Reverb pot wiper (~0 V DC).
+RLM1 BD PM1 100k
+XV3A PM1 GM1 KM1 12AX7
+RGM1 GM1 0 470k
+RKM1 KM1 0 1500
+
+* --- V4 (12AX7) Reverb driver — both halves paralleled ---
+* Plates fed from [B] through TR4 (125A20A) primary DCR (modeled 200 Ohm).
+* Shared 1k-1W / 25u cathode, 1M grid leak.
+RTR4 BB PRD 200
+XV4A PRD GRD KRD 12AX7
+XV4B PRD GRD KRD 12AX7
+RGRD GRD 0 1meg
+RKRD KRD 0 1k
+CKRD KRD 0 25u
+
+* --- V6 (7025 = 12AX7) Long-tailed-pair phase inverter off [C] ---
+RLPA BC PPIA 82k
+XV6A PPIA GPIA KPI 12AX7
+RGPA GPIA JPI 1meg
+RLPB BC PPIB 100k
+XV6B PPIB GPIB KPI 12AX7
+RGPB GPIB JPI 1meg
+RTAIL KPI JPI 820
+RT2 JPI NFB 6800
+RNF1 NFB 0 4700
+RNFB NFB 0 10k
+CPIB GPIB NFB 0.1u
+CPP PPIA PPIB 100p
+
+* --- Output pair V7 / V8 (6L6GC, fixed bias) ---
+C1 PPIA G61 0.1u
+C2 PPIB G62 0.1u
+RGL1 NBIAS G61 220k
+RS1 BB S61 470
+XV7 BR S61 G61 0 6L6GC
+RGL2 NBIAS G62 220k
+RS2 BB S62 470
+XV8 BR S62 G62 0 6L6GC
