@@ -131,6 +131,8 @@ The set of sockets on the chain was right, and its order was already described a
 
 ## Seen in passing, not changed
 
+These were read by eye from crops, not measured.
+
 The two halves of V2 and of V1 are drawn the other way round from the sheet
 (p1 4100,1100-6400,3320):
 - V2: the sheet puts the driver on pins 1/2/3 (+165 V, +1.4 V) and the tremolo oscillator on
@@ -140,3 +142,7 @@ The two halves of V2 and of V1 are drawn the other way round from the sheet
 
 The halves of a 12AX7 are interchangeable, so the circuit is the same, but the pin numbers are not
 the sheet's. This is outside the heater work and needs its own decision.
+
+The bias feed also lands on a different rectifier pin. The sheet runs the bias board's 100 kΩ lead to
+GZ34 pin 4 (p1 480,1300-1000,3050); the board draws it from pin 6. Both pins are HT winding ends, so
+the bias supply works the same way.
