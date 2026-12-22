@@ -305,9 +305,8 @@ s.glabel("MIXG", 190, teer + 3.81, 0)
 
 # ============================ BIAS SUPPLY (band 2, right) ============
 YB = 120
-s.text("Bias supply: 100 k feed off the HT winding, diode, 25 µF can, 22 k bleeder; "
-       "the Intensity control's track ends here and its wiper is the -34 V line",
-       250, 110, 1.3)
+s.text("Bias supply: 100 k feed off the HT winding, diode, 25 µF can, 22 k bleeder.", 250, 106, 1.3)
+s.text("The Intensity control's track ends here and its wiper is the -34 V line", 250, 110, 1.3)
 s.glabel("BIAS FILTER", 252, YB, 180)
 s.wire(252, YB, 275.92, YB)
 s.junction(260, YB)

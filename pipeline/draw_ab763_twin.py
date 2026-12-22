@@ -581,8 +581,8 @@ s.wire(478.89, 135.46, 486, 135.46)
 s.glabel("SPKR", 486, 135.46, 0)
 s.wire(478.89, 140.54, 486, 140.54)
 s.glabel("GND", 486, 140.54, 0)
-s.text("Speaker jack and extension jack: two 12-inch speakers on the 4 Ω secondary; "
-       "the 820 Ω feedback resistor comes from the winding's hot end", 424, 250, 1.4)
+s.text("Speaker jack and extension jack: two 12-inch speakers on the 4 Ω secondary.", 424, 246, 1.4)
+s.text("The 820 Ω feedback resistor comes from the winding's hot end", 424, 250, 1.4)
 
 # ============================ POWER SUPPLY (bottom) ==================
 YPW = 350
