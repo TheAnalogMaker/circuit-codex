@@ -1,0 +1,79 @@
+tube: 6sn7gt
+name: 6SN7GT
+also_known_as: ["6SN7", "6SN7-GT", "6SN7GTA", "6SN7GTB", "12SN7GT (12.6 V heater)"]
+role: >-
+  Medium-mu (µ=20) twin triode on an octal base — the octal counterpart of the
+  9-pin 6CG7, and the mixer and reverb-driver bottle of the May 1961 Ampeg
+  Reverberocket R-12-R. Two electrically independent triodes share one common
+  6.3 V heater on pins 7 and 8, with each unit rated to 2.5 W of plate
+  dissipation and 300 V on the plate.
+model:
+  file: models/6sn7gt.inc
+  anchor: "Va=250 V, Vg=−8 V → Ia=9 mA, gm=2600 µmho, rp=7700 Ω, µ=20"
+  anchor_source: "Tung-Sol 6SN7GT data sheet, Plate 1584, July 31, 1945 — Class A1 amplifier, typical operating conditions and characteristics, each unit"
+  anchor_source_url: https://frank.pocnet.net/sheets/127/6/6SN7GT.pdf
+  note: >-
+    Single-anchor Koren fit at the 250 V column (KP and KG1 solved to reproduce
+    plate current and transconductance exactly there; µ=20 and EX=1.5 fixed).
+    The sheet's own gm·rp confirms the printed amplification factor at both
+    tabulated columns: 2600 µmho × 7700 Ω = 20.02 at 250 V and
+    3000 µmho × 6700 Ω = 20.10 at 90 V. KVB stays at the project triode default
+    (300 V²) per METHODOLOGY.md because the two columns move the grid voltage
+    alongside the plate voltage and so do not isolate KVB.
+  known_limitation: >-
+    Single-anchor fit at the 250 V, −8 V point. Checked unfitted against the
+    sheet's other Class A1 values: at Va=90 V, Vg=0 V the model reads 8.42 mA
+    against 10 mA printed (16% low) and gm 2749 µmho against 3000 µmho (8% low);
+    plate resistance at the anchor reads 7.31 kΩ against 7700 Ω printed (5% low),
+    so effective µ there is 19.0 rather than 20. No grid-current model; heater
+    not modelled.
+max_ratings:
+  note: >-
+    RMA standard M8-210 ratings, amplifier service, each unit. The sheet also
+    notes that DC resistance in the grid circuit should not exceed 1.0 MΩ under
+    maximum rated conditions per unit.
+  items:
+    - { label: "Maximum plate voltage", value: "300 V" }
+    - { label: "Minimum grid voltage", value: "0 V" }
+    - { label: "Maximum plate dissipation", value: "2.5 W" }
+    - { label: "Maximum DC grid-circuit resistance", value: "1.0 MΩ per unit" }
+  limits:
+    plate_dissipation_w: 2.5
+    plate_voltage_v: 300
+  rating_system: design-centre
+  source: "Tung-Sol 6SN7GT data sheet, Plate 1584, July 31, 1945 — Ratings (interpreted according to RMA standard M8-210), amplifier — each unit"
+  source_url: https://frank.pocnet.net/sheets/127/6/6SN7GT.pdf
+basing:
+  code: 8BD
+  base: octal
+  view: bottom
+  source: >-
+    Tung-Sol 6SN7GT data sheet, Plate 1584, July 31, 1945 — bottom-view diagram
+    on an intermediate-shell octal 8-pin base (glass bulb T-9). Matches the 8BD
+    pinout (1/2/3 = G/P/K, 4/5/6 = G/P/K, 7/8 = H/H). The diagram does not
+    label which triode is T1 and which is T2, so unit numbering here follows the
+    site's 6SL7GT 8BD convention (pins 4/5/6 unit 1, pins 1/2/3 unit 2).
+  pins:
+    1: { element: grid, unit: 2 }
+    2: { element: plate, unit: 2, hv: true }
+    3: { element: cathode, unit: 2 }
+    4: { element: grid, unit: 1 }
+    5: { element: plate, unit: 1, hv: true }
+    6: { element: cathode, unit: 1 }
+    7: { element: heater }
+    8: { element: heater }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.6
+      legs: [[7], [8]]
+  source: >-
+    Tung-Sol 6SN7GT data sheet, Plate 1584, July 31, 1945 — coated unipotential
+    cathode, heater 6.3 V AC or DC at 0.6 A, common to both triode sections.
+  source_url: https://frank.pocnet.net/sheets/127/6/6SN7GT.pdf
+used_in: ["r12r"]
+datasheets:
+  - publisher: Tung-Sol
+    designation: 6SN7GT (Plates 1584–1586, July 31, 1945)
+    url: https://frank.pocnet.net/sheets/127/6/6SN7GT.pdf
+    confidence: high
