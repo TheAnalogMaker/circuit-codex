@@ -45,6 +45,8 @@ s = Sch()
 # measured voltage beside each plate lead (above the glass) and cathode lead (below).
 TEE = 12.62      # valve centre -> plate tee (pin at 7.62, then a 5 mm lead)
 RAIL = 10.5      # plate tee -> rail line (the load resistor stands between)
+# Spacing rule: a flag's anchor stands at least 5 mm from any other net's wire, and
+# parallel wires of different nets at least 2.5 mm apart, or they read as joined.
 KDROP = 11.5     # valve centre -> cathode network
 CDX = 11.0       # cathode resistor -> its bypass capacitor
 
@@ -238,7 +240,7 @@ s.junction(XT, TV)
 
 # ============================ REVERB ROW =============================
 YL = YV + 27.5                 # the send's lane to the driver
-YR = YL + 25.62
+YR = YL + 27.62
 TR = YR - TEE
 s.text("Reverb", 4.5, YR - 15, 1.6)
 # CRS 500p into the paralleled 12AT7 driver's grids; RGRD 1M returns them
@@ -317,8 +319,8 @@ run((174.81, TR + 6), (XM, TR + 6), (XM, YV))
 # node toward ground. A running oscillator has no static operating point, so V5
 # is excluded from the DC netlist and none of this wiring is DC-checked.
 YRAW = YR + 27             # raw bias lane, from the bias supply to the 2.2M
-YB2 = YRAW + 5               # the tremolo's B+2 line
-YLD = YB2 + 12.5             # ladder line
+YB2 = YRAW + 5.2               # the tremolo's B+2 line
+YLD = YB2 + 14.5             # ladder line
 TT = YLD + 9                 # plate tees
 YT = TT + TEE
 s.text("Tremolo: a running oscillator,", 4.5, YT + 12, 1.4)
@@ -469,17 +471,20 @@ for ty, d, cref, gref, sref, rref in ((TA, 1, "C1", "RGL1", "R7s", "RS1"),
     py = ty - d * 8.255
     run((XO6, py), (XO6, py - d * 4.5), (XPL, py - d * 4.5), (XPL, YJ - d * 5.08))
 s.junction(XGL, YJ)
-s.glabel("-35V", XGL, YJ, 0)
+run((XGL, YJ), (XGL + 3, YJ))
+s.glabel("-35V", XGL + 3, YJ, 0)
 s.junction(XO6, YJ)
-s.gnd(XO6, YJ, rot=0)
+run((XO6, YJ), (XO6 + 5, YJ))
+s.gnd(XO6 + 5, YJ, rot=0)
 s.junction(XS2, YJ)
-s.glabel("B+2", XS2, YJ, 180)
+run((XS2, YJ), (XS2 - 3, YJ))
+s.glabel("B+2", XS2 - 3, YJ, 180)
 XOT = XPL + 13
 s.sym("OT_PP", "T3", "125A1A", XOT, YJ, ly=-13.2)
 run((XPL, YJ - 5.08), (XOT - 8.89, YJ - 5.08))
 run((XPL, YJ + 5.08), (XOT - 8.89, YJ + 5.08))
 s.glabel("B+1", XOT - 8.89, YJ, 180)          # centre tap
-XSEC = XOT + 13
+XSEC = XOT + 14.5
 run((XOT + 8.89, YJ - 2.54), (XSEC, YJ - 2.54))
 s.glabel("SPKR", XSEC, YJ - 2.54, 90)
 s.junction(XSEC, YJ - 2.54)
@@ -497,7 +502,8 @@ for key, name in (("pri1", "MAINS"), ("pri2", "MAINS N")):
     x, y = pt[key]
     run((x, y), (x - 2, y))
     s.glabel(name, x - 2, y, 180)
-s.gnd(*pt["ht_ct"], rot=0)
+run(pt["ht_ct"], (XPT + 16.5, YP))
+s.gnd(XPT + 16.5, YP, rot=0)
 # HT winding -> the GZ34's two plates
 XVB, XVA = XPT + 34, XPT + 46
 YK = YP + 17                                  # rectifier cathode / B+ line
@@ -505,21 +511,21 @@ yv = YP + 6.6
 va = s.diode_tube("V9A", "GZ34", XVA, yv, lx=6.0, ly=-3.4)
 vb = s.diode_tube("V9B", "GZ34", XVB, yv, lx=-10.8, ly=1.0)
 run(pt["ht_a"], (XVA, YP - 5.08), va["a"])
-run(pt["ht_b"], (XPT + 22, YP + 5.08), (XPT + 22, YP - 2.6), (XVB, YP - 2.6), vb["a"])
+run(pt["ht_b"], (XPT + 22, YP + 5.08), (XPT + 22, YP - 2.4), (XVB, YP - 2.4), vb["a"])
 run(vb["k"], (XVB, YK))
 run(va["k"], (XVA, YK))
 s.junction(XVA, YK)
 # the rail chain, left to right: C10/B+1, choke, C11/B+2, RD1, C12/B+3, RD2, C13/B+4
 x10 = XVA + 10
-nodes = [("C10", "B+1", x10), ("C11", "B+2", x10 + 23), ("C12", "B+3", x10 + 42),
-         ("C13", "B+4", x10 + 61)]
-s.sym("CHOKE", "T2", "125C3A", x10 + 11.5, YK, lx=-4.0, ly=-6.4)
-run((XVB, YK), (x10 + 3.88, YK))
-run((x10 + 19.12, YK), (x10 + 28.69, YK))
-s.series_h("R", "RD1", "10k", x10 + 32.5, YK)
-run((x10 + 36.31, YK), (x10 + 47.69, YK))
-s.series_h("R", "RD2", "10k", x10 + 51.5, YK)
-run((x10 + 55.31, YK), (x10 + 61, YK))
+nodes = [("C10", "B+1", x10), ("C11", "B+2", x10 + 25), ("C12", "B+3", x10 + 46),
+         ("C13", "B+4", x10 + 67)]
+s.sym("CHOKE", "T2", "125C3A", x10 + 12.5, YK, lx=-4.0, ly=-6.4)
+run((XVB, YK), (x10 + 4.88, YK))
+run((x10 + 20.12, YK), (x10 + 31.69, YK))
+s.series_h("R", "RD1", "10k", x10 + 35.5, YK)
+run((x10 + 39.31, YK), (x10 + 52.69, YK))
+s.series_h("R", "RD2", "10k", x10 + 56.5, YK)
+run((x10 + 60.31, YK), (x10 + 67, YK))
 for cref, rail, x in nodes:
     s.junction(x, YK)
     s.sym("C", cref, "16u", x, YK + 3.81, lx=2.8, ly=0.6)
@@ -533,11 +539,11 @@ for cref, rail, x in nodes:
 # right to left, so the raw supply runs straight on to the tremolo's 2.2M.
 s.text("Bias supply (25u 50 V, + to ground)", XPT - 31, YRAW - 10, 1.4)
 XTAP = XPT + 19
-run(pt["tap"], (XTAP, pt["tap"][1]), (XTAP, YRAW), (XTAP - 4.19, YRAW))
+run(pt["tap"], (XPT + 11, pt["tap"][1]), (XPT + 11, YRAW + 8), (XTAP, YRAW + 8), (XTAP, YRAW), (XTAP - 4.19, YRAW))
 reversed_h("R", "RBIAS", "470 1W", XTAP - 8, YRAW)
 run((XTAP - 11.81, YRAW), (XTAP - 13.92, YRAW))
 s.sym("DIODE_SS", "DBIAS", "Si", XTAP - 19, YRAW, lx=-2.0, ly=-5.4)
-XCB, XBAL = XPT - 8, XPT - 26
+XCB, XBAL = XPT - 8, XPT - 28
 run((XTAP - 24.08, YRAW), (XPED, YRAW))
 s.junction(XCB, YRAW)
 # One filter cap: the C-FD sheet letters it "-25 / +50" (25 µF, 50 V) on a single
@@ -551,7 +557,8 @@ s.junction(XBAL, YRAW)
 run((XBAL, YRAW), (XBAL, YRAW + 2.19))
 s.sym("POT", "VRBAL", "10k bal", XBAL, YRAW + 6, lx=2.4, ly=3.6)
 run((XBAL, YRAW + 9.81), (XBAL, YRAW + 12))
-s.glabel("-35V", XBAL + 5.08, YRAW + 6, 0)
+run((XBAL + 5.08, YRAW + 6), (XBAL + 9, YRAW + 6))
+s.glabel("-35V", XBAL + 9, YRAW + 6, 0)
 s.sym("R", "RBAL", "10k", XBAL, YRAW + 15.81, ly=0.6)
 s.gnd(XBAL, YRAW + 19.62)
 
