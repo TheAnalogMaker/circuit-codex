@@ -6,7 +6,8 @@ One connected circuit, read left to right. Two preamp rows (Normal, Vibrato) run
 the mix bus; the long-tailed pair, the 6V6 pair and the output transformer follow it
 to the right. The reverb row hangs under the Vibrato row and returns into the mix
 driver's grid; the tremolo row lies under that and rises to the mix driver's output.
-The power and bias supplies fill the lower right, rails in order left to right.
+The power supply runs along the bottom right, rails in order left to right, with the
+bias supply above its transformer.
 
 Redrawn from circuit facts — never a trace of a factory drawing. Rails: B+1 = +420
 at the OT centre tap (+415 at the 6V6 plates), B+2 = +415 the drawing's node [B] (post-choke: screens,
@@ -388,7 +389,7 @@ s.gnd(XT, TT - 1.27)
 # The pair is drawn about its tail: V6A upright, V6B turned over, so the two
 # cathodes meet and each plate leaves toward its own 6V6.
 XPI = 272
-YA = YN + 8                   # hot half
+YA = YN + 21                  # hot half
 YJ = YA + 15                  # tail junction, the axis of the output section
 YB = YA + 30                  # cold half
 s.text("Phase inverter", XPI - 36, YA - 17, 1.6)
@@ -413,7 +414,7 @@ run((XF, YB), (XC - 3.81, YB))
 for g, ref in ((YA, "RGPA"), (YB, "RGPB")):
     mid = (g + YJ) / 2
     s.junction(XG, g)
-    s.sym("R", ref, "1M", XG, mid, ly=-1.2)
+    s.sym("R", ref, "1M", XG, mid, lx=-6.6 if ref == "RGPA" else 2.2, ly=-1.2)
     run((XG, min(g, YJ)), (XG, mid - 3.81))
     run((XG, mid + 3.81), (XG, max(g, YJ)))
 s.junction(XG, YJ)
@@ -444,7 +445,7 @@ for ty, d, ref, val in ((TA, -1, "RLPA", "82k 5%"), (TB, 1, "RLPB", "100k 5%")):
 # schematic letters "1500" in both grid leads, and the layout mounts one on each
 # 6V6 socket, pin 5 to the pin-1 tie lug. DC-transparent (sch_map series_bridge).
 XGL, XO6, XS2, XPL = XPI + 24, XPI + 50, XPI + 75, XPI + 81
-s.text("Output", XO6 - 14, YA - 17, 1.6)
+s.text("Output", XO6, YA - 28, 1.6)
 s.pentode("V7", "6V6GT", XO6, TA)
 s.sym("PENTODE", "V8", "6V6GT", XO6, TB + 0.635, mirror="x", lx=6.2, ly=5.2)
 for ty, d, cref, gref, sref, rref in ((TA, 1, "C1", "RGL1", "R7s", "RS1"),
@@ -489,8 +490,8 @@ run((XSEC, YJ - 2.54), (XSEC, YNF), (XC + 3.81, YNF))
 # ============================ POWER SUPPLY ===========================
 s.note('PT 125P23B 330-0-330 (125P33A on the export model), GZ34 full-wave, choke 125C3A. The standby switch sits between C10 and the output transformer centre tap.')
 s.note('CDEATH hangs from the pole of the ground switch, which joins it to either mains lead ahead of the AC switch and the fuse. Modern builds leave it out.')
-XPT, YP = 250, YNF + 25
-s.text("Power supply", XPT + 14, YP - 11, 1.6)
+XPT, YP = 250, YRAW + 34
+s.text("Power supply", XPT + 32, YP - 13, 1.6)
 pt = s.pt("T1", "125P23B", XPT, YP, tap=True)   # pin 6 = the bias tap (see BIAS SUPPLY)
 for key, name in (("pri1", "MAINS"), ("pri2", "MAINS N")):
     x, y = pt[key]
@@ -499,7 +500,7 @@ for key, name in (("pri1", "MAINS"), ("pri2", "MAINS N")):
 s.gnd(*pt["ht_ct"], rot=0)
 # HT winding -> the GZ34's two plates
 XVB, XVA = XPT + 34, XPT + 46
-YK = YP + 54                                  # rectifier cathode / B+ line
+YK = YP + 17                                  # rectifier cathode / B+ line
 yv = YP + 6.6
 va = s.diode_tube("V9A", "GZ34", XVA, yv, lx=6.0, ly=-3.4)
 vb = s.diode_tube("V9B", "GZ34", XVB, yv, lx=-10.8, ly=1.0)
