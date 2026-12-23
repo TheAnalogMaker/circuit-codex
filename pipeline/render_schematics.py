@@ -14,7 +14,8 @@ one, in brackets; a supply the model is given counts as simulated). A pin gets a
 net to a netlist node. Nothing is guessed: an unsolved net carries no figure.
 
 A capacitor gets a '+' only where the DC sign is known: one end on ground, the
-other on a node or rail whose volts are known, or on a cathode pin.
+other on a node or rail whose volts are known, or on a cathode pin; or the parts
+list says "+ to ground". One with no known sign is reported, and fails --check.
 
     python3 render_schematics.py            # every amp in SHEETS
     python3 render_schematics.py 5e3        # one amp
@@ -108,6 +109,7 @@ class Sheet:
         self.solid: list = []      # boxes lettering must keep off
         self.placed: list = []     # (box, what) of placed lettering
         self.clash: list = []
+        self.unsigned: list = []   # electrolytics whose + nothing states
         self.wire_out, self.sym_out, self.text_out = [], [], []
 
     # ---- volts --------------------------------------------------------
@@ -183,7 +185,9 @@ class Sheet:
             for num, p in self.G.nets.pins.get(ref, {}).items():
                 q = (min(max(p[0], box[0]), box[2]), min(max(p[1], box[1]), box[3]))
                 self.solid.append(seg_box(p, q, 0.25))
-            self.items.append(dict(ref=ref, val=pretty(val, kind, rating.group(1) + " V" if rating else None),
+            many = re.search(r"\(×(\d)\)", str(row.get("value", "")))
+            self.items.append(dict(ref=ref, val=(f"{many.group(1)} × " if many else "")
+                                   + pretty(val, kind, rating.group(1) + " V" if rating else None),
                                    kind=kind, box=box, c=(s.position.X, s.position.Y),
                                    upright=ang % 180 == 0 and kind not in ("OT_PP", "OT_SE", "PT", "CHOKE", "TANK", "OPTO")))
 
@@ -207,7 +211,9 @@ class Sheet:
                 f = -1 if up == "2" else 1
                 arc = [(x / 10, f * (-0.5 - 0.055 * (x / 10) ** 2 * 1.6)) for x in range(-19, 20, 2)]
                 out += [L([(-1.9, 0.5 * f), (1.9, 0.5 * f)], 0.42), L(arc, 0.42)]
-                if up:
+                if not up:
+                    self.unsigned.append(ref)
+                else:
                     a = at(-1.7, 1.35 * f)
                     out += [self.line([(a[0] - .5, a[1]), (a[0] + .5, a[1])], .24),
                             self.line([(a[0], a[1] - .5), (a[0], a[1] + .5)], .24)]
@@ -249,6 +255,9 @@ class Sheet:
         gnd = self.G.term("<GND>")
         for a, b in (("1", "2"), ("2", "1")):
             if r[b] == gnd and r[a] != gnd:
+                # A parts-list row that says so outranks the sign read off the net.
+                if re.search(r"(?<!\w)\+ to ground", str((self.bom.get(ref) or {}).get("role", ""))):
+                    return b
                 s = self.sign(r[a])
                 return a if s == 1 else b if s == -1 else None
         return None
@@ -547,6 +556,8 @@ def main(argv) -> int:
                 print(f"{amp}: schematic.svg is not what the renderer draws — run render_schematics.py"); bad += 1
         else:
             out.write_text(svg)
+        for ref in sh.unsigned:
+            print(f"{amp}: {ref} is an electrolytic with no + known"); bad += check
         for what in sh.near_misses():
             print(f"{amp}: {what}"); bad += check
         for what, c in sh.clash:

@@ -179,7 +179,7 @@ s.wire(ot["sec_c"][0], ot["sec_c"][1], 222.25, ot["sec_c"][1])
 s.glabel("GND", 222.25, ot["sec_c"][1], 0)
 
 # ---- power supply -------------------------------------------------------
-s.text("Power supply — 325-0-325 PT secondary, 5Y3GT full-wave", 25, 167.0, 1.6)
+s.text("Power supply — 325-0-325 PT secondary, 5Y3GT full-wave", 85, 172.0, 1.6)
 for x, ref, ht in [(45.72, "V5A", "HT_A"), (58.42, "V5B", "HT_B")]:
     s.glabel(ht, x, 169.5, 90)
     s.wire(x, 169.5, x, 172.16)

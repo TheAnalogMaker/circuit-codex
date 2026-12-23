@@ -471,7 +471,9 @@ for ty, d, cref, gref, sref, rref in ((TA, 1, "C1", "RGL1", "R7s", "RS1"),
 s.junction(XGL, YJ)
 s.glabel("-35V", XGL, YJ, 0)
 s.junction(XO6, YJ)
-s.gnd(XO6, YJ, rot=0)
+# on a stub of its own: set on the cathode wire the sign read as part of it
+run((XO6, YJ), (XO6 + 6, YJ))
+s.gnd(XO6 + 6, YJ)
 s.junction(XS2, YJ)
 s.glabel("B+2", XS2, YJ, 180)
 XOT = XPL + 13
@@ -537,7 +539,7 @@ run(pt["tap"], (XTAP, pt["tap"][1]), (XTAP, YRAW), (XTAP - 4.19, YRAW))
 reversed_h("R", "RBIAS", "470 1W", XTAP - 8, YRAW)
 run((XTAP - 11.81, YRAW), (XTAP - 13.92, YRAW))
 s.sym("DIODE_SS", "DBIAS", "Si", XTAP - 19, YRAW, lx=-2.0, ly=-5.4)
-XCB, XBAL = XPT - 8, XPT - 26
+XCB, XBAL = XPT - 5.5, XPT - 26
 run((XTAP - 24.08, YRAW), (XPED, YRAW))
 s.junction(XCB, YRAW)
 # One filter cap: the C-FD sheet letters it "-25 / +50" (25 µF, 50 V) on a single
@@ -551,7 +553,8 @@ s.junction(XBAL, YRAW)
 run((XBAL, YRAW), (XBAL, YRAW + 2.19))
 s.sym("POT", "VRBAL", "10k bal", XBAL, YRAW + 6, lx=2.4, ly=3.6)
 run((XBAL, YRAW + 9.81), (XBAL, YRAW + 12))
-s.glabel("-35V", XBAL + 5.08, YRAW + 6, 0)
+run((XBAL + 5.08, YRAW + 6), (XBAL + 9, YRAW + 6))   # clear of the wiper's own arrow
+s.glabel("-35V", XBAL + 9, YRAW + 6, 0)
 s.sym("R", "RBAL", "10k", XBAL, YRAW + 15.81, ly=0.6)
 s.gnd(XBAL, YRAW + 19.62)
 
