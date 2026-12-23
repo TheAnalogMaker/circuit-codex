@@ -1,5 +1,6 @@
 // Copy corpus assets into public/ so the site can serve them:
 //   amps/<id>/schematic.kicad_sch -> public/schematics/<id>.kicad_sch  (KiCanvas)
+//   amps/<id>/schematic.svg       -> public/schematics/<id>.svg        (drawn sheet, where there is one)
 //   amps/<id>/layout.svg          -> public/layouts/<id>.svg           (board diagram)
 //   amps/<id>/layout-sheet.svg    -> public/layouts/<id>-sheet.svg     (same board,
 //                                                       era layout-sheet style)
@@ -24,6 +25,8 @@ for (const d of fs.readdirSync(ampsDir, { withFileTypes: true })) {
     fs.copyFileSync(sch, path.join(schemaOut, `${d.name}.kicad_sch`));
     nSch += 1;
   }
+  const sheet = path.join(ampsDir, d.name, 'schematic.svg');
+  if (fs.existsSync(sheet)) fs.copyFileSync(sheet, path.join(schemaOut, `${d.name}.svg`));
   for (const [src, out] of [['layout.svg', `${d.name}.svg`],
                             ['layout-sheet.svg', `${d.name}-sheet.svg`]]) {
     const lay = path.join(ampsDir, d.name, src);

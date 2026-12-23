@@ -93,6 +93,11 @@ python3 pipeline/check_pot_orientation.py   # every pot is drawn from the side t
                                   #   proves which NET a lug sits on and never
                                   #   where the lug is drawn.
 python3 pipeline/render_og.py --check        # per-amp social cards match their layouts
+python3 pipeline/render_schematics.py --check # drawn schematic sheets match their KiCad
+                                  #   file, with no lettering clash and no flag
+                                  #   that reads as joined to another net. Run it
+                                  #   without --check after changing a drawing,
+                                  #   a value or a voltage on an amp in SHEETS.
 python3 pipeline/verify_layout_nets.py       # layout↔netlist equivalence (+--selftest)
                                   #   + rectifier polarity: every board diode's
                                   #   `cathode:` against the simulated sign of

@@ -88,6 +88,11 @@ jobs:
       # committed card showing a board the corpus no longer draws. --check needs
       # no rasteriser: it rebuilds each card's SVG and compares digests.
       - run: python pipeline/render_og.py --check
+      # The drawn schematic sheets (amps/<id>/schematic.svg) match the KiCad file
+      # and volts they were rendered from, no lettering sits on a line or on other
+      # lettering, and no rail flag ends so close to another net's wire that it
+      # reads as joined to it.
+      - run: python pipeline/render_schematics.py --check
       # Layout <-> netlist electrical-equivalence gate. The self-test proves the
       # gate catches planted wiring faults (a gate that can't is decoration); the
       # main run hard-fails any amp whose layout.yaml claims wiring_claim: verified

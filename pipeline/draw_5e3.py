@@ -18,8 +18,10 @@ s = Sch()
 # draw the contacts. Until 2026-10-03 this sheet drew one jack and one 68K per
 # channel with the leak on the grid node (V1 audit, 5e3.md). R1s/R2s carry no
 # DC grid current, so the netlist's RG1/RG2 see one node (series_bridge).
+# The channels stand 42 mm apart: at 32 the lower one's B+3 flag ended on the
+# upper one's cathode lead and read as joined to it.
 for ch, (y, jack, gref, pref, plref) in enumerate(
-        [(96, "INST", "RG1", "V1A", "RL1"), (128, "MIC", "RG2", "V1B", "RL2")]):
+        [(96, "INST", "RG1", "V1A", "RL1"), (138, "MIC", "RG2", "V1B", "RL2")]):
     s.glabel(f"{jack} 1", 26, y, 180)
     s.wire(26, y, 34.29, y)
     l, r = s.series_h("R", f"R{ch + 1}s", "68k", 38.1, y)
@@ -39,11 +41,11 @@ for ch, (y, jack, gref, pref, plref) in enumerate(
 # shared cathode bus: both K pins to x=60.96 rail, 820R + 25u to ground
 s.wire(53.34, 103.62, 53.34, 106)
 s.wire(53.34, 106, 60.96, 106)
-s.wire(53.34, 135.62, 53.34, 138)
-s.wire(53.34, 138, 60.96, 138)
-s.wire(60.96, 106, 60.96, 141)
-s.junction(60.96, 138)
-s.shunt_rc("RK1", "820", "C10", "25u", 60.96, 141)
+s.wire(53.34, 145.62, 53.34, 148)
+s.wire(53.34, 148, 60.96, 148)
+s.wire(60.96, 106, 60.96, 151)
+s.junction(60.96, 148)
+s.shunt_rc("RK1", "820", "C10", "25u", 60.96, 151)
 
 # ---- couplers -> volume WIPERS; the V2A grid line off the pot ends -------
 # F-EE (schematic page 6118x3617, crop 1400,500,1400,1800) lands each .1-400 on
@@ -56,15 +58,15 @@ s.shunt_rc("RK1", "820", "C10", "25u", 60.96, 141)
 # bottom, as the drawing does; mirror="y" keeps VR2's at the top).
 GX = 86.36                              # the V2A grid line
 for y, cref, vref, kw in [(88.38, "C1", "VR1", dict(rot=180, lx=2.6, ly=-6.2, label_rot=0)),
-                          (120.38, "C2", "VR2", dict(mirror="y", lx=2.6, ly=6.0))]:
-    s.wire(53.34, y, 58.42, y)          # from plate stub top junction
+                          (130.38, "C2", "VR2", dict(mirror="y", lx=2.6, ly=6.0))]:
+    s.wire(53.34, y, 62.23, y)          # from plate stub top junction
     s.junction(53.34, y)
-    l, r = s.series_h("C", cref, ".1u", 62.23, y)
+    l, r = s.series_h("C", cref, ".1u", 66.04, y)   # clear of the cathode bus
     s.wire(r, y, GX - 5.08, y)          # coupler -> wiper
     s.sym("POT", vref, "1M vol", GX, y, **kw)
-grid_top, grid_bot = 88.38 + 3.81, 120.38 - 3.81
+grid_top, grid_bot = 88.38 + 3.81, 130.38 - 3.81
 s.gnd(GX, 88.38 - 3.81, 90)             # VR1's far end (pin 3, top) to ground
-s.gnd(GX, 120.38 + 3.81)                # VR2's far end (pin 3, bottom) to ground
+s.gnd(GX, 130.38 + 3.81)                # VR2's far end (pin 3, bottom) to ground
 s.wire(GX, grid_top, GX, grid_bot)      # the two grid ends, one line
 s.junction(GX, 108)
 
@@ -177,34 +179,36 @@ s.wire(ot["sec_c"][0], ot["sec_c"][1], 222.25, ot["sec_c"][1])
 s.glabel("GND", 222.25, ot["sec_c"][1], 0)
 
 # ---- power supply -------------------------------------------------------
-s.text("Power supply — 325-0-325 PT secondary, 5Y3GT full-wave", 25, 158, 1.6)
+s.text("Power supply — 325-0-325 PT secondary, 5Y3GT full-wave", 25, 167.0, 1.6)
 for x, ref, ht in [(45.72, "V5A", "HT_A"), (58.42, "V5B", "HT_B")]:
-    s.glabel(ht, x, 157.5, 90)
-    s.wire(x, 157.5, x, 160.16)
-    d = s.diode_tube(ref, "5Y3GT", x, 167.78, lx=(-11.4 if ref == "V5A" else 6.0))
-    s.wire(x, 175.4, x, 177.8)
-s.wire(45.72, 177.8, 90.17, 177.8)
-s.junction(58.42, 177.8)
-s.junction(71.12, 177.8)
-s.sym("C", "C11", "16u", 71.12, 181.61)
-s.gnd(71.12, 185.42)
-s.glabel("B+1", 90.17, 177.8, 0)
-s.wire(90.17, 177.8, 92.71, 177.8)
-l, r = s.series_h("R", "RD1", "5k", 96.52, 177.8)
-s.wire(r, 177.8, 109.22, 177.8)
-s.junction(102.87, 177.8)
-s.glabel("B+2", 102.87, 175.26, 90)
-s.wire(102.87, 175.26, 102.87, 177.8)
-s.junction(106.68, 177.8)
-s.sym("C", "C12", "16u", 106.68, 181.61)
-s.gnd(106.68, 185.42)
-l, r = s.series_h("R", "RD2", "22k", 113.03, 177.8)
-s.wire(r, 177.8, 124.46, 177.8)
-s.junction(119.38, 177.8)
-s.glabel("B+3", 119.38, 175.26, 90)
-s.wire(119.38, 175.26, 119.38, 177.8)
-s.sym("C", "C13", "16u", 124.46, 181.61)
-s.gnd(124.46, 185.42)
+    s.glabel(ht, x, 169.5, 90)
+    s.wire(x, 169.5, x, 172.16)
+    d = s.diode_tube(ref, "5Y3GT", x, 179.78, lx=(-11.4 if ref == "V5A" else 6.0))
+    s.wire(x, 187.4, x, 189.8)
+s.wire(45.72, 189.8, 90.17, 189.8)
+s.junction(58.42, 189.8)
+s.junction(71.12, 189.8)
+s.sym("C", "C11", "16u", 71.12, 193.61)
+s.gnd(71.12, 197.42)
+s.wire(83.82, 187.26, 83.82, 189.8)
+s.junction(83.82, 189.8)
+s.glabel("B+1", 83.82, 187.26, 90)
+s.wire(90.17, 189.8, 92.71, 189.8)
+l, r = s.series_h("R", "RD1", "5k", 96.52, 189.8)
+s.wire(r, 189.8, 109.22, 189.8)
+s.junction(102.87, 189.8)
+s.glabel("B+2", 102.87, 187.26, 90)
+s.wire(102.87, 187.26, 102.87, 189.8)
+s.junction(106.68, 189.8)
+s.sym("C", "C12", "16u", 106.68, 193.61)
+s.gnd(106.68, 197.42)
+l, r = s.series_h("R", "RD2", "22k", 113.03, 189.8)
+s.wire(r, 189.8, 124.46, 189.8)
+s.junction(119.38, 189.8)
+s.glabel("B+3", 119.38, 187.26, 90)
+s.wire(119.38, 187.26, 119.38, 189.8)
+s.sym("C", "C13", "16u", 124.46, 193.61)
+s.gnd(124.46, 197.42)
 
 s.write(OUT, [
     "Heaters and PT primary omitted — see the netlist and the sources list",

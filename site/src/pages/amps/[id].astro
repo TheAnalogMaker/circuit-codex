@@ -297,16 +297,71 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             canvas a screen reader cannot read; the group names it and points to the
             parts list and operating-point table, which carry the same circuit as text. */}
         <div class="viewer-head"><span>{amp.hasSchematic
-          ? 'Schematic — redrawn in KiCad · click or tap the sheet, then scroll or pinch to zoom and drag to pan'
+          ? amp.sheet ? 'Schematic — redrawn reference diagram'
+          : 'Schematic — redrawn in KiCad · click or tap the sheet, then scroll or pinch to zoom and drag to pan'
           : 'Schematic — redrawn in KiCad'}</span>
           {/* Opens the sheet in a full-window view with KiCanvas's full controls
               (symbol list, properties). It needs JavaScript, like the viewer, so
               it stays hidden until the script at the end of the page runs. */}
+          {amp.sheet && (
+            <span class="layout-tools">
+              <span class="layout-styles sch-views" role="group" aria-label="Schematic view" hidden>
+                <button type="button" class="sbtn" data-view="sheet" aria-pressed="true">Sheet</button>
+                <button type="button" class="sbtn" data-view="kicad" aria-pressed="false">KiCad</button>
+              </span>
+              <a class="sbtn" href={`/amps/${amp.id}/print/`}>Print pack</a>
+            </span>
+          )}
           {amp.hasSchematic && (
             <button type="button" class="sbtn sch-full-open" hidden
                     aria-haspopup="dialog">Open full screen</button>
           )}</div>
-        {amp.hasSchematic ? (
+        {/* The drawn sheet (pipeline/render_schematics.py) is the opening view where
+            there is one. It is the same KiCad file set out for reading: factory-style
+            symbols, volts at the pins. The KiCad viewer waits in a template and is
+            loaded only when asked for. Without JavaScript the sheet is an image. */}
+        {amp.sheet && (
+          <div class="sch-sheet" data-pzbox data-vbw={amp.sheet.width} data-vbh={amp.sheet.height}
+               style={`--pz-ratio:${amp.sheet.width} / ${amp.sheet.height}`}>
+            <div class="pz-frame">
+              <div class="layout-canvas" tabindex="0" role="group" aria-label={`${displayId(amp.id)} schematic drawing`}>
+                <div class="pz-stage">
+                  <img src={`/schematics/${amp.id}.svg`} decoding="async"
+                    alt={`${m.name_style} ${displayId(amp.id)} schematic, redrawn, with voltages at the tube pins. Every component is in the parts list below, and every node voltage in the operating-point table.`} />
+                </div>
+              </div>
+              <div class="pz-bar" role="toolbar" aria-label="Schematic drawing view" hidden>
+                <button type="button" class="pz-btn" data-pz-act="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+                <button type="button" class="pz-btn" data-pz-act="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+                <button type="button" class="pz-btn pz-word" data-pz-act="fit" aria-label="Fit whole drawing" title="Fit the whole drawing (0)">Fit</button>
+                <button type="button" class="pz-btn pz-word" data-pz-act="full"><span data-pz-full="off">Full screen</span><span data-pz-full="on" hidden>Close full screen</span></button>
+              </div>
+              <p class="sr-only pz-help" id={`pz-help-sch-${amp.id}`} hidden>Use plus and minus to zoom,
+                the arrow keys to move around the drawing, and zero to fit the whole drawing.</p>
+              <p class="sr-only pz-status" aria-live="polite"></p>
+            </div>
+            <p class="layout-scroll-note">Pinch or use + and − to zoom, and drag to move. Tap a part to
+              name it, or a wire to light everything joined to it. Red figures are the reference
+              readings; blue figures in brackets come from the simulation.</p>
+          </div>
+        )}
+        {amp.sheet ? (
+          <>
+          <template class="sch-kicad">
+            <div class="viewer-canvas" role="group" aria-label={`Interactive schematic: ${m.name_style} ${displayId(amp.id)}, redrawn in KiCad`}>
+              <kicanvas-embed src={`/schematics/${amp.id}.kicad_sch`} controls="basic"></kicanvas-embed>
+            </div>
+          </template>
+          <dialog class="sch-full" aria-labelledby={`sch-full-title-${amp.id}`}
+                  data-src={`/schematics/${amp.id}.kicad_sch`}>
+            <div class="sch-full-head">
+              <h2 class="sch-full-title" id={`sch-full-title-${amp.id}`}>{displayId(amp.id)} schematic</h2>
+              <button type="button" class="sbtn sch-full-close">Close</button>
+            </div>
+            <div class="sch-full-body"></div>
+          </dialog>
+          </>
+        ) : amp.hasSchematic ? (
           <div class="viewer-canvas" role="group" aria-label={`Interactive schematic: ${m.name_style} ${displayId(amp.id)}, redrawn in KiCad`}
                aria-describedby={`schematic-alt-${amp.id}`}>
             <p class="sr-only" id={`schematic-alt-${amp.id}`}>The drawing is an image. Every
@@ -365,7 +420,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       </div>
 
       {amp.hasLayout && (
-        <div class="viewer layout" id="layout"
+        <div class="viewer layout" id="layout" data-pzbox
              style={[layoutFloor && `--layout-floor:${layoutFloor}px`,
                      amp.layoutWidth && amp.layoutHeight && `--pz-ratio:${amp.layoutWidth} / ${amp.layoutHeight}`]
                     .filter(Boolean).join(';') || undefined}
@@ -895,9 +950,9 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
   // For later board-views PRs (part lookup, layer toggles): box.pz exposes
   // fit(), zoomAt(), centerOn() in viewBox units, and the stage element, which
   // can hold an inline drawing in place of the <img>s.
-  (function () {
-    var box = document.querySelector('.viewer.layout');
-    if (!box) return;
+  // It runs once for each box marked data-pzbox: the board, and the drawn
+  // schematic sheet where the circuit has one.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pzbox]'), function (box) {
     var W = Number(box.dataset.vbw), H = Number(box.dataset.vbh);
     var can = box.querySelector('.layout-canvas');
     var stage = box.querySelector('.pz-stage');
@@ -1133,7 +1188,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
 
     box.pz = { fit: fit, zoomAt: zoomAt, centerOn: centerOn, panBy: panBy, stage: stage,
                scale: function () { return s; } };
-  })();
+  });
 </script>
 <script is:inline>
   // Part lookup (board-views PR 7). Hand-written, no dependency, like the pan
@@ -1873,6 +1928,132 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       if (mo) mo.observe(styles[m], { attributes: true, attributeFilter: ['aria-pressed'] });
   })();
 </script>
+{amp.sheet && (
+<script is:inline>
+  // The drawn schematic sheet: view switch, and tap a part or a wire. Pan and
+  // zoom is the board's own script above. The sheet goes inline on the first
+  // press, as the board does, and the <img> stays if the fetch fails.
+  (function () {
+    var sch = document.getElementById('schematic');
+    var box = sch && sch.querySelector('.sch-sheet');
+    if (!box || !box.pz) return;
+    var pz = box.pz, can = box.querySelector('.layout-canvas');
+    var group = sch.querySelector('.sch-views'), tpl = sch.querySelector('template.sch-kicad');
+    var KEY = 'cc-schematic-view', svg = null, loading = null, live = null;
+    sch.dataset.view = 'sheet';
+
+    function view(name) {
+      sch.dataset.view = name;
+      box.hidden = name !== 'sheet';
+      group.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.view === name ? 'true' : 'false');
+      });
+      if (name === 'kicad' && !live) {
+        var js = document.createElement('script');
+        js.type = 'module'; js.src = '/vendor/kicanvas.js';
+        document.head.appendChild(js);
+        live = tpl.content.firstElementChild.cloneNode(true);
+        tpl.parentNode.insertBefore(live, tpl);
+      }
+      if (live) live.hidden = name !== 'kicad';
+      if (name === 'sheet') pz.fit();
+      sch.dispatchEvent(new CustomEvent('cc-view'));
+    }
+    group.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-view]');
+      if (!b) return;
+      view(b.dataset.view);
+      try { localStorage.setItem(KEY, b.dataset.view); } catch (e) { /* storage blocked */ }
+    });
+    group.hidden = false;
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
+    if (saved === 'kicad') view('kicad');
+
+    function inline() {
+      if (!loading) loading = fetch(box.querySelector('img').src).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function (t) {
+        var doc = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement;
+        if (doc.nodeName !== 'svg') throw new Error('not a drawing');
+        svg = document.importNode(doc, true);
+        svg.setAttribute('class', 'ss-svg');
+        pz.stage.appendChild(svg);
+        box.setAttribute('data-inline', '');
+        return svg;
+      }).catch(function () { loading = null; return null; });
+      return loading;
+    }
+    function clear() {
+      if (!svg) return;
+      svg.querySelectorAll('.ss-on').forEach(function (e) { e.classList.remove('ss-on'); });
+      svg.removeAttribute('data-ss');
+    }
+    function parts(ref) {
+      return Array.prototype.filter.call(svg.querySelectorAll('g[data-ref]'), function (g) { return g.dataset.ref === ref; });
+    }
+    function lightPart(ref, move) {
+      clear();
+      var g = parts(ref);
+      if (!g.length) return false;
+      g.forEach(function (e) { e.classList.add('ss-on'); });
+      svg.setAttribute('data-ss', 'part');
+      if (move) {
+        var b = g[0].getBoundingClientRect(), v = svg.getBoundingClientRect(), k = Number(box.dataset.vbw) / v.width;
+        pz.centerOn((b.left + b.width / 2 - v.left) * k, (b.top + b.height / 2 - v.top) * k, Math.max(pz.scale(), 0.9));
+      }
+      return true;
+    }
+    function lightNet(id) {
+      clear();
+      svg.querySelectorAll('[data-net]').forEach(function (e) { if (e.dataset.net === id) e.classList.add('ss-on'); });
+      svg.setAttribute('data-ss', 'net');
+      var t = svg.querySelector('text[data-net].ss-on');
+      return t ? t.textContent : null;
+    }
+    // The nearest wire, or the part under the pointer. Hits are measured in
+    // screen px, since pan and zoom captures the pointer.
+    function hit(x, y) {
+      var best = null, d = 9;
+      svg.querySelectorAll('polyline[data-net]').forEach(function (e) {
+        var r = e.getBoundingClientRect();
+        var dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom);
+        var q = Math.hypot(dx, dy);
+        if (q < d) { d = q; best = { net: e.dataset.net }; }
+      });
+      if (d <= 3) return best;
+      var area = Infinity;
+      svg.querySelectorAll('g[data-ref]').forEach(function (e) {
+        var r = e.getBoundingClientRect();
+        if (x < r.left - 4 || x > r.right + 4 || y < r.top - 4 || y > r.bottom + 4) return;
+        if (r.width * r.height < area) { area = r.width * r.height; best = { ref: e.dataset.ref }; }
+      });
+      return best;
+    }
+    var down = null;
+    can.addEventListener('pointerdown', function (ev) { down = { x: ev.clientX, y: ev.clientY }; inline(); });
+    can.addEventListener('pointerup', function (ev) {
+      if (!down || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 5) return;
+      var x = ev.clientX, y = ev.clientY;
+      inline().then(function (ok) {
+        if (!ok) return;
+        var h = hit(x, y), detail = { ref: null };
+        if (!h) clear();
+        else if (h.ref) { lightPart(h.ref); detail.ref = h.ref; }
+        else { detail.net = h.net; detail.volts = (lightNet(h.net) || '').replace(/^\((.*)\)$/, '$1, simulated'); }
+        sch.dispatchEvent(new CustomEvent('cc-sheet-pick', { detail: detail }));
+      });
+    });
+    // For the board link: true while the sheet is the view on screen.
+    sch.ccSheet = {
+      active: function () { return sch.dataset.view === 'sheet'; },
+      has: function () { return true; },
+      show: function (ref) { inline().then(function (ok) { if (ok) lightPart(ref, true); }); return true; }
+    };
+  })();
+</script>
+)}
 <script is:inline>
   // Full-window schematic (board-views PR 11). A <dialog> opened modally, so the
   // page behind it is inert, Esc closes it and focus returns to the button. Its
@@ -2058,6 +2239,20 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     .viewer-canvas{aspect-ratio:4/5;max-height:70vh}
   }
   .sch-full-open{margin-left:auto}
+  .viewer[data-view="sheet"] .sch-full-open{display:none}
+  .viewer[data-view="kicad"] .sch-full-open{margin-left:0}
+  .viewer-canvas[hidden],.sch-sheet[hidden]{display:none}
+  .sch-sheet .layout-canvas{padding:0}
+  .sch-sheet[data-pz] .layout-canvas{max-height:min(80vh,900px)}
+  /* The controls sit in a row under the sheet, clear of its title line. */
+  .sch-sheet .pz-frame:not(.is-full) .pz-bar{position:static;justify-content:flex-end;padding:6px 6px 0}
+  .sch-sheet[data-inline] .pz-stage img{display:none}
+  .pz-stage :global(svg.ss-svg){display:block;width:100%;height:100%}
+  /* A picked part or net: everything else fades, and the pick gains weight, so
+     it does not rest on colour alone. */
+  .pz-stage :global(svg[data-ss] g[data-group] > :not(.ss-on)){opacity:.32}
+  .pz-stage :global(svg[data-ss] .ss-on:is(polyline)),.pz-stage :global(svg[data-ss] .ss-on polyline){stroke:#a8480c;stroke-width:4.6px}
+  .pz-stage :global(svg[data-ss] text.ss-on){opacity:1}
   .sch-full-open[hidden]{display:none}
   /* The full-window schematic: the whole viewport, its own head with the
      close button, and the viewer filling the rest. */
@@ -2118,19 +2313,19 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      phone room to zoom into a long thin board and a cap that leaves some page
      in view. `width:100%` is load-bearing, as for the schematic box. */
   .pz-frame{position:relative}
-  .viewer.layout[data-pz] .layout-canvas{padding:0;overflow:hidden;position:relative;width:100%;
+  [data-pzbox][data-pz] .layout-canvas{padding:0;overflow:hidden;position:relative;width:100%;
     aspect-ratio:var(--pz-ratio,3/1);min-height:300px;max-height:min(72vh,760px);
     touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-  .viewer.layout[data-pz-zoomed] .layout-canvas{touch-action:none}
-  .viewer.layout[data-pz-dragging] .layout-canvas{cursor:grabbing}
+  [data-pzbox][data-pz-zoomed] .layout-canvas{touch-action:none}
+  [data-pzbox][data-pz-dragging] .layout-canvas{cursor:grabbing}
   /* The focus ring has to sit inside the clipped box, where a zoomed drawing
      puts cream paper under it, so it is drawn over the drawing with a dark
      inner edge rather than as a bare amber outline. */
-  .viewer.layout[data-pz] .layout-canvas:focus-visible{outline:none}
-  .viewer.layout[data-pz] .layout-canvas:focus-visible::after{content:"";position:absolute;inset:0;z-index:1;
+  [data-pzbox][data-pz] .layout-canvas:focus-visible{outline:none}
+  [data-pzbox][data-pz] .layout-canvas:focus-visible::after{content:"";position:absolute;inset:0;z-index:1;
     pointer-events:none;border:2px solid var(--amber);box-shadow:inset 0 0 0 2px var(--well);border-radius:6px}
-  .viewer.layout[data-pz] .pz-stage{position:absolute;left:0;top:0}
-  .viewer.layout[data-pz] .layout-canvas img{width:100%;height:100%;min-width:0;border-radius:0;
+  [data-pzbox][data-pz] .pz-stage{position:absolute;left:0;top:0}
+  [data-pzbox][data-pz] .layout-canvas img{width:100%;height:100%;min-width:0;border-radius:0;
     -webkit-user-drag:none;pointer-events:none}
   .pz-bar{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:2}
   .pz-bar[hidden]{display:none}
@@ -2150,7 +2345,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     /* Inline on a phone the box takes the fitted drawing's own height (its
        ratio at the column's width), floored at 160 px rather than 300, so a
        wide board isn't letterboxed between black bands. */
-    .viewer.layout[data-pz] .pz-frame:not(.is-full) .layout-canvas{min-height:160px}
+    [data-pzbox][data-pz] .pz-frame:not(.is-full) .layout-canvas{min-height:160px}
     .pz-frame.is-full .pz-bar{top:6px;right:6px}
   }
   /* Full screen: the frame fills the window itself (iPhone Safari offers no
@@ -2158,7 +2353,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      where the browser has it. The page under it is scroll-locked, and every
      touch belongs to the drawing. */
   .pz-frame.is-full{position:fixed;inset:0;z-index:100;background:var(--well);display:flex;flex-direction:column}
-  .viewer.layout[data-pz] .pz-frame.is-full .layout-canvas{flex:1;aspect-ratio:auto;min-height:0;max-height:none;height:100%;touch-action:none}
+  [data-pzbox][data-pz] .pz-frame.is-full .layout-canvas{flex:1;aspect-ratio:auto;min-height:0;max-height:none;height:100%;touch-action:none}
   :global(html.pz-lock),:global(html.pz-lock body){overflow:hidden}
   /* ---- part lookup (board-views PR 7) --------------------------------------
      The inline drawing and its ring are made by the script, so they carry no
@@ -2357,6 +2552,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      already a light-ground drawing sized to its own viewBox, so a browser
      prints it directly.) */
   @media print{
+    .sch-sheet[data-pz] .layout-canvas{max-height:none}
     .layout-tools,.scroll-flag,.pz-bar,.bl-card,.bom-loc,.bl-layers{display:none}
     .pz-stage :global(svg.bl-svg){height:auto}
     .pz-stage :global(.bl-ring){display:none}
@@ -2365,9 +2561,9 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
     .pz-stage :global(.bl-nov){display:none}
     /* Paper gets the whole drawing at the column's width, however it was
        zoomed on screen. The script sizes and moves the stage inline. */
-    .viewer.layout[data-pz] .layout-canvas{aspect-ratio:auto;min-height:0;max-height:none;overflow:visible}
-    .viewer.layout[data-pz] .pz-stage{position:static;width:auto !important;height:auto !important;transform:none !important}
-    .viewer.layout[data-pz] .layout-canvas img{height:auto}
+    [data-pzbox][data-pz] .layout-canvas{aspect-ratio:auto;min-height:0;max-height:none;overflow:visible}
+    [data-pzbox][data-pz] .pz-stage{position:static;width:auto !important;height:auto !important;transform:none !important}
+    [data-pzbox][data-pz] .layout-canvas img{height:auto}
     .viewer.layout{border:none;background:none;break-inside:avoid}
     .layout-canvas{overflow:visible;padding:0}
     .layout-canvas img{min-width:0 !important;width:100%}
