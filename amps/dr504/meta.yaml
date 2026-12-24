@@ -1,0 +1,50 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "dr504"
+name_style: "Hiwatt Custom 50-style"
+family: british
+era:
+  start: 1969
+  end: 1981
+wattage: 50
+tubes: [ECC83, ECC83, ECC83, ECC83, EL34, EL34]
+topology:
+  rectifier: { kind: solid-state, type: "2×BYX94" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: hiwatt-passive
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional   # role-coded designators (RL plate load, RK cathode, RD dropper, RB bias/balance, RS stopper)
+  notation: uk    # Hiwatt factory drafting: RKM infix resistors (2k2, 1k5) and nanofarad film caps (47n, 22n)
+sources:
+  - desc: "Hiwatt, three hand-drawn factory-lineage pages: \"HIWATT / PREAMP AND DRIVE\" (\"PAGE. 2\", covering \"DR504 DR405 DR103 DR201 ALL COMBO'S\", with no date visible), \"OUTPUT STAGE\" (\"DR504 SA112 SA115 SA212\") and \"POWER SUPPLY\" (\"DR504 SA212 SA112 SA115\"), the last two signed \"HIWATT JULY 79\". They supply every component value except the negative-feedback resistor, the Partridge transformer types (mains TH 7550; output TG 6556 / TH 7551, without saying which belongs to the DR504), the printed HT1 figure (460 V) and the fixed bias (−36 V). They print no valve-pin voltage chart, no pin numbers and no input-jack wiring. The preamp page boxes \"ECC83\" above all four preamp valves. Its right edge is cut off: the feedback resistor keeps only a \"1\" and part of a round digit, and the HT number and the two drive-line subscripts are lost. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_50w_dr504.pdf"
+  - desc: "Mark Huss, \"HIWATT / Late 60s Four-Input Preamp / Preamp from DR103 S/N 903\" (drawing rev. 1.0). Cross-reference only, for comparison against the earlier four-input preamp topology and the basis of the assumed 10 kΩ negative-feedback resistor, whose value is cut off on the DR504 page. Not reproduced here; archived at the MHuss Hiwatt pages."
+    url: "https://hiwatt.org/Schematics/DR103sn903pre.pdf"
+  - desc: "Biacrown Ltd, Hiwatt DR103 owner's manual specification page (archived with the 1994–95 DR103 factory sheets). Cross-reference only: it gives the DR103's preamp valves as 3 × ECC83 and 1 × ECC81 (V4), where the DR504 page boxes ECC83. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_100w_dr103.pdf"
+  - desc: "Wikipedia, \"Hiwatt\". Supplies the maker history and the Reeves-era production bracket (1969–1981) used here because no introduction year for the DR504 appears on the pages read; they document the circuit of July 1979 only."
+    url: "https://en.wikipedia.org/wiki/Hiwatt"
+  - desc: "Mullard/Philips, EL34 data sheet, January 1969 (\"A.F. Output Pentode\"). The anchor for the site's open (CC0) EL34 tube model and its octal basing: Va = 250 V, Vg2 = 250 V and Vg1 = −13.5 V give Ia = 100 mA, Ig2 = 14.9 mA, gm = 12.5 mA/V and µ(g1-g2) = 11."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+  - desc: "RCA, 12AT7 data sheet (March 1, 1954). The tabulated Class A1 characteristics behind the site's open (CC0) 12AT7 tube model, used only for the ECC81 comparison in the notes: Va = 250 V with 200 Ω cathode bias gives Ia = 10 mA, gm = 5500 µmho and µ = 60. Basing 9A."
+    url: "https://frank.pocnet.net/sheets/049/1/12AT7.pdf"
+  - desc: "RCA, Receiving Tube Manual RC-19 (1959), 12AX7 average characteristics. The two-point anchor for the site's open (CC0) 12AX7 tube model, used for all four ECC83s: Va = 250 V and Vg = −2 V give 1.2 mA at 1600 µmho; Va = 100 V and Vg = −1 V give 0.5 mA; µ = 100."
+    url: "https://frank.pocnet.net/sheets/093/1/12AX7.pdf"
+verification:
+  status: draft   # What the sources leave open:
+                  # (1) 460 V at HT1 and -36 V fixed bias are printed, but no
+                  # valve-pin voltage chart.
+                  # (2) The feedback resistor's value is cut off; 10 kOhm is
+                  # assumed from the DR103 S/N 903 drawing.
+                  # (3) The drive-line subscripts are cut off, so which
+                  # phase-inverter plate drives which EL34 is read from position.
+                  # (4) At the printed -36 V bias and ~452 V screen, the
+                  # single-anchor EL34 model predicts ~97 mA per valve (~44 W
+                  # plate dissipation against the 25 W design-centre limit) —
+                  # an extrapolation artefact of the model, not the amplifier.
+                  # No factory board-layout drawing was read for this entry.
+added: 2026-12-22
+contributors: [TheAnalogMaker]

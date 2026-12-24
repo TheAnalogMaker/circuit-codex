@@ -1,0 +1,18 @@
+# amps/dr504/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT primary, V5 plate end — primary DCR omitted
+  T2.2: BP1                # OT primary centre tap (the B+1 / HT1 rail)
+  T2.3: BP1                # OT primary, V6 plate end
+  T2.4: "0"                # OT secondary 16 ohm feedback tap — secondary DCR folded into ground
+
+netlist_undrawn:
+  RG2A: "V2A's DC grid return through the 470 kΩ Brilliant volume pot track; the sheet draws VR1, not a discrete leak."
+  RG2B: "V2B's DC grid return through the 470 kΩ Normal volume pot track; the sheet draws VR2, not a discrete leak."
+  RMV: "V3A's DC grid return through the 220 kΩ Master Volume pot track; the sheet draws VR6, not a discrete leak."
+
+# Draft landing: leave unclaimed until the sheet is clean against netlist.cir
+# under maintainer review. verify_schematic_nets.py is report-only without this.
+# schematic_claim: verified
