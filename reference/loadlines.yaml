@@ -90,6 +90,33 @@ stages:
     drawing marks no impedances'
   sim_ip_ma: 30.8706
   sim_ig2_ma: 2.6429
+- amp: '5d8'
+  name_style: Wide-panel Tweed Twin-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 390.0
+  screen_node: BP2
+  screen_v: 277.305
+  cathode_node: K56
+  cathode_v: 21.114
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G5
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Not marked — Push-pull output into two parallel speakers; schematic prints "EXTRA 8-Ω
+    SPKR." at extension jack (part number and primary impedance not printed)
+  sim_ip_ma: 39.7135
+  sim_ig2_ma: 2.5148
 - amp: '5e1'
   name_style: Tweed Champ-style
   tube: '6V6GT'

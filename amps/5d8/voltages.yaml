@@ -1,0 +1,26 @@
+# Printed voltages read directly from Fender "Twin-Amp" Model 5D8 (drawing
+# code F-ED), page 1 layout sheet. Page 2 (schematic) prints no voltages.
+# Fender's notice on page 1: "ALL VOLTAGES READ TO GROUND WITH ELECTRONIC
+# VOLT-METER. VALUES SHOWN + OR - 20 %".
+#
+# B+1 is driven at the printed +390 V reservoir node. Downstream rails get 8%
+# internal tolerance; tube pins get Fender's printed 20%.
+source: "Fender \"Twin-Amp\" Model 5D8 layout drawing (F-ED), page 1: rails +390/+285/+220/+170 V; 6L6G plates +380 V (×2), shared cathode +22 V; 12AX7 PI plates +125 V (×2), cathodes +1.1 V (×2); V3A plate +82 V, cathode +1.2 V; V3B CF cathode +85 V; V1/V2 plates +88 V (×4), shared cathode +1.7 V"
+nodes:
+  BP2:   { chart: 285, tol_pct: 8,  note: "screens node after first 10 kΩ dropper" }
+  BP3:   { chart: 220, tol_pct: 8,  note: "phase-inverter supply after second 10 kΩ dropper" }
+  BP4:   { chart: 170, tol_pct: 8,  note: "preamp supply after third 10 kΩ dropper" }
+  PAY1A: { chart: 88,  tol_pct: 20, note: "V1A plate (Instrument/bright channel)" }
+  PAY1B: { chart: 88,  tol_pct: 20, note: "V1B plate (Instrument/bright channel)" }
+  PAY2A: { chart: 88,  tol_pct: 20, note: "V2A plate (Microphone/normal channel)" }
+  PAY2B: { chart: 88,  tol_pct: 20, note: "V2B plate (Microphone/normal channel)" }
+  KAY12: { chart: 1.7, tol_pct: 20, note: "shared V1/V2 cathode across 470 Ω" }
+  P3A:   { chart: 82,  tol_pct: 20, note: "V3A mixer/gain plate = V3B CF grid (direct-coupled)" }
+  K3A:   { chart: 1.2, tol_pct: 20, note: "V3A cathode across 1.5 kΩ" }
+  KCF:   { chart: 85,  tol_pct: 20, note: "V3B cathode-follower output across 100 kΩ" }
+  P4A:   { chart: 125, tol_pct: 20, note: "V4A phase-inverter plate (input/NFB side)" }
+  K4A:   { chart: 1.1, tol_pct: 20, note: "V4A cathode across 1.5 kΩ (with 27 kΩ NFB to secondary)" }
+  P4B:   { chart: 125, tol_pct: 20, note: "V4B phase-inverter plate (paraphase side)" }
+  K4B:   { chart: 1.1, tol_pct: 20, note: "V4B cathode across 1.5 kΩ" }
+  GPI:   { chart: null, note: "informational — paraphase divider junction (220 kΩ / 270 kΩ / 56 kΩ); sheet prints no voltage" }
+  K56:   { chart: 22,  tol_pct: 20, note: "shared 6L6G cathode across 250 Ω · 10 W" }
