@@ -889,6 +889,32 @@ stages:
   ot_primary_note: Fender 125A13A — Push-pull output
   sim_ip_ma: 14.233
   sim_ig2_ma: 0.0
+- amp: '6g8a'
+  name_style: Blonde Twin-Amp-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: BR
+  plate_v: 432.0
+  screen_node: S71
+  screen_v: 430.0
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G71
+  grid_v: -55.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -55.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 45268 — Push-pull-parallel output transformer
+  sim_ip_ma: 13.0411
+  sim_ig2_ma: 0.0
 - amp: 'aa1164'
   name_style: Blackface Princeton Reverb-style
   tube: '6V6GT'
