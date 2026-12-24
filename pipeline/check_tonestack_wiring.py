@@ -168,6 +168,10 @@ UNCHECKED_NETWORKS = {
     # --- single-knob blends: the pot divides between a treble path and a cut
     # path, so its wiper sits on a third live net. tonestack.js models the cut
     # (trebleCutElements) but not the blend, and the two are different networks.
+    "5c5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot runs from Channel 1's coupler node through 500 pF to one end and "
+           "through 0.005 uF to ground from the other, with its wiper on the shared "
+           "V3A grid mixing node (both pages). No lab model.",
     "5c4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "from the channel 1 coupler and a 0.005 uF cut path to ground, with its wiper "
            "feeding the mixed V3A grid. No lab model.",
@@ -255,6 +259,12 @@ UNCHECKED_NETWORKS = {
                  "0.25 uF capacitors and a 10 kOhm dropper paralleled by a 25 kOhm Bass "
                  "control, and the channel's Treble control sitting in the shared driver "
                  "bottle's own signal path. No lab model.",
+    "6g8a:normal": "Tapped-treble ladder (100 kOhm slope, 250 pF treble, 350 kOhm-A "
+                   "treble pot with 70 kOhm tap, 0.1 uF mid cap to tap, 0.05 uF bass "
+                   "cap to 6.8 kOhm foot, 250 kOhm-A bass rheostat, 0.003 uF cold-lug "
+                   "bleed). No lab model yet.",
+    "6g8a:vibrato": "Second copy of the 6G8-A tapped-treble ladder on the Vibrato "
+                    "channel (identical values to Normal). No lab model yet.",
     "ac15": "Top Cut is a differential control — 250 kOhm and 0.005 uF across the two "
             "phase-inverter outputs — not a stack fed from one stage. The Vibrato "
             "channel's switched TONE I / TONE II voicing network is annotation only. "
@@ -416,18 +426,29 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
         out = nets.pin(r["treblePot"], POT_WIPER)
         _pot(nets, r["treblePot"], (n3, n4), out, amp)
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
+        # Bass pot: a rheostat from N4 down to N5. On Fender schematic pages
+        # the wiper is strapped to an end lug; on the corresponding layout pages
+        # the unused third lug is left bare (waived in sch_open_pins.yaml) while
+        # the wiper sits on N4 and one end lug on N5. Both are the same rheostat.
         bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
         bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
         if bwiper == out:
             raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output — "
                        "that is the joined wiring, not the ladder the preset claims")
+        if n4 in bends:
+            n5 = next(x for x in bends if x != n4)
+            if bwiper not in (n4, n5):
+                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
+                           "sheet draws a rheostat, so the wiper ties to one end of its track")
+        elif bwiper == n4:
+            all_nets = nets.nets()
+            live = [e for e in bends if len(all_nets.get(e, ())) > 1]
+            if len(live) != 1 or live[0] == n4:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} is wired neither as a strapped "
+                           "rheostat nor with one live end lug and one bare end lug")
+            n5 = live[0]
+        else:
+            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
 
         if "midPot" in r:
             pins = {p: nets.pin(r["midPot"], p) for p in ("1", "2", "3")}

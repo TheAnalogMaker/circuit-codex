@@ -24,7 +24,7 @@
 #         reason: <one sentence>
 #         added: YYYY-MM-DD
 
-updated: 2026-12-19
+updated: 2026-12-24
 amps:
   ga40:
     - pin: V2.1
@@ -88,6 +88,14 @@ amps:
       reason: "The Normal-channel Bass control is a rheostat: the A-FB layout page wires only its wiper (to the Treble pot's tap) and one end lug (to the 6.8k foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
       added: 2026-12-24
 
+  6g8a:
+    - pin: VRB1.1
+      reason: "The Normal-channel Bass control is a rheostat: the K-FJ layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VRB2.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the K-FJ layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+
   6g6b:
     - pin: VR1.3
       reason: "The Bass-channel Bass control is a rheostat: the E-FB layout page wires only its wiper (to the 10k's foot) and one end lug (the 820 foot), and its third lug is bare, so that end is free in the amplifier as well as on the sheet."
@@ -132,3 +140,11 @@ amps:
     - pin: VR3.1
       reason: "Tremolo Speed is drawn as a rheostat on the May 1961 sheet: the wiper feeds the junction of C6 and C7, the foot lug is grounded, and the top lug is left unconnected."
       added: 2026-12-22
+
+  aa763-dr:
+    - pin: VRBN.1
+      reason: "The Normal-channel Bass control is a rheostat: the J-FC layout page wires only its wiper (to Treble CCW and the 0.1 µF cap) and its counter-clockwise end lug (to 0.033 µF and 6.8 kΩ), leaving the clockwise end lug bare."
+      added: 2026-12-24
+    - pin: VRBV.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the J-FC layout page wires only its wiper (to Treble CCW and the 0.1 µF cap) and its counter-clockwise end lug (to 0.033 µF and 6.8 kΩ), leaving the clockwise end lug bare."
+      added: 2026-12-24
