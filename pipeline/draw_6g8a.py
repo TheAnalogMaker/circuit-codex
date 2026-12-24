@@ -13,8 +13,8 @@ Socket order (matching the layout sheet's socket row, preamp to power):
               follower (V3B, pins 6–8) — excluded from DC operating-point model.
   V4 (12AX7): V4A (pins 1–3) unused; V4B (pins 6–8) cathodyne phase splitter
               with bootstrapped grid leak returning to KS2 (1.5k / 56k junction).
-  V5 (7025): Harmonic vibrato band-split mixer pair — V5A (high-pass, unit 2,
-             pins 1–3), V5B (low-pass, unit 1, pins 6–8).
+  V5 (7025): Harmonic vibrato band-split mixer pair — V5A (low-pass, unit 2,
+             pins 1–3), V5B (high-pass, unit 1, pins 6–8).
   V6 (7025): Long-tailed-pair phase inverter — V6A (82k 5%, unit 2, pins 1–3),
              V6B (100k 5%, unit 1, pins 6–8).
   V7–V10 (4×5881): Push-pull-parallel fixed-bias output stage.
@@ -215,25 +215,25 @@ Y5B = 156.0
 s.glabel("VIN", 216, Y5A, 180)
 s.wire(216, Y5A, 226, Y5A)
 s.junction(226, Y5A)
-# High-pass branch: CHP 250p -> V5A grid
+# High-pass branch: CHP 250p -> V5B grid (pin 7 on the layout page)
 chl, chr_ = s.series_h("C", "CHP", "250p", 240, Y5A)
 s.wire(226, Y5A, chl, Y5A)
 s.wire(chr_, Y5A, 252, Y5A)
-t5a = s.triode("V5A", "7025", V5X, Y5A, unit=2)
-s.wire(252, Y5A, t5a["g"][0], Y5A)
+t5hp = s.triode("V5B", "7025", V5X, Y5A, unit=1)
+s.wire(252, Y5A, t5hp["g"][0], Y5A)
 s.junction(252, Y5A)
 s.sym("R", "RGV1", "1M", 252, Y5A + 3.81, lx=-8.2, ly=0.0)
 s.gnd(252, Y5A + 7.62)
 s.wire(252, Y5A, 252, Y5A - 7)
 s.glabel("LFO_A", 252, Y5A - 7, 90)
-s.plate_load("RLV1", "100k 5%", t5a["p"], "BV")
+s.plate_load("RLV1", "100k 5%", t5hp["p"], "BV")
 p5a_tee = Y5A - 7.62 - 3.48
 s.junction(V5X, p5a_tee)
 m1l, m1r = s.series_h("R", "RMV1", "470k", V5X + 14, p5a_tee)
 s.wire(V5X, p5a_tee, m1l, p5a_tee)
 s.wire(m1r, p5a_tee, 290, p5a_tee)
 
-# Low-pass branch: RLP 220k -> VLP -> CLP1 (.01u to GND) & CLP2 (.005u -> V5B grid)
+# Low-pass branch: RLP 220k -> VLP -> CLP1 (.01u to GND) & CLP2 (.005u -> V5A grid, pin 2)
 s.wire(226, Y5A, 226, Y5A + 18)
 s.sym("R", "RLP", "220k", 226, Y5A + 18 + 3.81, lx=-9.0, ly=0.0)
 vlp_y = Y5A + 18 + 7.62
@@ -245,14 +245,14 @@ s.gnd(226, Y5B + 4 + 7.62)
 cll, clr = s.series_h("C", "CLP2", ".005u", 240, Y5B)
 s.wire(226, Y5B, cll, Y5B)
 s.wire(clr, Y5B, 252, Y5B)
-t5b = s.triode("V5B", "7025", V5X, Y5B, unit=1)
-s.wire(252, Y5B, t5b["g"][0], Y5B)
+t5lp = s.triode("V5A", "7025", V5X, Y5B, unit=2)
+s.wire(252, Y5B, t5lp["g"][0], Y5B)
 s.junction(252, Y5B)
 s.sym("R", "RGV2", "1M", 252, Y5B + 3.81, lx=-8.2, ly=0.0)
 s.gnd(252, Y5B + 7.62)
 s.wire(252, Y5B, 252, Y5B - 7)
 s.glabel("LFO_B", 252, Y5B - 7, 90)
-s.plate_load("RLV2", "100k 5%", t5b["p"], "BV")
+s.plate_load("RLV2", "100k 5%", t5lp["p"], "BV")
 p5b_tee = Y5B - 7.62 - 3.48
 s.junction(V5X, p5b_tee)
 m2l, m2r = s.series_h("R", "RMV2", "470k", V5X + 14, p5b_tee)
@@ -264,9 +264,9 @@ s.wire(290, (p5a_tee + p5b_tee) / 2, 298, (p5a_tee + p5b_tee) / 2)
 s.glabel("VMIX", 298, (p5a_tee + p5b_tee) / 2, 0)
 
 # Shared V5 cathode: RKV 4.7k || CKV 2u 25V
-s.wire(V5X, t5a["k"][1], V5X, t5a["k"][1] + 5)
-s.glabel("KV", V5X, t5a["k"][1] + 5, 270)
-s.wire(V5X, t5b["k"][1], V5X, Y5B + 10)
+s.wire(V5X, t5hp["k"][1], V5X, t5hp["k"][1] + 5)
+s.glabel("KV", V5X, t5hp["k"][1] + 5, 270)
+s.wire(V5X, t5lp["k"][1], V5X, Y5B + 10)
 s.junction(V5X, Y5B + 10)
 s.glabel("KV", V5X, Y5B + 10, 180)
 s.wire(V5X, Y5B + 10, V5X + 10, Y5B + 10)
@@ -695,7 +695,6 @@ s.note("Drawn from facts on the Fender \"Twin-Amp\" Model 6G8-A (K-FJ) two-page 
        "Resistors are ½ W 10% and capacitors at least 400 V unless marked; voltages read ±20% to ground.")
 s.note("Export power transformer: TR1-68249. V4A (pins 1–3) is unused. "
        "Each 5881 pair has one 1.5 kΩ stopper bridging from the directly fed tube's pin 5 to its partner's pin 5. "
-       "V2B plate (V2 pin 6): +190 V on p. 2 schematic; middle digit on p. 1 layout is open at the top and reads as +140 V (or an unclosed +190 V). "
        "Omitted: the heater winding (centre-tapped to ground), tube heaters, and the two parallel speakers (size and impedance not printed). Jacks are drawn with nothing plugged in.")
 
 s.write(OUT)

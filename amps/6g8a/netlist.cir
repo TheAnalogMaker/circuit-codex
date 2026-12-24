@@ -14,8 +14,8 @@
 *   V4 (12AX7): V4A (pins 1-3) UNUSED; V4B (pins 6-8) cathodyne phase splitter
 *     for the vibrato — MODELLED (ordinary cathode-biased stage with printed
 *     +295 V plate, +70 V cathode, +68.5 V junction).
-*   V5 (7025): Harmonic vibrato band-split mixer pair — V5A (high-pass, pins
-*     1-3) and V5B (low-pass, pins 6-8), shared 4.7 kOhm || 2 uF / 25 V cathode.
+*   V5 (7025): Harmonic vibrato band-split mixer pair — V5A (low-pass, pins
+*     1-3) and V5B (high-pass, pins 6-8), shared 4.7 kOhm || 2 uF / 25 V cathode.
 *   V6 (7025): Long-tailed-pair phase inverter — V6A (82 kOhm 5%, pins 1-3)
 *     and V6B (100 kOhm 5%, pins 6-8).
 *   V7-V10 (4x 5881): Push-pull-parallel fixed-bias output stage.
@@ -112,11 +112,13 @@ CSP2 KS1 XSP2 0.05u
 RSP2 XSP2 GV2 1meg
 
 * --- V5: Harmonic vibrato mixer pair (7025) ---
+* High-pass side (RLV1, RGV1, RMV1) is V5B; low-pass side (RLV2, RGV2, RMV2)
+* is V5A.
 RLV1 BV PV1 100k
-XV5A PV1 GV1 KV 12AX7
+XV5B PV1 GV1 KV 12AX7
 RGV1 GV1 0 1meg
 RLV2 BV PV2 100k
-XV5B PV2 GV2 KV 12AX7
+XV5A PV2 GV2 KV 12AX7
 RGV2 GV2 0 1meg
 RKV KV 0 4.7k
 CKV KV 0 2u

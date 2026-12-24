@@ -3,7 +3,7 @@
 The blonde Tolex Twin-Amp carries Fender's `6G8-A` circuit (drawing code `K-FJ`).
 It keeps the tweed 5F8-A's four-5881 push-pull-parallel output stage and `45268`
 output transformer, replaces the GZ34 tube rectifier with two legs of three series
-silicon diodes, adds harmonic vibrato built around two extra small tubes, and
+silicon diodes, adds harmonic vibrato built around three small tubes, and
 equips both channels with tapped-treble tone stacks.
 
 ## Tube complement and layout
@@ -19,8 +19,8 @@ Reading the layout page's socket row from the preamp end toward the power tubes:
   model because the running oscillator has no static DC point.
 - **V4 (12AX7):** Vibrato cathodyne phase splitter (pins 6–8). Pins 1–3 carry no
   connections on either factory page.
-- **V5 (7025):** Harmonic vibrato band-split mixer pair — high-pass half on pins 1–3,
-  low-pass half on pins 6–8 — sharing 4.7 kΩ bypassed by 2 µF · 25 V (printed +3.5 V).
+- **V5 (7025):** Harmonic vibrato band-split mixer pair — low-pass half on pins 1–3,
+  high-pass half on pins 6–8 — sharing 4.7 kΩ bypassed by 2 µF · 25 V (printed +3.5 V).
 - **V6 (7025):** Long-tailed-pair phase inverter — hot input half (82 kΩ · 5%) on
   pins 1–3, cold feedback half (100 kΩ · 5%) on pins 6–8, 100 pF across the plates,
   820 Ω tail over 6.8 kΩ and a 4.7 kΩ foot with 56 kΩ negative feedback and a
@@ -50,6 +50,11 @@ at each rail):
 - 4.7 kΩ · 1 W → +415 V (phase inverter) → 27 kΩ · 1 W → `[B]` +300 V (V1 and V2)
 - 27 kΩ · 1 W → `[C]` +370 V (V5 and V4B) → 27 kΩ · 1 W → +350 V (V3)
 
+The printed +415 V does not fit the rest of the chart exactly. A 15 V drop across
+4.7 kΩ means about 3 mA, but the phase inverter and the four channel stages draw more
+than 6 mA by their own printed voltages. The simulation lands near +400 V there, inside
+the drawing's ±20%.
+
 The fixed-bias supply taps the upper half of the high-voltage secondary through one
 silicon diode (cathode `+` toward the transformer tap, anode `−` toward the filter),
 an 8 µF · 150 V capacitor (`+` to ground), a 10 kΩ series resistor, and a second
@@ -75,8 +80,8 @@ resistor.
 The Vibrato channel's second stage loads into 100 kΩ plus 22 kΩ in series, bypassed
 end-to-end by 0.003 µF to rail `[B]`, and feeds the harmonic vibrato band splitter
 from the 100 kΩ / 22 kΩ junction through 0.05 µF. A 250 pF high-pass branch feeds
-V5A's grid (modulated by V4B's plate phase); a 220 kΩ resistor with 0.01 µF to
-ground and 0.005 µF in series feeds V5B's grid (modulated by V4B's cathode phase).
+V5B's grid (pin 7, modulated by V4B's plate phase); a 220 kΩ resistor with 0.01 µF to
+ground and 0.005 µF in series feeds V5A's grid (pin 2, modulated by V4B's cathode phase).
 The Normal channel bypasses the band splitter and enters the mixing node directly
 through 0.05 µF and 220 kΩ. The vibrato footswitch jack (`VIBRATO PEDAL`) shorts
 the phase-shift ladder junction between the two 0.01 µF capacitors to ground.
@@ -86,27 +91,20 @@ the phase-shift ladder junction between the two 0.01 µF capacitors to ground.
 Neither factory page prints a production date, an output wattage rating, speaker
 size or impedance, the pilot-lamp voltage or bulb type, resistor or capacitor
 construction types (carbon comp, mica, film), or any transformer or choke winding
-resistance. The 1960–1963 production span and the 80–100 W published output range
+resistance, or what the `P.` in the filter capacitors' `20-600 P.` stands for. The
+1960–1963 production span and the 80–100 W published output range
 (represented here by 80 W) come from the secondary sources listed below.
 
 ## Factory page differences
 
-- **V2B plate voltage (V2 pin 6):** Page 2 (schematic) clearly prints `+190 V.`;
-  on page 1 (layout), the middle digit is open at the top and reads as `+140 V.`
-  (or an unclosed `+190 V.`). The DC simulation lands at 186.0 V, within 2.1% of
-  page 2's `+190 V.`. The two pages agree on every other printed voltage.
-- **Bass pot lug wiring (`VRB1`, `VRB2`):** Page 1 (layout) wires the wiper to the
-  Treble 70 kΩ tap, the CCW lug to the 0.05 µF / 6.8 kΩ foot, and leaves the CW lug
-  bare; page 2 (schematic) straps the wiper to the foot lug and wires the CW lug to
-  the tap. The schematic here follows the layout page's bare-lug wiring.
-- **Speed (`VRS`) and Presence (`VRP`) wiper straps:** Page 1 straps each wiper to
-  its CCW lug (`100 kΩ` to ground on Speed; `0.1 µF · 200 V` to ground on Presence);
-  page 2 draws each wiper strapped to the opposite end lug. Both give the same
-  rheostat and sweep direction; the schematic here follows the layout page.
-- **Ground switch (`SWG`):** Page 2 draws three vertical contact dots (including a
-  floating centre dot between the two mains leads); page 1 draws a three-lug toggle
-  switch (common to the 0.05 µF · 600 V capacitor, outer lugs to the two mains
-  leads).
+The two pages agree on the wiring and on every voltage that both of them print. They
+differ only in what each one shows and how it letters it:
+
+- **Bass, Speed and Presence pots:** Page 1 (layout) shows the lugs. Each Bass pot has
+  its wiper on the Treble pot's 70 kΩ tap, its CCW lug on the 0.05 µF / 6.8 kΩ foot
+  and its CW lug bare. Speed and Presence have the wiper strapped to the CCW lug.
+  Page 2 (schematic) draws all of them as plain variable resistors without naming
+  lugs. The schematic here follows page 1.
 - **Filter pack:** Page 2 draws all seven 20 µF · 600 V filter capacitors and the
   4.7 kΩ · 1 W and three 27 kΩ · 1 W rail droppers; page 1 routes those rails
   off-board to `"TO FILTER PACK"`.

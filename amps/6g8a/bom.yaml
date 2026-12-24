@@ -11,7 +11,7 @@ notes: "Socket order on the layout page (right to left, preamp to power):
   transformer and choke part numbers match the schematic's printed box:
   TR1-125P7A (export TR1-68249), TR2-125C1A, TR3-45268. Both pages mark '+' to
   ground on the two 8 µF · 150 V bias capacitors; the seven 20 µF · 600 V filter
-  capacitors are marked '20-600 P.' (polarised), and the cathode bypass
+  capacitors are marked '20-600 P.' (the page does not explain the 'P.'), and the cathode bypass
   capacitors are marked '25-25' and '2-25' (read as 25 µF · 25 V and 2 µF · 25 V).
   Resistor and capacitor construction types (carbon comp, mica, film) and jack
   sizes are this page's choice; the drawing does not print them."
@@ -21,7 +21,7 @@ items:
   - { ref: V2, part: "Dual triode", value: "7025", role: "Vibrato channel (V2A first stage, V2B second stage)" }
   - { ref: V3, part: "Dual triode", value: "12AX7", role: "Vibrato oscillator (V3A) and direct-coupled cathode follower (V3B) — excluded from DC model" }
   - { ref: V4, part: "Dual triode", value: "12AX7", role: "Vibrato cathodyne phase splitter (V4B); V4A (pins 1–3) unused" }
-  - { ref: V5, part: "Dual triode", value: "7025", role: "Harmonic vibrato band-split mixer (V5A high-pass, V5B low-pass)" }
+  - { ref: V5, part: "Dual triode", value: "7025", role: "Harmonic vibrato band-split mixer (V5A low-pass, V5B high-pass)" }
   - { ref: V6, part: "Dual triode", value: "7025", role: "Long-tailed-pair phase inverter (V6A hot, V6B cold)" }
   - { ref: V7, part: "Beam power tube", value: "5881", role: "Output tube, push-pull-parallel pair A (grid fed directly from C1/RGL1)" }
   - { ref: V8, part: "Beam power tube", value: "5881", role: "Output tube, push-pull-parallel pair A (grid fed from V7 via 1.5 kΩ stopper RGS1)" }
@@ -103,26 +103,26 @@ items:
   - { ref: RLS, part: "Carbon comp resistor", value: "56 kΩ · ½ W", role: "V4B plate load, to rail C (+370 V)" }
   - { ref: RKS1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V4B cathode resistor, upper leg" }
   - { ref: RKS2, part: "Carbon comp resistor", value: "56 kΩ · ½ W", role: "V4B cathode resistor, lower leg to ground" }
-  - { ref: CPS1, part: "Film capacitor", value: "0.1 µF", role: "V4B plate RF/shunt bypass to ground" }
-  - { ref: CPS2, part: "Film capacitor", value: "0.1 µF", role: "V4B cathode RF/shunt bypass to ground" }
+  - { ref: CPS1, part: "Film capacitor", value: "0.1 µF", role: "V4B plate shunt capacitor to ground" }
+  - { ref: CPS2, part: "Film capacitor", value: "0.1 µF", role: "V4B cathode shunt capacitor to ground" }
   - { ref: CSP1, part: "Film capacitor", value: "0.05 µF", role: "Splitter plate-phase LFO coupler" }
-  - { ref: RSP1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Splitter plate-phase LFO feed to V5A grid" }
+  - { ref: RSP1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Splitter plate-phase LFO feed to V5B grid" }
   - { ref: CSP2, part: "Film capacitor", value: "0.05 µF", role: "Splitter cathode-phase LFO coupler" }
-  - { ref: RSP2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Splitter cathode-phase LFO feed to V5B grid" }
+  - { ref: RSP2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Splitter cathode-phase LFO feed to V5A grid" }
 
   # --- Harmonic vibrato band-split mixer pair (V5, 7025) ---
-  - { ref: CHP, part: "Mica capacitor", value: "250 pF", role: "High-pass band-split capacitor to V5A grid ('.00025' on schematic, '250 PF' on layout)" }
+  - { ref: CHP, part: "Mica capacitor", value: "250 pF", role: "High-pass band-split capacitor to V5B grid ('.00025' on schematic, '250 PF' on layout)" }
   - { ref: RLP, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Low-pass band-split series resistor" }
   - { ref: CLP1, part: "Film capacitor", value: "0.01 µF", role: "Low-pass shunt capacitor to ground" }
-  - { ref: CLP2, part: "Film capacitor", value: "0.005 µF", role: "Low-pass coupler to V5B grid" }
-  - { ref: RGV1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "V5A grid leak to ground" }
-  - { ref: RGV2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "V5B grid leak to ground" }
-  - { ref: RLV1, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "V5A plate load, to rail C (+370 V)" }
-  - { ref: RLV2, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "V5B plate load, to rail C (+370 V)" }
+  - { ref: CLP2, part: "Film capacitor", value: "0.005 µF", role: "Low-pass coupler to V5A grid" }
+  - { ref: RGV1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "V5B grid leak to ground" }
+  - { ref: RGV2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "V5A grid leak to ground" }
+  - { ref: RLV1, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "V5B plate load, to rail C (+370 V)" }
+  - { ref: RLV2, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "V5A plate load, to rail C (+370 V)" }
   - { ref: RKV, part: "Carbon comp resistor", value: "4.7 kΩ · ½ W", role: "V5 shared cathode resistor" }
   - { ref: CKV, part: "Electrolytic capacitor", value: "2 µF · 25 V", role: "V5 shared cathode bypass (+ to cathode)" }
-  - { ref: RMV1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V5A plate mixing resistor into VMIX" }
-  - { ref: RMV2, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V5B plate mixing resistor into VMIX" }
+  - { ref: RMV1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V5B plate mixing resistor into VMIX" }
+  - { ref: RMV2, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V5A plate mixing resistor into VMIX" }
 
   # --- Phase inverter (V6, 7025) & Presence / NFB ---
   - { ref: CPIN, part: "Film capacitor", value: "0.001 µF", role: "Mixing node VMIX coupler into V6A grid" }
@@ -156,7 +156,7 @@ items:
   - { ref: "—", part: "Speakers", value: "two, in parallel", role: "Loudspeakers on the main speaker jack (drawn on schematic page; size and impedance not printed)" }
 
   # --- Mains, power transformer, rectifier & filter chain ---
-  - { ref: SWG, part: "Switch", value: "SPDT", role: "Mains ground switch: connects CDTH to either mains lead on the cord side of SW1 and F1 (schematic draws a third floating centre dot)" }
+  - { ref: SWG, part: "Switch", value: "SPDT", role: "Mains ground switch: connects CDTH to either mains lead on the cord side of SW1 and F1" }
   - { ref: CDTH, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Mains-to-chassis ground-switch capacitor" }
   - { ref: SW1, part: "Switch", value: "SPST", role: "Mains AC power switch, in one mains lead" }
   - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse, in the other mains lead" }

@@ -6,12 +6,12 @@
 # Only BR (+432 V, choke input / OT centre tap), BP1 (+430 V, post-choke node
 # [A] feeding screens and droppers) and NBIAS (−55 V) are driven. Every other
 # node is solved through resistors printed on the schematic.
-source: "Fender 'Twin-Amp' Model 6G8-A drawing (K-FJ), two pages: layout and schematic (https://el34world.com/charts/Schematics/files/Fender/Fender_twin_6g8a.pdf), printed voltages. Schematic page: +432 (reservoir ahead of standby switch, and choke input / OT centre tap after standby switch), +430 (post-choke screen rail [A], and both 5881 plate pairs), +415 (phase-inverter supply), +300 (rail B, both channels), +370 (rail C, vibrato mixer and splitter supply), +350 (vibrato oscillator and cathode-follower supply — excluded, reported for the record), +190/+1.5 (all four channel stages), +295/+70/+68.5 (vibrato cathodyne splitter plate, cathode and resistor junction), +170/+1.6 and +175 (vibrato oscillator and cathode follower — excluded), +330/+330 and +3.5 (harmonic vibrato mixer plates and joined cathodes), +295/+290, +32 and +30.5 (phase-inverter plates, cathode and tail junction), −55 (bias line feeding the two 220 kΩ grid leaks). Neither page prints voltages at the 5881 screen pins (pin 4) or control-grid pins (pin 5). The layout page repeats these figures, except at V2 pin 6 (Vibrato second-stage plate) where the middle digit is open at the top and reads as '+140 V.' (or an unclosed '+190 V.')."
+source: "Fender 'Twin-Amp' Model 6G8-A drawing (K-FJ), two pages: layout and schematic (https://el34world.com/charts/Schematics/files/Fender/Fender_twin_6g8a.pdf), printed voltages. Schematic page: +432 (reservoir ahead of standby switch, and choke input / OT centre tap after standby switch), +430 (post-choke screen rail [A], and both 5881 plate pairs), +415 (phase-inverter supply), +300 (rail B, both channels), +370 (rail C, vibrato mixer and splitter supply), +350 (vibrato oscillator and cathode-follower supply — excluded, reported for the record), +190/+1.5 (all four channel stages), +295/+70/+68.5 (vibrato cathodyne splitter plate, cathode and resistor junction), +170/+1.6 and +175 (vibrato oscillator and cathode follower — excluded), +330/+330 and +3.5 (harmonic vibrato mixer plates and joined cathodes), +295/+290, +32 and +30.5 (phase-inverter plates, cathode and tail junction), −55 (bias line feeding the two 220 kΩ grid leaks). Neither page prints voltages at the 5881 screen pins (pin 4) or control-grid pins (pin 5). The layout page repeats these figures."
 output_plate_chart: 430   # printed at both 5881 plate leads on both pages; see docs/schema.md
 nodes:
   BR:   { chart: 432, tol_pct: 8, note: "choke input and output-transformer centre tap after the standby switch (+432 V printed on both pages, and also ahead of the standby switch at the reservoir; driven directly)" }
   BP1:  { chart: 430, tol_pct: 8, note: "node [A], post-choke screen supply rail feeding the four 470 Ω · 1 W screen stoppers and both dropper chains (+430 V printed on both pages; driven directly because choke DCR is not printed). Neither page prints a voltage at the 5881 screen pins (pin 4)" }
-  BC:   { chart: 415, tol_pct: 8, note: "phase-inverter supply after 4.7 kΩ · 1 W dropper RD1 from BP1 (+430 V); printed on both pages" }
+  BC:   { chart: 415, tol_pct: 8, note: "phase-inverter supply after 4.7 kΩ · 1 W dropper RD1 from BP1 (+430 V); printed on both pages. Simulates about 15 V low: the printed 15 V drop means about 3 mA through RD1, but the stages it feeds draw more than 6 mA by their own printed voltages" }
   BA:   { chart: 300, tol_pct: 10, note: "rail B after 27 kΩ · 1 W dropper RD2 from BC (+415 V), feeding V1 and V2 plate loads; printed on both pages" }
   BV:   { chart: 370, tol_pct: 10, note: "rail C after 27 kΩ · 1 W dropper RD3 from BP1 (+430 V), feeding V5 and V4B; printed on both pages. Simulates slightly high because V3's running draw (~0.7 mA) is excluded" }
   BL:   { chart: 350, tol_pct: 12, note: "oscillator/cathode-follower supply after 27 kΩ · 1 W dropper RD4 from BV (+370 V). Unloaded in DC simulation because V3 is excluded (no static oscillator point), so it sits at BV" }
@@ -20,13 +20,13 @@ nodes:
   P1B:  { chart: 190, tol_pct: 20, note: "Normal second-stage plate (V1B, 100 kΩ load off rail B)" }
   P2A:  { chart: 190, tol_pct: 20, note: "Vibrato first-stage plate (V2A, 100 kΩ load off rail B)" }
   K2A:  { chart: 1.5, tol_pct: 20, note: "Vibrato first-stage cathode (1.5 kΩ || 25 µF)" }
-  P2B:  { chart: 190, tol_pct: 20, note: "Vibrato second-stage plate (V2B, 100 kΩ + 22 kΩ off rail B). Page 2 schematic clearly prints +190 V; on page 1 layout the middle digit at pin 6 is open at the top and reads as +140 V (or an unclosed +190 V)" }
+  P2B:  { chart: 190, tol_pct: 20, note: "Vibrato second-stage plate (V2B, 100 kΩ + 22 kΩ off rail B); printed on both pages" }
   KD:   { chart: 1.5, tol_pct: 20, note: "shared cathode [D] of V1B and V2B (820 Ω || 25 µF)" }
   PS:   { chart: 295, tol_pct: 20, note: "vibrato cathodyne splitter plate (V4B, 56 kΩ load off rail C)" }
   KS1:  { chart: 70,  tol_pct: 20, note: "vibrato cathodyne splitter cathode (V4B, above 1.5 kΩ + 56 kΩ)" }
   KS2:  { chart: 68.5, tol_pct: 20, note: "vibrato cathodyne splitter cathode junction (1.5 kΩ / 56 kΩ)" }
-  PV1:  { chart: 330, tol_pct: 20, note: "harmonic vibrato mixer, high-pass section plate (V5A, 100 kΩ · 5% off rail C)" }
-  PV2:  { chart: 330, tol_pct: 20, note: "harmonic vibrato mixer, low-pass section plate (V5B, 100 kΩ · 5% off rail C)" }
+  PV1:  { chart: 330, tol_pct: 20, note: "harmonic vibrato mixer, high-pass section plate (V5B, pin 6, 100 kΩ · 5% off rail C)" }
+  PV2:  { chart: 330, tol_pct: 20, note: "harmonic vibrato mixer, low-pass section plate (V5A, pin 1, 100 kΩ · 5% off rail C)" }
   KV:   { chart: 3.5, tol_pct: 20, note: "harmonic vibrato mixer joined cathodes (4.7 kΩ || 2 µF)" }
   PPIA: { chart: 295, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% hot side (V6A)" }
   PPIB: { chart: 290, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% cold side (V6B)" }
