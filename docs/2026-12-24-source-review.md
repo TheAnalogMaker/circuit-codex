@@ -240,3 +240,13 @@ Every part value we could read matched. Fixed:
 
 Open: the first digit of the bias voltage is blotted. We read it as 50 V negative. Several
 other digits are clogged and are listed on the page.
+
+### 5C5 (Fender drawing, schematic and layout)
+
+Every part value and connection matched. Fixed:
+
+- The notes named the wrong 6L6G as the left-hand one on Fender's layout.
+- The load-line page called the output tubes 5881. Fender prints 6L6G.
+
+Open: neither page prints a voltage. The 390 V supply is borrowed from the 5E5-A and marked
+as assumed. The simulated 26.8 V at the input plates is too low, and the sheet says why.
