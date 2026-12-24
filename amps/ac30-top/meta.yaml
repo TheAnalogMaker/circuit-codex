@@ -1,0 +1,62 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac30-top"
+name_style: "Vox AC30/6 Top Boost-style"
+family: vox
+era:
+  start: 1961
+  end: 1965
+wattage: 30
+tubes: [ECC83, ECC83, ECC83, EL84, EL84, EL84, EL84, ECC83, ECC82, ECC83, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: cathode
+  phase_inverter: long-tailed-pair
+  tone_stack: cathode-follower-tb
+lineage:
+  derived_from: ["ac30"]   # the post-May-1961 AC30/6 Normal circuit with JMI's
+                           # Optional Brilliance Unit (OS/010) inserted between
+                           # the Brilliant volume wiper and its 220 kΩ mixing
+                           # resistor: one added ECC83 (gain stage plus direct-
+                           # coupled cathode follower) driving a Treble and Bass
+                           # tone network, plus a 100 pF bright cap across VR2.
+  influenced: []
+conventions:
+  designators: functional   # host AC30/6 parts retain OS/065 factory numbers; OS/010 prints no designators for its added parts, so those carry functional designators
+sources:
+  - desc: "JMI (Jennings Musical Industries), \"OPTIONAL BRILLIANCE UNIT AND CONNECTIONS TO AC30/6 (CIRCUIT)\" (drawing OS/010, drawn by J. Bell 11 December 1961, Issue 1 dated 11 December 1961, Issue 2 dated 14 June 1963, Issue 3 dated 15 February 1965). Supplies every component value, valve pinout (1–2–3 gain stage, 6–7–8 cathode follower), potentiometer lug connection, connection point to the host AC30/6 (break between VR2 wiper and R9, 100 pF added across VR2, R74 150 kΩ removed, HT taken from the R10/R11 junction, heaters connected to V2, isolated earth bus returned to V1 only) and the four annotated working voltages (+290 V supply, +180 V pin 1, +1.65 V pin 3 and +180 V pin 8) of the Top Boost stage. Prints no reference designators, resistor wattages or 32 µF capacitor voltage rating, and no tabulated voltage chart or measurement convention; the Issue 3 row leaves its change description blank. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/voxamps/tbmod.pdf"
+  - desc: "JMI (Jennings Musical Industries), \"\"VOX\" A.C.30.36 AMPLIFIER CIRCUIT / NORMAL\" (drawing OS/065, title-block date 29 April 1960, modifications through Issue 4 dated 11 September 1964). Supplies the host AC30/6 circuit that OS/010 installs into: component values, reference designators, power supply (GZ34 rectifier, 280-0-280 V 160 mA secondary, 10–20 H 100 mA choke, 4 kΩ anode-to-anode output transformer with 8 Ω and 15 Ω taps) and annotated working voltages. Prints no tabulated valve-voltage chart, no resistor wattages, no EL84 anode voltage and no stated measurement convention. The blue negative-feedback loop drawn across the archived copy is a later hand addition and is not modelled. Not reproduced here; archived at the Vox AC30 history site."
+    url: "https://www.voxac30.org.uk/vox_ac30_circuit_diagrams.html"
+  - desc: "Vox Sound Ltd, \"AC30 AMPLIFIER TREBLE & BASS\" (drawing OS/013, November 1969). Cross-reference for how JMI's OS/065 base circuit and OS/010 Top Boost unit join on one sheet, confirming the switched input-jack wiring, the 100 pF bright capacitor bridging VR2's C3 hot lug to its wiper, and the Bass potentiometer wired to ground across the 10 kΩ foot resistor. Later supply capacitor values on this sheet (32 µF reservoir and smoothing) are not used here. Not reproduced here; archived at the Vox AC30 history site."
+    url: "https://www.voxac30.org.uk/images/schematics/closeups/vsl_os013.jpg"
+  - desc: "Vox Sound Ltd, integrated AC30 Top Boost factory schematic (1971). Cross-reference for switched input-jack normalling contacts and integrated V11 valve numbering. Later component revisions on this sheet (470 kΩ volume pots, 47 pF treble capacitor, 47 Ω output cathode resistor, 32 µF main filter cans) are not used here; this page follows JMI's 1961–1965 OS/065 and OS/010 values. Not reproduced here; archived at the Vox AC30 history site."
+    url: "https://www.voxac30.org.uk/images/schematics/closeups/vsl_top_boost_1971.jpg"
+  - desc: "Vox AC30 history archive, \"Vox AC30/6 circuit diagrams (schematics) 1960-1974\". Supplies the drawing history linking JMI's AC30/6 Normal drawings (A/026 and OS/065) and the Top Boost retrofit drawing OS/010."
+    url: "https://www.voxac30.org.uk/vox_ac30_circuit_diagrams.html"
+  - desc: "Wikipedia, \"Vox AC30\". Supplies the production timeline of Top Boost: introduced in 1961 as a factory retrofit and integrated as standard on the AC30/6 by 1963 with Bass and Treble controls added to the top panel."
+    url: "https://en.wikipedia.org/wiki/Vox_AC30"
+  - desc: "Philips/Mullard, EL84 data sheet (January 1969, \"A.F. Output Pentode\"). Supplies the noval basing and operating anchor behind the site's open (CC0) EL84 tube model: Va = 250 V, Vg2 = 250 V and Vg1 = −7.3 V give Ia = 48 mA, Ig2 = 5.5 mA, S = 11.3 mA/V and µ(g1-g2) = 19."
+    url: "https://frank.pocnet.net/sheets/010/e/EL84.pdf"
+  - desc: "RCA, 12AX7-A data sheet (October 1960, \"Characteristics, Class A1 Amplifier\"). Supplies the noval basing and average characteristics behind the site's open (CC0) 12AX7 tube model: Va = 250 V, Vg = −2 V gives 1.2 mA at 1600 µmho, and Va = 100 V, Vg = −1 V gives 0.5 mA (µ = 100)."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+verification:
+  status: draft   # Both JMI drawings (OS/065 and OS/010) annotate working
+                  # voltages beside the circuit rather than printing a tabulated
+                  # valve-voltage chart, and neither states a measurement
+                  # convention — the same reason the sibling ac15 and ac30
+                  # circuits stay draft. Every gated node lands within 13% of
+                  # its printed figure (worst: V11A cathode at 1.45 V vs 1.65 V,
+                  # 12.3%; V11A anode at 181.7 V vs 180 V, 0.9%; V11B cathode at
+                  # 180.4 V vs 180 V, 0.2%).
+                  # OPEN (inherited from ac30): OS/065 takes T1's primary centre
+                  # tap from the reservoir ahead of the choke rather than the
+                  # post-choke +320 V rail; the netlist holds it on +320 V
+                  # because OS/065 prints neither a reservoir voltage nor choke
+                  # resistance. No factory board-layout sheet was located.
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V7: "excluded — the Vibrato/Tremolo channel's first stage, left out with the whole channel: its dropper chain does not resolve back to a named rail on the available OS/065 scan"
+  V8: "excluded — the Vibrato/Tremolo modulator, left out with the whole channel (see V7)"
+  V9: "excluded — the Vibrato/Tremolo phase-shift oscillator: a running oscillator has no static operating point"

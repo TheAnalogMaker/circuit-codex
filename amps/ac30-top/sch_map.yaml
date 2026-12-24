@@ -1,0 +1,23 @@
+# amps/ac30-top/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/ac30-top/schematic.kicad_sch and netlist.cir.
+
+anchors:
+  T1.1: BP1                # OT primary, V3/V5 plate end — primary DCR omitted
+  T1.2: BP1                # OT primary centre tap (the <B+1> rail)
+  T1.3: BP1                # OT primary, V4/V6 plate end
+
+# Input jacks J1/J2 (Brilliant) and J3/J4 (Normal) draw their normalling
+# contacts (cx:JACK_SW), closed with nothing plugged in: jack 1's contact
+# grounds its tip (shorting the 1 MΩ leak R3 / R14) and jack 2's contact ties
+# its tip to jack 1's, putting both 68 kΩ stoppers from each V1 grid to ground
+# exactly as netlist.cir models them.
+
+element_pins:
+  # OS/010 connects VR2's wiper directly to V11A's grid (pin 2) with no
+  # separate grid-leak resistor; RVR2 in netlist.cir represents VR2's 500 kΩ
+  # track returning the grid to ground (wiper pin 2 -> grounded cold lug pin 3).
+  RVR2: [VR2.2, VR2.3]
+
+# Draft landing: leave unclaimed until maintainer review.
+# schematic_claim: verified
