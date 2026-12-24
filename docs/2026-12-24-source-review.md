@@ -56,3 +56,18 @@ Fixed:
 Open: the top of the scan is cut off, so two filter capacitors and their ground are
 inferred. The driver's plate resistor prints 390K or 340K, with 390K written beside it.
 The treble pot's value is not printed.
+
+### DR504 (three hand-drawn pages, two of them dated July 1979, schematic only)
+
+Fixed:
+
+- The phase inverter's first grid was on the wrong side of the 100K. The grid is the
+  junction of the 47 nF and the 100K.
+- The phase inverter tube was listed as ECC81. The page boxes ECC83.
+- The mains switch broke only one conductor, and the neon was in the wrong place.
+- The two drive lines to the output valves were paired the other way round from their
+  position on the page.
+
+Open: the feedback resistor's value is cut off at the page edge, and 10K is an
+assumption. The drive-line labels are cut off too, so the feedback phase is not proven.
+No pin numbers and no valve voltages are printed.

@@ -310,6 +310,11 @@ def effective_dim(cat: str, bom_value: str) -> str | None:
 # stated range — a swinging choke's two ends, not a single inductance.
 _RE_HENRY_RANGE = re.compile(
     r"^[≈~]?\s*(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*H$", re.I)
+# "16–32 µF · 450 V" (parts list) and "16-32u 450V" (drawing) — a stated
+# capacitance range. Only accepted when a voltage rating is stated separately,
+# so ambiguous value-voltage shorthands like "30-450u" remain AMBIGUOUS.
+_RE_FARAD_RANGE = re.compile(
+    r"^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*([µμunp]F?)$", re.I)
 
 
 def _henry_range(s: str) -> tuple[Decimal, Decimal] | None:
@@ -317,6 +322,16 @@ def _henry_range(s: str) -> tuple[Decimal, Decimal] | None:
     if not m:
         return None
     a, b = _dec(m.group(1)), _dec(m.group(2))
+    return None if a is None or b is None else (a, b)
+
+
+def _farad_range(s: str) -> tuple[Decimal, Decimal] | None:
+    m = _RE_FARAD_RANGE.match(str(s).strip())
+    if not m:
+        return None
+    unit = m.group(3)
+    a = _bom_farads(m.group(1) + unit) or _sch_quantity(m.group(1) + unit, "farads")
+    b = _bom_farads(m.group(2) + unit) or _sch_quantity(m.group(2) + unit, "farads")
     return None if a is None or b is None else (a, b)
 
 
@@ -372,6 +387,10 @@ def read_bom(value: str, cat: str, dim=_UNSET) -> Reading:
         secs = _sections(prim, dim, _bom_farads)
         if secs:
             return Reading("bom.yaml", value, "farads", volts=volts, sections=secs)
+        if volts is not None:
+            fr = _farad_range(prim)
+            if fr:
+                return Reading("bom.yaml", value, "farads", volts=volts, sections=fr)
 
     if dim == "henries":
         for f in [prim] + [_RE_PAREN.sub("", t).strip() for t in rest]:
@@ -646,6 +665,11 @@ def read_sch(value: str, cat: str, dim=_UNSET) -> Reading | None:
             return Reading("schematic", raw, "farads", volts=volts, sections=secs)
         return Reading("schematic", raw, dim=dim, problem=(
             f"'{head}' states more than one section/value in one token"))
+
+    if dim == "farads" and volts is not None:
+        fr = _farad_range(head)
+        if fr:
+            return Reading("schematic", raw, "farads", volts=volts, sections=fr)
 
     if dim == "henries":
         hr = _henry_range(head)
