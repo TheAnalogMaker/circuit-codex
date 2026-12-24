@@ -25,7 +25,7 @@ Layout:
     RLC 56k to rail C +370 V on both pages).
   - Bottom right: 3+3 silicon HT rectifier (no snubbers), two separate
     parallel 20u 600V reservoir cans (CF1R/CF2R) ahead of standby switch SW2,
-    TR2 choke (125C1A), post-choke CFA at rail A (+447 V p. 1 / +448 V p. 2),
+    TR2 choke (125C1A), post-choke CFA at rail A (+448 V),
     dropper chains to B_PI (+415), B (+300), C (+370), B_OSC (+350), TR1
     (67233) with AC switch SW1 and 3 A fuse F1 on opposite mains leads,
     two-position SPDT ground switch SW3 + .05u 600V cap CGRD, pilot lamp PL1,
@@ -161,10 +161,10 @@ def cathode_label(x, y, name):
 
 
 # ============================ NOTES ==================================
-s.note('Rails: B_RES +450 V (pre-choke, OT CT) · A +447 V p. 1 / +448 V p. 2 (post-choke, 5881 screen stoppers) · B_PI +415 V (V6 LTP PI) · B +300 V (both channels) · C +370 V (V5 harmonic vibrato & V4B cathodyne) · B_OSC +350 V (V3 osc/CF) · bias -55 V (p. 1 only)')
+s.note('Rails: B_RES +450 V (pre-choke, OT CT) · A +448 V (post-choke, 5881 screen stoppers) · B_PI +415 V (V6 LTP PI) · B +300 V (both channels) · C +370 V (V5 harmonic vibrato & V4B cathodyne) · B_OSC +350 V (V3 osc/CF) · bias -55 V (p. 1 only)')
 s.note('V3A (oscillator) and V3B (direct-coupled cathode follower) are drawn in full and excluded from the DC model. V4A (pins 1-3) is unused on both factory pages.')
 s.note('Harmonic vibrato band-splitting input network (CC1D, CV2, RLP, CLP, CV1) is purely AC-coupled and omitted from the DC netlist (singular matrix at DC).')
-s.note('p. 1 vs p. 2: post-choke node [A] prints +447 V on p. 1 and +448 V on p. 2; RTOF first digit is unclear (ink-filled) on p. 1 and reads 2.2M clearly on p. 2; EXT. SPKR., pilot lamp and bare CW Bass lugs appear on p. 2 only. Omitted: the centre-tapped 6.3 V heater winding and tube heaters.')
+s.note('p. 1 vs p. 2: RTOF has an ink-filled first digit on both pages, looks like 8.2M on p. 1 and 2.2M on p. 2; EXT. SPKR., the lamp circle and bare CW Bass lugs appear on p. 2 only. Omitted: the centre-tapped 6.3 V heater winding and tube heaters.')
 
 # ============================ VIBRATO CHANNEL (V2, top) ==============
 Y1 = 58.0

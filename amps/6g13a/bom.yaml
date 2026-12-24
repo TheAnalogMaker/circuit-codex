@@ -29,8 +29,9 @@ notes: "Each channel has two switched input jacks (2 and 1), a 68 kΩ stopper
   netlist because it forms a purely AC-coupled island with no DC path to
   ground. The transformers and choke keep the drawing's own designators:
   TR1 (67233), TR2 (125C1A) and TR3 (45550 for 16 Ω or 45548 for 8 Ω).
-  Resistor and capacitor types (carbon comp, mica, film) and jack sizes are
-  this page's choice; the drawing does not print them."
+  Resistor and capacitor types (carbon comp, mica, film) and jack types and
+  sizes are this page's choice; the drawing does not print them. It draws the
+  rectifiers as diodes without naming a type; silicon is this page's reading."
 items:
   # --- Normal channel inputs and first stage (V1A, pins 1–3) ---
   - { ref: J1N, part: "Jack socket, switched", value: "1/4 in", role: "Normal channel input 1; its normalling contact grounds the tip with nothing plugged in" }
@@ -92,9 +93,9 @@ items:
   - { ref: RSPD, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Speed end resistor to ground" }
   - { ref: RTOG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Phase-shift ladder feedback resistor to V3A cathode" }
   - { ref: RTOG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "V3A oscillator grid leak to ground" }
-  - { ref: JVIB, part: "Jack", value: "RCA", role: "Vibrato footswitch jack (chassis-grounded sleeve; grounds ladder node to stop oscillation)" }
+  - { ref: JVIB, part: "Jack", value: "RCA", role: "Vibrato footswitch jack; the pedal joins the ladder node to the jack's shell, which this page takes as ground (no ground symbol is printed there)" }
   - { ref: RCFK, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V3B cathode-follower cathode load to ground" }
-  - { ref: RTOF, part: "Carbon comp resistor", value: "2.2 MΩ · ½ W", role: "V3B output series resistor toward Intensity (unclear first digit due to ink fill on schematic p. 1; reads 2.2 MΩ clearly on layout p. 2)" }
+  - { ref: RTOF, part: "Carbon comp resistor", value: "2.2 MΩ · ½ W", role: "V3B output series resistor toward Intensity (the first digit is ink-filled on both pages: it looks like 2.2 MΩ on the layout, 8.2 MΩ on the schematic; measure an original before replacing it)" }
   - { ref: CTOF, part: "Film capacitor", value: "0.02 µF", role: "V3B output coupler into Intensity clockwise lug" }
   - { ref: CTX, part: "Film capacitor", value: "0.1 µF · 200 V", role: "Intensity clockwise-lug shunt capacitor to ground" }
   - { ref: VRINT, part: "Reverse-audio potentiometer", value: "10 MΩ-RA", role: "Intensity control — clockwise lug from oscillator feed, counter-clockwise lug grounded, wiper to V4B grid via CINT" }
@@ -159,7 +160,7 @@ items:
   - { ref: CF1R, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "HT reservoir capacitor 1 (before standby switch SW2, + to HT)" }
   - { ref: CF2R, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "HT reservoir capacitor 2 (parallel with CF1R, + to HT)" }
   - { ref: SW2, part: "Switch", value: "SPST", role: "Standby switch, between reservoir and +450 V node (TR3 CT / TR2 choke)" }
-  - { ref: TR2, part: "Filter choke", value: "125C1A", role: "Filter choke between +450 V and post-choke rail A (+447 V p. 1 / +448 V p. 2)" }
+  - { ref: TR2, part: "Filter choke", value: "125C1A", role: "Filter choke between +450 V and post-choke rail A (+448 V)" }
   - { ref: CFA, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "Filter capacitor at post-choke rail A (+ to rail)" }
   - { ref: RD1, part: "Power resistor", value: "4.7 kΩ · 1 W", role: "Dropper, rail A to +415 V PI rail" }
   - { ref: CFPI, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "Filter capacitor at +415 V PI rail (+ to rail)" }
@@ -182,7 +183,7 @@ items:
   - { ref: SW1, part: "Switch", value: "SPST", role: "AC power switch, in the other mains lead" }
   - { ref: SW3, part: "Switch", value: "SPDT", role: "Two-position ground-polarity switch, taking CGRD to either mains lead on the cord side of SW1 and F1" }
   - { ref: CGRD, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Mains ground-switch capacitor to chassis" }
-  - { ref: PL1, part: "Pilot lamp", value: "pilot lamp", role: "Pilot lamp across the heater winding (drawn on layout p. 2; noted in text on schematic p. 1)" }
+  - { ref: PL1, part: "Pilot lamp", value: "pilot lamp", role: "Pilot lamp across the heater winding (the schematic names a pilot light in words; the layout draws an unlabelled circle across the green heater leads)" }
   # --- Tubes ---
   - { ref: V1, part: "Preamp tube", value: "7025", role: "Normal channel: 1st stage (V1A, pins 1–3) and 2nd stage (V1B, pins 6–8)" }
   - { ref: V2, part: "Preamp tube", value: "7025", role: "Vibrato channel: 1st stage (V2A, pins 1–3) and 2nd stage (V2B, pins 6–8)" }

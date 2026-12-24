@@ -28,13 +28,13 @@
 * models/5881.inc.
 *
 * DC conventions. Only B_RES (+450 V ahead of choke TR2, where OT TR3's
-* centre tap lands), A (+447 V on schematic p. 1 / +448 V on layout p. 2 after
+* centre tap lands), A (+448 V after
 * choke TR2, feeding both 470 Ohm 1 W screen stoppers and both dropper
 * branches), and NBIAS (-55 V fixed-bias line) are driven as ideal DC sources.
 * Every other rail is derived through the resistors lettered on K-FJ:
-*   A (+447 V)    -> 4.7k 1W -> B_PI  (+415 V: V6 LTP PI plates)
+*   A (+448 V)    -> 4.7k 1W -> B_PI  (+415 V: V6 LTP PI plates)
 *   B_PI (+415 V) -> 27k 1W  -> B     (+300 V: V1A, V1B, V2A, V2B plates)
-*   A (+447 V)    -> 27k 1W  -> C     (+370 V: V5A, V5B, and V4B plates)
+*   A (+448 V)    -> 27k 1W  -> C     (+370 V: V5A, V5B, and V4B plates)
 *   C (+370 V)    -> 27k 1W  -> B_OSC (+350 V: V3A/V3B excluded)
 *
 * INPUTS are modelled with nothing plugged in: jack 1's normalling contact
@@ -52,8 +52,9 @@
 *   supply (replaced by ideal DC sources, corpus convention).
 * - V3A vibrato oscillator, V3B direct-coupled cathode follower, and their
 *   phase-shift ladder / Speed / Intensity network (excluded — running
-*   oscillator has no static DC point; V3's missing draw leaves rails C and
-*   B_OSC simulating high relative to the printed +370 V and +350 V).
+*   oscillator has no static DC point; V3's missing draw, about 0.7 mA by its
+*   printed voltages, leaves rails C and B_OSC simulating high relative to the
+*   printed +370 V and +350 V).
 * - Both channels' tapped-treble tone stacks (each plate-coupled through
 *   250 pF / 0.1 uF / 0.02 uF — DC-open to ground and volume).
 * - The harmonic vibrato band-splitting input network (CC1D 0.05 uF, CV2
@@ -66,7 +67,7 @@
 .include models/5881.inc
 
 VBR B_RES 0 DC 450
-VA A 0 DC 447
+VA A 0 DC 448
 VBIAS NBIAS 0 DC -55
 
 * --- Dropper chain (all four values read from K-FJ) ---
