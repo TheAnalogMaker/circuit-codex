@@ -283,13 +283,14 @@ models:
     tubes: [6SL7, 6SL7, 6SL7, 6L6GC, 6L6GC, 5AR4]
     key_change: >
       The longest-running of the tube Portaflexes. The output pair moves to
-      fixed bias — the drawing prints a -30 V bias line and a 100 kΩ 2 W feed
+      fixed bias — the drawing prints a bias line we read as -50 V (its first
+      digit is blotted) and a 100 kΩ 2 W feed
       where the NC had a shared cathode resistor — and the cabinet goes to a
       single baffle. The valve complement does not change: the same three 6SL7s,
       6L6GC pair and 5AR4, now on the larger OT-214 output transformer.
-    circuit_ref: null
+    circuit_ref: "b15nf"
     sources:
-      - desc: "Ampeg factory schematic, manual page -58- — title block reads 'MODEL NOS B-12-NF & B-15-NF / U.S. Patent 3183305 / Tube Location: 6SL7 6SL7 6SL7 6L6GC 6L6GC 5AR4', with the notes 'Voltage reading with 20,000 ohm/volt meter' and 'D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED'. Read from the drawing: 6SL7 stages annotated 165 V and 175 V anodes, a 6SL7 driver annotated 235 V / 225 V, a -30 V bias line feeding 270 kΩ grid returns through 1 kΩ grid stoppers, a 100 kΩ 2 W bias feed, an OT-214 output transformer, PT-108 power transformer and 5AR4 rectifier. Not reproduced here"
+      - desc: "Ampeg factory schematic, manual page -58- — title block reads 'MODEL NOS B-12-NF & B-15-NF / U.S. Patent 3183305 / Tube Location: 6SL7 6SL7 6SL7 6L6GC 6L6GC 5AR4', with the notes 'Voltage reading with 20,000 ohm/volt meter' and 'D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED'. Read from the drawing: 6SL7 stages annotated 165 V and 175 V anodes, a 6SL7 driver annotated 235 V / 225 V with stacked cathodes (2.4 V / 2.2 V), a bias line read as -50 V (first digit blotted) feeding 270 kΩ grid returns through 1 kΩ grid stoppers, a 100 kΩ 2 W bias feed, an OT-214 output transformer, PT-108 power transformer and 5AR4 rectifier. Not reproduced here"
         url: "https://ampeg.com/data/6/0a000509142f661ff7d9e701b/application/pdf/"
       - desc: "Wikipedia, \"Ampeg Portaflex\" — the mid-1965 revision brought \"fixed bias tubes and a single-baffle cabinet\""
         url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
