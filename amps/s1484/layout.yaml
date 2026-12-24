@@ -188,12 +188,12 @@ parts:
   - { ref: R38, a: [1, 254], b: [1, 256] }                # 2.2 k send-stage cathode
   # --- reverb driver: V5B (left of the V5 socket), V5A (right) ---------------
   - { ref: R46, a: [0, 258], b: [1, 258] }                # 27 k plate load
-  - { ref: C19, a: [0, 260], b: [1, 260] }                # .02 onto the drive node
+  - { ref: C19, a: [0, 260], b: [1, 260] }                # .02 to one side of the reverb unit's input
   - { ref: R48, a: [1, 262], b: [1, 264] }                # 68 k grid to ground
-  - { ref: R47, a: [0, 264], b: [1, 264] }                # 1 M from the drive node
+  - { ref: R47, a: [0, 264], b: [1, 264] }                # 1 M from C18's far side
   - { ref: R44, a: [1, 266], b: [1, 268] }                # 820 ohm, V5's shared cathode resistor
   - { ref: R45, a: [0, 272], b: [1, 272] }                # 27 k plate load
-  - { ref: C18, a: [0, 274], b: [1, 274] }                # .02 onto the drive node
+  - { ref: C18, a: [0, 274], b: [1, 274] }                # .02 to the other side of the reverb unit's input
   - { ref: R43, a: [1, 276], b: [1, 278] }                # 1 M driver grid leak
 
 # Off-board hardware. The power transformer is one part with nine leads, each
@@ -203,7 +203,8 @@ parts:
 # (the plate ends, by socket), sa and sb (the secondary). The light-operated
 # tremolo unit OPTO1 is drawn as its two halves, OP (photocell) and OL (lamp);
 # the spring reverberation unit TANK1 as the two connections the chassis makes
-# to it, JTI (its input) and JTO (its output), each with its return on the bus.
+# to it, JTI (its input) and JTO (its output). JTO's return is on the bus. JTI has no
+# return: V5 drives its two contacts push-pull, so its shell must not touch the chassis.
 offboard:
   - { id: T1, kind: xfmr, edge: left, at: 1.95, label: "Power trans", value: "Sears DD-50" }
   - { id: CH1, ref: CH1, kind: choke, edge: top, at: 32, label: Choke }
@@ -236,7 +237,7 @@ offboard:
   - { id: JTO, kind: jack, edge: top, at: 233, label: "From reverb unit" }
   - { id: SW1, ref: SW1, kind: part, edge: top, at: 237.1, label: "Reverb switch (on Rev depth)" }
   - { id: R37, ref: R37, kind: pot, edge: top, at: 251.5, label: "Reverb depth" }
-  - { id: JTI, kind: jack, edge: top, at: 266, label: "To reverb unit" }
+  - { id: JTI, kind: jack, edge: top, at: 266, label: "To reverb unit (insulated)" }
 
 bus:
   - { from: [1.45, -0.5], to: [1.45, 281.5] }
@@ -437,10 +438,9 @@ runs:
   - { from: [1, 276], to: V5.pin7, via: [[276, 1.64], [272.6, 1.64]] }
   - { from: [1, 280], to: V5.pin8, via: [[280, 1.72], [273.2, 1.72], [271.5, 2.13]] }
   - { from: [1, 268], to: [1, 280], via: [[268.3, 1.37], [279.7, 1.37]] }   # V5's two cathodes are one node
-  - { from: [0, 260], to: [0, 264], via: [[260.42, -0.14], [260.42, -0.36], [263.58, -0.36], [263.58, -0.14]] }   # drive node
-  - { from: [0, 264], to: [0, 274], via: [[264.42, -0.14], [264.42, -0.36], [273.58, -0.36], [273.58, -0.14]] }   # drive node
-  - { from: [0, 264], to: JTI.tip, via: [[264.72, -0.14], [264.72, -0.43], [265.861, -0.43]] }   # drive node -> reverb unit input
-  - { from: JTI.sleeve, to: [1.45, 269], via: [[266.139, -0.78], [269, -0.78]] }   # reverb unit return
+  - { from: [0, 264], to: [0, 274], via: [[264.42, -0.14], [264.42, -0.36], [273.58, -0.36], [273.58, -0.14]] }   # C18 -> 1 M
+  - { from: [0, 260], to: JTI.tip, via: [[260.42, -0.14], [260.42, -0.43], [265.861, -0.43]] }   # C19 -> reverb unit input
+  - { from: [0, 274], to: JTI.sleeve, via: [[274.42, -0.14], [274.42, -0.43], [266.139, -0.43]] }   # C18 -> reverb unit input
   # === heaters: one winding, centre tap to chassis, every bottle across it ====
   - { from: V6.pin4, to: V7.pin2, via: [[0, 3.9]], style: heater }
   - { from: V7.pin2, to: V8.pin2, via: [[0, 3.9]], style: heater }
@@ -502,7 +502,8 @@ net_map:
     "<CH1 IN B>": JB1.tip
     "<CH2 IN A>": JA2.tip
     "<CH2 IN B>": JB2.tip
-    TANK1.1: JTI.tip
+    TANK1.1: JTI.sleeve
+    TANK1.2: JTI.tip
     TANK1.3: JTO.tip
     OPTO1.1: OL.a
     OPTO1.2: OL.b

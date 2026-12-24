@@ -77,7 +77,7 @@ items:
   - { ref: V2, part: "Tube", value: "12AX7", role: "Both channels' second stage, one triode each; the two plates are summed into the mixer node" }
   - { ref: V3, part: "Tube", value: "6CG7", role: "Driver (V3A) and split-load phase inverter (V3B). The drawing letters the socket '6CG7 or 6FQ7'" }
   - { ref: V4, part: "Tube", value: "12AX7", role: "Reverb — the send amplifier (V4A, fed from REVERB DEPTH, driving V5) and the recovery amplifier (V4B, whose plate returns to the mixer node through R26)" }
-  - { ref: V5, part: "Tube", value: "6CG7", role: "Reverb driver, both triodes on one shared 820 Ω cathode resistor and both plates coupled to the one drive node. Lettered '6CG7 or 6FQ7' like V3" }
+  - { ref: V5, part: "Tube", value: "6CG7", role: "Reverb driver, push-pull: both triodes on one shared 820 Ω cathode resistor, each plate coupled to its own side of the spring unit's input. Lettered '6CG7 or 6FQ7' like V3" }
   - { ref: V6, part: "Tube", value: "12AX7", role: "Tremolo — the phase-shift oscillator (V6A) and the lamp driver (V6B), whose plate current lights the neon lamp inside the 306-2H light-operated tremolo unit" }
   - { ref: V7, part: "Tube", value: "6L6GC", role: "Output beam power tube, fixed bias, cathode to chassis" }
   - { ref: V8, part: "Tube", value: "6L6GC", role: "Output beam power tube, the other half of the pair" }
@@ -85,7 +85,7 @@ items:
   - { ref: "—", part: "Power transformer", value: "Sears DD-50", role: "Mains transformer, lettered T1 on the drawing; 117 V 60 Hz. The drawing prints winding RESISTANCES rather than voltages: 3.7 Ω primary, 5.75 Ω and 6.2 Ω on the two separate HT windings that feed the two stacked doublers, 3.7 Ω on the bias winding (one end on the chassis), plus a centre-tapped heater winding with the tap on the chassis (annotation: drawn here by its lettered leads)" }
   - { ref: T2, part: "Output transformer", value: "Sears O50", role: "Output transformer, centre-tapped primary; the drawing prints 85 Ω for each primary half and takes the centre tap to the 480 V rail. Secondary drives two 8 Ω speakers" }
   - { ref: CH1, part: "Choke", value: "Sears L480", role: "Supply choke, from the C26/C27 junction — three cans up the four-can stack — to the 340 V screen node. The drawing prints no inductance and no DC resistance" }
-  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven from the node both V5 plates are coupled to. The drawing shows it as one coil between two terminals and prints two lines off the second: one to the chassis bus, one to SW1. Read literally, that leaves the recovery stage with no input, so the two lines are read here as the unit's return and its output. Neither published copy letters this (see the circuit story). The drawing labels the unit with its Sears part number rather than a reference designator" }
+  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven push-pull by V5, with neither side of its input grounded. The drawing shows it as one coil between two terminals. C18 and C19 both meet the first; two lines leave the second, one to the chassis bus and one to SW1. Read literally, that leaves the recovery stage with no input, so the two lines are read here as the unit's return and its output, and the first terminal as the two contacts of its input. Neither published copy letters this (see the circuit story). The drawing labels the unit with its Sears part number rather than a reference designator" }
   - { ref: OPTO1, part: "Tremolo modulator", value: "Sears 306-2H", role: "Light-operated tremolo unit — a neon lamp between the last supply node and V6B's plate, facing a photocell that shunts channel 2 to ground at the junction of R9, R15 and C9. Drawn inside a dashed outline with its Sears part number, no reference designator" }
   # --- inputs (annotation only) --------------------------------------------------
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack" }
@@ -167,10 +167,10 @@ items:
   - { ref: R44, part: "Carbon comp resistor", value: "820 Ω · ½ W · 20%", role: "SHARED cathode resistor for both V5 triodes, printed 8.2 V — about 10 mA between the pair, which is what a reverb driver has to pass. The parts list row reads '800 ohm' (see `notes`)" }
   - { ref: R45, part: "Carbon comp resistor", value: "27 kΩ · ½ W · 20%", role: "V5A plate load" }
   - { ref: R46, part: "Carbon comp resistor", value: "27 kΩ · ½ W · 20%", role: "V5B plate load" }
-  - { ref: C18, part: "Film capacitor", value: "0.02 µF · 600 V", role: "V5A plate coupler onto the drive node, which is the spring unit's input" }
-  - { ref: C19, part: "Film capacitor", value: "0.02 µF · 600 V", role: "V5B plate coupler onto the same drive node" }
-  - { ref: R47, part: "Carbon comp resistor", value: "1 MΩ · ½ W · 20%", role: "From the drive node — the far side of both C18 and C19 — to V5B's grid" }
-  - { ref: R48, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "V5B grid to the ground bus; with R47 it puts about one sixteenth of the drive node back on V5B's grid" }
+  - { ref: C18, part: "Film capacitor", value: "0.02 µF · 600 V", role: "V5A plate coupler to one side of the spring unit's input" }
+  - { ref: C19, part: "Film capacitor", value: "0.02 µF · 600 V", role: "V5B plate coupler to the other side of the spring unit's input" }
+  - { ref: R47, part: "Carbon comp resistor", value: "1 MΩ · ½ W · 20%", role: "From the far side of C18 to V5B's grid" }
+  - { ref: R48, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "V5B grid to the ground bus; with R47 it puts about one sixteenth of V5A's output on V5B's grid, so V5B drives the unit the opposite way" }
   - { ref: "—", part: "Jack socket", value: "Sears 12B", role: "Dual foot switch jack, lettered J2 on the drawing, for the FS-2 footswitch: one contact is on the R40 side of SW1 and grounds it, the other grounds the TREMOLO STRENGTH wiper (annotation only)" }
   - { ref: "—", part: "Foot switch", value: "Sears FS-2", role: "Dual foot switch (annotation only)" }
   # --- tremolo ---------------------------------------------------------------------
