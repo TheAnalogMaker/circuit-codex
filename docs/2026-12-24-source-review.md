@@ -306,3 +306,14 @@ Every part value, connection and tube pin matched. Fixed:
 
 Open: Fender's own preamp voltages do not agree with each other. Our simulated figures are
 within 20 % of most of them.
+
+### AA763 Tremolux (Fender drawing I-FC, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The Vibrato channel's cathode voltage was entered as 1.6 V for the schematic. Both pages
+  print 1.5 V.
+- The entry was called `aa763-trem`. It is now `aa763-tremolux`.
+
+Open: the layout prints 210 V at one plate where the schematic prints 200 V. The mains
+capacitor is .047 on the schematic and .05 on the layout.

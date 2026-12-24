@@ -1247,6 +1247,15 @@ const TONE_STACK_SPECS = [
     midLeg: { kind: 'fixed', ref: 'RSLN' },
   },
   {
+    id: 'aa763-tremolux', kind: 'tb', wiring: 'ladder', channel: 'normal',
+    blurb: 'The blackface Tremolux\'s two-knob stack, fed from a 7025 plate — the Normal channel, plotted as the AA763 sheet wires it: treble-wiper output, bass rheostat, and a fixed 6.8 kΩ mid resistor. The Vibrato channel draws the identical network, part for part.',
+    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
+    load: 'VRVN',
+    refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
+    midLeg: { kind: 'fixed', ref: 'RSLN' },
+    note: 'Both channels carry identical parts, so this preset plots the Normal channel; the Vibrato channel is held by the wiring check below.',
+  },
+  {
     id: 'aa964', kind: 'tb', wiring: 'ladder',
     blurb: 'The blackface Princeton\'s two-knob stack — 100 kΩ slope, 250 pF treble, 6.8 kΩ bleed — plotted as the AA964 sheet wires it: the output is the treble wiper alone and the bass pot is a rheostat above the fixed leg.',
     drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RL1A' },
@@ -1346,6 +1355,11 @@ const TONE_STACK_GATE_EXTRAS = [
   },
   {
     id: 'ab763', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
+    midLeg: { kind: 'fixed', ref: 'RSLV' },
+  },
+  {
+    id: 'aa763-tremolux', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
     refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
     midLeg: { kind: 'fixed', ref: 'RSLV' },
   },

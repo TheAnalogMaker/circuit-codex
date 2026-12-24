@@ -431,6 +431,10 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
         out = nets.pin(r["treblePot"], POT_WIPER)
         _pot(nets, r["treblePot"], (n3, n4), out, amp)
 
+        # Bass pot: a rheostat from N4 down to N5 — either the wiper strapped
+        # to an end lug, or the wiper on one side and one end lug on the other
+        # with the far end lug left bare (waived in sch_open_pins.yaml, as the
+        # Fender blackface layouts wire 250 kOhm-A bass controls).
         # Bass pot: a rheostat from N4 down to N5. Either the two end lugs sit
         # on N4 and N5 with the wiper strapped to one of them, or the wiper sits
         # on one of (N4, N5), one end lug sits on the other, and the unused end
@@ -441,6 +445,16 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output — "
                        "that is the joined wiring, not the ladder the preset claims")
         bends = [bpins["1"], bpins["3"]]
+        bare = [n for n in bends if len(nets.nets().get(n, ())) == 1]
+        if len(bare) == 1:
+            live_end = next(n for n in bends if n != bare[0])
+            if {live_end, bwiper} == {live_end} or n4 not in (live_end, bwiper):
+                raise Fail(f"{amp}: bass pot {r['bassPot']} does not bridge the bass-cap "
+                           "node and the foot")
+            n5 = live_end if bwiper == n4 else bwiper
+        else:
+            if n4 not in bends:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
         if n4 in bends:
             n5 = next((x for x in bends if x != n4), None)
             if n5 is None:
