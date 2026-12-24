@@ -13,7 +13,7 @@ topology:
   phase_inverter: none
   tone_stack: single-knob
 lineage:
-  derived_from: []   # 5F2 is the direct ancestor — edge added when amps/5f2 lands
+  derived_from: ["5f2"]   # the choke-filtered Princeton just before this one
   influenced: []     # sibling of the 5F1 Champ (same DC signal path + a tone control);
                      # that edge lands when the family tree fills in
 conventions:
