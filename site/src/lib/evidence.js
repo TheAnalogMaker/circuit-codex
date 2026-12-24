@@ -38,7 +38,7 @@ export function drawingsFact(rows) {
     note: 'At least one of the schematic, board and netlist comparisons is not available for this circuit.' };
 }
 
-export function voltagesFact(opRows) {
+export function voltagesFact(opRows, borrowed) {
   const gated = opRows.filter((n) => n.gated);
   const out = gated.filter((n) => n.within === false).length;
   const missing = gated.filter((n) => typeof n.within !== 'boolean' || !Number.isFinite(n.sim) || !Number.isFinite(n.chart)).length;
@@ -48,6 +48,8 @@ export function voltagesFact(opRows) {
   if (!gated.length) return f(false, 'No published voltages', 'There are no usable published voltages to compare with. The voltages shown are simulated.');
   if (missing) return f(false, 'Voltages not fully compared', `${missing} of ${plural(gated.length, 'published voltage')} could not be compared.`);
   if (out) return f(false, `${plural(out, 'voltage')} outside tolerance`, `${out} of ${plural(gated.length, 'published voltage')} ${out === 1 ? 'differs' : 'differ'} from the simulation by more than the stated tolerance.`);
+  // Figures taken on a sibling circuit are a comparison, not a match for this one.
+  if (borrowed) return f(false, 'Voltages compared with a related amp only', `No usable voltages are published for this circuit. The simulation lands within tolerance of ${plural(gated.length, 'published voltage')} from a related one, the ${borrowed}.`);
   return f(true, 'Voltages match published figures', `The simulation lands within tolerance of ${gated.length === 1 ? 'the 1 published voltage' : `all ${gated.length} published voltages`} compared.`);
 }
 
@@ -75,7 +77,7 @@ export function ampEvidence(amp) {
   if (!memo.has(amp.id)) {
     const opRows = ampOpPoints(amp);
     const rows = verificationRows(amp, { schematicChecked: schematicNetsVerified(amp), opRows, reports: loadVerificationReports() });
-    memo.set(amp.id, { facts: [drawingsFact(rows), voltagesFact(opRows), comparedFact(amp.id), builtFact(amp.id)],
+    memo.set(amp.id, { facts: [drawingsFact(rows), voltagesFact(opRows, amp.voltages?.reference_circuit), comparedFact(amp.id), builtFact(amp.id)],
       rows, corrections: ampCorrections(amp.id).length,
       reportUrl: buildReportUrl({ ampId: amp.id, display: displayId(amp.id) }) });
   }

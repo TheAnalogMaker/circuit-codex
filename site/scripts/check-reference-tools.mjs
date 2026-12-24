@@ -67,6 +67,7 @@ test('a factory comparison comes only from its record, and says when the circuit
 test('a voltage label claims a match only when every published voltage was compared and fits', () => {
   const n = { gated:true, disputed:false, chart:100, sim:101, within:true };
   assert.equal(voltagesFact([n]).ok, true);
+  assert.equal(voltagesFact([n], '5C3').ok, false);
   for (const bad of [[], [{...n,gated:false}], [n,{...n,within:false}], [n,{...n,sim:null,within:null}]]) assert.equal(voltagesFact(bad).ok, false);
 });
 test('one person counts once in build reports, and none claims nothing', () => {

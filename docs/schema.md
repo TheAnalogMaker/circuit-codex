@@ -22,6 +22,7 @@ Schema will stabilize at the end of Phase 0 (pilot: 5f1, 5e3, 5f6a).
 | `lineage.influenced` | list of ids | — | Looser influence (dashed edges) |
 | `sources` | list of `{desc, url}` | ✓ | Where the circuit facts came from (published charts, dated revisions, measurements) — cite and link; `url` optional only when no canonical link exists. Never "traced from factory drawing". Write each `desc` in the citation format in [docs/STYLE.md](STYLE.md#citation-format-for-sources): `Publisher, "Title as printed" (drawing code, date). What this source supplies.` plus any caveat a reader needs |
 | `verification.status` | enum | ✓ | `draft` · `verified`. A CI setting, not a public grade: on a `verified` circuit an out-of-tolerance voltage fails the build, on a `draft` it is reported. Contributors leave this `draft`. What readers see comes from the checks themselves, `reference/source-reviews.yaml` and `reference/build-reports.yaml` |
+| `reference_circuit` (in `voltages.yaml`) | string | — | Set when the published figures come from a related circuit, not this one. The page then says so and claims no voltage match |
 | `verification.date` | date | when verified | |
 | `verification.max_deviation_pct` | number | when verified | Worst node deviation, simulated vs published chart |
 | `added` | date | when draft | Day the circuit landed in the corpus (its git landing date). The feed dates a draft by it — production builds are shallow clones, so git cannot. Verified circuits are dated by `verification.date` instead |
