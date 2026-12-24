@@ -9,16 +9,13 @@ anchors:
   TR3.4: "0"               # OT secondary hot — secondary DCR folded into ground
                            # (the RNFB return)
 
-series_bridge:
-  R1N2: "68 kΩ grid stopper from Normal input 1. K-FJ puts the 1 MΩ leak at the
-    jack-1 end of this stopper; with no DC grid current the stopper drops
-    nothing, so both ends represent netlist node G1A."
-  R2N2: "68 kΩ grid stopper from Vibrato input 1 — same arrangement for G2A."
-  SW2: "Standby switch between reservoir (+432 V, CF1/CF2) and choke input
-    (+432 V, CF3 / TR3 CT / TR2), closed during normal play."
+# Input jacks J1N, J2N, J1V and J2V draw their normalling contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of each channel's two
+# 68 kΩ stoppers where netlist.cir has them (grid to ground) and shorts the
+# 1 MΩ leaks RG1A and RG2A, which netlist.cir therefore leaves out.
 
-netlist_undrawn:
-  RG1B: "1 MΩ leak standing in for Normal volume pot VRV1 in the DC netlist"
-  RG2B: "1 MΩ leak standing in for Vibrato volume pot VRV2 in the DC netlist"
-
-# Draft sheet — keep un-claimed until visual inspection and maintainer review.
+element_pins:
+  # No discrete grid leak is drawn at V1B or V2B on either K-FJ page. Each
+  # grid's DC return is its 1 MΩ Volume pot:
+  RG1B: [VRV1.2, VRV1.3]
+  RG2B: [VRV2.2, VRV2.3]

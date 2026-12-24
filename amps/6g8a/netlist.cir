@@ -36,10 +36,16 @@
 *
 * Omitted DC-open external subcircuits: tone stacks (both channels use the
 * tapped-treble ladder on a 350 kOhm-A pot with a 70 kOhm tap), volume pots
-* (represented at V1B and V2B grids by 1 MOhm leaks RG1B and RG2B), the
-* oscillator ladder and Speed/Intensity controls, the Presence RC branch
-* (25 kOhm-L + 0.1 uF / 200 V), the mains/standby/rectifier switches and
-* diodes, and heaters.
+* (represented at V1B and V2B grids by 1 MOhm leaks RG1B and RG2B, bound via
+* sch_map.yaml element_pins), the oscillator ladder and Speed/Intensity
+* controls, the Presence RC branch (25 kOhm-L + 0.1 uF / 200 V), the
+* mains/standby/rectifier switches and diodes, and heaters.
+*
+* INPUTS are modelled with nothing plugged in: jack 1's normalling contact
+* grounds its tip and jack 2's contact ties its tip to jack 1's, so each first
+* grid returns to ground through its two 68 kOhm stoppers (R1N1/R1N2,
+* R2N1/R2N2), and the 1 MOhm leak at jack 1 (RG1A, RG2A) is shorted out. With
+* no DC grid current this moves nothing.
 .include models/12ax7.inc
 .include models/5881.inc
 
@@ -56,7 +62,8 @@ RD4 BV BL 27k
 * --- V1: Normal channel (7025) ---
 RL1A BA P1A 100k
 XV1A P1A G1A K1A 12AX7
-RG1A G1A 0 1meg
+R1N1 G1A 0 68k
+R1N2 G1A 0 68k
 RK1A K1A 0 1.5k
 CK1A K1A 0 25u
 
@@ -67,7 +74,8 @@ RG1B G1B 0 1meg
 * --- V2: Vibrato channel (7025) ---
 RL2A BA P2A 100k
 XV2A P2A G2A K2A 12AX7
-RG2A G2A 0 1meg
+R2N1 G2A 0 68k
+R2N2 G2A 0 68k
 RK2A K2A 0 1.5k
 CK2A K2A 0 25u
 
