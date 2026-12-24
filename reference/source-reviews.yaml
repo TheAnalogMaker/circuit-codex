@@ -18,7 +18,9 @@
 # without a new comparison - that is a false record.
 #
 # JTM45 is absent on purpose: no factory layout page has been found for it, so
-# it was not part of the 2026-12-22 comparison.
+# it was not part of the 2026-12-22 comparison. OR120 is absent because its sheet
+# is a sales company's and is not proven to be a factory drawing; the comparison
+# with that sheet is in docs/2026-12-24-source-review.md.
 reviews:
   '5c1':
     date: '2026-12-22'
@@ -110,3 +112,23 @@ reviews:
     by: ai-assisted
     url: https://github.com/TheAnalogMaker/circuit-codex/blob/main/docs/2026-12-22-source-review.md
     facts_sha256: 6a78680cdd3efd10a928aba1a1afeeff18e640892ec9e99a16cfeb5ed8b970b7
+  '5e9a':
+    date: '2026-12-24'
+    by: ai-assisted
+    url: https://github.com/TheAnalogMaker/circuit-codex/blob/main/docs/2026-12-24-source-review.md
+    facts_sha256: 3a24f4825675105e77a0ec875848b6d7993463b8c612194035766dbe6540ad58
+  'dr504':
+    date: '2026-12-24'
+    by: ai-assisted
+    url: https://github.com/TheAnalogMaker/circuit-codex/blob/main/docs/2026-12-24-source-review.md
+    facts_sha256: 298220ff877bc9c37d119676ecb253a20413722a1ebb06eb218611eadfc77ae8
+  '6g16':
+    date: '2026-12-24'
+    by: ai-assisted
+    url: https://github.com/TheAnalogMaker/circuit-codex/blob/main/docs/2026-12-24-source-review.md
+    facts_sha256: 98c205c2d17bb5c08d5785c912312c8ea3ffe72c04fde0396a036bae08790d80
+  'r12r':
+    date: '2026-12-24'
+    by: ai-assisted
+    url: https://github.com/TheAnalogMaker/circuit-codex/blob/main/docs/2026-12-24-source-review.md
+    facts_sha256: 3ef08d093cd496ec820ffcd3323f966e3dcc4c8a138f34c079055435f181bbb1
