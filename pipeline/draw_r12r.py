@@ -420,8 +420,8 @@ s.gnd(tk["in_c"][0] - 4, tk["in_c"][1], 180)
 s.wire(tk["out_c"][0], tk["out_c"][1], tk["out_c"][0] + 4, tk["out_c"][1])
 s.gnd(tk["out_c"][0] + 4, tk["out_c"][1], 0)
 
-# Tank OUT -> R20 (33k gnd), SW3 foot switch (ground lead omitted — see
-# pipeline/sch_open_pins.yaml), and V3B grid (unit 1: pins 4/5/6)
+# Tank OUT -> R20 (33k gnd), SW3 foot switch to ground (rests open: see
+# sch_map.yaml), and V3B grid (unit 1: pins 4/5/6)
 v3b = s.triode("V3B", "6SN7GT", 298, RY, unit=1)
 s.wire(tk["out_h"][0], tk["out_h"][1], tk["out_h"][0] + 10, tk["out_h"][1])
 s.wire(tk["out_h"][0] + 10, tk["out_h"][1], tk["out_h"][0] + 10, RY)
@@ -429,6 +429,7 @@ s.wire(tk["out_h"][0] + 10, RY, 266, RY)
 s.junction(266, RY)
 s.sym("SWITCH", "SW3", "SPST", 266, RY + 7.62, rot=90, lx=2.6, ly=-0.8)
 s.wire(266, RY, 266, RY + 2.54)
+s.gnd(266, RY + 12.7)
 s.wire(266, RY, 278, RY)
 s.junction(278, RY)
 s.sym("R", "R20", "33k", 278, RY + 3.81, lx=2.4, ly=-0.8)

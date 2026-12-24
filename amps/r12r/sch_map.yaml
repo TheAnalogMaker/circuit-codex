@@ -14,3 +14,8 @@ netlist_undrawn:
   RVR4W: "Lower leg of the 1 MΩ Intensity pot, the only DC return of the output grid leaks R32 and R34; mid-position modelled as 500 kΩ."
   RVR5: "DC return of the 15 kΩ Dimension track; the sheet draws VR5, not a discrete resistor."
   RVR5W: "V2B grid's DC return through the Dimension pot track; mid-position modelled as 7.5 kΩ."
+
+open_switches:
+  SW3: "The May 1961 sheet draws the echo foot switch open; closing it shorts the tank's output to mute the reverb."
+
+schematic_claim: verified
