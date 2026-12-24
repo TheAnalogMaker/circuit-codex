@@ -25,7 +25,7 @@ the **250 kΩ Bass** control's lower leg, which returns to ground through
 control.
 
 **V1B** — 12AX7, **100 kΩ** plate load. Its cathode resistor is **1.5 kΩ** with a
-**25 µF** bypass, but it does not land on ground: it sits on a **47 Ω** leg, and
+**2 µF** bypass, but it does not land on ground: it sits on a **47 Ω** leg, and
 the **2.7 kΩ** negative-feedback resistor from the speaker jack lands on that same
 junction. The feedback voltage develops across the 47 Ω and appears at the
 cathode, which is why the bypass can spans only the 1.5 kΩ.
@@ -33,7 +33,9 @@ cathode, which is why the bypass can spans only the 1.5 kΩ.
 **Output** — a **0.02 µF** coupling cap into the **6V6GT** grid, held down by a
 **220 kΩ** leak. The 6V6 is cathode-biased on **470 Ω · 1 W** with a **25 µF**
 bypass, its screen wired straight to the second filter node with no stopper, and
-its plate working into the **125A35A** single-ended output transformer.
+its plate working into the **125A35A** single-ended output transformer. The two
+factory pages letter the coupling cap differently: **.02** on the schematic and
+**.022** on the layout. This page follows the schematic.
 
 ## Power
 
@@ -55,7 +57,7 @@ the separate 5 V winding and sits outside that chain.
 The eyelet board runs the length of the chassis, power end at the left. The two
 rail droppers sit in a three-node stack over the filter sections they split; then
 the 6V6's **470 Ω · 1 W** cathode resistor with its **25 µF** can, the **2.7 kΩ**
-feedback resistor, the **1.5 kΩ**/**25 µF** driver cathode pair and the **47 Ω**
+feedback resistor, the **1.5 kΩ**/**2 µF** driver cathode pair and the **47 Ω**
 divider leg, the **220 kΩ** grid leak sharing an eyelet with the **0.02 µF**
 coupler, and the two **100 kΩ** plate loads meeting at a single **+330 V** tie
 point. The tone capacitors follow — **250 pF**, **0.047 µF**, **0.1 µF** — beside

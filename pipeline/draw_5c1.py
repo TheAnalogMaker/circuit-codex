@@ -18,8 +18,8 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "5c1" / "schematic.kicad
 s = Sch()
 
 Y = 100.0     # signal row
-GAP = 3.48    # plate_load's default plate-to-resistor riser — reused so the
-              # coupling and screen taps below land exactly on the tube's own node
+GAP = 11.1    # plate-to-resistor riser, tall enough that the screen dropper and
+              # its B+3 flag stand under the coupler's wire instead of across it
 
 # ---- inputs: two jacks, each through its own 75k in SERIES, summed --------
 # F-DH draws each 75 K in series from its jack's tip to the summing node ahead
@@ -60,42 +60,45 @@ s.gnd(v1["k"][0], v1["k"][1] + 3)
 s.plate_load("R5", "250k", v1["p"], "B+3", gap=GAP)
 tapx, tapy = v1["p"][0], v1["p"][1] - GAP   # plate node (before R5's own body)
 s.junction(tapx, tapy)
-s.wire(tapx, tapy, tapx + 8, tapy)
-cl, cr = s.series_h("C", "C3", ".02u", tapx + 11.81, tapy)
+s.wire(tapx, tapy, tapx + 22, tapy)
+cl, cr = s.series_h("C", "C3", ".02u", tapx + 25.81, tapy)
 
 # screen: R4 2M dropper -> B+3, bypassed by C2 0.05uF to ground
 sx, sy = v1["g2"]
-nx = sx + 3.0
+nx = sx + 11.0
 s.wire(sx, sy, nx, sy)
 s.junction(nx, sy)
 s.shunt_r("C2", ".05u", nx, sy, lib="C")
-s.wire(nx, sy, nx, sy - GAP)
-s.sym("R", "R4", "2M", nx, sy - GAP - 3.81)
-s.wire(nx, sy - GAP - 7.62, nx, sy - GAP - 10.16)
-s.glabel("B+3", nx, sy - GAP - 10.16, 90)
+RISE = 2.0    # screen node to the dropper's foot
+s.wire(nx, sy, nx, sy - RISE)
+s.sym("R", "R4", "2M", nx, sy - RISE - 3.81)
+s.wire(nx, sy - RISE - 7.62, nx, sy - RISE - 8.62)
+s.glabel("B+3", nx, sy - RISE - 8.62, 90)
 
 # ---- volume pot: 1M, wiper -> V2 grid directly (no separate 6V6 grid leak —
 # the pot's own body provides the DC return, modelled as RVOL in netlist.cir)
-vr_x = cr + 4.81
+vr_x = cr + 11
+vy = 92.075                                  # the pot stands level with V1
 s.wire(cr, tapy, vr_x, tapy)               # coupler -> pot top lug (pin 3)
-s.sym("POT", "VR1", "1M vol", vr_x, tapy + 3.81)
-s.wire(vr_x, tapy + 7.62, vr_x, tapy + 11.43)   # pot bottom lug (pin 1) -> ground
-s.gnd(vr_x, tapy + 11.43)
+s.wire(vr_x, tapy, vr_x, vy - 3.81)
+s.sym("POT", "VR1", "1M vol", vr_x, vy)
+s.wire(vr_x, vy + 3.81, vr_x, vy + 7.62)   # pot bottom lug (pin 1) -> ground
+s.gnd(vr_x, vy + 7.62)
 wx = vr_x + 5.08                            # wiper (pin 2)
-s.wire(wx, tapy + 3.81, wx, Y)
+s.wire(wx, vy, wx, Y)
 s.wire(wx, Y, wx + 16, Y)                   # -> V2 grid
 
 # ---- V2 6V6GT single-ended output ------------------------------------------
 x2 = wx + 16 + 7.62
 v2 = s.pentode("V2", "6V6GT", x2, Y)
 # screen -> B+3 (shares the whole 6SJ7 preamp rail — NOT the plate's own node)
-s.wire(v2["g2"][0], v2["g2"][1], v2["g2"][0] + 12.7, v2["g2"][1])
-s.glabel("B+3", v2["g2"][0] + 12.7, v2["g2"][1], 0)
+s.wire(v2["g2"][0], v2["g2"][1], v2["g2"][0] + 8, v2["g2"][1])
+s.glabel("B+3", v2["g2"][0] + 8, v2["g2"][1], 0)
 # cathode: 500 ohm bypassed by 25uF
 s.wire(x2, v2["k"][1], x2, v2["k"][1] + 2)
 s.shunt_rc("R6", "500", "C4", "25u", x2, v2["k"][1] + 2)
 # plate -> OT primary
-tx = x2 + 22.84
+tx = x2 + 38.84
 ty = 90.0
 s.sym("OT_SE", "T1", "SE 5k:8", tx, ty)
 s.wire(x2, v2["p"][1], x2, 87.46)
@@ -125,23 +128,23 @@ s.gnd(76.2, 180.42)
 s.wire(76.2, 169.24, 76.2, 172.8)
 s.glabel("B+1", 76.2, 169.24, 90)
 # R7 500 ohm dropper B+1 -> B+2 (no choke on this circuit)
-s.wire(76.2, 172.8, 80, 172.8)
-l, r = s.series_h("R", "R7", "500", 83.81, 172.8)
-s.wire(r, 172.8, 92, 172.8)
-s.junction(92, 172.8)
-s.sym("C", "C6", "8u", 92, 176.61)          # filter B+2
-s.gnd(92, 180.42)
-s.wire(92, 169.24, 92, 172.8)
-s.glabel("B+2", 92, 169.24, 90)
+s.wire(76.2, 172.8, 83, 172.8)
+l, r = s.series_h("R", "R7", "500", 86.81, 172.8)
+s.wire(r, 172.8, 98, 172.8)
+s.junction(98, 172.8)
+s.sym("C", "C6", "8u", 98, 176.61)          # filter B+2
+s.gnd(98, 180.42)
+s.wire(98, 169.24, 98, 172.8)
+s.glabel("B+2", 98, 169.24, 90)
 # R8 25k dropper B+2 -> B+3 (feeds the whole 6SJ7 preamp rail AND the 6V6 screen)
-s.wire(92, 172.8, 96, 172.8)
-l, r = s.series_h("R", "R8", "25k", 99.81, 172.8)
-s.wire(r, 172.8, 108, 172.8)
-s.junction(108, 172.8)
-s.sym("C", "C7", "8u", 108, 176.61)         # filter B+3
-s.gnd(108, 180.42)
-s.wire(108, 169.24, 108, 172.8)
-s.glabel("B+3", 108, 169.24, 90)
+s.wire(98, 172.8, 107, 172.8)
+l, r = s.series_h("R", "R8", "25k", 110.81, 172.8)
+s.wire(r, 172.8, 122, 172.8)
+s.junction(122, 172.8)
+s.sym("C", "C7", "8u", 122, 176.61)         # filter B+3
+s.gnd(122, 180.42)
+s.wire(122, 169.24, 122, 172.8)
+s.glabel("B+3", 122, 169.24, 90)
 
 s.write(OUT, [
     "Heaters and PT primary omitted — see the netlist and the sources list",

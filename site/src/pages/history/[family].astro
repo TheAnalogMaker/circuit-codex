@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadHistory, loadCorpus, displayId, wantedCircuitUrl, issueSearchUrl, GITHUB } from '../../lib/corpus.js';
-import { reviewPending } from '../../lib/verification.js';
+import { factoryComparison } from '../../lib/verification.js';
 
 export async function getStaticPaths() {
   return loadHistory().map((fam) => ({ params: { family: fam.slug }, props: { fam } }));
@@ -16,13 +16,13 @@ const models = fam.models;
 // since the rows are already in chronological order.
 //
 // Three bar states, because the page has three facts to keep apart and only ever
-// drew two: a verified circuit (solid amber, check mark), a documented circuit
-// published as a draft (amber outline, "draft"), and a history-tier model whose
-// circuit is not drawn at all (faint dashed outline). Verification is read from the
-// circuit's own metadata by loadHistory(); this template never derives it.
+// drew two: a compared circuit (solid amber, check mark), a documented circuit
+// not compared yet (amber outline), and a history-tier model whose
+// circuit is not drawn at all (faint dashed outline). The comparison is read from
+// reference/source-reviews.yaml by loadHistory(); this template never derives it.
 const yrs = models.flatMap((m) => [m.years?.start, m.years?.end]).filter((y) => y != null);
 const YMIN = Math.min(...yrs) - 1, YMAX = Math.max(...yrs) + 1;
-// The right pad holds the wattage and, on a draft row, the word after it.
+// The right pad holds the wattage and the check mark.
 const W = 1000, PAD_L = 168, PAD_R = 120, PAD_T = 30;
 const X0 = PAD_L, X1 = W - PAD_R, PLOTW = X1 - X0;
 const ROWH = 34, BARH = 16;
@@ -41,18 +41,16 @@ for (let y = Math.ceil(YMIN / 5) * 5; y <= YMAX; y += 5) ticks.push(y);
 // The row's own fragment id and its contribution routes, both built once so the
 // timeline, the table and the anchors below cannot drift apart.
 const ROW_STATE = {
-  verified: { label: 'verified', row: 'ver', badge: 'ok' },
-  draft: { label: 'draft', row: 'drf', badge: 'draft' },
+  compared: { label: 'compared with the factory drawing', row: 'ver', badge: 'ok' },
+  documented: { label: 'documented', row: 'drf', badge: 'open' },
   history: { label: 'history entry', row: 'hist', badge: 'hist' },
 };
 const pageUrl = new URL(`history/${fam.slug}/`, Astro.site).href;
 
 // SEO
-const nDoc = fam.documentedCount, nVer = fam.verifiedCount, nHist = models.length - nDoc;
-// Verified circuits whose facts changed after the maintainer's review: the count
-// says so, as the circuit pages and the home page do.
-const pendingIds = new Set(loadCorpus().filter((a) => reviewPending(a)).map((a) => a.id));
-const nPend = models.filter((m) => m.tier === 'verified' && pendingIds.has(m.ampId)).length;
+const nDoc = fam.documentedCount, nVer = fam.comparedCount, nHist = models.length - nDoc;
+// Compared circuits whose facts changed since: the count says so, as their pages do.
+const nPend = models.filter((m) => m.compared && factoryComparison(m.ampId).changed).length;
 const title = `${fam.title} — history & era timeline · Circuit Codex`;
 const description =
   `The ${fam.title.replace(/^The /, '')} model by model, ${fam.eraStart}–${fam.eraEnd}: ` +
@@ -86,7 +84,7 @@ const breadcrumbs = [
       <span class="chip">{fam.eraStart}–{fam.eraEnd}</span>
       <span class="chip">{models.length} model{models.length === 1 ? '' : 's'}</span>
       <span class="chip v">{nDoc} documented</span>
-      {nVer > 0 && <a class="chip ok" href="/about/#verified">{nVer} verified{nPend > 0 && ` · ${nPend === nVer ? 'all' : nPend} re-review pending`}</a>}
+      {nVer > 0 && <a class="chip ok" href="/about/#checked">{nVer} compared with the factory drawing{nPend > 0 && ` · ${nPend} changed since`}</a>}
       {nHist > 0 && <span class="chip">{nHist} not yet drawn</span>}
     </div>
   </header>
@@ -96,7 +94,7 @@ const breadcrumbs = [
       the chain from top to bottom is the line's succession.</figcaption>
     <div class="scroll">
       <svg class="tl" viewBox={`0 0 ${W} ${H}`} role="group"
-           aria-label={`Era timeline of the ${fam.title}: ${models.length} models from ${fam.eraStart} to ${fam.eraEnd}, oldest at top. ${nVer} link a verified circuit, ${nDoc - nVer} link a circuit published as a draft, ${nHist} are history entries with no drawn circuit.`}>
+           aria-label={`Era timeline of the ${fam.title}: ${models.length} models from ${fam.eraStart} to ${fam.eraEnd}, oldest at top. ${nVer} link a circuit compared with its factory drawing, ${nDoc - nVer} link a circuit not yet compared, ${nHist} are history entries with no drawn circuit.`}>
         <!-- year gridlines + axis -->
         <g class="grid">
           {ticks.map((yr) => (
@@ -120,11 +118,10 @@ const breadcrumbs = [
           const href = m.documented ? `/amps/${m.ampId}/` : `/history/${fam.slug}/#${m.anchor}`;
           const w = (r.x2 - r.x1).toFixed(1);
           // The accessible name says which of the three states this row is in.
-          // Sighted readers get the check mark or the word "draft" beside the
-          // wattage; a screen reader was previously told only the designation.
+          // Sighted readers get the check mark beside the wattage; a screen reader was previously told only the designation.
           const spoken = {
-            verified: 'documented circuit, verified',
-            draft: 'documented circuit, published as a draft',
+            compared: 'documented circuit, compared with the factory drawing',
+            documented: 'documented circuit, not yet compared with the factory drawing',
             history: 'history entry, circuit not drawn yet',
           }[m.tier];
           return (
@@ -135,8 +132,7 @@ const breadcrumbs = [
               <circle class="knot" cx={r.x1.toFixed(1)} cy={r.cy} r="3" />
               <text class="wtt" x={(r.x2 + 8).toFixed(1)} y={r.cy} dominant-baseline="middle">
                 {m.wattage != null ? `${m.wattage} W` : '—'}
-                {m.verified && <tspan class="tick"> ✓</tspan>}
-                {m.tier === 'draft' && <tspan class="drf"> draft</tspan>}
+                {m.compared && <tspan class="tick"> ✓</tspan>}
               </text>
             </a>
           );
@@ -146,8 +142,8 @@ const breadcrumbs = [
   </figure>
 
   <div class="legend">
-    <span class="lg"><span class="sw ver"></span>Verified circuit — operating point checked against a published chart</span>
-    <span class="lg"><span class="sw drf"></span>Draft circuit — drawn and sourced, verification not complete</span>
+    <span class="lg"><span class="sw ver"></span>✓ Documented circuit, compared with its factory drawing</span>
+    <span class="lg"><span class="sw drf"></span>Documented circuit, drawn and sourced but not yet compared</span>
     <span class="lg"><span class="sw hist"></span>History entry — placed &amp; sourced, circuit not drawn yet</span>
     <span class="lg"><span class="sw-line"></span>Succession within the line</span>
   </div>
@@ -188,10 +184,10 @@ const breadcrumbs = [
                 </details>
               )}</td>
             <td class="circ">
-              {m.tier === 'verified' &&
+              {m.tier === 'compared' &&
                 <a class="badge ok" href={`/amps/${m.ampId}/`}>{displayId(m.ampId)} circuit ↗</a>}
-              {m.tier === 'draft' &&
-                <a class="badge draft-circ" href={`/amps/${m.ampId}/`}>{displayId(m.ampId)} draft ↗</a>}
+              {m.tier === 'documented' &&
+                <a class="badge open-circ" href={`/amps/${m.ampId}/`}>{displayId(m.ampId)} circuit ↗</a>}
               {m.tier === 'history' && <>
                 <span class="badge hist">history entry</span>
                 {/* Two routes, search first: an open request for this model may
@@ -209,12 +205,10 @@ const breadcrumbs = [
       </tbody>
     </table></div>
     <p class="footnote">The circuit column says how far this model has been documented, in
-      three states. A <span class="badge ok inline">circuit ↗</span> badge links a
-      <a href="/about/#verified">verified</a> circuit: redrawn schematic, parts list, and a
-      simulated operating point held against the published voltage chart under a
-      maintainer's sign-off. A <span class="badge draft-circ inline">draft ↗</span> badge
-      links a circuit that is drawn, sourced and published, but has not completed that
-      chain — its own page states what is unresolved. A
+      three states. A <span class="badge ok inline">circuit ↗</span> badge links a circuit that was
+      <a href="/about/#checked">compared line by line with its factory drawing</a>. A
+      <span class="badge open-circ inline">circuit ↗</span> badge links one that is drawn, sourced and
+      published, with no such comparison on record yet. A
       <span class="badge hist inline">history entry</span> is placed, dated and sourced here,
       but its circuit isn't drawn at all yet.</p>
   </section>
@@ -263,11 +257,10 @@ const breadcrumbs = [
   .tl .desig{fill:var(--ink);font-family:var(--disp);text-transform:uppercase;letter-spacing:.03em;font-size:13px;font-weight:600}
   .tl .wtt{fill:var(--faint);font-family:var(--mono);font-size:10.5px}
   .tl .wtt .tick{fill:var(--ok)}
-  .tl .wtt .drf{fill:var(--muted)}
   .tl .knot{fill:var(--muted)}
 
-  /* Three bar states. Fill carries verification, not documentation: only a
-     verified circuit gets the solid bar and the check mark. A draft circuit is
+  /* Three bar states. Fill carries the factory comparison, not documentation: only
+     a compared circuit gets the solid bar and the check mark. Any other circuit is
      drawn and linkable, so it keeps the amber outline and the amber designation;
      a model with no circuit at all stays faint and dashed. */
   .tl .ver .bar{fill:var(--amber-dim);stroke:var(--amber);stroke-width:1.4}
@@ -295,9 +288,9 @@ const breadcrumbs = [
   .era-note{display:block;margin-top:7px;padding-left:9px;border-left:2px solid var(--line);color:var(--faint);font-size:12px;font-style:italic}
   .badge{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:10px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;white-space:nowrap;display:inline-block}
   .badge.ok{color:var(--ok);border-color:var(--ok)}
-  /* A draft circuit is a live link in amber — available, and saying so — while a
+  /* An uncompared circuit is a live link in amber — available, and saying so — while a
      history entry is an unlinked grey label, because there is nothing to open. */
-  .badge.draft-circ{color:var(--amber);border-color:var(--amber-dim)}
+  .badge.open-circ{color:var(--amber);border-color:var(--amber-dim)}
   .badge.hist{color:var(--muted);border-color:var(--line)}
   .badge.inline{padding:1px 7px;font-size:9px}
 

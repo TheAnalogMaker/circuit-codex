@@ -723,7 +723,7 @@ stages:
   grid_supply_note: null
   ot_primary_z: null
   ot_primary_approx: false
-  ot_primary_note: Fender 125A13A — Push-pull 6L6GC output, into the 2x12 cabinet + EXT SPKR jack
+  ot_primary_note: Fender 125A13A — Push-pull 6L6GC output, into the SPKR and EXT SPKR jacks
   sim_ip_ma: 37.845
   sim_ig2_ma: 1.6991
 - amp: 'aa964'
@@ -854,7 +854,7 @@ stages:
   ot_primary_z: null
   ot_primary_approx: false
   ot_primary_note: Fender 125A29A — Parallel push-pull primary for four 6L6GC; 4 Ω secondary into two
-    speakers, with the feedback tap
+    speakers; its hot end also feeds the 820 Ω feedback resistor
   sim_ip_ma: 29.6255
   sim_ig2_ma: 0.8279
 - amp: 'ac15'

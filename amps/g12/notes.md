@@ -40,4 +40,4 @@ No board layout is published with this drawing, so this page has no layout drawi
 
 ## Operating point
 
-The DC simulation drives the printed 365 V rail and derives the other rails through the drawing's droppers. Charted stage voltages are compared at the era's ±20% convention. The 7591 plates are reported against the driven rail rather than the printed 360 V, because the output-transformer winding resistance is not modelled. This circuit is a draft pending review.
+The DC simulation drives the printed 365 V rail and derives the other rails through the drawing's droppers. Charted stage voltages are compared at the era's ±20% convention. The 7591 plates are reported against the driven rail rather than the printed 360 V, because the output-transformer winding resistance is not modelled. 

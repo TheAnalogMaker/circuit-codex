@@ -23,7 +23,7 @@ export function GET(context) {
     title: 'Circuit Codex — new circuits & studies',
     description:
       'Vintage guitar tube-amp circuits as they are documented: redrawn KiCad schematics, ' +
-      'ngspice-checked netlists and operating points verified against the published voltage ' +
+      'ngspice-checked netlists and operating points compared with the published voltage ' +
       'charts, plus the reference studies behind the corpus.',
     site,
     trailingSlash: true,

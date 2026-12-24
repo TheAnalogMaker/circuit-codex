@@ -274,9 +274,10 @@ runs:
   - { from: RGL1.b, to: RGL2.b, via: [[47.6, 1.3], [56.4, 1.3]] }
 
   # --- output transformer secondary -> speaker jacks -> feedback -------------
-  - { from: T1.sa, to: SPK, via: [[68.6, 2.5], [70.4, 2.2]] }
-  - { from: T1.sb, to: SPK, via: [[69.4, 3], [71.6, 2.6]] }
-  - { from: SPK, to: RNFB.a, via: [[71.4, 1.95], [73, 2.05]] }
+  - { from: T1.sa, to: SPK.tip, via: [[68.6, 2.5], [70.4, 2.2]] }
+  - { from: T1.sb, to: SPK.sleeve, via: [[69.4, 3], [71.6, 2.6]] }
+  - { from: SPK.sleeve, to: [1.45, 71.4] }   # speaker return -> ground bus
+  - { from: SPK.tip, to: RNFB.a, via: [[70.6, 2.75], [73, 2.75]] }
   - { from: RNFB.b, to: RT2.b, via: [[74.6, 2.7], [74.6, 3.88], [86.2, 3.88]] }
 
   # --- long-tailed-pair phase inverter (V3) ----------------------------------
@@ -391,7 +392,7 @@ net_map:
     T1.pa: BP1       # V4 + V5 plates -> OT primary, phase A
     T1.pb: BP1       # V6 + V7 plates -> OT primary, phase B
     T1.ct: BP1       # OT primary centre tap -> reservoir rail
-    SPK: "0"         # speaker jack — OT-secondary DCR folded into ground (the NFB return)
+    SPK.tip: "0"         # speaker jack — OT-secondary DCR folded into ground (the NFB return)
   # The sheet draws no power transformer: the bias winding's hot end is its
   # BIAS W label, which is this board's PT.bias lead (sheet ↔ board gate).
   leads:

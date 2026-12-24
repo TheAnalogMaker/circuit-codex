@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadCorpus, loadHistory, displayId, GITHUB } from '../../lib/corpus.js';
-import { reviewPending } from '../../lib/verification.js';
+import { factoryComparison } from '../../lib/verification.js';
 
 // ---------------------------------------------------------------------------
 // Lineage — a build-time family tree of the corpus. Every model in the history tier
@@ -19,10 +19,7 @@ import { reviewPending } from '../../lib/verification.js';
 // ---------------------------------------------------------------------------
 const amps = loadCorpus();
 const byId = new Map(amps.map((a) => [a.id, a]));
-// The ✓ marks a verified circuit; the legend says how many of those carry changes
-// since their maintainer review, as every other page that shows the badge does.
-const nVerified = amps.filter((a) => a.meta.verification?.status === 'verified').length;
-const nPending = amps.filter((a) => reviewPending(a)).length;
+// The ✓ marks a circuit compared line by line with its factory drawing.
 const history = loadHistory();
 
 // circuit id -> family slug (documented circuits only), to classify derivation edges
@@ -136,7 +133,7 @@ const COL_PAD = 6, GAP_X = 16;
 // A chip is as wide as the name it carries. CW is the floor, not the width: the
 // labels run from "5E1" to "AA763 Deluxe Reverb", and a fixed box silently ran
 // the long ones past their own border. The condensed display face sets about 6.9 px
-// per uppercase character at 13 px, plus the ✓ a verified circuit adds and 9 px of
+// per uppercase character at 13 px, plus the ✓ a compared circuit adds and 9 px of
 // padding each side. Widths feed the row packer below, so a wider chip takes the
 // space it needs and its neighbours move down a sub-row rather than collide.
 // A documented circuit's chip carries the designation that circuit is drawn under.
@@ -161,7 +158,7 @@ function chipLabel(m, fam) {
   return labelUses.get(base) > 1 ? `${base} ${lineName(fam)}` : base;
 }
 function chipWidth(m, fam) {
-  const ver = m.documented && byId.get(m.ampId)?.meta.verification?.status === 'verified';
+  const ver = m.documented && factoryComparison(m.ampId);
   return Math.max(CW, Math.round((chipLabel(m, fam).length + (ver ? 2 : 0)) * 6.9) + 18);
 }
 const xScale = (yr) => X0 + (effYear(yr) / EFF_SPAN) * PLOTW;
@@ -469,7 +466,7 @@ const jsonld = {
             {b.nodes.map((n) => {
               const m = n.m, box = n.box;
               const doc = m.documented;
-              const ver = doc && byId.get(m.ampId)?.meta.verification?.status === 'verified';
+              const ver = doc && factoryComparison(m.ampId);
               const href = doc ? `/amps/${m.ampId}/` : `/history/${b.fam.slug}/#m-${b.fam.models.indexOf(m)}`;
               const spanX2 = Math.max(xScale(m.years.end), box.x + box.w + 5);
               return (
@@ -520,7 +517,7 @@ const jsonld = {
     <div class="legend">
       <span class="lg"><span class="sw doc"></span>Documented circuit — links its page</span>
       <span class="lg"><span class="sw ghost"></span>Timeline entry, circuit not yet drawn — links its family history</span>
-      <span class="lg"><span class="sw-tick" aria-hidden="true">✓</span><a href="/about/#verified">Verified</a> circuit{nPending > 0 && ` — ${nPending === nVerified ? 'all' : nPending} awaiting re-review of changes since their verified date`}</span>
+      <span class="lg"><span class="sw-tick" aria-hidden="true">✓</span><a href="/about/#checked">Compared</a> with the factory drawing</span>
       <span class="lg"><span class="sw-span"></span>Chip sits at the era introduced · bar spans the production years</span>
       <span class="lg"><span class="sw-succ"></span>Succession within a family</span>
       <span class="lg"><span class="sw-arrow"></span>Documented derivation between families</span>

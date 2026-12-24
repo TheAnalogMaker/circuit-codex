@@ -38,67 +38,69 @@ s.gnd(30, Y + 7.62)
 s.wire(49.53, Y, 53.34, Y)                 # to V1A grid
 
 # ---- V1A input stage ----------------------------------------------------
-v1a = s.triode("V1A", "12AX7", 60.96, Y)
+# The factory layout numbers this socket: the input stage is on pins 1-2-3 and
+# the driver on 6-7-8. So V1A is the valve's unit 2 and V1B its unit 1.
+v1a = s.triode("V1A", "12AX7", 60.96, Y, unit=2)
 # cathode: 1.5k bypassed by 25u
 s.wire(60.96, Y + 7.62, 60.96, Y + 10)
 s.shunt_rc("R4", "1.5k", "C1", "25u", 60.96, Y + 10)
 # plate load to preamp rail B+3
 s.plate_load("R5", "100k", v1a["p"], "B+3")
 # coupler off the plate stub -> volume pot
-s.wire(60.96, 88.9, 68.58, 88.9)
+s.wire(60.96, 88.9, 73.58, 88.9)
 s.junction(60.96, 88.9)
-cl, cr = s.series_h("C", "C2", ".02u", 72.39, 88.9)
-s.wire(cr, 88.9, 77.47, 88.9)
-s.sym("POT", "VR1", "1M vol", 77.47, 92.71)
-s.wire(77.47, 96.52, 77.47, 100.33)
-s.gnd(77.47, 100.33)
+cl, cr = s.series_h("C", "C2", ".02u", 77.39, 88.9)
+s.wire(cr, 88.9, 82.47, 88.9)
+s.sym("POT", "VR1", "1M vol", 82.47, 92.71)
+s.wire(82.47, 96.52, 82.47, 100.33)
+s.gnd(82.47, 100.33)
 # wiper -> V1B grid
-s.wire(82.55, 92.71, 82.55, Y)
-s.wire(82.55, Y, 99.06, Y)
+s.wire(87.55, 92.71, 87.55, Y)
+s.wire(87.55, Y, 99.06, Y)
 
 # ---- V1B driver stage (unbypassed cathode, NFB into it) -----------------
-v1b = s.triode("V1B", "12AX7", 106.68, Y)
+v1b = s.triode("V1B", "12AX7", 106.68, Y, unit=1)
 s.wire(106.68, Y + 7.62, 106.68, Y + 10)
 s.junction(106.68, Y + 10)
 s.sym("R", "R6", "1.5k", 106.68, Y + 13.81)
 s.gnd(106.68, Y + 17.62)
 # negative feedback: 22k from the speaker node into this cathode
-s.wire(106.68, Y + 10, 114.3, Y + 10)
-s.sym("R", "R11", "22k NFB", 114.3, Y + 13.81)
-s.wire(114.3, Y + 17.62, 114.3, Y + 20.16)
-s.glabel("SPKR", 114.3, Y + 20.16, 270)
+s.wire(106.68, Y + 10, 119.3, Y + 10)
+s.sym("R", "R11", "22k NFB", 119.3, Y + 13.81)
+s.wire(119.3, Y + 17.62, 119.3, Y + 20.16)
+s.glabel("SPKR", 119.3, Y + 20.16, 270)
 # plate load to preamp rail B+3
 s.plate_load("R7", "100k", v1b["p"], "B+3")
 # coupler off the plate stub -> 6V6 grid
-s.wire(106.68, 88.9, 114.3, 88.9)
+s.wire(106.68, 88.9, 119.3, 88.9)
 s.junction(106.68, 88.9)
-cl, cr = s.series_h("C", "C3", ".02u", 118.11, 88.9)
-s.wire(cr, 88.9, 127, 88.9)
-s.wire(127, 88.9, 127, Y)
-s.junction(127, Y)
-s.sym("R", "R9", "220k", 127, Y + 3.81)    # 6V6 grid leak
-s.gnd(127, Y + 7.62)
-s.wire(127, Y, 129.54, Y)                  # to 6V6 grid (g1)
+cl, cr = s.series_h("C", "C3", ".02u", 123.11, 88.9)
+s.wire(cr, 88.9, 133, 88.9)
+s.wire(133, 88.9, 133, Y)
+s.junction(133, Y)
+s.sym("R", "R9", "220k", 133, Y + 3.81)    # 6V6 grid leak
+s.gnd(133, Y + 7.62)
+s.wire(133, Y, 137.54, Y)                  # to 6V6 grid (g1)
 
 # ---- V2 6V6GT single-ended output ---------------------------------------
-v2 = s.pentode("V2", "6V6GT", 137.16, Y)
+v2 = s.pentode("V2", "6V6GT", 145.16, Y)
 # screen to B+2 (same node as the OT primary B+)
-s.wire(v2["g2"][0], v2["g2"][1], 149.86, v2["g2"][1])
-s.glabel("B+2", 149.86, v2["g2"][1], 0)
+s.wire(v2["g2"][0], v2["g2"][1], 157.86, v2["g2"][1])
+s.glabel("B+2", 157.86, v2["g2"][1], 0)
 # cathode: 470 bypassed by 25u
-s.wire(137.16, v2["k"][1], 137.16, v2["k"][1] + 2)
-s.shunt_rc("R8", "470", "C4", "25u", 137.16, v2["k"][1] + 2)
+s.wire(145.16, v2["k"][1], 145.16, v2["k"][1] + 2)
+s.shunt_rc("R8", "470", "C4", "25u", 145.16, v2["k"][1] + 2)
 # plate -> OT primary
-s.sym("OT_SE", "T1", "SE 5k:8", 160, 90)
-s.wire(137.16, v2["p"][1], 137.16, 87.46)
-s.wire(137.16, 87.46, 151.11, 87.46)       # to PRI_P
-s.wire(151.11, 92.54, 148.57, 92.54)       # PRI_B -> B+2
-s.wire(148.57, 92.54, 148.57, 95.08)
-s.glabel("B+2", 148.57, 95.08, 270)
-s.wire(168.89, 87.46, 171.43, 87.46)       # SEC_H -> speaker
-s.glabel("SPKR", 171.43, 87.46, 0)
-s.wire(168.89, 92.54, 171.43, 92.54)       # SEC_C -> ground
-s.glabel("GND", 171.43, 92.54, 0)
+s.sym("OT_SE", "T1", "SE 5k:8", 184, 90)
+s.wire(145.16, v2["p"][1], 145.16, 87.46)
+s.wire(145.16, 87.46, 175.11, 87.46)       # to PRI_P
+s.wire(175.11, 92.54, 172.57, 92.54)       # PRI_B -> B+2
+s.wire(172.57, 92.54, 172.57, 95.08)
+s.glabel("B+2", 172.57, 95.08, 270)
+s.wire(192.89, 87.46, 195.43, 87.46)       # SEC_H -> speaker
+s.glabel("SPKR", 195.43, 87.46, 0)
+s.wire(192.89, 92.54, 195.43, 92.54)       # SEC_C -> ground
+s.glabel("GND", 195.43, 92.54, 0)
 
 # ---- power supply: 5Y3GT, reservoir, choke, 22k dropper -----------------
 s.note('Power supply — center-tapped HT · 5Y3GT full-wave · choke-filtered · heaters and PT primary omitted')

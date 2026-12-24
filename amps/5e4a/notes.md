@@ -33,7 +33,7 @@ bottles are lettered `6V6GT`, their screens tie straight to the +385 V node
 with no screen resistors, their cathodes are grounded, and their grids return
 through 220 kΩ leaks to a **−32 V** bias line off a selenium cell. That is a
 6V6 pair run hard — the datasheet's design-centre plate rating is 315 V and
-this circuit puts about 390 V on the plates — and it is the same trick the
+the sheet prints +380 V at each plate — and it is the same trick the
 tweed Deluxe plays one cabinet size down, with fixed bias instead of cathode
 bias and a much bigger power supply behind it.
 
@@ -89,7 +89,7 @@ recorded here and not modelled.
 **Supply.** 5U4GA into a 16 µF reservoir at +390 V, a choke to +385 V (screens
 and the output-transformer centre tap), then 10 kΩ to +300 V for the 12AX7 and
 another 10 kΩ to +250 V for the two 12AY7s, each node with its own can. A
-standby switch sits between the reservoir and the rest. The bias supply is its
+standby switch sits between the rectifier and the reservoir. The bias supply is its
 own branch: 18 kΩ — the resistor the sheet's footnote says was 22 kΩ — into a
 selenium cell, then 100 µF with a 56 kΩ bleeder, giving the printed −32 V. That
 branch is fed from a dedicated tap on the transformer's high-tension winding,
@@ -102,8 +102,9 @@ The drawing states its own measurement convention on both pages: *voltages read
 to ground with an electronic voltmeter, values shown ±20%*. The schematic sheet
 prints the rails and every cathode; the layout sheet, same title block and same
 notice, prints the plate voltages beside the eyelets they belong to. Between
-them the chart covers every node this netlist solves, so the entry is gated
-against the drawing's own figures at the drawing's own tolerance. Every rail
+them the chart gives a figure for every rail, cathode and plate in this netlist
+except one: neither page prints the second 12AY7's first plate. They are compared
+with the drawing's own figures at the drawing's own tolerance. Every rail
 lands within 5%; the worst node is the shared 12AY7 input cathode at 8.7%,
 with the two 12AY7 plates and the driver plate next at 8.0%. Nothing is
 disputed and nothing is force-fitted.
@@ -126,5 +127,14 @@ channel, each with its own 68 kΩ stopper; each channel's 1 MΩ leak hangs from
 jack 1's tip, and the layout sheet mounts it there. The presence pot and its 0.1 µF are drawn as the
 layout sheet wires them, at the pot: a rheostat from the driver's cathode with
 its far lug strapped to the wiper, the 0.1 µF from there to chassis. The
-negative-feedback resistor, the bright cap and the AC-line capacitors are
-chassis wiring drawn schematically or off the board.
+negative-feedback resistor is a board part, between the driver's cathode and the
+speaker jacks' tips. The bright cap, the standby switch and the two 0.05 µF
+capacitors are left off the board drawing. One of those capacitors is on the
+mains side, at the ground switch. The other runs from the standby switch's
+rectifier side to ground, and only the layout page draws it.
+
+The two pages disagree in two places. The layout grounds the cold end of each
+volume pot, and the drawings here follow it; Fender's schematic page joins the two
+cold ends and draws no ground. On the bias rectifier both pages letter the same + and − signs,
+which the drawings here follow, but the arrow on Fender's schematic page points the
+other way.

@@ -1,18 +1,24 @@
 ---
 import { archiveRevision } from '../lib/revisions.js';
-const { rows, compact = false } = Astro.props;
+const { evidence, compact = false } = Astro.props;
+const { rows, facts, reportUrl } = evidence;
 const revision = archiveRevision();
-const attention = rows.filter((r) => r.tone === 'attention').length;
 ---
 <section class:list={['verification', {compact}]} id="verification" aria-labelledby="verification-title">
   <div class="heading">
-    <h2 id="verification-title">Verification details</h2>
-    <a href="/about/#verified">What these checks mean</a>
+    <h2 id="verification-title">What has been checked</h2>
+    <a href="/about/#checked">What these mean</a>
   </div>
-  <p class="intro">{attention ? `${attention} check ${attention === 1 ? 'area has' : 'areas have'} open findings or incomplete coverage.` : 'Each check covers a different part of this reference.'}
-    {' '}The verified or draft badge at the top of the page records the DC comparison and the maintainer's review.</p>
+  <ul class="facts">
+    {facts.map((f) => <li class:list={{ ok: f.ok }}><span class="mark" aria-hidden="true">{f.ok ? '✓' : '–'}</span>
+      <div><strong>{f.label}</strong>
+        <p>{f.note}
+          {f.url && <> <a href={f.url}>What was compared and found</a>.</>}
+          {f.id === 'built' && <>{f.reports.map((r) => <> <a href={`https://github.com/TheAnalogMaker/circuit-codex/issues/${r.issue}`}>Report #{r.issue}</a>.</>)} <a href={reportUrl} rel="external nofollow">I built or measured this</a>.</>}</p>
+      </div></li>)}
+  </ul>
   <details>
-    <summary>View checks, findings and exclusions</summary>
+    <summary>Every automatic check, with findings and exclusions</summary>
     <dl>
       {rows.map((r) => <div class="check">
         <dt>{r.title} <span class:list={['status', r.tone]}>{r.status}</span></dt>
@@ -23,14 +29,17 @@ const attention = rows.filter((r) => r.tone === 'attention').length;
     </dl>
   </details>
   <p class="revision">{revision ? <>Archive revision <a href={revision.url}>{revision.short}</a>. </> : 'Archive revision unavailable. '}
-    <a href="/corrections/">Published corrections</a>. These checks do not certify a physical build.</p>
+    <a href="/corrections/">Published corrections</a>. None of this certifies a physical build.</p>
 </section>
 <style>
   .verification{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 22px;margin:0 0 24px}
   .heading{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
   h2{font-size:16px;letter-spacing:.12em;margin:0}
   .heading a,.revision{font-size:12px}
-  .intro{color:var(--muted);font-size:14px;margin:8px 0}
+  .facts{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:10px}
+  .facts li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14px}
+  .facts .mark{color:var(--faint)}.facts .ok .mark{color:var(--ok)}
+  .facts p{margin:1px 0 0;color:var(--muted);font-size:13px}
   summary{cursor:pointer;color:var(--amber);font-size:14px;padding:6px 0}
   dl{margin:10px 0}.check{padding:12px 0;border-top:1px solid var(--line-soft)}
   dt{font-weight:600;display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}

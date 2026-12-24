@@ -123,8 +123,8 @@ this page records.
 
 ## A note on verification
 
-This circuit is a **draft**, and it will stay one until measurements exist for
-it. Three things keep it there.
+The voltages on this page stay unconfirmed until measurements exist for it.
+Three things keep them there.
 
 There is **no valve-voltage chart**. Nothing published for the four-input DR103
 prints an operating point, so every one of the 26 nodes in the voltage table

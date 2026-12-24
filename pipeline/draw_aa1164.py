@@ -16,7 +16,8 @@ B+1 = +420 (rectifier reservoir, output-transformer centre tap), B+2 = +400
 (filter node only), B+4 = +240 (every preamp plate load and the phase inverter);
 -34 V is the fixed-bias line. The 6.3 V heater chain and the pilot lamp are an
 annotation layer shown on the board layout (layout.yaml), not here — only the
-hum-balance pair appears, next to the power supply.
+hum-balance pair appears, next to the power supply, with a line saying that the
+winding's centre tap is grounded.
 """
 from pathlib import Path
 
@@ -74,7 +75,7 @@ MID = tee + 17.1                           # 62.0 — the stack's "mid" node rai
 # the AA964: the plate feeds the network directly (the three capacitors do all
 # the blocking); the treble pot's LOWER lug sits on the far side of CB1,
 # sharing a node with the bass pot; the bass pot is a rheostat (wiper strapped
-# to its hot lug) above the fixed 6.8k leg; the stack's output is the TREBLE
+# to its hot lug; the layout page leaves that lug empty, the same circuit) above the fixed 6.8k leg; the stack's output is the TREBLE
 # WIPER ALONE, into the Volume control.
 s.junction(52, tee)
 s.wire(52, tee, 76, tee)                   # node A (stack input)
@@ -202,7 +203,7 @@ s.sym("C", "CF4", "20u", 336, YPW + 11.81)
 s.gnd(336, YPW + 15.62)
 
 # --- heater hum-balance pair (the 6.3 V chain itself is on the board layout)
-s.text("6.3 V heater winding — hum-balance pair only; the heater chain is drawn on the board layout",
+s.text("6.3 V heater winding: hum-balance pair; the winding's centre tap is also grounded. The chain is on the board layout",
        200, 88, 1.2)
 s.glabel("HTR_A", 212, 96, 180)
 l, r = s.series_h("R", "RH1", "100", 226, 96)
@@ -304,9 +305,8 @@ s.glabel("MIXG", 190, teer + 3.81, 0)
 
 # ============================ BIAS SUPPLY (band 2, right) ============
 YB = 120
-s.text("Bias supply — 100 k feed off the HT winding, silicon rectifier, 25 µF can, 22 k bleeder; "
-       "the Intensity control's track ends here and its wiper is the -34 V line",
-       250, 110, 1.3)
+s.text("Bias supply: 100 k feed off the HT winding, diode, 25 µF can, 22 k bleeder.", 250, 106, 1.3)
+s.text("The Intensity control's track ends here and its wiper is the -34 V line", 250, 110, 1.3)
 s.glabel("BIAS FILTER", 252, YB, 180)
 s.wire(252, YB, 275.92, YB)
 s.junction(260, YB)
@@ -315,7 +315,7 @@ s.gnd(260, YB + 7.62)
 s.junction(268, YB)
 s.sym("R", "RB2", "22k", 268, YB + 3.81, ly=0.8)
 s.gnd(268, YB + 7.62)
-s.sym("DIODE_SS", "DB1", "Si", 281, YB, lx=-2.0, ly=-5.4)
+s.sym("DIODE_SS", "DB1", "diode", 281, YB, lx=-2.0, ly=-5.4)
 s.wire(286.08, YB, 292, YB)
 l, r = s.series_h("R", "RB1", "100k 5%", 298, YB)
 s.wire(292, YB, l, YB)
@@ -323,22 +323,36 @@ s.wire(r, YB, 306, YB)
 s.glabel("HT_B", 306, YB, 0)
 
 # ============================ MAINS (band 2, right) ==================
-YMN = 152
-s.text("Mains — fuse, AC switch, and the period ground switch (not in modern builds)", 250, 142, 1.3)
-s.glabel("AC LINE", 252, YMN, 180)
-s.sym("FUSE", "F1", "1A SB", 266, YMN)
-s.wire(252, YMN, 260.92, YMN)
-s.sym("SWITCH", "SW1", "SPST", 282, YMN)
-s.wire(271.08, YMN, 276.92, YMN)
-s.wire(287.08, YMN, 292, YMN)
-s.glabel("MAINS", 292, YMN, 0)
-s.glabel("MAINS N", 252, YMN + 12, 180)
-s.sym("C", "CDEATH", ".047u", 266, YMN + 12, rot=90, lx=-3.2, ly=-6.2)
-s.wire(252, YMN + 12, 262.19, YMN + 12)
-s.sym("SWITCH", "SW2", "SPDT", 280, YMN + 12)
-s.wire(269.81, YMN + 12, 274.92, YMN + 12)
-s.wire(285.08, YMN + 12, 290, YMN + 12)
-s.gnd(290, YMN + 12)
+# Both pages put the AC switch in one mains lead and the 1 A fuse in the other.
+# The ground switch is a pole and two contacts, one contact on each lead ahead of
+# the switch and the fuse; its pole carries the .047-600 to ground. SW2 is drawn
+# resting on the upper contact, as the schematic page draws it.
+s.text("Mains: the AC switch is in one lead and the fuse in the other. The ground switch joins its",
+       250, 141, 1.3)
+s.text("capacitor to either lead, ahead of both (not fitted in modern builds)", 250, 145, 1.3)
+YA, YF, YG = 154, 178, 166                     # switch lead, fuse lead, ground switch
+XG = 276.08                                    # the two contacts' column
+s.glabel("AC LINE", 252, YA, 180)
+s.wire(252, YA, XG, YA)
+s.junction(XG, YA)
+s.sym("SWITCH", "SW1", "AC sw", 290, YA, lx=-3.2, ly=-6.0)
+s.wire(XG, YA, 284.92, YA)
+s.wire(295.08, YA, 302, YA)
+s.glabel("MAINS", 302, YA, 0)
+s.glabel("AC LINE 2", 252, YF, 180)
+s.wire(252, YF, XG, YF)
+s.junction(XG, YF)
+s.sym("FUSE", "F1", "1A SB", 290, YF, lx=-3.2, ly=-6.0)
+s.wire(XG, YF, 284.92, YF)
+s.wire(295.08, YF, 302, YF)
+s.glabel("MAINS N", 302, YF, 0)
+s.gnd(252, YG)
+s.sym("C", "CDEATH", ".047u 600V", 259, YG, rot=90, lx=-3.2, ly=-6.2)
+s.wire(252, YG, 255.19, YG)
+s.sym("SWITCH", "SW2", "gnd sw", 271, YG, lx=-3.2, ly=-6.0)
+s.wire(262.81, YG, 265.92, YG)
+s.wire(XG, YG, XG, YA)                         # upper contact
+s.wire(XG, YF, XG, YG + 4)                     # lower contact: an open end
 
 # ============================ MIXER / DRIVER / PI / OUTPUT (band 3) ==
 YM = 194

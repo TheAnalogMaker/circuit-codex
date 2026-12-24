@@ -54,6 +54,10 @@
 /schematics/*
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+# The drawn schematic sheets (.svg). They must not move under /schematics/: its
+# rule sends text/plain, and with nosniff a browser will not draw that as an image.
+/sheets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /og/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /og.png

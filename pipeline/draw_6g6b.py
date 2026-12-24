@@ -98,56 +98,56 @@ s.junction(92, NA_Y)
 # from NX one .25 climbs to NB and the other to NC. The 10k joins NT to NB; the
 # Bass control is a 25k rheostat from NB (wiper) to NC (its far lug — the
 # third lug is free on the layout page); NC -> 820 -> ground.
-s.wire(92, NA_Y, 100, NA_Y)
-s.junction(100, NA_Y)
+s.wire(92, NA_Y, 108, NA_Y)
+s.junction(108, NA_Y)
 # treble branch: NA -> 250p -> 47k -> NT
-s.wire(100, NA_Y, 100, NA_Y - 15)
-cl2, cr2 = s.series_h("C", "CTN1", "250p", 103.81, NA_Y - 15)
-tl, tr = s.series_h("R", "RTN1", "47k", 114, NA_Y - 15)
+s.wire(108, NA_Y, 108, NA_Y - 15)
+cl2, cr2 = s.series_h("C", "CTN1", "250p", 111.81, NA_Y - 15)
+tl, tr = s.series_h("R", "RTN1", "47k", 122, NA_Y - 15)
 s.wire(cr2, NA_Y - 15, tl, NA_Y - 15)      # 250p in SERIES with the 47k slope
-s.wire(tr, NA_Y - 15, 120, NA_Y - 15)
-NT = (120, NA_Y - 15)
+s.wire(tr, NA_Y - 15, 128, NA_Y - 15)
+NT = (128, NA_Y - 15)
 s.junction(*NT)
 # NA -> 1M -> NX
 NX_Y = NA_Y + 22
-s.sym("R", "RTN2", "1M", 100, NA_Y + 11, lx=-9.4)
-s.wire(100, NA_Y, 100, NA_Y + 11 - 3.81)
-s.wire(100, NA_Y + 11 + 3.81, 100, NX_Y)
-s.junction(100, NX_Y)
+s.sym("R", "RTN2", "1M", 108, NA_Y + 11, lx=-9.4)
+s.wire(108, NA_Y, 108, NA_Y + 11 - 3.81)
+s.wire(108, NA_Y + 11 + 3.81, 108, NX_Y)
+s.junction(108, NX_Y)
 # NT -> 10k -> NB
-s.sym("R", "RTN3", "10k", 120, NA_Y + 3.5, lx=2.4)
-s.wire(120, NA_Y - 15, 120, NA_Y + 3.5 - 3.81)
-s.wire(120, NA_Y + 3.5 + 3.81, 120, NX_Y)
-NB = (120, NX_Y)
+s.sym("R", "RTN3", "10k", 128, NA_Y + 3.5, lx=2.4)
+s.wire(128, NA_Y - 15, 128, NA_Y + 3.5 - 3.81)
+s.wire(128, NA_Y + 3.5 + 3.81, 128, NX_Y)
+NB = (128, NX_Y)
 s.junction(*NB)
 # NX -> .25 -> NB
-bl, br = s.series_h("C", "CTN2", ".25u", 110, NX_Y)
-s.wire(100, NX_Y, bl, NX_Y)
-s.wire(br, NX_Y, 120, NX_Y)
+bl, br = s.series_h("C", "CTN2", ".25u", 118, NX_Y)
+s.wire(108, NX_Y, bl, NX_Y)
+s.wire(br, NX_Y, 128, NX_Y)
 # NX -> .25 -> NC
 NC_Y = NX_Y + 11
-s.wire(100, NX_Y, 100, NC_Y)
-bl2, br2 = s.series_h("C", "CTN3", ".25u", 110, NC_Y)
-s.wire(100, NC_Y, bl2, NC_Y)
-s.wire(br2, NC_Y, 130, NC_Y)
-NC = (130, NC_Y)
+s.wire(108, NX_Y, 108, NC_Y)
+bl2, br2 = s.series_h("C", "CTN3", ".25u", 118, NC_Y)
+s.wire(108, NC_Y, bl2, NC_Y)
+s.wire(br2, NC_Y, 138, NC_Y)
+NC = (138, NC_Y)
 s.junction(*NC)
 # Bass rheostat (25k-L), drawn turned over: its wiper (left) on NB, lug 1
 # (bottom) on NC, lug 3 (top) free — the layout page wires no third lug
-s.sym("POT", "VR1", "25k-L", 130, NX_Y, rot=180, lx=2.4, ly=-1.5)
-s.wire(130 - 5.08, NX_Y, 120, NX_Y)
-s.wire(130, NX_Y + 3.81, 130, NC_Y)
+s.sym("POT", "VR1", "25k-L", 138, NX_Y, rot=180, lx=2.4, ly=-1.5)
+s.wire(138 - 5.08, NX_Y, 128, NX_Y)
+s.wire(138, NX_Y + 3.81, 138, NC_Y)
 # foot: NC -> 820 -> ground
-s.wire(130, NC_Y, 130, NC_Y + 8.38)
-s.sym("R", "RBF", "820", 130, NC_Y + 12.19)
-s.gnd(130, NC_Y + 16)
+s.wire(138, NC_Y, 138, NC_Y + 8.38)
+s.sym("R", "RBF", "820", 138, NC_Y + 12.19)
+s.gnd(138, NC_Y + 16)
 # Volume pot, top fed from NT, wiper -> MIXG
 VOL_Y = NT[1] + 3.81
-s.wire(120, NT[1], 148, NT[1])
-s.sym("POT", "VR2", "250k-L", 148, VOL_Y)
-s.gnd(148, VOL_Y + 7.62)
-s.wire(148, VOL_Y + 3.81, 148, VOL_Y + 7.62)
-s.wire(153.08, VOL_Y, MIXG_X, VOL_Y)   # WIPER, not lug 1
+s.wire(128, NT[1], 156, NT[1])
+s.sym("POT", "VR2", "250k-L", 156, VOL_Y)
+s.gnd(156, VOL_Y + 7.62)
+s.wire(156, VOL_Y + 3.81, 156, VOL_Y + 7.62)
+s.wire(161.08, VOL_Y, MIXG_X, VOL_Y)   # WIPER, not lug 1
 s.wire(MIXG_X, VOL_Y, MIXG_X, 152)
 s.text("Bass ch. tone network: redrawn from the E-FB", 160, 78, 1.15)
 s.text("schematic page, driven by V1B's cathode. Not", 160, 81.5, 1.15)
@@ -205,37 +205,37 @@ s.wire(100, TB_Y, cl3, TB_Y)
 # Treble pot: cx:POT_TAP — pin 1 hot (top), 2 wiper (right), 3 cold (bottom),
 # 4 the tap (left, below centre). Centre so that pin 1 sits on the treble branch.
 VR3_CY = TB_Y + 3.81
-s.sym("POT_TAP", "VR3", "350k-70k tap", 140, VR3_CY, lx=2.4, ly=-1.5)
-s.wire(cr3, TB_Y, 140, TB_Y)                     # -> pin 1 (hot lug)
-TAP_Y = VR3_CY + 1.524                           # pin 4, at (134.92, TAP_Y)
+s.sym("POT_TAP", "VR3", "350k-70k tap", 152, VR3_CY, lx=2.4, ly=-1.5)
+s.wire(cr3, TB_Y, 152, TB_Y)                     # -> pin 1 (hot lug)
+TAP_Y = VR3_CY + 1.524                           # pin 4, at (146.92, TAP_Y)
 # slope: IN -> RTN5 -> node A
 s.wire(100, P2A_Y, 100, P2A_Y + 2)
 s.sym("R", "RTN5", "100k", 100, P2A_Y + 5.81, lx=-9.4)
 s.wire(100, A_Y, 108, A_Y)                       # node A line, out to the .05 and the .1
 s.junction(108, A_Y)
-s.wire(108, A_Y, 114.19, A_Y)
-cl7, cr7 = s.series_h("C", "CTN7", ".1u", 118, A_Y)
-s.wire(cr7, A_Y, 126, A_Y)                       # -> node B: Bass pot pin 1 (hot lug)
-s.junction(124, A_Y)
-s.wire(124, A_Y, 124, TAP_Y)                     # node B riser to the Treble TAP
-s.wire(124, TAP_Y, 134.92, TAP_Y)
+s.wire(108, A_Y, 119.19, A_Y)
+cl7, cr7 = s.series_h("C", "CTN7", ".1u", 123, A_Y)
+s.wire(cr7, A_Y, 134, A_Y)                       # -> node B: Bass pot pin 1 (hot lug)
+s.junction(131, A_Y)
+s.wire(131, A_Y, 131, TAP_Y)                     # node B riser to the Treble TAP
+s.wire(131, TAP_Y, 146.92, TAP_Y)
 # .05: node A -> node C
 s.sym("C", "CTN5", ".05u", 108, A_Y + 3.81, lx=-8.6, ly=0.0)
 # Bass pot (rheostat): pin 1 on B, pin 3 on C, wiper strapped to pin 3
 VR4_CY = A_Y + 3.81
-s.sym("POT", "VR4", "250k-A", 126, VR4_CY, lx=2.4, ly=-1.5)
-s.wire(131.08, VR4_CY, 134, VR4_CY)
-s.wire(134, VR4_CY, 134, C_Y)
-s.wire(134, C_Y, 126, C_Y)
-s.junction(126, C_Y)
-s.wire(108, C_Y, 126, C_Y)                       # node C line
-s.junction(116, C_Y)
-s.sym("R", "RTN4", "6.8k", 116, C_Y + 3.81, lx=2.4, ly=1.0)
-s.gnd(116, C_Y + 7.62)
+s.sym("POT", "VR4", "250k-A", 134, VR4_CY, lx=2.4, ly=-1.5)
+s.wire(139.08, VR4_CY, 139.6, VR4_CY)
+s.wire(139.6, VR4_CY, 139.6, C_Y)
+s.wire(139.6, C_Y, 134, C_Y)
+s.junction(134, C_Y)
+s.wire(108, C_Y, 134, C_Y)                       # node C line
+s.junction(121, C_Y)
+s.sym("R", "RTN4", "6.8k", 121, C_Y + 3.81, lx=2.4, ly=1.0)
+s.gnd(121, C_Y + 7.62)
 # Treble cold lug (pin 3) -> CTN6 .005 -> ground
-s.wire(140, VR3_CY + 3.81, 140, P2A_Y + 2)
-s.sym("C", "CTN6", ".005u", 140, P2A_Y + 5.81, lx=2.4, ly=0.0)
-s.gnd(140, A_Y)
+s.wire(152, VR3_CY + 3.81, 152, P2A_Y + 2)
+s.sym("C", "CTN6", ".005u", 152, P2A_Y + 5.81, lx=2.4, ly=0.0)
+s.gnd(152, A_Y)
 s.note("Normal ch. tone network: 100 kΩ slope; 250 pF into the hot lug of a 350 kΩ "
        "Treble pot with a 70 kΩ tap; 0.1 µF from the slope foot to that tap, where the "
        "250 kΩ-A Bass rheostat hangs; 0.05 µF from the slope foot to the Bass foot and "
@@ -246,12 +246,12 @@ s.note("Normal ch. tone network: 100 kΩ slope; 250 pF into the hot lug of a 350
 t2b = s.triode("V2B", "7025", 190, NY0)
 gx2b = t2b["g"][0]
 W_Y = VR3_CY                                     # the Treble wiper's y
-s.wire(145.08, W_Y, 168, W_Y)                    # -> Volume pin 1
+s.wire(157.08, W_Y, 172, W_Y)                    # -> Volume pin 1
 VR5_CY = W_Y + 3.81
-s.sym("POT", "VR5", "1M-A", 168, VR5_CY, lx=2.4, ly=-1.5)
-s.wire(168, VR5_CY + 3.81, 168, VR5_CY + 7.5)
-s.gnd(168, VR5_CY + 7.5)
-s.wire(173.08, VR5_CY, gx2b - 3.81, VR5_CY)      # wiper -> the grid riser
+s.sym("POT", "VR5", "1M-A", 172, VR5_CY, lx=2.4, ly=-1.5)
+s.wire(172, VR5_CY + 3.81, 172, VR5_CY + 7.5)
+s.gnd(172, VR5_CY + 7.5)
+s.wire(177.08, VR5_CY, gx2b - 3.81, VR5_CY)      # wiper -> the grid riser
 s.wire(gx2b - 3.81, VR5_CY, gx2b - 3.81, NY0)
 s.wire(gx2b - 3.81, NY0, gx2b, NY0)
 # No grid leak is drawn at V2B: its grid returns to ground through the Volume
@@ -263,9 +263,9 @@ s.shunt_rc("RK2B", "2.7k", "CK2B", "25u", 196, NY0 + 10)
 s.plate_load("RL2B", "220k", t2b["p"], "BP355")
 P2B_Y = NY0 - 7.62 - 3.48
 s.junction(190, P2B_Y)
-s.wire(190, P2B_Y, 196, P2B_Y)
-ml, mr = s.series_h("R", "RM1", "470k", 200, P2B_Y)
-s.wire(196, P2B_Y, ml, P2B_Y)
+s.wire(190, P2B_Y, 200, P2B_Y)
+ml, mr = s.series_h("R", "RM1", "470k", 206, P2B_Y)
+s.wire(200, P2B_Y, ml, P2B_Y)
 # RM1 does NOT land on V3A's grid: it joins RM2 at the mixing node after V3B,
 # the node C1 couples into the phase inverter (label MIX, below).
 s.wire(mr, P2B_Y, mr + 4, P2B_Y)
@@ -316,10 +316,10 @@ s.wire(306, P3B_Y, ml2, P3B_Y)
 
 # ============================ PHASE INVERTER (V4A/V4B) ========================
 GL = 340.0
-RC = 328.0
+RC = 326.0
 JY = 200.0
 PIY_A = 200.0
-PIY_B = 236.0
+PIY_B = 256.0
 cl6, cr6 = s.series_h("C", "C1", "500p", 322, P3B_Y)
 # the mixing node: RM2 from V3B's plate meets RM1 from V2B's plate (MIX)
 s.wire(mr2, P3B_Y, 316, P3B_Y)
@@ -337,18 +337,18 @@ s.plate_load("RL4A", "82k 5%", t4a["p"], "BP410")
 s.plate_load("RL4B", "100k 5%", t4b["p"], "BP410")
 # shared tail: cathodes -> 820 -> J -> 10k (est) -> gnd
 s.wire(348, PIY_A + 7.62, 348, PIY_A + 10)
-s.wire(348, PIY_A + 10, 354, PIY_A + 10)
+s.wire(348, PIY_A + 10, 364, PIY_A + 10)
 s.wire(348, PIY_B + 7.62, 348, PIY_B + 10)
-s.wire(348, PIY_B + 10, 354, PIY_B + 10)
-s.wire(354, PIY_A + 10, 354, PIY_B + 10)
-s.junction(354, PIY_B + 10)
+s.wire(348, PIY_B + 10, 364, PIY_B + 10)
+s.wire(364, PIY_A + 10, 364, PIY_B + 10)
+s.junction(364, PIY_B + 10)
 TAIL_X = JY + 60
 TAIL_Y = PIY_A + 10 + 30
-s.wire(354, PIY_B + 10, 354, 250)
-s.sym("R", "RTAIL", "820", 354, 253.81)
-s.wire(354, 257.62, 354, 262)
-s.wire(354, 262, 320, 262)
-s.wire(320, 262, 320, TAIL_Y)
+s.wire(364, PIY_B + 10, 364, 270)
+s.sym("R", "RTAIL", "820", 364, 273.81)
+s.wire(364, 277.62, 364, 282)
+s.wire(364, 282, 320, 282)
+s.wire(320, 282, 320, TAIL_Y)
 s.junction(320, TAIL_Y)
 # tail foot, lettered in full on the sheet: JPI -> 6.8k -> presence/feedback
 # node -> 4.7k -> ground, with the 56k speaker feedback returning to the same
@@ -376,36 +376,34 @@ s.wire(RC, PIY_A + 14, RC, TAIL_Y)
 s.wire(GL, PIY_B, GL, PIY_B + 8)
 s.sym("R", "RG4B", "1M", GL, PIY_B + 11.81, lx=2.6)
 s.wire(GL, PIY_B + 15.62, GL, PIY_B + 20)
-s.wire(GL, PIY_B + 20, 334, PIY_B + 20)
-s.wire(334, PIY_B + 20, 334, TAIL_Y)
+s.wire(GL, PIY_B + 20, RC, PIY_B + 20)
+s.wire(RC, PIY_B + 20, RC, TAIL_Y)
 s.wire(GL, PIY_B, t4b["g"][0], PIY_B)
 # V4B's grid is bypassed to the feedback node by .1-200, not to ground (E-FB
 # schematic crop (3250,650)-(6000,2000): the .1-200 runs from the lower 1M's
 # grid end to the node the 6800, the 56K and the 4700 share; the layout page
 # stands it between those two eyelets, crop (2700,1750)-(4000,2800)).
-s.wire(GL, PIY_B, GL, 228.81)
+s.wire(GL, PIY_B, GL, 248.81)
 s.junction(GL, PIY_B)
-s.sym("C", "CG4B", ".1u 200V", GL, 225, lx=2.4, ly=0.0)
-s.wire(GL, 221.19, GL, 218.5)
-s.glabel("NFB", GL, 218.5, 90)
-s.wire(RC, TAIL_Y, 334, TAIL_Y)
+s.sym("C", "CG4B", ".1u 200V", GL, 245, lx=2.4, ly=0.0)
+s.wire(GL, 241.19, GL, 238.5)
+s.glabel("NFB", GL, 238.5, 90)
 s.wire(RC, TAIL_Y, TAIL_X, TAIL_Y)
 s.junction(RC, TAIL_Y)
-s.junction(334, TAIL_Y)
 s.junction(TAIL_X, TAIL_Y)
 # presence: a 25k-L rheostat in series with .1-200 from the feedback node to
 # ground, beside the 4700 (schematic crop (3250,1650)-(4500,2350); the layout
 # page, crop (1650,480)-(2350,1000), straps the left lug to the wiper and
 # hangs the .1-200 from it to ground, with the 4700 from the right lug, which
 # takes the board lead, to ground). No DC path runs through it.
-s.wire(RC - 20, NFB_Y, TAIL_X, NFB_Y)
-s.sym("POT", "VR7", "25k-L · Presence", RC - 20, NFB_Y + 3.81, lx=-16, ly=6.5)
-s.wire(RC - 20 + 5.08, NFB_Y + 3.81, RC - 20 + 5.08, NFB_Y + 7.62)   # wiper strapped
-s.wire(RC - 20 + 5.08, NFB_Y + 7.62, RC - 20, NFB_Y + 7.62)          #   to the lower end
-s.junction(RC - 20, NFB_Y + 7.62)
-s.wire(RC - 20, NFB_Y + 7.62, RC - 20, NFB_Y + 10)
-s.sym("C", "CPR", ".1u 200V", RC - 20, NFB_Y + 13.81, lx=2.4, ly=0.0)
-s.gnd(RC - 20, NFB_Y + 17.62)
+s.wire(RC - 24, NFB_Y, TAIL_X, NFB_Y)
+s.sym("POT", "VR7", "25k-L · Presence", RC - 24, NFB_Y + 3.81, lx=-16, ly=6.5)
+s.wire(RC - 24 + 5.08, NFB_Y + 3.81, RC - 24 + 5.08, NFB_Y + 7.62)   # wiper strapped
+s.wire(RC - 24 + 5.08, NFB_Y + 7.62, RC - 24, NFB_Y + 7.62)          #   to the lower end
+s.junction(RC - 24, NFB_Y + 7.62)
+s.wire(RC - 24, NFB_Y + 7.62, RC - 24, NFB_Y + 10)
+s.sym("C", "CPR", ".1u 200V", RC - 24, NFB_Y + 13.81, lx=2.4, ly=0.0)
+s.gnd(RC - 24, NFB_Y + 17.62)
 s.text("Presence control: front-panel 25 kΩ-L rheostat in series with "
        "0.1 µF · 200 V from the feedback node to ground, beside the 4.7 kΩ foot.",
        300, 300, 1.15)
@@ -413,7 +411,7 @@ s.note("The 56 kΩ speaker feedback returns to the same foot node, so it is a se
 
 # ============================ OUTPUT PAIR (5881) ==============================
 OX = 420.0
-cl7, cr7 = s.series_h("C", "C2", ".1u", OX - 20, PIY_A - 7.62 - 3.48)
+cl7, cr7 = s.series_h("C", "C2", ".1u", OX - 29, PIY_A - 7.62 - 3.48)
 s.wire(348, PIY_A - 7.62 - 3.48, cl7, PIY_A - 7.62 - 3.48)
 # 100 pF across the two inverter plates, on both E-FB pages (schematic
 # ".0001" between the +300 V and +280 V plate nodes, crop (3250,650)-(6000,2000);
@@ -425,29 +423,29 @@ s.sym("C", "CPI", "100p", 380, 206.91, lx=2.4, ly=0.0)
 s.wire(380, 210.72, 380, PIY_B - 7.62 - 3.48)
 s.junction(380, PIY_B - 7.62 - 3.48)
 t5 = s.pentode("V5", "5881", OX, PIY_A, lx=6.2, ly=-8.5)
-s.wire(cr7, PIY_A - 7.62 - 3.48, t5["g1"][0], PIY_A - 7.62 - 3.48)
-s.wire(t5["g1"][0], PIY_A - 7.62 - 3.48, t5["g1"][0], PIY_A)
-s.sym("R", "RGL5", "220k", t5["g1"][0] - 3.81, PIY_A + 9, lx=-9.4)
-s.wire(t5["g1"][0] - 3.81, PIY_A, t5["g1"][0], PIY_A)
-s.wire(t5["g1"][0] - 3.81, PIY_A, t5["g1"][0] - 3.81, PIY_A + 5.19)
-s.wire(t5["g1"][0] - 3.81, PIY_A + 12.81, t5["g1"][0] - 3.81, PIY_A + 16)
-s.glabel("NBIAS", t5["g1"][0] - 3.81, PIY_A + 16, 270)
+s.wire(cr7, PIY_A - 7.62 - 3.48, t5["g1"][0] - 11, PIY_A - 7.62 - 3.48)
+s.wire(t5["g1"][0] - 11, PIY_A - 7.62 - 3.48, t5["g1"][0] - 11, PIY_A)
+s.sym("R", "RGL5", "220k", t5["g1"][0] - 11, PIY_A + 9, lx=-9.4)
+s.wire(t5["g1"][0] - 11, PIY_A, t5["g1"][0], PIY_A)
+s.wire(t5["g1"][0] - 11, PIY_A, t5["g1"][0] - 11, PIY_A + 5.19)
+s.wire(t5["g1"][0] - 11, PIY_A + 12.81, t5["g1"][0] - 11, PIY_A + 16)
+s.glabel("NBIAS", t5["g1"][0] - 11, PIY_A + 16, 270)
 s.wire(t5["g2"][0], t5["g2"][1], t5["g2"][0] + 3, t5["g2"][1])
 sc1, sc2 = s.series_h("R", "RS5", "470 1W", t5["g2"][0] + 6.81, t5["g2"][1])
 s.wire(sc2, t5["g2"][1], t5["g2"][0] + 12, t5["g2"][1])
 s.glabel("BP428", t5["g2"][0] + 12, t5["g2"][1], 0)
 s.gnd(OX, t5["k"][1])
 
-cl8, cr8 = s.series_h("C", "C3", ".1u", OX - 20, PIY_B - 7.62 - 3.48)
+cl8, cr8 = s.series_h("C", "C3", ".1u", OX - 29, PIY_B - 7.62 - 3.48)
 s.wire(348, PIY_B - 7.62 - 3.48, cl8, PIY_B - 7.62 - 3.48)
 t6 = s.pentode("V6", "5881", OX, PIY_B, lx=6.2, ly=-8.5)
-s.wire(cr8, PIY_B - 7.62 - 3.48, t6["g1"][0], PIY_B - 7.62 - 3.48)
-s.wire(t6["g1"][0], PIY_B - 7.62 - 3.48, t6["g1"][0], PIY_B)
-s.sym("R", "RGL6", "220k", t6["g1"][0] - 3.81, PIY_B + 9, lx=-9.4)
-s.wire(t6["g1"][0] - 3.81, PIY_B, t6["g1"][0], PIY_B)
-s.wire(t6["g1"][0] - 3.81, PIY_B, t6["g1"][0] - 3.81, PIY_B + 5.19)
-s.wire(t6["g1"][0] - 3.81, PIY_B + 12.81, t6["g1"][0] - 3.81, PIY_B + 16)
-s.glabel("NBIAS", t6["g1"][0] - 3.81, PIY_B + 16, 270)
+s.wire(cr8, PIY_B - 7.62 - 3.48, t6["g1"][0] - 11, PIY_B - 7.62 - 3.48)
+s.wire(t6["g1"][0] - 11, PIY_B - 7.62 - 3.48, t6["g1"][0] - 11, PIY_B)
+s.sym("R", "RGL6", "220k", t6["g1"][0] - 11, PIY_B + 9, lx=-9.4)
+s.wire(t6["g1"][0] - 11, PIY_B, t6["g1"][0], PIY_B)
+s.wire(t6["g1"][0] - 11, PIY_B, t6["g1"][0] - 11, PIY_B + 5.19)
+s.wire(t6["g1"][0] - 11, PIY_B + 12.81, t6["g1"][0] - 11, PIY_B + 16)
+s.glabel("NBIAS", t6["g1"][0] - 11, PIY_B + 16, 270)
 s.wire(t6["g2"][0], t6["g2"][1], t6["g2"][0] + 3, t6["g2"][1])
 sc3, sc4 = s.series_h("R", "RS6", "470 1W", t6["g2"][0] + 6.81, t6["g2"][1])
 s.wire(sc4, t6["g2"][1], t6["g2"][0] + 12, t6["g2"][1])
@@ -455,19 +453,19 @@ s.glabel("BP428", t6["g2"][0] + 12, t6["g2"][1], 0)
 s.gnd(OX, t6["k"][1])
 
 # ---- output transformer + speaker jacks -------------------------------------
-s.sym("OT_PP", "T3", "125A13A", 470, 218, lx=-6.35, ly=-14.0)
+s.sym("OT_PP", "T3", "125A13A", 470, 228, lx=-6.35, ly=-14.0)
 s.wire(t5["p"][0], t5["p"][1], t5["p"][0], 186)
 s.wire(t5["p"][0], 186, 461.11, 186)
-s.wire(461.11, 186, 461.11, 212.92)
-s.wire(t6["p"][0], t6["p"][1], t6["p"][0], 223.08)
-s.wire(t6["p"][0], 223.08, 461.11, 223.08)
-s.wire(461.11, 218, 452, 218)
-s.glabel("BP430", 452, 218, 180)
-s.wire(478.89, 215.46, 486, 215.46)
-s.glabel("SPKR", 486, 215.46, 0)
-s.wire(478.89, 220.54, 486, 220.54)
-s.glabel("GND", 486, 220.54, 0)
-s.text("16 / 8 ohm secondary taps.", 440, 246, 1.4)
+s.wire(461.11, 186, 461.11, 222.92)
+s.wire(t6["p"][0], t6["p"][1], t6["p"][0], 233.08)
+s.wire(t6["p"][0], 233.08, 461.11, 233.08)
+s.wire(461.11, 228, 452, 228)
+s.glabel("BP430", 452, 228, 180)
+s.wire(478.89, 225.46, 486, 225.46)
+s.glabel("SPKR", 486, 225.46, 0)
+s.wire(478.89, 230.54, 486, 230.54)
+s.glabel("GND", 486, 230.54, 0)
+s.text("16 / 8 ohm secondary taps.", 466, 243, 1.4)
 
 # ============================ POWER SUPPLY (solid-state bridge) ==============
 PY = 320.0

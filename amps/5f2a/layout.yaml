@@ -26,10 +26,12 @@
 # its wiring (B+1 / plate / secondary) follows the schematic exactly.
 #
 # 12AX7 pin numbers: the K-EG sheet draws the 12AX7 socket with plain dots,
-# no printed numbers (unlike the 5Y3GT/6V6GT sockets, which print 1–8). Pin
-# assignments below follow the standard Fender tweed convention used
-# throughout this era (also standard in the reference literature): V1A =
-# pins 6/7/8 (plate/grid/cathode), V1B = pins 1/2/3.
+# no printed numbers (unlike the 5Y3GT/6V6GT sockets, which print 1–8). The
+# socket still identifies them (layout crop (3850,3400)-(4400,4000)): one bow
+# ties two neighbouring dots, pins 4 and 5, and the dot at the upper right goes
+# to ground, pin 9. The other two sockets number clockwise. Counting that way,
+# the input stage is on pins 1/2/3 (plate/grid/cathode) and the driver, whose
+# grid takes the RED volume lead, is on pins 6/7/8.
 
 # Machine-checked equivalence: the point-to-point wiring drawn below has been
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
@@ -212,26 +214,26 @@ runs:
   - { from: C7.a, to: T2.pri_b, via: [[0.5, 2.6], [33.9, 2.6], [33.9, 0.32]] }   # B+1 → OT primary
   - { from: T2.pri_p, to: V2.pin3, via: [[33.3, 0.44], [33.3, 2.85], [17, 2.85]] }  # OT primary → 6V6 plate
   - { from: T2.sec_h, to: SPK, via: [[31.9, 0.56], [31.85, 3.05]] }    # OT secondary → speaker (+ feedback tap)
-  - { from: T2.sec_c, to: [1.45, 33], via: [[31.7, 0.68], [31.7, 3.25]] }  # OT secondary common → ground bus
+  - { from: T2.sec_c, to: [1.45, 32.5], via: [[31.7, 0.68], [31.7, 1.62], [32.5, 1.62]] }   # OT secondary common → ground bus
   - { from: SPK, to: R12.b, via: [[22, 2.9], [13, 2.9]] }     # feedback tap → the 22k's speaker end
-  - { from: R12.a, to: V1.pin3, via: [[12, 2.8], [30.082, 2.8]] }  # V1B cathode eyelet → 12AX7 cathode
+  - { from: R12.a, to: V1.pin8, via: [[12, 2.8], [30.3, 2.8], [30.3, 2.1]] }   # V1B cathode eyelet → 12AX7 cathode
   - { from: R7.b, to: C10.b }                                  # 1.5k's grounded top eyelet, joined to the filter's ground
 
   # --- 6V6 grid + cathode ---------------------------------------------------
   - { from: R8.a, to: V2.pin5, via: [[15.5, 1.5]] }  # grid leak → 6V6 grid
   - { from: C5.b, to: R8.a }                          # coupler output shares the grid node
   - { from: R8.b, to: [1.45, 14.5] }                  # grid leak → ground bus
-  - { from: C5.a, to: V1.pin1, via: [[19.508, 1.82]] }   # coupler input ← V1B plate
-  - { from: V1.pin1, to: R6.a, via: [[29.3, 1.7]] }   # V1B plate → its 100k plate load
+  - { from: C5.a, to: R6.a, via: [[19.4, 1.68], [24.9, 1.68]] }   # coupler input ← V1B plate node, one connection as on the sheet
+  - { from: V1.pin6, to: R6.a, via: [[29.42, 1.6], [25.4, 1.6]] }   # V1B plate → its 100k plate load
   - { from: V2.pin8, to: R9.a, via: [[17.082, 1.897]] }    # 6V6 cathode → 470Ω (dips clear of the pin ring)
   - { from: R9.b, to: [1.45, 16] }                    # 470Ω → ground bus
   - { from: C6.a, to: R9.a }                          # cathode bypass across 470Ω
   - { from: C6.b, to: [1.45, 17.5] }
 
   # --- V1A stage → coupler → tone/volume network ---------------------------
-  - { from: V1.pin6, to: C2.a, via: [[29.3, 1.5]] }   # V1A plate → coupler
-  - { from: V1.pin6, to: R4.a, via: [[28.629, 1.889]] }  # V1A plate → 100k load
-  - { from: C2.b, to: VR1.lug1, via: [[22, -0.45], [26, -0.5]] }   # coupler → node X
+  - { from: R4.a, to: C2.a, via: [[22.6, 0.62], [21, 0.62]] }   # V1A plate node → coupler, one connection as on the sheet
+  - { from: V1.pin1, to: R4.a, via: [[23, 2.2]] }   # V1A plate → 100k load
+  - { from: C2.b, to: VR1.lug3, via: [[22, -0.45], [25.4, -0.45]] }   # coupler → node X
 
   # tone network, as the K-EG layout and schematic draw it (layout crop
   # (1900,620)-(3250,1300); schematic crop (1500,850)-(2100,1750)): node X
@@ -240,24 +242,24 @@ runs:
   # to the pot's ground arrow and its right lug the .0005 (C4) to the Volume
   # wiper; both caps hang at the pots with no board body, so lugs 1 and 3 stay
   # bare here rather than wired through as if the caps were links.
-  - { from: VR1.lug1, to: VR2.lug2, via: [[25.111, -0.6], [23, -0.6]] }  # node X → tone wiper
+  - { from: VR1.lug3, to: VR2.lug2, via: [[25.3, -0.65], [23.1, -0.65]] }   # node X → tone wiper
 
-  - { from: VR1.lug2, to: V1.pin2, color: red, via: [[26, -0.5], [28.05, 1.95]] }  # wiper → V1B grid (marked RED)
-  - { from: VR1.lug3, to: [1.45, 26.5], via: [[23, -0.3]] }  # volume ground
+  - { from: VR1.lug2, to: V1.pin7, color: red, via: [[26, -0.4], [28.5, -0.25], [28.5, 1.52], [30.05, 1.52]] }   # wiper → V1B grid (marked RED)
+  - { from: VR1.lug1, to: [1.45, 26.35], via: [[26.35, -0.6]] }   # volume ground
 
   # --- input stage: two jacks, shared 1MEG leak (standing at jack 1) -------
   - { from: J1, to: R1.a, via: [[28, -0.45]] }
-  - { from: R1.b, to: V1.pin7, via: [[27.555, 1.6]] }   # stopper → V1A grid
+  - { from: R1.b, to: V1.pin2, via: [[27.9, 1.25], [27.75, 2.07]] }   # stopper → V1A grid
   - { from: J2, to: R2.a, via: [[30, -0.45]] }
-  - { from: R2.b, to: V1.pin7, via: [[29.6, 1.465]] }  # stopper → V1A grid
-  - { from: J1, to: R3.a, via: [[26, -0.342]] }        # 1M grid leak R3, standing at jack 1's lugs
-  - { from: R3.b, to: [1.45, 22.5] }                   # R3 → ground bus
+  - { from: R2.b, to: R1.b, via: [[30, 1.22], [28.2, 1.22]] }   # the two stoppers meet, as on the sheet
+  - { from: J1, to: R3.a, via: [[28.2, -1.02], [28.2, -0.68], [26.92, -0.68]] }   # 1M grid leak R3, standing at jack 1's lugs
+  - { from: R3.b, to: [1.45, 26.75], via: [[27.7, -0.75], [26.75, -0.5]] }   # R3 → ground bus
 
   # --- V1A cathode bias (bypassed) ------------------------------------------
-  - { from: V1.pin8, to: R5.a, via: [[31.5, 1.58]] }
+  - { from: V1.pin3, to: R5.a, via: [[28.03, 1.95], [28.03, 2.42], [30.62, 2.42], [30.62, 0.3]] }
   - { from: R5.b, to: [1.45, 31] }
   - { from: C1.a, to: R5.a }
-  - { from: C1.b, to: [1.45, 32.5] }
+  - { from: C1.b, to: [1.45, 33] }
 
   # --- 6.3 V heater chain (green twisted pair) ------------------------------
   # Read pin by pin off the K-EG sheet; the configuration is stated as data in

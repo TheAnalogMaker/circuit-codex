@@ -211,10 +211,8 @@ clean-room triode model and a meter reading taken on a production chassis.
 
 ## Verification
 
-The entry is published as a **draft**: the verified badge is the
-maintainer's to grant after review, and nothing short of that review grants
-it. What the entry does carry is a verified wiring claim on the board
-drawing — a narrower claim, and one that is actually proved: every run drawn
+The board drawing's wiring is checked automatically against the simulated
+circuit: every run drawn
 on the board is electrically the same net the simulated circuit declares,
 within the documented DC scope.
 

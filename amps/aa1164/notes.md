@@ -10,10 +10,11 @@ rather than the GZ34 of its larger siblings. The preamp bottle is marked
 
 ## Signal path
 
-**Preamp.** Two inputs, each through its own 68 kΩ stopper onto a shared 1 MΩ
-grid leak → first 12AX7 stage (100 kΩ plate load, 1.5 kΩ cathode with a 25 µF
-bypass) → a treble-bass tone
-stack (250 kΩ treble and bass, a 100 kΩ slope resistor, 6.8 kΩ bleed, 250 pF,
+**Preamp.** Two inputs, each through its own 68 kΩ stopper, meet at the grid
+of the first 12AX7 stage (100 kΩ plate load, 1.5 kΩ cathode with a 25 µF
+bypass). The 1 MΩ leak sits at jack 1's tip, ahead of that jack's 68 kΩ. The
+stage feeds a treble-bass tone stack (250 kΩ treble and bass, a 100 kΩ slope
+resistor, 6.8 kΩ bleed, 250 pF,
 0.1 µF and 0.047 µF caps) and a 1 MΩ Volume → a second identical 12AX7 stage.
 There is only one channel; everything the amp does happens in this one chain.
 
@@ -64,8 +65,12 @@ which is also the output transformer's centre tap → a 1 kΩ · 1 W dropper →
 **+400 V** for the 6V6 screens and the reverb driver → 18 kΩ · 1 W → **+320 V**
 → 18 kΩ · 1 W → **+240 V** for every preamp plate load and the phase inverter.
 The 6V6 plates read **+410 V**, ten volts under the centre tap they hang from.
-A separate negative supply — a 100 kΩ 5% feed off the HT winding, a silicon
-rectifier, a 25 µF can and a 22 kΩ bleeder — provides the **−34 V** fixed bias.
+A separate negative supply provides the **−34 V** fixed bias: a 100 kΩ 5% feed
+off the HT winding, a diode whose type is not printed, a 25 µF can and a 22 kΩ
+bleeder. The schematic page takes that feed from pin 6 of the 5U4GB and the
+layout page takes it from pin 4; the AC voltage is the same at both, and the
+schematic here follows the layout page. The 22 kΩ and the two 100 Ω heater
+resistors are lettered in a different hand from the other values, on both pages.
 
 Nothing taps the +320 V node except its own filter capacitor, which is why the
 two 18 kΩ droppers show identical 80 V drops on the printed chart.

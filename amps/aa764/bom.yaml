@@ -2,7 +2,7 @@
 # The drawing assigns no component designators; numbering is Circuit Codex's own,
 # following the schematic left to right. vendor_url fields land with the Phase-1
 # BOM work.
-notes: "One channel across two input jacks (high/low), each with its own 68 kΩ stopper sharing the 1 MΩ leak. V1B's 1.5 kΩ cathode resistor does not go straight to ground: it lands on a 47 Ω leg that carries the 2.7 kΩ negative-feedback return from the speaker jack, and its 25 µF can bypasses only the 1.5 kΩ. Both transformer part numbers are printed on the drawing, which labels them TR1 (125P1B) and TR2 (125A35A); the output transformer's impedance ratio is not. This list numbers them T1 and T2, the archive's convention where a drawing prints no designators of its own: T1 the power transformer, T2 the output transformer. The 125P1B is the power transformer Fender shared across the Champ, the Princeton and the Princeton Reverb, and the HT winding is not annotated the same way on every sheet: this drawing prints 320-0-320 V, while the Princeton AA964 and Princeton Reverb AA1164 sheets print 340-0-340 V for the same part number. Each entry records the figure its own drawing prints."
+notes: "One channel across two input jacks (high/low), each with its own 68 kΩ stopper sharing the 1 MΩ leak. V1B's 1.5 kΩ cathode resistor does not go straight to ground: it lands on a 47 Ω leg that carries the 2.7 kΩ negative-feedback return from the speaker jack, and its 2 µF can bypasses only the 1.5 kΩ. Both transformer part numbers are printed on the drawing, which labels them TR1 (125P1B) and TR2 (125A35A); the output transformer's impedance ratio is not. This list numbers them T1 and T2, the archive's convention where a drawing prints no designators of its own: T1 the power transformer, T2 the output transformer. The 125P1B is the power transformer Fender shared across the Champ, the Princeton and the Princeton Reverb, and the HT winding is not annotated the same way on every sheet: this drawing prints 320-0-320 V, while the Princeton AA964 and Princeton Reverb AA1164 sheets print 340-0-340 V for the same part number. Each entry records the figure its own drawing prints."
 items:
   - { ref: R1,  part: "Carbon comp resistor",       value: "68 kΩ · ½ W",      role: "Input grid stopper, jack 1 (high)" }
   - { ref: R2,  part: "Carbon comp resistor",       value: "68 kΩ · ½ W",      role: "Input grid stopper, jack 2 (low)" }
@@ -26,13 +26,13 @@ items:
   - { ref: C2,  part: "Mica capacitor",             value: "250 pF",           role: "Tone stack — treble cap" }
   - { ref: C3,  part: "Film capacitor",             value: "0.1 µF · 400 V",   role: "Tone stack — bass cap" }
   - { ref: C4,  part: "Film capacitor",             value: "0.047 µF · 400 V", role: "Tone stack — bass leg cap" }
-  - { ref: C5,  part: "Electrolytic capacitor",     value: "25 µF · 25 V",     role: "V1B cathode bypass (across R9 only)" }
+  - { ref: C5,  part: "Electrolytic capacitor",     value: "2 µF · 25 V",      role: "V1B cathode bypass (across R9 only)" }
   - { ref: C6,  part: "Coupling capacitor",         value: "0.02 µF · 400 V",  role: "V1B → 6V6 grid" }
   - { ref: C7,  part: "Electrolytic capacitor",     value: "25 µF · 25 V",     role: "6V6 cathode bypass" }
   - { ref: C8,  part: "Electrolytic capacitor",     value: "20 µF · 450 V",    role: "Filter, B+1 (reservoir)" }
   - { ref: C9,  part: "Electrolytic capacitor",     value: "20 µF · 450 V",    role: "Filter, B+2 (screen)" }
   - { ref: C10, part: "Electrolytic capacitor",     value: "20 µF · 450 V",    role: "Filter, B+3 (preamp)" }
-  - { ref: C11, part: "Film capacitor",             value: "0.047 µF · 600 V", role: "Across the AC line (period part; omitted in modern builds)" }
+  - { ref: C11, part: "Film capacitor",             value: "0.047 µF · 600 V", role: "Line cap, from the transformer side of the fuse to ground (period part; omitted in modern builds)" }
   - { ref: V1,  part: "Preamp tube",                value: "12AX7",            role: "Both gain stages (V1A/V1B)" }
   - { ref: V2,  part: "Power tube",                 value: "6V6GT",            role: "Single-ended output" }
   - { ref: V3,  part: "Rectifier tube",             value: "5Y3GT",            role: "Full-wave rectifier (V3A/V3B)" }
