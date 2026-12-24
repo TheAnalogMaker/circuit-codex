@@ -81,7 +81,7 @@ def input_stage(y, j1, j2, r1, r2, rleak, vref, vval, rload, rk, ck, rail, x=52,
 
 
 def tone_stack(tee, ct, rs, cb, cm, vrt, vrb, vrv, cbr, sw, mid_ref, mid_val,
-                mid_is_pot, xT=96, xv=114):
+                mid_is_pot, xT=100, xv=118):
     """The blackface tone stack, wired as the C-FD sheet draws it: the plate
     feeds the network directly (nothing blocks DC ahead of it), so the slope
     resistor's foot sits at plate potential and the caps do the blocking.
@@ -112,14 +112,14 @@ def tone_stack(tee, ct, rs, cb, cm, vrt, vrb, vrv, cbr, sw, mid_ref, mid_val,
     s.wire(sr, tee + 6, 87, tee + 6)
     s.junction(87, tee + 6)                       # node B
     # node B -> 0.1u -> the treble-bottom / bass-top node
-    bl, br = s.series_h("C", cb, ".1u", 92, tee + 6)
+    bl, br = s.series_h("C", cb, ".1u", 93, tee + 6)
     s.wire(87, tee + 6, bl, tee + 6)
     s.wire(br, tee + 6, xT, tee + 6)
     s.wire(xT, tee + 1.62, xT, tee + 6)           # treble bottom lug -> bass node
     s.sym("POT", vrb, "250k-A bass", xT, tee + 6 + 3.81)
-    s.wire(xT + 5.08, tee + 9.81, xT + 12, tee + 9.81)   # bass wired as a rheostat
-    s.wire(xT + 12, tee + 9.81, xT + 12, tee + 6)
-    s.wire(xT + 12, tee + 6, xT, tee + 6)
+    s.wire(xT + 5.08, tee + 9.81, xT + 5.6, tee + 9.81)   # bass wired as a rheostat
+    s.wire(xT + 5.6, tee + 9.81, xT + 5.6, tee + 6)
+    s.wire(xT + 5.6, tee + 6, xT, tee + 6)
     s.junction(xT, tee + 6)
     # node B -> 0.022u -> the middle leg (bleed resistor, or the Vibrato Middle pot)
     ml, mr = s.series_h("C", cm, ".022u", 92, tee + 13.62)
@@ -129,13 +129,14 @@ def tone_stack(tee, ct, rs, cb, cm, vrt, vrb, vrv, cbr, sw, mid_ref, mid_val,
     s.junction(xT, tee + 13.62)
     if mid_is_pot:
         s.sym("POT", mid_ref, mid_val, xT, tee + 13.62 + 3.81)
-        s.wire(xT + 5.08, tee + 17.43, xT + 12, tee + 17.43)   # rheostat: wiper -> hot lug
-        s.wire(xT + 12, tee + 17.43, xT + 12, tee + 13.62)
-        s.wire(xT + 12, tee + 13.62, xT, tee + 13.62)
+        s.wire(xT + 5.08, tee + 17.43, xT + 5.6, tee + 17.43)   # rheostat: wiper -> hot lug
+        s.wire(xT + 5.6, tee + 17.43, xT + 5.6, tee + 13.62)
+        s.wire(xT + 5.6, tee + 13.62, xT, tee + 13.62)
         s.gnd(xT, tee + 21.24)
     else:
-        s.sym("R", mid_ref, mid_val, xT, tee + 17.43)
-        s.gnd(xT, tee + 21.24)
+        s.wire(xT, tee + 13.62, xT, tee + 16.4)
+        s.sym("R", mid_ref, mid_val, xT, tee + 20.21)
+        s.gnd(xT, tee + 24.02)
     # treble wiper -> volume top
     s.wire(xT + 5.08, tee - 2.19, xv, tee - 2.19)
     s.wire(xv, tee - 2.19, xv, tee)
@@ -163,7 +164,7 @@ s.note('Chart notice: voltages read to ground with an electronic voltmeter, valu
 
 # ============================ NORMAL CHANNEL (top row) =================
 YN = 64
-s.text("Normal channel (two-knob stack — fixed bleed, no Middle)", 12, 44, 1.7)
+s.text("Normal channel (two-knob stack — fixed bleed, no Middle)", 12, 36, 1.7)
 # Socket basing from the factory layout (3299×2551): on each channel's 7025 the
 # input stage's +270 V plate (100k slope) lands on pin 1 and the second stage's
 # (.047 coupler) on pin 6 — V1A/V2A unit 2, V1B/V2B unit 1.
@@ -171,14 +172,14 @@ t1 = input_stage(YN, "NORM 1", "NORM 2", "R1n", "R2n", "RGN1", "V1A", "12AX7",
                   "RLN1", "RKN1", "CKN1", "BD", unit=2)
 teeN = YN - 7.62 - 3.48
 noutx = tone_stack(teeN, "CTN", "RSN", "CBN", "CBN2", "VRTN", "VRBN", "VRVN",
-                    "CBRN", "SWBN", "RSLN", "6.8k", False, xT=96, xv=114)
+                    "CBRN", "SWBN", "RSLN", "6.8k", False, xT=100, xv=118)
 
 # V1B second stage: grid fed straight off the volume wiper/bright-cap node, the
 # same idiom the Vibrato channel's own V2B uses below (the pot's ground pin is
 # the DC return — netlist RGN2; no discrete grid-leak part on this drawing).
 # Its cathode carries NO resistor: the drawing boxes that pin [A] and returns it
 # to the 820 Ohm / 25 uF drawn once at V2B, so the label is the connection.
-XV1B = 152
+XV1B = 157
 t1b = s.triode("V1B", "12AX7", XV1B, YN, unit=1)
 s.wire(noutx, YN, t1b["g"][0], YN)
 s.plate_load("RLN2", "100k", t1b["p"], "BD")
@@ -199,13 +200,13 @@ s.wire(mr, YN, 246, YN)
 s.glabel("PIG", 246, YN, 0)
 
 # ============================ VIBRATO CHANNEL (second row) =============
-YV = 118
+YV = 124
 s.caption("Vibrato channel (reverb + tremolo) — three-knob stack, genuine Middle pot", 12, 86, 1.7)
 t2 = input_stage(YV, "VIB 1", "VIB 2", "R1v", "R2v", "RGV1", "V2A", "12AX7",
                   "RLV1", "RKV1", "CKV1", "BD", unit=2)
 teeV = YV - 7.62 - 3.48
 voutx = tone_stack(teeV, "CTV", "RSV", "CBV", "CBV2", "VRTV", "VRBV", "VRVV",
-                    "CBRV", "SWBV", "VRMV", "10k-A mid", True, xT=96, xv=114)
+                    "CBRV", "SWBV", "VRMV", "10k-A mid", True, xT=100, xv=118)
 
 # V2B second stage: grid fed straight off the volume wiper/bright-cap node —
 # the pot's own ground pin is the DC return (netlist's RGV2 equivalent), no
@@ -214,7 +215,7 @@ voutx = tone_stack(teeV, "CTV", "RSV", "CBV", "CBV2", "VRTV", "VRBV", "VRVV",
 # shared it with its own 100k plate load, so the volume wiper's lead ran up
 # through RLV2's body and out both its pins: the load was shorted out and the
 # plate sat on the BD rail together with the grid it was supposed to drive.
-XV2B = 152
+XV2B = 157
 t2b = s.triode("V2B", "12AX7", XV2B, YV, unit=1)
 s.wire(voutx, YV, t2b["g"][0], YV)
 s.plate_load("RLV2", "100k", t2b["p"], "BD")
@@ -229,62 +230,62 @@ s.glabel("KA", XV2B + 16, YV + 9, 0)
 # (CRS, 500p) and, through 3.3M || 10 pF, the mix driver's grid. Until
 # 2026-09-10 the send was drawn off the plate itself, ahead of CCV2.
 teeb = YV - 7.62 - 3.48
-s.wire(XV2B, teeb, 160, teeb)
+s.wire(XV2B, teeb, 166, teeb)
 s.junction(XV2B, teeb)
-cl, cr = s.series_h("C", "CCV2", ".02u", 166, teeb)
-s.wire(160, teeb, cl, teeb)
-s.wire(cr, teeb, 176, teeb)
-s.junction(176, teeb)
-s.wire(176, teeb, 176, 150)
-s.glabel("DRY", 176, 150, 270)
+cl, cr = s.series_h("C", "CCV2", ".02u", 172, teeb)
+s.wire(166, teeb, cl, teeb)
+s.wire(cr, teeb, 182, teeb)
+s.junction(182, teeb)
+s.wire(182, teeb, 182, 156)
+s.glabel("DRY", 182, 156, 270)
 # the reverb send rises from the dry node on its own riser, clear of the plate
 # load column and of the rail flag at its head
-s.wire(176, teeb, 176, teeb - 18)
-rl, rr = s.series_h("C", "CRS", "500p", 128, teeb - 18)
-s.wire(176, teeb - 18, rr, teeb - 18)
-s.wire(rl, teeb - 18, 40, teeb - 18)
-s.glabel("RVSEND", 40, teeb - 18, 180)
+s.wire(182, teeb, 182, teeb - 21)
+rl, rr = s.series_h("C", "CRS", "500p", 128, teeb - 21)
+s.wire(182, teeb - 21, rr, teeb - 21)
+s.wire(rl, teeb - 21, 88, teeb - 21)
+s.glabel("RVSEND", 88, teeb - 21, 180)
 
 # ============================ REVERB + TREMOLO BLOCK (third row) =======
-YR = 168
-s.text("Reverb driver / recovery / mixer", 60, 150, 1.7)
+YR = 174
+s.text("Reverb driver / recovery / mixer", 60, 154, 1.7)
 s.glabel("RVSEND", 40, YR, 180)
-s.wire(40, YR, 60, YR)
-s.junction(60, YR)
+s.wire(40, YR, 54, YR)
+s.junction(54, YR)
 # V4A + V4B paralleled reverb driver (both sections of one 12AT7)
-t4a = s.triode("V4A", "12AT7", 72, YR)
-t4b = s.triode("V4B", "12AT7", 72, YR + 22)
-s.wire(60, YR, t4a["g"][0], YR)
-s.wire(60, YR, 60, YR + 22)                   # the paralleled grid bus
-s.wire(60, YR + 22, t4b["g"][0], YR + 22)
+t4a = s.triode("V4A", "12AT7", 66, YR)
+t4b = s.triode("V4B", "12AT7", 66, YR + 22)
+s.wire(54, YR, t4a["g"][0], YR)
+s.wire(54, YR, 54, YR + 22)                   # the paralleled grid bus
+s.wire(54, YR + 22, t4b["g"][0], YR + 22)
 # The 1 MOhm leak hangs off the FOOT of the grid bus. Drawn on the bus itself
 # the bus ran through the resistor body and out its far pin, shorting the leak
 # and tying both driver grids to ground.
-s.junction(60, YR + 22)
-s.wire(60, YR + 22, 52, YR + 22)
-s.sym("R", "RGRD", "1M", 52, YR + 25.81, lx=-9.4)
-s.gnd(52, YR + 29.62)
+s.junction(54, YR + 22)
+s.wire(54, YR + 22, 46, YR + 22)
+s.sym("R", "RGRD", "1M", 46, YR + 25.81, lx=-9.4)
+s.gnd(46, YR + 29.62)
 # plates tied
-s.wire(72, YR - 7.62, 72, YR - 10)
-s.wire(72, YR + 22 - 7.62, 72, YR + 22 - 10)
-s.wire(72, YR - 10, 82, YR - 10)
-s.wire(72, YR + 12, 82, YR + 12)
+s.wire(66, YR - 7.62, 66, YR - 10)
+s.wire(66, YR + 22 - 7.62, 66, YR + 22 - 10)
+s.wire(66, YR - 10, 82, YR - 10)
+s.wire(66, YR + 12, 82, YR + 12)
 s.wire(82, YR - 10, 82, YR + 12)
 s.junction(82, YR - 10)
 # shared cathode RKRD 2.2k || CKRD 25u — tied below V4B, clear of both tubes
 cy = YR + 33
-s.wire(72, YR + 7.62, 64, YR + 7.62)
-s.wire(64, YR + 7.62, 64, cy)
-s.wire(64, cy, 72, cy)
-s.wire(72, YR + 22 + 7.62, 72, cy)
-s.junction(72, cy)
-s.shunt_rc("RKRD", "2.2k", "CKRD", "25u", 72, cy)
+s.wire(66, YR + 7.62, 58, YR + 7.62)
+s.wire(58, YR + 7.62, 58, cy)
+s.wire(58, cy, 66, cy)
+s.wire(66, YR + 22 + 7.62, 66, cy)
+s.junction(66, cy)
+s.shunt_rc("RKRD", "2.2k", "CKRD", "25u", 66, cy)
 # reverb transformer T4 (driver -> tank), fed from BP1 through its own primary DCR
 s.sym("OT_SE", "T4", "125A20B", 96, YR - 4)
 s.wire(82, YR - 10, 87.11, YR - 10)
 s.wire(87.11, YR - 10, 87.11, YR - 6.54)
 s.wire(87.11, YR - 1.46, 87.11, YR + 2)
-s.glabel("BP1", 87.11, YR + 2, 90)
+s.glabel("BP1", 87.11, YR + 2, 270)
 s.wire(104.89, YR - 6.54, 110, YR - 6.54)
 s.wire(110, YR - 6.54, 110, YR - 16)
 s.glabel("REVERB TANK", 110, YR - 16, 90)
@@ -323,8 +324,8 @@ s.wire(175.08, teer + 3.81, 182, teer + 3.81)
 ml2, mr2 = s.series_h("R", "RMR", "470k", 188, teer + 3.81)
 s.wire(182, teer + 3.81, ml2, teer + 3.81)
 s.wire(mr2, teer + 3.81, 196, teer + 3.81)
-s.wire(196, teer + 3.81, 196, 150)
-s.glabel("MIXG", 196, 150, 90)   # the mix driver's grid (below), joined by name
+s.wire(196, teer + 3.81, 196, 156)
+s.glabel("MIXG", 196, 156, 90)   # the mix driver's grid (below), joined by name
 
 # mix driver V3a, as the C-FD sheet draws it: the dry node reaches the grid
 # through RGD1 3.3M with CBD1 10p across it, IN SERIES; the grid (MIXG) takes
@@ -365,23 +366,23 @@ s.glabel("KE", 234, YM + 11, 270)
 teem = YM - 7.62 - 3.48
 s.wire(234, teem, 240, teem)
 s.junction(234, teem)
-cl, cr = s.series_h("C", "CCD1", ".1u", 244, teem)
+cl, cr = s.series_h("C", "CCD1", ".1u", 247, teem)
 s.wire(240, teem, cl, teem)
-ml, mr = s.series_h("R", "RMIXV", "220k", 258, teem)
+ml, mr = s.series_h("R", "RMIXV", "220k", 262, teem)
 s.wire(cr, teem, ml, teem)
-s.wire(mr, teem, 266, teem)
-s.glabel("PIG", 266, teem, 0)
-s.junction(252, teem)                                   # X
-s.wire(252, teem, 252, teem + 6)
-s.sym("POT", "VRINT", "50k-RA int", 252, teem + 9.81, lx=6.0, ly=6.0)
-s.gnd(252, teem + 13.62)
-s.wire(257.08, teem + 9.81, 262, teem + 9.81)
-s.glabel("PHOTOCELL", 262, teem + 9.81, 0)
+s.wire(mr, teem, 269, teem)
+s.glabel("PIG", 269, teem, 0)
+s.junction(254, teem)                                   # X
+s.wire(254, teem, 254, teem + 6)
+s.sym("POT", "VRINT", "50k-RA int", 254, teem + 9.81, lx=6.0, ly=6.0)
+s.gnd(254, teem + 13.62)
+s.wire(259.08, teem + 9.81, 268, teem + 9.81)
+s.glabel("PHOTOCELL", 268, teem + 9.81, 0)
 
 # ============================ PHASE INVERTER (LTP) =====================
 XPI = 300
 YPH = 100  # hot
-YPB = 132  # cold
+YPB = 140  # cold
 s.text("Long-tailed-pair phase inverter (12AT7)", 270, 70, 1.7)
 s.glabel("PIG", 264, YPH, 180)
 cl, cr = s.series_h("C", "CPIA", ".001u", 272, YPH)
@@ -394,7 +395,7 @@ t6b = s.triode("V6B", "12AT7", XPI, YPB, unit=1)
 s.plate_load("RLPA", "82k 5%", t6a["p"], "BC")
 s.plate_load("RLPB", "100k 5%", t6b["p"], "BC")
 # Shared tail. The cold half's lead is taken from V6B's CATHODE (YPB + 7.62)
-# and routed UNDER the bottle: the common lane steps to x = XPI - 12 at y = 128,
+# and routed UNDER the bottle: the common lane steps to x = XPI - 12 at y = 126,
 # clear of the cold grid's own horizontals, and comes back up into the cathode
 # pin. Until 2026-09-02 it was drawn from YPB - 7.62, which on an upright
 # cx:TRIODE is the PLATE: RTAIL sat on V6B's plate node beside V6A's cathode,
@@ -402,11 +403,11 @@ s.plate_load("RLPB", "100k 5%", t6b["p"], "BC")
 JY = 116
 s.wire(XPI, YPH + 7.62, XPI, YPH + 10)
 s.wire(XPI, YPH + 10, XPI - 8, YPH + 10)
-s.wire(XPI - 8, YPH + 10, XPI - 8, 124)
-s.wire(XPI - 8, 124, XPI - 12, 124)
-s.wire(XPI - 12, 124, XPI - 12, 146)
-s.wire(XPI - 12, 146, XPI, 146)
-s.wire(XPI, 146, XPI, YPB + 7.62)
+s.wire(XPI - 8, YPH + 10, XPI - 8, 126)
+s.wire(XPI - 8, 126, XPI - 12, 126)
+s.wire(XPI - 12, 126, XPI - 12, 154)
+s.wire(XPI - 12, 154, XPI, 154)
+s.wire(XPI, 154, XPI, YPB + 7.62)
 s.junction(XPI - 8, JY)
 tl, tr = s.series_h("R", "RTAIL", "470", XPI - 13.5, JY)
 s.wire(XPI - 8, JY, tr, JY)
@@ -423,20 +424,18 @@ s.wire(XPI - 26, JY + 7.62, XPI - 26, YPB)
 s.junction(XPI - 26, YPB)
 s.sym("R", "RGPA", "1M", XPI - 22, JY - 8, lx=-9.4)
 s.wire(XPI - 22, JY - 4.19, XPI - 22, JY)
-s.wire(XPI - 22, JY - 11.81, XPI - 22, YPH - 2)
-s.wire(XPI - 22, YPH - 2, XPI - 7.62, YPH - 2)
-s.wire(XPI - 7.62, YPH - 2, XPI - 7.62, YPH)
-s.junction(XPI - 7.62, YPH)
+s.wire(XPI - 22, JY - 11.81, XPI - 22, YPH)
+s.junction(XPI - 22, YPH)
 s.sym("R", "RGPB", "1M", XPI - 30, JY + 8, lx=-9.4)
 s.wire(XPI - 30, JY + 4.19, XPI - 30, JY)
-s.wire(XPI - 30, JY + 11.81, XPI - 30, YPB + 2)
-s.wire(XPI - 30, YPB + 2, XPI - 7.62, YPB + 2)
-s.wire(XPI - 7.62, YPB + 2, XPI - 7.62, YPB)
-s.junction(XPI - 7.62, YPB)
+s.wire(XPI - 30, JY + 11.81, XPI - 30, YPB + 5)
+s.wire(XPI - 30, YPB + 5, XPI - 14, YPB + 5)
+s.wire(XPI - 14, YPB + 5, XPI - 14, YPB)
+s.junction(XPI - 14, YPB)
 # CPIB 0.1u/200 cold grid -> NFB node (AC ground)
 cbl, cbr = s.series_h("C", "CPIB", ".1u 200V", XPI - 20, YPB)
 s.wire(XPI - 7.62, YPB, cbr, YPB)
-s.junction(XPI - 7.62, YPB)
+s.junction(XPI - 14, YPB)
 s.wire(cbl, YPB, XPI - 46, YPB)
 # NFB from speaker: SPKR -> RNFB 820 -> cold grid node
 s.glabel("SPKR", XPI - 68, YPB + 12, 180)
@@ -487,30 +486,30 @@ for gx, y, vref, stop, screen in [(XPI + 26, 76, "V7", "RST1", "RS1"),
     p = s.pentode(vref, "6L6GC", XO, y)
     VOUT[vref] = p
     s.wire(sr, y, XO - 7.62, y)
-    s2l, s2r = s.series_h("R", screen, "470 1W", p["g2"][0] + 7.81, p["g2"][1])
+    s2l, s2r = s.series_h("R", screen, "470 1W", p["g2"][0] + 17.81, p["g2"][1])
     s.wire(p["g2"][0], p["g2"][1], s2l, p["g2"][1])
-    s.wire(s2r, p["g2"][1], p["g2"][0] + 15, p["g2"][1])
-    s.glabel("BP1", p["g2"][0] + 15, p["g2"][1], 0)
+    s.wire(s2r, p["g2"][1], p["g2"][0] + 25, p["g2"][1])
+    s.glabel("BP1", p["g2"][0] + 25, p["g2"][1], 0)
     s.gnd(XO, p["k"][1])
 s.wire(XPI + 26, 62, XPI + 26, 76)
 s.wire(XPI + 32, 176, XPI + 32, 152)
 
 # output transformer T3
-s.sym("OT_PP", "T3", "125A9A", XO + 44, 114)
+s.sym("OT_PP", "T3", "125A9A", XO + 58, 114)
 s.wire(XO, VOUT["V7"]["p"][1], XO, 62)
-s.wire(XO, 62, XO + 35.11, 62)
-s.wire(XO + 35.11, 62, XO + 35.11, 108.92)     # V7 plate -> PRI_A
+s.wire(XO, 62, XO + 49.11, 62)
+s.wire(XO + 49.11, 62, XO + 49.11, 108.92)     # V7 plate -> PRI_A
 s.wire(XO, VOUT["V8"]["p"][1], XO, 136)
-s.wire(XO, 136, XO + 30, 136)
-s.wire(XO + 30, 136, XO + 30, 119.08)
-s.wire(XO + 30, 119.08, XO + 35.11, 119.08)    # V8 plate -> PRI_B
-s.wire(XO + 35.11, 114, XO + 32.57, 114)
-s.wire(XO + 32.57, 114, XO + 32.57, 111)
-s.glabel("BP1", XO + 32.57, 111, 90)           # centre tap
-s.wire(XO + 52.89, 111.46, XO + 55.43, 111.46)
-s.glabel("SPKR", XO + 55.43, 111.46, 0)
-s.wire(XO + 52.89, 116.54, XO + 55.43, 116.54)
-s.glabel("GND", XO + 55.43, 116.54, 0)
+s.wire(XO, 136, XO + 44, 136)
+s.wire(XO + 44, 136, XO + 44, 119.08)
+s.wire(XO + 44, 119.08, XO + 49.11, 119.08)    # V8 plate -> PRI_B
+s.wire(XO + 49.11, 114, XO + 46.57, 114)
+s.wire(XO + 46.57, 114, XO + 46.57, 111)
+s.glabel("BP1", XO + 46.57, 111, 90)           # centre tap
+s.wire(XO + 66.89, 111.46, XO + 69.43, 111.46)
+s.glabel("SPKR", XO + 69.43, 111.46, 0)
+s.wire(XO + 66.89, 116.54, XO + 69.43, 116.54)
+s.glabel("GND", XO + 69.43, 116.54, 0)
 
 # ============================ TREMOLO (excluded) =======================
 # V5 is a 12AX7 with BOTH halves in use, as the C-FD sheet draws it (read at
@@ -612,7 +611,7 @@ s.gnd(op["p2"][0] + 4, op["p2"][1])
 # ============================ POWER SUPPLY (bottom) =====================
 YPW = 262
 s.text("Power supply — T1 125P5D 360-0-360 V, GZ34 full-wave, T2 125C1A choke · standby/mains AC switch omitted", 40, 238, 1.5)
-pt = s.pt("T1", "125P5D · 360-0-360V", 40, YPW)
+pt = s.pt("T1", "125P5D · 360-0-360V", 35, YPW)
 s.wire(pt["pri1"][0], pt["pri1"][1], pt["pri1"][0] - 6, pt["pri1"][1])
 s.glabel("MAINS", pt["pri1"][0] - 6, pt["pri1"][1], 180)
 s.wire(pt["pri2"][0], pt["pri2"][1], pt["pri2"][0] - 6, pt["pri2"][1])
@@ -673,7 +672,7 @@ s.gnd(182, YPW + 11.81 + 3.81)
 # RD2 4.7k-1W -> BD node (chart's own dropper — no further reservoir on this rail)
 l, r = s.series_h("R", "RD2", "4.7k 1W", 190, YPW + 8)
 s.wire(182, YPW + 8, l, YPW + 8)
-s.wire(r, YPW + 8, 202, YPW + 8)
+s.wire(r, YPW + 8, 198, YPW + 8)
 s.junction(198, YPW + 8)
 s.glabel("BD", 198, YPW + 4, 90)
 s.wire(198, YPW + 4, 198, YPW + 8)
@@ -692,7 +691,7 @@ s.junction(246, YB)
 s.sym("C", "CBIAS", "25u 50V", 246, YB + 3.81)
 s.gnd(246, YB + 7.62)
 # The filter node also takes the tremolo ladder's 2.2M (RTOG3).
-s.wire(250, YB, 258.19, YB)
+s.wire(250, YB, 264.19, YB)
 s.junction(254, YB)
 s.wire(254, YB, 254, YB - 6)
 s.glabel("BIAS FILTER", 254, YB - 6, 90)
@@ -701,13 +700,13 @@ s.glabel("BIAS FILTER", 254, YB - 6, 90)
 # wiper arrow. Until 2026-09-10 the pot was drawn as a rheostat in series with
 # the line, and the 27k was drawn in the tremolo as an Intensity series
 # resistor. (No hum-balance leg on this platform - see the header.)
-s.sym("POT", "VRBIAS", "10k-L bias", 262, YB, rot=90, lx=-3.8, ly=6.4)
-s.wire(265.81, YB, 270, YB)
-s.sym("R", "RBIAS2", "27k", 270, YB + 3.81)
-s.gnd(270, YB + 7.62)
-s.wire(262, YB - 5.08, 262, YB - 10)
-s.wire(262, YB - 10, 276, YB - 10)
-s.glabel("-52V", 276, YB - 10, 0)
+s.sym("POT", "VRBIAS", "10k-L bias", 268, YB, rot=90, lx=-3.8, ly=6.4)
+s.wire(271.81, YB, 276, YB)
+s.sym("R", "RBIAS2", "27k", 276, YB + 3.81)
+s.gnd(276, YB + 7.62)
+s.wire(268, YB - 5.08, 268, YB - 10)
+s.wire(268, YB - 10, 280, YB - 10)
+s.glabel("-52V", 280, YB - 10, 0)
 
 s.write(OUT)
 print(f"wrote {OUT}")
