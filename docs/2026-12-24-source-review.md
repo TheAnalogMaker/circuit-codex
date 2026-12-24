@@ -71,3 +71,21 @@ Fixed:
 Open: the feedback resistor's value is cut off at the page edge, and 10K is an
 assumption. The drive-line labels are cut off too, so the feedback phase is not proven.
 No pin numbers and no valve voltages are printed.
+
+### 6G16 (Fender drawing D-FC, schematic and layout)
+
+Fixed:
+
+- Both Bass controls used the wrong half of the pot, so they worked backwards.
+- The ground switch was on the wrong side of the power switch and had one position
+  instead of two.
+- The resistor at the foot of the phase inverter was 4700 with no word of a conflict. The
+  schematic letters 4700 and the layout 470. We use 470, which gives 18.6 V where
+  19.0 V is printed; 4700 gives 24.5 V.
+- The bias was taken as -62 V. The layout prints -52 V, and the schematic's first digit
+  is smudged, so we use -52 V.
+- The jacks' shorting contacts were missing.
+
+Open: which resistor went into production. The preamp supply also has a second printed
+figure (+420 V beside +440 V). Two simulated voltages stay outside the drawing's 20 %:
+the Normal channel's second plate and the cathode it shares with the Bright channel.

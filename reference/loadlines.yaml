@@ -491,6 +491,32 @@ stages:
     node
   sim_ip_ma: 47.3151
   sim_ig2_ma: 2.9591
+- amp: '6g16'
+  name_style: Brown Vibroverb-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BR
+  plate_v: 440.0
+  screen_node: S61
+  screen_v: 439.831
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G61
+  grid_v: -52.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -52.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A6A — Push-pull 6L6GC output transformer (impedances not printed)
+  sim_ip_ma: 22.3632
+  sim_ig2_ma: 0.3588
 - amp: '6g2'
   name_style: Brown Princeton-style
   tube: '6V6GT'
