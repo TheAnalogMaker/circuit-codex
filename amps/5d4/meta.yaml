@@ -13,7 +13,7 @@ topology:
   phase_inverter: paraphase
   tone_stack: single-knob
 lineage:
-  derived_from: []   # 5B4 and 5C4 are history-tier rows with no landed circuit yet
+  derived_from: ["5c4"]   # the wide-panel Super before it
   influenced: ["5e4a"]
 conventions:
   designators: functional   # role-coded designators (RD1 dropper, RL1 plate load, RK1 cathode bias)
