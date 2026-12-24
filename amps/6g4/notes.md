@@ -38,10 +38,9 @@ runs through a 0.05 µF coupler into its own **Bass/Treble** network and a
 share one bottle, V2, and one 820 Ω / 25 µF cathode pair (the boxed **D**,
 **+1.1 V**).
 
-The tone network is not the blackface ladder, though it shares the ladder's
-front half. From the coupler, a 250 pF treble capacitor feeds the hot lug of
+The tone network is not the blackface ladder. From the coupler, a 250 pF treble capacitor feeds the hot lug of
 a 250 kΩ-L Treble pot and a 100 kΩ slope resistor drops to the slope foot,
-where the Treble pot's cold lug also sits — so far as the AB763 draws it. The
+where the Treble pot's cold lug also sits. (In the AB763 a 0.1 µF capacitor separates those two points.) The
 Bass control is different: a 250 kΩ-A pot wired as a **divider** from the
 slope foot to ground, with the 0.01 µF bass capacitor across its upper
 section (hot lug to wiper) and a 10 kΩ foot resistor across its lower (wiper
@@ -155,7 +154,7 @@ complement — a different drawing, and the one this page's own sources
 distinguish it from). That one scan is enough: at its full resolution it
 letters every dropper and every rail this circuit uses.
 
-## Nine sections, five bottles
+## Ten sections, five bottles
 
 The published layout page draws exactly five noval sockets alongside the GZ34
 and the two 6L6GCs, and the voltages it letters at each socket say which

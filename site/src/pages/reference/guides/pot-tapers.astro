@@ -45,17 +45,17 @@ const breakPt = { x: X(BREAK_X), y: Y(BREAK_Y) };
 // ---------------------------------------------------------------------------
 // (2) Corpus potentiometer table — every BOM line whose part reads
 // "potentiometer", pulled from each amp's bom.yaml at build time and
-// classified by the taper the drawing itself specifies. Circuit Codex BOMs
-// spell the taper out in English (never a bare letter code) precisely to
-// avoid the old/new letter ambiguity covered further down this page.
+// classified by the taper the drawing itself specifies. A BOM states it in // words ("Audio-taper", "1M log") or as the drawing's own suffix, where Fender's // -A is audio, -L linear and -RA reverse audio.
 const POT_RE = /potentiometer/i;
-function taperOf(part) {
-  if (/audio-taper/i.test(part)) return 'Audio';
-  if (/linear-taper/i.test(part) || /^linear potentiometer/i.test(part)) return 'Linear';
+function taperOf({ part, value, role }) {
+  const s = `${part} ${value}`;
+  if (/reverse-audio|-RA\b/i.test(s)) return 'Reverse audio';
+  if (/audio|\blog\b|-A\b/i.test(s) || /\(audio taper\)|\d\s?[kM]\s?log\b/.test(role)) return 'Audio';
+  if (/linear|\blin\b|-L\b/i.test(s)) return 'Linear';
   return 'Not marked';
 }
-const TAPER_ORDER = { Audio: 0, Linear: 1, 'Not marked': 2 };
-const TAPER_CHIP = { Audio: 'chip v', Linear: 'chip', 'Not marked': 'chip warn' };
+const TAPER_ORDER = { Audio: 0, 'Reverse audio': 1, Linear: 2, 'Not marked': 3 };
+const TAPER_CHIP = { Audio: 'chip v', 'Reverse audio': 'chip v', Linear: 'chip', 'Not marked': 'chip warn' };
 
 const pots = loadCorpus().flatMap((amp) =>
   (amp.bom?.items || [])
@@ -64,7 +64,7 @@ const pots = loadCorpus().flatMap((amp) =>
       ref: i.ref,
       value: i.value,
       role: i.role,
-      taper: taperOf(i.part),
+      taper: taperOf(i),
       ampId: amp.id,
       ampLabel: displayId(amp.id),
       ampStyle: amp.meta.name_style,
@@ -76,6 +76,7 @@ const pots = loadCorpus().flatMap((amp) =>
 
 const nCircuits = new Set(pots.map((p) => p.ampId)).size;
 const nAudio = pots.filter((p) => p.taper === 'Audio').length;
+const nReverse = pots.filter((p) => p.taper === 'Reverse audio').length;
 const nLinear = pots.filter((p) => p.taper === 'Linear').length;
 const nUnmarked = pots.filter((p) => p.taper === 'Not marked').length;
 ---
@@ -207,15 +208,14 @@ const nUnmarked = pots.filter((p) => p.taper === 'Not marked').length;
         <a href="https://web.archive.org/web/20190423021545/http://sound.whsites.net/pots.htm#markings" rel="external nofollow">Beginners' Guide to Potentiometers</a>
         (Elliott Sound Products) for both points.</p>
       <p>None of this applies to every knob on an amp, only to controls that stand
-        directly between a signal and a listener's ear — which is exactly the split
-        the corpus table below turns up.</p>
+        directly between a signal and a listener's ear — which is broadly the split the table below turns up.</p>
     </div>
   </section>
 
   <section aria-labelledby="corpus-h">
     <h2 id="corpus-h">Potentiometers in the corpus</h2>
     <p class="sub">Every potentiometer listed in an amp's parts list, generated at
-      build time straight from the archive — {nAudio} audio-taper, {nLinear} linear,
+      build time straight from the archive — {nAudio} audio-taper, {nReverse} reverse-audio, {nLinear} linear,
       and {nUnmarked} where the published drawing does not mark a taper at all,
       across {nCircuits} circuits. The taper column reads exactly what each amp's
       BOM says; where a drawing does not print one, this table says so rather than
@@ -236,30 +236,22 @@ const nUnmarked = pots.filter((p) => p.taper === 'Not marked').length;
     </table></div>
 
     <div class="era">
-      <p>Two patterns hold across every circuit here. Every <strong>Bass</strong>
-        control (the <a href="/amps/5f4/">5F4</a>, <a href="/amps/5f6a/">5F6-A</a>,
-        and <a href="/amps/jtm45/">JTM45</a>) is audio-taper, and the
-        <strong>Treble</strong> controls beside them split: the 5F6-A's factory
-        layout page marks its Treble <em>250K LIN.</em>, while the 5F4 and JTM45
-        drawings mark no taper on theirs — a genuine gap in those two amps'
-        published documentation rather than an omission on this page's part. The
-        <strong>Middle</strong> and <strong>Presence</strong>
-        controls are linear throughout too — the 5F6-A's BOM notes its Middle pot as
-        rheostat-wired (two terminals in circuit, not three), and every Presence
-        control here sits in the negative-feedback path — at the phase-inverter
-        tail, or on the 5F4 at its driver stage's cathode — rather than in the
-        direct signal-to-ear path. Neither job is "how loud does
-        this feel," so neither needs the perceived-loudness curve a volume or tone
-        knob does.</p>
-      <p>Volume itself is audio-taper in every circuit but two: the
-        <a href="/amps/5f10/">5F10 Harvard</a>'s single volume and both pots on the
-        <a href="/amps/5f2a/">5F2-A Princeton</a> are marked linear on their
-        published drawings. It is not a bias-topology split — the 5F10 is fixed-bias
-        and the 5F2-A is cathode-biased, like most of the other small amps here — so
-        treat it as exactly what each source drawing says rather than an inferred
-        rule, and, as with any taper claim on a decades-old part, confirm it against
-        the original drawing or a meter before assuming a replacement pot should
-        match.</p>
+      <p>Where a drawing prints a taper, the job usually decides it. Most
+        <strong>Bass</strong>, <strong>Treble</strong> and <strong>Volume</strong>
+        controls are audio-taper. Most <strong>Middle</strong> and
+        <strong>Presence</strong> controls are linear, as are the reverb and tremolo
+        Intensity controls on many of the Fenders. Fender's tremolo
+        <strong>Speed</strong> controls are often reverse audio.</p>
+      <p>There are exceptions in every group. The
+        <a href="/amps/5f10/">5F10</a>, <a href="/amps/5f2a/">5F2-A</a>,
+        <a href="/amps/6g4/">6G4</a>, <a href="/amps/6g5/">6G5</a>,
+        <a href="/amps/b15n/">B-15N</a>, <a href="/amps/g12/">G-12</a> and
+        <a href="/amps/s1484/">1484</a> have linear Volume controls. The
+        <a href="/amps/5f6a/">5F6-A</a> has a linear Treble, the 1484 linear Bass
+        controls, the <a href="/amps/5e5a/">5E5-A</a> an audio-taper Presence, and the
+        <a href="/amps/ab763-twin/">AB763 Twin</a> audio-taper Middles. So treat the
+        table as what each drawing says, not as a rule, and confirm an old part
+        against the drawing or a meter before ordering a replacement.</p>
     </div>
   </section>
 
@@ -288,9 +280,7 @@ const nUnmarked = pots.filter((p) => p.taper === 'Not marked').length;
         <strong>A = log (audio), B = linear</strong>, while the older code some
         European manufacturers used reads <strong>A = linear</strong>, with log
         marked <strong>C</strong> instead — and the exact code still varies by
-        manufacturer even within those groups. This is exactly the ambiguity every
-        BOM entry in this corpus sidesteps by spelling out "Audio-taper" or "Linear"
-        in English rather than reproducing a single stamped letter. It is also why a
+        manufacturer even within those groups. The parts lists here spell the taper out in words or keep the suffix the factory drawing prints. On the Fender drawings, <strong>-A</strong> is audio, <strong>-L</strong> linear and <strong>-RA</strong> reverse audio. It is also why a
         letter alone is not enough evidence when sourcing a replacement pot for a
         vintage circuit: confirm the taper against a manufacturer datasheet, or
         measure the resistance at the shaft's midpoint with a meter, before trusting

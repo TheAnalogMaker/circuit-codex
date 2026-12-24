@@ -96,8 +96,7 @@ filter choke (125C1A) → **+460 V** at the 6L6GC plates (the output
 transformer 125A9A's centre tap reads +465 V on the chart, 5 V above the
 plate reading — merged to one modelled rail, the primary DCR omitted, exactly
 as the Deluxe Reverb merges its own +415 V/+420 V pair) → **+460 V** screens (via
-470 Ω · 1 W stoppers) → a printed **1 kΩ** dropper → **+450 V** at the
-phase-inverter plates and the reverb-driver plate → a printed **4.7 kΩ**
+470 Ω · 1 W stoppers) → a printed **1 kΩ** dropper → **+450 V** at the phase-inverter plates → a printed **4.7 kΩ**
 dropper → **+410 V** at every 100 kΩ-loaded preamp stage. A separate PT tap
 feeds a silicon-rectified, 25 µF-filtered supply across an **adjustable
 10 kΩ-L pot** and a 27 kΩ leg to ground, whose wiper sets the **−52 V** fixed bias.

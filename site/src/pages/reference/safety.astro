@@ -6,13 +6,14 @@ import { loadCorpus, displayId } from '../../lib/corpus.js';
 // ---------------------------------------------------------------------------
 // (1) The high-voltage filter capacitors in the corpus — the parts that store
 // the dangerous charge. Generated at build time from every amp's bom.yaml: the
-// electrolytics on the B+ supply-filter nodes. Cathode-bypass electrolytics
+// electrolytics whose role puts them on a B+ supply node, however it is worded. Cathode-bypass electrolytics
 // (which sit at tens of volts) and the low-voltage bias-supply filters are
 // excluded, so the table shows only the caps that hold a lethal charge.
-const FILTER_RE = /filter|reservoir/i;
+const LOW_V_RE = /bypass|\bbias/i;
+const HV_RE = /filter|reservoir|smoothing|\brail\b|multiplier|\bcan\b/i;
 const filterCaps = loadCorpus().flatMap((amp) =>
   (amp.bom?.items || [])
-    .filter((i) => /electrolytic/i.test(i.part) && FILTER_RE.test(i.role) && !/bias/i.test(i.role))
+    .filter((i) => /electrolytic/i.test(i.part) && HV_RE.test(i.role) && !LOW_V_RE.test(i.role))
     .map((i) => ({
       value: i.value, node: i.role, ref: i.ref,
       ampId: amp.id, ampLabel: displayId(amp.id), ampStyle: amp.meta.name_style,
@@ -21,12 +22,13 @@ const filterCaps = loadCorpus().flatMap((amp) =>
 const nFilterCircuits = new Set(filterCaps.map((c) => c.ampId)).size;
 
 // (2) The era AC-line / "death-cap" capacitor as it appears in this archive —
-// the 0.05 µF · 600 V cap on the AC-line/ground network of the tweed circuits.
+// the small capacitor (often 0.05 µF · 600 V) from the mains side to the chassis.
 // Read at build time so the list stays honest to the schematics: an amp is only
 // named here if its own parts list carries the part.
+const LINE_CAP_RE = /\bAC[- ]line|\bmains\b|line-to-chassis|ground[- ]switch|polarity|line bypass|\bline cap\b|transformer side of/i;
 const deathCaps = loadCorpus().flatMap((amp) =>
   (amp.bom?.items || [])
-    .filter((i) => /line/i.test(i.role) && /0\.05\s*µF/.test(i.value))
+    .filter((i) => /capacitor/i.test(i.part) && !/electrolytic/i.test(i.part) && LINE_CAP_RE.test(i.role))
     .map((i) => ({
       value: i.value, role: i.role, part: i.part,
       ampId: amp.id, ampLabel: displayId(amp.id), ampStyle: amp.meta.name_style,
@@ -48,7 +50,7 @@ const STEPS = [
     readout: 'Meter on DC volts, ranged above B+ — the instrument that tells you whether a cap is safe.' },
   { parts: 'part-meter cap1',
     short: 'Measure the first cap',
-    detail: 'Probe across the reservoir (first filter) capacitor. Expect a reading near full B+ — 300 to 450 V is typical, even long after power-off, and higher-voltage designs read more: a 360-0-360 supply (as in the JTM45) can idle near 500 V unloaded, and any amp read cold and unloaded sits above its rated operating B+. Whatever the first reading, the node is not safe until the verify step confirms it near zero.',
+    detail: 'Probe across the reservoir (first filter) capacitor. Expect a reading near full B+ — 300 to 480 V is typical, even long after power-off, and some designs read more: the JTM100 runs at 560 V, a 360-0-360 supply (as in the JTM45) can idle near 500 V unloaded, and any amp read cold and unloaded sits above its rated operating B+. Whatever the first reading, the node is not safe until the verify step confirms it near zero.',
     readout: 'Reservoir cap, still near B+ — a filter capacitor holds its charge for minutes to hours.' },
   { parts: 'part-resistor cap1',
     short: 'Discharge through a resistor',
@@ -78,7 +80,7 @@ const RULES = [
 ];
 ---
 <Base title="High-voltage amp safety · Circuit Codex"
-      description="Discharge filter caps safely and neutralize the tweed-era death cap — the bench primer for working on lethal 300–450 V tube-amp circuits.">
+      description="Discharge filter caps safely and neutralize the tweed-era death cap — the bench primer for working on lethal 300–560 V tube-amp circuits.">
 <div class="wrap">
   <header class="ghead">
     <a class="back" href="/reference/">← Reference</a>
@@ -108,8 +110,7 @@ const RULES = [
       <p><strong>B+ is a lethal voltage.</strong> A guitar amp rectifies the power
         transformer's high-voltage winding up to its plate supply — its <em>B+</em> — and
         runs the output tubes from it. In the circuits documented here that rail sits
-        roughly between 300 V and 450 V in normal operation — and some run higher: a
-        360-0-360 transformer (the JTM45's) can push its reservoir near 500 V idling
+        roughly between 300 V and 480 V in normal operation, and up to 560 V in the JTM100. A 360-0-360 transformer (the JTM45's) can push its reservoir near 500 V idling
         unloaded, and any supply reads highest when the amp is cold and drawing no
         current. B+ is direct current, not the alternating current at the wall, but at
         these potentials either can drive a lethal current through the body; it is the
@@ -292,11 +293,10 @@ const RULES = [
 
   <section aria-labelledby="caps-h">
     <h2 id="caps-h">The charge-storing caps in this archive</h2>
-    <p class="sub">These are the high-voltage filter capacitors listed in the corpus, generated
+    <p class="sub">These are the high-voltage supply capacitors found in this archive's parts lists, generated
       straight from each amp's parts list — {filterCaps.length} caps across
       {nFilterCircuits} circuit{nFilterCircuits === 1 ? '' : 's'}. Every one of them charges to
-      its node's B+ in service and holds it after power-off. This is the bank the procedure
-      above clears, node by node.</p>
+      its node's B+ in service and holds it after power-off. This is the bank the procedure above clears, node by node. The list may be incomplete, and a real amp may have been modified, so check every capacitor in the amp in front of you.</p>
     <div class="tbl"><table>
       <thead><tr><th>Ref</th><th>Capacitor</th><th>Node</th><th>In circuit</th></tr></thead>
       <tbody>
@@ -415,8 +415,7 @@ const RULES = [
         setting.</p>
       <p><strong>Why it was there.</strong> With no earth ground, the cap gave the chassis a
         high-impedance AC path to the grounded (neutral) side of the line, shunting hum and
-        RF away. On the two-prong wiring of the day it was a reasonable, common trick, and it
-        appears across tweed-era amplifiers.</p>
+        RF away. On the two-prong wiring of the day it was a reasonable, common trick, and it appears across amplifiers of the 1950s and 1960s.</p>
       <p><strong>Why it is unsafe on modern mains.</strong> A two-wire plug can go into the
         socket either way, so there is no guarantee which prong is neutral. If the plug or the
         switch connects the cap — and through it the chassis — to the <em>hot</em> leg, the
@@ -441,8 +440,7 @@ const RULES = [
 
     {deathCaps.length > 0 && (
       <>
-      <p class="sub caps-intro">The era cap appears on the AC-line network of these circuits in
-        the archive — drawn as period annotation, never as a part to keep:</p>
+      <p class="sub caps-intro">These circuits' parts lists include a period capacitor on the mains side. It is recorded because the factory drawing shows it, never as a part to keep. The list may be incomplete, so check any old amp for one:</p>
       <div class="tbl"><table>
         <thead><tr><th>Capacitor</th><th>As drawn</th><th>Circuit</th></tr></thead>
         <tbody>

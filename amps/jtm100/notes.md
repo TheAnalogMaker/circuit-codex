@@ -7,8 +7,7 @@ tetrodes on a much stiffer supply. Nothing about the preamp announces the
 change — four jacks, two channels, a direct-coupled cathode follower feeding a
 treble-middle-bass stack, a long-tailed-pair inverter. Everything after the
 inverter is new: two output valves become four, the GZ34 rectifier valve
-disappears in favour of silicon, and the plate rail climbs from the JTM45's
-450 V to **560 V**.
+disappears in favour of silicon, and the plate rail climbs from the JTM45's 440 V to **560 V**.
 
 That last number is the character of the amplifier and also its reputation. A
 KT66 is rated for 25 W of plate dissipation; at 560 V there is very little room

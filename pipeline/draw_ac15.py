@@ -103,7 +103,7 @@ bl, br = s.series_h("C", "CBR", "250p", 131, 30)
 s.wire(120, 30, bl, 30)
 s.wire(br, 30, 142, 30)
 s.wire(142, 30, 142, TEE_N)
-s.text("Brilliance: the switch shorts the 250 pF cap out, so 'on' couples treble only",
+s.text("Brilliance: closed, the switch shorts the 250 pF cap (full range); open, only treble passes",
        104, 57, 1.1)
 s.sym("POT", "VR1", "500k vol", 142, TEE_N + 3.81)
 s.wire(142, TEE_N + 7.62, 142, 48.5)

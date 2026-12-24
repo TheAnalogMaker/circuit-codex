@@ -64,8 +64,8 @@ terms:
       An output tetrode design — the 6V6GT, the 5881/6L6 family, the KT66 — that
       uses shaped beam-forming plates instead of a true suppressor grid to focus the
       electron stream and suppress secondary emission, giving higher plate
-      efficiency than a plain tetrode of similar size. Every power tube modeled in
-      this archive is a beam-power type, and all three share the 7AC octal basing.
+      efficiency than a plain tetrode of similar size. The 6V6GT, 5881, 6L6GC and KT66 share the 7AC octal basing. The EL34 and EL84 are
+      true pentodes, not beam tubes.
     related: [screen-grid, push-pull, ot-pt]
     appears:
       - { label: "6V6GT reference page", href: "/reference/tubes/6v6gt/" }
@@ -79,8 +79,7 @@ terms:
       cathode, setting where on the tube's curve it idles. Cathode bias lets a stage
       set its own operating point off the voltage a resistor develops between
       cathode and ground; fixed bias instead applies a separate negative supply
-      straight to the grid, which is how every push-pull output stage in this
-      archive is biased.
+      straight to the grid, which is how most of the larger push-pull amplifiers in this archive are biased.
     related: [bypass-cap, grid-leak, operating-point, selenium-rectifier]
     appears:
       - { label: "5F6-A — Tweed Bassman-style", href: "/amps/5f6a/" }
@@ -135,8 +134,8 @@ terms:
       A phase-inverter topology built from a single triode with matched plate and
       cathode load resistors, so one input produces two output signals of equal
       amplitude and opposite phase — also called a split-load or concertina
-      inverter. It is the phase inverter this archive's smaller push-pull circuit
-      uses in place of a second gain tube.
+      inverter. Many of this archive's push-pull circuits use it, mostly the smaller and earlier
+      ones.
     related: [phase-inverter, paraphase, long-tailed-pair, grid-leak]
     appears:
       - { label: "5F10 — Tweed Harvard-style", href: "/amps/5f10/" }
@@ -216,8 +215,7 @@ terms:
     definition: >-
       A small resistor, typically tens of kΩ, wired directly at a control grid right
       at the tube socket to damp parasitic RF oscillation and cushion the grid
-      against an input signal swinging positive. Every input jack in this archive
-      carries one, and output-tube grids often get a second, larger-value stopper of
+      against an input signal swinging positive. Most input jacks in this archive carry one, and output-tube grids often get a second, larger-value stopper of
       their own.
     related: [grid-leak, screen-grid]
     appears:
@@ -259,8 +257,7 @@ terms:
       A phase-inverter topology using two triodes sharing a common "tail" — a
       cathode resistor or network returned toward ground or a negative supply — so a
       signal into one grid appears inverted and amplified equally at both plates.
-      It is the phase inverter behind every push-pull circuit in this archive larger
-      than the smallest amps.
+      It is the usual phase inverter in this archive's larger push-pull circuits.
     related: [cathodyne, paraphase, phase-inverter, push-pull, nfb]
     appears:
       - { label: "5F6-A — Tweed Bassman-style", href: "/amps/5f6a/" }
@@ -498,8 +495,9 @@ terms:
       letting the heaters stay warm while high voltage is held off the plates. It
       lets a player silence an amp between sets without a full thermal cycle, and
       spares a tube rectifier from delivering full B+ into cold, high-impedance
-      tubes. Present on every circuit in this archive, it is omitted from the
-      redrawn schematics since it never affects DC operating point.
+      tubes. Many of the larger circuits in this archive have one. Some redrawn schematics show
+      it and others leave it out, since it does not change the DC operating point while
+      the amp is playing.
     related: [rectifier, b-plus]
     appears:
       - { label: "JTM45 — British lead-style", href: "/amps/jtm45/" }
