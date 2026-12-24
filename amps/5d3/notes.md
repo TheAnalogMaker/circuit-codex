@@ -56,7 +56,7 @@ a rectifier, but almost every detail between them moved:
 |---|---|---|
 | Phase inverter | Self-balancing paraphase (both 12AX7 sections) | Cathodyne (one section) |
 | Input jacks | 3 | 4 |
-| Couplers | 0.05 µF | 0.1 µF |
+| Couplers | 0.05 µF | 0.1 µF (0.02 µF into the cathodyne) |
 | Rail droppers | 10 kΩ, 10 kΩ | 5 kΩ, 22 kΩ |
 | 6V6 grid leaks | 220 kΩ / 270 kΩ into a 56 kΩ return | 220 kΩ each, straight to ground |
 | 6V6 grid stoppers | none | 1.5 kΩ each |

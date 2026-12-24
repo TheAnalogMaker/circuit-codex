@@ -7,8 +7,7 @@ tetrodes on a much stiffer supply. Nothing about the preamp announces the
 change — four jacks, two channels, a direct-coupled cathode follower feeding a
 treble-middle-bass stack, a long-tailed-pair inverter. Everything after the
 inverter is new: two output valves become four, the GZ34 rectifier valve
-disappears in favour of silicon, and the plate rail climbs from the JTM45's
-450 V to **560 V**.
+disappears in favour of silicon, and the plate rail climbs from the JTM45's 440 V to **560 V**.
 
 That last number is the character of the amplifier and also its reputation. A
 KT66 is rated for 25 W of plate dissipation; at 560 V there is very little room
@@ -80,10 +79,8 @@ model 1987.
 
 ## The tone network, as the drawing wires it
 
-The stack is the JTM45's, one component value apart: 56 kΩ slope resistor,
-270 pF across the treble pot, 250 kΩ treble, 1 MΩ bass, 25 kΩ middle. Where the
-JTM45 uses 0.01 µF for the middle cap this sheet letters **0.02 µF**, so both
-the bass and middle caps read the same value. The later cataloged 1959 drawing
+The stack is the JTM45's, value for value: 56 kΩ slope resistor,
+270 pF across the treble pot, 250 kΩ treble, 1 MΩ bass, 25 kΩ middle. Both the bass and the middle capacitor are **0.02 µF**. The later cataloged 1959 drawing
 replaces the whole front of the stack with 500 pF and 33 kΩ; that change is not
 in this sheet.
 

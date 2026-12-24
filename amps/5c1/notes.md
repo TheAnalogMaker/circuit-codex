@@ -9,7 +9,7 @@ forward under Fender's new "Champ" model name (see the Champ family page)
 and is the direct topological ancestor of the 12AX7-based 5E1 that replaces
 it: the wide-panel-to-narrow-panel revision (5D1) that sits between the two
 is a short-lived component revision of this same circuit, not a documented
-redesign of its own (no landed circuit page).
+redesign of its own (no page here).
 
 ## Circuit walkthrough (short form)
 

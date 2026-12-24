@@ -171,9 +171,8 @@ list rather than filled in.
 
 Because the droppers between those three rails also carry channel 2 and the
 tremolo — neither of them modelled — the netlist drives all three rails at the
-chart's own printed figures instead of deriving a chain that is missing half its
-load. That is the same convention the 6G6-B entry uses, and the reason none of the
-three appears as a gated node: a driven node proves nothing.
+chart's own printed figures instead of deriving a chain that is missing half its load. It is also why none of the three appears as a gated node: a
+driven node proves nothing.
 
 ## Mains
 
