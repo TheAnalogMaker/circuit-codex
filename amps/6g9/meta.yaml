@@ -1,0 +1,30 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "6g9"
+name_style: "Blonde Tremolux-style"
+family: other
+era:
+  start: 1961
+  end: 1963
+wattage: 30
+tubes: [7025, 7025, 12AX7, 12AX7, 6BQ5, 6BQ5, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: per-channel-tb
+# No lineage edge is drawn. The Tremolux line's chronological sequence (5E9,
+# 5E9-A, 5G9, 6G9, 6G9-A / 6G9-B, AA763) lives in history/families/tremolux.yaml.
+conventions:
+  designators: functional   # role codes: RD1 dropper, RL1A plate load, CK1A cathode bypass
+  notation: us
+sources:
+  - desc: "Fender, \"Tremolux\" Model 6G9 schematic and layout (drawing code D-FA), two pages. Page 1 is the schematic for the 6BQ5 output version and supplies every component value, the printed voltage chart, and the transformer and choke part numbers (power transformer 125P6A, choke 125C1A, output transformer 45217; 335 V AC each side of the centre tap and 30 V AC bias tap; 3 A mains fuse). Page 1 omits both capacitor values in the Bright channel's tone stack; those values (0.1 µF and 0.05 µF) are read from page 1's Normal channel and confirmed on page 2 for both channels. Page 1's notice reads: voltages read to ground with electronic voltmeter, values shown ±20%, all resistors ½ W 10% tolerance and all capacitors at least 400 V rating unless specified. Page 2 is a layout revised to convert the output tubes from 6BQ5 to 6L6GC — it substitutes octal sockets with 470 Ω · 1 W screen stoppers, a 2 A mains fuse, and a different bias-supply network (100 kΩ · 5% series resistor, 25 µF · 50 V filter capacitor, 43 kΩ · 5% bleeder) — and is cited only where it corroborates page 1's preamp, tone-stack, inverter and tremolo values. Not reproduced here."
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Fender Blonde Tremolux\". Supplies the blonde piggyback line's 1961–1963 production span and 30–35 W range (6G9 at the lower end with two 6BQ5; 6G9-A and 6G9-B moved to two 6L6GC). No separate sub-circuit date range is published there, so the 1961–1963 span is carried for the 6G9 entry as a whole."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V3: "excluded — the tremolo bottle: a running phase-shift oscillator (V3A) and the cathode follower direct-coupled to its swinging plate (V3B); neither has a static operating point, and both tap the driven +398 V post-choke node"
