@@ -43,12 +43,10 @@ and 0.01 µF against a 3 MΩ Speed control and two 1 MΩ resistors, with a 220 k
 plate load and a 3.3 kΩ bypassed cathode. What it does with its output is the
 part worth knowing.
 
-Bigger blackface amps spend a whole optocoupler on tremolo: a neon lamp and a
-photoresistor that shunt a preamp grid to ground. The Princeton has no triode to
-spare and no lamp. Instead the oscillator's output runs through 1 MΩ and a
-0.1 µF cap into a 250 kΩ **Intensity** control whose wiper *is* the −34 V bias
-line. The oscillator therefore pushes the output pair's grid bias up and down
-directly, swinging the idle current of the whole output stage rather than
+This tremolo has no neon lamp and no photoresistor, and it does not touch a
+preamp stage. The oscillator's output runs through 1 MΩ and a 0.1 µF cap into a
+250 kΩ **Intensity** control whose wiper *is* the −34 V bias line. The oscillator
+therefore pushes the output pair's grid bias up and down directly, swinging the idle current of the whole output stage rather than
 modulating a small-signal grid. A footswitch jack lands on the phase-shift ladder
 and shorts it to ground to silence the oscillator.
 
@@ -65,7 +63,14 @@ transformer's centre tap and both 6V6 plates → 1 kΩ · 1 W → **+415 V** scr
 7025 plates and the inverter. Four 20 µF · 450 V cans do the filtering. The
 negative supply is as plain as it gets: 100 kΩ from the high-voltage winding, a
 silicon diode, a 25 µF · 50 V can with a 27 kΩ bleeder, and out through the
-Intensity control at **−34 V**.
+Intensity control at **−34 V**. That can is the only electrolytic in the amp
+with its + end at ground, because the supply it filters is negative.
+
+The schematic and the layout differ on two GZ34 pins. The schematic takes the
+100 kΩ bias feed from pin 6 and the layout takes it from pin 4; those are the two
+ends of the same winding, so the bias comes out the same, and the schematic here
+uses pin 6. The schematic takes the B+ from pin 2 and the layout takes it from
+pin 8, where the cathode is; the drawings here follow the layout.
 
 ## The heater circuit: a floating pair about a grounded centre tap
 
@@ -75,22 +80,13 @@ a solder point and both go to a ground arrow, while the two green leads run up
 to the pilot light, one to each of its terminals. From each lamp terminal an
 arrow says "to all 6.3 volt heaters" — the chain is arrowed, not routed — so the
 socket order on the board here is a convention, and only the landings are the
-sheet's. Those were read at the drawing's native 777 ppi with each socket's
-circle fitted to its drawn rim and the pin bearings measured: at the 7025 and
-the 12AX7 a short bow outside the rim ties pins 4 and 5 into one leg and pin 9
-is a bare terminal, the 6.3 V parallel arrangement; at both 6V6GT sockets pins
+sheet's. At the 7025 and the 12AX7 a short bow outside the rim ties pins 4 and 5
+into one leg and pin 9 is a bare terminal, the 6.3 V parallel arrangement; at both 6V6GT sockets pins
 2 and 7 are bare terminals, the two legs the arrow stands in for. Neither leg
 is grounded, so which is called feed and which return is only a name.
 
-Two earlier readings of this sheet did not survive the measurement. A stroke
-that seemed to join the 7025's pins 8 and 9 at 9× on a 2166 px copy is the
-socket rim: once the circle is fitted, the ink between those pins has the same
-inner and outer edge as every other arc of the same rim and nothing lies
-outside it. And the board used to draw this supply as a twisted pair whose
-hops alternated pins socket to socket — the 12.6 V series picture on a 6.3 V
-amplifier, and unprovable besides, because a pair drawn that way puts one
-socket's return on the next socket's feed. It is drawn now as two green
-conductors, one per leg, with the lamp across them at the transformer end.
+The board here draws the supply as two green conductors, one per leg, with the
+lamp across them at the transformer end.
 
 ## The tone network, as the drawings wire it
 
@@ -141,13 +137,15 @@ negative supply has its own small terminal strip: 100 kΩ from the high-voltage
 winding, a silicon diode, a 25 µF · 50 V can and a 27 kΩ bleeder, out through the
 Intensity control. The 68 kΩ input stoppers and the 1 MΩ grid leak mount at the
 input jacks, and the tone, volume, Speed and Intensity networks mount at their
-pots. The board layout draws each of these where it actually lives.
+pots. The board layout here draws the filter sections, the third dropper and the
+controls as off-board parts. It leaves out the negative supply, the 68 kΩ
+stoppers and the 1 MΩ leak; the schematic shows those.
 
-This circuit is published as **verified**. Everything the entry claims is on the
+Everything the entry claims is on the
 page — the component values, the netlist they came from, the comparison against
 the factory chart and the parts list — and the comparison reads clean: the worst
 gated node is 5.5 % out and the rails sit inside 2.4 %. Both drawings are here
 too: a redrawn schematic, and a board layout whose point-to-point wiring is
-machine-checked electrically equivalent to the netlist. What that badge does
-*not* claim is spelled out on the About page: it means simulation agrees with
-the published chart, not that anyone measured this amplifier.
+machine-checked electrically equivalent to the netlist. That means
+simulation agrees with the published chart, not that anyone measured this
+amplifier.

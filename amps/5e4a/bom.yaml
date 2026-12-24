@@ -3,7 +3,7 @@
 # values, not part numbers), so these follow the corpus's own convention, kept
 # deliberately in step with the sibling 5F4 so the two entries read as the
 # revision and its successor.
-notes: "Both pages draw four input jacks, two per channel, each with its own 68 kΩ stopper into the channel's grid, and hang the channel's 1 MΩ leak from jack 1's tip, jack side of its stopper; jack 2's contact rests on jack 1's tip. The pots are lettered by value only; neither page prints a taper. The output-transformer centre tap takes the choke's output (+385 V) with the screens, on both pages. The interstage coupler C8 is the one part the schematic sheet leaves unlabelled — its value is read from the layout sheet of the same drawing, which prints a 0.02 µF · 600 V can in that position. The tone network is capacitor-isolated and omitted from the DC netlist (the phase-inverter grid's DC path through it is modelled as a single leak resistor). The G-EE sheets print no transformer or choke part numbers, so none is claimed. Parts drawn only as annotations (bright cap, presence pot, negative-feedback resistor, AC-line caps, power transformer) are listed without designators."
+notes: "Both pages draw four input jacks, two per channel, each with its own 68 kΩ stopper into the channel's grid, and hang the channel's 1 MΩ leak from jack 1's tip, jack side of its stopper; jack 2's contact rests on jack 1's tip. The pots are lettered by value only; neither page prints a taper. The output-transformer centre tap takes the choke's output (+385 V) with the screens, on both pages. The interstage coupler C8 is the one part the schematic sheet leaves unlabelled — its value is read from the layout sheet of the same drawing, which prints a 0.02 µF · 600 V can in that position. The tone network is capacitor-isolated and omitted from the DC netlist (the phase-inverter grid's DC path through it is modelled as a single leak resistor). The G-EE sheets print no transformer or choke part numbers, so none is claimed. The bright cap, the two 0.05 µF capacitors, the standby switch and the fuse are not drawn on the schematic or the board here, so they are listed without designators."
 items:
   - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Channel-1 grid stopper (jack 1)" }
   - { ref: R3s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Channel-1 grid stopper (jack 2)" }
@@ -46,8 +46,8 @@ items:
   - { ref: C10, part: "Coupling capacitor",   value: "0.1 µF · 200 V", role: "Cathodyne cathode → V5 grid" }
   - { ref: R5s, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V4 grid stopper" }
   - { ref: R6s, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V5 grid stopper" }
-  - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V4 grid leak, from the −32 V bias line" }
-  - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V5 grid leak, from the −32 V bias line" }
+  - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V4 bias feed, from the −32 V line to the coupler side of R5s" }
+  - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V5 bias feed, from the −32 V line to the coupler side of R6s" }
   - { ref: RD1, part: "Power resistor",       value: "10 kΩ",         role: "Rail dropper B+2 → B+3" }
   - { ref: RD2, part: "Power resistor",       value: "10 kΩ",         role: "Rail dropper B+3 → B+4" }
   - { ref: L1,  part: "Filter choke",         value: "filter choke", role: "B+1 → B+2 (screens and output-transformer centre tap)" }
@@ -62,15 +62,16 @@ items:
   - { ref: V1,  part: "Preamp tube",          value: "12AY7",          role: "Both input stages (V1A/V1B)" }
   - { ref: V2,  part: "Preamp tube",          value: "12AY7",          role: "Gain stage + cathode follower (V2A/V2B)" }
   - { ref: V3,  part: "Preamp tube",          value: "12AX7",          role: "Phase-inverter driver + split-load cathodyne (V3A/V3B)" }
-  - { ref: V4,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (upper)" }
-  - { ref: V5,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (lower)" }
+  - { ref: V4,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (upper on the schematic, right-hand socket on the layout)" }
+  - { ref: V5,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (lower on the schematic, left-hand socket on the layout)" }
   - { ref: V6,  part: "Rectifier tube",       value: "5U4GA",          role: "Full-wave rectifier (V6A/V6B)" }
   - { ref: T1,  part: "Power transformer",    value: "HT · 6.3 V heaters · 5 V rectifier filament", role: "HT winding with a centre tap and a bias tap between one end and the centre tap (the layout letters that lead red-blue), 5 V rectifier-filament and 6.3 V heater windings; the bias rectifier is fed from the tap, not from a rectifier plate" }
   - { ref: T3,  part: "Output transformer",   value: "push-pull output transformer", role: "Push-pull output into 2 × 10 in speakers, with an external-speaker jack" }
   - { ref: "—", part: "Mica capacitor",       value: "100 pF",         role: "Bright cap across VR1 (annotation only on the schematic)" }
   - { ref: VRP, part: "Potentiometer (taper not marked on the drawing)", value: "5 kΩ",           role: "Presence: a rheostat from V3A's cathode, its far lug strapped to the wiper, into CP" }
   - { ref: CP,  part: "Film capacitor",       value: "0.1 µF · 200 V", role: "Presence capacitor, the pot's wiper to ground; mounts at the pot on the layout sheet" }
-  - { ref: "—", part: "Carbon comp resistor", value: "56 kΩ · ½ W",   role: "Negative feedback, speaker → V3A cathode (annotation only)" }
-  - { ref: "—", part: "Film capacitor",       value: "0.05 µF · 600 V (×2)", role: "AC-line filter caps (annotation only)" }
+  - { ref: RNF, part: "Carbon comp resistor", value: "56 kΩ · ½ W",   role: "Negative feedback, speaker jacks' tips → V3A cathode; mounts on the board" }
+  - { ref: "—", part: "Film capacitor",       value: "0.05 µF · 600 V", role: "AC-line filter cap, at the ground switch (annotation only)" }
+  - { ref: "—", part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Standby switch's rectifier side to ground; drawn on the layout page only (annotation only)" }
   - { ref: "—", part: "Toggle switch",        value: "SPST",           role: "Standby switch (annotation only)" }
   - { ref: "—", part: "Fuse",                 value: "3 A",            role: "Mains fuse (annotation only)" }

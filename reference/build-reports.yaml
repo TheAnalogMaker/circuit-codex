@@ -1,0 +1,16 @@
+# Reports from people who built or measured an amplifier. Each accepted report
+# adds one to "Built or measured by N people" on that amp's page.
+#
+# Reports arrive through the "I built or measured this" issue form. A maintainer
+# reads one and adds an entry here; nothing is added without a public issue.
+#
+#   amp     circuit id, in quotes: YAML reads a bare 5e3 as the number 5000
+#   date    day the report was accepted
+#   kind    built | measured | both
+#   issue   the public issue number, digits only
+#   by      the reporter's GitHub name; one person counts once per amp
+#   note    one plain sentence: what was checked, and what was found
+#
+# Example:
+#   - { amp: '5e3', date: 2027-01-15, kind: built, issue: 123, by: somebody, note: "All DC voltages within 5 %." }
+reports: []

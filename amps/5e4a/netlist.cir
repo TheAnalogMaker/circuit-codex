@@ -87,12 +87,13 @@ RKB JPI 0 56k
 * --- 6V6GT pair, fixed bias ----------------------------------------------------
 * The change that separates this revision from the plain 5E4 the family file
 * documents: 6V6GT where the wide-panel Supers ran 6L6G. Grids return to the
-* -32 V selenium supply through 220 kOhm leaks; screens tie straight to B+2 with
+* -32 V selenium supply through 220 kOhm leaks, which both pages join on the
+* coupler side of the 1.5 kOhm grid stoppers; screens tie straight to B+2 with
 * no screen resistors, exactly as on the sheet, and the plates reach B+2 through
 * the output-transformer primary (DCR omitted); cathodes are grounded.
-RGL1 NBIAS G51 220k
+RGL1 NBIAS NG51 220k
 XV4 BP2 BP2 G51 0 6V6GT
-RGL2 NBIAS G52 220k
+RGL2 NBIAS NG52 220k
 XV5 BP2 BP2 G52 0 6V6GT
 * Cathodyne -> output-grid drive: C9 carries the cathodyne's 56 kOhm PLATE to the
 * V4 grid and C10 its CATHODE to the V5 grid — the split-load pair of outputs the

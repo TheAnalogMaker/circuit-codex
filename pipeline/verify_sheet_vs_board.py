@@ -363,6 +363,7 @@ class Result:
         self.soft_ok = 0
         self.soft_bad: list = []        # [(label, line)]  (counted as MISPLACED)
         self.openwired: list = []       # [(groups, line)]  (scope, not a finding)
+        self.net_of: dict = {}          # sheet net -> board net
 
     def findings(self) -> list:
         """[(class, line)] — everything that counts as a finding."""
@@ -833,6 +834,7 @@ def compare(sh: Sheet, bd: Board, swap: frozenset = frozenset()) -> Result:
                      f"{len(res.soft_bad)} bad; heaters, pilot lamp: excluded (check_heaters.py)")
     for e in bd.errors:
         res.scope.append(f"layout: {e}")
+    res.net_of = M                  # sheet net -> board net, as solved
     return res
 
 

@@ -22,7 +22,8 @@ cathode stack, 1 MΩ grid leak returned to the junction) → 0.1 µF couplers �
 stoppers → output transformer → speaker. A **56 kΩ negative-feedback** resistor
 runs from the speaker back to the driver's cathode.
 
-Power: HT winding → **5Y3GT** → **+305 V** plates (16 µF) → 470 Ω → **+302 V**
+Power: HT winding → **5Y3GT** → **+305 V** (16 µF), which also feeds the
+output-transformer centre tap → 470 Ω → **+302 V**
 screens → 22 kΩ → **+250 V** preamp (16 µF). The bias supply takes a tap on
 the HT winding through a 6.8 kΩ series resistor into a selenium rectifier; a
 56 kΩ bleeder and one 25 µF can (printed 25 V) sit on the **−27 V** grid line.

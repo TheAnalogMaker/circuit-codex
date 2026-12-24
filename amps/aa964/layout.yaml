@@ -26,27 +26,18 @@ heaters:
     grounded_leg: winding-ct
     winding_ct: TR1.green-yellow
     source: >-
-      Fender "Princeton-Amp AA964" layout drawing (I-FD), read from the Internet
-      Archive's capture of the el34world PDF at its native 6502 x 4591 (777 ppi);
-      every socket circle was fitted to the drawn rim in pixels (coverage 1.00 at
-      all four bottles) and its pin bearings measured, rather than read by eye.
-      At the transformer the GREEN-YELLOW lead and the RED-YELLOW HT centre tap
-      meet at a solder point and go on to a ground arrow, and the two GREEN leads
-      run up to the pilot light, one to each of its terminals; from each terminal
-      an arrow says "TO ALL 6.3 VOLT HEATERS", so the chain is arrowed from both
-      lamp terminals rather than routed, and the socket order here is this
-      drawing's convention. At both noval bottles a short bow outside the socket
-      rim ties pins 4 and 5 together (3453 px of ink at the 7025, 3186 px at the
-      12AX7, nothing else leaving either pin) and pin 9 is a bare terminal — the
-      6.3 V parallel grouping, the bare centre tap being the leg the arrow stands
-      in for. The rim ink between pins 8 and 9, read as a stroke at 9x on the
-      2166 px copy, measures as the rim alone once the circle is fitted: the
-      ink's inner and outer edges on that arc (0.938 and 1.024 of the radius at
-      the 7025, 0.958 and 1.028 at the 12AX7) are what every other arc of the
-      same rim measures, and no ink lies outside the rim across it. At both
-      6V6GT sockets heater pins 2 and 7 are bare terminals, the two legs the
-      arrow stands in for; which is called feed and which return is this
-      drawing's own choice, since neither is grounded.
+      Fender "Princeton-Amp AA964" layout drawing (L-FD). At the transformer
+      the GREEN-YELLOW lead and the RED-YELLOW HT centre tap meet at one solder
+      point and go on to a ground arrow. The two GREEN leads run up to the pilot
+      light, one to each of its terminals. From each terminal an arrow says "TO
+      ALL 6.3 VOLT HEATERS", so the chain is arrowed from both lamp terminals
+      and not routed; the socket order here is this drawing's convention. At the
+      7025 and the 12AX7 a short bow outside the socket rim ties pins 4 and 5
+      together, and pin 9 is a bare terminal: the 6.3 V parallel grouping, with
+      the bare centre tap being the leg the arrow stands in for. At both 6V6GT
+      sockets heater pins 2 and 7 are bare terminals, the two legs the arrow
+      stands in for. Which is called feed and which return is this drawing's own
+      choice, since neither is grounded.
     sockets:
       V1: { feed: [4, 5], return: [9] }
       V2: { feed: [4, 5], return: [9] }
@@ -58,11 +49,10 @@ heaters:
     grounded_leg: none
     source: >-
       Same sheet: of the transformer's fan the two YELLOW leads land on the
-      GZ34's pins 2 and 8, one approaching each flank of the socket, with the RED
-      B+ lead leaving pin 8 beside the second yellow; nothing joins pins 2 and 8
-      (rim fitted at coverage 1.00, no ink component shared between any two
-      pins). The GZ34's cathode is strapped to the heater inside the envelope at
-      pin 8, so the winding floats at B+ and neither leg is grounded.
+      GZ34's pins 2 and 8, with the RED B+ lead leaving pin 8 beside the second
+      yellow; nothing joins pins 2 and 8. The GZ34's cathode is strapped to the
+      heater inside the envelope at pin 8, so the winding floats at B+ and
+      neither leg is grounded.
     sockets:
       V5: { feed: [2], return: [8] }
 
@@ -70,7 +60,7 @@ board:
   rows: 2
   cols: 66
   title: "AA964 · eyelet board layout"
-caption: "Redrawn from the published Fender AA964 Princeton-Amp layout drawing — principal board components, in the order the drawing shows them. The four 20 µF · 450 V filter sections and the third 18 kΩ dropper are chassis-mounted at the multi-section can and are drawn as off-board parts; the tone, volume, Speed and Intensity networks mount at their pots; the negative-bias supply sits on its own terminal strip (drawn on the schematic, not here); the 68 kΩ input stoppers and the 1 MΩ grid leak mount at the input jacks. The 6.3 V heater supply floats about its own grounded centre tap — the sheet ties the transformer's green-yellow lead to the HT centre tap and grounds both — with the two green leads landing one on each pilot-lamp terminal and the chain arrowed \"to all 6.3 volt heaters\" from both; it is drawn as two green conductors, one per leg, running PT → pilot lamp → the two 6V6GT output tubes → the 12AX7 → the 7025 in the standard socket order, which is this drawing's convention (the landings — 6V6GT pins 2 and 7, novals with pins 4 and 5 strapped and the centre tap at pin 9 — are the sheet's). The GZ34 rectifier is indirectly heated from the 5 V winding and off the 6.3 V chain. The output transformer is not drawn as its own symbol on this sheet (only the power transformer is), so its position here is a placement for legibility; its wiring follows the schematic. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender AA964 Princeton-Amp layout drawing — principal board components, in the order the drawing shows them. The four 20 µF · 450 V filter sections and the third 18 kΩ dropper are chassis-mounted at the multi-section can and are drawn as off-board parts; the tone, volume, Speed and Intensity networks mount at their pots; the negative-bias supply sits on its own terminal strip (drawn on the schematic, not here, along with its lead to the Intensity control); the 68 kΩ input stoppers and the 1 MΩ grid leak mount at the input jacks. The 6.3 V heater supply floats about its own grounded centre tap — the sheet ties the transformer's green-yellow lead to the HT centre tap and grounds both — with the two green leads landing one on each pilot-lamp terminal and the chain arrowed \"to all 6.3 volt heaters\" from both; it is drawn as two green conductors, one per leg, running PT → pilot lamp → the two 6V6GT output tubes → the 12AX7 → the 7025 in the standard socket order, which is this drawing's convention (the landings — 6V6GT pins 2 and 7, novals with pins 4 and 5 strapped and the centre tap at pin 9 — are the sheet's). The GZ34 rectifier is indirectly heated from the 5 V winding and off the 6.3 V chain. The output transformer's leads land where the layout draws them; its position on the page is a placement for legibility. The layout draws two speaker jacks, lettered SPKR. and EXT. SPKR.; they are drawn here as one, and the SPKR. jack's shorting contact is left out. The layout draws no ground at those jacks, so the grounded return follows the schematic. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Princeton-Amp AA964' layout drawing (L-FD)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_AA964_layout.pdf"
@@ -111,11 +101,11 @@ parts:
   - { ref: RK1B, a: [0, 48], b: [1, 48] }  # 1.5k cathode resistor (K1B→J1B)
   - { ref: R47,  a: [1, 48], b: [1, 49] }  # 47Ω feedback tail (J1B→0), shares J1B
   # --- second-stage coupler and the two plate loads off the shared +290 eyelet ---
-  - { ref: CC1,  a: [0, 52], b: [0, 53] }  # 0.022µF V1B plate → inverter grid (P1B→GPI)
-  - { ref: RL1B, a: [0, 54], b: [0, 53] }  # 100k V1B plate load (BB→P1B), shares P1B
+  - { ref: CC1,  a: [0, 52], b: [0, 53], nudge: [-10, 0] }  # 0.022µF V1B plate → inverter grid (P1B→GPI)
+  - { ref: RL1B, a: [0, 54], b: [0, 53], value_nudge: [0, 18] }  # 100k V1B plate load (BB→P1B), shares P1B
   - { ref: RL1A, a: [0, 54], b: [0, 55] }  # 100k V1A plate load (BB→P1A), shares the BB eyelet
   # --- treble / bass tone stack ---
-  - { ref: CT,  a: [0, 55], b: [0, 56] }   # 250pF treble cap off the V1A plate
+  - { ref: CT,  a: [0, 55], b: [0, 56], value_nudge: [0, 18] }   # 250pF treble cap off the V1A plate
   - { ref: RS,  a: [1, 55], b: [1, 56] }   # 100k slope resistor
   - { ref: CB1, a: [1, 56], b: [1, 57] }   # 0.1µF to the treble/bass junction
   - { ref: CB2, a: [0, 58], b: [0, 59] }   # 0.047µF to the bass pot's lower end
@@ -146,7 +136,7 @@ offboard:
   - { id: VRINT, ref: VRINT, kind: pot, edge: top, at: 35,   label: "Intensity" }
   - { id: VRSPD, ref: VRSPD, kind: pot, edge: top, at: 38,   label: "Speed" }
   - { id: RSPD,  ref: RSPD,  kind: part, edge: top, at: 41.5, label: "Speed series R" }
-  - { id: JVIB, kind: jack, edge: bottom, at: 36.9, label: "Vibrato pedal" }
+  - { id: JVIB, ref: JVIB, kind: jack, edge: bottom, at: 36.9, label: "Vibrato pedal" }
   - { id: SPK,  ref: JSPK, kind: jack, edge: bottom, at: 45, label: "Spkr" }
   - { id: VRV, ref: VRV, kind: pot, edge: top, at: 51,   label: "Volume" }
   - { id: VRT, ref: VRT, kind: pot, edge: top, at: 56.5, label: "Treble" }
@@ -195,10 +185,10 @@ runs:
   - { from: TR2.red, to: RD1.a, color: red, via: [[19.1, -0.72], [2.4, -0.72]] }   # primary centre tap
   - { from: TR2.brown, to: V3.pin3, via: [[19.2, 0.4], [15.894, 1.84]] }
   - { from: TR2.blue, to: V4.pin3, via: [[19.7, 0.7], [20.394, 1.84]] }
-  - { from: TR2.green, to: SPK.sleeve, via: [[21.2, -0.2], [22.9, -0.2], [22.9, 3.55], [44.2, 3.55]] }
-  - { from: TR2.black, to: SPK.tip, via: [[21.6, -0.62], [23.5, -0.62], [23.5, 3.78], [45.8, 3.78]] }
-  - { from: SPK.sleeve, to: [1.45, 43.8] }
-  - { from: RNFB.a, to: SPK.tip, via: [[45.9, 1.6]] }                     # 2.7k → speaker
+  - { from: TR2.green, to: SPK.tip, via: [[21.2, -0.2], [22.9, -0.2], [22.9, 3.55], [44.2, 3.55]] }     # secondary, hot end → tip
+  - { from: TR2.black, to: SPK.sleeve, via: [[21.6, -0.62], [23.5, -0.62], [23.5, 3.78], [45.8, 3.78]] }  # secondary, return → sleeve
+  - { from: SPK.sleeve, to: [1.45, 45.7] }                                # the schematic page grounds this end; the layout draws no ground at the jacks
+  - { from: RNFB.a, to: SPK.tip }                                         # 2.7k ← the GREEN side of the speaker jack
 
   # === output tubes: grids, cathodes ==========================================
   - { from: C1.b, to: V3.pin5, via: [[18.7, 0.75], [18.5, 1.666], [17.437, 1.666]] }
@@ -220,22 +210,22 @@ runs:
   - { from: RTO.b, to: CTO1.a, via: [[33.5, 1.28], [36.3, 1.28], [36.8, 0.4]] }  # plate → ladder
   - { from: CTOUT1.a, to: CTOUT2.a }                                      # output node (same column)
   - { from: CTOUT1.b, to: [1.45, 35] }
-  - { from: CTOUT2.b, to: VRINT.lug1, via: [[35, -0.35], [34.45, -0.62], [34.803, -0.722]] }
+  - { from: CTOUT2.b, to: VRINT.lug3, via: [[34.95, -0.3], [34.72, -0.55]] }   # tremolo signal → Intensity, clockwise end
   - { from: CTO3.b, to: V2.pin2, via: [[40.3, 0.6], [40.9, 2.95], [29.2, 2.95], [30.283, 2.16]] }
   - { from: RTO1.b, to: V2.pin3, via: [[38.6, 2.28], [29.6, 2.28], [29.6, 1.916], [30.283, 1.916]] }
   - { from: RTO1.b, to: CKTO.a, via: [[39.4, 1.62], [40.6, 1.62]] }
   - { from: RKTO.b, to: [1.45, 38] }
   - { from: RTO2.b, to: [1.45, 40.3] }
   - { from: CKTO.b, to: [1.45, 42] }
-  - { from: CTO1.b, to: VRSPD.lug1, via: [[38, -0.35], [39.05, -0.62]] }   # first node → Speed
-  - { from: VRSPD.lug2, to: VRSPD.lug1, via: [[38.03, -0.66], [37.2, -0.67], [37.665, -0.914]] }  # rheostat tie
-  - { from: VRSPD.lug3, to: RSPD.a, via: [[38.85, -0.62], [40.6, -0.62]] }
+  - { from: CTO1.b, to: VRSPD.lug3, via: [[37.95, -0.3], [37.72, -0.55]] }   # first node → Speed, clockwise end
+  - { from: VRSPD.lug2, to: VRSPD.lug1 }                                  # rheostat: wiper strapped to the counter-clockwise end
+  - { from: VRSPD.lug1, to: RSPD.a, via: [[38.85, -0.62], [40.6, -0.62]] }
   - { from: RSPD.b, to: [1.45, 43.2], via: [[42.4, -0.55], [43.2, 0]] }
   - { from: CTO2.b, to: JVIB.tip, via: [[39, -0.4], [36.6, -0.4], [36.6, 1.75]] }  # footswitch shorts the ladder
   - { from: JVIB.sleeve, to: [1.45, 37.6] }
   # the Intensity wiper IS the -34 V bias line; it runs the length of the chassis
   # in its own deep lane and rises to the grid-leak eyelet clear of both sockets.
-  - { from: VRINT.lug2, to: RGL1.b, via: [[35.4, -0.93], [35.6, 3.4], [18.87, 3.4], [18.8, 1.15]] }
+  - { from: VRINT.lug2, to: RGL1.b, via: [[35.05, -0.62], [35.45, -0.2], [35.6, 3.4], [18.87, 3.4], [18.8, 1.15]] }
 
   # === second stage (V1B): cathode pair, feedback tail, coupler ===============
   - { from: CK1B.a, to: RK1B.a, via: [[46.6, -0.35], [47.4, -0.35]] }     # K1B
@@ -248,15 +238,14 @@ runs:
   # === tone stack + volume ====================================================
   - { from: RL1A.b, to: RS.a }                                            # V1A plate onto the slope R
   - { from: RL1A.b, to: V1.pin1, via: [[54.6, 0.5], [54.6, 2.45], [58.6, 2.45], [59.25, 2.36]] }
-  - { from: CT.b, to: VRT.lug1, via: [[58.25, -0.62]] }
-  - { from: CB1.b, to: VRT.lug3, via: [[57.4, 0.7], [57.4, -0.55], [57.06, -0.62]] }
-  - { from: CB1.b, to: VRB.lug2, via: [[58.72, 0.95], [60.07, 0.67], [61.4, -0.45]] }  # 0.1 µF → Bass wiper
+  - { from: CT.b, to: VRT.lug3 }                                          # 250 pF → Treble, clockwise end
+  - { from: CB1.b, to: VRB.lug2, via: [[57.3, 0.7], [57.3, -0.35], [60.4, -0.4]] }  # 0.1 µF → Bass wiper
+  - { from: VRB.lug2, to: VRT.lug1, via: [[60.15, -0.66], [57.1, -0.66]] }  # Bass wiper → Treble, counter-clockwise end, pot to pot
   - { from: CB2.a, to: CB1.a, via: [[58.4, 0.5], [57.7, 1.25], [56.35, 1.25]] }
-  - { from: CB2.b, to: VRB.lug3, via: [[59.5, -0.2], [60.9, -0.2], [60.85, -0.62]] }  # 0.047 µF → Bass, lower end
-  - { from: VRB.lug1, to: VRB.lug2 }   # bass wiper strapped to its upper end (the factory leaves that lug bare)
+  - { from: CB2.b, to: VRB.lug1, via: [[59.5, -0.2], [60.9, -0.2], [60.85, -0.62]] }  # 0.047 µF → Bass, counter-clockwise end (lug 3, the clockwise end, is bare)
   - { from: RBL.b, to: [1.45, 58.6] }
-  - { from: VRT.lug2, to: VRV.lug1, via: [[56.5, -0.51], [51.15, -0.5]] }
-  - { from: VRV.lug3, to: [1.45, 50.6], via: [[50.55, -0.62], [51.6, 0.5]] }
+  - { from: VRT.lug2, to: VRV.lug3, via: [[56.5, -0.51], [50.72, -0.5]] }   # Treble wiper → Volume, clockwise end
+  - { from: VRV.lug1, to: [1.45, 51.4], via: [[51.4, 0.5]] }              # Volume, counter-clockwise end → ground
   - { from: VRV.lug2, to: V1.pin7, via: [[51, -0.35], [52.4, 0.9], [62.9, 0.9], [62.9, 1.916], [61.217, 1.916]] }
 
   # === first stage (V1A): input jack, cathode pair ============================
@@ -307,7 +296,7 @@ net_map:
   not_on_board:
     RBF: "100 kΩ · 5 % bias feed — the AA964 layout (L-FD, read at 6492 × 4767) draws it ('100K 5%') in the boxed bias sub-board at the upper left, off the main eyelet board"
     DBIAS: "bias rectifier diode — drawn in the layout's boxed bias sub-board at the upper left, in series after the 100 kΩ, off the main eyelet board"
-    CBIAS: "25 µF · 50 V bias filter — drawn ('25 + − 50') in the layout's boxed bias sub-board at the upper left, off the main eyelet board"
+    CBIAS: "25 µF · 50 V bias filter, + to ground — drawn ('25 + − 50') in the layout's boxed bias sub-board at the upper left, off the main eyelet board"
     RB: "27 kΩ bias bleeder — drawn ('27K') across the 25 µF in the layout's boxed bias sub-board at the upper left, off the main eyelet board"
     CDEATH: "0.047 µF · 600 V ground-switch capacitor — drawn ('.047-600 V') at the GROUND SWITCH on the layout's mains row along the bottom edge, one lead to a chassis ground arrow: off the board"
     FUSE: "1 A slo-blo mains fuse — drawn ('1A SLO.BLO. FUSE') in the layout's mains row along the bottom edge, between the ground switch and the AC switch: a chassis part, off the board"

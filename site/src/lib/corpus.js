@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import yaml from 'js-yaml';
 import { marked } from 'marked';
+import { factoryComparison } from './verification.js';
 
 const REPO_ROOT = path.resolve(process.cwd(), '..');
 const AMPS_DIR = path.join(REPO_ROOT, 'amps');
@@ -77,6 +78,10 @@ function readCorpus() {
       // geometry and the same viewBox, only the drafting style differs. The amp
       // page shows it by default and offers the house drawing beside it.
       const hasLayoutSheet = fs.existsSync(path.join(dir, 'layout-sheet.svg'));
+      // The drawn schematic sheet (pipeline/render_schematics.py), where this
+      // circuit has one: the same KiCad file, set out for reading and print.
+      const schSvg = readIfExists(path.join(dir, 'schematic.svg'));
+      const svb = schSvg ? /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(schSvg) : null;
       return {
         id: meta.id,
         meta,
@@ -87,6 +92,13 @@ function readCorpus() {
         layoutBoard: boardType(layout),
         hasNetlist: fs.existsSync(path.join(dir, 'netlist.cir')),
         hasSchematic: fs.existsSync(path.join(dir, 'schematic.kicad_sch')),
+        sheet: svb ? {
+          width: Number(svb[1]),
+          height: Number(svb[2]),
+          // node -> where the drawing puts its volts ("V1A plate, pin 6")
+          points: [...schSvg.matchAll(/data-net="([^"]+)" data-at="([^"]+)"/g)]
+            .reduce((o, [, net, at]) => ({ ...o, [net]: [...(o[net] ?? []), at] }), {}),
+        } : null,
         hasLayout: !!layoutSvg,
         hasLayoutSheet,
         layoutWidth: vb ? Number(vb[1]) : null,
@@ -125,7 +137,7 @@ export function corpusStats() {
   const families = loadHistory();
   return {
     circuits: amps.length,
-    verified: amps.filter((a) => a.meta.verification?.status === 'verified').length,
+    compared: amps.filter((a) => factoryComparison(a.id)).length,
     models: models.length,
     families: families.length,
     historyModels: families.reduce((n, f) => n + f.models.length, 0),
@@ -360,10 +372,7 @@ export function layoutAlt(amp, style = 'current') {
 
 // A per-amp meta description built from the circuit's own metadata (era, output,
 // tube lineup, topology) so every amp page reads distinctly — 5E1 vs 5F1, etc.
-// The closing artifact sentence is keyed to verification.status: only a circuit
-// whose operating point actually passed the chart gate advertises published-chart
-// operating points; a draft's operating point is simulated (its page badge says
-// so), and its description must say the same rather than borrow the claim.
+// The closing sentence names what every page carries, so it claims no checking.
 export function ampMetaDescription(m) {
   const tubes = (m.tubes || []).join(', ');
   const rect = m.topology?.rectifier?.type || m.topology?.rectifier?.kind || 'tube';
@@ -372,9 +381,7 @@ export function ampMetaDescription(m) {
     ? `${m.topology.phase_inverter} phase inverter` : null;
   const topo = [bias, pi].filter(Boolean).join(', ');
   const era = m.era ? `${m.era.start}–${m.era.end}` : '';
-  const artifacts = m.verification?.status === 'verified'
-    ? 'Redrawn KiCad schematic, ngspice-verified netlist, published-chart operating points, and structured metadata.'
-    : 'Redrawn KiCad schematic, ngspice netlist, simulated draft operating points, and structured metadata.';
+  const artifacts = 'Redrawn schematic, simulated operating point, parts list and cited sources.';
   return `${m.name_style} (${era}), ${m.wattage} W on ${tubes}` +
     (topo ? `, ${topo}` : '') + `, ${rect} rectifier. ` + artifacts;
 }
@@ -751,7 +758,6 @@ export function loadLoadlineStages() {
     return {
       ...s,
       display: displayId(s.amp),
-      verified: amp?.meta?.verification?.status === 'verified',
       wattage: amp?.meta?.wattage ?? null,
     };
   });
@@ -822,12 +828,11 @@ function assignAnchors(models) {
 // and attach a slug + era span. Sorted by the first model's start year (oldest lines
 // first) so the /history/ index and lineage lanes read chronologically.
 //
-// Documentation availability and verification are two different facts and are
-// carried as two different fields. `documented` says a circuit directory exists;
-// `verified` is read from that circuit's own meta.verification.status and from
-// nowhere else — never from the directory existing, never from a voltage chart
-// having rows. A family page that inferred one from the other put a verified check
-// mark on four Marshall circuits whose own pages say draft.
+// Documentation availability and factory comparison are two different facts and
+// are carried as two different fields. `documented` says a circuit directory
+// exists; `compared` is read from reference/source-reviews.yaml and from nowhere
+// else — never from the directory existing, never from a voltage chart having rows. A family page that inferred one from the other put a check
+// mark on four Marshall circuits whose own pages said draft.
 export function loadHistory() {
   return cached('history', readHistory);
 }
@@ -843,16 +848,15 @@ function readHistory() {
       const models = assignAnchors((fam.models || []).map((m) => {
         const ref = m.circuit_ref ?? null;
         const documented = !!(ref && byId.has(ref));
-        const verified = documented
-          && byId.get(ref).meta?.verification?.status === 'verified';
+        const compared = documented && Boolean(factoryComparison(ref));
         return {
           ...m,
           circuit_ref: ref,
           documented,
-          verified,
+          compared,
           // One word for the three states the page has to keep apart, so a template
           // never has to recombine two booleans and get it wrong.
-          tier: documented ? (verified ? 'verified' : 'draft') : 'history',
+          tier: documented ? (compared ? 'compared' : 'documented') : 'history',
           ampId: documented ? ref : null,
           shortDesig: shortDesignation(m.designation),
           sources: m.sources || [],
@@ -869,7 +873,7 @@ function readHistory() {
         notes: (fam.notes || '').trim(),
         models,
         documentedCount: models.filter((m) => m.documented).length,
-        verifiedCount: models.filter((m) => m.verified).length,
+        comparedCount: models.filter((m) => m.compared).length,
         eraStart: starts.length ? Math.min(...starts) : null,
         eraEnd: ends.length ? Math.max(...ends) : null,
       };
@@ -935,6 +939,11 @@ export function correctionUrl({ ampId, display, pageUrl }) {
     circuit: ampId,
     claim: `Page: ${pageUrl}\n\nWhat it currently says:\n`,
   });
+}
+
+// "I built or measured this" — the build-report form with the circuit filled in.
+export function buildReportUrl({ ampId, display }) {
+  return issueUrl('build-report.yml', { title: `Build report: ${display}`, circuit: ampId });
 }
 
 // Open issues already mentioning a designation. Offered ahead of the new-request
@@ -1577,9 +1586,8 @@ export function toneStackPresetIds() {
 
 // ------------------------------------------------------------- dates for feeds
 // A dated entry needs a date the repository can actually prove. The sources, in
-// order: a verified circuit carries verification.date, every draft circuit and
-// study carries an explicit `added` date in its own file (validate.py requires it
-// of drafts), and — as a local-only backstop — a full git checkout knows when a
+// order: a chart-gated circuit carries verification.date, every other circuit and
+// study carries an explicit `added` date in its own file (validate.py requires it), and — as a local-only backstop — a full git checkout knows when a
 // file first appeared. The explicit dates are what production uses: Workers Builds
 // clones shallow, so the git fallback correctly reports nothing there. Where every
 // source is absent, the entry ships without a date rather than with today's.
@@ -1625,22 +1633,21 @@ function asDate(v) {
 
 // ------------------------------------------------------------------- feed items
 // One entry per documented circuit and per reference study, newest first, undated
-// entries last. A circuit is dated by the day its operating point was verified
-// against the published chart, otherwise by its explicit `added` date; a study by
+// entries last. A circuit is dated by the day its operating point first passed
+// the published chart, otherwise by its explicit `added` date; a study by
 // its frontmatter `added`. The git-creation fallback only matters in a full local
 // checkout — production builds are shallow clones, where it yields nothing.
 export function feedEntries() {
   const circuits = loadCorpus().map((amp) => {
     const m = amp.meta;
-    const verified = m.verification?.status === 'verified';
     const date = asDate(m.verification?.date) || asDate(m.added)
       || gitCreationDate(`amps/${amp.id}/meta.yaml`);
     return {
       kind: 'circuit',
       title: `${displayId(amp.id)} — ${m.name_style}`,
       link: `/amps/${amp.id}/`,
-      description: `${verified ? 'Verified circuit' : 'Draft circuit'}: ${ampMetaDescription(m)}`,
-      categories: ['Circuit', verified ? 'Verified' : 'Draft'],
+      description: ampMetaDescription(m),
+      categories: ['Circuit'],
       date,
     };
   });
@@ -1714,8 +1721,7 @@ export function datasetJsonLd(site) {
     alternateName: 'Circuit Codex corpus',
     description:
       `Structured, machine-readable records for ${stats.circuits} vintage guitar tube-amplifier ` +
-      `circuits (${stats.verified} with DC operating points verified against their published ` +
-      `voltage charts): independently redrawn KiCad schematics, ngspice netlists, parts lists, ` +
+      `circuits (${stats.compared} compared line by line with their factory drawings): independently redrawn KiCad schematics, ngspice netlists, parts lists, ` +
       `board layouts, and circuit metadata (era, tube complement, rectifier, bias, phase inverter, ` +
       `tone stack). Includes ${stats.models} clean-room tube SPICE models dedicated to the public ` +
       `domain and a history tier placing ${stats.historyModels} models across ${stats.families} ` +
@@ -1735,8 +1741,8 @@ export function datasetJsonLd(site) {
     ],
     ...(coverage ? { temporalCoverage: coverage } : {}),
     ...(modified ? { dateModified: modified } : {}),
-    // "or cited published measurements": not every verified circuit has a factory
-    // chart — the 5E3 verifies against Robinette's published measurements — and the
+    // "or cited published measurements": not every circuit has a factory
+    // chart — the 5E3 is compared with Robinette's published measurements — and the
     // technique statement must cover what the gate actually compares against.
     measurementTechnique:
       'ngspice DC operating-point simulation of each redrawn netlist, compared node by node ' +

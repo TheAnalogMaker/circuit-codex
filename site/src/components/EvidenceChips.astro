@@ -1,0 +1,17 @@
+---
+// The facts under a circuit's name. A muted chip states what is missing.
+const { evidence } = Astro.props;
+const shown = evidence.facts.filter((f) => f.id !== 'built' || f.count > 0);
+---
+<ul class="evidence" aria-label="What has been checked">
+  {shown.map((f) => <li><a class:list={['chip', { ok: f.ok }]} href={f.href} title={f.note}>{f.ok && <span aria-hidden="true">✓ </span>}{f.label}</a></li>)}
+  <li>{evidence.corrections > 0
+    ? <a class="chip" href="#corrections">{evidence.corrections} correction{evidence.corrections === 1 ? '' : 's'}</a>
+    : <a class="chip" href="/corrections/">No corrections logged</a>}</li>
+</ul>
+<style>
+  .evidence{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;flex-basis:100%}
+  .evidence .chip{display:inline-block;font-size:11.5px;padding:3px 10px;white-space:normal}
+  .evidence .chip:hover{border-color:var(--amber-dim);text-decoration:none}
+  @media(pointer:coarse){.evidence .chip{padding:9px 13px}}
+</style>

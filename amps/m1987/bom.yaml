@@ -46,8 +46,8 @@ items:
   # --- phase inverter (V3, long-tailed pair) ---
   - { ref: RGA, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "PI grid leak (V3A), returned to the tail junction" }
   - { ref: RGB, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "PI grid leak (V3B), returned to the tail junction" }
-  - { ref: RLA, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "PI plate load (V3A)" }
-  - { ref: RLB, part: "Carbon comp resistor", value: "82 kΩ · ½ W", role: "PI plate load (V3B)" }
+  - { ref: RLA, part: "Carbon comp resistor", value: "82 kΩ · ½ W", role: "PI plate load (V3A)" }
+  - { ref: RLB, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "PI plate load (V3B)" }
   - { ref: RTAIL, part: "Carbon comp resistor", value: "470 Ω · ½ W", role: "PI tail (shared cathode → junction)" }
   - { ref: RT2, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "PI tail (junction → presence/feedback node)" }
   - { ref: C12, part: "Mica capacitor", value: "47 pF", role: "PI plate-to-plate / phase compensation" }

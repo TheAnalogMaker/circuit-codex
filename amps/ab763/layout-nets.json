@@ -7,13 +7,13 @@
  "heaters_established": true,
  "heater_pairs": 0,
  "coverage": {
-  "nets": 71,
+  "nets": 72,
   "proved_dc": 38,
   "proved_heater": 2,
-  "not_proved": 31,
-  "runs": 162,
-  "runs_with_net": 162,
-  "runs_proved": 124
+  "not_proved": 32,
+  "runs": 179,
+  "runs_with_net": 179,
+  "runs_proved": 135
  },
  "nets": {
   "0": {
@@ -480,6 +480,14 @@
    "heater": false,
    "omits_heater_wiring": false
   },
+  "~JRI.tip": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
   "~JVP.tip": {
    "node": null,
    "drawn_nets_for_node": null,
@@ -560,7 +568,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "~VRSPD.lug2": {
+  "~VRSPD.lug1": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,

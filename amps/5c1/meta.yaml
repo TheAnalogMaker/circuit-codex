@@ -16,7 +16,7 @@ lineage:
   derived_from: []   # the Champion 600 (5B1) is the documented ancestor (history/families/champ.yaml) but has no landed circuit page
   influenced: ["5e1"]   # 5D1 is an undocumented-as-its-own-circuit component revision between this and the 5E1 redesign (12AX7 preamp swap) — see history/families/champ.yaml
 conventions:
-  designators: sequential   # parts numbered straight through (R1…R13), as the source sheet does
+  designators: sequential   # numbering is this site's own; the source sheet prints no designators
 sources:
   - desc: "Fender, \"Champ-Amp\" Model 5C1 schematic and layout sheets (drawing code F-DH). Supplies every component value and the voltage chart printed on the layout sheet, under Fender's notice \"voltages read to ground with electronic volt meter, values shown +or-20%\". The +280 V lettered at the 6V6 screen is the node the screen shares with the 6SJ7 stage: the screen is fed from the far side of the 25 kΩ dropper, not from its own plate's node. The drawing prints no power or output transformer part numbers. Not reproduced here; archived at EL34World."
     url: "https://el34world.com/charts/Schematics/files/Fender/Fender_champ_5c1_schem.pdf"

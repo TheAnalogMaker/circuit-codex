@@ -86,15 +86,16 @@ phase, each feeding two tubes — with a 1.5 kΩ stopper on every grid and a 470
 ## Power
 
 340-0-340 V (power transformer 125P34A) → a **silicon full-wave rectifier**,
-three series diodes to a leg → the standby switch → a reservoir of two 70 µF ·
-350 V cans in series, balanced by a pair of 220 kΩ · 1 W resistors → **+460 V**
+three series diodes to a leg → a reservoir of two 70 µF · 350 V cans in series,
+balanced by a pair of 220 kΩ · 1 W resistors → the standby switch → **+460 V**
 at the output-transformer centre tap and the 6L6GC plates → the 125C1A choke →
 **+458 V** at the screens, the reverb-transformer feed and the tremolo → a
 1 kΩ · 1 W dropper → **+450 V** at the phase-inverter plates → a 4.7 kΩ · 1 W
 dropper → **+410 V** feeding all six preamp plate loads, on 20 µF · 525 V cans.
 The grid line comes from the transformer's bias tap through a 470 Ω · 1 W
 resistor, a rectifier and a 25 µF · 50 V can, to a 10 kΩ balance control over a
-27 kΩ leg whose wiper sets the **−52 V**.
+27 kΩ leg whose wiper sets the **−52 V**. The can's value is the schematic's: on
+the layout sheet its capacitance is blotted, and the figure there is not 25.
 
 ## The AB763 designation, twice
 
@@ -133,7 +134,7 @@ the shared-cathode node showing itself, because the chart prints +270 V at the
 other end of the same 820 Ω and two stages on one resistor cannot in fact sit
 30 V apart.
 
-This circuit is published as **verified**: every node the chart prints for a
+Every node the chart prints for a
 modelled stage is compared, none is set aside as disputed, and the worst gap is
 the one described just above.
 
@@ -141,7 +142,9 @@ The **tremolo tube** is left out of the DC solution, both halves. The oscillator
 is a running phase-shift circuit whose printed +2.0 V cathode is a
 grid-leak-detected average rather than a quiescent point, and the lamp driver's
 printed +380 V plate and +5.6 V cathode are what a meter reads while the neon
-lamp fires and extinguishes. Neither is a static operating point, so both are
+lamp fires and extinguishes. The two sheets disagree at that cathode: the
+schematic prints +5.6 V, and the layout sheet's figure reads as +120 V. Neither
+half has a static operating point, so both are
 reported here rather than fitted to the chart. Unlike the Deluxe Reverb's
 tremolo, this one hangs off the +458 V node rather than the preamp rail, so
 leaving it out shifts nothing else on the chart.

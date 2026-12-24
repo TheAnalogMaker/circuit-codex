@@ -31,7 +31,7 @@ to ground through **15 kΩ**. The treble wiper hands the recovered signal to a
 **1 MΩ** Volume control.
 
 **V1B** — 12AX7, **100 kΩ** plate load. Its cathode resistor is **1.5 kΩ**
-with a **25 µF** bypass, but it does not land on ground: it sits on a
+with a **2 µF** bypass, but it does not land on ground: it sits on a
 **47 Ω** leg, and the **2.7 kΩ** negative-feedback resistor from the speaker
 jack lands on that same junction. The tremolo's Intensity control lands on
 the cathode itself (see Tremolo below).

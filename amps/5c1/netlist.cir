@@ -18,9 +18,10 @@
 *    grid-current path (models/METHODOLOGY.md, "No grid-current model
 *    (v0)"), so with only a capacitor and a to-ground resistor at the grid
 *    this DC deck necessarily settles the grid at 0 V rather than the real
-*    tube's small negative contact bias. The 6SJ7 plate/screen nodes are
-*    therefore reported, not chart-gated (voltages.yaml) — a documented
-*    model limitation, not a claim about the circuit.
+*    tube's small negative contact bias. The 6SJ7 grid and screen nodes are
+*    therefore reported, not chart-gated — a documented model limitation,
+*    not a claim about the circuit. The 6SJ7 plate is gated at the chart's
+*    own +/-20% (voltages.yaml).
 *  - DC-open caps (coupling / cathode-bypass) are MODELLED where both leads
 *    land on a named DC node, per project convention. C3 (V1 plate -> the
 *    volume pot's top lug) does NOT qualify: its far lead lands on the pot

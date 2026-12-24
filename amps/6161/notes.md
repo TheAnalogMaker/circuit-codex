@@ -120,8 +120,8 @@ parts list as annotation and asserted nowhere.
 This drawing prints **no voltages at all** — not a tabulated valve-voltage chart
 of the kind Fender printed, and not even the handful of annotated working
 voltages the Vox sheets and Valco's own later Supro S66xx sheets carry. There is
-therefore no factory reference to verify against, and that alone is enough to
-publish the circuit as a **draft**.
+therefore no factory reference to compare with,
+so the voltages on this page are simulated only.
 
 What exists instead is a published measurement set taken on a surviving 1965
 Supro **1624T** — the Supro-badged sibling of this chassis, whose own published

@@ -135,7 +135,10 @@ shorted out. shorted_parts reads the board AS DRAWN, a fresh LayoutGraph
 before any net_map union, because a series_bridge or a pair of co-anchored
 leads joins two ends on purpose. It found none on 6ce2a23 (1,730 parts), so
 it keeps no worklist, and SHORTED_PART_BLOCKING is set: a shorted part is a
-DIFF that fails the run on every board (BLOCKING_PREFIXES).
+DIFF that fails the run on every board (BLOCKING_PREFIXES). A transformer with
+two leads on one net other than ground is read the same way: that shorts a
+winding, and the DC comparison cannot see it, because a netlist that leaves out
+winding resistance puts both leads on one node.
 
 ------------------------------------------------------------------------------
 VERDICT + GATE
@@ -1763,9 +1766,9 @@ def shorted_parts(R: Renderer) -> list:
     """Every two-lead part the board draws with both leads on one net, read on
     the drawn board: parts[] rows whose BOM type is a resistor, capacitor, diode
     or choke; off-board `kind: part` stubs (a pilot-lamp glyph aside, which
-    check_heaters owns); and an off-board `kind: choke` with exactly two leads.
-    Pots, tubes, jacks, switches and transformers have no single pair of ends
-    and are not read."""
+    check_heaters owns); an off-board `kind: choke` with exactly two leads; and
+    a transformer with two leads on one net other than ground. Pots, tubes,
+    jacks and switches have no single pair of ends and are not read."""
     LG = LayoutGraph(R)
     uf = LG.uf
     members = uf.members()
@@ -1805,6 +1808,25 @@ def shorted_parts(R: Renderer) -> list:
             cause = "a run or a shared eyelet joins its two leads"
         net = sorted(m for m in members.get(root, []) if not m.startswith("@"))
         out.append({"ref": ref, "terms": [ta, tb], "cause": cause, "net": net})
+    # A transformer's leads. No two of them belong on one net: that shorts the
+    # winding between them, or ties two windings together. The one exception is
+    # ground, where a centre tap, a heater return and a speaker return all meet.
+    gnd = uf.find(GND) if GND in uf.parent else None
+    for it in R.offboard:
+        if it.get("kind") != "xfmr" or not it.get("id"):
+            continue
+        oid = it["id"]
+        by_root: dict = {}
+        for t in sorted(t for t in uf.parent
+                        if isinstance(t, str) and t.startswith(oid + ".")):
+            by_root.setdefault(uf.find(t), []).append(t)
+        for root, terms in by_root.items():
+            if len(terms) < 2 or root == gnd:
+                continue
+            net = sorted(m for m in members.get(root, []) if not m.startswith("@"))
+            out.append({"ref": it.get("ref") or oid, "terms": terms[:2],
+                        "cause": "two transformer leads land on one connection",
+                        "net": net})
     return out
 
 
@@ -2196,15 +2218,25 @@ def _load_layout(amp_id: str):
 
 
 def _reroute(layout: dict, frm, to, new_from=None, new_to=None):
-    """Deep-copy `layout` and rewrite the first run matching (frm -> to)."""
+    """Deep-copy `layout` and rewrite the first run matching (frm -> to). A run
+    that is not there raises: a planted fault that plants nothing is not a test."""
+    return _replant(layout, [(frm, to, new_from or frm, new_to or to)])
+
+
+def _replant(layout: dict, moves):
+    """Deep-copy `layout` and apply every (from, to, new_from, new_to), all
+    matched against the board as drawn before any of them is rewritten."""
     m = copy.deepcopy(layout)
-    for run in m.get("runs", []):
-        if run.get("from") == frm and run.get("to") == to:
-            if new_from is not None:
-                run["from"] = new_from
-            if new_to is not None:
-                run["to"] = new_to
-            break
+    hits = []
+    for frm, to, nf, nt in moves:
+        run = next((r for r in m.get("runs", [])
+                    if r.get("from") == frm and r.get("to") == to), None)
+        if run is None:
+            raise LookupError(f"selftest: the board draws no run {frm} -> {to}; "
+                              f"point this case at the lead as it is drawn now")
+        hits.append((run, nf, nt))
+    for run, nf, nt in hits:
+        run["from"], run["to"] = nf, nt
     return m
 
 
@@ -2238,17 +2270,13 @@ def selftest() -> int:
 
     # ---- original topological faults (kept) -------------------------------
     case("core", "run rerouted to a wrong pin (V1B plate -> cathode node)", "5f1",
-         _reroute(l5f1, "V1.pin1", "R7.a", new_to="R6.a"), b5f1)
+         _reroute(l5f1, "V1.pin6", "R7.a", new_to="R6.a"), b5f1)
     m = copy.deepcopy(l5f1)
     m["runs"] = [r for r in m["runs"]
                  if not (r.get("from") == "R9.a" and r.get("to") == "V2.pin5")]
     case("core", "a run deleted (6V6 grid leak R9 -> grid)", "5f1", m, b5f1)
-    m = copy.deepcopy(l5f1)
-    for run in m["runs"]:
-        if run.get("from") == "V1.pin8" and run.get("to") == "R4.a":
-            run["from"] = "V1.pin3"
-        elif run.get("from") == "V1.pin3" and run.get("to") == "R6.a":
-            run["from"] = "V1.pin8"
+    m = _replant(l5f1, [("V1.pin3", "R4.a", "V1.pin8", "R4.a"),
+                        ("V1.pin8", "R6.a", "V1.pin3", "R6.a")])
     case("core", "two endpoints swapped (V1A/V1B cathode feeds exchanged)", "5f1", m, b5f1)
 
     # ---- H1 valve-alias: an ECC83 socket now anchors, so a wrong-pin on it is
@@ -2262,12 +2290,8 @@ def selftest() -> int:
          _reroute(l6a, "C8.b", "V4.pin5", new_to="V5.pin5"), b6a)
 
     # ---- H6 crossed PI outputs (swap the two PI-plate coupler feeds) --------
-    m = copy.deepcopy(l6a)
-    for run in m["runs"]:
-        if run.get("from") == "V3.pin1" and run.get("to") == "C8.a":
-            run["to"] = "C9.a"
-        elif run.get("from") == "V3.pin6" and run.get("to") == "C9.a":
-            run["to"] = "C8.a"
+    m = _replant(l6a, [("RLA.b", "C8.a", "RLA.b", "C9.a"),
+                       ("RLB.b", "C9.a", "RLB.b", "C8.a")])
     case("H6", "crossed PI outputs (C8/C9 plate feeds swapped)", "5f6a", m, b6a)
 
     # ---- H9 a bottle whose netlist models only ONE of its two triode halves
@@ -2282,12 +2306,9 @@ def selftest() -> int:
     #      section of a dual triode must land entirely on ONE half. Before H9 an
     #      inverter wired plate-on-one-half / grid+cathode-on-the-other passed. --
     l64, b64 = _load_layout("aa1164")
-    m = copy.deepcopy(l64)
-    for run in m["runs"]:
-        if run.get("from") == "V4.pin8" and run.get("to") in ("RKPI.a", "C2.a"):
-            run["from"] = "V4.pin3"
-        elif run.get("from") == "V4.pin7" and run.get("to") == "RGPI.b":
-            run["from"] = "V4.pin2"
+    m = _replant(l64, [("V4.pin8", "RKPI.a", "V4.pin3", "RKPI.a"),
+                       ("V4.pin8", "C2.a", "V4.pin3", "C2.a"),
+                       ("V4.pin7", "RGPI.b", "V4.pin2", "RGPI.b")])
     case("HB", "half-bottle inverter split across both triode halves", "aa1164", m, b64)
 
     # ---- H7 a signal run relabelled style:twisted (would remove it from the
@@ -2386,8 +2407,8 @@ def selftest() -> int:
     fn_path = Path(_fh.name)
     try:
         r_fn_ok = _check_layout("5f1", l5f1, b5f1, netlist_path=fn_path)
-        # break V1B plate (pin 1): reroute its plate-load feed onto the cathode
-        r_fn_break = _check_layout("5f1", _reroute(l5f1, "V1.pin1", "R7.a",
+        # break V1B plate (pin 6): reroute its plate-load feed onto the cathode
+        r_fn_break = _check_layout("5f1", _reroute(l5f1, "V1.pin6", "R7.a",
                                                    new_to="R6.a"),
                                    b5f1, netlist_path=fn_path)
     finally:
@@ -2445,13 +2466,9 @@ def selftest() -> int:
     print(f"  [ENUM] mis-lugged Middle-pot ground -> report shows VR5 on 'BP1': "
           f"{'OK' if pot_surfaced else 'FAIL'}"
           + ("" if r_poterr.ok else "  (+ raised a DIFF)"))
-    # (2) drop the bias series resistor RB1's input lead from the PT bias tap onto
+    # (2) move the bias series resistor RB1's input lead from the rectifier onto
     #     the B+1 rail (C11.a). RB1 is unmodelled -> no DIFF -> must show as RB1 on 'BP1'.
-    l_biaserr = copy.deepcopy(l6a)
-    for run in l_biaserr["runs"]:
-        if run.get("from") == "PT.red-blue" and run.get("to") == "RB1.a":
-            run["from"] = "C11.a"
-            break
+    l_biaserr = _reroute(l6a, "C15b.a", "RB1.a", new_from="C11.a")
     r_biaserr = _check_layout("5f6a", l_biaserr, b6a)
     bias_surfaced = any("RB1" in s and "BP1" in s for s in r_biaserr.scope)
     print(f"  [ENUM] bias resistor RB1 dropped on the B+1 rail -> report shows "
@@ -2724,6 +2741,19 @@ def selftest() -> int:
     else:
         sp_results.append(False)
         print("  [SHORT] no off-board resistor stub on the baseline boards: FAIL")
+    # A transformer: the speaker return moved onto the hot secondary lead's jack
+    # contact shorts the winding; the grounded leads of the power transformer on
+    # the same board (heater return, HT centre tap) must stay quiet.
+    slay, sbom = _load_layout("6g3")
+    r0 = _check_layout("6g3", slay, sbom)
+    m = copy.deepcopy(slay)
+    m["runs"].append({"from": "T2.red", "to": "T2.green"})
+    r = _check_layout("6g3", m, sbom)
+    hit = any(s["ref"] == "T2" for s in r.shorted_parts) and not r.ok
+    sp_results += [hit, not r0.shorted_parts]
+    print(f"  [SHORT] 6g3: two output-transformer leads joined -> "
+          f"{'CAUGHT' if hit else 'MISSED'}; its grounded leads are not read as "
+          f"shorted: {'OK' if not r0.shorted_parts else 'FAIL'}")
     bridged = None
     for amp in _layout_amp_ids():
         lay, bm = _load_layout(amp)

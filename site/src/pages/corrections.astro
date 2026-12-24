@@ -9,13 +9,14 @@ const corrections = loadCorrections();
     <header>
       <h1>Corrections to the archive</h1>
       <p>Changes to facts, drawings and their stated coverage, so a reference you saved
-        can be checked against what has changed. These entries record corrections;
-        original verification dates remain on each circuit page.</p>
+        can be checked against what has changed. If a circuit changes after it was
+        compared with its factory drawing, its page says so.</p>
       <p><a href="/corrections.xml">Subscribe to corrections (RSS)</a> · <a href="/feed.xml">New circuits and studies (RSS)</a></p>
     </header>
     <p class="scope">This log begins with the source corrections listed below. The
       <a href="https://github.com/TheAnalogMaker/circuit-codex/commits/main/">full repository history</a>
-      contains earlier changes.</p>
+      contains earlier changes. Older entries call a circuit <em>verified</em> or a <em>draft</em>, a grade
+      this site has since replaced with <a href="/about/#checked">separate checks</a>.</p>
     {corrections.map((c) => <article id={c.id}>
       <time datetime={c.date}>{c.date}</time>
       <h2>{c.title}</h2>
