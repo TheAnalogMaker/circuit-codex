@@ -14,7 +14,7 @@ topology:
   tone_stack: single-knob
 lineage:
   derived_from: []   # wide-panel 5B4 and V-front predecessors have no landed circuit yet
-  influenced: []     # wide-panel 5D4 and narrow-panel 5E4-A follow in history/families/super.yaml
+  influenced: ["5d4"]   # the next wide-panel Super
 conventions:
   designators: functional   # sheet prints no part designators; corpus assigns role codes (RL, RK, RD, CF, CC, CIN, RG, RGL, RPP, VR)
 sources:
