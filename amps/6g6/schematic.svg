@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4198.1 2810.6" role="img" aria-label="6G6 schematic, redrawn" font-family="'Avenir Next Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4198.1 2832.2" role="img" aria-label="6G6 schematic, redrawn" font-family="'Avenir Next Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif">
 <g transform="translate(35.3 30.5)">
-<rect x="-35.3" y="-30.5" width="4198.1" height="2810.6" fill="#f3ead2"/><rect x="-19.3" y="-14.5" width="4166.1" height="2778.6" fill="none" stroke="#1c1812" stroke-width="2.8"/>
+<rect x="-35.3" y="-30.5" width="4198.1" height="2832.2" fill="#f3ead2"/><rect x="-19.3" y="-14.5" width="4166.1" height="2800.2" fill="none" stroke="#1c1812" stroke-width="2.8"/>
 <text x="36.7" y="46.3" font-size="36.8" font-weight="700" letter-spacing="2.8" fill="#1c1812">6G6 · SCHEMATIC</text>
 <text x="4090.9" y="46.3" font-size="20.8" font-weight="600" text-anchor="end" fill="#6b5d47">Blonde Bassman-style · circuitcodex.com · CC BY-SA 4.0</text>
 <g data-group="wires">
@@ -810,9 +810,10 @@
 <text x="789.9" y="2607.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">worked out by the simulation, where the source gives no figure or a disputed one</text>
 <text x="36.7" y="2634.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Bias supply (−56 V): rectifier off HV tap, 8 µF · 150 V × 2 (+ to ground), 10 kΩ, 56 kΩ bleeder.</text>
 <text x="36.7" y="2656.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Normal ch. tone network: 100 kOhm slope; 250 pF into the hot lug of a 350 kOhm Treble pot with a 70 kOhm tap (no taper printed); 0.1 uF from slope foot to that tap, which the wiper of the 250 kOhm-A Bass rheostat joins; 0.02 uF from slope foot to the Bass foot and 6.8 kOhm to ground; Treble cold lug bled to ground through 0.005 uF.</text>
-<text x="36.7" y="2677.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Both B-FA pages literally flag V2A and V2B with boxed A (+375 V) rather than +250 V; drawn literally here (disputed in the voltage chart). All six 20 uF filter caps visually read '20-600 P.' on p. 1 (interpreted as 20 uF / 600 V); the pre-choke voltage beside TR2 on p. 1 and V3A's cathode digit on both pages are partly filled (read as +450 V and +1.8 V).</text>
-<text x="36.7" y="2699.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Model 6G6 (B-FA) — GZ34 rectifier, 4x7025, 2x5881, TR1-125P5A, TR2-125C1A, TR3-125A5A.</text>
-<text x="36.7" y="2720.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Omitted: the 5 V rectifier filament winding, the 6.3 V heater winding (centre tap grounded) and the external speaker. Jacks are drawn with nothing plugged in. The open lead below the ground switch is its second position. No board layout has been drawn yet.</text>
-<text x="36.7" y="2742.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Redrawn from circuit facts — not a reproduction of any factory drawing.</text>
+<text x="36.7" y="2677.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Both B-FA pages literally flag V2A and V2B with boxed A (+375 V) rather than +250 V; drawn literally here, and the blue figures follow from that. Fender's own printed voltages (160 V and 1.3 V at V2, 375 V and 250 V at the supply) fit only with V2 on the +250 V point, where the later 6G6-A and 6G6-B also put it; see the circuit page.</text>
+<text x="36.7" y="2699.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">All six 20 uF filter caps visually read '20-600 P.' on p. 1 (interpreted as 20 uF / 600 V); the pre-choke voltage beside TR2 on p. 1 and V3A's cathode digit on both pages are partly filled (read as +450 V and +1.8 V).</text>
+<text x="36.7" y="2720.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Model 6G6 (B-FA) — GZ34 rectifier, 4x7025, 2x5881, TR1-125P5A, TR2-125C1A, TR3-125A5A.</text>
+<text x="36.7" y="2742.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Omitted: the 5 V rectifier filament winding, the 6.3 V heater winding (centre tap grounded) and the external speaker. Jacks are drawn with nothing plugged in. The open lead below the ground switch is its second position. No board layout has been drawn yet.</text>
+<text x="36.7" y="2764.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Redrawn from circuit facts — not a reproduction of any factory drawing.</text>
 </g>
 </svg>

@@ -621,7 +621,12 @@ s.note(
 )
 s.note(
     "Both B-FA pages literally flag V2A and V2B with boxed A (+375 V) rather than +250 V; "
-    "drawn literally here (disputed in the voltage chart). All six 20 uF filter caps visually "
+    "drawn literally here, and the blue figures follow from that. Fender's own printed voltages "
+    "(160 V and 1.3 V at V2, 375 V and 250 V at the supply) fit only with V2 on the +250 V point, "
+    "where the later 6G6-A and 6G6-B also put it; see the circuit page."
+)
+s.note(
+    "All six 20 uF filter caps visually "
     "read '20-600 P.' on p. 1 (interpreted as 20 uF / 600 V); the pre-choke voltage beside TR2 "
     "on p. 1 and V3A's cathode digit on both pages are partly filled (read as +450 V and +1.8 V)."
 )
