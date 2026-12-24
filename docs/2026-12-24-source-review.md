@@ -132,3 +132,16 @@ Fixed:
   220K on the schematic and probably 270K on the layout. We use 220K and state both.
 
 Open: both scans are small, so several digits rest on the other page agreeing.
+
+### 6G6-A (Fender drawing A-FB, schematic and layout)
+
+Fixed:
+
+- The halves of the Normal channel's tube were swapped. The input goes to pin 2.
+- The Normal channel's Bass pot had its wiper and one end lug on the wrong wires.
+- One of the two 20 µF reservoir capacitors was missing.
+- The input jacks and speaker jacks were not drawn, so neither were their shorting contacts.
+- -58 V was shown at an output grid. Fender prints it on the bias line.
+- The mains switch, fuse and ground switch were left out.
+
+Open: which end the Treble pot's 70K tap is measured from is not printed.
