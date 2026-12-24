@@ -19,9 +19,8 @@ topology:
   phase_inverter: long-tailed-pair
   tone_stack: fmv
 lineage:
-  derived_from: []   # the blonde 6G8-A Twin is the direct ancestor (four bottles,
-                     # fixed bias, solid-state rectifier, long-tailed pair) — the
-                     # edge lands when that circuit does; see history/families/twin.yaml
+  derived_from: ["6g8a"]   # the blonde Twin: four bottles, fixed bias, solid-state
+                           # rectifier, long-tailed pair; see history/families/twin.yaml
   influenced: []     # amps/ab763 is this circuit's SIBLING, not its parent: the same
                      # 1963 blackface platform on a Deluxe chassis. The relationship is
                      # documented in notes.md and in the two family files, and is
