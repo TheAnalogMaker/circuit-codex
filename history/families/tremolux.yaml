@@ -36,19 +36,21 @@ models:
     years: { start: 1955, end: 1956 }
     wattage: 18
     output: "push-pull 2x6V6GT"
-    tubes: [12AY7, 6V6GT, 6V6GT, 5U4GA]
+    tubes: [12AY7, 12AX7, 12AX7, 6V6GT, 6V6GT, 5U4GA]
     key_change: >-
-      Still cathode-biased, but the rectifier steps up from the 5Y3GT to a 5U4GA —
-      a higher-current bottle and a stiffer supply. The 5G9 drawing that follows
-      carries a note reading "Late 5E9-A models are similar to this model", which
-      makes this revision the one that shades into its successor; it is a
-      resemblance the factory itself recorded, and not a merger of the two
-      designations.
-    circuit_ref: null
+      Still cathode-biased, with a floating-paraphase phase inverter and a
+      phase-shift tremolo driving a cathode follower into the phase inverter's
+      cathode. The rectifier is 5U4GA on the layout page of drawing D-EE, whose
+      note gives the 5Y3GT to the 5E9; the schematic page still prints 5Y3GT
+      (the Mojotone/Ampwares field guide also lists 5U4GA). The 5G9 drawing
+      that follows carries a note reading "Late 5E9-A models are similar to this model", which makes this revision the one
+      that shades into its successor; it is a resemblance the factory itself
+      recorded, and not a merger of the two designations.
+    circuit_ref: "5e9a"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Fender Narrow Panel Tweed Tremolux' — 5E9-A dated 55-56, cathode biased, 5U4GA rectifier"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-tremolux"
-      - desc: "Fender 'Tremolux' Model 5E9-A schematic archived at Schematic Heaven (designation-indexed anchor; the drawing is a separate published sheet from the 5G9's and is not reproduced or read here)"
+      - desc: "Fender 'Tremolux' Model 5E9-A drawing (D-EE), schematic (page 1) and layout (page 2) — every component value and printed layout voltage in this corpus's 5E9-A entry was read from this published sheet; page 1 prints 5Y3GT and page 2 prints 5U4GA with a 5E9 footnote. Not reproduced."
         url: "https://schematicheaven.net/fenderamps/tremolux_5e9a_schem.pdf"
   - designation: "5G9"
     name: "Tremolux 5G9 (narrow-panel tweed)"
@@ -117,8 +119,8 @@ notes: >-
   narrow-panel run to 1955-1960 and dates the three drawings 55, 55-56 and 57-60
   without firm boundaries, so those ranges are defensible spans rather than hard
   dates. The 18 W figure is the field guide's rating for the narrow-panel line and
-  is a factory-era number, not a measured output. Only the 5G9 is a documented
-  circuit here; the other rows are timeline entries. A 5E9-A entry, if one is
-  ever added, belongs to its own published drawing — the 5G9 sheet's note that
-  late 5E9-A models are similar is the factory's remark about a neighbouring
-  revision, not a licence to document one designation from the other's drawing.
+  is a factory-era number, not a measured output. The 5E9-A and 5G9 are
+  documented circuits here (both drafts); the other rows are timeline entries.
+  The 5G9 sheet's note that late 5E9-A models are similar is the factory's remark
+  about a neighbouring revision, not a licence to document one designation from
+  the other's drawing.

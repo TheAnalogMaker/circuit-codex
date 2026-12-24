@@ -370,6 +370,11 @@ export function layoutAlt(amp, style = 'current') {
     : `${name} ${board} layout — an original diagram redrawn from the published layout drawing, showing the principal parts in the order that drawing places them on the board${drawn}.`;
 }
 
+/** "1955–1960", or a single year when only one is documented. */
+export function eraText(era) {
+  return era.start === era.end ? `${era.start}` : `${era.start}–${era.end}`;
+}
+
 // A per-amp meta description built from the circuit's own metadata (era, output,
 // tube lineup, topology) so every amp page reads distinctly — 5E1 vs 5F1, etc.
 // The closing sentence names what every page carries, so it claims no checking.
@@ -380,7 +385,7 @@ export function ampMetaDescription(m) {
   const pi = m.topology?.phase_inverter && m.topology.phase_inverter !== 'none'
     ? `${m.topology.phase_inverter} phase inverter` : null;
   const topo = [bias, pi].filter(Boolean).join(', ');
-  const era = m.era ? `${m.era.start}–${m.era.end}` : '';
+  const era = m.era ? eraText(m.era) : '';
   const artifacts = 'Redrawn schematic, simulated operating point, parts list and cited sources.';
   return `${m.name_style} (${era}), ${m.wattage} W on ${tubes}` +
     (topo ? `, ${topo}` : '') + `, ${rect} rectifier. ` + artifacts;
@@ -442,13 +447,14 @@ export const TOPOLOGY_DIMENSIONS = [
     label: 'Tone stack',
     blurb: 'The passive control network that shapes the amp\'s response — from no tone control at all to the three-knob stack that defined lead tone.',
     read: (m) => m.topology?.tone_stack ?? null,
-    order: ['cathode-follower-fmv', 'fmv', 'cathode-follower-tb', 'tb', 'per-channel-tb', 'single-knob', 'top-cut', 'none'],
+    order: ['cathode-follower-fmv', 'fmv', 'cathode-follower-tb', 'tb', 'per-channel-tb', 'hiwatt-passive', 'single-knob', 'top-cut', 'none'],
     values: {
       'cathode-follower-fmv': { slug: 'tone-stack-cf-fmv', label: 'Cathode-follower FMV stack' },
       'cathode-follower-tb': { slug: 'tone-stack-cf-tb', label: 'Cathode-follower treble/bass' },
       'fmv': { slug: 'tone-stack-fmv', label: 'Treble/middle/bass (FMV) stack' },
       'tb': { slug: 'tone-stack-tb', label: 'Treble/bass stack' },
       'per-channel-tb': { slug: 'tone-stack-per-channel-tb', label: 'Per-channel treble/bass' },
+      'hiwatt-passive': { slug: 'tone-stack-hiwatt-passive', label: 'Plate-driven Hiwatt passive stack' },
       'top-cut': { slug: 'tone-stack-top-cut', label: 'Top-cut control' },
       'single-knob': { slug: 'tone-stack-single-knob', label: 'Single tone control' },
       'none': { slug: 'tone-stack-none', label: 'No tone stack' },
@@ -1012,7 +1018,10 @@ export function corpusByFamily() {
     if (!groups.has(key)) {
       groups.set(key, {
         key,
-        title: fam ? fam.title : style,
+        // a circuit no history family links: name the group, not the raw enum value
+        title: fam ? fam.title
+          : style === ERA_STYLE_PLACEHOLDER ? 'Other circuits'
+          : `Other ${style[0].toUpperCase()}${style.slice(1)} circuits`,
         href: fam ? `/history/${fam.slug}/` : null,
         inHistory: !!fam,
         amps: [],
@@ -1367,6 +1376,14 @@ const TONE_STACK_GATE_EXTRAS = [
     // return to the gain stage's grid. Wiring-only: the layout page's 47 pF
     // across the Treble control is not an element the solver models.
     id: '5e6a', kind: 'split', wiring: 'split',
+    refs: { trebleCap: 'C4', treblePot: 'VR3', trebleShuntCap: 'C7', bassCoupler: 'C3', bassShunt: 'RBL', bassSeries: 'RTS', bassPot: 'VR4', bassLegCap: 'CBS', outSeries: 'RTO' },
+  },
+  {
+    // The 5E8-A draws the same split network off its cathode follower as the
+    // 5E6-A (both drawing code A-EE), with 220 kOhm in the bass branch and a
+    // 10 MOhm return to V3A's grid. Wiring-only: the layout page's 47 pF
+    // across the Treble control is not an element the solver models.
+    id: '5e8a', kind: 'split', wiring: 'split',
     refs: { trebleCap: 'C4', treblePot: 'VR3', trebleShuntCap: 'C7', bassCoupler: 'C3', bassShunt: 'RBL', bassSeries: 'RTS', bassPot: 'VR4', bassLegCap: 'CBS', outSeries: 'RTO' },
   },
   {
