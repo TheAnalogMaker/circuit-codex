@@ -1,0 +1,48 @@
+* 5D2 (Tweed Princeton-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5D2
+* (J-ED) drawing's component values and layout-sheet voltage chart (see
+* meta.yaml sources); no factory drawing reproduced.
+*
+* DC conventions:
+*  - B+1 driven at 340 V, the first filter node printed on the J-ED layout
+*    sheet. Downstream nodes are DERIVED by simulation, never asserted.
+*  - Two resistor droppers, no choke:
+*      470 ohm B+1 -> B+2 (6V6GT plate via OT primary, DCR omitted)
+*      20k     B+2 -> B+3 (6V6GT screen AND both 12AX7 plates)
+*  - V1A is grid-leak (contact) biased: cathode grounded directly, 10 MΩ leak
+*    from grid to ground behind the 0.02 µF input coupling cap. The site's
+*    clean-room 12AX7 model carries no grid-current path (models/METHODOLOGY.md),
+*    so G1A settles at 0 V instead of the sheet's −0.5 V and P1A simulates lower
+*    than the printed 100 V. Both G1A and P1A are reported, not chart-gated.
+*  - V1B is cathode-biased through an unbypassed 1.5 kΩ resistor with no
+*    negative feedback. Its grid returns to ground through the 1 MΩ Volume pot
+*    at DC (the Tone pot and 1 MΩ series resistor are DC-isolated by C2 and C3).
+*  - DC-open caps (C6, C5) are modelled where both leads land on named DC nodes.
+.include models/12ax7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 340
+
+* power-rail droppers (470 ohm then 20k; three 8 uF 450 V filter caps)
+R10 BP1 BP2 470
+R11 BP2 BP3 20k
+
+* V1A input stage (grid-leak bias, cathode grounded directly)
+R4  BP3 P1A 220k
+XV1A P1A G1A 0 12AX7
+R3  G1A 0 10meg
+
+* V1B driver stage (grid returned to ground through 1M volume pot at DC)
+R6  BP3 P1B 100k
+XV1B P1B G1B K1B 12AX7
+RVOL G1B 0 1meg
+R7  K1B 0 1.5k
+
+* 6V6GT output stage (plate at B+2 via OT primary, screen at B+3)
+XV2 BP2 BP3 G2 K2 6V6GT
+R8  G2 0 250k
+R9  K2 0 470
+
+* DC-open caps (both leads on named DC nodes)
+C6  K2  0 25u
+C5  P1B G2 0.02u

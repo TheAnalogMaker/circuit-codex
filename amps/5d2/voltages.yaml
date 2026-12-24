@@ -1,0 +1,18 @@
+# Printed voltages read directly from the published 5D2 (J-ED) layout sheet
+# (page 2). The drawing's NOTICE prints Fender's standard convention:
+# "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%".
+# B+1 (340 V reservoir, first 8 µF 450 V filter cap) is the simulation
+# reference; every downstream node is derived by ngspice.
+source: "Fender Princeton 5D2 (J-ED) layout sheet, printed voltages: rails 340 V / 325 V / 250 V; V1B plate 150 V and cathode 1.3 V; V1A plate 100 V and grid −0.5 V; 6V6GT cathode printed as 1.5 V (disputed decimal-point error for 15 V)."
+nodes:
+  BP2: { chart: 325, tol_pct: 10, note: "6V6GT plate / OT primary supply node, after the 470 Ω dropper" }
+  BP3: { chart: 250, tol_pct: 10, note: "shared 6V6GT screen and preamp rail, after the 20 kΩ dropper" }
+  P1B: { chart: 150, tol_pct: 20, note: "V1B 12AX7 driver plate, 100 kΩ load" }
+  K1B: { chart: 1.3, tol_pct: 20, note: "V1B 12AX7 cathode across unbypassed 1.5 kΩ (no negative feedback)" }
+  K2:
+    chart: 1.5
+    tol_pct: 20
+    disputed: true
+    dispute_note: "The layout sheet visibly prints a decimal dot between 1 and 5 ('1.5 V.') beside the 25 µF · 25 V cathode bypass capacitor. That figure is physically impossible: 1.5 V across 470 Ω is only 3.2 mA, whereas the sheet's own 470 Ω B+ dropper (340 V to 325 V) implies 31.9 mA, which puts about 15 V across the 470 Ω cathode resistor (simulation lands at 14.5 V)."
+  P1A: { chart: null, note: "V1A 12AX7 plate (220 kΩ load) — the layout sheet prints 100 V here. Reported, not gated: V1A is grid-leak biased with a grounded cathode and 10 MΩ leak, and the site's 12AX7 model has no grid-current path, so G1A sits at 0 V instead of −0.5 V and pulls P1A down to about 65 V." }
+  G1A: { chart: null, note: "V1A 12AX7 grid — the layout sheet prints −0.5 V here (contact bias across the 10 MΩ grid leak). Reported, not gated: with no grid-current path in the site's 12AX7 model, nothing in this DC deck pulls the grid below 0 V." }
