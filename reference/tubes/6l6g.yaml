@@ -11,7 +11,7 @@ model:
   anchor: "shares the 5881/6L6GC family model (see reference/tubes/5881.yaml)"
   anchor_source: "RCA Receiving Tube Manual RC-19, 1959, average characteristics (6L6 family)"
   note: >-
-    No separate 6L6G SPICE model is carried; the 5C4, 5D4, 5E5-A, 5E6-A, 5E8-A and 5F4
+    No separate 6L6G SPICE model is carried; the 5C4, 5C5, 5D4, 5E5-A, 5E6-A, 5E8-A and 5F4
     netlists all instantiate the 5881 model for their output pairs (see
     amps/5f4/notes.md,
     amps/5e5a/notes.md, amps/5e6a/notes.md — the 5E5-A's bottle is lettered
@@ -51,7 +51,7 @@ heater:
   source: >-
     RCA 6L6 / 6L6-G data sheet, General Data — "Heater, for Unipotential\n    Cathode: Voltage 6.3 ac or dc volts, Current 0.9 amp". The two heater pins\n    are this file's own basing block (octal 2 and 7); the valve has no heater\n    centre tap.
   source_url: https://frank.pocnet.net/sheets/049/6/6L6.pdf
-used_in: ["5c4", "5d4", "5e5a", "5e6a", "5e8a", "5f4"]
+used_in: [5c4, 5c5, 5d4, 5e5a, 5e6a, 5e8a, 5f4]
 datasheets:
   - publisher: RCA
     designation: 6L6 / 6L6-G
