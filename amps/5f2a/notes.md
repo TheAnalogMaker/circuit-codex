@@ -4,7 +4,7 @@ The tweed Princeton is the 5F1 Champ grown up: the same one-12AX7, single-ended
 6V6 signal path, but with a tone control added and negative feedback wrapped
 around the driver stage. Five watts of the same sweet breakup, now with a tone
 knob. Produced 1957–1961; its
-direct ancestor is the 5F2 not yet documented in this archive, and it is
+direct ancestor is the [5F2](/amps/5f2/), and it is
 the tone-control-bearing sibling of the tweed Champ already in this archive.
 
 One naming caution: later amps that carry the Princeton name are different

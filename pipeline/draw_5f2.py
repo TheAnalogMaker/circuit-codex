@@ -22,22 +22,32 @@ s = Sch()
 
 Y = 102.0   # main signal row
 
-# ---- input: two jacks, 68k stoppers, 1M leak at jack 1's tip ------------
-s.glabel("INPUT-1", 22, Y - 6, 180)
-s.wire(22, Y - 6, 28, Y - 6)
+# ---- input: two switched jacks, 68k stoppers, 1M leak at jack 1's tip ----
+# Both A-EF pages draw both shunt contacts: jack 1's to ground, jack 2's to
+# jack 1's tip.
+JX = 6.0          # jack centres (mirrored: contacts face right)
+CX = JX + 5.08    # jack contact column
+j1 = s.jack_sw("J1", "input 1", JX, Y - 3.46, mirror=True, lx=-17.0, ly=-0.8)
+j2 = s.jack_sw("J2", "input 2", JX, Y + 8.54, mirror=True, lx=-17.0, ly=-0.8)
+s.wire(CX, j1["norm"][1], CX + 2.5, j1["norm"][1])
+s.wire(CX + 2.5, j1["norm"][1], CX + 2.5, j1["sleeve"][1])
+s.wire(CX, j1["sleeve"][1], CX + 2.5, j1["sleeve"][1])
+s.gnd(CX + 2.5, j1["sleeve"][1], 0)
+s.wire(CX, j2["norm"][1], 21, j2["norm"][1])
+s.wire(21, j2["norm"][1], 21, Y - 6)
+s.junction(21, Y - 6)
+s.wire(CX, j2["sleeve"][1], CX + 2.5, j2["sleeve"][1])
+s.gnd(CX + 2.5, j2["sleeve"][1], 0)
+
 la, ra = s.series_h("R", "R1", "68k", 32.5, Y - 6)
-s.wire(28, Y - 6, la, Y - 6)
+s.wire(CX, Y - 6, la, Y - 6)
 s.wire(ra, Y - 6, 44, Y - 6)
 
-s.glabel("INPUT-2", 22, Y + 6, 180)
-s.wire(22, Y + 6, 28, Y + 6)
 lb, rb = s.series_h("R", "R2", "68k", 32.5, Y + 6)
-s.wire(28, Y + 6, lb, Y + 6)
+s.wire(CX, Y + 6, lb, Y + 6)
 s.wire(rb, Y + 6, 44, Y + 6)
 
 s.wire(44, Y - 6, 44, Y + 6)
-s.junction(44, Y - 6)
-s.junction(44, Y + 6)
 s.junction(44, Y)
 
 # 1M grid leak R3 stands at jack 1's tip, jack side of R1 (both A-EF pages)
@@ -70,15 +80,15 @@ s.wire(c1r, PLATE_TEE, r6l, PLATE_TEE)
 s.wire(r6r, PLATE_TEE, 114, PLATE_TEE)
 s.wire(114, PLATE_TEE, 114, Y + 6.19)   # down into VR1 top lug (node X)
 
-# Lower branch: C2 (500p) -> VR2 top lug (lug 3)
+# Lower branch: C2 (500p) -> VR2 top end (symbol pin 1)
 TY = PLATE_TEE + 7.1                    # y = 98.0
 s.wire(72, PLATE_TEE, 72, TY)
 c2l, c2r = s.series_h("C", "C2", "500p", 82, TY)
 s.wire(72, TY, c2l, TY)
 s.wire(c2r, TY, 92, TY)
-s.wire(92, TY, 92, Y + 0.19)            # into VR2 lug 3
+s.wire(92, TY, 92, Y + 0.19)            # into VR2 pin 1
 
-# VR2 (250k Tone): lug 3 top (C2), wiper right (node X), lug 1 bottom (C3)
+# VR2 (250k Tone): pin 1 top (C2), wiper right (node X), pin 3 bottom (C3)
 s.sym("POT", "VR2", "250k tone", 92, Y + 4, lx=-14.6, ly=-0.6)
 s.wire(97.08, Y + 4, 114, Y + 4)        # wiper -> node X
 s.junction(114, Y + 4)
@@ -133,7 +143,7 @@ s.wire(196, v2["p"][1], 196, 87.46)
 s.wire(196, 87.46, 224.11, 87.46)
 
 # ---- output transformer (single-ended) ----------------------------------
-s.sym("OT_SE", "T1", "SE 5k:8", 233, 90)
+s.sym("OT_SE", "T1", "SE 5k:8 (assumed)", 233, 90)
 s.wire(224.11, 92.54, 221, 92.54)
 s.wire(221, 92.54, 221, 96.5)
 s.glabel("B+2", 221, 96.5, 270)
@@ -143,7 +153,7 @@ s.wire(241.89, 92.54, 246, 92.54)
 s.glabel("GND", 246, 92.54, 0)
 
 # ---- power supply: line cap, 5Y3GT, three 8u cans, choke, 22k -----------
-s.note('Power supply — 5Y3GT full-wave, choke-filtered (three 8 µF · 450 V cans). PT primary, heaters, fuse and switch omitted — see notes')
+s.note('Power supply — 5Y3GT full-wave, choke-filtered (three 8 µF · 450 V cans). Mains side, power transformer (HT centre tap grounded), 5 V and 6.3 V windings, heaters and pilot lamp not drawn — see notes')
 s.glabel("AC", 34, 154, 90)
 s.wire(34, 154, 34, 158)
 s.sym("C", "C9", ".05u", 34, 161.81)
@@ -189,6 +199,6 @@ s.wire(162, 167, 162, 174)
 s.glabel("B+3", 162, 167, 90)
 
 s.write(OUT, [
-    "Single-ended 6V6GT; choke-filtered supply, unbypassed V1A/V1B cathodes, 250 kΩ blend tone, 22 kΩ speaker NFB. Heaters and PT primary omitted — see notes",
+    "Single-ended 6V6GT; choke-filtered supply, unbypassed V1A/V1B cathodes, 250 kΩ blend tone, 22 kΩ speaker NFB. 6V6GT grid leak: schematic page 220K, layout page appears to read 270 K",
 ])
 print(f"wrote {OUT}")

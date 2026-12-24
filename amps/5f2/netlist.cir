@@ -8,10 +8,14 @@
 *  - Downstream nodes are DERIVED by simulation, never asserted.
 *  - Filter choke L1 modeled as its estimated DCR (RCHOKE = 350 ohm): the
 *    printed 320 -> 305 V drop over the ~43 mA the output stage + preamp draw
-*    implies ~350 ohm. DCR is not printed on the drawing.
+*    implies ~350 ohm. DCR is not printed on the drawing, so BP2 agrees with
+*    its printed 305 V by construction and is not a test of the model.
 *  - Output-transformer primary DCR omitted, so the 6V6GT plate sits at B+2
 *    (the same node as the screen on A-EF, both pages).
-*  - Input 68k grid stoppers omitted (carry no DC grid current).
+*  - Nothing plugged in: jack 1's shunt contact grounds its tip and jack 2's
+*    returns to jack 1's tip, so both 68k stoppers (R1, R2) run from V1A's grid
+*    to ground and the 1M leak (R3) on jack 1's tip is shorted, so R3 is not
+*    modeled. No grid current flows.
 *  - The tone/volume network is entirely capacitor-coupled from V1A's plate
 *    (C1 0.02 uF and C2 500 pF block DC; C3 0.005 uF blocks DC to ground), so
 *    V1B's grid returns to ground through the 1 M volume pot (VR1) at DC.
@@ -31,7 +35,8 @@ R11 BP2 BP3 22k
 * V1A input stage (unbypassed 1.5k cathode)
 R4  BP3 P1A 100k
 XV1A P1A G1A K1A 12AX7
-R3  G1A 0 1meg
+R1  G1A 0 68k
+R2  G1A 0 68k
 R5  K1A 0 1.5k
 
 * V1B driver stage (grid returned through 1M volume pot; unbypassed cathode)

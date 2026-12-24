@@ -21,8 +21,6 @@ element_pins:
   # -> track -> grounded bottom lug (3).
   RVOL: [VR1.2, VR1.3]
 
-series_bridge:
-  # The 1 MΩ input leak (R3) hangs from jack 1's tip, jack side of R1, as both
-  # A-EF pages draw it; R1 carries no DC grid current, so netlist R3 G1A 0 runs
-  # G1A through it.
-  R1: "68 kΩ jack-1 grid stopper — netlist node G1A runs through it to the 1 MΩ leak at jack 1's tip"
+# Input jacks J1 and J2 draw their shunt contacts (cx:JACK_SW), closed with
+# nothing plugged in. So R1 and R2 return V1A's grid to ground through the
+# contacts, as netlist.cir has them, and R3 is shorted at jack 1's tip.

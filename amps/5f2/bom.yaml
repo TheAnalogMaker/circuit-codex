@@ -3,8 +3,10 @@
 # own, following the schematic left-to-right then the power supply.
 # Resistor wattages, pot tapers, choke inductance/DCR, and transformer part
 # numbers or impedances are not printed on either A-EF page and are not invented.
-notes: "Two input jacks share a 1 MΩ leak at jack 1 through 68 kΩ stoppers. Both 12AX7 cathodes are unbypassed; 22 kΩ speaker feedback returns to V1B's cathode. Neither A-EF page prints resistor wattages, potentiometer tapers, transformer part numbers or choke values."
+notes: "Two switched input jacks: jack 1's shunt contact goes to ground and jack 2's to jack 1's tip. The 1 MΩ leak stands on jack 1's tip, so jack 1's contact shorts it whenever jack 1 is empty. Both 12AX7 cathodes are unbypassed; 22 kΩ speaker feedback returns to V1B's cathode. The two A-EF pages disagree on the 6V6GT grid leak (R9): the schematic prints 220K, the layout appears to print 270 K. Neither page prints resistor wattages, potentiometer tapers, transformer part numbers or impedances, choke values, or resistor and capacitor types; the types listed here are typical, not read from the drawing."
 items:
+  - { ref: J1, part: "Jack socket, switched", value: "1/4 in",        role: "Input 1 — its shunt contact grounds the tip with nothing plugged in" }
+  - { ref: J2, part: "Jack socket, switched", value: "1/4 in",        role: "Input 2 — its shunt contact returns to input 1's tip" }
   - { ref: R1,  part: "Carbon comp resistor", value: "68 kΩ",          role: "Input grid stopper, jack 1" }
   - { ref: R2,  part: "Carbon comp resistor", value: "68 kΩ",          role: "Input grid stopper, jack 2" }
   - { ref: R3,  part: "Carbon comp resistor", value: "1 MΩ",           role: "Input grid leak, jack 1 tip to ground" }
@@ -13,7 +15,7 @@ items:
   - { ref: R6,  part: "Carbon comp resistor", value: "100 kΩ",         role: "Series resistor between C1 and Volume top / Tone wiper" }
   - { ref: R7,  part: "Carbon comp resistor", value: "100 kΩ",         role: "V1B plate load" }
   - { ref: R8,  part: "Carbon comp resistor", value: "1.5 kΩ",         role: "V1B cathode bias (unbypassed)" }
-  - { ref: R9,  part: "Carbon comp resistor", value: "220 kΩ",         role: "6V6GT grid leak (printed 220K on page 1; layout lettering cramped)" }
+  - { ref: R9,  part: "Carbon comp resistor", value: "220 kΩ",         role: "6V6GT grid leak (schematic page prints 220K; layout page appears to print 270 K)" }
   - { ref: R10, part: "Power resistor",       value: "470 Ω",          role: "6V6GT cathode bias (wattage not printed; ~0.77 W at +19 V)" }
   - { ref: R11, part: "Power resistor",       value: "22 kΩ",          role: "Rail dropper B+2→B+3 (wattage not printed)" }
   - { ref: R12, part: "Carbon comp resistor", value: "22 kΩ",          role: "Negative feedback, speaker secondary hot→V1B cathode" }
@@ -28,11 +30,13 @@ items:
   - { ref: C7,  part: "Electrolytic capacitor", value: "8 µF · 450 V",     role: "Filter, B+2 (after choke)" }
   - { ref: C8,  part: "Electrolytic capacitor", value: "8 µF · 450 V",     role: "Filter, B+3 (after R11)" }
   - { ref: C9,  part: "Film capacitor",         value: "0.05 µF · 600 V",  role: "Mains line cap, transformer side of fuse → chassis" }
-  - { ref: L1,  part: "Filter choke",           value: "≈350 Ω DCR",       role: "B+1→B+2 filter (inductance, part number and DCR not printed; DCR estimated from +320→+305 V drop)" }
+  - { ref: L1,  part: "Filter choke",           value: "≈350 Ω DCR",       role: "B+1→B+2 filter (inductance, part number and DCR not printed; DCR estimated from +320→+305 V drop, so B+2 agrees by construction)" }
   - { ref: V1,  part: "Preamp tube",            value: "12AX7",            role: "Both gain stages (V1A pins 1–2–3, V1B pins 6–7–8)" }
   - { ref: V2,  part: "Power tube",             value: "6V6GT",            role: "Single-ended output" }
   - { ref: V3,  part: "Rectifier tube",         value: "5Y3GT",            role: "Full-wave rectifier (V3A/V3B)" }
-  - { ref: T1,  part: "Output transformer",     value: "≈5 kΩ : 8 Ω",      role: "Single-ended output (part number and impedance not printed on the drawing; typical SE 6V6 load)" }
+  - { ref: T1,  part: "Output transformer",     value: "≈5 kΩ : 8 Ω",      role: "Single-ended output (part number and impedance not printed on the drawing; assumed, a typical SE 6V6 load)" }
   - { ref: "—", part: "Power transformer",      value: "HT c.t. · 6.3 V · 5 V", role: "Part number and HT voltage not printed on the drawing" }
   - { ref: "—", part: "Fuse",                   value: "2 A",              role: "AC-line fuse" }
   - { ref: "—", part: "AC power switch",        value: "SPST",             role: "Mains switch (drawn on rear of Tone pot on layout page 2)" }
+  - { ref: "—", part: "Pilot lamp",             value: "6.3 V",            role: "Pilot light, on the 6.3 V heater feed (not on the redrawn schematic)" }
+  - { ref: "—", part: "Jack socket",            value: "1/4 in",           role: "Speaker jack across the output-transformer secondary (the SPKR flag on the redrawn schematic)" }
