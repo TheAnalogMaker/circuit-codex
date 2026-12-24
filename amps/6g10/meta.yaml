@@ -1,0 +1,30 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "6g10"
+name_style: "Brown Harvard-style"
+family: other
+era:
+  start: 1962
+  end: 1963
+wattage: 5
+tubes: [12AX7, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: none
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # Not derived from the push-pull 5F10 Harvard; the 6G10
+                     # reused leftover single-ended tweed Princeton chassis
+                     # and shares the Harvard name in cosmetics only.
+  influenced: []
+conventions:
+  designators: sequential   # numbering is this site's own; the D-FB sheet prints no designators
+sources:
+  - desc: "Fender, \"Harvard\" Model 6G10 schematic (drawing code D-FB). Supplies every component value, the printed voltage chart (values ±20%, read to ground with an electronic voltmeter) and the transformer part numbers (power transformer 125P1A, output transformer 125A2A). The sheet is undated. Its footer names Fender Musical Instruments as a division of a Columbia distribution company (a punch hole hides part of the name), which suggests a printing from after CBS bought Fender. It prints no resistor wattages other than 1 W on the 470 Ω cathode and 10 kΩ dropper resistors (\"all resistors ½ watt unless otherwise noted\") and no impedance ratio or winding resistance for the 125A2A output transformer. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_harvard_6g10.pdf"
+  - desc: "Wikipedia, \"Fender Harvard\". Supplies the 1962–1963 production window, the approximate 5 W output rating (following the single-ended 5F2-A chassis it reused) and the historical note that the 6G10 shares the Harvard name only in cosmetics."
+    url: "https://en.wikipedia.org/wiki/Fender_Harvard"
+verification:
+  status: draft   # leave draft until maintainer review
+added: 2026-12-24
+contributors: [TheAnalogMaker]
