@@ -1017,7 +1017,10 @@ export function corpusByFamily() {
     if (!groups.has(key)) {
       groups.set(key, {
         key,
-        title: fam ? fam.title : style,
+        // a circuit no history family links: name the group, not the raw enum value
+        title: fam ? fam.title
+          : style === ERA_STYLE_PLACEHOLDER ? 'Other circuits'
+          : `Other ${style[0].toUpperCase()}${style.slice(1)} circuits`,
         href: fam ? `/history/${fam.slug}/` : null,
         inHistory: !!fam,
         amps: [],
