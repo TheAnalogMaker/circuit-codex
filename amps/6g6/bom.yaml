@@ -2,7 +2,7 @@
 # modelled there. Tone, volume and presence networks are drawn on the
 # schematic and excluded from the DC netlist (control islands).
 # Values follow house units style (docs/lettering-conventions.md).
-notes: "Each channel has two switched input jacks (2 and 1), a 68 kΩ resistor from each tip to the grid and one 1 MΩ leak at jack 1; with nothing plugged in, jack 2's contact rests on jack 1's tip and jack 1's on ground. Every printed value is read from both pages of the published Model 6G6 drawing (B-FA, marked P/B). Both pages flag V2A/V2B (Bass second tube) with boxed A (+375 V) rather than the +250 V lane; see voltages.yaml and notes.md for the arithmetic proof that the printed voltages reflect V2 on the +250 V lane. The three 25 µF cathode bypass capacitors are separate parts, each marked 25 and 25, read here as 25 µF at 25 V. All six 20 µF filter capacitors visually read '20-600 P.' on page 1 (interpreted as 20 µF · 600 V) and sit in an off-board filter pan on page 2. Resistor and capacitor types (carbon comp, mica, film) and the jack size are this page's choice; the drawing does not print them."
+notes: "Each channel has two switched input jacks (2 and 1), a 68 kΩ resistor from each tip to the grid and one 1 MΩ leak at jack 1; with nothing plugged in, jack 2's contact rests on jack 1's tip and jack 1's on ground. Values are read from the published Model 6G6 drawing (B-FA, marked P/B); the filter capacitors, the three 1 W droppers and the transformer numbers are printed on page 1 only, the other parts on both pages. Both pages flag V2A/V2B (Bass second tube) with boxed A (+375 V) rather than the +250 V lane; see voltages.yaml and notes.md for the arithmetic, which shows the printed voltages fit V2 on the +250 V lane instead. The three 25 µF cathode bypass capacitors are separate parts, each marked 25 and 25, read here as 25 µF at 25 V. All six 20 µF filter capacitors visually read '20-600 P.' on page 1 (interpreted as 20 µF · 600 V); page 2 does not show them, only the coloured leads that go to them. Resistor and capacitor types (carbon comp, mica, film) and the jack size are this page's choice; the drawing does not print them."
 items:
   # --- Bass channel input + V1A/V1B (7025)
   - { ref: JB1, part: "Jack socket, switched", value: "1/4 in", role: "Bass ch. input 1; its contact grounds the tip with nothing plugged in" }
@@ -57,7 +57,7 @@ items:
   - { ref: VR5, part: "Audio-taper potentiometer", value: "1 MΩ-A", role: "Normal ch. Volume control; wiper feeds V3B grid" }
   - { ref: RL3B, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V3B plate load off node A (+375 V)" }
   - { ref: RK3B, part: "Carbon comp resistor", value: "2.7 kΩ · ½ W", role: "V3B cathode bias" }
-  - { ref: CK3B, part: "Film capacitor", value: "0.1 µF", role: "V3B cathode bypass (non-polarized film capacitor)" }
+  - { ref: CK3B, part: "Film capacitor", value: "0.1 µF", role: "V3B cathode bypass (no polarity marked)" }
   - { ref: C3B, part: "Film capacitor", value: "0.05 µF", role: "V3B plate coupling into RM1" }
   - { ref: RM1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Normal ch. mixing resistor, C3B to V4A grid" }
 
@@ -72,7 +72,7 @@ items:
   - { ref: RT2, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W", role: "Phase-inverter tail resistor, junction to presence/feedback node" }
   - { ref: RPF, part: "Carbon comp resistor", value: "4.7 kΩ · ½ W", role: "Presence/feedback foot resistor to ground; mounted at the Presence pot" }
   - { ref: RNFB, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Negative feedback resistor from speaker output to presence/feedback node" }
-  - { ref: VR7, part: "Linear potentiometer (rheostat)", value: "25 kΩ-L", role: "Presence control wired as a rheostat (wiper strapped to CCW lug on p. 2) in series with CPR to ground" }
+  - { ref: VR7, part: "Linear potentiometer (rheostat)", value: "25 kΩ-L", role: "Presence control wired as a rheostat (on p. 2 the wiper is strapped to the left lug as drawn, which carries CPR) in series with CPR to ground" }
   - { ref: CPR, part: "Film capacitor", value: "0.1 µF · 200 V", role: "Presence capacitor from strapped end of VR7 to ground; mounted at the pot" }
 
   # --- Output stage (5881 pair)

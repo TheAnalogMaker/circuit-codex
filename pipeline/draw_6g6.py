@@ -291,7 +291,7 @@ s.wire(187.08, VR5_CY, 195, VR5_CY)
 s.wire(195, VR5_CY, 195, NY0)
 s.wire(195, NY0, t3b["g"][0], NY0)
 
-# V3B cathode: 2.7k || 0.1u (film); plate: 220k -> BPA
+# V3B cathode: 2.7k || 0.1u; plate: 220k -> BPA
 s.wire(208, NY0 + 7.62, 208, NY0 + 11)
 s.wire(208, NY0 + 11, 215, NY0 + 11)
 s.shunt_rc("RK3B", "2.7k", "CK3B", ".1u", 215, NY0 + 11)
@@ -308,7 +308,7 @@ s.wire(rm1r, P3B_Y, 254, P3B_Y)
 s.glabel("MIX", 254, P3B_Y, 0)
 
 s.text("Normal ch. (V3A/V3B): tapped-treble ladder (0.02 µF mid cap), "
-       "0.1 µF film cathode bypass on V3B.",
+       "0.1 µF cathode bypass on V3B.",
        14, 122, 1.35)
 
 # ============================ PHASE INVERTER (V4A/V4B) =======================
@@ -360,7 +360,7 @@ s.junction(TAIL_X - 8, NFB_Y)
 s.wire(TAIL_X - 8, NFB_Y, TAIL_X - 8, NFB_Y - 5)
 s.glabel("NFB", TAIL_X - 8, NFB_Y - 5, 90)
 
-# Presence: 25k-L rheostat (wiper strapped to CCW lug on p. 2) + 0.1u 200V from NFB to ground
+# Presence: 25k-L rheostat (wiper strapped to the capacitor lug on p. 2) + 0.1u 200V from NFB to ground
 PRES_X = TAIL_X + 20
 s.wire(TAIL_X, NFB_Y, PRES_X, NFB_Y)
 s.sym("POT", "VR7", "25k-L · Presence", PRES_X, NFB_Y + 3.81, lx=6.5, ly=-1.0)
@@ -623,12 +623,11 @@ s.note(
     "Both B-FA pages literally flag V2A and V2B with boxed A (+375 V) rather than +250 V; "
     "drawn literally here (disputed in the voltage chart). All six 20 uF filter caps visually "
     "read '20-600 P.' on p. 1 (interpreted as 20 uF / 600 V); the pre-choke voltage beside TR2 "
-    "and V3A's cathode digit on p. 1 are partially filled (p. 2 clearly prints +1.8 V at V3A "
-    "cathode and +450 V at both 5881 plates and screens)."
+    "on p. 1 and V3A's cathode digit on both pages are partly filled (read as +450 V and +1.8 V)."
 )
 
 s.write(OUT, [
     "Model 6G6 (B-FA) — GZ34 rectifier, 4x7025, 2x5881, TR1-125P5A, TR2-125C1A, TR3-125A5A.",
-    "Omitted: the 5 V rectifier filament winding, the 6.3 V heater winding (centre tap grounded) and the external speaker. Jacks are drawn with nothing plugged in. No board layout has been drawn yet.",
+    "Omitted: the 5 V rectifier filament winding, the 6.3 V heater winding (centre tap grounded) and the external speaker. Jacks are drawn with nothing plugged in. The open lead below the ground switch is its second position. No board layout has been drawn yet.",
 ])
 print(f"wrote {OUT}")

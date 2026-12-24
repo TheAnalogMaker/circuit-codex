@@ -39,7 +39,7 @@ slope foot to that tap, 0.02 µF from the slope foot to the 250 kΩ-A Bass
 rheostat's foot (over a 6.8 kΩ resistor to ground; wiper on the 70 kΩ tap,
 third lug bare on the layout page), and 0.005 µF bleeding the Treble cold lug
 to ground. The Treble wiper feeds a 1 MΩ-A Volume pot into **V3B** (pins
-6-7-8, 220 kΩ plate off node A, 2.7 kΩ cathode bypassed by a 0.1 µF film
+6-7-8, 220 kΩ plate off node A, 2.7 kΩ cathode bypassed by a 0.1 µF
 capacitor, printed +220 V / +2.0 V). A 0.05 µF capacitor couples V3B into its
 470 kΩ mixing resistor.
 
@@ -51,7 +51,7 @@ inter-plate capacitor, 1 MΩ grid leaks returning to the tail junction, an
 820 Ω shared-cathode resistor (printed +33 V at the cathodes), a 6.8 kΩ tail
 resistor, and a 4.7 kΩ feedback foot. The 100 kΩ negative feedback resistor
 returns from the speaker hot lead to that foot, bridged by a 25 kΩ-L Presence
-rheostat (wiper strapped to the cold lug on the layout page) in series with
+rheostat (wiper strapped to the capacitor end on the layout page) in series with
 0.1 µF · 200 V. Two 0.05 µF capacitors couple the inverter through 220 kΩ · 5%
 grid leaks (from the −56 V fixed-bias line) into a pair of **5881** output
 tubes with 470 Ω · 1 W screen resistors off node B (+450 V) and grounded
@@ -91,8 +91,9 @@ secondary source listed below.
   alongside V3A and V3B, leaving only V1A and V1B on the +250 V lane.
   Simulated strictly as drawn, the 27 kΩ dropper carries too much current and
   the 56 kΩ dropper too little, so both rails collapse near 315 V. Moving
-  V2A/V2B onto the +250 V lane (as the later [6G6-A](/amps/6g6a/) and
-  [6G6-B](/amps/6g6b/) drawings do) brings node A to 374.2 V, the +250 V lane
+  V2A/V2B onto the +250 V lane (the lane the later [6G6-A](/amps/6g6a/) and
+  [6G6-B](/amps/6g6b/) use for the Bass channel's second tube) brings node A
+  to 374.2 V, the +250 V lane
   to 247.8 V, and every tube plate and cathode within 6% of its printed
   figure. The schematic and netlist follow `B-FA` literally and mark those
   nine affected nodes as disputed.
@@ -100,22 +101,23 @@ secondary source listed below.
   `"20-600 P."` on page 1 (interpreted as 20 µF · 600 V); the vertical
   pre-choke voltage beside TR2 on page 1 (and the leftmost eyelet on page 2)
   has a filled middle digit and is unclear, whereas both 5881 plates and the
-  post-choke screen line clearly print +450 V on both pages; V3A's cathode
-  voltage digit is filled and unclear on page 1, while page 2 clearly prints
-  `+1.8 V`.
-- **Bias diode polarity convention**: both pages mark `+` on the transformer
-  side and `−` on the bias side while orienting the triangle from `+` toward
-  `−` (the older rectifier polarity-mark style); this schematic draws the
-  electrical orientation (cathode to the transformer tap, anode to −56 V).
+  post-choke screen line clearly print +450 V on both pages; the last
+  digit of V3A's cathode voltage is partly filled on both pages. It is read as
+  +1.8 V: the printed +375 V and +240 V put about 1.35 mA through the 100 kΩ
+  load, or 2.0 V across the 1.5 kΩ cathode resistor.
+- **Bias diode polarity**: both pages mark `+` on the transformer side, where
+  the bar is, and `−` on the bias side. The schematic here is drawn the same
+  way (cathode to the transformer tap, anode to the bias supply).
 - **Layout-only details on page 2**: page 2 fixes all four 7025 socket pin
   assignments (`V1..V4` section A on pins 1-2-3, section B on pins 6-7-8),
-  shows both Bass pots (`VR1` and `VR4`) wired as two-lug rheostats with their
-  CW lugs bare and the Presence pot (`VR7`) with its wiper strapped to its CCW
-  lug, mounts V1A's 220 kΩ load across pins 1 and 6, ties 5881 pins 1 and 8 to
+  shows both Bass pots (`VR1` and `VR4`) wired as two-lug rheostats with the
+  right-hand lug (as drawn) bare and the Presence pot (`VR7`) with its wiper
+  strapped to the left-hand lug, mounts V1A's 220 kΩ load across pins 1 and 6, ties 5881 pins 1 and 8 to
   ground and uses pin 6 as the screen-resistor tie point, prints `250 MMF.`
   (vs. `.00025` on page 1), draws the `PILOT LIGHT` across the green heater
-  leads and both `SPKR.` and `EXT. SPKR.` jacks, and places the six 20 µF
-  filter capacitors and three 1 W droppers off-board in the filter pan.
+  leads and both `SPKR.` and `EXT. SPKR.` jacks. It does not show the six
+  20 µF filter capacitors or the three 1 W droppers, only the coloured leads
+  that go to them through the chassis; those values come from page 1 alone.
 
 ## Differences from 6G6-A and 6G6-B
 
@@ -128,7 +130,7 @@ secondary source listed below.
   6G6-A/B), 1 MΩ plate-to-plate feedback across V2 (dropped on 6G6-A/B), and a
   100 kΩ-L Treble control after V2B (kept on 6G6-A, moved between stages on
   6G6-B).
-- **Normal channel**: 0.02 µF mid cap and 0.1 µF film cathode bypass on V3B
+- **Normal channel**: 0.02 µF mid cap and 0.1 µF cathode bypass on V3B
   (vs. 0.05 µF mid cap and 25 µF electrolytic on 6G6-A and 6G6-B).
 - **Phase inverter and feedback**: 47 pF inter-plate cap and 100 kΩ feedback
   resistor (vs. 100 pF and 56 kΩ on 6G6-A and 6G6-B); 0.05 µF output couplers

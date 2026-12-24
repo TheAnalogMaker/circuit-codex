@@ -65,7 +65,7 @@ heater:
   source: >-
     Tung-Sol 5881 data sheet — "HEATER 6.3 VOLTS 900 MA. AC OR DC", with the\n    bottom-view JEDEC 7AC basing diagram lettering pins 2 and 7 "H" (pin 1 NC,\n    3 P, 4 G2, 5 G1, 8 K/G3). The sheet states the type is the electrical\n    equivalent of the 6L6 and 6L6G with ratings raised about 20 percent.
   source_url: https://frank.pocnet.net/sheets/127/5/5881.pdf
-used_in: [5f6, 5f6a, 5f8a, 6g6, 6g6a, 6g6b]
+used_in: ["5f6", "5f6a", "5f8a", "6g6", "6g6a", "6g6b"]
 datasheets:
   - publisher: RCA
     designation: 6L6GC
