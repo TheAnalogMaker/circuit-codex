@@ -57,10 +57,8 @@ from a tap on the HT winding through 3,300 Ω and a selenium rectifier to
 - **Two rectifier tubes.** The 5E6-A keeps the paralleled pair of 5U4GAs the
   Bassman family history describes for the 5D6 line, where the 5F4, 5F6 and
   5F6-A on this site each run one rectifier tube.
-- **The choke sits ahead of the output transformer.** On the 5F4 the centre tap
-  takes the first filter node and the choke feeds only the screens and the
-  preamp. On the 5E6-A the centre tap and the screens both sit after the choke,
-  so it carries the whole amplifier's current.
+- **The choke sits ahead of the output transformer,** as on the 5F4. The centre tap
+  and the screens both sit after it, so it carries the whole amplifier's current.
 - **The 5F4's preamp, with different values.** The stage chain is the one the
   5F4 draws, stage for stage. The 5E6-A puts a 12AY7 where the 5F4 has a 12AX7
   in the gain stage and follower, uses no input grid stoppers where the 5F4

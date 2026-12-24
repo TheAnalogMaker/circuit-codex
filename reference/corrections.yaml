@@ -1,6 +1,30 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: safety-lists-2026-12-24
+    date: '2026-12-24'
+    amps: ['g12', 'jtm100', 's1484']
+    title: 'Safety page: capacitor lists and voltage range'
+    description: 'The lists were missing 27 high-voltage supply capacitors, including the main ones on the S1484 and all of those on the G-12, and many of the mains-to-chassis capacitors. Both lists now cover them. The page also gave 300 to 450 V as the normal supply range; it now says up to 560 V.'
+    commit: 873cae08fb9255a3702017224c2ec8b7540417b0
+  - id: history-circuit-facts-2026-12-24
+    date: '2026-12-24'
+    amps: ['5f4', '5g9', '6g4', '6g5']
+    title: 'Line histories: inverters, bias and the 6G5 vibrato'
+    description: 'The histories called the 6G5 effect an optical tremolo; it is a harmonic vibrato. They gave the 5F4 a long-tailed-pair inverter, which is a cathodyne, and said the 6G4 brought fixed bias to the Super, which the 5F4 already had. The 5G9 replaced a paraphase inverter, not a cathodyne.'
+    commit: 0e942262389cf3bb3742c6dbb0b3ad0bc274a555
+  - id: sheet-notes-2026-12-24
+    date: '2026-12-24'
+    amps: ['6g4', '6g5', 'aa764', 'aa764-vibro', 'ac15', 'b15n', 'dr103', 'm2204']
+    title: 'Wrong wording in the notes on eight drawings'
+    description: 'No connection or value changed on the drawings. The AC15 note had the Brilliance switch backwards. The AA764 notes called the mains capacitor across-the-line; it goes to the chassis. The M2204 supply is a full-wave pair from a centre-tapped winding, not a bridge. The other notes misstated a supply voltage, a cathode or a feedback path.'
+    commit: 873cae08fb9255a3702017224c2ec8b7540417b0
+  - id: notes-circuit-facts-2026-12-24
+    date: '2026-12-24'
+    amps: ['5f2a', '5f6', '5f8a', 'ab763-super', 'ab763-twin', 'm1987']
+    title: 'Statements in six circuit notes'
+    description: 'The AB763 Twin has the same number of preamp tubes as the Deluxe Reverb, not two extra stages. The 5F6 kept its cathode follower and fixed bias from the 5E6-A. The 5F2-A did not add negative feedback; the 5F1 already had it. The 5F8-A rectifier is indirectly heated, the AB763 Super reverb driver is not on the 450 V supply, and the M1987 dropper is 10 kΩ.'
+    commit: 873cae08fb9255a3702017224c2ec8b7540417b0
   - id: output-plate-volts-2026-12-24
     date: '2026-12-24'
     amps: ['5c1', '5e1', '6g6b', 'jtm45']

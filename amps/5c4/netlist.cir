@@ -1,0 +1,81 @@
+* 5C4 (Tweed Super-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* Model 5C4 schematic and layout sheets (see meta.yaml); no drawing reproduced.
+*
+* TUBE VERSION: both pages draw three octal 6SC7 preamp tubes and give 12AY7,
+* 12AY7 and 12AX7 in parentheses for the latest models ("same circuit", says the
+* layout). This netlist models that latest version with the corpus's 12ay7.inc,
+* 12ax7.inc and 5881.inc (no 6L6G or 6SC7 model is carried; see
+* reference/tubes/6l6g.yaml and notes.md).
+*
+* DC conventions:
+*  - B+1 is DRIVEN at +390 V. Neither page of the 5C4 drawing prints a
+*    voltage (only the usual +/-20% notice on the layout). +390 V is an
+*    input assumption borrowed from the 5E4-A Super drawing, a different
+*    circuit (fixed-bias 6V6GT pair, 5U4GA rectifier). It is NOT a published or
+*    measured 5C4 figure. Every node below B+1 is DERIVED.
+*  - Output-transformer primary DCR is omitted, so both 6L6G plates sit at
+*    B+1. The 5U4G rectifier and PT 6516 are not simulated.
+*  - V1 and V2 have grounded cathodes and 5 MOhm grid leaks (grid-leak bias,
+*    carried straight from the 6SC7 circuit). Because the clean-room 12AY7 model
+*    has no grid-current model, Vg sits at exactly 0 V, pulling ~0.95 mA through
+*    each 250 kOhm load and dropping P1/P2 down to ~27 V. Real tubes with 5 MOhm
+*    grid leaks develop contact-potential bias of roughly -0.5 to -1 V, lifting
+*    the plates well above this zero-grid-current estimate (see notes.md).
+*  - RG3A (500 kOhm) is the DC stand-in for the two 1 MOhm volume pot tracks,
+*    each joining V3A's grid (clockwise end) to ground (the other end), in
+*    parallel. The couplers feed the wipers and pass no DC. No grid current
+*    flows, so its exact value moves no DC node.
+*  - DC-open caps (filter cans, cathode bypasses, inter-stage couplers, and the
+*    100 pF across V3A/V3B plates) are modelled where both leads land on named
+*    DC nodes; open at DC, they move no operating point.
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 390
+
+* Rail filter cans (four 16 uF/450 V: two paralleled at reservoir) and droppers
+CF1A BP1 0 16u
+CF1B BP1 0 16u
+RD1  BP1 BP2 10k
+CF2  BP2 0 16u
+RD2  BP2 BP3 10k
+CF3  BP3 0 16u
+
+* V1 12AY7 (channel 1, both halves paralleled, grounded cathode / grid-leak bias)
+RL1  BP3 P1 250k
+XV1A P1 G1A 0 12AY7
+XV1B P1 G1B 0 12AY7
+RG1A G1A 0 5meg
+RG1B G1B 0 5meg
+
+* V2 12AY7 (channel 2, both halves paralleled, grounded cathode / grid-leak bias)
+RL2  BP3 P2 250k
+XV2A P2 G2A 0 12AY7
+XV2B P2 G2B 0 12AY7
+RG2A G2A 0 5meg
+RG2B G2B 0 5meg
+
+* V3 12AX7 (grounded-bottom paraphase phase inverter)
+RLA  BP3 P3A 250k
+RLB  BP3 P3B 250k
+CPB  P3A P3B 100p
+XV3A P3A G3A K3 12AX7
+XV3B P3B G3B K3 12AX7
+RG3A G3A 0 500k
+RK3  K3 0 2.5k
+CK3  K3 0 25u
+
+* Couplers and paraphase divider / grid leaks (no separate bias supply)
+CC3  P3A NG4 0.05u
+CC4  P3B NG5 0.05u
+RGL1 NG4 G3B 250k
+RPP  G3B 0 6.8k
+RGL2 NG5 0 250k
+
+* Output stage — 6L6G pair (5881 model), shared 250 Ohm / 10 W cathode
+XV4   BP1 BP2 NG4 KOUT 5881
+XV5   BP1 BP2 NG5 KOUT 5881
+RKOUT KOUT 0 250
+CKOUT KOUT 0 25u

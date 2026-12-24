@@ -1,7 +1,7 @@
 # Parts list — read from the two sheets of the Marshall 2204 STD factory drawing
 # (2204PRE.DGM iss 4, 19-5-88; 2204PWR.DGM iss 2, 18-6-89). This is the 50 W
 # master-volume lead head: one cascaded channel with High and Low inputs, preamp
-# volume and master volume, 3x ECC83 + 2x EL34, silicon bridge rectifier.
+# volume and master volume, 3x ECC83 + 2x EL34, silicon full-wave rectifier.
 # Designators are the drawing's own (R1…R37, C1…C23, VR1…VR6, RV1, D1…D5, T1…T3,
 # J1…J5, F1/F2, S1/S2, SEL1/SEL2, MS1) rather than invented ones.
 notes: "The drawing prints component values with no wattage or voltage rating except where noted (R8 and R29 are marked 1 W), so ratings are not asserted here. Cathode-bypass and coupling capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. Designators C6, C13 and R28 appear nowhere on either 2204 STD sheet — the JM80 board these sheets document is shared with other models, and unused positions are simply absent from this drawing; they are not omitted here by oversight."
@@ -76,16 +76,16 @@ items:
   - { ref: RV1, part: "Trim potentiometer", value: "22 kΩ", role: "Bias adjust" }
   - { ref: C19, part: "Electrolytic capacitor", value: "10 µF", role: "Bias-node filter" }
   # --- power supply ---
-  - { ref: D2,  part: "Rectifier diode", value: "1N4007", role: "HT bridge rectifier" }
-  - { ref: D3,  part: "Rectifier diode", value: "1N4007", role: "HT bridge rectifier" }
-  - { ref: D4,  part: "Rectifier diode", value: "1N4007", role: "HT bridge rectifier" }
-  - { ref: D5,  part: "Rectifier diode", value: "1N4007", role: "HT bridge rectifier" }
+  - { ref: D2,  part: "Rectifier diode", value: "1N4007", role: "HT full-wave rectifier, one of two series pairs" }
+  - { ref: D3,  part: "Rectifier diode", value: "1N4007", role: "HT full-wave rectifier, one of two series pairs" }
+  - { ref: D4,  part: "Rectifier diode", value: "1N4007", role: "HT full-wave rectifier, one of two series pairs" }
+  - { ref: D5,  part: "Rectifier diode", value: "1N4007", role: "HT full-wave rectifier, one of two series pairs" }
   - { ref: C23, part: "Electrolytic capacitor", value: "50 µF + 50 µF", role: "HT reservoir" }
   - { ref: F2,  part: "Fuse", value: "T500 mA", role: "HT fuse" }
   - { ref: T3,  part: "Filter choke", value: "choke (value not marked)", role: "Reservoir → screen-supply choke" }
   - { ref: C22, part: "Electrolytic capacitor", value: "50 µF + 50 µF", role: "Screen-node filter after the choke — both sections of the can land on that node (unlike C21, whose sections straddle R8)" }
   - { ref: R29, part: "Power resistor", value: "10 kΩ · 1 W", role: "Rail dropper, screen node → preamp rail" }
-  - { ref: S2,  part: "Toggle switch", value: "SPST", role: "Standby" }
+  - { ref: S2,  part: "Toggle switch", value: "DPST", role: "Standby" }
   # --- transformers, output, mains ---
   - { ref: T2,  part: "Output transformer", value: "Marshall 789-139 · 16/8/4 Ω taps", role: "Push-pull EL34 output transformer" }
   - { ref: SEL2, part: "Rotary switch", value: "3-position", role: "Speaker impedance selector" }

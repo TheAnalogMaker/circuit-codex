@@ -286,7 +286,7 @@ s.junction(320, JY)
 s.text("Presence and negative feedback both land on the phase-inverter tail "
        "junction. Every branch of the presence network is DC-blocked, so the "
        "control moves no operating point,", 20, 214, 1.2)
-s.text("and the inverter's tail returns to ground through the 2.2 k alone.",
+s.text("and the inverter's tail returns to ground through the 2.2 k, with the 10 k feedback resistor in parallel.",
        20, 218, 1.2)
 
 # ==================== V5-V8 EL34 quartet, fixed bias ========================
