@@ -109,7 +109,9 @@ class Sheet:
         self.res = vsn.check_amp(amp)
         self.G, self.M = self.res.graph, self.res.node_of_root
         self.sch = self.G.nets.sch
-        self.volt = (yaml.safe_load((d / "voltages.yaml").read_text()) or {}).get("nodes") or {}
+        volt = yaml.safe_load((d / "voltages.yaml").read_text()) or {}
+        self.volt = volt.get("nodes") or {}
+        self.plate_chart = volt.get("output_plate_chart")           # printed at the output plates
         nv = node_volts(amp)
         self.sim = {k: v for k, (v, _) in nv.items()}               # solved nodes + driven rails
         self.driven = {k for k, (_, why) in nv.items() if why.startswith("ideal source")}
@@ -521,17 +523,31 @@ class Sheet:
             xx = {"start": b[0], "end": b[2], "middle": (b[0] + b[2]) / 2}[anchor]
             self.letter(xx, b[1] + SZ_RAIL * .8, t.replace("-", "−"), SZ_RAIL, anchor=anchor, weight=700)
 
+    def through_ot(self):
+        """Nets that are an output-transformer supply and, because the model has
+        no winding resistance, its plate ends too. The supply's figure is not a
+        plate reading: the plate really sits below it."""
+        ends = {"cx:OT_SE": "12", "cx:OT_PP": "123"}
+        out = set()
+        for ref, lib in self.G.lib.items():
+            roots = [self.G.term(f"{ref}.{p}") for p in ends.get(lib, "")]
+            out |= {r for r in roots if roots.count(r) > 1}
+        return out
+
     def volt_labels(self):
         self.used = set()
         want = []
         pinrole = {"TRIODE": {"1": "plate", "3": "cathode"},
                    "PENTODE": {"1": "plate", "2": "grid", "3": "screen", "4": "cathode"}}
+        shared = self.through_ot()
         for it in self.items:
             for num, role in pinrole.get(it["kind"], {}).items():
                 root = self.G.term(f'{it["ref"]}.{num}')
                 r = self.reading(self.node(root))
-                # The DC model leaves out the output transformer's resistance, so a
-                # driven supply says nothing about the plate behind it.
+                if role == "plate" and it["kind"] == "PENTODE" and root in shared:
+                    # Only a figure the source letters at the plates goes here.
+                    r = (fmt_volts(float(self.plate_chart)), True) if self.plate_chart is not None else None
+                # A driven supply says nothing about the plate behind it.
                 if self.node(root) in self.driven and not (r and r[1]):
                     continue
                 if not r or (role == "grid" and re.fullmatch(r"\(?−?0(\.\d)? V\)?", r[0])):
