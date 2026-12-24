@@ -1,0 +1,80 @@
+* s1485 (Silvertone 1485-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values and printed voltages of the Silvertone Model 1485 schematic scan
+* archived at Silvertone World (see meta.yaml). No drawing reproduced.
+*
+* Designators are the drawing's own (sequential: R1..R65, C1..C31, D1..D5).
+* Socket numbers V1..V10 are assigned here (the scan prints none). See bom.yaml.
+*
+* SCOPE — same driven-plate structure as s1484: the supply is two stacked
+* voltage doublers (four 100 uF/150 V cans C26..C29 through 1N3194 diodes
+* D1..D4) whose intermediate nodes are unlabelled, and the two filter sections
+* below the 370 V screen node (C25b feeding the mixer, C25c feeding V1, V4A and
+* the tremolo lamp) carry no printed voltage. So the preamp plates are driven
+* at their own printed figures and the CATHODES are derived and gated.
+*
+* OUTPUT STAGE — four fixed-bias 6L6GCs (V7/V8 driving T2, V9/V10 driving T3),
+* all four cathodes straight to ground. The scan prints NO plate voltage on the
+* 6L6GCs — only 500 V at the T2/T3 centre taps, 370 V at the screen bus feeding
+* R62..R65 (68 ohm stoppers), and -40 V at the R35/R36 bias junction. Both OT
+* primary half-resistances (85 ohm each) are not modelled, so PLATE is driven
+* at the printed 500 V centre-tap rail; the actual idle plate voltage is a few
+* volts lower across 85 ohm.
+*
+* EXCLUDED — V4/V5 (reverb send, driver and recovery; unplaceable 55 V beside
+* R43) and V6 (running tremolo phase-shift oscillator + lamp driver).
+.include models/12ax7.inc
+.include models/6cg7.inc
+.include models/6l6gc.inc
+
+* --- driven: the drawing's own printed figures -------------------------------
+VPLT  PLATE 0 DC 500     ; T2/T3 centre-tap rail, printed 500 V (no separate
+                         ; plate voltage is printed; 85 ohm primary halves omitted)
+VSCR  BSCR  0 DC 370     ; 6L6GC screen bus feeding R62..R65, printed 370 V
+VBIAS NBIAS 0 DC -40     ; R35/R36 junction, printed -40 V
+VP1A  P1A   0 DC 100     ; V1A plate, printed 100 V
+VP1B  P1B   0 DC 100     ; V1B plate, printed 100 V
+VP2A  P2A   0 DC 93      ; V2A plate, printed 93 V
+VP2B  P2B   0 DC 93      ; V2B plate, printed 93 V
+VP3A  P3A   0 DC 100     ; V3A plate, printed 100 V
+VP3B  P3B   0 DC 225     ; V3B plate, printed 225 V
+
+* --- V1, 12AX7: channel 1 and channel 2 first stages -------------------------
+XV1A P1A G1A K1 12AX7
+XV1B P1B G1B K1 12AX7
+R0a  G1A 0 1meg
+R0b  G1B 0 1meg
+R6   K1  0 1.5k
+
+* --- V2, 12AX7: one unbypassed make-up stage per channel ---------------------
+XV2A P2A G2A K2A 12AX7
+XV2B P2B G2B K2B 12AX7
+RG2A G2A 0 1meg
+RG2B G2B 0 1meg
+R22  K2A 0 4.7k
+R23  K2B 0 4.7k
+
+* --- V3, 6CG7: gain stage + split-load (cathodyne) phase inverter ------------
+XV3A P3A G3A K3A 6CG7
+R28  G3A 0 1meg
+R29  K3A 0 1.5k
+
+XV3B P3B G3B K3B 6CG7
+R31  NA  G3B 1meg
+R32  NA  K3B 2.2k
+R30  NA  0   68k
+
+* --- V7..V10, 4x 6L6GC push-pull quad, FIXED bias, cathodes to chassis -------
+* Upper pair (V8, V10) shares R35 330 kOhm; lower pair (V7, V9) shares R36
+* 330 kOhm. Each tube has its own 68 ohm screen-grid stopper (R62..R65) from
+* the 370 V screen bus BSCR.
+R35  NBIAS G8 330k
+R36  NBIAS G7 330k
+R62  BSCR  SG8 68
+R63  BSCR  SG10 68
+R64  BSCR  SG7 68
+R65  BSCR  SG9 68
+XV8  PLATE SG8  G8 0 6L6GC
+XV10 PLATE SG10 G8 0 6L6GC
+XV7  PLATE SG7  G7 0 6L6GC
+XV9  PLATE SG9  G7 0 6L6GC

@@ -15,8 +15,7 @@ topology:
   phase_inverter: cathodyne
   tone_stack: cathode-follower-tb   # the 5F4's split Treble/Bass network, fed from V2B's cathode
 lineage:
-  derived_from: []   # the 5E5 (cathode-biased, no NFB) is the direct ancestor —
-                      # edge added when that circuit lands; see history/families/pro.yaml
+  derived_from: ["5e5"]   # cathode-biased, with no negative feedback; see history/families/pro.yaml
   influenced: ["6g5"] # the brown 6G5 replaces this circuit in 1960 (reciprocal of
                       # amps/6g5's derived_from: ["5e5a"])
 conventions:

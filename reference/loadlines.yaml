@@ -90,6 +90,34 @@ stages:
     Primary and secondary impedances not printed
   sim_ip_ma: 44.4285
   sim_ig2_ma: 2.796
+- amp: '5c5'
+  name_style: TV-front Tweed Pro-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 390.0
+  screen_node: BP2
+  screen_v: 306.177
+  cathode_node: K66
+  cathode_v: 23.612
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 1846 — Push-pull output transformer — center-tapped primary to V4/V5 plates and B+1,
+    secondary to speaker jacks. The layout marks only the center-tap lead (red); the plate leads carry
+    no color. Part number 1846 is printed on schematic page 1 only; no impedance ratio or DCR is printed
+  sim_ip_ma: 44.4285
+  sim_ig2_ma: 2.796
 - amp: '5d2'
   name_style: Tweed Princeton-style
   tube: '6V6GT'
@@ -199,6 +227,33 @@ stages:
     printed
   sim_ip_ma: 39.3458
   sim_ig2_ma: 2.5013
+- amp: '5d8'
+  name_style: Wide-panel Tweed Twin-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: PL
+  plate_v: 380.078
+  screen_node: BP2
+  screen_v: 277.262
+  cathode_node: K56
+  cathode_v: 21.103
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G5
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Not marked — Push-pull output into two parallel speakers; schematic prints "EXTRA 8
+    Ω SPKR." at extension jack (part number and primary impedance not printed)
+  sim_ip_ma: 39.6879
+  sim_ig2_ma: 2.5174
 - amp: '5e1'
   name_style: Tweed Champ-style
   tube: '6V6GT'
@@ -307,6 +362,33 @@ stages:
     jack
   sim_ip_ma: 35.7586
   sim_ig2_ma: 2.0843
+- amp: '5e5'
+  name_style: Tweed Pro-style
+  tube: '5881'
+  tube_lettered: '6L6GB'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 395.0
+  screen_node: BP2
+  screen_v: 363.577
+  cathode_node: K66
+  cathode_v: 28.652
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G6A
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull output transformer — Push-pull output (schematic prints "8 Ω" at extra-speaker
+    jack; primary impedance and part number are not printed)
+  sim_ip_ma: 53.9512
+  sim_ig2_ma: 3.3522
 - amp: '5e5a'
   name_style: Tweed Pro-style
   tube: '5881'
@@ -837,6 +919,32 @@ stages:
     on this sheet'
   sim_ip_ma: 21.6637
   sim_ig2_ma: 0.2334
+- amp: '6g6'
+  name_style: Blonde Bassman-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP450
+  plate_v: 450.0
+  screen_node: S5
+  screen_v: 449.996
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -56.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -56.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A5A (TR3) — Push-pull output transformer
+  sim_ip_ma: 16.8587
+  sim_ig2_ma: 0.0087
 - amp: '6g6a'
   name_style: Blonde Bassman-style
   tube: '5881'
@@ -889,6 +997,85 @@ stages:
   ot_primary_note: Fender 125A13A — Push-pull output
   sim_ip_ma: 14.233
   sim_ig2_ma: 0.0
+- amp: '6g8a'
+  name_style: Blonde Twin-Amp-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: BR
+  plate_v: 432.0
+  screen_node: S71
+  screen_v: 430.0
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G71
+  grid_v: -55.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -55.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 45268 — Push-pull-parallel output transformer
+  sim_ip_ma: 13.0411
+  sim_ig2_ma: 0.0
+- amp: '6g9'
+  name_style: Blonde Tremolux-style
+  tube: 'EL84'
+  tube_lettered: '6BQ5'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BR
+  plate_v: 400.0
+  screen_node: BY
+  screen_v: 398.0
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -22.5
+  grid_supply_node: NBIAS
+  grid_supply_v: -22.5
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 45217 — Push-pull output to main and extension speaker jacks (impedance not
+    printed)
+  sim_ip_ma: 7.2233
+  sim_ig2_ma: 0.0
+- amp: '6g9b'
+  name_style: Blonde Tremolux-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP
+  plate_v: 365.0
+  screen_node: SG5
+  screen_v: 363.327
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -36.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -36.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A6A — TR3 — push-pull output
+  sim_ip_ma: 38.2515
+  sim_ig2_ma: 2.0164
 - amp: 'aa1164'
   name_style: Blackface Princeton Reverb-style
   tube: '6V6GT'
@@ -915,6 +1102,84 @@ stages:
   ot_primary_note: Fender 125A10B — Push-pull 6V6 output
   sim_ip_ma: 38.6912
   sim_ig2_ma: 2.217
+- amp: 'aa763-deluxe'
+  name_style: Blackface Deluxe-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 409.99
+  screen_node: S51
+  screen_v: 409.108
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G51
+  grid_v: -35.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -35.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A1A — Push-pull 6V6GT output (TR3)
+  sim_ip_ma: 36.2667
+  sim_ig2_ma: 1.8978
+- amp: 'aa763-dr'
+  name_style: Blackface Deluxe Reverb (DR) AA763-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 415.034
+  screen_node: S61
+  screen_v: 414.017
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G61
+  grid_v: -35.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -35.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A1A — Push-pull 6V6GT output (TR3; impedance not printed)
+  sim_ip_ma: 38.2023
+  sim_ig2_ma: 2.0921
+- amp: 'aa763-tremolux'
+  name_style: Blackface Tremolux AA763-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP1
+  plate_v: 410.0
+  screen_node: S51
+  screen_v: 409.495
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G51
+  grid_v: -45.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -45.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A6A — Push-pull 6L6GC output
+  sim_ip_ma: 29.5576
+  sim_ig2_ma: 1.074
 - amp: 'aa764'
   name_style: Blackface Champ-style
   tube: '6V6GT'
@@ -1635,3 +1900,31 @@ stages:
     each primary half and takes the centre tap to the 480 V rail. Secondary drives two 8 Ω speakers
   sim_ip_ma: 26.746
   sim_ig2_ma: 1.1565
+- amp: 's1485'
+  name_style: Silvertone 1485-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: PLATE
+  plate_v: 500.0
+  screen_node: SG8
+  screen_v: 369.926
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G8
+  grid_v: -40.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -40.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 85 Ω + 85 Ω pri — First output transformer, centre-tapped primary (85 Ω each half),
+    centre tap to the 500 V rail; driven by V8 (upper primary) and V7 (lower primary). Secondary drives
+    three 10-inch 8 Ω speakers in parallel, lower secondary lead grounded
+  sim_ip_ma: 27.648
+  sim_ig2_ma: 1.088

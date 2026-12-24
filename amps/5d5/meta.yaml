@@ -13,8 +13,8 @@ topology:
   phase_inverter: paraphase
   tone_stack: single-knob
 lineage:
-  derived_from: []   # 5C5 is not yet documented in full; see history/families/pro.yaml
-  influenced: []     # 5E5 (cathode-biased cathodyne, no NFB) follows; see history/families/pro.yaml
+  derived_from: ["5c5"]
+  influenced: ["5e5"]   # cathodyne inverter, no feedback loop
 conventions:
   designators: functional   # role codes: RL plate load, RK cathode bias, RD rail dropper, CF filter can
   notation: us

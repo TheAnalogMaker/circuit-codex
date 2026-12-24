@@ -64,22 +64,27 @@ models:
     years: { start: 1951, end: 1953 }
     wattage: 20
     output: "push-pull 2x6L6"
-    tubes: [12AY7, 12AY7, 12AX7, 6L6, 6L6, 5U4]
+    tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
     key_change: >-
-      The point where the octal preamp/phase-inverter tubes (6SC7-family)
-      give way to the noval 12AY7/12AX7 the rest of the line keeps into the
-      narrow-panel era — a 6SN7 variant of the 5C5 is also documented,
-      suggesting the transition was not instantaneous across the production
-      run. The filter choke is removed during this revision and the speaker
-      and external-speaker jacks move to the underside of the chassis,
-      closing out the TV-front cabinet era.
-    circuit_ref: null
+      The point where the octal preamp and phase-inverter tubes (6SC7) give way
+      to noval 12AY7 and 12AX7 miniatures — both factory pages draw 6SC7s,
+      give the miniature types in parentheses and say the latest models use
+      them (the heater supply stays 6.3 V). The linked circuit entry draws
+      that latest version. Two grid-leak-biased channels with paralleled
+      plates feed a wiper-fed 1 MΩ volume mixer, a single-knob tone blend, a
+      voltage-divider paraphase inverter, and a cathode-biased 6L6G pair on a
+      5U4G supply with two 16 µF reservoir sections in parallel and two 10 kΩ
+      droppers — no filter choke. Neither factory page prints a voltage chart.
+      The layout draws a second, extension speaker jack. It notes that early
+      units carry one speaker jack and later units add a 1 MΩ feedback
+      resistor from the voice coil to the second 6L6G grid.
+    circuit_ref: "5c5"
     sources:
       - desc: "Telecaster Guitar Forum thread (search-indexed excerpt) — '5C5's can be exactly the same as a 5B5, or there is a 6SN7 variant of the 5C5. The 5C5 is the circuit that also moved to noval preamp and PI tube with 12A_7's'"
         url: "https://www.tdpri.com/threads/what-do-the-old-fender-amp-designations-mean.93587/page-2"
       - desc: "Mojotone Fender Field Guide, 'Fender TV Front Pro' — choke removed and speaker/ext-speaker jacks relocated under the chassis during the 5C5 revision, closing the TV-front span"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-tv-front-pro"
-      - desc: "Schematic Heaven archive, Fender Pro 5C5 schematic — confirms the designation and its noval tube complement"
+      - desc: "Fender, \"Pro-Amp\" Model 5C5 schematic and layout (archived at Schematic Heaven) — confirms the 5C5 designation, the parenthetical \"6SC7 (12AY7)\" and \"6SC7 (12AX7)\" tube markings, the chokeless supply with two parallel 16 µF reservoir sections and two 10 kΩ droppers, and the layout notes on one vs. two speaker jacks and the later 1 MΩ feedback resistor"
         url: "https://schematicheaven.net/fenderamps/pro_5c5_schem.pdf"
 
   - designation: "5D5"
@@ -91,9 +96,10 @@ models:
     key_change: >-
       The wide-panel tweed cabinet revision, still cathode-biased with a
       single tone control and two volume controls (left unlabelled on the
-      factory sheets, named mic and instrument in the field guide), and the
-      first Pro to add an external-speaker jack and a negative-feedback loop —
-      the loop this line's next revision (5E5) would remove and the one after
+      factory sheets, named mic and instrument in the field guide). It is the
+      first Pro whose drawing builds in a negative-feedback loop (the 5C5 layout
+      already shows an external-speaker jack and notes a feedback resistor on later
+      models) — the loop this line's next revision (5E5) would remove and the one after
       that (5E5-A) would restore.
     circuit_ref: "5d5"
     sources:
@@ -107,20 +113,22 @@ models:
     years: { start: 1955, end: 1956 }
     wattage: 25
     output: "push-pull 2x6L6GB"
-    tubes: [12AY7, 12AY7, 12AX7, 6L6GB, 6L6GB, 5U4G]
+    tubes: [12AY7, 12AY7, 12AX7, 6L6GB, 6L6GB, 5U4GA]
     key_change: >-
-      The narrow-panel cabinet revision, one year ahead of the 5E5-A this
-      site documents in full. Circuit-wise it is close to a
-      scaled-up 5E3 Deluxe: the phase inverter moves from the 5D5's paraphase
-      arrangement to the split-load (cathodyne) topology the 5E5-A keeps, but
-      the power section stays cathode-biased and the negative-feedback loop
-      the 5D5 had added is removed outright — the two changes the 5E5-A would
-      each partially reverse (fixed bias returns, and NFB comes back paired
-      with a new Presence control). Wattage is an estimate: cathode bias on
-      the same tube set as the fixed-biased 5E5-A typically yields somewhat
-      less clean headroom, not an independently published figure.
-    circuit_ref: null
+      The narrow-panel cabinet revision, one year ahead of the 5E5-A.
+      It pairs two full 12AY7 input bottles (each with paralleled plates
+      and cathodes and split grids fed through dual 1 MΩ input resistors)
+      with a single-knob Tone blend inside the interactive volume pair, a
+      12AX7 driver and split-load (cathodyne) phase inverter, and a
+      cathode-biased 6L6GB pair with no negative feedback and no Presence
+      control. Power uses a 5U4GA rectifier with RC droppers only (no
+      filter choke). Wattage is an estimate: cathode bias on the same tube
+      set as the fixed-biased 5E5-A typically yields somewhat less clean
+      headroom, not an independently published figure.
+    circuit_ref: "5e5"
     sources:
+      - desc: "Fender, \"Pro-Amp\" Model 5E5 schematic and layout (no drawing code printed). Supplies every component value, the printed voltage chart, the 5U4GA rectifier and the tube complement."
+        url: "https://schematicheaven.net/fenderamps/pro_5e5_schem.pdf"
       - desc: "Mojotone Fender Field Guide, 'Fender Narrow Panel Tweed Pro' — 5E5 (1955): 12AY7 mic-channel and instrument-channel preamp, half-12AX7 phase inverter (split-load), 2x6L6GB, 5U4GA rectifier, cathode-biased power section, negative feedback loop removed on this revision"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-pro"
       - desc: "JazzGuitar.be forum (search-indexed excerpt), 'Fender Tweed Pro' — '5E5 moved from the paraphase PI to the cathodyne PI and is still cathode biased in the power section...a big 5E3. Model 5E5 had the negative feedback loop removed'"
@@ -188,8 +196,9 @@ notes: >-
   guide as a running change to the 6G5, and the row above carries the pair's
   shared 1960-1963 window under a combined designation — the same treatment
   the Super line's 6G4 / 6G4-A row gets. A contributor drawing the -A should
-  split it into a row of its own here, not a new family. Three circuits in this
-  line have full entries — the 5D5, the 5E5-A and the brown 6G5. The 6G5 drawing has no lamp or photocell, so its effect
-  is a harmonic vibrato, as the field guide says; earlier versions of this page called
-  it an optical tremolo. Every other row is
-  history only, until the circuit behind it is drawn.
+  split it into a row of its own here, not a new family. Five circuits in this
+  line have full entries — the TV-front 5C5, the wide-panel 5D5, the narrow-panel
+  5E5 and 5E5-A, and the brown 6G5. The 6G5 drawing has no lamp or photocell, so
+  its effect is a harmonic vibrato, as the field guide says; earlier versions of
+  this page called it an optical tremolo. Every other row is history only, until
+  the circuit behind it is drawn.
