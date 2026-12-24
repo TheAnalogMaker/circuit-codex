@@ -26,8 +26,8 @@ feeding V1's plate loads, V4A's plate load and the tremolo neon lamp. B+3 and
 B+4 carry no printed figure.
 
 Power transformer T1 is represented by its lettered leads (T1 PRI A/B,
-HT1_A/HT1_B, HT2_A/HT2_B, BIAS_AC, HTR A/B). The ten tube heaters, the
-unswitched two-prong convenience outlet across MAINS A/B ahead of SW3 and F1,
+HT1_A/HT1_B, HT2_A/HT2_B, BIAS_AC, HTR A/B). The ten tube heaters, an
+unlettered symbol across MAINS A/B ahead of SW3 and F1 (read as an AC outlet),
 and the six 10-inch 8 Ω speakers (three in parallel on T2, three in parallel on
 T3) are noted on the sheet and listed in bom.yaml.
 """
@@ -160,10 +160,10 @@ def channel(y, name, jrefs, v1, u1, v2, u2, rj, rleak, rl, cc, rser,
 
 # ============================ NOTES ==================================
 s.note("Rails: B+1 top of the rectifier stack and both output-transformer centre taps (printed 500 V; no separate 6L6GC plate voltage is printed) — B+2 behind CH1: the 6L6GC screen bus feeding R62–R65 (printed 370 V), plus V3's plate loads, V5's plate loads and V6A's plate load — B+3 one 68 k below B+2, feeding the mixer node — B+4 a second 68 k below B+3, feeding V1, V4A and the tremolo neon lamp. B+3 and B+4 carry no printed figure.")
-s.note("Power transformer T1 is drawn by its lettered leads (primary 2.3 ohm, HT1 3.2 ohm, HT2 3.4 ohm, bias 4.2 ohm, 6.3 V heater winding CT grounded). Not drawn as symbols: the ten tube heaters in parallel with PL1 (#47), the unswitched two-prong convenience outlet directly across MAINS A/B on the cord side of SW3 and F1, and the six 10-inch 8 ohm speakers (three in parallel on T2, three in parallel on T3).")
-s.note("Unlettered on the scan: the four open input jacks (assigned J1a/J1b and J3a/J3b — no switch contacts printed), the two 1 M input grid leaks (R0a/R0b), CS55 (TANK1), 306-2H (OPTO1), F1 (3 A fuse), PL1 (#47 pilot lamp) and tube sockets V1–V10. C23's value is not legible: only a trailing '5' is visible against the vertical ground wire (possible readings: 0.5 uF, 0.05 uF or 0.005 uF).")
+s.note("Power transformer T1 is drawn by its lettered leads (primary 2.3 ohm, HT1 3.2 ohm, HT2 3.4 ohm, bias 4.2 ohm, 6.3 V heater winding CT grounded). Not drawn as symbols: the ten tube heaters in parallel with PL1 (#47), an unlettered symbol directly across MAINS A/B on the cord side of SW3 and F1 (read as an unswitched AC outlet), and the six 10-inch 8 ohm speakers (three in parallel on T2, three in parallel on T3).")
+s.note("Unlettered on the scan: the four open input jacks (assigned J1a/J1b and J3a/J3b — no switch contacts printed), the two 1 M input grid leaks (R0a/R0b), CS55 (TANK1), 306-2H (OPTO1), F1 (3 A fuse), PL1 (#47 pilot lamp) and tube sockets V1–V10. C23's value is not legible: only a trailing '5' is visible against the vertical ground wire (possible readings: 0.5 uF, 0.05 uF or 0.005 uF; the 1484 factory sheet prints 0.5 uF).")
 s.note("Scan quirks: V6A prints pin 8 on its plate and pin 6 on its cathode (transposed on a 12AX7; drawn here as pins 6/7/8). A printed 55 V sits in the gap between V4B and R43 (likely V4B's plate, not R43). R60/R61 prints -1.5 V from -40 V (ideal divider gives -0.86 V). T3's upper secondary lead is grounded, opposite to T2's lower lead, with no phase dots printed. R51's upper lug is left unconnected (rheostat).")
-s.note("Reverb and footswitch: channel 2 reverb send taps V2B's grid (R21 wiper, post-volume). V5 drives the CS55 input transducer differentially through C18 and C19 (neither input lead grounded); its output transducer returns to ground and feeds SW1. J2 is the dual TRS footswitch jack (sleeve grounded; tip grounds FS REVERB, ring grounds FS TREMOLO). SW4 is a two-position SPDT ground switch (C31 0.05 uF to chassis; never fitted in a modern build).")
+s.note("Reverb and footswitch: channel 2 reverb send taps V2B's grid (R21 wiper, post-volume). The scan draws the CS55 with one square at each end; each is read here as two contacts, so C18 and C19 drive the input differentially and the output runs between SW1 and ground. J2 is the dual footswitch jack (sleeve grounded; the scan does not letter tip and ring). SW4 is a two-position SPDT ground switch (C31 0.05 uF to chassis; never fitted in a modern build).")
 
 # ============================ CHANNEL 1 ==============================
 s.caption("Channel 1 — open input jacks (no switch contacts); 1 M feedback resistor R5 from coupler output back to grid", 12, 20, 1.6)
@@ -474,7 +474,7 @@ s.wire(228, t4b["k"][1], 228, T5 + 9.19)
 s.sym("R", "R42", "10k", 228, T5 + 13)
 s.gnd(228, T5 + 16.81)
 
-# Dual footswitch jack J2 (TRS: tip = FS REVERB, ring = FS TREMOLO, sleeve = GND)
+# Dual footswitch jack J2 (contacts FS REVERB and FS TREMOLO, sleeve = GND)
 j2 = s.conn3("J2", "dual footswitch", 186, 326, lx=-8.0, ly=4.2)
 s.wire(j2["1"][0], j2["1"][1], j2["1"][0] - 8, j2["1"][1])
 s.wire(j2["1"][0] - 8, j2["1"][1], j2["1"][0] - 8, j2["1"][1] - 6)
@@ -669,10 +669,10 @@ s.wire(XN - 26, YB, XN - 34, YB)
 s.glabel("NB2", XN - 34, YB, 180)
 
 # ============================ MAINS & HEATERS ========================
-# Mains side: 117 VAC 60 Hz (175 W, 1.75 A), unswitched 2-prong convenience
+# Mains side: 117 VAC 60 Hz (175 W, 1.75 A), unlettered symbol read as an AC
 # outlet directly across MAINS A/B ahead of SW3 and F1, two-position SPDT
 # ground switch SW4 + C31 (.05u) to chassis.
-s.caption("Mains — 117 VAC 60 Hz (175 W, 1.75 A); unswitched AC outlet across MAINS A/B ahead of SW3 & F1", 262, 344, 1.4)
+s.caption("Mains — 117 VAC 60 Hz (175 W, 1.75 A); SW4 and an unlettered symbol (AC outlet?) sit ahead of SW3 & F1", 262, 344, 1.4)
 YM_A, YM_B, YG_M = 356, 368, 386
 s.glabel("MAINS A", 274, YM_A, 180)
 sw3l, sw3r = s.switch("SW3", "AC power", 352, YM_A, lx=-4.5, ly=-5.5)

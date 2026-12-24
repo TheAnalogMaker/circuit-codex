@@ -15,8 +15,9 @@ with a prefix, following the 1484's convention.
 ## What changes from the 1484
 
 The preamp, tone networks, mixer, phase inverter, reverb and optical tremolo
-follow the same design as the 1484 (`185.11040`). The differences are
-concentrated in the power stage, the supply and three resistor positions:
+follow the same general design as the 1484 (`185.11040`). The differences read
+from the two drawings are in the power stage, the supply, three resistor
+positions and the point where the reverb send leaves channel 2:
 
 | item | 1484 factory scan | 1485 scan |
 |---|---|---|
@@ -32,6 +33,7 @@ concentrated in the power stage, the supply and three resistor positions:
 | R9 (channel 2 series) | 330 kΩ | 220 kΩ |
 | R56 (V6B cathode) | 68 kΩ | 27 kΩ |
 | R57 (V6B plate to cathode) | not drawn | 15 MΩ (drawn) |
+| reverb send | top of channel 2's Volume | wiper of channel 2's Volume |
 
 Notably, all three resistor differences — R9 at 220 kΩ, R56 at 27 kΩ and R57
 at 15 MΩ — match the 1484's own factory parts list rather than the 1484
@@ -54,12 +56,12 @@ the wiper of channel 2's Volume control (R21), so reverb depth follows channel
 couples through C18 (`0.02 µF`) to one side of the CS55 input transducer and
 through the R47 (`1 MΩ`) / R48 (`68 kΩ`) divider to V5B's grid, while V5B's
 inverted plate couples through C19 (`0.02 µF`) to the other side of the input
-transducer (neither input transducer lead is grounded). The CS55 output
-transducer returns one side to ground and routes the other through SW1 to R40
-(`560 kΩ`) and V4B, whose plate returns to the main mixer node through R26
-(`560 kΩ`). Dual TRS footswitch jack J2 (sleeve grounded) shorts the R40 side
-of SW1 to ground on its tip (reverb mute) and the R55 TREMOLO STRENGTH wiper
-to ground on its ring (tremolo mute).
+transducer (neither input lead is grounded). The CS55 output returns one side
+to ground and routes the other through SW1 to R40 (`560 kΩ`) and V4B, whose plate returns to the main mixer node through R26
+(`560 kΩ`). The dual footswitch jack J2 has a grounded sleeve and two contacts:
+one goes to the R40 side of SW1 (reverb mute), the other to the R55 TREMOLO
+STRENGTH wiper (tremolo mute). The scan does not say which is tip and which is
+ring; the schematic here shows the reverb contact first.
 
 ## Output stage and dual output transformers
 
@@ -108,11 +110,12 @@ divider prints −1.5 V at its tap for the tremolo oscillator's grid return
 offset seen on the 1484.
 
 On the mains side (`117 VAC · 60 CYCLES · 175 WATT · 1.75 AMP.`), the scan
-shows an **unswitched, unfused** two-prong convenience outlet directly across
-the AC plug leads on the cord side of both SW3 (power switch) and the 3 A fuse,
+shows an unlettered circle with two bars directly across the AC plug leads, on
+the cord side of both SW3 (power switch) and the 3 A fuse. It is read here as a
+two-prong convenience outlet, **unswitched and unfused**. The same side has
 a two-position SPDT ground switch (SW4, `"GRD SW"`) connecting C31 (`0.05 µF`)
 from either mains lead to chassis (period practice, never fitted in a modern
-build), and a No. 47 pilot lamp across the centre-tapped 6.3 V heater winding.
+build). A No. 47 pilot lamp sits across the centre-tapped heater winding.
 
 ## What the simulation checks
 
@@ -124,9 +127,23 @@ prints no separate plate voltage and gives no DC resistance beyond 85 Ω per
 primary half), 370 V on the screen bus feeding R62–R65, and −40 V on the bias
 rail.
 
+Four of the five checks agree with the scan within 20 %. V3A's cathode does not
+quite: it comes out at about 3.2 V against the printed 4 V. The tube model draws
+less current than the printed figure implies, as it does on the 1484.
+
 Reverb (V4, V5) and tremolo (V6) are drawn on the schematic and listed in the
 parts list, but excluded from the DC simulation: the tremolo oscillator is
 running AC, and the 55 V figure near V4B/R43 is ambiguously placed on the scan.
+The voltages printed on those stages are recorded here instead:
+
+| point | printed |
+|---|---|
+| V4A plate, cathode | 160 V, 1.5 V |
+| V4B cathode | 0.8 V |
+| V5 plates, shared cathode | 215 V each, 8.2 V |
+| V6A plate | 205 V |
+| V6B plate, cathode | 120 V, 1.5 V |
+| R60/R61 junction | −1.5 V |
 
 ## Reading caveats and anomalies on the scan
 
@@ -137,16 +154,23 @@ running AC, and the 55 V figure near V4B/R43 is ambiguously placed on the scan.
   vertical cathode-to-ground line prints only a trailing `"5"` right against the
   vertical wire; any preceding digit or decimal point is obscured by the line.
   Possible readings include `0.5 µF`, `0.05 µF` or `0.005 µF`, so it is recorded
-  as not legible rather than guessed.
+  as not legible rather than guessed. The 1484 factory sheet prints `0.5 µF` for
+  the same part in the same circuit, which makes that the likeliest reading.
+- **Reverb unit contacts.** The scan draws the CS55 as one coil between two small
+  squares. C18 and C19 both meet the first square; SW1 and ground both meet the
+  second. Taken literally, the two driver outputs would be tied together and the
+  unit's output grounded. This page reads each square as a two-contact
+  connector, which gives the anti-phase drive its two separate input leads.
 - **V6A pin numbers.** As on the 1484 factory scan, the tremolo oscillator
   prints pin 8 at its plate and pin 6 at its cathode (physically transposed on a
   12AX7; wired correctly here as pins 6/7/8).
 - **Ambiguous 55 V near R43 / V4B.** A printed `55 V` sits in the narrow gap
   between V4B's upper envelope (plate pin 1) and R43 (`1 MΩ`, which sits at 0 V
   DC behind C16 and cannot carry it). V4B's cathode (`0.8 V` across `10 kΩ`,
-  `0.08 mA`) through R26 (`560 kΩ`) drops ~45 V from the ~100 V mixer node, so
-  `55 V` is almost certainly V4B's plate voltage, though the scan's placement is
-  ambiguous and V4 is excluded from the simulation.
+  `0.08 mA`) through R26 (`560 kΩ`) drops about 45 V. The mixer node works out at
+  about 109 V from V2's printed figures, which puts V4B's plate near 64 V. That
+  makes V4B's plate the likeliest owner of the `55 V`, though the scan's
+  placement is ambiguous and V4 is excluded from the simulation.
 - **T2 vs. T3 secondary ground.** T2 grounds its lower secondary lead while T3
   grounds its upper secondary lead, with no phase dots printed.
 - **Missing ratings and socket numbers.** Because the title block, notes panel

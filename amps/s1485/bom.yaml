@@ -41,7 +41,7 @@ items:
   - { ref: T2, part: "Output transformer", value: "85 Ω + 85 Ω pri", role: "First output transformer, centre-tapped primary (85 Ω each half), centre tap to the 500 V rail; driven by V8 (upper primary) and V7 (lower primary). Secondary drives three 10-inch 8 Ω speakers in parallel, lower secondary lead grounded" }
   - { ref: T3, part: "Output transformer", value: "85 Ω + 85 Ω pri", role: "Second output transformer, centre-tapped primary (85 Ω each half), centre tap to the 500 V rail; driven by V10 (upper primary) and V9 (lower primary). Secondary drives three 10-inch 8 Ω speakers in parallel. Scan connects T3's upper secondary lead to the ground bus, opposite to T2's lower lead; no phase dots are printed" }
   - { ref: CH1, part: "Choke", value: "CH.1", role: "Supply choke from the C26/C27 junction (three cans up the four-can stack) to the 370 V screen node. The scan prints no part number, inductance or DC resistance" }
-  - { ref: TANK1, part: "Reverb pan", value: "CS55", role: "Spring reverberation unit with two piezo/crystal transducers drawn inside a dashed shield box: input transducer driven differentially between C18 (top) and C19 (bottom) with neither input lead grounded; output transducer bottom grounded and top routed to SW1. Labelled by part number only" }
+  - { ref: TANK1, part: "Reverb pan", value: "CS55", role: "Spring reverberation unit, drawn as one coil between two small squares inside a dashed box and labelled by part number only. C18 and C19 meet the first square from above and below; SW1 and ground meet the second. Each square is read here as a two-contact connector: input driven between C18 and C19 with neither side grounded, output between SW1 and ground. The scan does not letter the contacts" }
   - { ref: OPTO1, part: "Tremolo modulator", value: "306-2H", role: "Light-operated tremolo unit — a neon lamp between B+4 (C25c) and V6B's plate, facing a photocell that shunts channel 2 to ground at the junction of R9, R15 and C9. Drawn inside a dashed outline with its part number only" }
   # --- inputs --------------------------------------------------------------------
   - { ref: J1a, part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack — drawn as a two-terminal open jack (no switching contact printed); unlettered on the scan" }
@@ -131,7 +131,7 @@ items:
   - { ref: C19, part: "Capacitor", value: "0.02 µF", role: "V5B plate coupler to the lower side of the CS55 input transducer (anti-phase differential drive)" }
   - { ref: R47, part: "Resistor", value: "1 MΩ", role: "Phase-inverting divider resistor from the C18 output side of CS55 to V5B's grid" }
   - { ref: R48, part: "Resistor", value: "68 kΩ", role: "V5B grid shunt to ground" }
-  - { ref: J2, part: "Jack socket", value: "Dual footswitch", role: "TRS jack lettered J2 \"DUAL FOOT SWITCH\" on the scan: sleeve grounded, tip grounds the R40 side of SW1 (reverb mute), ring grounds the R55 TREMOLO STRENGTH wiper (tremolo mute)" }
+  - { ref: J2, part: "Jack socket", value: "Dual footswitch", role: "Two-contact jack lettered J2 \"DUAL FOOT SWITCH\" on the scan, sleeve grounded. One contact goes to the R40 side of SW1 (reverb mute), the other to the R55 TREMOLO STRENGTH wiper (tremolo mute). The scan does not say which is tip and which is ring" }
   # --- tremolo -------------------------------------------------------------------
   - { ref: C20, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift ladder, last section into V6A's grid" }
   - { ref: C21, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift ladder, middle section" }
@@ -143,8 +143,8 @@ items:
   - { ref: R53, part: "Resistor", value: "330 kΩ", role: "V6A plate load from the 370 V node" }
   - { ref: C24, part: "Capacitor", value: "0.05 µF", role: "Couples V6A's plate toward the lamp driver" }
   - { ref: R54, part: "Resistor", value: "560 kΩ", role: "Series resistor between C24 and TREMOLO STRENGTH (R55)" }
-  - { ref: C23, part: "Capacitor", value: "not legible", role: "Shunt from the top of TREMOLO STRENGTH (R55) to ground — value unclear on the scan: only a trailing \"5\" is visible against the vertical ground wire, with preceding digits or decimal point obscured (possible readings include 0.5 µF, 0.05 µF or 0.005 µF)" }
-  - { ref: R55, part: "Potentiometer", value: "100 kΩ", role: "TREMOLO STRENGTH depth control; wiper feeds V6B's grid and J2 ring" }
+  - { ref: C23, part: "Capacitor", value: "not legible", role: "Shunt from the top of TREMOLO STRENGTH (R55) to ground — value unclear on the scan: only a trailing \"5\" is visible against the vertical ground wire, with preceding digits or decimal point obscured (possible readings include 0.5 µF, 0.05 µF or 0.005 µF). The 1484 factory sheet prints 0.5 µF for the same part" }
+  - { ref: R55, part: "Potentiometer", value: "100 kΩ", role: "TREMOLO STRENGTH depth control; wiper feeds V6B's grid and J2's tremolo contact" }
   - { ref: R56, part: "Resistor", value: "27 kΩ", role: "V6B cathode resistor to ground, printed 1.5 V. Printed 27K on the 1485 scan (versus 68K on the 1484 factory scan)" }
   - { ref: R57, part: "Resistor", value: "15 MΩ", role: "Drawn from V6B's plate (pin 1) to its cathode (pin 3); present on the 1485 scan (absent on the 1484 factory scan)" }
   # --- power supply --------------------------------------------------------------
@@ -170,5 +170,5 @@ items:
   - { ref: SW4, part: "Switch", value: "SPDT", role: "Two-position ground (polarity) switch, lettered SW4 / \"GRD SW\", connecting C31 to either mains lead on the cord side of SW3 and F1" }
   - { ref: C31, part: "Capacitor", value: "0.05 µF", role: "Line-to-chassis capacitor on SW4, lettered C31 — period practice, never fitted in a modern build" }
   - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse on the second mains lead into T1 primary, printed \"3 AMP FUSE\"" }
-  - { ref: "—", part: "AC outlet", value: "Unswitched convenience", role: "Two-prong receptacle symbol drawn directly across the AC plug leads on the cord side of both SW3 and the 3 A fuse (unswitched and unfused; annotation only)" }
+  - { ref: "—", part: "AC outlet", value: "Unswitched convenience", role: "Unlettered symbol, a circle with two bars, drawn directly across the AC plug leads on the cord side of both SW3 and the 3 A fuse. Read here as a two-prong receptacle, unswitched and unfused (annotation only)" }
   - { ref: PL1, part: "Pilot lamp", value: "No. 47", role: "Pilot lamp across the 6.3 V heater winding, printed \"PL 47\"" }
