@@ -370,6 +370,11 @@ export function layoutAlt(amp, style = 'current') {
     : `${name} ${board} layout — an original diagram redrawn from the published layout drawing, showing the principal parts in the order that drawing places them on the board${drawn}.`;
 }
 
+/** "1955–1960", or a single year when only one is documented. */
+export function eraText(era) {
+  return era.start === era.end ? `${era.start}` : `${era.start}–${era.end}`;
+}
+
 // A per-amp meta description built from the circuit's own metadata (era, output,
 // tube lineup, topology) so every amp page reads distinctly — 5E1 vs 5F1, etc.
 // The closing sentence names what every page carries, so it claims no checking.
@@ -380,7 +385,7 @@ export function ampMetaDescription(m) {
   const pi = m.topology?.phase_inverter && m.topology.phase_inverter !== 'none'
     ? `${m.topology.phase_inverter} phase inverter` : null;
   const topo = [bias, pi].filter(Boolean).join(', ');
-  const era = m.era ? `${m.era.start}–${m.era.end}` : '';
+  const era = m.era ? eraText(m.era) : '';
   const artifacts = 'Redrawn schematic, simulated operating point, parts list and cited sources.';
   return `${m.name_style} (${era}), ${m.wattage} W on ${tubes}` +
     (topo ? `, ${topo}` : '') + `, ${rect} rectifier. ` + artifacts;
@@ -1012,7 +1017,10 @@ export function corpusByFamily() {
     if (!groups.has(key)) {
       groups.set(key, {
         key,
-        title: fam ? fam.title : style,
+        // a circuit no history family links: name the group, not the raw enum value
+        title: fam ? fam.title
+          : style === ERA_STYLE_PLACEHOLDER ? 'Other circuits'
+          : `Other ${style[0].toUpperCase()}${style.slice(1)} circuits`,
         href: fam ? `/history/${fam.slug}/` : null,
         inHistory: !!fam,
         amps: [],

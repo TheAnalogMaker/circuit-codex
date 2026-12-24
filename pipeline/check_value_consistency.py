@@ -734,7 +734,7 @@ _ERA_MFD = re.compile(r"^(\d+(?:\.\d+)?)MFD$")
 # A twin can, lettered the way the era sheets lettered it: sections joined by a
 # slash with the unit written once — "25/25MFD", "50+50MFD".
 _ERA_MULTI_MFD = re.compile(r"^(\d+(?:\.\d+)?(?:\s*[/+]\s*\d+(?:\.\d+)?)+)MFD$")
-_ERA_PF = re.compile(r"^(\d+(?:\.\d+)?)PF$")
+_ERA_PF = re.compile(r"^(\d+(?:\.\d+)?)PF(?:-(\d+(?:\.\d+)?))?$")
 _ERA_FILM = re.compile(r"^(\.\d+|\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?$")
 _ERA_VOLTS = re.compile(r"^(\d+(?:\.\d+)?)V\b")
 
@@ -793,7 +793,8 @@ def read_era(value: str, cat: str, dim=_UNSET) -> Reading | None:
         if m:
             n = _dec(m.group(1))
             return Reading("sheet(era)", raw, "farads",
-                           None if n is None else n * Decimal("1E-12"), volts)
+                           None if n is None else n * Decimal("1E-12"),
+                           volts or (_dec(m.group(2)) if m.group(2) else None))
         m = _ERA_FILM.match(v1)
         if m:
             n = _dec(m.group(1))            # bare decimal microfarads
