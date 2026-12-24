@@ -23,7 +23,7 @@ Sheet layout:
     bias line.
   - Bottom right: mains side (AC switch, 2 A fuse, two-position SPDT ground
     switch + .05u 600V cap; no standby switch), power supply (T1 = TR1-125P6A,
-    330-0-330 V AC, GZ34 full-wave, two separate parallel 16u 450V reservoir
+    330-0-330 V AC, GZ34 full-wave, two parallel 16u 450V reservoir
     caps, choke L1 = TR2-125C3A, 10k 1W droppers), -45 V fixed-bias supply
     (100k 5%, diode, 25u 50V + to ground, 43k 5% bleeder), and 6.3 V pilot lamp.
 
@@ -542,7 +542,7 @@ s.wire(340.0, YPW + 3.74, 340.0, BY)
 s.wire(326.0, BY, 378.0, BY)
 s.junction(340.0, BY)
 
-# Two separate parallel 16u 450V reservoir caps (CF1 + CF2) -> B+1
+# Two parallel 16u 450V reservoir caps (CF1 + CF2) -> B+1
 s.junction(346.0, BY)
 s.sym("C", "CF1", "16u", 346.0, BY + 3.81, lx=2.0, ly=0.0)
 s.gnd(346.0, BY + 7.62)
@@ -615,7 +615,7 @@ s.glabel("HTR B", PLX, YBI + 7.5, 270)
 s.note(
     "Drawn from the published Fender 'Vibrolux' Model 6G11 (I-FA, marked 'P/B') facts; "
     "not a trace. Both Bass pots (VR1, VR4) leave their CW lug bare as wired on the layout page; "
-    "CINT reads '.05 200' on the layout (unclear '.05'/'.06' on the schematic). "
+    "CINT's 200 V rating is printed on the layout only. V3B's plate prints 364 V on the schematic, 365 V on the layout. The pedal jack's ground is inferred. "
     "Omitted: the 6.3 V heater winding (centre tap grounded), the 5 V rectifier filament winding, "
     "tube heaters and the loudspeaker. Jacks are drawn with nothing plugged in."
 )
