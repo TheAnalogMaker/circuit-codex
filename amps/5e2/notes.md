@@ -4,8 +4,12 @@ The 5E2 is the narrow-panel tweed Princeton of 1955–1956: a single 12AX7, a
 single-ended cathode-biased 6V6GT, a 5Y3GT rectifier, a choke-filtered power
 supply and a passive tone control ahead of the volume pot. It is the direct
 counterpart to the 5E1 Champ — same tube complement, same rail voltages
-(+320 / +305 / +260 V) and same filter choke — with the Princeton's tone
-control added between V1A and V1B.
+(+320 / +305 / +260 V), and a filter choke in the same place — with the
+Princeton's tone control added between V1A and V1B.
+
+Neither E-EE page prints a date, a power rating or a cabinet style. The years,
+the 5 W figure and the remarks on later Princetons are general background, not
+readings from the drawing cited here.
 
 One naming caution: later amps carrying the Princeton name are different
 circuits. The brown 6G2 (1961 on) and the blackface Princeton and Princeton
@@ -13,13 +17,19 @@ Reverb moved to a fixed-bias push-pull pair of 6V6GTs at roughly 12–15 W.
 
 ## Circuit walkthrough (short form)
 
-Two switching input jacks (each with its own 68 kΩ stopper; a 1 MΩ leak from
-jack 1's tip to ground, jack 2's shunt contact wired to jack 1's tip, and
-jack 1's shunt contact grounded) → **V1A** (12AX7 pins 1–2–3, 100 kΩ plate
+Two switched input jacks (each with its own 68 kΩ stopper, and a 1 MΩ leak from
+jack 1's tip to ground) → **V1A** (12AX7 pins 1–2–3, 100 kΩ plate
 load, 1.5 kΩ cathode bypassed by 25 µF) → **tone and volume network** → **V1B**
 (12AX7 pins 6–7–8, 100 kΩ plate load, 1.5 kΩ *unbypassed* cathode) → 0.02 µF ·
 600 V coupling → **V2** 6V6GT (cathode-biased, 470 Ω bypassed by 25 µF, 220 kΩ
 grid leak on the schematic) → single-ended output transformer → speaker.
+
+Each input jack has a shunt contact that opens when a plug goes in: jack 1's
+rests on ground, jack 2's on jack 1's tip. A guitar in jack 1 drives both
+stoppers in parallel (34 kΩ) at full level. A guitar in jack 2 alone finds jack
+1's tip grounded, so the two stoppers form a divider that halves the signal, and
+the 1 MΩ leak is shorted. With nothing plugged in, V1A's grid returns to ground
+through both stoppers.
 
 The tone and volume network sits ahead of V1B and differs substantially from
 the later 5F2-A. Two capacitor-coupled branches leave V1A's plate:
@@ -55,7 +65,7 @@ Tone pot on the layout sheet.
 
 The 5E2 and the later 5F2-A share the same three-tube complement, two 1.5 kΩ
 gain-stage cathodes (V1A bypassed, V1B unbypassed), 22 kΩ negative feedback to
-V1B's cathode, and 470 Ω / 25 µF output cathode bias, yet differ in four clear
+V1B's cathode, and 470 Ω / 25 µF output cathode bias, yet differ in three clear
 ways:
 
 - **Power-supply filtering:** the 5E2 uses a filter choke between the +320 V
@@ -69,30 +79,38 @@ ways:
   The 5F2-A drops the 100 kΩ resistor, uses a 1 MΩ Tone pot whose wiper takes
   the coupler directly at the Volume top, and sends the 500 pF leg to the
   Volume *wiper*.
-- **Mains switch:** the 5E2 layout mounts the SPST power switch on the back of
-  the Tone pot.
-- **Voltage chart:** the 5E2 drawing prints all eight DC node voltages
-  directly (+320, +305, +260, +150, +150, +1.5, +1.5, +19 V), whereas the
-  5F2-A drawing prints no voltage chart.
+- **Voltage chart:** the 5E2 drawing prints eight DC voltages (+320, +305,
+  +260, +150, +150, +1.5, +1.5, +19 V), whereas the 5F2-A drawing prints no
+  voltage chart.
+
+The 5F2-A values here come from [its own page](/amps/5f2a/) and the drawing cited
+there. The [5F2](/amps/5f2/) sits between the two.
 
 ## Source discrepancies and omitted markings
 
 - **6V6GT grid leak (R9):** the E-EE schematic prints 220 kΩ while the E-EE
-  layout prints 270 kΩ. Both are standard cathode-bias values well within the
-  6V6GT's 500 kΩ maximum; the schematic and DC netlist use 220 kΩ.
+  layout prints 270 kΩ. Both figures are legible, and no printed voltage can
+  settle which was fitted. Both are within the 6V6GT's 500 kΩ maximum for
+  cathode bias; the redrawn schematic and the simulation use 220 kΩ.
 - **Unprinted ratings and part numbers:** neither page prints transformer or
   choke part numbers, choke inductance or DC resistance, HT winding voltage,
   output-transformer impedance, potentiometer tapers, or resistor wattages. The
-  DC model estimates the choke's resistance at ≈350 Ω from the printed
+  5 kΩ : 8 Ω on the output transformer is an assumed, typical load. The DC model estimates the choke's resistance at ≈350 Ω from the printed
   +320 → +305 V drop at the stage currents (~43 mA).
+- **0.005 µF tone capacitor (C4):** only the layout gives a rating, and its
+  small lettering is blotted on the available scan; it appears to read 600.
 - **500 pF tone capacitor (C2):** neither page prints a voltage rating.
   Because one lead connects directly to V1A's plate (+150 V DC, higher at
   warm-up), a replacement must be rated for plate voltage (e.g. 500–600 V).
 - **Heater wiring:** the schematic notes 6.3 V filaments and pilot lamp with
   one end of the winding grounded. The layout straps 12AX7 pins 4 and 5
   together as the fed leg and grounds pin 9 (6.3 V parallel), and straps
-  6V6GT pins 1 and 2 together to ground with pin 7 fed. The pilot lamp takes
-  the single fed lead and returns through the chassis.
+  6V6GT pins 1 and 2 together to ground with pin 7 fed. The pilot lamp
+  hangs on the fed lead; its return is not drawn. The redrawn schematic leaves
+  out the heaters, the pilot lamp and the 5 V winding, which feeds the 5Y3GT
+  filament on pins 2 and 8 (B+1 is taken from pin 8).
+- **6V6GT plate voltage:** neither page prints one. The +305 V figure is on the
+  supply end of the output transformer, which also feeds the screen.
 - **Voltage notice:** Fender's tolerance notice ("+ OR - 20%") appears on the
   layout sheet only, not on the schematic sheet.
 
@@ -101,7 +119,9 @@ ways:
 Both E-EE sheets print the same eight node voltages: +320 / +305 / +260 V on
 the B+ rails, +150 V on both 12AX7 plates, +1.5 V on both 12AX7 cathodes, and
 +19 V on the 6V6GT cathode. The rails are checked against a tighter ±8 %
-internal target because the choke's DCR is estimated from the printed 15 V
-drop, while tube pins carry the layout sheet's printed ±20 % tolerance.
+target, while tube pins carry the layout sheet's printed ±20 % tolerance.
+The choke's 350 Ω was worked out from the printed +320 → +305 V drop, so the
++305 V rail agrees by construction and tests nothing; the other six nodes are the
+real comparison.
 See the operating-point table on this page for the exact simulated figures and
 deviations.

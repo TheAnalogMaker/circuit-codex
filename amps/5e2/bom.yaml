@@ -1,39 +1,40 @@
 # Parts list — reference designators match schematic.kicad_sch exactly.
 # The E-EE source sheets assign no designators; numbering is Circuit Codex's own.
-notes: "Drawing code E-EE prints no resistor wattages, potentiometer tapers, transformer or choke part numbers, choke inductance or DCR, or a voltage rating for C2 (500 pF, which sees V1A plate DC). The schematic prints the 6V6GT grid leak (R9) as 220 kΩ while the layout prints 270 kΩ; this parts list and the DC netlist carry the schematic's 220 kΩ."
+notes: "Drawing code E-EE prints no resistor wattages, potentiometer tapers, transformer or choke part numbers, choke inductance or DCR, resistor or capacitor types, or a voltage rating for C2 (500 pF, which sees V1A plate DC); the types listed here are typical, not read from the drawing. The 1 MΩ leak stands on jack 1's tip, so jack 1's contact shorts it whenever jack 1 is empty. The schematic prints the 6V6GT grid leak (R9) as 220 kΩ while the layout prints 270 kΩ; this parts list and the DC netlist carry the schematic's 220 kΩ."
 items:
-  - { ref: "—", part: "Switching phone jack",      value: "1/4 in",              role: "Input 1 (high); shunt contact grounded (shown as IN 1 flag on the schematic)" }
-  - { ref: "—", part: "Switching phone jack",      value: "1/4 in",              role: "Input 2 (low); shunt contact wired to jack 1 tip (shown as IN 2 flag on the schematic)" }
+  - { ref: J1,  part: "Jack socket, switched",     value: "1/4 in",              role: "Input 1; its shunt contact grounds the tip with nothing plugged in" }
+  - { ref: J2,  part: "Jack socket, switched",     value: "1/4 in",              role: "Input 2; its shunt contact returns to input 1's tip" }
   - { ref: J3,  part: "Phone jack",                value: "1/4 in",              role: "Speaker jack; output-transformer secondary hot and NFB takeoff" }
-  - { ref: R1,  part: "Carbon comp resistor",      value: "68 kΩ · ½ W",         role: "Input grid stopper, jack 1" }
-  - { ref: R2,  part: "Carbon comp resistor",      value: "68 kΩ · ½ W",         role: "Input grid stopper, jack 2" }
-  - { ref: R3,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",          role: "Input grid leak, jack 1 tip to ground" }
-  - { ref: R4,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",        role: "V1A plate load" }
-  - { ref: R5,  part: "Carbon comp resistor",      value: "1.5 kΩ · ½ W",        role: "V1A cathode bias" }
-  - { ref: R6,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",        role: "Coupler series resistor between C3 and the Volume top / Tone wiper node" }
-  - { ref: R7,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",        role: "V1B plate load" }
-  - { ref: R8,  part: "Carbon comp resistor",      value: "1.5 kΩ · ½ W",        role: "V1B cathode bias (unbypassed)" }
-  - { ref: R9,  part: "Carbon comp resistor",      value: "220 kΩ · ½ W",        role: "6V6GT grid leak (schematic prints 220 kΩ; layout prints 270 kΩ)" }
-  - { ref: R10, part: "Wirewound resistor",        value: "470 Ω · 1 W",         role: "6V6GT cathode bias (wattage not printed on E-EE; ~0.77 W dissipated at +19 V)" }
-  - { ref: R11, part: "Power resistor",            value: "22 kΩ · 1 W",         role: "Rail dropper B+2 → B+3 (wattage not printed on E-EE)" }
-  - { ref: R12, part: "Carbon comp resistor",      value: "22 kΩ · ½ W",         role: "Negative feedback, speaker → V1B cathode" }
+  - { ref: R1,  part: "Carbon comp resistor",      value: "68 kΩ",         role: "Input grid stopper, jack 1" }
+  - { ref: R2,  part: "Carbon comp resistor",      value: "68 kΩ",         role: "Input grid stopper, jack 2" }
+  - { ref: R3,  part: "Carbon comp resistor",      value: "1 MΩ",          role: "Input grid leak, jack 1 tip to ground" }
+  - { ref: R4,  part: "Carbon comp resistor",      value: "100 kΩ",        role: "V1A plate load" }
+  - { ref: R5,  part: "Carbon comp resistor",      value: "1.5 kΩ",        role: "V1A cathode bias" }
+  - { ref: R6,  part: "Carbon comp resistor",      value: "100 kΩ",        role: "Coupler series resistor between C3 and the Volume top / Tone wiper node" }
+  - { ref: R7,  part: "Carbon comp resistor",      value: "100 kΩ",        role: "V1B plate load" }
+  - { ref: R8,  part: "Carbon comp resistor",      value: "1.5 kΩ",        role: "V1B cathode bias (unbypassed)" }
+  - { ref: R9,  part: "Carbon comp resistor",      value: "220 kΩ",        role: "6V6GT grid leak (schematic prints 220 kΩ; layout prints 270 kΩ)" }
+  - { ref: R10, part: "Power resistor",        value: "470 Ω",         role: "6V6GT cathode bias (wattage not printed on E-EE; ~0.77 W dissipated at +19 V)" }
+  - { ref: R11, part: "Power resistor",            value: "22 kΩ",         role: "Rail dropper B+2 → B+3 (wattage not printed on E-EE)" }
+  - { ref: R12, part: "Carbon comp resistor",      value: "22 kΩ",         role: "Negative feedback, speaker → V1B cathode" }
   - { ref: VR1, part: "Potentiometer",             value: "1 MΩ",                role: "Volume (taper not printed on E-EE)" }
   - { ref: VR2, part: "Potentiometer",             value: "250 kΩ",              role: "Tone — pre-volume blend between C2 (500 pF from V1A plate) and C4 (0.005 µF to ground); wiper feeds Volume top and R6; carries SPST power switch SW1 on the layout sheet (taper not printed on E-EE)" }
   - { ref: C1,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",        role: "V1A cathode bypass" }
   - { ref: C2,  part: "Mica capacitor",            value: "500 pF",              role: "Tone treble feed, V1A plate → Tone pot top lug (voltage rating not printed on either E-EE page; sees V1A plate DC)" }
   - { ref: C3,  part: "Coupling capacitor",        value: "0.02 µF · 600 V",     role: "V1A plate → R6 → Tone wiper / Volume top" }
-  - { ref: C4,  part: "Film capacitor",            value: "0.005 µF · 600 V",    role: "Tone cut, Tone pot bottom lug → ground (layout prints \".005 600\"; schematic prints \".005\")" }
+  - { ref: C4,  part: "Film capacitor",            value: "0.005 µF · 600 V",    role: "Tone cut, Tone pot bottom lug → ground (600 V appears on the layout page only, in blotted lettering; schematic prints \".005\")" }
   - { ref: C5,  part: "Coupling capacitor",        value: "0.02 µF · 600 V",     role: "V1B plate → 6V6GT grid" }
   - { ref: C6,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",        role: "6V6GT cathode bypass" }
   - { ref: C7,  part: "Electrolytic capacitor",    value: "8 µF · 450 V",        role: "Filter, B+1 (reservoir)" }
   - { ref: C8,  part: "Electrolytic capacitor",    value: "8 µF · 450 V",        role: "Filter, B+2" }
   - { ref: C9,  part: "Electrolytic capacitor",    value: "8 µF · 450 V",        role: "Filter, B+3" }
   - { ref: C10, part: "Film capacitor",            value: "0.05 µF · 600 V",     role: "Mains line cap: transformer side of fuse → chassis" }
-  - { ref: L1,  part: "Filter choke",              value: "≈350 Ω DCR",          role: "B+1 → B+2 filter (inductance, DCR and part number not printed on E-EE; DCR estimated from +320 → +305 V drop)" }
+  - { ref: L1,  part: "Filter choke",              value: "≈350 Ω DCR",          role: "B+1 → B+2 filter (inductance, DCR and part number not printed on E-EE; DCR estimated from the +320 → +305 V drop, so B+2 agrees by construction)" }
   - { ref: V1,  part: "Preamp tube",               value: "12AX7",               role: "Both gain stages (V1A pins 1-2-3, V1B pins 6-7-8)" }
   - { ref: V2,  part: "Power tube",                value: "6V6GT",               role: "Single-ended output" }
   - { ref: V3,  part: "Rectifier tube",            value: "5Y3GT",               role: "Full-wave rectifier (V3A/V3B)" }
-  - { ref: T1,  part: "Power transformer",         value: "HT c.t. · 6.3 V · 5 V", role: "Mains transformer (part number and HT voltage not printed on E-EE; +320 V reservoir implies ≈325-0-325)" }
-  - { ref: T2,  part: "Output transformer",        value: "≈5 kΩ : 8 Ω",         role: "Single-ended output (part number and impedance not printed on E-EE; typical SE 6V6 load)" }
+  - { ref: T1,  part: "Power transformer",         value: "HT c.t. · 6.3 V · 5 V", role: "Mains transformer (part number and HT voltage not printed on E-EE)" }
+  - { ref: T2,  part: "Output transformer",        value: "≈5 kΩ : 8 Ω",         role: "Single-ended output (part number and impedance not printed on E-EE; assumed, a typical SE 6V6 load)" }
   - { ref: F1,  part: "Fuse",                      value: "2 A",                 role: "AC-line fuse" }
   - { ref: SW1, part: "Switch",                    value: "SPST",                role: "AC power switch (mounted on the back of Tone pot VR2 on the E-EE layout sheet)" }
+  - { ref: "—", part: "Pilot lamp",                value: "6.3 V",               role: "Pilot light on the 6.3 V heater feed (not on the redrawn schematic; lamp type not printed)" }

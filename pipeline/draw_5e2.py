@@ -6,7 +6,8 @@ schematic and layout sheets — see amps/5e2/meta.yaml). Redrawn from circuit
 facts; never traced from a factory drawing.
 
 Key E-EE details captured here:
-- Dual switching input jacks with 1M leak R3 at jack 1's tip (jack side of R1).
+- Two switched input jacks, contacts drawn, with 1M leak R3 at jack 1's tip
+  (jack side of R1).
 - 12AX7 socket pins per E-EE layout: V1A = pins 1-2-3 (unit 2), V1B = pins
   6-7-8 (unit 1).
 - Pre-volume tone network (identical on both E-EE pages):
@@ -28,29 +29,36 @@ s = Sch()
 
 Y = 100.0   # main signal row
 
-# ---- input jacks: switching pair, 68k stoppers, 1M leak at jack 1 tip ---
-# Drawn as named input flags (IN 1 / IN 2) matching 5e1/5f2a/6g2/aa964/ab763,
-# so the DC checker does not close J1's unplugged shunt contact across R3.
-# On both E-EE pages, J1's shunt contact grounds and J2's connects to J1 tip.
-s.glabel("IN 1", 28, 94.0, 180)
-s.glabel("IN 2", 28, 106.0, 180)
-s.wire(28, 94.0, 36, 94.0)
-s.wire(28, 106.0, 36, 106.0)
+# ---- input: two switched jacks, 68k stoppers, 1M leak at jack 1's tip ----
+# Both E-EE pages draw both shunt contacts: jack 1's to ground, jack 2's to
+# jack 1's tip.
+JX = 14.0         # jack centres (mirrored: contacts face right)
+CX = JX + 5.08    # jack contact column
+j1 = s.jack_sw("J1", "input 1", JX, 96.54, mirror=True, lx=-17.0, ly=-0.8)
+j2 = s.jack_sw("J2", "input 2", JX, 108.54, mirror=True, lx=-17.0, ly=-0.8)
+s.wire(CX, j1["norm"][1], CX + 2.5, j1["norm"][1])
+s.wire(CX + 2.5, j1["norm"][1], CX + 2.5, j1["sleeve"][1])
+s.wire(CX, j1["sleeve"][1], CX + 2.5, j1["sleeve"][1])
+s.gnd(CX + 2.5, j1["sleeve"][1], 0)
+s.wire(CX, j2["norm"][1], 29, j2["norm"][1])
+s.wire(29, j2["norm"][1], 29, 94.0)
+s.junction(29, 94.0)
+s.wire(CX, j2["sleeve"][1], CX + 2.5, j2["sleeve"][1])
+s.gnd(CX + 2.5, j2["sleeve"][1], 0)
 
-# 1M grid leak R3 hangs at jack 1's tip (jack side of R1), as both E-EE pages draw it
-s.junction(36, 94.0)
-s.wire(36, 94.0, 36, 90.0)
-s.sym("R", "R3", "1M", 36, 86.19, lx=-7.4, ly=-0.8)
-s.wire(36, 82.38, 36, 80.38)
-s.gnd(36, 80.38, 180)
+# 1M grid leak R3 stands at jack 1's tip (jack side of R1), as both E-EE pages draw it
+s.junction(34, 94.0)
+s.wire(34, 94.0, 34, 90.0)
+s.sym("R", "R3", "1M", 34, 86.19, lx=-7.4, ly=-0.8)
+s.gnd(34, 82.38, 90)
 
 # 68k grid stoppers meeting at the V1A grid bus (x=54)
 l1, r1 = s.series_h("R", "R1", "68k", 44, 94.0)
-s.wire(36, 94.0, l1, 94.0)
+s.wire(CX, 94.0, l1, 94.0)
 s.wire(r1, 94.0, 54, 94.0)
 
 l2, r2 = s.series_h("R", "R2", "68k", 44, 106.0)
-s.wire(36, 106.0, l2, 106.0)
+s.wire(CX, 106.0, l2, 106.0)
 s.wire(r2, 106.0, 54, 106.0)
 
 s.wire(54, 94.0, 54, 106.0)
@@ -148,7 +156,7 @@ s.wire(192, v2["p"][1], 192, 87.46)
 s.wire(192, 87.46, 223.11, 87.46)
 
 # ---- output transformer (single-ended) + speaker jack -------------------
-s.sym("OT_SE", "T2", "SE 5k:8", 232, 90)
+s.sym("OT_SE", "T2", "SE 5k:8 (assumed)", 232, 90)
 s.wire(223.11, 92.54, 219, 92.54)
 s.wire(219, 92.54, 219, 96.5)
 s.glabel("B+2", 219, 96.5, 270)
@@ -163,7 +171,7 @@ s.junction(248, 92.54)
 s.gnd(248, 92.54)
 
 # ---- power supply: AC primary, 5Y3GT, choke, 3x 8u/450V, 22k dropper ----
-s.caption("Power supply — 5Y3GT full-wave, choke-filtered (heaters omitted)", 20, 146, 1.5)
+s.caption("Power supply — 5Y3GT full-wave, choke-filtered (heaters not drawn)", 20, 146, 1.5)
 s.glabel("AC A", 20, 160.92, 180)
 s.wire(20, 160.92, 26, 160.92)
 swl, swr = s.switch("SW1", "SPST", 40, 160.92)
@@ -229,7 +237,7 @@ s.wire(214, 168, 214, 174)
 s.glabel("B+3", 214, 168, 90)
 
 s.write(OUT, [
-    "Princeton 5E2 (E-EE): single-ended 6V6GT, pre-volume tone control, choke supply. Heaters and 5V rectifier winding omitted — see notes.",
-    "Input jacks 1 & 2 are switching (jack 1 shunt grounded, jack 2 shunt to jack 1 tip). Schematic prints R9 as 220k; layout prints 270k. SW1 mounts on VR2.",
+    "Princeton 5E2 (E-EE): single-ended 6V6GT, pre-volume tone control, choke supply. 6.3 V heater winding, pilot lamp and 5 V rectifier winding not drawn — see notes.",
+    "Grid leak R9: the schematic page prints 220K, the layout page 270 K. SW1 is on the back of VR2.",
 ])
 print(f"wrote {OUT}")

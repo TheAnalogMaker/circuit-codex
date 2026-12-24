@@ -16,14 +16,14 @@ symbols:
   # discrete resistor: the sheet draws the choke itself as L1.
   RCHOKE: L1
 
-series_bridge:
-  # The 1 M input leak (R3) hangs from jack 1's tip, jack side of R1, as both
-  # E-EE pages draw it; R1 carries no DC grid current, so the netlist's
-  # R3 G1A 0 runs G1A through it.
-  R1: "68 k jack-1 grid stopper — netlist node G1A runs through it to the 1 M leak at the jack-1 tip"
+element_pins:
+  # V1B's grid returns to ground through the 1 MΩ volume control: wiper (2)
+  # -> track -> grounded bottom lug (3).
+  RVOL: [VR1.2, VR1.3]
 
-netlist_undrawn:
-  RVOL: "DC representation of the 1 MΩ Volume pot VR1 (wiper G1B to ground; VR1 itself is drawn)"
+# Input jacks J1 and J2 draw their shunt contacts (cx:JACK_SW), closed with
+# nothing plugged in. So R1 and R2 return V1A's grid to ground through the
+# contacts, as netlist.cir has them, and R3 is shorted at jack 1's tip.
 
 # Draft landing: leave unclaimed until maintainer review.
 # schematic_claim: verified

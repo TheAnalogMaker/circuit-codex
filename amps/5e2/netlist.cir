@@ -7,13 +7,17 @@
 *  - B+1 = 320 V per the printed E-EE schematic and layout voltages.
 *  - Downstream nodes are DERIVED by simulation, never asserted.
 *  - Choke modeled as its estimated DCR (RCHOKE): the printed 320 -> 305 V
-*    drop over ~43 mA is ~350 ohm (inductance/DCR not printed on E-EE).
+*    drop over ~43 mA is ~350 ohm (inductance/DCR not printed on E-EE). BP2
+*    therefore agrees with its printed 305 V by construction and tests nothing.
 *  - Output transformer primary DCR omitted, so the 6V6GT plate sits at its
-*    B+ node (B+2); the screen ties to the same node on this circuit.
+*    B+ node (B+2); the screen ties to the same node on this circuit. The
+*    drawing prints no plate voltage.
 *  - The tone/volume network is fully capacitor-coupled from V1A's plate
-*    (C2 500p to Tone lug 3, C3 0.02u to R6 100k to Tone wiper / Volume top).
+*    (C2 500p to one end of Tone, C3 0.02u to R6 100k to Tone wiper / Volume top).
 *    V1B's grid returns to ground through the 1M Volume pot at DC (RVOL).
-*  - Input 68k grid stoppers omitted (carry no DC grid current).
+*  - Nothing plugged in: jack 1's contact grounds its tip and jack 2's returns
+*    to jack 1's tip, so both 68k stoppers (R1, R2) run from V1A's grid to
+*    ground. The 1M leak (R3) on jack 1's tip is shorted and not modeled.
 *  - 6V6GT grid leak R9 = 220k per E-EE schematic (p2 layout prints 270k).
 *  - NFB resistor R12 (22k) included: it parallels V1B's unbypassed 1.5k
 *    cathode at DC through the speaker secondary's ~0 ohm DCR.
@@ -27,10 +31,11 @@ VBP1 BP1 0 DC 320
 RCHOKE BP1 BP2 350
 R11 BP2 BP3 22k
 
-* V1A input stage (grid returned to ground through 1M leak R3 at DC)
+* V1A input stage (grid returned to ground through R1 and R2, jacks at rest)
 R4  BP3 P1A 100k
 XV1A P1A G1A K1A 12AX7
-R3  G1A 0 1meg
+R1  G1A 0 68k
+R2  G1A 0 68k
 R5  K1A 0 1.5k
 
 * V1B driver stage (grid returned to ground through 1M volume pot at DC)
