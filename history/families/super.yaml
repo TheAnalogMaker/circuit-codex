@@ -50,27 +50,42 @@ models:
     years: { start: 1953, end: 1954 }
     wattage: null
     output: "push-pull 2x6L6"
-    tubes: [12AY7, 6L6G, 6L6G, 5U4G]
+    tubes: [6SC7, 6SC7, 6SC7, 6L6G, 6L6G, 5U4G]
+    era_note: >-
+      Both pages of the 5C4 drawing show octal 6SC7 preamp tubes and give 12AY7,
+      12AY7 and 12AX7 in parentheses for the latest models. The linked circuit
+      entry draws that latest version.
     key_change: >-
-      Adds a speaker jack and external-speaker jack under the chassis over the 5B4;
-      output stage and tube complement otherwise unchanged.
-    circuit_ref: null
+      Adds a speaker jack and external-speaker jack under the chassis over the 5B4
+      (page 1 notes early models had only one speaker jack, and later models added
+      a 1 MΩ feedback resistor from the voice coil to the second 6L6G grid). The
+      CBS-era reprint shows three octal 6SC7 dual triodes — two paralleled,
+      grid-leak-biased input stages and a grounded-bottom paraphase inverter —
+      with parenthetical (12AY7), (12AY7), (12AX7) substitutions printed on both
+      pages, feeding a cathode-biased 6L6G pair on a 5U4G rectifier. Neither page
+      prints a voltage chart.
+    circuit_ref: "5c4"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'V Front Super' — speaker and external-speaker jacks added at 5C4"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-v-front-super"
-      - desc: "Fender 'Super' 5C4 schematic archived at EL34World (designation-indexed anchor; drawing not reproduced)"
+      - desc: "Fender, \"Super-Amp\" Model 5C4 schematic and layout (CBS-era reprint, no drawing code; footed Columbia Records Distribution Corp., Santa Ana). Supplies the tube complement (6SC7 with parenthetical 12AY7/12AY7/12AX7 substitutions, 2×6L6G, 5U4G), component values, transformer numbers (6516, 1848), and running-change notes. Not reproduced here; archived at EL34World."
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_super_5c4.pdf"
   - designation: "5D4"
     name: "Super 5D4 (wide-panel tweed)"
     years: { start: 1954, end: 1955 }
     wattage: null
     output: "push-pull 2x6L6"
-    tubes: [12AY7, 6L6G, 6L6G, 5U4G]
+    tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
     key_change: >-
-      The last wide-panel Super, adding a standby switch (seen on 1954-1955 examples).
-      Still cathode-biased 6L6G into two 10-inch speakers on a 5U4G rectifier, just
-      ahead of the narrow-panel redesign.
-    circuit_ref: null
+      The last wide-panel Super, adding a standby switch lifting the HT centre
+      tap from ground. Fender drawing I-ED uses two 12AY7 input tubes,
+      each with its plates tied and one grid per jack, sharing one 470 Ω 1 W
+      cathode resistor, wiper-fed 1 MΩ volume pots with a
+      1 MΩ blend tone control, a 12AX7 driver and self-balancing paraphase
+      inverter (220 kΩ / 270 kΩ / 50 kΩ), a 1 MΩ feedback resistor from
+      the speaker lead to one 6L6G grid, cathode-biased 6L6G output tubes on 250 Ω 10 W
+      and a 5U4G rectifier.
+    circuit_ref: "5d4"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Super' — standby switch on 1954-55 examples; two 6L6G, 5U4G, cathode bias; schematic references the Super 5D4"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-super"

@@ -63,6 +63,60 @@ stages:
     6V6 load)'
   sim_ip_ma: 28.2493
   sim_ig2_ma: 2.4635
+- amp: '5c4'
+  name_style: Tweed Super-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 390.0
+  screen_node: BP2
+  screen_v: 306.177
+  cathode_node: KOUT
+  cathode_v: 23.612
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: NG4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 1848 — Push-pull output transformer (part number 1848 printed on schematic).
+    Primary and secondary impedances not printed
+  sim_ip_ma: 44.4285
+  sim_ig2_ma: 2.796
+- amp: '5d2'
+  name_style: Tweed Princeton-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: BP2
+  plate_v: 324.762
+  screen_node: BP3
+  screen_v: 241.477
+  cathode_node: K2
+  cathode_v: 14.462
+  rk_total: 470.0
+  rk_per_tube: 470.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: OT — Single-ended output (part number and impedances not printed; layout shows blue
+    plate lead and red B+2 lead)
+  sim_ip_ma: 28.2562
+  sim_ig2_ma: 2.5139
 - amp: '5d3'
   name_style: Wide-panel Tweed Deluxe-style
   tube: '6V6GT'
@@ -90,6 +144,33 @@ stages:
     drawing marks no impedances'
   sim_ip_ma: 30.8706
   sim_ig2_ma: 2.6429
+- amp: '5d4'
+  name_style: Tweed Super-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 370.0
+  screen_node: BP2
+  screen_v: 275.277
+  cathode_node: K66
+  cathode_v: 20.924
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G6A
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull (impedance not marked) — Push-pull output driving two parallel speakers (no
+    part number or impedance printed on I-ED)
+  sim_ip_ma: 39.3458
+  sim_ig2_ma: 2.5013
 - amp: '5e1'
   name_style: Tweed Champ-style
   tube: '6V6GT'

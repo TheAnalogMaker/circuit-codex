@@ -1,0 +1,20 @@
+# Neither page of the Fender Model 5C4 drawing prints a voltage; the layout page
+# carries only the usual +/-20 % voltmeter notice. Every node below is therefore
+# simulated only and never compared with a published figure.
+#
+# B+1 is driven at +390 V, borrowed from the 5E4-A Super drawing. That is a
+# different circuit (fixed-bias 6V6GT pair, 5U4GA rectifier, choke), so +390 V is
+# an assumption, not a published or measured 5C4 voltage.
+source: "No voltage is printed on either page of the Fender Model 5C4 drawing (only the usual ±20 % voltmeter notice). All figures are simulated, for the 12AY7/12AX7 version, from an assumed +390 V first supply rail borrowed from the 5E4-A Super, a different circuit. They are not factory figures."
+nodes:
+  BP2:  { chart: null, note: "6L6G screen rail after the first 10 kΩ dropper from the assumed +390 V reservoir (16 µF smoothed)" }
+  BP3:  { chart: null, note: "preamp and phase-inverter rail after the second 10 kΩ dropper (16 µF smoothed)" }
+  P1:   { chart: null, note: "paralleled V1 plates (250 kΩ load, grounded cathode, 5 MΩ grid leaks). Low because the clean-room 12AY7 model has no grid-current / contact-potential bias (see notes.md)" }
+  P2:   { chart: null, note: "paralleled V2 plates (250 kΩ load, grounded cathode, 5 MΩ grid leaks). Low because the clean-room 12AY7 model has no grid-current / contact-potential bias (see notes.md)" }
+  P3A:  { chart: null, note: "phase-inverter plate, V3A (250 kΩ load; drives V4 and the 250 kΩ / 6.8 kΩ paraphase divider)" }
+  P3B:  { chart: null, note: "phase-inverter plate, V3B (250 kΩ load; drives V5)" }
+  K3:   { chart: null, note: "shared V3 cathode across 2.5 kΩ (25 µF bypassed)" }
+  G3B:  { chart: null, note: "paraphase divider tap (250 kΩ from V4 grid meeting 6.8 kΩ to ground); idles at 0 V with no grid-current model" }
+  NG4:  { chart: null, note: "V4 grid node (DC return is RGL1 + RPP = 256.8 kΩ to ground); idles at 0 V with no grid-current model" }
+  NG5:  { chart: null, note: "V5 grid node (DC return is RGL2 = 250 kΩ to ground); idles at 0 V with no grid-current model" }
+  KOUT: { chart: null, note: "shared 6L6G cathode across 250 Ω · 10 W (25 µF bypassed) — the output stage's entire bias arrangement" }

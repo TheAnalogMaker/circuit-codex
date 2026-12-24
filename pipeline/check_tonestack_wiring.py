@@ -168,12 +168,22 @@ UNCHECKED_NETWORKS = {
     # --- single-knob blends: the pot divides between a treble path and a cut
     # path, so its wiper sits on a third live net. tonestack.js models the cut
     # (trebleCutElements) but not the blend, and the two are different networks.
+    "5c4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
+           "from the channel 1 coupler and a 0.005 uF cut path to ground, with its wiper "
+           "feeding the mixed V3A grid. No lab model.",
+    "5d2": "Passive dual-wiper blend (J-ED, both pages): C2 (0.02 uF) splits to "
+           "C3 (220 pF) -> VR2 (1 M tone) -> C4 (0.005 uF) -> ground and to R5 "
+           "(1 M fixed) -> VR1 (1 M volume) -> ground, with both wipers tied "
+           "together to feed V1B's grid. No lab model.",
     "5d3": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "and a 0.005 uF cut path, with its wiper feeding the next grid. No lab model.",
     "5e2": "Pre-volume single-knob blend (E-EE, both pages): 500 pF from V1A's plate to "
            "one end of the 250 k tone pot, 0.005 uF from the other end to ground, and "
            "the tone wiper tied to the 1 M volume pot's top lug alongside the 100 k "
            "resistor from the 0.02 uF plate coupler. Distinct from the 5F2-A blend. No lab model.",
+    "5d4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
+           "from the Channel 1 volume wiper and a 0.005 uF cut path to ground, with its "
+           "wiper on the V3A grid mixing node. No lab model.",
     "5e3": "Single-knob blend inside the interactive volume pair: the 1 M tone pot "
            "runs from the instrument volume's wiper (the C1 coupler node) through 500 pF "
            "to one end and through 0.005 uF to ground from the other, with its wiper on "
