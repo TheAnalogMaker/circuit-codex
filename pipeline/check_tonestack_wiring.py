@@ -207,6 +207,14 @@ UNCHECKED_NETWORKS = {
              "FMV stack and no lab model.",
 
     # --- networks the lab has no `kind` for at all.
+    "6g6a:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
+                 "0.25 uF capacitors, a 100 pF + 27 kOhm treble branch and a 27 kOhm "
+                 "series resistor into a 25 kOhm-L Bass rheostat, plus a 100 kOhm-L "
+                 "Treble pot (0.02 uF to ground) downstream of V3B (A-FB both pages). "
+                 "No lab model.",
+    "6g6a:normal": "Tapped-ladder network on a 350 kOhm Treble pot with a 70 kOhm tap "
+                   "(same shape and values as 6g6b:normal; A-FB both pages). Not yet "
+                   "added to the lab preset table in site/src/lib/corpus.js.",
     "6g6b:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
                  "0.25 uF capacitors and a 10 kOhm dropper paralleled by a 25 kOhm Bass "
                  "control, and the channel's Treble control sitting in the shared driver "

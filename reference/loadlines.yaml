@@ -570,6 +570,32 @@ stages:
     on this sheet'
   sim_ip_ma: 21.6637
   sim_ig2_ma: 0.2334
+- amp: '6g6a'
+  name_style: Blonde Bassman-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP470
+  plate_v: 470.0
+  screen_node: S5
+  screen_v: 469.979
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -58.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -58.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A13A — Push-pull output (TR3)
+  sim_ip_ma: 19.0382
+  sim_ig2_ma: 0.0451
 - amp: '6g6b'
   name_style: Blonde Bassman-style
   tube: '5881'

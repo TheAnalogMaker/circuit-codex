@@ -1,0 +1,102 @@
+* 6G6-A (Blonde Bassman-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 6G6-A
+* (A-FB) drawing's component values (see meta.yaml); no drawing reproduced.
+* The drawing labels all four preamp bottles 7025 — an alias for the 12AX7
+* (reference/tubes/12ax7.yaml also_known_as) — so every small-signal stage
+* uses the clean-room 12AX7 model.
+*
+* DC conventions — RAILS. Both ends of the choke (TR2 125C1A) and both 5881
+* plates are printed +470 V on A-FB, with no choke DCR or OT primary DCR
+* printed. Both ends are therefore driven at +470 V (BP470 for the reservoir
+* and OT primary centre tap; BP470B for node B, which feeds the two 470 Ohm
+* screen stoppers and the whole dropper chain). The remaining three rails are
+* derived through the drawn droppers:
+*   node B (+470) -> 4.7k 1W (RD1) -> BP450 (PI plate lane) -> 27k 1W (RD2)
+*     -> node A, BP390 (both Normal-channel plate loads);
+*   node B (+470) -> 56k 1W (RD3) -> BP250 (Bass row: V1A load, V1B plate
+*     direct, and both V3 plate loads).
+*
+* Unlike 6G6-B, both channels are AC-coupled ahead of the 470k mixing
+* resistors (0.05 uF after V2B; 0.1 uF after V3B into the 100k-L Treble pot
+* with a 0.02 uF capacitor to ground), and the mixing node feeds V4A's grid
+* directly with no 500 pF capacitor. Consequently, NO DC current flows between
+* V2B plate, V3B plate and V4A grid.
+*
+* RG2B and RG3A are NOT parts: A-FB draws no discrete grid leak at V2B or V3A;
+* each stands for the Volume pot returning that grid to ground (sch_map
+* element_pins). V3B DOES carry a discrete 1 MOhm grid leak (RG3B) behind its
+* 0.05 uF coupling capacitor (CC3A).
+* The input leaks RG1A/RG2A sit at each channel's jack-1 tip, through the
+* 68 kOhm stopper the netlist omits (sch_map series_bridge).
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP470  BP470  0 DC 470
+VBP470B BP470B 0 DC 470
+RD1 BP470B BP450 4.7k
+RD2 BP450  BP390 27k
+RD3 BP470B BP250 56k
+VBIAS  NBIAS 0 DC -58
+
+* --- V1 (7025 = 12AX7) — BASS channel input + cathode follower
+RL1A BP250 P1A 220k
+XV1A P1A G1A K1A 12AX7
+RG1A G1A 0 1meg
+RK1A K1A 0 2700
+
+* V1B — direct-coupled cathode follower: plate straight on BP250, grid on P1A
+XV1B BP250 P1A K1B 12AX7
+RK1B K1B 0 100k
+
+* --- V2 (7025) — NORMAL channel
+RL2A BP390 P2A 100k
+XV2A P2A G2A K2A 12AX7
+RG2A G2A 0 1meg
+RK2A K2A 0 1500
+
+RL2B BP390 P2B 220k
+XV2B P2B G2B K2B 12AX7
+RG2B G2B 0 1meg
+RK2B K2B 0 2700
+* V2B plate AC-couples via 0.05 uF into RM1 (470k) -> G4A (no DC path)
+CC2B P2B M1 0.05u
+RM1  M1 G4A 470k
+
+* --- V3 (7025) — Bass channel later stages
+RL3A BP250 P3A 100k
+XV3A P3A G3A K3A 12AX7
+RG3A G3A 0 1meg
+RK3A K3A 0 1500
+
+CC3A P3A G3B 0.05u
+RL3B BP250 P3B 100k
+XV3B P3B G3B K3B 12AX7
+RG3B G3B 0 1meg
+RK3B K3B 0 1500
+* V3B plate AC-couples via CDR1 (0.1 uF) -> VR6 (100k-L Treble, 0.02 uF to
+* ground) -> RM2 (470k) -> G4A. No DC path from P3B or ground reaches G4A
+* through VR6/CDR1/CTF.
+
+* --- V4 (7025) — long-tailed-pair phase inverter
+RL4A BP450 P4A 82k
+XV4A P4A G4A KPI 12AX7
+RG4A G4A JPI 1meg
+RL4B BP450 P4B 100k
+XV4B P4B G4B KPI 12AX7
+RG4B G4B JPI 1meg
+RTAIL KPI JPI 820
+RT2   JPI NFB 6800
+RPF   NFB 0 4700
+RNFB  NFB 0 56k
+
+* --- 5881 pair — fixed bias via 220k leaks from -58 V, cathodes grounded
+RGL5 NBIAS G5 220k
+XV5 BP470 S5 G5 0 5881
+RS5 BP470B S5 470
+RGL6 NBIAS G6 220k
+XV6 BP470 S6 G6 0 5881
+RS6 BP470B S6 470
+
+* PI plate -> output grid couplers (0.05 uF on A-FB, DC-open)
+C2 P4A G5 0.05u
+C3 P4B G6 0.05u
