@@ -199,3 +199,17 @@ Every part value matched. Fixed:
 
 Open: neither page prints a voltage at the output plates, an output power or a date. The
 26 W shown is our estimate.
+
+### 5C4 (Fender drawing without a code, schematic and layout)
+
+Every part value matched. Fixed:
+
+- Both volume controls were wired the wrong way round. Fender feeds each one at the wiper
+  and joins the ends at the next tube's grid.
+- The load-line file named the output tubes 5881. Fender prints 6L6G.
+- Our notes said the two pages wire the tone control differently. They agree.
+
+Open: neither page prints a voltage, so the supply on this page is assumed and the other
+figures are simulated. Fender draws octal 6SC7 tubes and names 12AY7 and 12AX7 for the latest
+models; we draw the later version, with pin numbers from data sheets. Fender mentions a later
+feedback resistor but does not draw it.

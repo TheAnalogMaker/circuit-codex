@@ -63,6 +63,33 @@ stages:
     6V6 load)'
   sim_ip_ma: 28.2493
   sim_ig2_ma: 2.4635
+- amp: '5c4'
+  name_style: Tweed Super-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 390.0
+  screen_node: BP2
+  screen_v: 306.177
+  cathode_node: KOUT
+  cathode_v: 23.612
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: NG4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 1848 — Push-pull output transformer (part number 1848 printed on schematic).
+    Primary and secondary impedances not printed
+  sim_ip_ma: 44.4285
+  sim_ig2_ma: 2.796
 - amp: '5d2'
   name_style: Tweed Princeton-style
   tube: '6V6GT'
