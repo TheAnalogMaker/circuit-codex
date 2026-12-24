@@ -84,14 +84,13 @@ models:
       rectifier. Each channel gets its own 7025 and a tapped-ladder Bright or
       Normal tone stack with Volume, Treble and Bass, mixing into a 12AX7
       long-tailed-pair phase inverter with a 27 kΩ feedback loop and a
-      direct-coupled bias-vary tremolo. The companion layout sheet in the same
-      PDF already notes the revision that converts the output stage to 6L6GC.
+      direct-coupled bias-vary tremolo.
     circuit_ref: "6g9"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Fender Blonde Tremolux' — 1961-1963, 30-35 W, piggyback; schematics 6G9, 6G9-A and 6G9-B; 7025 preamp, 6G9 with two 6BQ5 and the 6G9-A/B with two 6L6GC; fixed non-adjustable bias, GZ34 rectifier; Normal and Bright channels each with volume, treble and bass"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
-      - desc: "Fender 'Tremolux' Model 6G9 drawing (D-FA), page 1 schematic (6BQ5 original) and page 2 layout (6L6GC conversion revision) — every component value and printed voltage on this site's 6G9 page was read from page 1; the drawing is not reproduced"
-        url: "https://schematicheaven.net/fenderamps/tremolux_6g9_d-fa.pdf"
+      - desc: "Fender 'Tremolux' Model 6G9 drawing (D-FA), schematic and layout pages, both with two 6BQ5 — the component values and printed voltages on this site's 6G9 page were read from them; the drawing is not reproduced"
+        url: "https://el34world.com/charts/Schematics/files/Fender/Fender_tremolux_6g9.pdf"
   - designation: "6G9-A / 6G9-B"
     name: "Tremolux 6G9-A / 6G9-B (blonde piggyback)"
     years: { start: 1961, end: 1963 }

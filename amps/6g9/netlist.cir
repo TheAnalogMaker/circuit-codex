@@ -1,8 +1,7 @@
 * 6G9 (Blonde Tremolux-style) — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
-* "Tremolux" Model 6G9 schematic (drawing code D-FA, page 1); no drawing
-* reproduced. Page 2 of the same PDF is a revision layout converting the
-* output tubes from 6BQ5 to 6L6GC and is NOT the output stage modelled here.
+* "Tremolux" Model 6G9 schematic (drawing code D-FA) and its layout page;
+* no drawing reproduced.
 *
 * Tube mapping:
 *   - V1, V2 are printed 7025 (an alias for 12AX7; models/12ax7.inc).
@@ -60,8 +59,7 @@
 * bias. With mu_g1g2 = 19, cutoff at Vg2 = 398 V is near -20.9 V, so the
 * single-anchor EL84 model (anchored at Va = Vg2 = 250 V, Vg1 = -7.3 V) puts
 * the idle pair deep in the soft tail (~7 mA per tube). The schematic prints
-* no output cathode current; page 2 of the same PDF carries the conversion
-* layout to 6L6GC output tubes.
+* no output cathode current.
 *
 * DC-open capacitors (cathode bypasses, channel output couplers, PI plate-to-
 * plate and cold-grid caps, output couplers) are modelled wherever both leads

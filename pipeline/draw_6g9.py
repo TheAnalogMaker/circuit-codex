@@ -2,12 +2,12 @@
 """Generate amps/6g9/schematic.kicad_sch from the stage-template library.
 
 Values per the published Fender "Tremolux" Model 6G9 schematic (drawing code
-D-FA, page 1: the 6BQ5 output version) — see amps/6g9/meta.yaml. Page 2 of
-the same PDF is a revision layout converting the output tubes from 6BQ5 to
-6L6GC and is NOT drawn here, except where it confirms page 1's tube pinouts
-(all four nine-pin bottles put A/upper halves on pins 1-2-3 = unit 2 and
-B/lower halves on pins 6-7-8 = unit 1), pot lug wiring (bare CW lugs on both
-Bass rheostats; Speed wiper strapped to CCW lug + 100 kOhm), and pilot lamp.
+D-FA) — see amps/6g9/meta.yaml. The D-FA layout page, also drawn with two
+6BQ5, supplies the tube pinouts (all four small bottles put A halves on pins
+1-2-3 = unit 2 and B halves on pins 6-7-8 = unit 1), the pot lug wiring (bare
+CW lugs on both Bass rheostats; Speed wiper strapped to CCW lug + 100 kOhm;
+Intensity CW lug on the .03, CCW lug on the bias supply) and the pilot lamp.
+On every pot symbol here pin 1 is the clockwise end.
 
 Redrawn from circuit facts — never a trace of a factory drawing. Rails:
 BR = +400 V (reservoir, OT primary centre tap), BY = +398 V (post-choke node
@@ -17,7 +17,7 @@ droppers), BA = +300 V (both 7025 channels); NBIAS = -22.5 V fixed bias.
 
 The mains side (AC switch SW1, 3 A fuse F1, two-position SPDT ground switch SW3
 + 0.05 uF / 600 V capacitor), standby switch SW2 (after the two parallel
-16 uF / 450 V reservoir capacitors), pilot lamp PL1 (shown on page 2), switched
+16 uF / 450 V reservoir capacitors), pilot lamp PL1 (shown on the layout), switched
 input jacks (JB1/JB2, JN1/JN2), grounded RCA tremolo pedal jack (JVIB) and
 speaker jacks (JSPK/JEXT) are all drawn. Only the 5 V / 6.3 V heater windings,
 tube filaments and external loudspeaker are omitted.
@@ -77,7 +77,7 @@ def draw_channel(y0, label, ch, j1, j2, r_hi, r_lo, rg1, rk1, ck1, rl1,
                  v1ref, v2ref, rl2, cc, rm, mix_x, cb_note=False):
     s.text(label, 12.0, y0 - 25.0, 1.5)
 
-    # First triode (V1A / V2A — pins 1-2-3 = unit 2 on D-FA layout p. 2)
+    # First triode (V1A / V2A — pins 1-2-3 = unit 2 on the D-FA layout)
     t1 = s.triode(v1ref, "7025", 56.0, y0, unit=2, lx=6.0, ly=-6.4)
     input_pair(ch, y0, j1, j2, r_hi, r_lo, rg1, t1["g"][0])
     s.wire(56.0, y0 + 7.62, 56.0, y0 + 10.5)
@@ -125,7 +125,7 @@ def draw_channel(y0, label, ch, j1, j2, r_hi, r_lo, rg1, rk1, ck1, rl1,
     # Mid cap CM (.05u)
     s.sym("C", cm, ".05u", 86.0, a_y + 3.81, lx=-9.4, ly=0.0)
 
-    # Bass pot (rheostat), lug for lug as D-FA layout p. 2 wires it:
+    # Bass pot (rheostat), lug for lug as the D-FA layout wires it:
     # wiper (pin 2) on the Treble 70k tap, CCW lug (pin 3) on 6.8k foot,
     # CW lug (pin 1) left bare (waived in sch_open_pins.yaml).
     vrb_y = a_y + 3.81
@@ -151,7 +151,7 @@ def draw_channel(y0, label, ch, j1, j2, r_hi, r_lo, rg1, rk1, ck1, rl1,
     s.wire(vrv_x, vrv_y + 3.81, vrv_x, vrv_y + 7.62)
     s.gnd(vrv_x, vrv_y + 7.62)
 
-    # Second triode (V1B / V2B — pins 6-7-8 = unit 1 on D-FA layout p. 2)
+    # Second triode (V1B / V2B — pins 6-7-8 = unit 1 on the D-FA layout)
     t2 = s.triode(v2ref, "7025", 192.0, y0, unit=1, lx=6.2, ly=-6.4)
     gx2 = t2["g"][0]
     s.wire(vrv_x + 5.08, vrv_y, gx2 - 4.0, vrv_y)
@@ -186,14 +186,14 @@ def draw_channel(y0, label, ch, j1, j2, r_hi, r_lo, rg1, rk1, ck1, rl1,
     s.wire(ccr, p2_y, rml, p2_y)
     s.wire(rmr, p2_y, mix_x, p2_y)
     if cb_note:
-        s.text("(CB1/CM1 unlabelled on p. 1 Bright; values from p. 1 Normal & p. 2)",
+        s.text("(CB1/CM1 carry no value on the factory schematic; read from the factory layout)",
                68.0, y0 + 23.0, 1.08)
     return p2_y
 
 
 # ============================ SHEET NOTES ============================
 s.note('Rails: BR +400 V (reservoir · OT centre tap) · BY +398 V (post-choke [Y]: 6BQ5 screens directly with no stoppers, tremolo bottle) · BC (unprinted PI rail between two 10 kΩ · 1 W droppers) · BA +300 V (7025 channels) · NBIAS −22.5 V fixed bias')
-s.note('Inputs and speaker jacks are drawn with nothing plugged in. Bass pots VRB1 and VRB2 leave their clockwise lug bare per page 2; Speed pot VRSPD straps its wiper to its counter-clockwise lug into 100 kΩ. Page 2 of the D-FA PDF is a 6L6GC conversion layout; this sheet draws page 1\'s 6BQ5 circuit (with page 2\'s pilot lamp PL1 across the 6.3 V heaters). Heaters, 5 V / 6.3 V windings and the external loudspeaker are omitted.')
+s.note('Inputs and speaker jacks are drawn with nothing plugged in. Pot lugs follow the factory layout: Bass pots VRB1 and VRB2 leave their clockwise lug bare, and Speed pot VRSPD straps its wiper to its counter-clockwise lug. Fuse F1 is 3 A on the factory schematic and 2 A on the factory layout. The ground switch is a changeover: it joins CDEATH to either mains lead. Heaters, 5 V / 6.3 V windings and the external loudspeaker are omitted.')
 
 # ============================ CHANNELS ===============================
 MIX_X = 232.0
@@ -226,7 +226,7 @@ Y_PIA = 64.0
 Y_PIB = 128.0
 Y_MID = 96.0
 
-# D-FA layout p. 2: V4A (hot / 82k) = pins 1-2-3 (unit=2), V4B (cold / 100k) = pins 6-7-8 (unit=1)
+# the D-FA layout: V4A (hot / 82k) = pins 1-2-3 (unit=2), V4B (cold / 100k) = pins 6-7-8 (unit=1)
 t4a = s.triode("V4A", "12AX7", PI_X, Y_PIA, unit=2, lx=6.0, ly=-6.4)
 t4b = s.triode("V4B", "12AX7", PI_X, Y_PIB, unit=1, lx=6.0, ly=5.2)
 
@@ -338,9 +338,10 @@ s.junction(338.0, v6["g1"][1])
 s.sym("R", "RGL1", "220k 5%", 338.0, 80.0, lx=-12.6, ly=0.0)
 s.wire(338.0, v5["g1"][1], 338.0, 80.0 - 3.81)
 s.wire(338.0, 80.0 + 3.81, 338.0, Y_MID)
-s.sym("R", "RGL2", "220k 5%", 338.0, 112.0, lx=-12.6, ly=0.0)
-s.wire(338.0, Y_MID, 338.0, 112.0 - 3.81)
-s.wire(338.0, 112.0 + 3.81, 338.0, v6["g1"][1])
+s.sym("R", "RGL2", "220k 5%", 338.0, 104.5, lx=-12.6, ly=0.0)
+s.wire(338.0, Y_MID, 338.0, 104.5 - 3.81)
+s.wire(338.0, 104.5 + 3.81, 338.0, PPIB_Y)     # meets C2's lead below the body
+s.junction(338.0, PPIB_Y)
 s.junction(338.0, Y_MID)
 s.wire(338.0, Y_MID, 331.0, Y_MID)
 s.glabel("DEPTHW", 331.0, Y_MID, 180)
@@ -349,7 +350,7 @@ s.glabel("DEPTHW", 331.0, Y_MID, 180)
 s.gnd(v5["k"][0], v5["k"][1])
 s.gnd(v6["k"][0], v6["k"][1])
 
-# Screens directly to BY (+398 V) — NO screen stopper resistors on D-FA p. 1
+# Screens directly to BY (+398 V) — NO screen stopper resistors on the D-FA schematic
 s.wire(v5["g2"][0], v5["g2"][1], 372.0, v5["g2"][1])
 s.glabel("BY", 372.0, v5["g2"][1], 0)
 s.wire(v6["g2"][0], v6["g2"][1], 372.0, v6["g2"][1])
@@ -397,7 +398,7 @@ PT_Y = YT - 12.0
 s.text("Tremolo (V3 · 12AX7) — phase-shift oscillator direct-coupled to cathode follower (excluded from DC netlist)",
        12.0, 184.0, 1.4)
 
-# D-FA layout p. 2: V3A oscillator = pins 1-2-3 (unit=2), V3B CF = pins 6-7-8 (unit=1)
+# the D-FA layout: V3A oscillator = pins 1-2-3 (unit=2), V3B CF = pins 6-7-8 (unit=1)
 t3a = s.triode("V3A", "12AX7", 98.0, YT, unit=2, lx=5.8, ly=-6.4)
 s.wire(98.0, YT - 7.62, 98.0, PT_Y)
 s.junction(98.0, PT_Y)
@@ -419,7 +420,7 @@ s.junction(N1_X, PT_Y)
 
 # Speed rheostat (3.5M-RA, CW lug on node 1, wiper strapped to CCW lug -> RSPD 100k -> GND)
 s.wire(N1_X, PT_Y, N1_X, PT_Y - 6.0)
-s.sym("POT", "VRSPD", "3.5M-RA", N1_X, PT_Y - 9.81, lx=3.0, ly=-2.8)
+s.sym("POT", "VRSPD", "3.5M-RA", N1_X, PT_Y - 9.81, mirror="x", lx=3.0, ly=-2.8)   # pin 1 = CW end, down
 s.wire(N1_X + 5.08, PT_Y - 9.81, N1_X + 7.5, PT_Y - 9.81)
 s.wire(N1_X + 7.5, PT_Y - 9.81, N1_X + 7.5, PT_Y - 13.62)
 s.wire(N1_X + 7.5, PT_Y - 13.62, N1_X, PT_Y - 13.62)
@@ -480,16 +481,16 @@ s.gnd(136.0, YT + 20.62)
 
 # Follower output -> CTO4 (.03u) -> VRINT (250k-A) in -22.5 V bias line
 s.wire(136.0, YT + 13.0, 148.0, YT + 13.0)
-s.wire(148.0, YT + 13.0, 148.0, YT + 20.0)
-c4l, c4r = s.series_h("C", "CTO4", ".03u", 162.0, YT + 20.0)
-s.wire(148.0, YT + 20.0, c4l, YT + 20.0)
-s.wire(c4r, YT + 20.0, 180.0, YT + 20.0)
-s.sym("POT", "VRINT", "250k-A", 180.0, YT + 16.19, lx=-12.8, ly=-2.8)
-s.wire(180.0, YT + 12.38, 180.0, YT + 7.5)
-s.glabel("NBIAS", 180.0, YT + 7.5, 90)
-s.wire(185.08, YT + 16.19, 194.0, YT + 16.19)
-s.glabel("DEPTHW", 194.0, YT + 16.19, 0)
-s.text("Intensity", 166.0, YT + 1.0, 1.2)
+# CW lug (pin 1) on the coupler, CCW lug (pin 3) on the bias supply.
+c4l, c4r = s.series_h("C", "CTO4", ".03u", 162.0, YT + 13.0)
+s.wire(148.0, YT + 13.0, c4l, YT + 13.0)
+s.wire(c4r, YT + 13.0, 180.0, YT + 13.0)
+s.sym("POT", "VRINT", "250k-A", 180.0, YT + 16.81, lx=-12.8, ly=2.8)
+s.wire(180.0, YT + 20.62, 180.0, YT + 25.5)
+s.glabel("NBIAS", 180.0, YT + 25.5, 270)
+s.wire(185.08, YT + 16.81, 194.0, YT + 16.81)
+s.glabel("DEPTHW", 194.0, YT + 16.81, 0)
+s.text("Intensity", 184.0, YT + 9.0, 1.2)
 
 # ============================ POWER SUPPLY + MAINS ===================
 YPW = 212.0
@@ -497,9 +498,9 @@ BUS_Y = YPW + 10.0
 s.text("Power supply — TR1 125P6A (335-0-335 V AC · 30 V AC tap) · GZ34 · TR2 125C1A",
        216.0, 182.0, 1.4)
 
-# Mains side (D-FA p. 1): AC switch SW1 in one lead, 3 A fuse F1 in the other;
+# Mains side (the D-FA schematic): AC switch SW1 in one lead, 3 A fuse F1 in the other;
 # two-position SPDT ground switch SW3 on the cord side of both takes .05u 600V
-# CDEATH to either mains lead (drawn resting on upper contact as on p. 1).
+# CDEATH to either mains lead (drawn resting on upper contact as on the schematic).
 s.glabel("MAINS A", 218.0, YPW - 5.08, 180)
 sw1l, sw1r = s.switch("SW1", "AC switch", 236.0, YPW - 5.08, lx=-5.2, ly=-5.5)
 s.wire(218.0, YPW - 5.08, sw1l, YPW - 5.08)
@@ -621,16 +622,16 @@ s.gnd(356.0, YBI + 7.62)
 s.wire(356.0, YBI, 368.0, YBI)
 s.glabel("NBIAS", 368.0, YBI, 0)
 
-# Pilot lamp PL1 (shown on page 2 layout across the 6.3 V heater leads)
+# Pilot lamp PL1 (shown on the layout across the 6.3 V heater leads)
 s.glabel("HTR A", 408.0, YBI - 9.0, 90)
 s.wire(408.0, YBI - 9.0, 408.0, YBI - 5.08)
 s.lamp("PL1", "6.3 V", 408.0, YBI)
 s.wire(408.0, YBI + 5.08, 408.0, YBI + 9.0)
 s.glabel("HTR B", 408.0, YBI + 9.0, 270)
-s.text("Pilot lamp (p. 2)", 416.0, YBI, 1.3)
+s.text("Pilot lamp (layout)", 416.0, YBI, 1.3)
 
 s.write(OUT, [
-    "Fender 'Tremolux' Model 6G9 (D-FA, page 1): two 7025 channels with tapped-ladder tone stacks, 12AX7 LTP phase inverter, fixed-bias 6BQ5 pair on GZ34 rectifier, direct-coupled bias-vary tremolo.",
-    "Mains switches/fuse/capacitor, standby switch, input/speaker/pedal jacks and pilot lamp (p. 2) drawn. Page 2 of D-FA is the 6L6GC conversion layout.",
+    "Fender 'Tremolux' Model 6G9 (D-FA): two 7025 channels with tapped-ladder tone stacks, 12AX7 LTP phase inverter, fixed-bias 6BQ5 pair on GZ34 rectifier, direct-coupled bias-vary tremolo.",
+    "Mains switches/fuse/capacitor, standby switch, input/speaker/pedal jacks and pilot lamp drawn.",
 ])
 print(f"wrote {OUT}")
