@@ -13,7 +13,7 @@ netlist_undrawn:
   RVR4: "V2A's DC cathode path through the 1 kΩ Boost pot track; the sheet draws VR4, not a discrete resistor."
 
 winding_labels:
-  BIAS_100V: bias          # separate 100 V bias winding on T1; feeds D9
+  BIAS_100V: bias          # separate 100 V bias winding on T1; feeds D9, other end grounded on the source
 
 # Draft landing: leave unclaimed until the sheet is clean against netlist.cir
 # under maintainer review. verify_schematic_nets.py is report-only without this.

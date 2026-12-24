@@ -6,13 +6,13 @@
 notes: "Values are read from the Musonic Inc. distributor-service sheet titled \"ORANGE 120 WATT GRAPHIC Mk II\" (10 January 1974; archived at Schematic Heaven). The sheet is a low-resolution (1016 × 693) raster with no reference designators, no factory drawing code, no resistor wattages except where printed (1 W and 5 W), no potentiometer tapers except where printed (log or lin), and no stated measurement convention. Where a value is soft, smeared or unprinted on the scan, the parts list records that honestly rather than inventing a figure. The sheet includes a printed note that the 80-watt unit is identical with only two EL34."
 items:
   # --- Input and V1A (first half of ECC83) ---
-  - { ref: JI1, part: "Jack socket", value: "1/4 in", role: "Upper input jack (sheet prints INPUT, no HI/LO labels); switching contact grounded" }
-  - { ref: JI2, part: "Jack socket", value: "1/4 in", role: "Lower input jack; switching contact returns to ground through RG0" }
+  - { ref: JI1, part: "Jack socket", value: "1/4 in", role: "Upper input jack (sheet prints INPUT, no HI/LO labels); its switching contact goes to the lower jack's tip, so a plug in the lower jack alone feeds both 68 kΩ stoppers" }
+  - { ref: JI2, part: "Jack socket", value: "1/4 in", role: "Lower input jack; its switching contact and sleeve go to ground" }
   - { ref: RS1, part: "Resistor", value: "68 kΩ", role: "Input grid stopper from upper input jack" }
   - { ref: RS2, part: "Resistor", value: "68 kΩ", role: "Input grid stopper from lower input jack" }
-  - { ref: RG0, part: "Resistor", value: "1 MΩ", role: "Lower input jack switching-contact resistor to ground" }
+  - { ref: RG0, part: "Resistor", value: "1 MΩ", role: "Lower input jack tip to ground" }
   - { ref: RG1A, part: "Resistor", value: "220 kΩ", role: "V1A grid leak to ground, right at the grid junction" }
-  - { ref: RL1A, part: "Resistor", value: "220 kΩ", role: "V1A plate load (sheet letters \"220K HS\", high stability)" }
+  - { ref: RL1A, part: "Resistor", value: "220 kΩ", role: "V1A plate load (sheet letters \"220K HS\"; HS is not explained there, high stability is the likely meaning)" }
   - { ref: RK1A, part: "Resistor", value: "2.2 kΩ", role: "V1A cathode bias resistor" }
   - { ref: CK1A, part: "Electrolytic capacitor", value: "47 µF", role: "V1A cathode bypass. Voltage rating soft on scan: reads 15 V or 16 V (\"47/15\" or \"47/16\")" }
   # --- Tone network (James/Baxandall Bass + Treble) and Volume ---
@@ -31,7 +31,7 @@ items:
   # --- V1B (second half of ECC83) ---
   - { ref: RL1B, part: "Resistor", value: "220 kΩ", role: "V1B plate load" }
   - { ref: RK1B, part: "Resistor", value: "2.2 kΩ", role: "V1B cathode bias resistor" }
-  - { ref: CK1B, part: "Electrolytic capacitor", value: "47 µF", role: "V1B cathode bypass. Voltage rating soft on scan: reads 16 V or 18 V (\"47/16\" or \"47/18\")" }
+  - { ref: CK1B, part: "Electrolytic capacitor", value: "47 µF", role: "V1B cathode bypass. Voltage rating soft on scan: reads 18 V or 19 V (\"47/18\" or \"47/19\")" }
   # --- 6-position FAC rotary selector and Echo / Slave loop ---
   - { ref: CC2, part: "Film capacitor", value: "0.068 µF · 400 V", role: "V1B plate coupling capacitor into the common wiper of the 6-position FAC switch" }
   - { ref: CFAC1, part: "Capacitor", value: "330 pF", role: "FAC rotary selector series capacitor, position 1 to position 2" }
@@ -47,16 +47,16 @@ items:
   - { ref: JS1, part: "Jack socket", value: "1/4 in", role: "Slave output jack (sheet prints \"SLAVE O/P\"); sleeve grounded" }
   - { ref: RG2A, part: "Resistor", value: "1 MΩ", role: "V2A grid leak to ground" }
   # --- V2A (driver) and V2B (direct-coupled cathodyne phase inverter) ---
-  - { ref: RL2A, part: "Resistor", value: "390 kΩ", role: "V2A plate load. Smudged print resembles \"340K\" and is clarified by a handwritten \"← 390K\" on the scan" }
+  - { ref: RL2A, part: "Resistor", value: "390 kΩ", role: "V2A plate load. Two readings: the printed value is \"390K\" or \"340K\" (middle digit filled in), and a handwritten \"390K\" with an arrow stands beside it. 390 kΩ is used here" }
   - { ref: CS2A, part: "Capacitor", value: "0.001 µF · 650 V", role: "High-frequency snubber capacitor in parallel with RL2A (sheet letters \"1000pF 650V\")" }
   - { ref: RK2A, part: "Resistor", value: "1.5 kΩ", role: "V2A fixed cathode bias resistor (sheet letters \"1k5\")" }
   - { ref: VR4, part: "Potentiometer", value: "1 kΩ", role: "Boost control in parallel with RK2A from V2A cathode to ground (sheet letters \"BOOST\", \"1K lin\")" }
-  - { ref: CBST, part: "Film capacitor", value: "0.47 µF", role: "Boost wiper bypass capacitor to ground. Voltage rating soft on scan: reads \".47/400\" or \".47/100\"" }
+  - { ref: CBST, part: "Film capacitor", value: "0.47 µF · 400 V", role: "Boost wiper bypass capacitor to ground. Rating probable: its first digit is filled in" }
   - { ref: RNFB, part: "Resistor", value: "15 kΩ", role: "Negative feedback resistor from V2A cathode to terminal C (15 Ω output-transformer tap)" }
   - { ref: RL2B, part: "Resistor", value: "100 kΩ", role: "V2B cathodyne phase-inverter plate load" }
   - { ref: RK2B, part: "Resistor", value: "100 kΩ", role: "V2B cathodyne phase-inverter cathode load" }
   # --- Output stage (4x EL34, fixed bias) ---
-  - { ref: CC3, part: "Film capacitor", value: "0.068 µF · 400 V", role: "V2B plate coupling capacitor to upper EL34 pair (V3, V4). SOFT READING: smeared middle digits could also read 0.015 µF · 400 V; DC-open so outside the DC model" }
+  - { ref: CC3, part: "Film capacitor", value: "0.068 µF · 400 V", role: "V2B plate coupling capacitor to upper EL34 pair (V3, V4). SOFT READING: the last digit reads .068 or .065; the other three couplers are clearly .068" }
   - { ref: CC4, part: "Film capacitor", value: "0.068 µF · 400 V", role: "V2B cathode coupling capacitor to lower EL34 pair (V5, V6)" }
   - { ref: RGL1, part: "Resistor", value: "220 kΩ", role: "Grid leak for upper EL34 pair (V3, V4), returned to bias terminal D" }
   - { ref: RGL2, part: "Resistor", value: "220 kΩ", role: "Grid leak for lower EL34 pair (V5, V6), returned to bias terminal D" }
@@ -83,10 +83,10 @@ items:
   - { ref: CR2, part: "Electrolytic capacitor", value: "100 µF · 450 V", role: "Lower series reservoir capacitor (HT centre-tap midpoint to ground)" }
   - { ref: F2, part: "Fuse", value: "1 A", role: "HT fuse between reservoir capacitor bank and terminal A / choke input" }
   - { ref: L1, part: "Filter choke", value: "not printed", role: "HT filter choke between terminal A and terminal B. The sheet prints no inductance, current rating or DC resistance" }
-  - { ref: CR3, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Upper series filter capacitor on rail B (drawn above EL34s). SOFT READING: rating reads 450 V or 460 V" }
-  - { ref: CR4, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Lower series filter capacitor on rail B to ground. SOFT READING: label smeared, reads \"32/450\", \"22/450\" or \"32/460\"" }
-  - { ref: RB1, part: "Resistor", value: "100 kΩ · 1 W", role: "Balancing resistor across CR3" }
-  - { ref: RB2, part: "Resistor", value: "100 kΩ · 1 W", role: "Balancing resistor across CR4" }
+  - { ref: CR3, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Upper series filter capacitor on rail B. INFERRED: the scan is cropped here and shows no capacitor symbol, only the lower half of a label that looks like 32/450" }
+  - { ref: CR4, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Lower series filter capacitor on rail B to ground. INFERRED: the scan is cropped here; the first number of its label is unreadable and the ground is out of view" }
+  - { ref: RB1, part: "Resistor", value: "100 kΩ · 1 W", role: "Balancing resistor across CR3. The resistor is drawn; its place across the capacitor is inferred from the cropped scan" }
+  - { ref: RB2, part: "Resistor", value: "100 kΩ · 1 W", role: "Balancing resistor across CR4. The resistor is drawn; its place across the capacitor and the ground at its far end are inferred from the cropped scan" }
   - { ref: RD1, part: "Resistor", value: "33 kΩ · 1 W", role: "Rail dropper, rail B (+470 V) to phase-inverter rail (+370 V)" }
   - { ref: CF1, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Phase-inverter rail filter capacitor (+370 V)" }
   - { ref: RD2, part: "Resistor", value: "33 kΩ · 1 W", role: "Rail dropper, phase-inverter rail (+370 V) to preamp rail (+330 V)" }
@@ -100,9 +100,15 @@ items:
   - { ref: VR5, part: "Potentiometer", value: "100 kΩ", role: "Bias-adjust potentiometer (sheet notes \"ADJUST BIAS To −37 VDC\"); wiper feeds terminal D" }
   - { ref: RBD4, part: "Resistor", value: "33 kΩ", role: "Lower bias-divider resistor to ground" }
   # --- Iron, mains hardware and valves ---
-  - { ref: SW1, part: "Switch", value: "DPST", role: "Mains power switch (both mains conductors switched)" }
-  - { ref: F1, part: "Fuse", value: "5 A slo-blo (110 V) / 3 A A/S (240 V)", role: "Mains fuse feeding primary tap selector" }
-  - { ref: T1, part: "Power transformer", value: "OR120 PT", role: "Mains transformer with 115 / 200 / 220 / 240 V primary taps, centre-tapped HT winding (voltage digits soft/illegible between 130, 150 and 180 V per half), 100 V bias winding, and two heater windings (EL34 winding label blobby near \"3.6\"/\"3.15\"; ECC83 winding with pilot lamp and 100 Ω hum-balance pot — heaters not drawn). No maker or part number printed" }
+  - { ref: SEL1, part: "Rotary switch", value: "3-position", role: "Speaker impedance selector: feeds both speaker jacks from the 15 Ω, 7.5 Ω or 3.75 Ω tap (the sheet draws it at 7.5 Ω). The feedback take-off stays on the 15 Ω end. Switch type not printed" }
+  - { ref: SEL2, part: "Voltage selector", value: "115/200/220/240 V", role: "Mains primary tap selector, after the fuse" }
+  - { ref: "—", part: "Rotary switch", value: "6-position", role: "FAC selector (annotation; the sheet letters FAC and does not explain it)" }
+  - { ref: "—", part: "Potentiometer", value: "100 Ω", role: "Hum adjustment across the ECC83 heater winding, wiper to ground (annotation)" }
+  - { ref: "—", part: "Pilot lamp", value: "not printed", role: "Across the ECC83 heater winding (annotation)" }
+  - { ref: SW1A, part: "Switch", value: "DPST", role: "Mains power switch, pole in the fused conductor" }
+  - { ref: SW1B, part: "Switch", value: "DPST", role: "Mains power switch, second pole of the same switch, in the other conductor" }
+  - { ref: F1, part: "Fuse", value: "5 A slo-blo (110 V) / 3 A A/S", role: "Mains fuse feeding the primary tap selector. The sheet prints a voltage for the 5 A fuse only" }
+  - { ref: T1, part: "Power transformer", value: "OR120 PT", role: "Mains transformer with 115 / 200 / 220 / 240 V primary taps, centre-tapped HT winding (voltage digits soft, 130, 150 or 180 V per half; only about 170 to 180 V gives the 480 V reservoir), 100 V bias winding, and two heater windings (EL34 winding label blobby near \"3.6\"/\"3.15\"; ECC83 winding with pilot lamp and 100 Ω hum pot; the source draws both, our schematic does not). No maker or part number printed" }
   - { ref: T2, part: "Output transformer", value: "OT", role: "Push-pull output transformer for the EL34 quartet; primary centre tap to terminal A; secondary taps 3.75 Ω, 7.5 Ω and 15 Ω (negative feedback terminal C off 15 Ω tap). No primary impedance or part number printed" }
   - { ref: V1, part: "ECC83", value: "ECC83", role: "Input gain stage (V1A) and post-tone-stack gain stage (V1B)" }
   - { ref: V2, part: "ECC83", value: "ECC83", role: "Driver stage (V2A) and direct-coupled cathodyne phase inverter (V2B)" }

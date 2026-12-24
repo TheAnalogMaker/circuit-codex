@@ -4,7 +4,7 @@ name_style: "120-watt Graphic OR120-style"
 family: british
 era:
   start: 1974
-  end: 1979
+  end: 1974      # the only date on the source is 10 January 1974; production years not sourced
 wattage: 120
 tubes: [ECC83, ECC83, EL34, EL34, EL34, EL34]
 topology:
@@ -17,7 +17,7 @@ lineage:
   influenced: []
 conventions:
   designators: functional   # the sheet letters no designators on valves, resistors or capacitors
-  notation: uk    # British drafting: RKM infix resistors (2k2, 1k5) and nanofarad/picofarad caps
+  notation: uk    # this archive's UK idiom; the source letters 2K2, 1K5, .068, 2200pF and no nanofarads
 sources:
   - desc: "Musonic Inc., \"ORANGE 120 WATT GRAPHIC Mk II\" distributor-service sheet (10 January 1974). Supplies the circuit topology, component values, tube complement (two ECC83 and four EL34), 6-position FAC selector, Bass/Treble tone network, Boost control, Echo send/return and Slave output jacks, adjustable fixed-bias supply, solid-state bridge rectifier with eight 1N4005 diodes, and boxed DC voltages at the rails and valve pins. Issued by Musonic Inc. (Des Plaines, Illinois); factory authorship is not proven. The scan is a low-resolution raster, so several values and boxed voltages are soft or illegible, and the sheet prints no reference designators, no Treble potentiometer value, no filter choke rating, no output-transformer primary impedance and no stated measurement convention. A printed note says the 80-watt unit is identical with only two EL34. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/newamps/orange_mkii1974.pdf"
@@ -32,16 +32,16 @@ verification:
                   # tabulated voltage chart, no factory drawing code and no
                   # stated measurement convention.
                   # (2) The scan is a 1016x693 raster: the Treble pot value is
-                  # not printed, the HT winding voltage is soft/illegible
+                  # not printed, the HT winding voltage is soft
                   # (130/150/180 V), the A-rail box is blobby (480 or 490 V),
-                  # the V2A plate box reads 57 or 87 V, the V2A cathode box is
-                  # illegible, the top balancing capacitors are soft (32/450 or
-                  # 32/460), and the upper PI coupling cap is soft (.068/400 or
-                  # .015/400).
-                  # (3) The V2B cathodyne cathode box reads 140 or 150 V while
-                  # its plate box reads 275 V on a 370 V rail with equal 100 kΩ
-                  # loads — physically impossible by Kirchhoff's voltage law
-                  # (275 + 140 = 415 V > 370 V). Recorded as disputed: true.
+                  # the V2A plate box reads 57 or 87 V, the V2A cathode box
+                  # reads 0.4 V (probable), and the upper PI coupling cap is
+                  # soft (.068/400 or .065/400). The top edge is cropped, so the
+                  # rail-B filter capacitors and their ground are inferred.
+                  # (3) The V2B cathodyne cathode box reads 1?0 V, middle digit
+                  # unreadable. With 275 V at the plate, equal 100 kΩ loads and
+                  # a 370 V rail only about 100 V is consistent; 140 V or more
+                  # would contradict the circuit (275 + 140 = 415 V > 370 V).
                   # (4) At the printed −37 V bias and 464 V screens, the
                   # single-anchor EL34 model (fitted at Vg2 = 250 V) predicts
                   # ~100 mA per valve (~48 W plate dissipation vs the 25 W

@@ -5,22 +5,18 @@
 #
 # Driven rails (omitted from comparison because the netlist drives them):
 #   A (+480 V — soft/blobby box reading 480 or 490 V),
-#   B (+470 V — clearly boxed 470 V; choke DCR not printed),
-#   D (−37 V — clearly boxed −37 V, "ADJUST BIAS To −37 VDC").
+#   B (+470 V — boxed 470 V, first digit filled in; choke DCR not printed),
+#   D (−37 V — from the printed "ADJUST BIAS To −37 VDC"; the box's last digit is merged).
 source: "Musonic Inc., \"ORANGE 120 WATT GRAPHIC Mk II\" distributor-service sheet (10 January 1974) — boxed DC voltages beside the rails and valve pins. No tabulated voltage chart and no stated measurement convention. The scan is a 1016 × 693 raster, so several boxes are soft or illegible."
 nodes:
   BPI:   { chart: 370, tol_pct: 20, note: "phase-inverter rail after first 33 kΩ 1 W dropper from rail B (+470 V), smoothed by 16 µF" }
   BP12:  { chart: 330, tol_pct: 20, note: "preamp rail after second 33 kΩ 1 W dropper from +370 V rail, smoothed by 16 µF" }
   P1A:   { chart: 170, tol_pct: 20, note: "V1A plate (220 kΩ HS load on +330 V rail)" }
   K1A:   { chart: 1.4, tol_pct: 20, note: "V1A cathode over 2.2 kΩ / 47 µF" }
-  P1B:   { chart: 170, tol_pct: 20, note: "V1B plate (220 kΩ load on +330 V rail)" }
-  K1B:   { chart: 1.4, tol_pct: 20, note: "V1B cathode over 2.2 kΩ / 47 µF" }
-  P2A:   { chart: null, note: "V2A driver plate (390 kΩ load on +370 V rail, 1000 pF snubber). Box on scan is smeared with an ink blot underneath: top digit reads 57 or 87 V, not legible enough to gate. Simulated: 81.8 V" }
-  K2A:   { chart: null, note: "V2A driver cathode (1.5 kΩ || 1 kΩ Boost pot || 15 kΩ NFB). Box on scan is too smeared to read reliably (could be 0.4x or 0.9x V). Simulated: 0.43 V with 1 kΩ Boost pot present (0.90 V if Boost pot were absent)" }
+  P1B:   { chart: 170, tol_pct: 20, note: "V1B plate (220 kΩ load on +330 V rail). First digit filled in on the scan: 370 V would exceed the rail and 270 V does not fit the cathode box, so 170 V" }
+  K1B:   { chart: 1.4, tol_pct: 20, note: "V1B cathode over 2.2 kΩ / 47 µF. First digit filled in on the scan; 1.4 V is the probable reading" }
+  P2A:   { chart: null, note: "V2A driver plate (390 kΩ load on +370 V rail, 1000 pF snubber). Printed load value reads 390K or 340K, with 390K handwritten beside it. The voltage box has two digits, the first unclear, over an ink blot: 87 or 57 V. Only 87 V is consistent with the 275 V box at V2B's plate, because V2B's grid is wired straight to this plate" }
+  K2A:   { chart: 0.4, tol_pct: 20, note: "V2A driver cathode (1.5 kΩ || 1 kΩ Boost pot || 15 kΩ feedback resistor). Probable reading: the box is smeared, but 0.4 V fits these three resistors in parallel and 0.9 V does not" }
   P2B:   { chart: 275, tol_pct: 20, note: "V2B cathodyne phase-inverter plate (100 kΩ load on +370 V rail)" }
-  K2B:
-    chart: 140
-    disputed: true
-    dispute_note: "Box on scan is soft (reads 140 or 150 V), and either reading contradicts Kirchhoff's voltage law on the drawn circuit: with equal 100 kΩ plate and cathode loads off a 370 V rail, V(P2B) + V(K2B) must equal V(BPI) ≈ 370 V, so 275 + 140 = 415 V (or 425 V) exceeds the rail by 45–55 V. Simulated K2B is 83.6 V (with P2B = 288.0 V, sum = 371.6 V)."
-    note: "V2B cathodyne phase-inverter cathode (100 kΩ load to ground)"
+  K2B:   { chart: null, note: "V2B cathodyne phase-inverter cathode (100 kΩ load to ground). The box reads 1?0 V with an unreadable middle digit: 100, 140, 150, 160 and 180 V are all possible, and the shape looks most like 150 or 160. The equal 100 kΩ plate and cathode loads must share the 370 V rail, so with 275 V at the plate the cathode is about 95 V, and only 100 V is consistent. If the box does read 140 V or more, it contradicts the drawn circuit: 275 + 140 = 415 V, above the rail" }
   S3:    { chart: null, note: "EL34 screen grid (V3; V4–V6 identical) behind its individual 1 kΩ · 5 W stopper from rail B (+470 V); no voltage boxed on the sheet. At −37 V fixed bias the single-anchor EL34 model predicts ~6.2 mA screen current and ~100 mA plate current per valve (~48 W dissipation vs 25 W limit) — see notes.md" }

@@ -10,24 +10,27 @@
 *   - Terminal A (reservoir after bridge and 1 A fuse, OT primary centre tap) is
 *     DRIVEN at 480 V (boxed value on scan is soft/blobby: reads 480 or 490 V).
 *   - Terminal B (after filter choke, EL34 screens and dropper chain) is DRIVEN
-*     at 470 V (clearly boxed 470; no choke DCR is printed on the sheet).
+*     at 470 V (boxed 470, first digit filled in; no choke DCR is printed on the sheet).
 *   - Terminal D (bias-adjust wiper) is DRIVEN at -37 V (sheet notes "ADJUST
 *     BIAS To -37 VDC").
 *   - Preamp/PI rails BPI (+370 V) and BP12 (+330 V) are DERIVED through the two
 *     33 kOhm 1 W droppers.
 *   - OT primary DCR is omitted, so all four EL34 anodes sit at terminal A.
 *   - RVR3 represents the DC path to ground of V1B's grid through the 1 MOhm
-*     Volume potentiometer (VR3); its wiper connects to the tone network through
-*     DC-blocking capacitors only.
+*     Volume potentiometer (VR3). A second DC path runs from the Volume pot's
+*     top through RTL, the Bass track and RBF to ground, so 1 MOhm is the upper
+*     limit. The modelled grid draws no current, so the bias is the same.
+*   - With nothing plugged in, the jack contacts ground both 68 kOhm stoppers,
+*     in parallel with RG1A. V1A's grid sits at ground either way.
 *   - RVR4 represents the DC path to ground of V2A's cathode through the 1 kOhm
 *     Boost potentiometer (VR4); its wiper connects only to a DC-open 0.47 uF
 *     capacitor, so its DC resistance from K2A to ground is always 1 kOhm.
 *   - RNFB (15 kOhm) returns to ground through the OT secondary (DCR omitted).
-*   - RL2A is modelled at 390 kOhm (smudged print resembling 340 kOhm clarified
-*     by a handwritten "<- 390K" on the scan).
+*   - RL2A is modelled at 390 kOhm (printed value reads 390K or 340K, its middle
+*     digit is filled in; a handwritten "390K" with an arrow stands beside it).
 *   - DC-open caps are included where both ends sit on named DC nodes (CF1, CF2,
 *     CK1A, CK1B, CS2A, CC3, CC4) to fix push-pull phase and bypass placement.
-*     CC3's value reading is soft (0.068 uF or 0.015 uF); it is open at DC.
+*     CC3's last digit is soft (reads .068 or .065); it is open at DC.
 *   - Heaters, the mains primary, the rectifier bridge and the bias-adjust
 *     divider ahead of terminal D are not simulated.
 *
