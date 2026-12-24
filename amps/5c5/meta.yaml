@@ -1,0 +1,33 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5c5"
+name_style: "TV-front Tweed Pro-style"
+family: tweed
+era:
+  start: 1951
+  end: 1953
+wattage: 20
+tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
+topology:
+  rectifier: { kind: tube, type: "5U4G" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # 5A5 and 5B5 have no circuit pages yet — see history/families/pro.yaml
+  influenced: []     # 5D5 and 5E5 sit between this circuit and the 5E5-A
+conventions:
+  designators: functional   # designators carry a role code (RL plate load, RD dropper, RK cathode resistor, CF filter cap)
+  notation: us
+sources:
+  - desc: "Fender, \"Pro-Amp\" Model 5C5 schematic (page 1). Supplies every component value, the parenthetical \"6SC7 (12AY7)\" and \"6SC7 (12AX7)\" tube markings, the \"NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s, (SEE PARENTHESES)\" note, and the transformer part numbers (power transformer 6516, output transformer 1846). The drawing carries no voltage chart. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/pro_5c5_schem.pdf"
+  - desc: "Fender, \"Pro-Amp\" Model 5C5 layout (page 2 of the same PDF). Confirms the component values and adds capacitor voltage and dielectric markings (0.005 µF · 600 V on the tone control and mica on the 500 pF treble-pass cap), wire colors and the single-wire chassis-return 6.3 V heater chain, and two production notes absent from the schematic page: early units carry only one speaker jack, and later units add a 1 MΩ feedback resistor from the voice coil to the grid of the second 6L6G. It prints the standard \"VALUES SHOWN + OR - 20%\" measurement notice without any voltage figures. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/pro_5c5_schem.pdf"
+  - desc: "Mojotone, Fender Field Guide, \"Fender TV Front Pro\". Supplies the 1947–1953 TV-front Pro span, the 18–25 W output range, the single 15-inch Jensen speaker format, and the choke removal and under-chassis speaker-jack relocation during the 5C5 revision."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-tv-front-pro"
+  - desc: "Fender, \"Pro-Amp\" Model 5E5-A schematic and layout (drawing code J-EE). Used only as the source of the 390 V reservoir input assumption for the operating-point simulation, because the 5C5 sheets print no high-tension voltage and no voltage chart."
+    url: "https://schematicheaven.net/fenderamps/pro_5e5a_schem.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

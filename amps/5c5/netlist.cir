@@ -1,0 +1,82 @@
+* 5C5 (TV-front Tweed Pro-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "Pro-Amp" Model 5C5 schematic and layout values (see meta.yaml sources);
+* no factory drawing reproduced.
+*
+* DC conventions and assumptions:
+*  - B+1 = 390 V INPUT ASSUMPTION. Neither page of the 5C5 PDF prints a voltage
+*    chart or a power-transformer high-tension voltage. 390 V is the reservoir
+*    voltage printed on the closest documented Pro circuit (5E5-A, same
+*    5U4-class rectifier and 2 x 6L6 output line). All downstream nodes are
+*    DERIVED by simulation, never asserted against a chart.
+*  - Output-transformer primary DCR is omitted (V4 and V5 plates sit on BP1).
+*  - Both 6SC7 (12AY7) preamp tubes are modeled as 12AY7 dual triodes with
+*    paralleled plates and grounded cathodes, matching the factory drawing.
+*    Because the corpus's tube models carry no grid-current path
+*    (models/METHODOLOGY.md), the 5 MOhm grid-leak (contact-biased) grids
+*    settle at 0 V rather than the real tube's small negative contact bias.
+*    At Vg = 0 V the paralleled triodes draw heavily through the 250 kOhm
+*    plate loads and pull P1 and P2 much lower than in a real amp (see
+*    notes.md).
+*  - 6L6G output tubes use models/5881.inc per reference/tubes/6l6g.yaml.
+*  - DC-open caps are modeled where both leads land on a named DC node.
+*    Input couplers (C1-C4), volume couplers (CC1-CC2), tone caps (CT1-CT2),
+*    and power-supply filter cans (CF1-CF4) stay out.
+*  - Both 1 MOhm volume pots (VR1, VR2) connect directly between G3A and
+*    ground at DC (their wipers are capacitor-isolated by CC1/CC2), so RV1 and
+*    RV2 represent their full tracks.
+*  - Heaters, pilot lamp, mains fuse/switch, line cap, and the layout-only
+*    note about a later 1 MOhm feedback resistor are not modeled.
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 390
+
+* Power rail — two 10 kOhm droppers, no choke (CF1||CF2 = 32 uF reservoir)
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+
+* V1 12AY7 (printed 6SC7 (12AY7)) — paralleled plates, grounded cathode,
+* grid-leak bias via 5 MOhm leaks (separate grids)
+RL1 BP3 P1 250k
+XV1A P1 G1A 0 12AY7
+XV1B P1 G1B 0 12AY7
+RG1 G1A 0 5meg
+RG2 G1B 0 5meg
+
+* V2 12AY7 (printed 6SC7 (12AY7)) — paralleled plates, grounded cathode,
+* grid-leak bias via 5 MOhm leaks (separate grids)
+RL2 BP3 P2 250k
+XV2A P2 G2A 0 12AY7
+XV2B P2 G2B 0 12AY7
+RG3 G2A 0 5meg
+RG4 G2B 0 5meg
+
+* Volume-pot tracks returning mixing node G3A to ground at DC
+RV1 G3A 0 1meg
+RV2 G3A 0 1meg
+
+* V3 12AX7 (printed 6SC7 (12AX7)) — paraphase phase inverter
+RL3 BP3 P3A 250k
+RL4 BP3 P3B 250k
+XV3A P3A G3A K3 12AX7
+XV3B P3B G3B K3 12AX7
+RK3 K3 0 2.5k
+
+* Paraphase voltage divider (250k / 6.8k from V4 grid; 250k leak from V5 grid)
+RPA G4 G3B 250k
+RPT G3B 0 6.8k
+RPB G5 0 250k
+
+* V4 and V5 6L6G push-pull output pair (cathode-biased, shared 250 R 10 W)
+XV4 BP1 BP2 G4 K66 5881
+XV5 BP1 BP2 G5 K66 5881
+RKO K66 0 250
+
+* DC-open caps with both leads on named DC nodes
+CK3 K3 0 25u
+CKO K66 0 25u
+CFP P3A P3B 100p
+CC3 P3A G4 0.05u
+CC4 P3B G5 0.05u
