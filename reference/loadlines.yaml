@@ -223,6 +223,32 @@ stages:
   ot_primary_note: no number printed — Push-pull output into four 10-inch speakers
   sim_ip_ma: 40.3964
   sim_ig2_ma: 1.9566
+- amp: '5e9a'
+  name_style: Tweed Tremolux-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 395.0
+  screen_node: BP2
+  screen_v: 368.087
+  cathode_node: K66
+  cathode_v: 24.13
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G6A
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: unnumbered — Push-pull output — no part number or impedance printed on either page
+  sim_ip_ma: 44.6455
+  sim_ig2_ma: 3.6136
 - amp: '5f1'
   name_style: Tweed Champ-style
   tube: '6V6GT'
@@ -465,6 +491,32 @@ stages:
     node
   sim_ip_ma: 47.3151
   sim_ig2_ma: 2.9591
+- amp: '6g16'
+  name_style: Brown Vibroverb-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BR
+  plate_v: 440.0
+  screen_node: S61
+  screen_v: 439.831
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G61
+  grid_v: -52.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -52.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A6A — Push-pull 6L6GC output transformer (impedances not printed)
+  sim_ip_ma: 22.3632
+  sim_ig2_ma: 0.3588
 - amp: '6g2'
   name_style: Brown Princeton-style
   tube: '6V6GT'
@@ -939,6 +991,33 @@ stages:
     consulted
   sim_ip_ma: 94.5341
   sim_ig2_ma: 5.0238
+- amp: 'dr504'
+  name_style: Hiwatt Custom 50-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP1
+  plate_v: 460.0
+  screen_node: SG5
+  screen_v: 451.77
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -36.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -36.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Partridge TG 6556 / TH 7551 — Output transformer, 8 Ω and 16 Ω secondary taps, feedback
+    off 16 Ω. The output page covers four models and does not say which of the two numbers the DR504 uses
+  sim_ip_ma: 96.565
+  sim_ig2_ma: 6.0686
 - amp: 'g12'
   name_style: Gemini I G-12-style
   tube: '7591'
@@ -1180,6 +1259,34 @@ stages:
   ot_primary_note: Marshall 789-139 · 16/8/4 Ω taps — Push-pull EL34 output transformer
   sim_ip_ma: 37.5694
   sim_ig2_ma: 0.0
+- amp: 'or120'
+  name_style: 120-watt Graphic OR120-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: A
+  plate_v: 480.0
+  screen_node: S3
+  screen_v: 463.768
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G3
+  grid_v: -37.0
+  grid_supply_node: D
+  grid_supply_v: -37.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: OT — Push-pull output transformer for the EL34 quartet; primary centre tap to terminal
+    A; secondary taps 3.75 Ω, 7.5 Ω and 15 Ω (negative feedback terminal C off 15 Ω tap). No primary impedance
+    or part number printed
+  sim_ip_ma: 100.2003
+  sim_ig2_ma: 6.2322
 - amp: 'r12r'
   name_style: Reverberocket R-12-R-style
   tube: '6V6GT'
