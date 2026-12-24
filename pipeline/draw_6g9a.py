@@ -2,7 +2,7 @@
 """Generate amps/6g9a/schematic.kicad_sch from the stage-template library.
 
 Values per the published Fender "Tremolux" Model 6G9-A drawing (H-FA),
-schematic p.1 and layout p.2 — see amps/6g9a/meta.yaml and notes.md.
+schematic page and layout page — see amps/6g9a/meta.yaml and notes.md.
 Redrawn from circuit facts — never a trace of a factory drawing.
 
 Rails:
@@ -18,7 +18,7 @@ two-position SPDT ground switch SW2 + 0.05 uF 600 V cap CGND — no standby
 switch on 6G9-A), and the 6.3 V pilot lamp (PL1) are drawn. The 6.3 V heater
 winding (centre-tapped to ground), the 5 V rectifier filament winding (floating
 at B+ on GZ34 pins 2 and 8), and the loudspeaker are omitted. Tube pin
-assignments follow page 2 (H-FA layout): V1A..V4A = pins 1-2-3 (unit=2),
+assignments follow the H-FA layout page: V1A..V4A = pins 1-2-3 (unit=2),
 V1B..V4B = pins 6-7-8 (unit=1).
 """
 from pathlib import Path
@@ -98,7 +98,7 @@ def draw_channel(y0, ch_short, label, j1, j2, rj1, rj2, rg, v_in, rl_in, rk_in, 
         s.junction(60, py - 7.62)
         s.sym("C", plate_shunt, ".003u", 70, py - 3.81, lx=2.6, ly=0.0)
 
-    # Tapped-ladder tone stack (H-FA both pages; Bass pot lugs per p.2 layout):
+    # Tapped-ladder tone stack (H-FA both pages; Bass pot lugs per the layout page):
     # IN -> slope (100k) -> node A; IN -> 250p -> Treble pin 1 (CW)
     # node A -> 0.1u -> node B (Treble tap pin 4 & Bass wiper pin 2)
     # node A -> 0.1u -> node C (Bass CCW pin 3 & 6.8k to GND); Bass CW pin 1 bare
@@ -139,7 +139,7 @@ def draw_channel(y0, ch_short, label, j1, j2, rj1, rj2, rg, v_in, rl_in, rk_in, 
     s.sym("C", mc_c, ".1u", 94, a_y + 4.25, lx=-7.8, ly=0.0)
     s.wire(94, a_y + 8.06, 94, c_y)
 
-    # Bass pot 250k-A, lug for lug as H-FA layout p.2 wires it:
+    # Bass pot 250k-A, lug for lug as the H-FA layout page wires it:
     # wiper (pin 2) on tap node B, CCW (pin 3) on 6.8k foot C, CW (pin 1) bare
     # (waived in sch_open_pins.yaml).
     bp_x = 122
@@ -203,8 +203,8 @@ def draw_channel(y0, ch_short, label, j1, j2, rj1, rj2, rg, v_in, rl_in, rk_in, 
 
 # ============================ NOTES / LEGEND =========================
 s.note('6G9-A (H-FA): BP365 +365 V (reservoir 2×16 µF · 450 V · OT CT · 6L6GC plates) · BP364 +364 V (node A post-choke: screens · tremolo) · BP310 +310 V (PI) · BP275 +275 V (preamp) · −45 V fixed bias.')
-s.note('Tapped-ladder tone stacks on both channels (350 kΩ w/ 70 kΩ tap). Bass pots VR2/VR5 follow p.2 layout (wiper to tap, CCW to 6.8 kΩ foot, CW lug bare). V1B/V2B grids return through their 1 MΩ-A Volume pots. Bright ch. adds 47 pF across VR6; Normal adds 0.003 µF across RL1A.')
-s.note('No standby switch on 6G9-A. Omitted: the 6.3 V heater winding (centre-tapped to ground), the 5 V rectifier filament winding (floating at B+ on GZ34 pins 2 and 8), and the loudspeaker. Jacks are drawn with nothing plugged in. Tube pin assignments follow p.2 layout.')
+s.note('Tapped-ladder tone stacks on both channels (350 kΩ w/ 70 kΩ tap). Bass pots VR2/VR5 follow the layout page (wiper to tap, CCW to 6.8 kΩ foot, CW lug bare). V1B/V2B grids return through their 1 MΩ-A Volume pots. Bright ch. adds 47 pF across VR6; Normal adds 0.003 µF across RL1A.')
+s.note('No standby switch on 6G9-A. Omitted: the 6.3 V heater winding (centre-tapped to ground), the 5 V rectifier filament winding (floating at B+ on GZ34 pins 2 and 8), and the loudspeaker. Jacks are drawn with nothing plugged in. Tube pin assignments follow the layout page.')
 
 # ============================ NORMAL CHANNEL (V1) ====================
 draw_channel(
@@ -431,7 +431,7 @@ s.wire(24, PT_Y, cl_t3, PT_Y)
 s.junction(24, PT_Y)
 
 # Speed pot (3.5M-RA rheostat) + 100k to GND at node N1 (x=80)
-# Layout p.2: CW (pin 1) on CT1/CT2 junction, CCW (pin 3) strapped to wiper (pin 2) -> 100k -> GND.
+# Layout page: CW (pin 1) on CT1/CT2 junction, CCW (pin 3) strapped to wiper (pin 2) -> 100k -> GND.
 s.sym("POT", "VR7", "3.5M-RA", 80, PT_Y - 3.81, mirror="x", lx=6.0, ly=-8.0)
 s.wire(85.08, PT_Y - 3.81, 85.08, PT_Y - 7.62)
 s.wire(85.08, PT_Y - 7.62, 80, PT_Y - 7.62)
@@ -466,7 +466,7 @@ s.wire(108, YT + 7.62, 108, YT + 11.0)
 s.junction(108, YT + 11.0)
 cathode_rc("RK3A", "4.7k", "CK3A", "25u 25V", 108, YT + 11.0)
 
-# V3B cathode follower: plate -> BP364 (p.1 +364 V / p.2 slightly blotted +365 or +364 V), cathode -> 470k to GND
+# V3B cathode follower: plate -> BP364 (schematic page +364 V, layout page +365 V), cathode -> 470k to GND
 s.wire(148, YT - 7.62, 148, YT - 12.0)
 s.glabel("BP364", 148, YT - 12.0, 90)
 s.wire(148, YT + 7.62, 148, YT + 11.0)
@@ -506,7 +506,7 @@ s.gnd(pt["ht_ct"][0] + 4, pt["ht_ct"][1])
 
 # Mains side (H-FA both pages): AC switch SW1 in upper lead, 2 A fuse F1 in lower lead;
 # two-position SPDT ground switch SW2 takes CGND (.05u 600V to chassis) to either mains
-# lead on the cord side of SW1 and F1 (drawn resting on the upper lead as on p.1).
+# lead on the cord side of SW1 and F1 (drawn resting on the upper lead as on the schematic page).
 MY = YPW
 s.glabel("MAINS A", 246, MY - 5.08, 180)
 swl, swr = s.switch("SW1", "AC switch", 268, MY - 5.08, lx=-5.2, ly=-5.5)

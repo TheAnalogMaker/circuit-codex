@@ -26,8 +26,8 @@
 * shift oscillator (470k plate load to node A, 4700 Ohm || 25 uF cathode)
 * direct-coupled to V3B, a cathode follower (plate to node A, 470k cathode
 * load). Neither has a static operating point. Its printed voltages are
-* +190 V (V3A plate), +1.7 V (V3A cathode), +364 V on p.1 / slightly blotted
-* +365 V or +364 V on p.2 (V3B plate), and +200 V (V3B cathode). The pair
+* +190 V (V3A plate), +1.7 V (V3A cathode), V3B plate +364 V
+* on the schematic page and +365 V on the layout page, and +200 V (V3B cathode). The pair
 * draws well under 1 mA from node A (~0.4 mA + ~0.4 mA), so omitting it moves
 * nothing downstream of BP364.
 *
