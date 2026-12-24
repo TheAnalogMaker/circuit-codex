@@ -2,18 +2,20 @@
 
 The Silvertone Model 1485 is the big brother of the 1484 Twin Twelve: ten
 tubes instead of eight, two output transformers instead of one, and six
-10-inch speakers in place of two 12-inch ones. Sears sold it in its catalogue
-between 1963 and 1966 at a 120 W rating, just under 240 dollars.
+10-inch speakers in place of two 12-inch ones. According to the Silvertone
+World collector archive cited under Sources, Sears sold it in its catalogue
+between 1963 and 1966 at a 120 W rating, paired with six 10-inch Jensen
+speakers, for just under 240 dollars.
 
-The source read here is a scanned period schematic cropped without its title
-block, notes panel, tube-layout chart or chassis number. Because it carries no
-chassis number, this page files it under the catalogue model number with a
-prefix, following the 1484's convention.
+The schematic source read here is a scanned period drawing cropped without its
+title block, notes panel, tube-layout chart or chassis number. Because it
+carries no chassis number, this page files it under the catalogue model number
+with a prefix, following the 1484's convention.
 
 ## What changes from the 1484
 
 The preamp, tone networks, mixer, phase inverter, reverb and optical tremolo
-are virtually the same design as the 1484 (`185.11040`). The differences are
+follow the same design as the 1484 (`185.11040`). The differences are
 concentrated in the power stage, the supply and three resistor positions:
 
 | item | 1484 factory scan | 1485 scan |
@@ -34,6 +36,30 @@ concentrated in the power stage, the supply and three resistor positions:
 Notably, all three resistor differences — R9 at 220 kΩ, R56 at 27 kΩ and R57
 at 15 MΩ — match the 1484's own factory parts list rather than the 1484
 factory schematic scan.
+
+## Preamp, reverb and tremolo routing
+
+Each channel starts with two open 1/4-inch input jacks (no switching contacts
+are drawn on the scan), 68 kΩ series resistors and an unnumbered 1 MΩ grid
+leak into one half of V1 (`12AX7`), sharing a single 1.5 kΩ cathode resistor
+and 25 µF · 25 V bypass capacitor. Channel 1 adds a 1 MΩ local feedback
+resistor (R5) from the far side of C3 back to V1A's grid. Channel 2 instead
+places R9 (220 kΩ) in series after C2, with the photocell side of the 306-2H
+optical tremolo unit shunting the node behind R9 to ground.
+
+Channel 2 also feeds the reverb: the send taps V2B's grid (pin 7), which is
+the wiper of channel 2's Volume control (R21), so reverb depth follows channel
+2 volume. R37 (`1 MΩ`, ganged to SW1) feeds V4A (`12AX7`), which drives V5
+(`6CG7/6FQ7`) as a self-inverting differential push-pull driver: V5A's plate
+couples through C18 (`0.02 µF`) to one side of the CS55 input transducer and
+through the R47 (`1 MΩ`) / R48 (`68 kΩ`) divider to V5B's grid, while V5B's
+inverted plate couples through C19 (`0.02 µF`) to the other side of the input
+transducer (neither input transducer lead is grounded). The CS55 output
+transducer returns one side to ground and routes the other through SW1 to R40
+(`560 kΩ`) and V4B, whose plate returns to the main mixer node through R26
+(`560 kΩ`). Dual TRS footswitch jack J2 (sleeve grounded) shorts the R40 side
+of SW1 to ground on its tip (reverb mute) and the R55 TREMOLO STRENGTH wiper
+to ground on its ring (tremolo mute).
 
 ## Output stage and dual output transformers
 
@@ -81,40 +107,50 @@ divider prints −1.5 V at its tap for the tremolo oscillator's grid return
 (R49); ideal divider math from −40 V gives −0.86 V, the same kind of label
 offset seen on the 1484.
 
-On the mains side, the scan shows SW3 (power), a 3 A fuse, a switched two-prong
-convenience outlet across the primary, SW4 (ground switch) with C31 (0.05 µF)
-to chassis (period practice, never fitted in a modern build), and a No. 47
-pilot lamp across the heater winding.
+On the mains side (`117 VAC · 60 CYCLES · 175 WATT · 1.75 AMP.`), the scan
+shows an **unswitched, unfused** two-prong convenience outlet directly across
+the AC plug leads on the cord side of both SW3 (power switch) and the 3 A fuse,
+a two-position SPDT ground switch (SW4, `"GRD SW"`) connecting C31 (`0.05 µF`)
+from either mains lead to chassis (period practice, never fitted in a modern
+build), and a No. 47 pilot lamp across the centre-tapped 6.3 V heater winding.
 
 ## What the simulation checks
 
 Because the stacked supply leaves the C25b and C25c voltages unlabelled, the
 simulation drives the preamp plates at their printed voltages and checks the
-five preamp and inverter cathodes and tap nodes. It also drives the four
-6L6GCs at the printed 500 V centre-tap rail (the scan prints no separate plate
-voltage and gives no DC resistance beyond 85 Ω per primary half), 370 V on the
-screen bus feeding R62–R65, and −40 V bias.
+five preamp and inverter cathodes and tap nodes (K1, K2A, K2B, K3A and NA). It
+also drives the four 6L6GCs at the printed 500 V centre-tap rail (the scan
+prints no separate plate voltage and gives no DC resistance beyond 85 Ω per
+primary half), 370 V on the screen bus feeding R62–R65, and −40 V on the bias
+rail.
 
 Reverb (V4, V5) and tremolo (V6) are drawn on the schematic and listed in the
 parts list, but excluded from the DC simulation: the tremolo oscillator is
-running AC, and an unplaceable 55 V beside R43 leaves V4B's plate without a
-clear printed voltage.
+running AC, and the 55 V figure near V4B/R43 is ambiguously placed on the scan.
 
-## Reading caveats on the scan
+## Reading caveats and anomalies on the scan
 
 - **Overlay arrow.** A later collector annotation adds an arrow reading
   "R37 Reverb Depth" pointing to R37. The original printed "1 MEG" control is
   what this page records.
-- **C23.** The shunt capacitor beside R54 reads "5" straddling the vertical
-  ground wire. The decimal point is likely hidden by the line, matching the
-  1484's 0.5 µF film capacitor, so it is recorded as 0.5 µF with that caveat.
+- **C23 (not legible).** The shunt capacitor between the top of R55 and the
+  vertical cathode-to-ground line prints only a trailing `"5"` right against the
+  vertical wire; any preceding digit or decimal point is obscured by the line.
+  Possible readings include `0.5 µF`, `0.05 µF` or `0.005 µF`, so it is recorded
+  as not legible rather than guessed.
 - **V6A pin numbers.** As on the 1484 factory scan, the tremolo oscillator
-  prints pin 8 at its plate and pin 6 at its cathode (transposed on a 12AX7;
-  wired correctly here as pins 6/7/8).
-- **CS55 reverb unit.** Drawn as one coil between two terminals with both a
-  ground return and the SW1 lead on the second terminal, exactly like the
-  1484; drawn here as the unit's common return and output.
+  prints pin 8 at its plate and pin 6 at its cathode (physically transposed on a
+  12AX7; wired correctly here as pins 6/7/8).
+- **Ambiguous 55 V near R43 / V4B.** A printed `55 V` sits in the narrow gap
+  between V4B's upper envelope (plate pin 1) and R43 (`1 MΩ`, which sits at 0 V
+  DC behind C16 and cannot carry it). V4B's cathode (`0.8 V` across `10 kΩ`,
+  `0.08 mA`) through R26 (`560 kΩ`) drops ~45 V from the ~100 V mixer node, so
+  `55 V` is almost certainly V4B's plate voltage, though the scan's placement is
+  ambiguous and V4 is excluded from the simulation.
+- **T2 vs. T3 secondary ground.** T2 grounds its lower secondary lead while T3
+  grounds its upper secondary lead, with no phase dots printed.
 - **Missing ratings and socket numbers.** Because the title block, notes panel
-  and parts list are cropped away, the scan prints no resistor wattages or
-  tolerances, no non-electrolytic capacitor voltage ratings, no socket numbers
-  (V1 through V10 are assigned here) and no output-power rating.
+  and parts list are cropped away, the scan prints no resistor composition,
+  wattages or tolerances, no non-electrolytic capacitor voltage ratings, no
+  potentiometer tapers, no socket numbers (V1 through V10 are assigned here)
+  and no output-power rating.

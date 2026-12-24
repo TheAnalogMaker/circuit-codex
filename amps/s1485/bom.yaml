@@ -1,19 +1,19 @@
 # Parts list for the Silvertone Model 1485, read directly from the scanned
-# period schematic archived at Silvertone World. Unlike s1484, this scan is
-# cropped without a title block, notes panel, tube-layout diagram or repair
-# parts list, so it prints NO resistor wattage or tolerance, NO film/ceramic
-# capacitor voltage ratings, and NO chassis number. Only the ratings actually
-# printed on the scan appear below (electrolytic working voltages, winding
-# resistances, fuse rating, mains draw and speaker size/impedance).
+# period schematic archived at Silvertone World
+# (https://www.silvertoneworld.net/schematics/silvertone_1485.pdf). Unlike
+# s1484, this scan is cropped without a title block, notes panel, tube-layout
+# diagram or repair parts list, so it prints NO resistor composition, wattage
+# or tolerance, NO film/ceramic capacitor voltage ratings, NO potentiometer
+# tapers, and NO chassis number. Only the ratings actually printed on the scan
+# appear below (electrolytic working voltages, winding resistances, fuse
+# rating, mains draw and speaker size/impedance).
 #
 # Designators are SEQUENTIAL and they are the drawing's own: R1…R65 (no gaps!),
-# C1…C31, D1…D5, T2, T3, CH1, SW1 and SW2. Socket numbers V1…V10 are not
-# printed on the scan; V1…V6 follow s1484's convention, and the four 6L6GCs
-# are assigned V7/V8 (T2 pair) and V9/V10 (T3 pair).
-#
-# FOUR PARTS ARE DRAWN AND NEVER LETTERED: the two 1 MΩ input grid leaks
-# (R0a channel 1, R0b channel 2), the CS55 reverb unit (TANK1) and the 306-2H
-# optical tremolo unit (OPTO1). Same naming convention as s1484.
+# C1…C31, D1…D5, T1, T2, T3, CH1, SW1…SW4 and J2. Unlettered parts on the scan
+# are assigned sequential designators here: J1a/J1b (Ch 1 open input jacks),
+# J3a/J3b (Ch 2 open input jacks), R0a/R0b (the two unnumbered 1 MΩ input grid
+# leaks), TANK1 (CS55), OPTO1 (306-2H), F1 (3 A fuse), PL1 (No. 47 pilot lamp,
+# printed "PL 47") and V1…V10 (tube sockets).
 #
 # ONE CAN, THREE SECTIONS: the scan letters C25A (20/450), C25B (10/450) and
 # C25C (5/450) sharing a common negative bar. Listed individually as C25a,
@@ -21,132 +21,132 @@
 # tube sections).
 #
 # The scan carries one added collector overlay arrow reading "R37 Reverb Depth"
-# pointing to the original printed 1 MEG potentiometer; the arrow is ignored
-# and the original drafting underneath is recorded.
-notes: "Comparison with the s1484 factory scan (chassis 185.11040): the 1485 scan differs in its expanded four-6L6GC output stage (adding screen stoppers R62 through R65 at 68 Ω each and a second output transformer T3, each OT feeding three 10-inch 8 Ω speakers in parallel), higher supply figures (500 V centre taps, 370 V screen bus, −40 V bias), lower power-transformer winding resistances (2.3 Ω primary, 3.2 Ω and 3.4 Ω HT secondaries, 4.2 Ω bias secondary), a 3 A mains fuse and 175 W / 1.75 A mains rating. It also prints R9 as 220 kΩ (versus 330 kΩ on the 1484 factory scan), R56 as 27 kΩ (versus 68 kΩ), and draws R57 (15 MΩ) between V6B's plate and cathode (absent on the 1484 factory scan). Two drafting quirks carry over verbatim from the 1484 factory scan: the tremolo oscillator prints pin 8 on the plate and pin 6 on the cathode (physically transposed on a 12AX7), and an unplaceable 55 V sits beside R43. On C23, the scan shows \"5\" straddling the left vertical wire; the decimal point is likely hidden by the wire (matching the 1484's 0.5 µF film capacitor), so it is listed here as 0.5 µF with that caveat. The scan omits a title block, parts list, resistor wattages/tolerances and non-electrolytic capacitor voltage ratings."
+# pointing to the original printed 1 MEG potentiometer; the original drafting
+# underneath is what is recorded.
+notes: "Comparison with the s1484 factory scan (chassis 185.11040): the 1485 scan differs in its expanded four-6L6GC output stage (adding screen stoppers R62 through R65 at 68 Ω each and a second output transformer T3, each OT feeding three 10-inch 8 Ω speakers in parallel), higher supply figures (500 V centre taps, 370 V screen bus, −40 V bias), lower power-transformer winding resistances (2.3 Ω primary, 3.2 Ω and 3.4 Ω HT secondaries, 4.2 Ω bias secondary), a 3 A mains fuse and 175 W / 1.75 A mains rating. It also prints R9 as 220 kΩ (versus 330 kΩ on the 1484 factory scan), R56 as 27 kΩ (versus 68 kΩ), and draws R57 (15 MΩ) between V6B's plate and cathode (absent on the 1484 factory scan). Scan anomalies noted honestly: V6A prints pin 8 on its plate and pin 6 on its cathode (transposed on a 12AX7); 55 V sits in the narrow gap between V4B's upper envelope and R43 (cannot be on R43, which sits at 0 V DC behind C16 — most likely V4B's plate); and C23's value is not legible (only a trailing \"5\" is visible against the vertical ground wire, with preceding digits or decimal point obscured — possible readings include 0.5 µF, 0.05 µF or 0.005 µF). The cropped scan prints no resistor composition, wattages or tolerances, no non-electrolytic capacitor voltage ratings and no potentiometer tapers."
 items:
   # --- bottles -----------------------------------------------------------------
-  - { ref: V1, part: "Tube", value: "12AX7", role: "Both preamp channels' first stage, one triode each — and one shared cathode resistor" }
-  - { ref: V2, part: "Tube", value: "12AX7", role: "Both channels' second stage, one triode each; the two plates are summed into the mixer node" }
-  - { ref: V3, part: "Tube", value: "6CG7", role: "Driver (V3A) and split-load phase inverter (V3B). The drawing letters the socket '6CG7/6FQ7'" }
-  - { ref: V4, part: "Tube", value: "12AX7", role: "Reverb — the send amplifier (V4A, fed from REVERB DEPTH, driving V5) and the recovery amplifier (V4B, whose plate returns to the mixer node through R26)" }
-  - { ref: V5, part: "Tube", value: "6CG7", role: "Reverb driver, both triodes on one shared 820 Ω cathode resistor and both plates coupled to the one drive node. Lettered '6CG7/6FQ7' like V3" }
-  - { ref: V6, part: "Tube", value: "12AX7", role: "Tremolo — the phase-shift oscillator (V6A) and the lamp driver (V6B), whose plate current lights the neon lamp inside the 306-2H light-operated tremolo unit" }
+  - { ref: V1, part: "Tube", value: "12AX7", role: "Both preamp channels' first stage, one triode each (pins 6/7/8 channel 1, pins 1/2/3 channel 2) on one shared cathode resistor" }
+  - { ref: V2, part: "Tube", value: "12AX7", role: "Both channels' second stage, one triode each (pins 1/2/3 channel 1, pins 6/7/8 channel 2); the two plates are summed into the mixer node" }
+  - { ref: V3, part: "Tube", value: "6CG7", role: "Driver (V3A, pins 6/7/8) and split-load phase inverter (V3B, pins 1/2/3). The drawing letters the socket '6CG7/6FQ7'" }
+  - { ref: V4, part: "Tube", value: "12AX7", role: "Reverb — send amplifier (V4A, pins 6/7/8, fed from R37 REVERB DEPTH) and recovery amplifier (V4B, pins 1/2/3, plate returned to the mixer node through R26)" }
+  - { ref: V5, part: "Tube", value: "6CG7", role: "Push-pull differential reverb driver (V5A pins 6/7/8, V5B pins 1/2/3) on one shared 820 Ω cathode resistor, driving the CS55 input transducer across C18 and C19. Lettered '6CG7/6FQ7' like V3" }
+  - { ref: V6, part: "Tube", value: "12AX7", role: "Tremolo — phase-shift oscillator (V6A, pins 6/7/8; scan transposes 8 and 6) and lamp driver (V6B, pins 1/2/3), whose plate current lights the neon lamp inside the 306-2H optical unit" }
   - { ref: V7, part: "Tube", value: "6L6GC", role: "Output beam power tube (lower-left on scan, T2 lower primary), fixed bias, cathode to chassis" }
   - { ref: V8, part: "Tube", value: "6L6GC", role: "Output beam power tube (upper-left on scan, T2 upper primary), fixed bias, cathode to chassis" }
   - { ref: V9, part: "Tube", value: "6L6GC", role: "Output beam power tube (lower-right on scan, T3 lower primary), fixed bias, cathode to chassis" }
   - { ref: V10, part: "Tube", value: "6L6GC", role: "Output beam power tube (upper-right on scan, T3 upper primary), fixed bias, cathode to chassis" }
   # --- iron and assemblies -------------------------------------------------------
-  - { ref: "—", part: "Power transformer", value: "Sears T1", role: "Mains transformer, lettered T1 on the drawing; 117 V 60 Hz. Prints winding resistances rather than voltages: 2.3 Ω primary, 3.2 Ω and 3.4 Ω on the two separate HT windings feeding the stacked doublers, 4.2 Ω on the bias winding (one end on the chassis), plus a centre-tapped heater winding with the tap on the chassis (annotation: drawn here by its lettered leads)" }
-  - { ref: T2, part: "Output transformer", value: "85 Ω + 85 Ω pri", role: "First output transformer, centre-tapped primary (85 Ω each half), centre tap to the 500 V rail; driven by V8 (upper primary) and V7 (lower primary). Secondary drives three 10-inch 8 Ω speakers in parallel" }
+  - { ref: "—", part: "Power transformer", value: "T1", role: "Mains transformer, lettered T1 on the scan; 117 VAC 60 Hz (175 W, 1.75 A). Prints winding resistances rather than voltages: 2.3 Ω primary, 3.2 Ω and 3.4 Ω on the two separate HT windings feeding the stacked doublers, 4.2 Ω on the bias winding (one end grounded), plus a centre-tapped heater winding with the tap grounded (drawn on schematic by its lettered leads)" }
+  - { ref: T2, part: "Output transformer", value: "85 Ω + 85 Ω pri", role: "First output transformer, centre-tapped primary (85 Ω each half), centre tap to the 500 V rail; driven by V8 (upper primary) and V7 (lower primary). Secondary drives three 10-inch 8 Ω speakers in parallel, lower secondary lead grounded" }
   - { ref: T3, part: "Output transformer", value: "85 Ω + 85 Ω pri", role: "Second output transformer, centre-tapped primary (85 Ω each half), centre tap to the 500 V rail; driven by V10 (upper primary) and V9 (lower primary). Secondary drives three 10-inch 8 Ω speakers in parallel. Scan connects T3's upper secondary lead to the ground bus, opposite to T2's lower lead; no phase dots are printed" }
   - { ref: CH1, part: "Choke", value: "CH.1", role: "Supply choke from the C26/C27 junction (three cans up the four-can stack) to the 370 V screen node. The scan prints no part number, inductance or DC resistance" }
-  - { ref: TANK1, part: "Reverb pan", value: "CS55", role: "Spring reverberation unit, driven from the node both V5 plates are coupled to. Same two-terminal drafting quirk as the 1484: two lines leave the second terminal, one to chassis and one to SW1; read here as the unit's common return and its output. Labelled by part number only" }
-  - { ref: OPTO1, part: "Tremolo modulator", value: "306-2H", role: "Light-operated tremolo unit — a neon lamp between the last supply node and V6B's plate, facing a photocell that shunts channel 2 to ground at the junction of R9, R15 and C9. Drawn inside a dashed outline with its part number only" }
-  # --- inputs (annotation only) --------------------------------------------------
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, second jack" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, first jack" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 2 input, second jack" }
-  - { ref: R1, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 1 grid resistor, first jack" }
-  - { ref: R2, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 1 grid resistor, second jack" }
-  - { ref: R3, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 2 grid resistor, first jack" }
-  - { ref: R4, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 2 grid resistor, second jack" }
-  - { ref: R0a, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 1 grid leak from the R1/R2 junction to ground — drawn on the scan with no reference designator" }
-  - { ref: R0b, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 2 grid leak from the R3/R4 junction to ground — drawn on the scan with no reference designator" }
+  - { ref: TANK1, part: "Reverb pan", value: "CS55", role: "Spring reverberation unit with two piezo/crystal transducers drawn inside a dashed shield box: input transducer driven differentially between C18 (top) and C19 (bottom) with neither input lead grounded; output transducer bottom grounded and top routed to SW1. Labelled by part number only" }
+  - { ref: OPTO1, part: "Tremolo modulator", value: "306-2H", role: "Light-operated tremolo unit — a neon lamp between B+4 (C25c) and V6B's plate, facing a photocell that shunts channel 2 to ground at the junction of R9, R15 and C9. Drawn inside a dashed outline with its part number only" }
+  # --- inputs --------------------------------------------------------------------
+  - { ref: J1a, part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack — drawn as a two-terminal open jack (no switching contact printed); unlettered on the scan" }
+  - { ref: J1b, part: "Jack socket", value: "1/4 in", role: "Channel 1 input, second jack — drawn as a two-terminal open jack (no switching contact printed); unlettered on the scan" }
+  - { ref: J3a, part: "Jack socket", value: "1/4 in", role: "Channel 2 input, first jack — drawn as a two-terminal open jack (no switching contact printed); unlettered on the scan" }
+  - { ref: J3b, part: "Jack socket", value: "1/4 in", role: "Channel 2 input, second jack — drawn as a two-terminal open jack (no switching contact printed); unlettered on the scan" }
+  - { ref: R1, part: "Resistor", value: "68 kΩ", role: "Channel 1 grid resistor, first jack" }
+  - { ref: R2, part: "Resistor", value: "68 kΩ", role: "Channel 1 grid resistor, second jack" }
+  - { ref: R3, part: "Resistor", value: "68 kΩ", role: "Channel 2 grid resistor, first jack" }
+  - { ref: R4, part: "Resistor", value: "68 kΩ", role: "Channel 2 grid resistor, second jack" }
+  - { ref: R0a, part: "Resistor", value: "1 MΩ", role: "Channel 1 grid leak from the R1/R2 junction to ground — drawn on the scan with no reference designator" }
+  - { ref: R0b, part: "Resistor", value: "1 MΩ", role: "Channel 2 grid leak from the R3/R4 junction to ground — drawn on the scan with no reference designator" }
   # --- V1, both channels ---------------------------------------------------------
-  - { ref: R5, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 1 feedback resistor — V1A's grid back to the far side of C3, the input of channel 1's tone network" }
-  - { ref: R6, part: "Carbon comp resistor", value: "1.5 kΩ", role: "Shared cathode resistor for both V1 triodes" }
+  - { ref: R5, part: "Resistor", value: "1 MΩ", role: "Channel 1 feedback resistor — V1A's grid back to the far side of C3, the input of channel 1's tone network" }
+  - { ref: R6, part: "Resistor", value: "1.5 kΩ", role: "Shared cathode resistor for both V1 triodes" }
   - { ref: C1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Bypass across R6, shared by both channels" }
-  - { ref: R8, part: "Carbon comp resistor", value: "220 kΩ", role: "V1A plate load (channel 1)" }
-  - { ref: R7, part: "Carbon comp resistor", value: "220 kΩ", role: "V1B plate load (channel 2)" }
+  - { ref: R8, part: "Resistor", value: "220 kΩ", role: "V1A plate load (channel 1)" }
+  - { ref: R7, part: "Resistor", value: "220 kΩ", role: "V1B plate load (channel 2)" }
   - { ref: C3, part: "Capacitor", value: "0.02 µF", role: "Channel 1 plate coupler into the tone network" }
-  - { ref: C2, part: "Capacitor", value: "0.02 µF", role: "Channel 2 plate coupler into the tone network" }
-  - { ref: R9, part: "Carbon comp resistor", value: "220 kΩ", role: "Channel 2 series resistor between C2 and the tone network. Printed 220K on the 1485 scan (versus 330K on the 1484 factory scan); the tremolo photocell shunts the node on its far side" }
+  - { ref: C2, part: "Capacitor", value: "0.02 µF", role: "Channel 2 plate coupler into R9 and the tone network" }
+  - { ref: R9, part: "Resistor", value: "220 kΩ", role: "Channel 2 series resistor between C2 and the tone network. Printed 220K on the 1485 scan (versus 330K on the 1484 factory scan); the tremolo photocell shunts the node on its far side" }
   # --- channel 1 tone network ----------------------------------------------------
-  - { ref: R10, part: "Carbon comp resistor", value: "100 kΩ", role: "Channel 1 bass-network series resistor, from the coupler node to the top of R11" }
+  - { ref: R10, part: "Resistor", value: "100 kΩ", role: "Channel 1 bass-network series resistor, from the coupler node to the top of R11" }
   - { ref: R11, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 BASS" }
   - { ref: C4, part: "Capacitor", value: "0.0015 µF", role: "Across R11's upper half (the R10 side)" }
   - { ref: C5, part: "Capacitor", value: "0.02 µF", role: "Across R11's lower half (the R12 side)" }
-  - { ref: R12, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 1 bass-network shunt to ground" }
-  - { ref: R16, part: "Carbon comp resistor", value: "100 kΩ", role: "Channel 1 — R11's wiper into the volume node" }
+  - { ref: R12, part: "Resistor", value: "68 kΩ", role: "Channel 1 bass-network shunt to ground" }
+  - { ref: R16, part: "Resistor", value: "100 kΩ", role: "Channel 1 — R11's wiper into the R18/R20 node" }
   - { ref: C8, part: "Capacitor", value: "680 pF", role: "Channel 1 treble feed, printed \"680UUF\"" }
   - { ref: R18, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 TREBLE — all three terminals used: C8 on top, C10 to ground on bottom, wiper to the top of R20" }
   - { ref: C10, part: "Capacitor", value: "0.01 µF", role: "Channel 1 treble-cut capacitor, from the bottom of R18 to ground" }
   - { ref: R20, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 VOLUME, bottom grounded, wiper to V2A's grid" }
   # --- channel 2 tone network ----------------------------------------------------
-  - { ref: R15, part: "Carbon comp resistor", value: "100 kΩ", role: "Channel 2 bass-network series resistor" }
+  - { ref: R15, part: "Resistor", value: "100 kΩ", role: "Channel 2 bass-network series resistor" }
   - { ref: R14, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 BASS" }
   - { ref: C7, part: "Capacitor", value: "0.0015 µF", role: "Across R14's half on the R15 side" }
   - { ref: C6, part: "Capacitor", value: "0.02 µF", role: "Across R14's half on the R13 side" }
-  - { ref: R13, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 2 bass-network shunt to ground" }
-  - { ref: R17, part: "Carbon comp resistor", value: "100 kΩ", role: "Channel 2 — R14's wiper into the volume node" }
+  - { ref: R13, part: "Resistor", value: "68 kΩ", role: "Channel 2 bass-network shunt to ground" }
+  - { ref: R17, part: "Resistor", value: "100 kΩ", role: "Channel 2 — R14's wiper into the R19/R21 node" }
   - { ref: C9, part: "Capacitor", value: "680 pF", role: "Channel 2 treble feed, printed \"680UUF\"" }
   - { ref: R19, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 TREBLE, same three-terminal network as R18" }
   - { ref: C11, part: "Capacitor", value: "0.01 µF", role: "Channel 2 treble-cut capacitor" }
-  - { ref: R21, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 VOLUME, wiper to V2B's grid; reverb send taken from the top of this control" }
+  - { ref: R21, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 VOLUME, grounded at one end, wiper to V2B's grid (pin 7) and to the top of R37 (reverb send is post-volume)" }
   # --- V2, mixer -----------------------------------------------------------------
-  - { ref: R22, part: "Carbon comp resistor", value: "4.7 kΩ", role: "V2A cathode bias, unbypassed" }
-  - { ref: R23, part: "Carbon comp resistor", value: "4.7 kΩ", role: "V2B cathode bias, unbypassed" }
-  - { ref: R24, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 1 mixing resistor, V2A plate to mixer node" }
-  - { ref: R25, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 2 mixing resistor, V2B plate to mixer node" }
-  - { ref: R26, part: "Carbon comp resistor", value: "560 kΩ", role: "Reverb return from V4B's plate into the mixer node; also the only DC path to V4B's plate" }
-  - { ref: R27, part: "Carbon comp resistor", value: "220 kΩ", role: "Feeds the mixer node from the C25b supply node, one 68 kΩ dropper below the 370 V node" }
+  - { ref: R22, part: "Resistor", value: "4.7 kΩ", role: "V2A cathode bias, unbypassed" }
+  - { ref: R23, part: "Resistor", value: "4.7 kΩ", role: "V2B cathode bias, unbypassed" }
+  - { ref: R24, part: "Resistor", value: "68 kΩ", role: "Channel 1 mixing resistor, V2A plate to mixer node" }
+  - { ref: R25, part: "Resistor", value: "68 kΩ", role: "Channel 2 mixing resistor, V2B plate to mixer node" }
+  - { ref: R26, part: "Resistor", value: "560 kΩ", role: "Reverb return from V4B's plate into the mixer node; also the only DC path to V4B's plate" }
+  - { ref: R27, part: "Resistor", value: "220 kΩ", role: "Feeds the mixer node from the C25b supply node, one 68 kΩ dropper below the 370 V node" }
   - { ref: C12, part: "Capacitor", value: "0.01 µF", role: "Mixer node into V3A's grid" }
   # --- V3, driver and cathodyne phase inverter -----------------------------------
-  - { ref: R28, part: "Carbon comp resistor", value: "1 MΩ", role: "V3A grid leak" }
-  - { ref: R29, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V3A cathode bias, unbypassed" }
-  - { ref: R34, part: "Carbon comp resistor", value: "100 kΩ", role: "V3A plate load to the 370 V node (crosses the 125 V tap wire without a junction dot)" }
+  - { ref: R28, part: "Resistor", value: "1 MΩ", role: "V3A grid leak" }
+  - { ref: R29, part: "Resistor", value: "1.5 kΩ", role: "V3A cathode bias, unbypassed" }
+  - { ref: R34, part: "Resistor", value: "100 kΩ", role: "V3A plate load to the 370 V node (crosses the 125 V tap wire without a junction dot)" }
   - { ref: C13, part: "Capacitor", value: "0.01 µF", role: "V3A plate into V3B's grid" }
-  - { ref: R31, part: "Carbon comp resistor", value: "1 MΩ", role: "V3B grid return to the cathode-side tap (cathodyne)" }
-  - { ref: R32, part: "Carbon comp resistor", value: "2.2 kΩ", role: "V3B bias cathode resistor above the tap" }
-  - { ref: R30, part: "Carbon comp resistor", value: "68 kΩ", role: "V3B cathode load, tap to ground" }
-  - { ref: R33, part: "Carbon comp resistor", value: "68 kΩ", role: "V3B plate load from the 370 V node" }
+  - { ref: R31, part: "Resistor", value: "1 MΩ", role: "V3B grid return to the cathode-side tap (cathodyne)" }
+  - { ref: R32, part: "Resistor", value: "2.2 kΩ", role: "V3B bias cathode resistor above the tap" }
+  - { ref: R30, part: "Resistor", value: "68 kΩ", role: "V3B cathode load, tap to ground" }
+  - { ref: R33, part: "Resistor", value: "68 kΩ", role: "V3B plate load from the 370 V node" }
   - { ref: C14, part: "Capacitor", value: "0.02 µF", role: "Cathode-side output, tap to V8 and V10 grids" }
   - { ref: C15, part: "Capacitor", value: "0.02 µF", role: "Plate-side output, V3B plate to V7 and V9 grids" }
   # --- output stage --------------------------------------------------------------
-  - { ref: R35, part: "Carbon comp resistor", value: "330 kΩ", role: "Grid resistor from the −40 V bias node to the upper 6L6GC pair (V8 and V10)" }
-  - { ref: R36, part: "Carbon comp resistor", value: "330 kΩ", role: "Grid resistor from the −40 V bias node to the lower 6L6GC pair (V7 and V9)" }
-  - { ref: R62, part: "Carbon comp resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V8 (pin 4) from the 370 V screen bus" }
-  - { ref: R63, part: "Carbon comp resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V10 (pin 4) from the 370 V screen bus" }
-  - { ref: R64, part: "Carbon comp resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V7 (pin 4) from the 370 V screen bus" }
-  - { ref: R65, part: "Carbon comp resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V9 (pin 4) from the 370 V screen bus" }
+  - { ref: R35, part: "Resistor", value: "330 kΩ", role: "Grid resistor from the −40 V bias node to the upper 6L6GC pair (V8 and V10)" }
+  - { ref: R36, part: "Resistor", value: "330 kΩ", role: "Grid resistor from the −40 V bias node to the lower 6L6GC pair (V7 and V9)" }
+  - { ref: R62, part: "Resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V8 (pin 4) from the 370 V screen bus" }
+  - { ref: R63, part: "Resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V10 (pin 4) from the 370 V screen bus" }
+  - { ref: R64, part: "Resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V7 (pin 4) from the 370 V screen bus" }
+  - { ref: R65, part: "Resistor", value: "68 Ω", role: "Screen-grid stopper resistor for V9 (pin 4) from the 370 V screen bus" }
   - { ref: SW2, part: "Switch", value: "SPST", role: "STANDBY — bridges the upper and lower 6L6GC grid buses to cancel the push-pull drive while leaving all supply voltages up" }
   - { ref: "—", part: "Loudspeaker", value: "10 in · 8 Ω", role: "Six used (three in parallel on T2, three in parallel on T3); printed \"EACH SPEAKER 10\\\" EACH SPEAKER VC = 8Ω\" (annotation only)" }
   # --- reverb --------------------------------------------------------------------
-  - { ref: R37, part: "Potentiometer", value: "1 MΩ", role: "REVERB DEPTH send control (ganged to SW1). Original printed \"1 MEG\" value beneath an added overlay arrow labelled \"R37 Reverb Depth\"" }
-  - { ref: SW1, part: "Switch", value: "SPST", role: "Reverb switch ganged to R37, between the CS55 spring unit's output and R40" }
-  - { ref: R38, part: "Carbon comp resistor", value: "2.2 kΩ", role: "V4A cathode bias" }
+  - { ref: R37, part: "Potentiometer", value: "1 MΩ", role: "REVERB DEPTH send control (ganged to SW1), fed from V2B's grid (R21 wiper). Original printed \"1 MEG\" value beneath an added overlay arrow labelled \"R37 Reverb Depth\"" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Reverb switch ganged to R37, between the CS55 spring unit's output transducer and R40" }
+  - { ref: R38, part: "Resistor", value: "2.2 kΩ", role: "V4A cathode bias" }
   - { ref: C17, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V4A cathode bypass" }
-  - { ref: R39, part: "Carbon comp resistor", value: "100 kΩ", role: "V4A plate load" }
+  - { ref: R39, part: "Resistor", value: "100 kΩ", role: "V4A plate load" }
   - { ref: C16, part: "Capacitor", value: "0.01 µF", role: "V4A plate into V5A's grid" }
-  - { ref: R40, part: "Carbon comp resistor", value: "560 kΩ", role: "V4B grid series resistor from SW1" }
-  - { ref: R41, part: "Carbon comp resistor", value: "68 kΩ", role: "V4B grid shunt to ground" }
-  - { ref: R42, part: "Carbon comp resistor", value: "10 kΩ", role: "V4B cathode bias, unbypassed" }
-  - { ref: R43, part: "Carbon comp resistor", value: "1 MΩ", role: "V5 grid leak. An unplaceable 55 V is printed beside it, as on the 1484 factory scan" }
-  - { ref: R44, part: "Carbon comp resistor", value: "820 Ω", role: "Shared cathode resistor for both V5 triodes, printed 8.2 V" }
-  - { ref: R45, part: "Carbon comp resistor", value: "27 kΩ", role: "V5A plate load" }
-  - { ref: R46, part: "Carbon comp resistor", value: "27 kΩ", role: "V5B plate load" }
-  - { ref: C18, part: "Capacitor", value: "0.02 µF", role: "V5A plate coupler onto the reverb drive node" }
-  - { ref: C19, part: "Capacitor", value: "0.02 µF", role: "V5B plate coupler onto the same drive node" }
-  - { ref: R47, part: "Carbon comp resistor", value: "1 MΩ", role: "Feedback resistor from the reverb drive node to V5B's grid" }
-  - { ref: R48, part: "Carbon comp resistor", value: "68 kΩ", role: "V5B grid shunt to ground" }
-  - { ref: "—", part: "Jack socket", value: "Dual foot switch", role: "Lettered J2 on the drawing: one contact grounds the R40 side of SW1, the other grounds the TREMOLO STRENGTH wiper (annotation only)" }
+  - { ref: R40, part: "Resistor", value: "560 kΩ", role: "V4B grid series resistor from SW1" }
+  - { ref: R41, part: "Resistor", value: "68 kΩ", role: "V4B grid shunt to ground" }
+  - { ref: R42, part: "Resistor", value: "10 kΩ", role: "V4B cathode bias, unbypassed" }
+  - { ref: R43, part: "Resistor", value: "1 MΩ", role: "V5A grid leak to ground. A printed 55 V sits in the narrow gap between V4B's upper envelope and R43 (cannot be on R43 at 0 V DC; most likely V4B's plate)" }
+  - { ref: R44, part: "Resistor", value: "820 Ω", role: "Shared cathode resistor for both V5 triodes, printed 8.2 V" }
+  - { ref: R45, part: "Resistor", value: "27 kΩ", role: "V5A plate load" }
+  - { ref: R46, part: "Resistor", value: "27 kΩ", role: "V5B plate load" }
+  - { ref: C18, part: "Capacitor", value: "0.02 µF", role: "V5A plate coupler to the upper side of the CS55 input transducer and to R47" }
+  - { ref: C19, part: "Capacitor", value: "0.02 µF", role: "V5B plate coupler to the lower side of the CS55 input transducer (anti-phase differential drive)" }
+  - { ref: R47, part: "Resistor", value: "1 MΩ", role: "Phase-inverting divider resistor from the C18 output side of CS55 to V5B's grid" }
+  - { ref: R48, part: "Resistor", value: "68 kΩ", role: "V5B grid shunt to ground" }
+  - { ref: J2, part: "Jack socket", value: "Dual footswitch", role: "TRS jack lettered J2 \"DUAL FOOT SWITCH\" on the scan: sleeve grounded, tip grounds the R40 side of SW1 (reverb mute), ring grounds the R55 TREMOLO STRENGTH wiper (tremolo mute)" }
   # --- tremolo -------------------------------------------------------------------
   - { ref: C20, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift ladder, last section into V6A's grid" }
   - { ref: C21, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift ladder, middle section" }
   - { ref: C22, part: "Capacitor", value: "0.02 µF", role: "Tremolo phase-shift ladder, first section off V6A's plate" }
-  - { ref: R49, part: "Carbon comp resistor", value: "2.2 MΩ", role: "V6A grid return to the −1.5 V bias-divider tap" }
-  - { ref: R50, part: "Carbon comp resistor", value: "560 kΩ", role: "Tremolo phase-shift ladder shunt to ground" }
-  - { ref: R51, part: "Potentiometer", value: "1 MΩ", role: "TREM SPEED rheostat: wiper to the C21/C22 junction, lower end through R52 to ground, upper lug unused" }
-  - { ref: R52, part: "Carbon comp resistor", value: "68 kΩ", role: "Foot resistor from R51 to ground" }
-  - { ref: R53, part: "Carbon comp resistor", value: "330 kΩ", role: "V6A plate load from the 370 V node" }
+  - { ref: R49, part: "Resistor", value: "2.2 MΩ", role: "V6A grid return to the −1.5 V bias-divider tap" }
+  - { ref: R50, part: "Resistor", value: "560 kΩ", role: "Tremolo phase-shift ladder shunt to ground" }
+  - { ref: R51, part: "Potentiometer", value: "1 MΩ", role: "TREM SPEED rheostat: wiper to the C21/C22 junction, lower end through R52 to ground, upper lug unconnected" }
+  - { ref: R52, part: "Resistor", value: "68 kΩ", role: "Foot resistor from R51 to ground" }
+  - { ref: R53, part: "Resistor", value: "330 kΩ", role: "V6A plate load from the 370 V node" }
   - { ref: C24, part: "Capacitor", value: "0.05 µF", role: "Couples V6A's plate toward the lamp driver" }
-  - { ref: R54, part: "Carbon comp resistor", value: "560 kΩ", role: "Series resistor between C24 and TREMOLO STRENGTH" }
-  - { ref: C23, part: "Capacitor", value: "0.5 µF", role: "Shunt from the top of TREMOLO STRENGTH to ground. The scan prints \"5\" straddling the vertical wire; the decimal point is likely hidden by the line, matching the 1484's 0.5 µF value" }
-  - { ref: R55, part: "Potentiometer", value: "100 kΩ", role: "TREMOLO STRENGTH depth control; wiper feeds V6B's grid and the footswitch jack" }
-  - { ref: R56, part: "Carbon comp resistor", value: "27 kΩ", role: "V6B cathode resistor to ground, printed 1.5 V. Printed 27K on the 1485 scan (versus 68K on the 1484 factory scan)" }
-  - { ref: R57, part: "Carbon comp resistor", value: "15 MΩ", role: "Drawn from V6B's plate (pin 1) to its cathode (pin 3); present on the 1485 scan (absent on the 1484 factory scan)" }
+  - { ref: R54, part: "Resistor", value: "560 kΩ", role: "Series resistor between C24 and TREMOLO STRENGTH (R55)" }
+  - { ref: C23, part: "Capacitor", value: "not legible", role: "Shunt from the top of TREMOLO STRENGTH (R55) to ground — value unclear on the scan: only a trailing \"5\" is visible against the vertical ground wire, with preceding digits or decimal point obscured (possible readings include 0.5 µF, 0.05 µF or 0.005 µF)" }
+  - { ref: R55, part: "Potentiometer", value: "100 kΩ", role: "TREMOLO STRENGTH depth control; wiper feeds V6B's grid and J2 ring" }
+  - { ref: R56, part: "Resistor", value: "27 kΩ", role: "V6B cathode resistor to ground, printed 1.5 V. Printed 27K on the 1485 scan (versus 68K on the 1484 factory scan)" }
+  - { ref: R57, part: "Resistor", value: "15 MΩ", role: "Drawn from V6B's plate (pin 1) to its cathode (pin 3); present on the 1485 scan (absent on the 1484 factory scan)" }
   # --- power supply --------------------------------------------------------------
   - { ref: D1, part: "Rectifier diode", value: "1N3194", role: "Upper doubler, cathode on the 500 V rail" }
   - { ref: D2, part: "Rectifier diode", value: "1N3194", role: "Upper doubler, anode on the C27/C28 junction" }
@@ -159,16 +159,16 @@ items:
   - { ref: C25a, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "First section of the triple filter can (C25A), on the 370 V screen node" }
   - { ref: C25b, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "Second section of the triple filter can (C25B), between R58 and R59, feeding the mixer through R27 (common negative to ground)" }
   - { ref: C25c, part: "Electrolytic capacitor", value: "5 µF · 450 V", role: "Third section of the triple filter can (C25C), past R59, feeding V1, V4A and the tremolo neon lamp (common negative to ground)" }
-  - { ref: R58, part: "Carbon comp resistor", value: "68 kΩ", role: "Supply dropper from the 370 V node to C25b" }
-  - { ref: R59, part: "Carbon comp resistor", value: "68 kΩ", role: "Supply dropper from C25b to C25c" }
+  - { ref: R58, part: "Resistor", value: "68 kΩ", role: "Supply dropper from the 370 V node to C25b" }
+  - { ref: R59, part: "Resistor", value: "68 kΩ", role: "Supply dropper from C25b to C25c" }
   - { ref: D5, part: "Rectifier diode", value: "1N3754", role: "Negative bias rectifier on its own winding: anode on the −40 V line, cathode to the transformer winding" }
   - { ref: C30, part: "Electrolytic capacitor", value: "100 µF · 50 V", role: "Bias-supply reservoir, + to ground and negative on the −40 V line" }
-  - { ref: R60, part: "Carbon comp resistor", value: "100 kΩ", role: "Upper resistor of the bias divider from −40 V to the −1.5 V tremolo-oscillator grid-return tap" }
-  - { ref: R61, part: "Carbon comp resistor", value: "2.2 kΩ", role: "Lower resistor of the bias divider from that tap to ground" }
-  # --- mains side (annotation only) ----------------------------------------------
-  - { ref: "—", part: "Switch", value: "SPST", role: "AC power switch, lettered SW3 on the drawing (annotation only)" }
-  - { ref: "—", part: "Switch", value: "SPDT", role: "Ground (polarity) switch, lettered SW4 / \"GRD SW\" (annotation only)" }
-  - { ref: "—", part: "Capacitor", value: "0.05 µF", role: "Line-to-chassis capacitor on the ground switch, lettered C31 — period practice, never fitted in a modern build (annotation only)" }
-  - { ref: "—", part: "Fuse", value: "3 A", role: "Mains fuse, printed \"3 AMP FUSE\" (annotation only)" }
-  - { ref: "—", part: "AC outlet", value: "Switched convenience", role: "Two-prong receptacle symbol drawn across the switched primary side after SW3 and the 3 A fuse (annotation only)" }
-  - { ref: "—", part: "Pilot lamp", value: "No. 47", role: "Pilot lamp across the heater winding, printed \"PL 47\" (annotation only)" }
+  - { ref: R60, part: "Resistor", value: "100 kΩ", role: "Upper resistor of the bias divider from −40 V to the −1.5 V tremolo-oscillator grid-return tap" }
+  - { ref: R61, part: "Resistor", value: "2.2 kΩ", role: "Lower resistor of the bias divider from that tap to ground" }
+  # --- mains side & pilot lamp ---------------------------------------------------
+  - { ref: SW3, part: "Switch", value: "SPST", role: "AC power switch on one mains lead into T1 primary, lettered SW3 on the scan" }
+  - { ref: SW4, part: "Switch", value: "SPDT", role: "Two-position ground (polarity) switch, lettered SW4 / \"GRD SW\", connecting C31 to either mains lead on the cord side of SW3 and F1" }
+  - { ref: C31, part: "Capacitor", value: "0.05 µF", role: "Line-to-chassis capacitor on SW4, lettered C31 — period practice, never fitted in a modern build" }
+  - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse on the second mains lead into T1 primary, printed \"3 AMP FUSE\"" }
+  - { ref: "—", part: "AC outlet", value: "Unswitched convenience", role: "Two-prong receptacle symbol drawn directly across the AC plug leads on the cord side of both SW3 and the 3 A fuse (unswitched and unfused; annotation only)" }
+  - { ref: PL1, part: "Pilot lamp", value: "No. 47", role: "Pilot lamp across the 6.3 V heater winding, printed \"PL 47\"" }
