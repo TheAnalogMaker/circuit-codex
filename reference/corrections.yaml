@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: s1484-reverb-driver-2026-12-24
+    date: '2026-12-24'
+    amps: ['s1484']
+    title: 'S1484 reverb driver wired as two separate outputs'
+    description: 'The schematic and the board drawing joined the two outputs of the reverb driver tube at one point, where they would cancel each other. Each now has its own contact on the reverb unit input, and neither contact is grounded. If you built from the earlier drawing, separate C18 and C19, and insulate the reverb input socket from the chassis.'
+    commit: 03a739461db09040c9d185d6f439b81d11adee9b
   - id: safety-lists-2026-12-24
     date: '2026-12-24'
     amps: ['g12', 'jtm100', 's1484']
