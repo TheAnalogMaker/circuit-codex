@@ -28,12 +28,15 @@
 *   -36 V source. The 250k-L Intensity pot sits between that rail and the
 *   tremolo output coupler with its wiper feeding the two 220k-5% output grid
 *   leaks; the grids draw no DC current, so both leaks return straight to NBIAS.
-*   The 68k input jack stoppers carry no DC grid current and are DC-transparent
-*   (declared as series bridges in sch_map.yaml).
+*   INPUTS are modelled with nothing plugged in: jack 1's contact grounds its
+*   tip and jack 2's contact ties its tip to jack 1's, so each first grid
+*   returns to ground through its two 68k resistors, and the 1M leak at jack 1
+*   (RG1, RG2) is shorted out. With no DC grid current this moves nothing.
 *   The per-channel tone stacks and volume controls sit between V1A/V2A plates
 *   and V1B/V2B grids (control islands, DC-isolated at V1B/V2B grids by the
 *   500 pF / 0.1 uF / 0.05 uF / 0.005 uF caps); V1B and V2B grids return to
-*   ground through their 1M-A Volume pots, modelled here at half-resistance.
+*   ground through their 1M-A Volume pots (modelled as 1M to ground, sch_map
+*   element_pins).
 *
 * EXCLUDED — the whole tremolo bottle, V3 (12AX7). V3A is a running phase-shift
 * oscillator whose printed pins (+190 V plate, +1.7 V cathode) are meter
@@ -56,10 +59,11 @@ RD1 BA BB 10k
 RD2 BB BC 10k
 
 * --- Normal channel (V1, 7025): V1A input + V1B recovery ---
-* V1A: 100k plate load off BC, 1.5k || 25 uF cathode, 1M grid leak (jack 1 tip)
+* V1A: 100k plate load off BC, 1.5k || 25 uF cathode, unplugged input jacks -> 68k || 68k
 RL1A BC P1A 100k
 XV1A P1A G1A K1A 12AX7
-RG1 G1A 0 1meg
+R1n G1A 0 68k
+R2n G1A 0 68k
 RK1A K1A 0 1500
 CK1A K1A 0 25u
 
@@ -71,10 +75,11 @@ XV1B P1B G1B KB 12AX7
 RVR3 G1B 0 1meg
 
 * --- Bright channel (V2, 7025): V2A input + V2B recovery ---
-* V2A: 100k plate load off BC, 1.5k || 25 uF cathode, 1M grid leak (jack 1 tip)
+* V2A: 100k plate load off BC, 1.5k || 25 uF cathode, unplugged input jacks -> 68k || 68k
 RL2A BC P2A 100k
 XV2A P2A G2A K2A 12AX7
-RG2 G2A 0 1meg
+R3n G2A 0 68k
+R4n G2A 0 68k
 RK2A K2A 0 1500
 CK2A K2A 0 25u
 

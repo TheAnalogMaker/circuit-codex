@@ -14,9 +14,12 @@ symbols:
   # not a discrete resistor: the sheet draws TR2 (125C3A) as L1.
   RCHOKE: L1
 
+# Input jacks JN1, JN2, JB1 and JB2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of the two 68 k resistors
+# of each channel where netlist.cir has them, grid to ground, and shorts the
+# 1 M leaks RG1 and RG2, which the netlist therefore leaves out.
+
 series_bridge:
-  R2n: "68 kΩ Normal jack-1 grid stopper — the netlist's G1A runs through it to RG1 at jack-1 tip"
-  R4n: "68 kΩ Bright jack-1 grid stopper — the netlist's G2A runs through it to RG2 at jack-1 tip"
   VR8: "250 kΩ-L Intensity pot in the −36 V bias line — the output grids draw no DC current, so pin 1 (−36 V) and pin 2 (wiper feeding RG5/RG6) are one DC node (NBIAS)"
 
 # Grounded-end Volume pots stand in as V1B/V2B's DC grid returns (1 MΩ to ground);
