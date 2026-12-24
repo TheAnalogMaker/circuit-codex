@@ -192,10 +192,10 @@ stages:
   grid_supply_v: null
   grid_supply_basis: cathode-bias
   grid_supply_note: null
-  ot_primary_z: 4300.0
-  ot_primary_approx: true
-  ot_primary_note: '~4.3 kΩ : 8 Ω (est.) — Push-pull output (schematic prints "8 Ω" at extra-speaker jack;
-    primary impedance and part number not printed)'
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull output transformer — Push-pull output (schematic prints "8 Ω" at extra-speaker
+    jack; primary impedance and part number are not printed)
   sim_ip_ma: 53.9512
   sim_ig2_ma: 3.3522
 - amp: '5e5a'

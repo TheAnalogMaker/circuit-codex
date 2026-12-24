@@ -2,10 +2,11 @@
 # set (both pages print the exact same twelve figures). Both pages carry
 # Fender's notice: "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES
 # SHOWN + OR - 20%". Supply rails get the repo's tighter 10% house tolerance;
-# tube pins keep Fender's printed ±20%.
-source: "Fender Model 5E5 schematic and layout (no drawing code printed). Both pages print the same figures: rails +395 / +370 / +300 V; V1 (12AY7, Instrument) parallel plates +100 V; V2 (12AY7, Mic) parallel plates +100 V; shared V1/V2 cathode +1.8 V; V3A (12AX7 driver) plate +200 V and cathode +1.5 V; V3B (12AX7 cathodyne) plate +250 V, cathode +50 V and 1.5 kΩ / 56 kΩ junction +48.5 V; shared 6L6GB cathode +26 V."
+# tube pins keep Fender's printed ±20%. Neither page prints a voltage at the
+# 6L6GB plates themselves, so output_plate_chart is deliberately omitted.
+source: "Fender, \"Pro-Amp\" Model 5E5 schematic and layout (no drawing code printed; https://schematicheaven.net/fenderamps/pro_5e5_schem.pdf). Both pages print the same twelve figures: rails +395 V (B+1 reservoir / OT centre tap — not printed at the 6L6GB plates), +370 V (B+2 screens) and +300 V (B+3 preamp/driver/PI); V1 (12AY7, Instrument) parallel plates +100 V; V2 (12AY7, Mic) parallel plates +100 V; shared V1/V2 cathode +1.8 V; V3A (12AX7 driver) plate +200 V and cathode +1.5 V; V3B (12AX7 cathodyne) plate +250 V, cathode +50 V and 1.5 kΩ / 56 kΩ junction +48.5 V; shared 6L6GB cathode +26 V."
 nodes:
-  BP1: { chart: 395, tol_pct: 10, note: "rectifier output and 6L6GB plates, ahead of the 2.5 kΩ dropper — the simulation drives this node at the printed figure, so it matches by construction" }
+  BP1: { chart: 395, tol_pct: 10, note: "B+1 reservoir and OT primary centre tap, ahead of the 2.5 kΩ dropper — the simulation drives this node at the printed figure, so it matches by construction. Neither factory page prints a voltage at the 6L6GB plates themselves (OT primary DCR omitted)" }
   BP2: { chart: 370, tol_pct: 10, note: "6L6GB screens, after the 2.5 kΩ dropper (25 V drop = 10 mA total)" }
   BP3: { chart: 300, tol_pct: 10, note: "driver, phase inverter and both 12AY7 preamp stages, after the 10 kΩ dropper (70 V drop = 7.0 mA)" }
   P1:  { chart: 100, tol_pct: 20, note: "V1 (Instrument 12AY7) paralleled plates — 200 V drop across 100 kΩ = 2.0 mA" }

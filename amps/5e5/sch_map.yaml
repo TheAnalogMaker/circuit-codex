@@ -7,6 +7,12 @@ anchors:
   T2.2: BP1                # OT primary centre tap (the B+1 rail)
   T2.3: BP1                # OT primary, V5 plate end
 
+# Input jacks JI1, JI2, JM1 and JM2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. Jack 1's contact grounds its tip and jack 2's
+# contact ties its tip to jack 1's tip, so all four 12AY7 grids sit directly on
+# node 0 and the four 1 MΩ input resistors (RG1..RG4) are shorted out — which
+# is why netlist.cir puts those grids on 0 and leaves RG1..RG4 out.
+
 netlist_undrawn:
   RG3A: "V3A's DC grid return through the two 1 MΩ volume pots (VR1 and VR2) in parallel; the sheet draws both pots, not a discrete leak resistor."
 

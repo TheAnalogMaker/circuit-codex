@@ -2,21 +2,25 @@
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5E5
 * schematic and layout (see meta.yaml); no drawing reproduced.
 *
-* DC conventions: BP1 driven at the printed +395 V (rectifier output and
-* 6L6GB plates, ahead of the 2.5 k dropper); downstream rails DERIVED.
+* DC conventions: BP1 driven at the printed +395 V (B+1 reservoir / OT primary
+* centre tap, ahead of the 2.5 k dropper); downstream rails DERIVED.
 * No filter choke on the 5E5 — two RC droppers only (2.5 k and 10 k).
-* OT primary DCR omitted. DC-open caps are MODELLED where both leads land on
-* a named DC node (couplers, cathode bypasses, filter cans); caps inside the
-* wiper-fed volume / single-knob tone blend network stay out.
-* Heaters and pilot lamp are not modelled.
+* OT primary DCR omitted (neither page prints a voltage at the 6L6GB plates).
+* DC-open caps are MODELLED where both leads land on a named DC node (couplers,
+* cathode bypasses, filter cans); caps inside the wiper-fed volume / single-knob
+* tone blend network stay out.
+* Heaters, pilot lamp, mains side (SW1, F1, SW3, CGND), standby switch (SW2),
+* and speaker jacks (JSPK, JEXT) are not modelled.
 *
-* Note on input stages: V1 (Instrument) and V2 (Mic) are each a FULL 12AY7
-* bottle with both triode halves paralleled at the plate and cathode, sharing
-* a single 470 R / 25 uF cathode bias network. Their two grids are wired
-* separately to jacks 1 and 2 via dual 1 M resistors (no 68 k stoppers):
-* RG1/RG3 return jack 1's tip (V1A/V2A grid) to ground; RG2/RG4 link jack 2's
-* tip (V1B/V2B grid) to jack 1's tip. With zero grid current, all four grids
-* sit at 0 V DC.
+* INPUTS AT REST (nothing plugged in): V1 (Instrument) and V2 (Mic) are each a
+* full 12AY7 bottle with both triode halves paralleled at the plate and cathode,
+* sharing a single 470 R / 25 uF cathode bias network. Their two grids are wired
+* directly to switched input jacks 1 and 2 (no 68 k stoppers), with dual 1 M
+* resistors (RG1/RG3 from jack 1 tip to ground; RG2/RG4 between jack 2 tip and
+* jack 1 tip). With nothing plugged in, jack 1's normalling contact grounds its
+* tip and jack 2's normalling contact ties its tip to jack 1's tip, so all four
+* grids sit directly on node 0 and RG1..RG4 are shorted out (omitted here; with
+* zero grid current this moves no DC operating point).
 .include models/12ay7.inc
 .include models/12ax7.inc
 .include models/5881.inc
@@ -31,19 +35,15 @@ C12 BP1 0 16u
 C13 BP2 0 16u
 C14 BP3 0 16u
 
-* V1 12AY7 — Instrument channel (both halves paralleled at P and K)
+* V1 12AY7 — Instrument channel (both halves paralleled at P and K; grids grounded via closed JI1/JI2 contacts)
 RL1 BP3 P1 100k
-XV1A P1 G1A K12 12AY7
-XV1B P1 G1B K12 12AY7
-RG1 G1A 0 1meg
-RG2 G1B G1A 1meg
+XV1A P1 0 K12 12AY7
+XV1B P1 0 K12 12AY7
 
-* V2 12AY7 — Microphone channel (both halves paralleled at P and K)
+* V2 12AY7 — Microphone channel (both halves paralleled at P and K; grids grounded via closed JM1/JM2 contacts)
 RL2 BP3 P2 100k
-XV2A P2 G2A K12 12AY7
-XV2B P2 G2B K12 12AY7
-RG3 G2A 0 1meg
-RG4 G2B G2A 1meg
+XV2A P2 0 K12 12AY7
+XV2B P2 0 K12 12AY7
 
 * Shared V1 + V2 cathode bias (470 R bypassed by 25 uF)
 RK1 K12 0 470
