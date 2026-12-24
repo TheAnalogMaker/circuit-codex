@@ -103,7 +103,7 @@ heater:
   source: >-
     RCA 6SL7-GT data sheet, General Data — "Heater, for Unipotential Cathodes:\n    Voltage 6.3 ac or dc volts, Current 0.3 amp". The two heater pins are this\n    file's own basing block (octal 7 and 8); the valve has no heater centre tap,\n    so the two halves share one heater rather than being separately fed.
   source_url: https://frank.pocnet.net/sheets/049/6/6SL7GT.pdf
-used_in: ["b15n", "b15nf"]
+used_in: ["b15n", "b15nc", "b15nf", "r12r"]
 datasheets:
   - publisher: RCA
     designation: 6SL7-GT

@@ -473,6 +473,41 @@ def main() -> None:
         emit_triode(sl7, {"cgk": 3.0, "cgp": 2.8, "cpk": 3.8}, "") + "\n"
     (MODELS_DIR / "6sl7gt.inc").write_text(txt)
 
+    # ---- 6SN7GT: medium-mu octal twin triode (mu=20), the octal counterpart of
+    #      the 9-pin 6CG7 and the reverb/mixer bottle of the May 1961 Ampeg
+    #      R-12-R. Tung-Sol 6SN7GT data sheet (Plate 1584, July 31, 1945) prints
+    #      TWO Class-A1 columns, values for each unit:
+    #        Va=90 V,  Vg=0 V  -> Ia=10 mA, gm=3000 umho, rp=6700 ohm, mu=20
+    #        Va=250 V, Vg=-8 V -> Ia=9 mA,  gm=2600 umho, rp=7700 ohm, mu=20
+    #      gm*rp = 20.02 at 250 V and 20.10 at 90 V confirm mu=20.
+    #
+    #      Single-anchor fit at the 250 V column (KP, KG1 solved to Ia+gm),
+    #      matching the 6SL7GT/6CG7/12AY7 treatment; MU=20, EX=1.5 fixed.
+    #      KVB stays the project triode default (300 V^2): Tung-Sol's two
+    #      columns move the grid voltage as well as the plate voltage, so
+    #      nothing in the tabulated data constrains KVB (METHODOLOGY.md).
+    #      The 90 V column is recorded as an unfitted check rather than tuned.
+    sn7 = fit_triode("6SN7GT", mu=20.0, vp=250.0, vg=-8.0, ia=9.0e-3, gm=2600e-6)
+    sn7_src = ("Tung-Sol 6SN7GT data sheet, Plate 1584, July 31, 1945, Class A1 "
+               "characteristics; https://frank.pocnet.net/sheets/127/6/6SN7GT.pdf")
+    txt = common_header("6SN7GT medium-mu twin triode (one section)",
+                        "Va=250 V, Vg=-8 V -> Ia=9 mA, gm=2600 umho, mu=20",
+                        ["Octal twin triode; electrically the counterpart of the nine-pin",
+                         "6CG7 (same 250 V/-8 V Class A1 anchor, fitted independently from",
+                         "Tung-Sol's own sheet). Capacitances are Unit T1 measured with a",
+                         "close-fitting shield connected to cathode (2.8 / 3.8 / 0.8 pF);",
+                         "Unit T2 reads 3.0 / 4.0 / 1.2 pF.",
+                         "Unfitted checks against the sheet's other published figures, left",
+                         "as residuals rather than tuned away (single-anchor v0):",
+                         "  Va=90 V, Vg=0 V -> 8.42 mA here vs 10 mA printed (16% low),",
+                         "                     gm 2749 vs 3000 umho (8% low);",
+                         "  rp at the anchor 7.31 kohm vs the sheet's 7700 ohm (5% low),",
+                         "  so effective mu at the anchor is 19.0 rather than 20.",
+                         "Node order: P G K. Basing 8BD (reference/tubes/6sn7gt.yaml)."],
+                        source=sn7_src) + "\n" + \
+        emit_triode(sn7, {"cgk": 2.8, "cgp": 3.8, "cpk": 0.8}, "") + "\n"
+    (MODELS_DIR / "6sn7gt.inc").write_text(txt)
+
     # ---- 6CG7: medium-mu nine-pin twin triode (mu=20), the phase-inverter and
     #      reverb-driver bottle of the Silvertone/Danelectro chassis. RCA 6CG7 data
     #      sheet (8-59, DATA 1) prints TWO Class-A1 columns, values for each unit:
@@ -1005,6 +1040,7 @@ Cak A K 4p
     print(f"  12AT7: MU={at7.mu:g} KP={at7.kp:.6g} KG1={at7.kg1:.6g} EX={at7.ex:g} KVB={at7.kvb:g}")
     print(f"  6AT6:  MU={at6.mu:g} KP={at6.kp:.6g} KG1={at6.kg1:.6g} EX={at6.ex:g} KVB={at6.kvb:g}")
     print(f"  6SL7GT: MU={sl7.mu:g} KP={sl7.kp:.6g} KG1={sl7.kg1:.6g} EX={sl7.ex:g} KVB={sl7.kvb:g}")
+    print(f"  6SN7GT: MU={sn7.mu:g} KP={sn7.kp:.6g} KG1={sn7.kg1:.6g} EX={sn7.ex:g} KVB={sn7.kvb:g}")
     print(f"  6V6GT: MU={v6.mu:g} KP={v6.kp:.6g} KG1={v6.kg1:.6g} KG2={v6.kg2:.6g} KVB={v6.kvb:g}")
     print(f"  5Y3GT: PERV={perv:.6g}")
     print(f"  5881:  MU={p5881.mu:g} KP={p5881.kp:.6g} KG1={p5881.kg1:.6g} KG2={p5881.kg2:.6g}")
