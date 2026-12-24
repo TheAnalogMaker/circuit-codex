@@ -145,3 +145,18 @@ Fixed:
 - The mains switch, fuse and ground switch were left out.
 
 Open: which end the Treble pot's 70K tap is measured from is not printed.
+
+### B-15NC (Ampeg drawing 1164, schematic only)
+
+Fixed:
+
+- The external speaker jack, its contact and the 8 Ω tap were missing.
+- The tube halves were swapped in both channels and in the phase inverter. The first stage
+  is on pins 1, 2 and 3.
+- The anti-hum switch had one position. Ampeg draws two.
+- Channel 2's input jack was drawn without its shorting contact.
+- 440 V was shown at the output plates. Ampeg prints 430 V there.
+
+Open: the 8 Ω tap, the speaker and the safety link through the speaker plug are labelled or
+described, not drawn. The scan is unclear at the fuse, one 5.6M resistor and one 270K
+resistor. The output transformer's winding resistance is our estimate.
