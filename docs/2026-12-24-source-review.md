@@ -213,3 +213,14 @@ Open: neither page prints a voltage, so the supply on this page is assumed and t
 figures are simulated. Fender draws octal 6SC7 tubes and names 12AY7 and 12AX7 for the latest
 models; we draw the later version, with pin numbers from data sheets. Fender mentions a later
 feedback resistor but does not draw it.
+
+### 5E2 (Fender drawing E-EE, schematic and layout)
+
+Every part value, tube pin and printed voltage matched. Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- 305 V was shown at the output plate. Fender prints it at the supply, not the plate.
+- Resistor wattages and a transformer voltage were given that neither page prints.
+
+Open: the 6V6GT's grid resistor is 220K on the schematic and 270K on the layout, both
+legible. We use 220K and state both.
