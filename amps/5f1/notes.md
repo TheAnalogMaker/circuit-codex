@@ -29,7 +29,7 @@ low end, and the layout leaves that lug bare. This page follows the schematic.
 
 The published chart marks **B+1 340 V, B+2 295 V, B+3 250 V**. Driving B+1
 at 340 V, simulation discriminates the second dropping-resistor value
-cleanly — a nice example of what simulation-verified archiving can do:
+cleanly — a nice example of what checking an archive by simulation can do:
 
 | Node | Chart | Sim with 10k | Sim with 22k |
 |---|---|---|---|

@@ -1,0 +1,61 @@
+name: I built or measured this
+description: You built one of these circuits, or measured a real amplifier. Your readings help everyone else.
+title: "Build report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This becomes a public issue under your GitHub name, and a maintainer
+        reads it before the circuit's page counts it.
+
+        Report work you have already done safely. **Do not open or power an amplifier just
+        to fill this in**: read [high-voltage safety](https://circuitcodex.com/reference/safety/) first.
+  - type: input
+    id: circuit
+    attributes:
+      label: Circuit id
+      description: Lowercase, as in the page address (`5e3`, `jtm45`, `ab763-twin`).
+      placeholder: 5e3
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What did you do?
+      options:
+        - Built one from this page
+        - Measured an existing amplifier
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did the page match what you found?
+      options:
+        - Yes, everything I checked matched
+        - Mostly, with the differences below
+        - No, there is an error on the page
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: What you checked
+      description: Which connections, values or voltages. If something differed, say what the page shows and what you found.
+    validations:
+      required: true
+  - type: textarea
+    id: readings
+    attributes:
+      label: Voltage readings (optional)
+      description: Pin, reading, and conditions, one per line.
+      placeholder: |
+        Mains 121 V AC, meter Fluke 87, no signal
+        V1 pin 1: 152 V
+        V1 pin 3: 1.4 V
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes from the drawing (optional)
+      description: Different transformers, tubes or part values can explain a difference.

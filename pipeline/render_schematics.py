@@ -689,9 +689,10 @@ def main(argv) -> int:
             print(f"{amp}: {ref} is an electrolytic with no + known"); bad += check
         for ref in sh.crossed:
             print(f"{amp}: {ref} has its + at one end on the board and the other by the sheet's volts"); bad += 1
-        for what in sh.near_misses() + sh.collisions() + sh.clash:
+        faults = sh.near_misses() + sh.collisions() + sh.clash
+        for what in faults:
             print(f"{amp}: {what}"); bad += check
-        print(f"{amp}: {len(sh.items)} symbols, {len(sh.placed)} letterings, {len(sh.clash)} clashes")
+        print(f"{amp}: {len(sh.items)} symbols, {len(sh.placed)} letterings, {len(faults)} clashes")
     return 1 if bad else 0
 
 

@@ -65,7 +65,7 @@ Marshall drawings of this period print component values only; the model 1987
 factory drawing carries no valve-voltage chart. The DC operating points shown for
 this circuit are simulated from the redrawn netlist rather than compared against a
 published chart, and the output-stage operating point in particular is an estimate
-only. The circuit is therefore published as a **draft**: its topology and part
+only. Its topology and part
 values are read directly from the factory drawing and cross-checked against a
 second published redraw, but its voltages are not yet confirmed against a measured
 reference.

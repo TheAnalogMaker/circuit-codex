@@ -112,8 +112,7 @@ reading order the four later Champs on this site (5E1, 5F1, AA764 and the
 Vibro Champ AA764) all use.
 
 The drawn wiring is proved electrically equivalent to the simulated netlist,
-so this board carries a verified wiring claim, and both drawing styles render
-with zero collision-lint findings and no waiver. One detail is worth naming
+and the check runs again on every change. One detail is worth naming
 because it is easy to get wrong on a circuit this small: the coupler out of the
 6SJ7's plate feeds the **volume pot**, not the 6V6 grid directly, so a model
 that bridges plate to grid short-circuits past the control the drawing routes

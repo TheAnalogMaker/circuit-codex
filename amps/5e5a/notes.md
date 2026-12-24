@@ -100,8 +100,8 @@ deviations are V1's shared cathode at 9.7%, the driver's plate at 8.9% and
 V1's plates at 8.8%, all against the 20% tube-pin allowance. The rails sit
 within 5.2% of their printed values against a 10% house tolerance. Both of
 V2's printed nodes — V2A's cathode and the follower's — land within 3.3%, as
-does the cathodyne's distinctive 58 V / 56.5 V cathode pair. As a draft
-circuit these are reported, not gated.
+does the cathodyne's distinctive 58 V / 56.5 V cathode pair. These are reported
+for comparison; a miss would not stop the page from publishing.
 
 The 100 kΩ feedback resistor is left out of the DC model. At DC it only
 parallels the driver's 1.5 kΩ cathode resistor through the output

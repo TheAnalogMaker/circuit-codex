@@ -88,5 +88,5 @@ where this circuit feeds four 100 kΩ loads, so more current crosses the same tw
 10 kΩ droppers and the rails must land lower: simulation gives **269 V** and
 **230 V**, with the 12AY7 plates at 120 V and both 12AX7 plates at 149 V. Those
 are consistent, but they are this circuit's numbers checked against a different
-preamp's chart, which is not a verification. The 5D3 stays a draft until a
-voltage chart measured on a 5D3 is available.
+preamp's chart, which does not confirm them.
+They stay unconfirmed until a voltage chart measured on a 5D3 is available.

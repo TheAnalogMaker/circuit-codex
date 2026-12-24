@@ -92,7 +92,7 @@ this exact resistor network predict an anode within a few volts of the printed
 cathode current at this far-from-datasheet operating point, and a 220 kΩ anode
 load turns 10% of current into a quarter of the voltage.
 
-The circuit is therefore published as a **draft**. Its topology and part values
+Its topology and part values
 are read from the factory drawing and cross-checked against two independent
 published readings of the same circuit; its operating point is not yet confirmed
 end to end.

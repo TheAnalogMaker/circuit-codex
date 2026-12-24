@@ -154,8 +154,7 @@ tail-to-ground resistor (56 kΩ) is read on both pages, in agreement with the
 identical cathodyne recipe the 5F10 and AA964 factory drawings independently
 carry.
 
-This circuit is published as **verified**: every node the chart prints is
-compared — nine gated, the two 7025 plates disputed as above — and the worst
+Every node the chart prints is compared — nine gated, the two 7025 plates disputed as above — and the worst
 gated node sits 12.1 % out against a sheet that states its own readings to
 ±20 %.
 

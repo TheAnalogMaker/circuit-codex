@@ -56,9 +56,9 @@ const wide = cut ? cut.span + 2 * MARGIN : 0;
   <section class="page one">
     <header><h1>{id} schematic</h1><p>{m.name_style}</p></header>
     <img class="fit" src={`/sheets/${amp.id}.svg`} alt={`${id} schematic with voltages at the tube pins`} />
-    <p class="warn"><strong>Lethal voltages.</strong> Filter capacitors stay charged after the amplifier is
-      unplugged. This drawing is redrawn from published sources and may contain errors: check every
-      connection, value and capacitor's polarity yourself before you apply power.</p>
+    <p class="warn"><strong>Reference only. May contain errors.</strong> Redrawn from published sources. Check every
+      connection, value and polarity against the original before relying on it. Tube amps hold lethal voltages
+      even when unplugged. For educational use, as is, without warranty: circuitcodex.com/notice</p>
     <footer>{url}{revision && ` · revision ${revision.short}`} · CC BY-SA 4.0</footer>
   </section>
 

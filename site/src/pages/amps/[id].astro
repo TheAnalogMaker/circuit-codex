@@ -4,7 +4,9 @@ import VerificationPanel from '../../components/VerificationPanel.astro';
 import HeaterFlag from '../../components/HeaterFlag.astro';
 import DerivedBanner from '../../components/DerivedBanner.astro';
 import SchematicLink from '../../components/SchematicLink.astro';
-import { loadVerificationReports, reviewPending, REVIEW_PENDING_NOTE, DRAFT_NOTE, verificationRows } from '../../lib/verification.js';
+import EvidenceChips from '../../components/EvidenceChips.astro';
+import Notice from '../../components/Notice.astro';
+import { ampEvidence } from '../../lib/evidence.js';
 import { ampCorrections, archiveRevision } from '../../lib/revisions.js';
 import { jsonForScript } from '../../lib/json-script.js';
 import { loadCorpus, displayId, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, outputStageLabel, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
@@ -18,8 +20,6 @@ export async function getStaticPaths() {
 }
 const { amp, loadline } = Astro.props;
 const m = amp.meta;
-const v = m.verification || {};
-const vDate = v.date ? new Date(v.date).toISOString().slice(0, 10) : null;
 const ghDir = `${GITHUB}/tree/main/amps/${amp.id}`;
 // Contextual correction route for this circuit — the correction issue form opened
 // with the circuit id and this page's URL already in it. See correctionUrl().
@@ -37,11 +37,6 @@ const schematicNetsChecked = schematicNetsVerified(amp);
 // Floor width for the board drawing, so a wide board is scrolled rather than
 // scaled down past legibility. See layoutMinWidth() in lib/corpus.js.
 const layoutFloor = layoutMinWidth(amp);
-const isVerified = v.status === 'verified';
-// A verified circuit whose facts have moved since the maintainer's stamp (or
-// that has no stamp yet) keeps its dated badge and says the rest plainly.
-// See reviewPending() in lib/verification.js.
-const awaitingReview = reviewPending(amp);
 // --- lineage (explore) — related circuits documented in this amp's meta.yaml,
 //     limited to those present in the corpus so links never 404. Rendered as one
 //     row in the metadata panel below. Delimited for hand-merge.
@@ -61,7 +56,11 @@ const allChartNull = !!amp.voltages && Object.values(amp.voltages.nodes)
 // verification run exported, with each row's deviation computed from the two
 // numbers standing beside it. See ampOpPoints() in lib/corpus.js.
 const opRows = ampOpPoints(amp);
-const checks = verificationRows(amp, { schematicChecked: schematicNetsChecked, opRows, reports: loadVerificationReports() });
+const evidence = ampEvidence(amp);
+const firstDate = m.verification?.date || m.added;
+const published = firstDate ? new Date(firstDate).toISOString().slice(0, 10) : null;
+const gatedDevs = opRows.filter((r) => r.gated && Number.isFinite(r.dev_pct)).map((r) => Math.abs(r.dev_pct));
+const voltagesMatch = evidence.facts.find((f) => f.id === 'voltages').ok;
 const corrections = ampCorrections(amp.id);
 const revision = archiveRevision();
 // Voltages print with one decimal and a real minus sign, matching the house
@@ -240,7 +239,7 @@ const jsonld = {
   url: canonical,
   inLanguage: 'en',
   about: `${m.name_style} guitar amplifier circuit`,
-  ...(vDate ? { datePublished: vDate } : {}),
+  ...(published ? { datePublished: published } : {}),
   publisher: { '@type': 'Organization', name: 'Circuit Codex' },
 };
 // Two crumbs, deliberately: the circuits index IS the homepage (there is no
@@ -270,11 +269,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
 <div class="wrap wrap-wide">
   <header class="amp-head">
     <h1>{displayId(amp.id)} <span class="style">{styleNoBreak}<span class="nb"> · {m.era.start}–{m.era.end} · {m.wattage} W</span></span></h1>
-    {v.status === 'verified'
-      ? <span class="chip ok">✓ verified {vDate}</span>
-      : <span class="chip">draft</span>}
-    {awaitingReview && <span class="review-note"><span class="sep">· </span>{REVIEW_PENDING_NOTE}</span>}
-    {v.status !== 'verified' && <span class="review-note"><span class="sep">· </span>{DRAFT_NOTE}</span>}
+    <EvidenceChips evidence={evidence} />
     <nav class="jump" aria-label="On this page">
       {amp.hasSchematic && <a href="#schematic">Schematic</a>}
       {amp.hasLayout && <a href="#layout">Layout</a>}
@@ -282,14 +277,15 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
       <a href="#story">Story</a>
       <a href="#parts">Parts</a>
       <a href="#sources">Sources</a>
-      <a href="#verification">Verification</a>
+      <a href="#verification">Checks</a>
       <a href={`/compare/?left=${amp.id}`}>Compare</a>
     </nav>
   </header>
 
   <div class="cols">
     <div class="main figures">
-      <VerificationPanel rows={checks} />
+      <VerificationPanel evidence={evidence} />
+      <Notice />
       <div class="viewer" id="schematic">
         {/* The viewer wants a click or tap before it takes the wheel or a drag
             (until then the page scrolls past it), so the head says that, and says
@@ -410,7 +406,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
                 first rail, transformer winding resistance, the volume / tone / mixer control
                 networks and the capacitors inside them, and the heater and AC-side wiring.
                 Separate checks cover drawing-to-board agreement, declared heater circuits and
-                polarity where the model can decide it; see <a href="#verification">Verification details</a>
+                polarity where the model can decide it; see <a href="#verification">what has been checked</a>
                 for their coverage and findings. Every abstraction this circuit relies on is declared as reviewable data in its
                 own <a href={`${ghDir}/sch_map.yaml`}>sch_map.yaml</a>, and the automated check report
                 enumerates each terminal left unchecked.</p>
@@ -579,9 +575,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               {wiringVerified && (
                 <><strong>Machine-checked wiring.</strong> Every modelled part the operating-point
                 netlist places on this board has been checked automatically, terminal for terminal, to be
-                electrically equivalent to {isVerified
-                  ? 'the simulated netlist this circuit is verified against'
-                  : "the circuit's simulated netlist"}. </>
+                electrically equivalent to the circuit's simulated netlist. </>
               )}
               This diagram documents connectivity and part arrangement — it is not a
               dimensioned 1:1 build template.
@@ -597,7 +591,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
                 pilot lamp and power-transformer / rectifier AC side — are drawn from the cited
                 sources but are outside <em>this DC equivalence check</em>. Separate checks compare
                 the drawings and examine declared heater circuits and polarity; see
-                <a href="#verification">Verification details</a> for their coverage and findings.</p>
+                <a href="#verification">What has been checked</a> for their coverage and findings.</p>
               )}
               <p>Board and part positions are drawn at diagram scale, and lead dress, grounding
               paths, and physical spacing all matter in a high-voltage chassis. If you build from
@@ -669,16 +663,15 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             ? <p class="sub">No published voltage chart exists for this circuit — the factory
                 drawing prints component values only. The voltages below are informational
                 results simulated from the redrawn netlist, not read from or checked against any
-                chart. Because there is no measured reference to verify against, this circuit is
-                published as a draft.</p>
+                chart.</p>
             : <p class="sub">Chart values read from the published drawing — or, where the drawing carries no voltage chart, from the cited published measurements (never reproduced).
                 The simulated column is this circuit's own netlist solved in ngspice by the run
                 that governs it; every deviation beside it is those two numbers compared, not a
-                separately stated figure. Tolerances are this project's verification targets:
+                separately stated figure. Tolerances are this project's own targets:
                 tube-pin nodes carry the
                 tolerance the cited source states, or ±20% — the era's printed convention —
                 where it states none, and power rails are held to tighter internal targets.
-                {isVerified && ` Every gated node lands within target — worst deviation ${v.max_deviation_pct}%.`}</p>}
+                {voltagesMatch && ` Every compared node lands within target — worst deviation ${Math.max(...gatedDevs).toFixed(1)}%.`}</p>}
           <div class="tbl"><table class="ops">
             <thead><tr>
               <th>Node</th>
@@ -717,7 +710,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
                 chart to check against — so no chart, deviation or tolerance column is shown.</p>
             : <p class="footnote">Tube-pin nodes are checked at the tolerance the cited source
                 states, or at the era's ±20% convention where it states none; power-rail nodes are
-                held to tighter internal verification targets.
+                held to tighter internal targets.
                 {opRows.some((r) => r.disputed) && ' A node marked chart disputed is excluded from that check — its printed value contradicts the rest of the chart, and the note says how; its deviation is shown for the record, not as a result.'}
                 {' '}Simulated figures are the netlist's DC solution, not measurements from a
                 chassis.</p>}
@@ -731,7 +724,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               plates with {loadline.bias === 'cathode'
                 ? `a ${loadline.rk_total} Ω cathode resistor`
                 : `a ${String(loadline.grid_v).replace('-', '−')} V grid bias`} — and marks where the load line
-              crosses.{!isVerified && ' This circuit is published as a draft, so that operating point is not verified against a published chart: the table and notes above say what each figure rests on.'}</p>
+              crosses.{!voltagesMatch && ' Not every figure behind that operating point agrees with a published voltage: the table and notes above say what each one rests on.'}</p>
           )}
           {/* /LOADLINE-LINK */}
         </section>
@@ -2132,7 +2125,6 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
 
 <style>
   .amp-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:56px 0 8px}
-  .review-note{color:var(--muted);font-size:13px;margin-left:-8px}
   .jump{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 0;
     font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:11.5px}
   .jump a{color:var(--muted)}
@@ -2150,8 +2142,6 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
      sideways-scrolling row rather than two rows of 18px text. */
   @media(max-width:599px){
     h1 .style{display:block;margin-top:6px}
-    .review-note{margin-left:0;flex-basis:100%}
-    .review-note .sep{display:none}
     .amp-head .chip{font-size:12px;padding:4px 11px}
     .jump{flex-wrap:nowrap;overflow-x:auto;gap:0 18px;font-size:12px;scrollbar-width:none;
       -webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}

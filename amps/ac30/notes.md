@@ -108,8 +108,8 @@ at V1's shared cathode, +230 V at each inverter anode, 56.5 V at the inverter's
 joined cathodes (lettered "565v", its decimal point not visible), +55 V at the
 inverter tail junction, and the output stage's quiescent 10 V — but it prints no tabulated
 valve-voltage chart of the kind Fender printed, and states no measurement
-convention. There is therefore no per-pin reference to verify against, and the
-circuit is published as a **draft** for the same reason its sibling AC15 is.
+convention. There is therefore no per-pin reference to compare with, as
+on its sibling the AC15.
 
 The agreement is nonetheless close. Simulated from the redrawn netlist with the
 +320 V rail driven at its printed value, the front-end supply lands at 295 V

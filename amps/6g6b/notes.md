@@ -155,8 +155,8 @@ within 2.8% of their printed figures. The exception is V1A's cathode:
 1.32 V simulated against a printed 1.1 V, 20.1% — a tenth of a percent
 outside. Its own lane is derived rather than driven and sits 2.8% above the
 printed +230 V; hold that lane at the printed figure instead and the same
-cathode reads 1.29 V, 17.4%. The entry stays a draft because that node is
-out, and because a verified badge is a maintainer's to grant.
+cathode reads 1.29 V, 17.4%. That node is
+reported as out, not adjusted to fit.
 
 The board drawing follows the E-FB layout page, and it draws each channel's
 Bass, Treble and Volume network in full. The Normal channel's slope resistor
