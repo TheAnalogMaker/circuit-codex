@@ -6,6 +6,7 @@
 # directly because the choke's DCR is not printed; the remaining three rails
 # (+450 V, +390 V, +250 V) are derived through the drawn droppers.
 source: "Fender 'Bassman' Model 6G6-A drawing (A-FB), two pages: layout and schematic (https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6a.pdf), printed voltages. On the schematic page: +470 (OT primary centre tap, both 5881 plates, and node B post-choke), +450 (phase-inverter plate lane), +390 (Normal-channel B+ lane, node A), +250 (Bass-row B+ lane), -58 (fixed bias); tube pins +160/+1.3 (V1A plate/cathode), +160 (V1B cathode-follower output), +260/+2 (V2A plate/cathode), +235/+2.1 (V2B plate/cathode), +170/+1.3 (V3A plate/cathode), +170/+1.3 (V3B plate/cathode), +330 (V4A plate, 82k), +320 (V4B plate, 100k), +35 (phase-inverter shared cathodes). On the layout page only: +470 at the reservoir, ahead of the standby switch. The layout repeats the other figures"
+output_plate_chart: 470   # printed at the output plates; see docs/schema.md
 nodes:
   BP470:  { chart: 470, tol_pct: 8, note: "OT primary centre tap and choke input, after the standby switch — driven directly. The layout page also prints +470 V at the reservoir, ahead of the switch; both 5881 plates also print +470 V on A-FB (primary DCR omitted)" }
   BP470B: { chart: 470, tol_pct: 8, note: "node B, post-choke — driven directly; A-FB prints +470 V at both ends of TR2 (choke DCR omitted); feeds both 470 Ω screen stoppers and the droppers" }
