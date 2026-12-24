@@ -1,0 +1,20 @@
+# amps/6g11/sch_map.yaml — schematic <-> netlist reconciliation.
+# See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP                 # OT primary, V5 plate end — primary DCR omitted
+  T2.2: BP                 # OT primary centre tap (+365 V)
+  T2.3: BP                 # OT primary, V6 plate end
+  T2.4: "0"                # OT secondary hot — secondary DCR folded into ground
+                           # (RNFB's DC return)
+
+# Input jacks JN1, JN2, JB1 and JB2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of the two 68 k resistors
+# of each channel where netlist.cir has them (grid to ground) and shorts the
+# 1 M leaks RG1 and RG2, which the netlist therefore leaves out.
+
+element_pins:
+  # V1B and V2B have no fixed grid leak resistor on the drawing; each grid
+  # returns to ground through its 1 M-A Volume pot (wiper -> track -> grounded lug).
+  RGN2: [VR3.2, VR3.3]
+  RGB2: [VR6.2, VR6.3]

@@ -1,0 +1,123 @@
+# Parts list — read from both pages of the Fender "Deluxe-Amp AA763" (I-FC)
+# schematic and layout (https://schematicheaven.net/fenderamps/fender_deluxe_aa763.pdf).
+# Every reference designator matches pipeline/draw_aa763_deluxe.py and netlist.cir.
+# Notice sets 1/2 W / 10% resistors and at least 400 V capacitors unless specified.
+notes: "Values are read from Fender drawing I-FC, a schematic page and a layout page. The filter capacitors, the 10 kΩ and 27 kΩ supply droppers and the transformer numbers appear on the schematic page only. Jack sizes, the pedal connector and the bias diode type are not printed. Each channel has two switched 1/4 in input jacks (jack 1's contact grounds its tip; jack 2's contact ties to jack 1's tip) with 68 kΩ stoppers and a 1 MΩ leak at jack 1's tip. Boxed node [C] joins the Normal and Vibrato second-stage cathodes onto one 820 Ω resistor and 25 µF capacitor (drawn under Normal on the schematic, placed beside the Vibrato bottle on the layout, and drawn at V2B here). Resistor composition and non-electrolytic capacitor dielectrics are not printed on I-FC and are not assumed here. The tremolo bottle (V3) is listed in full and drawn on the sheet, but excluded from the DC netlist."
+items:
+  # --- Normal channel input (V1a) ---
+  - { ref: JN1,  part: "Jack socket, switched", value: "1/4 in",      role: "Normal input 1; shunt contact grounds tip with nothing plugged in" }
+  - { ref: JN2,  part: "Jack socket, switched", value: "1/4 in",      role: "Normal input 2; shunt contact ties tip to JN1 tip with nothing plugged in" }
+  - { ref: R1n,  part: "Resistor",              value: "68 kΩ · ½ W", role: "Normal input grid stopper (jack 1)" }
+  - { ref: R2n,  part: "Resistor",              value: "68 kΩ · ½ W", role: "Normal input grid stopper (jack 2)" }
+  - { ref: RGN1, part: "Resistor",              value: "1 MΩ · ½ W",  role: "Normal input leak, jack 1 tip to ground (shorted by JN1 contact when unplugged)" }
+  - { ref: RLN1, part: "Resistor",              value: "100 kΩ · ½ W", role: "V1a plate load" }
+  - { ref: RKN1, part: "Resistor",              value: "1.5 kΩ · ½ W", role: "V1a cathode bias" }
+  - { ref: CKN1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1a cathode bypass" }
+  # --- Normal tone stack ---
+  - { ref: CTN,  part: "Capacitor",             value: "250 pF",      role: "Normal treble cap (.00025)" }
+  - { ref: VRTN, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Normal treble (factory code 2-35)" }
+  - { ref: RSN,  part: "Resistor",              value: "100 kΩ · ½ W", role: "Normal tone-stack slope resistor" }
+  - { ref: CBN,  part: "Capacitor",             value: "0.1 µF",      role: "Normal tone-stack bass cap, slope foot to Treble CCW and Bass wiper" }
+  - { ref: VRBN, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Normal bass rheostat (CW lug bare on the layout; the schematic draws a two-terminal variable resistor)" }
+  - { ref: CBN2, part: "Capacitor",             value: "0.033 µF",    role: "Normal tone-stack middle-leg cap, slope foot to Bass CCW and bleed resistor" }
+  - { ref: RSLN, part: "Resistor",              value: "6.8 kΩ · ½ W", role: "Normal tone-stack bleed resistor (6800)" }
+  - { ref: VRVN, part: "Audio-taper potentiometer", value: "1 MΩ-A",  role: "Normal volume (factory code 2-35)" }
+  # --- Normal channel 2nd stage (V1b) — cathode shared at boxed [C] ---
+  - { ref: RLN2, part: "Resistor",              value: "100 kΩ · ½ W", role: "V1b (Normal 2nd stage) plate load" }
+  - { ref: CCN2, part: "Capacitor",             value: "0.047 µF",    role: "V1b output coupling into mixing resistor RMN2" }
+  - { ref: RMN2, part: "Resistor",              value: "220 kΩ · ½ W", role: "Normal-channel mixing resistor into the phase-inverter input node" }
+  # --- Vibrato channel input (V2a) + 2nd stage (V2b) ---
+  - { ref: JV1,  part: "Jack socket, switched", value: "1/4 in",      role: "Vibrato input 1; shunt contact grounds tip with nothing plugged in" }
+  - { ref: JV2,  part: "Jack socket, switched", value: "1/4 in",      role: "Vibrato input 2; shunt contact ties tip to JV1 tip with nothing plugged in" }
+  - { ref: R1v,  part: "Resistor",              value: "68 kΩ · ½ W", role: "Vibrato input grid stopper (jack 1)" }
+  - { ref: R2v,  part: "Resistor",              value: "68 kΩ · ½ W", role: "Vibrato input grid stopper (jack 2)" }
+  - { ref: RGV1, part: "Resistor",              value: "1 MΩ · ½ W",  role: "Vibrato input leak, jack 1 tip to ground (shorted by JV1 contact when unplugged)" }
+  - { ref: RLV1, part: "Resistor",              value: "100 kΩ · ½ W", role: "V2a plate load" }
+  - { ref: RKV1, part: "Resistor",              value: "1.5 kΩ · ½ W", role: "V2a cathode bias" }
+  - { ref: CKV1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V2a cathode bypass" }
+  - { ref: CTV,  part: "Capacitor",             value: "250 pF",      role: "Vibrato treble cap (.00025)" }
+  - { ref: CBRV, part: "Capacitor",             value: "47 pF",       role: "Vibrato bright cap, across the volume pot (CW lug to wiper)" }
+  - { ref: VRTV, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Vibrato treble (factory code 2-35)" }
+  - { ref: RSV,  part: "Resistor",              value: "100 kΩ · ½ W", role: "Vibrato tone-stack slope resistor" }
+  - { ref: CBV,  part: "Capacitor",             value: "0.1 µF",      role: "Vibrato tone-stack bass cap, slope foot to Treble CCW and Bass wiper" }
+  - { ref: VRBV, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Vibrato bass rheostat (CW lug bare on the layout; the schematic draws a two-terminal variable resistor)" }
+  - { ref: CBV2, part: "Capacitor",             value: "0.033 µF",    role: "Vibrato tone-stack middle-leg cap, slope foot to Bass CCW and bleed resistor" }
+  - { ref: RSLV, part: "Resistor",              value: "6.8 kΩ · ½ W", role: "Vibrato tone-stack bleed resistor (6800)" }
+  - { ref: VRVV, part: "Audio-taper potentiometer", value: "1 MΩ-A",  role: "Vibrato volume (factory code 2-35)" }
+  - { ref: RLV2, part: "Resistor",              value: "100 kΩ · ½ W", role: "V2b (Vibrato 2nd stage) plate load" }
+  - { ref: RKV2, part: "Resistor",              value: "820 Ω · ½ W", role: "Cathode bias at boxed [C] — one resistor shared by Normal (V1b) and Vibrato (V2b)" }
+  - { ref: CKV2, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Cathode bypass across RKV2 (shared node [C])" }
+  - { ref: CCV2, part: "Capacitor",             value: "0.1 µF",      role: "V2b output coupling into mixing resistor RMV2 and tremolo shunt" }
+  - { ref: RMV2, part: "Resistor",              value: "220 kΩ · ½ W", role: "Vibrato-channel mixing resistor into the phase-inverter input node" }
+  # --- Tremolo oscillator + lamp driver (V3 12AX7, excluded from DC netlist) ---
+  - { ref: JPED,  part: "Jack socket",          value: "type not printed", role: "Vibrato pedal footswitch jack (shell ground is our reading; neither page draws it); the pedal grounds the −55 V / 2.2 MΩ mute node to run tremolo" }
+  - { ref: VRSPD, part: "Reverse-audio potentiometer", value: "3 MΩ-RA", role: "Tremolo speed rheostat (layout prints 3.0M RA with CCW and wiper strapped to RTO1)" }
+  - { ref: VRINT, part: "Reverse-audio potentiometer", value: "50 kΩ-RA", role: "Tremolo intensity (layout adds code 2-35); shunts Vibrato output through the photocell" }
+  - { ref: RTO1,  part: "Resistor",             value: "100 kΩ · ½ W", role: "Speed-control series resistor to ground" }
+  - { ref: RTO2,  part: "Resistor",             value: "220 kΩ · ½ W", role: "Oscillator (V3a) plate load, from node [A] (+410 V)" }
+  - { ref: RTOG,  part: "Resistor",             value: "2.2 MΩ · ½ W", role: "Vibrato-pedal node return to raw −55 V bias rail" }
+  - { ref: RTOG2, part: "Resistor",             value: "1 MΩ · ½ W",  role: "Vibrato-pedal node to phase-shift ladder outer node" }
+  - { ref: RTOG3, part: "Resistor",             value: "1 MΩ · ½ W",  role: "Vibrato-pedal node to joined oscillator and lamp-driver grids (V3 pins 2 and 7 strapped)" }
+  - { ref: RTO10, part: "Resistor",             value: "10 MΩ · ½ W", role: "Lamp-driver (V3b) plate feed from node [A] (+410 V)" }
+  - { ref: RKTO1, part: "Resistor",             value: "2.7 kΩ · ½ W", role: "Oscillator (V3a) cathode bias (2700)" }
+  - { ref: RKTO2, part: "Resistor",             value: "56 kΩ · ½ W", role: "Lamp-driver (V3b) cathode bias" }
+  - { ref: CTO1,  part: "Capacitor",            value: "0.01 µF",     role: "Phase-shift ladder: outer node to joined V3a/V3b grids" }
+  - { ref: CTO2,  part: "Capacitor",            value: "0.01 µF",     role: "Phase-shift ladder: middle node to outer node" }
+  - { ref: CTO3,  part: "Capacitor",            value: "0.02 µF",     role: "Phase-shift ladder: oscillator plate to middle node" }
+  - { ref: CKTO1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Oscillator (V3a) cathode bypass" }
+  - { ref: CKTO2, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Lamp-driver (V3b) cathode bypass" }
+  - { ref: RLAMP, part: "Resistor",             value: "100 kΩ · ½ W", role: "Neon-lamp series resistor from node [A] (+410 V)" }
+  - { ref: OPTO,  part: "Optocoupler",          value: "neon lamp + photoresistor", role: "Neon lamp in V3b plate circuit; photocell shunts Vibrato output through Intensity to ground" }
+  # --- Phase inverter (V4 12AT7 LTP) ---
+  - { ref: RLPA,  part: "Resistor",             value: "100 kΩ · ½ W · 5%", role: "PI plate load (hot side)" }
+  - { ref: RLPB,  part: "Resistor",             value: "100 kΩ · ½ W · 5%", role: "PI plate load (cold side)" }
+  - { ref: RGPA,  part: "Resistor",             value: "1 MΩ · ½ W",  role: "PI grid leak (hot), returned to tail junction" }
+  - { ref: RGPB,  part: "Resistor",             value: "1 MΩ · ½ W",  role: "PI grid leak (cold), returned to tail junction" }
+  - { ref: RTAIL, part: "Resistor",             value: "470 Ω · ½ W", role: "PI cathode resistor" }
+  - { ref: RT2,   part: "Resistor",             value: "27 kΩ · ½ W", role: "PI tail resistor, tail junction to feedback node (820 Ω / 47 Ω)" }
+  - { ref: CPIA,  part: "Capacitor",            value: "0.001 µF",    role: "PI hot-grid input coupling from mixer node" }
+  - { ref: CPIB,  part: "Capacitor",            value: "0.1 µF · 200 V", role: "PI cold-grid AC ground to feedback node" }
+  - { ref: RNFB,  part: "Resistor",             value: "820 Ω · ½ W", role: "Negative feedback, speaker hot to feedback node at PI tail foot" }
+  - { ref: RNF2,  part: "Resistor",             value: "47 Ω · ½ W",  role: "Feedback node to ground" }
+  - { ref: C1,    part: "Capacitor",            value: "0.1 µF · 400 V", role: "PI hot plate to V5 grid" }
+  - { ref: C2,    part: "Capacitor",            value: "0.1 µF · 400 V", role: "PI cold plate to V6 grid" }
+  # --- Output stage (6V6GT pair) ---
+  - { ref: RGL1,  part: "Resistor",             value: "220 kΩ · ½ W · 5%", role: "V5 grid leak from −35 V bias line" }
+  - { ref: RGL2,  part: "Resistor",             value: "220 kΩ · ½ W · 5%", role: "V6 grid leak from −35 V bias line" }
+  - { ref: RS1,   part: "Resistor",             value: "470 Ω · 1 W", role: "V5 screen stopper (mounted pin 4 to pin 6 on layout)" }
+  - { ref: RS2,   part: "Resistor",             value: "470 Ω · 1 W", role: "V6 screen stopper (mounted pin 4 to pin 6 on layout)" }
+  - { ref: T3,    part: "Output transformer",   value: "Fender 125A1A", role: "Push-pull 6V6GT output (TR3)" }
+  - { ref: JSPK,  part: "Jack socket, switched", value: "1/4 in",     role: "Main speaker jack; shunt contact shorts OT secondary to ground when unplugged" }
+  - { ref: JEXT,  part: "Jack socket",          value: "1/4 in",      role: "Extension speaker jack, in parallel with JSPK" }
+  # --- Power supply ---
+  - { ref: T1,    part: "Power transformer",    value: "Fender 125P23B · 325-0-325 V", role: "HT with bias tap, 6.3 V centre-tapped heaters and 5 V rectifier filament; export model lists 125P33A" }
+  - { ref: T2,    part: "Filter choke",         value: "Fender 125C3A", role: "Post-standby / OT CT (+420 V) to screen rail [A] (+410 V) (TR2)" }
+  - { ref: C10,   part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Single reservoir filter, rectifier side of standby switch SW2" }
+  - { ref: C11,   part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node [A] (+410 V screens and tremolo)" }
+  - { ref: C12,   part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, +340 V phase-inverter rail" }
+  - { ref: C13,   part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node [B] (+230 V preamp rail)" }
+  - { ref: RD1,   part: "Resistor",             value: "10 kΩ · ½ W", role: "Rail dropper, node [A] (+410 V) to +340 V PI rail" }
+  - { ref: RD2,   part: "Resistor",             value: "27 kΩ · ½ W", role: "Rail dropper, +340 V PI rail to node [B] (+230 V preamp rail)" }
+  # --- Bias supply ---
+  - { ref: RBIAS,  part: "Resistor",            value: "470 Ω · 1 W", role: "Bias series resistor from HT bias tap to diode cathode (marked + on I-FC)" }
+  - { ref: DBIAS,  part: "Rectifier diode",     value: "type not printed", role: "Bias rectifier (both pages show only the symbol); cathode toward 470 Ω, anode feeds raw −55 V rail" }
+  - { ref: CB1,    part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias filter cap, + to ground" }
+  - { ref: VRBIAS, part: "Linear potentiometer", value: "10 kΩ-L",    role: "Bias adjust pot (marked on both pages with a slotted disc, apparently a screwdriver slot); wiper supplies −35 V bias line" }
+  - { ref: RBIAS2, part: "Resistor",            value: "10 kΩ · ½ W", role: "Bias divider leg from 10 kΩ-L bias adjust pot to ground" }
+  # --- Mains side, switches, pilot lamp ---
+  - { ref: SW1,    part: "Switch",              value: "SPST",        role: "AC mains switch, in one mains lead" }
+  - { ref: F1,     part: "Fuse",                value: "1 A slow-blow", role: "Mains fuse (1 AMP. SLO. BLO.), in the other mains lead" }
+  - { ref: SW3,    part: "Switch",              value: "SPDT",        role: "Two-position ground switch, connecting CDEATH to either mains lead ahead of SW1 and F1" }
+  - { ref: CDEATH, part: "Capacitor",           value: "0.047 µF · 600 V", role: "Ground-switch line-to-chassis capacitor (period; omitted in modern builds)" }
+  - { ref: SW2,    part: "Switch",              value: "SPST",        role: "Standby switch, between reservoir C10 and OT centre tap / choke T2 (+420 V)" }
+  - { ref: PL1,    part: "Pilot lamp",          value: "6.3 V (bulb type not printed)", role: "Pilot light across the 6.3 V heater winding" }
+  - { ref: "—",    part: "AC receptacle",       value: "117 V AC",    role: "Unswitched rear convenience outlet across the mains cord ahead of SW1 and F1 (not drawn on this sheet)" }
+  - { ref: "—",    part: "Speaker",             value: "single loudspeaker (size and impedance not printed)", role: "Connected to main speaker jack JSPK (not drawn on this sheet)" }
+  # --- Tubes ---
+  - { ref: V1,    part: "Preamp tube",          value: "7025 (12AX7 equivalent)", role: "Normal channel input (pins 1-2-3) and 2nd stage (pins 6-7-8)" }
+  - { ref: V2,    part: "Preamp tube",          value: "7025 (12AX7 equivalent)", role: "Vibrato channel input (pins 1-2-3) and 2nd stage (pins 6-7-8)" }
+  - { ref: V3,    part: "Preamp tube",          value: "12AX7",       role: "Tremolo oscillator (pins 1-2-3) and lamp driver (pins 6-7-8; grids 2 and 7 strapped; DC point excluded)" }
+  - { ref: V4,    part: "Preamp/driver tube",   value: "12AT7",       role: "Long-tailed-pair phase inverter (hot half pins 1-2-3, cold half pins 6-7-8)" }
+  - { ref: V5,    part: "Power tube",           value: "6V6GT",       role: "Push-pull output (hot side)" }
+  - { ref: V6,    part: "Power tube",           value: "6V6GT",       role: "Push-pull output (cold side)" }
+  - { ref: V7,    part: "Rectifier tube",       value: "GZ34",        role: "Full-wave rectifier (V7a/V7b)" }
