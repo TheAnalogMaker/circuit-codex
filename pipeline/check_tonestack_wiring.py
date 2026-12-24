@@ -176,6 +176,9 @@ UNCHECKED_NETWORKS = {
            "the V2A grid line the two volumes' end lugs feed (the volumes are fed on their "
            "wipers). Drawn plate-to-PI-grid until the 2026-10-03 V1 audit found both "
            "drawings had it wrong (F-EE, both pages). No lab model.",
+    "5e9a": "Single-knob blend as the 5E3 and 5G9 draw it (500 pF treble path, "
+            "0.005 uF cut), wiper on the mixing node feeding V2A's grid directly. "
+            "No lab model.",
     "5g9": "Single-knob blend as the 5D3 draws it (500 pF treble path, 0.005 uF cut), "
            "wiper on the mixing node. No lab model.",
     "6g3:normal": "Single-knob blend, one per channel — the 6G3 draws the 5D3 network "
@@ -234,6 +237,11 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "or120": "James-style Bass + Treble network ahead of the Volume pot (100 kOhm into "
+             "1 MOhm log Bass bridged by 0.0022 uF and 0.022 uF over 22 kOhm; 0.0015 uF into "
+             "Treble pot of unprinted value over 0.01 uF; 100 kOhm linking the two wipers "
+             "to the top of the 1 MOhm log Volume pot) plus a 6-position FAC series-cap "
+             "selector after V1B. No lab model.",
 }
 
 
