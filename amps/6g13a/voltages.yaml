@@ -5,39 +5,35 @@
 # tighter internal targets.
 #
 # Only B_RES (+450 V ahead of choke TR2, where OT TR3's centre tap lands),
-# A (+448 V after choke TR2, feeding the 5881 screens and both dropper
-# branches) and NBIAS (-55 V fixed bias) are driven as ideal DC sources.
-# Every other node below is solved through resistors lettered on K-FJ.
-source: "Fender Vibrasonic Model 6G13-A schematic and layout (K-FJ). Page 1:
-  +450 (after standby, ahead of choke TR2), +448 (post-choke node [A] and
-  both 5881 plates), +415 (PI rail), +300 (channel rail [B]), +370 (vibrato
-  pair rail [C]), +350 (oscillator/CF rail), +190/+1.5 (V1A, V1B), +190/+1.5
-  (V2A, V2B shared [D]), +190/+1.6 (V3A oscillator, excluded), +195 (V3B CF
-  cathode, excluded), +295/+70 (V4B LFO cathodyne), +330/+3.5 (V5A, V5B
-  shared), +295/+290/+32 (V6 LTP PI), -55 (fixed bias). Page 2 confirms all
-  socket pin voltages and the +450/+448/+415/+370/+350/+300 rail labels."
+# A (+447 V on p. 1 / +448 V on p. 2 after choke TR2, feeding the 5881 screen
+# stoppers and both dropper branches) and NBIAS (-55 V fixed-bias line) are
+# driven as ideal DC sources. Every other node below is solved through
+# resistors lettered on K-FJ.
+source: "Fender 'Vibrasonic' Model 6G13-A schematic and layout (K-FJ), two pages (https://schematicheaven.net/fenderamps/vibrasonic_6g13a_schem.pdf). Page 1: +450 V (after standby, ahead of choke TR2), +448 V (both 5881 plates), +447 V (post-choke node [A] feeding both 470 Ω · 1 W screen stoppers), +415 V (PI rail), +300 V (channel rail [B]), +370 V (vibrato-pair & cathodyne rail [C]), +350 V (oscillator/CF rail), +190 V / +1.5 V (Normal V1A and Vibrato V2A), +190 V (Normal V1B and Vibrato V2B plates), +1.5 V (shared cathode [D]), +190 V / +1.6 V (V3A oscillator, excluded), +195 V (V3B CF cathode, excluded), +295 V / +70 V (V4B LFO cathodyne), +330 V / +3.5 V (V5A and V5B shared), +295 V / +290 V / +32 V (V6 LTP PI), −55 V (fixed-bias line feeding the two 220 kΩ · 5% grid resistors; not printed at the 5881 grid pins). Page 2 confirms every socket pin voltage and the +450 / +415 / +370 / +350 / +300 V rail labels, prints +448 V at node [A] and at the 5881 pin 6 screen-supply tie points (vs +447 V on p. 1), and omits +195 V (V3B) and −55 V (bias line). Neither page prints a voltage at the 5881 screen pins (pin 4) or grid pins (pin 5)."
+output_plate_chart: 448   # printed at both 5881 plates on both pages; see docs/schema.md
 nodes:
+  B_RES: { chart: 450, tol_pct: 8, note: "after standby switch SW2, feeding OT TR3 centre tap and choke TR2 input — driven directly; both 5881 plates print +448 V (primary DCR omitted)" }
+  A:     { chart: 447, tol_pct: 8, note: "post-choke node [A] feeding both 470 Ω · 1 W screen stoppers and both dropper chains — driven directly (choke DCR omitted); schematic p. 1 prints +447 V, layout p. 2 prints +448 V at the board eyelet and 5881 pin 6 jumper" }
   B_PI:  { chart: 415, tol_pct: 8, note: "phase-inverter supply, after the 4.7 kΩ · 1 W dropper from post-choke node [A]" }
   B:     { chart: 300, tol_pct: 10, note: "channel preamp rail [B], after the 27 kΩ · 1 W dropper from +415 V" }
-  C:     { chart: 370, tol_pct: 10, note: "vibrato-pair supply [C], after the 27 kΩ · 1 W dropper from [A]. On p. 1 V4B also draws from C; on p. 2 V4B jumps to the +350 V rail. Simulates slightly high because V3A/V3B (excluded) also draw through this dropper" }
+  C:     { chart: 370, tol_pct: 10, note: "vibrato-pair and cathodyne supply [C], after the 27 kΩ · 1 W dropper from [A]. Both pages return V4B's 56 kΩ plate load here. Simulates high because V3A and V3B (excluded) also draw through this dropper" }
   B_OSC: { chart: 350, tol_pct: 10, note: "vibrato oscillator/CF rail, after the 27 kΩ · 1 W dropper from [C]. V3A and V3B are excluded from the DC model (no static point), so no DC load remains on B_OSC and it floats at C's simulated voltage" }
-  P1A:   { chart: 190, tol_pct: 20, note: "Vibrato first stage plate (V1A, 100 kΩ load off [B])" }
-  K1A:   { chart: 1.5, tol_pct: 20, note: "Vibrato first stage cathode (1.5 kΩ / 25 µF)" }
-  P1B:   { chart: 190, tol_pct: 20, note: "Normal first stage plate (V1B, 100 kΩ load off [B])" }
-  K1B:   { chart: 1.5, tol_pct: 20, note: "Normal first stage cathode (1.5 kΩ / 25 µF)" }
-  P2A:   { chart: 190, tol_pct: 20, note: "Vibrato second stage plate (V2A, 100 kΩ + 10 kΩ off [B])" }
-  P2B:   { chart: 190, tol_pct: 20, note: "Normal second stage plate (V2B, 100 kΩ load off [B])" }
-  K2:    { chart: 1.5, tol_pct: 20, note: "both second stages' joined cathodes ([D], 820 Ω / 25 µF)" }
-  P4B:   { chart: 295, tol_pct: 20, note: "LFO cathodyne phase splitter plate (V4B, 56 kΩ load to [C] on p. 1, +350 V on p. 2)" }
-  K4B:   { chart: 70,  tol_pct: 20, note: "LFO cathodyne phase splitter cathode (1.5 kΩ + 56 kΩ)" }
-  PV1:   { chart: 330, tol_pct: 20, note: "harmonic vibrato high-band plate (V5A, 100 kΩ · 5% load off [C])" }
-  PV2:   { chart: 330, tol_pct: 20, note: "harmonic vibrato low-band plate (V5B, 100 kΩ · 5% load off [C])" }
+  NBIAS: { chart: -55, tol_pct: 8, note: "fixed-bias line feeding the two 220 kΩ · 5% grid resistors, printed −55 V on p. 1 (omitted on p. 2); driven directly, so not a test. Neither page prints a figure at the 5881 grid pins (pin 5)" }
+  P1A:   { chart: 190, tol_pct: 20, note: "Normal first-stage plate (V1A, pins 1–3, 100 kΩ load off [B])" }
+  K1A:   { chart: 1.5, tol_pct: 20, note: "Normal first-stage cathode (V1A, 1.5 kΩ / 25 µF)" }
+  P1B:   { chart: 190, tol_pct: 20, note: "Normal second-stage plate (V1B, pins 6–8, 100 kΩ load off [B])" }
+  P2A:   { chart: 190, tol_pct: 20, note: "Vibrato first-stage plate (V2A, pins 1–3, 100 kΩ load off [B])" }
+  K2A:   { chart: 1.5, tol_pct: 20, note: "Vibrato first-stage cathode (V2A, 1.5 kΩ / 25 µF)" }
+  P2B:   { chart: 190, tol_pct: 20, note: "Vibrato second-stage plate (V2B, pins 6–8, 100 kΩ + 10 kΩ off [B])" }
+  KD:    { chart: 1.5, tol_pct: 20, note: "both second stages' joined cathodes ([D], V1B pin 8 and V2B pin 8, 820 Ω / 25 µF)" }
+  P4B:   { chart: 295, tol_pct: 20, note: "LFO cathodyne phase-splitter plate (V4B, pins 6–8, 56 kΩ load to [C] on both pages)" }
+  K4B:   { chart: 70,  tol_pct: 20, note: "LFO cathodyne phase-splitter cathode (V4B, 1.5 kΩ + 56 kΩ)" }
+  PV1:   { chart: 330, tol_pct: 20, note: "harmonic vibrato high-band plate (V5A, pins 6–8, 100 kΩ · 5% load off [C])" }
+  PV2:   { chart: 330, tol_pct: 20, note: "harmonic vibrato low-band plate (V5B, pins 1–3, 100 kΩ · 5% load off [C])" }
   KV:    { chart: 3.5, tol_pct: 20, note: "harmonic vibrato pair's joined cathodes (4.7 kΩ / 4 µF)" }
-  PPIA:  { chart: 295, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% (hot) side (V6A)" }
-  PPIB:  { chart: 290, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% (cold) side (V6B)" }
+  PPIA:  { chart: 295, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% (hot) side (V6A, pins 1–3)" }
+  PPIB:  { chart: 290, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% (cold) side (V6B, pins 6–8)" }
   KPI:   { chart: 32,  tol_pct: 20, note: "phase-inverter joined cathodes (above 820 Ω)" }
   JPI:   { chart: null, note: "phase-inverter tail junction (820 Ω / 6.8 kΩ), grid-leak return — not printed" }
-  S71:   { chart: 448, tol_pct: 10, note: "5881 (V7) screen after 470 Ω · 1 W stopper off post-choke [A] (+448 V)" }
-  S72:   { chart: 448, tol_pct: 10, note: "5881 (V8) screen after 470 Ω · 1 W stopper off post-choke [A] (+448 V)" }
-  G71:   { chart: -55, tol_pct: 8, note: "5881 (V7) grid, fixed bias via 220 kΩ · 5% from -55 V" }
-  G72:   { chart: -55, tol_pct: 8, note: "5881 (V8) grid, fixed bias via 220 kΩ · 5% from -55 V" }
+  S71:   { chart: null, note: "5881 (V7) screen pin 4, after the 470 Ω · 1 W stopper — not printed (the printed +447 V p. 1 / +448 V p. 2 sits ahead of the stopper on node [A] / pin 6)" }
+  S72:   { chart: null, note: "5881 (V8) screen pin 4, after the 470 Ω · 1 W stopper — not printed (same as S71)" }

@@ -17,7 +17,7 @@ topology:
 sections:
   V3A: "excluded — vibrato oscillator: a running phase-shift oscillator has no static DC point"
   V3B: "excluded — vibrato cathode follower: direct-coupled to V3A's oscillating plate, so it has no static DC point"
-  V4A: "unused — the factory schematic and layout leave pins 1, 2 and 3 unwired"
+  V4A: "unused — the factory schematic draws only one triode here and the layout leaves pins 1, 2 and 3 unwired"
 lineage:
   derived_from: []
   influenced: []
@@ -25,8 +25,8 @@ conventions:
   designators: functional
   notation: us
 sources:
-  - desc: "Fender, \"Vibrasonic\" Model 6G13-A schematic and layout (drawing code K-FJ), two pages. Supplies every component value, the tube complement, the printed voltage chart, and the transformer and choke part numbers (power transformer 67233, choke 125C1A, output transformer 45550 for 16 Ω or 45548 for 8 Ω). Both pages state that voltages are read to ground with an electronic voltmeter (±20%), resistors are ½ W 10% unless specified, and capacitors are at least 400 V unless specified. One wiring difference exists between the pages: the schematic returns V4B's 56 kΩ plate load to rail C (+370 V), whereas the layout jumps it under the board to the +350 V oscillator rail. Not reproduced here; archived at EL34World."
-    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_vibrasonic_6g13a_schem.pdf"
+  - desc: "Fender, \"Vibrasonic\" Model 6G13-A schematic and layout (drawing code K-FJ), two pages. Supplies every component value, the tube complement and socket pinouts, the printed voltage chart, and the transformer and choke part numbers (power transformer 67233, choke 125C1A, output transformer 45550 for 16 Ω or 45548 for 8 Ω). Both pages state that voltages are read to ground with an electronic voltmeter (±20%), resistors are ½ W 10% unless specified, and capacitors are at least 400 V unless specified. Several details differ between the two pages: post-choke rail A prints +447 V on the schematic and +448 V on the layout; the first digit of the 2.2 MΩ resistor from V3B's cathode toward Intensity is unclear (ink-filled) on page 1 and reads 2.2 MΩ clearly on page 2; the external speaker jack, the pilot lamp across the heater leads, and the three-lug pot wiring (including bare clockwise lugs on both Bass controls) appear on page 2 only; and page 1's +195 V at V3B's cathode and −55 V on the bias line are omitted on page 2. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/vibrasonic_6g13a_schem.pdf"
   - desc: "Wikipedia, \"Fender Vibrasonic\". Supplies the 6G13-A production span (1961–1963) within the brownface Vibrasonic run, the 40 W nominal rating, and the 1×15-inch combo format."
     url: "https://en.wikipedia.org/wiki/Fender_Vibrasonic"
 verification:
