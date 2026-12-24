@@ -92,8 +92,8 @@ parts:
   - { ref: C14,  a: [0, 37], b: [0, 39] }   # 0.022 µF PI(B) -> V5 grid coupler
   # --- long-tailed-pair phase inverter (V3) -----------------------------------
   - { ref: C11,  a: [0, 41], b: [0, 43] }   # 0.022 µF tone-stack -> PI(A) grid coupler
-  - { ref: RLA,  a: [1, 42], b: [1, 43] }   # 100k PI(A) plate load
-  - { ref: RLB,  a: [1, 44], b: [1, 45] }   # 82k PI(B) plate load
+  - { ref: RLA,  a: [1, 42], b: [1, 43] }   # 82k PI(A) plate load
+  - { ref: RLB,  a: [1, 44], b: [1, 45] }   # 100k PI(B) plate load
   - { ref: C12,  a: [0, 45], b: [0, 47] }   # 47 pF plate-to-plate compensation
   - { ref: RGA,  a: [1, 47], b: [1, 48] }   # 1M PI(A) grid leak -> tail junction
   - { ref: C25, a: [0, 49], b: [0, 50] }  # V3B grid to presence/feedback node

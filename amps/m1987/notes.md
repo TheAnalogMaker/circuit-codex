@@ -23,7 +23,7 @@ bright cap) and the channels mix through 470 kΩ resistors into **V2A** (100 kΩ
 plate, 820 Ω / 0.68 µF cathode) → **V2B cathode follower, DC-coupled** (100 kΩ
 load) → treble-middle-bass tone stack (33 kΩ slope; 500 pF, 0.022 µF and
 0.022 µF; 250 kΩ / 1 MΩ / 25 kΩ) → **long-tailed-pair phase inverter** (**V3**:
-100 kΩ and 82 kΩ plates, 470 Ω + 10 kΩ tail, both 1 MΩ grid leaks to the tail
+82 kΩ plate on the driven side and 100 kΩ on the other, 470 Ω + 10 kΩ tail, both 1 MΩ grid leaks to the tail
 junction, 47 pF across) → 0.022 µF couplers → **EL34 pair**, fixed-biased through
 220 kΩ grid leaks → output transformer with 16/8/4 Ω taps, negative feedback and
 a 47 kΩ feedback resistor (100 kΩ variant) from the 8 Ω tap to the tail foot.
