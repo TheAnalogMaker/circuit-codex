@@ -240,3 +240,25 @@ Every part value we could read matched. Fixed:
 
 Open: the first digit of the bias voltage is blotted. We read it as 50 V negative. Several
 other digits are clogged and are listed on the page.
+
+### 5C5 (Fender drawing, schematic and layout)
+
+Every part value and connection matched. Fixed:
+
+- The notes named the wrong 6L6G as the left-hand one on Fender's layout.
+- The load-line page called the output tubes 5881. Fender prints 6L6G.
+
+Open: neither page prints a voltage. The 390 V supply is borrowed from the 5E5-A and marked
+as assumed. The simulated 26.8 V at the input plates is too low, and the sheet says why.
+
+### 6G8-A (Fender drawing K-FJ, schematic and layout)
+
+Every part value matched. Fixed:
+
+- The two halves of the vibrato mixer tube were swapped. The layout wires the 250 pF side to
+  pin 7 and the .005 side to pin 2.
+- An 80 W rating on the family timeline came from the low end of a published 80 to 100 W
+  range. It is now left blank there.
+
+Open: the printed 415 V does not fit the 4.7K resistor that feeds it. We show Fender's figure
+and say so.

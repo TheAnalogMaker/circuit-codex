@@ -1,0 +1,13 @@
+# amps/5c5/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  # Primary DCR omitted: both 6L6G plates and the center tap sit on BP1.
+  T2.1: BP1                # OT primary, V4 plate end
+  T2.2: BP1                # OT primary center tap (the <B+1> rail)
+  T2.3: BP1                # OT primary, V5 plate end
+
+element_pins:
+  RV1: [VR1.1, VR1.3]      # Mixing node G3A returns to ground through VR1's track
+  RV2: [VR2.1, VR2.3]      # Mixing node G3A returns to ground through VR2's track
