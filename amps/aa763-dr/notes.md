@@ -1,4 +1,4 @@
-# AA763 — Blackface Deluxe Reverb DR-style
+# AA763 — Blackface Deluxe Reverb AA763-style
 
 The first blackface Deluxe Reverb circuit (drawing code J-FC; secondary sources
 date this revision to 1963–1964 and rate the amplifier at 22 W — neither
