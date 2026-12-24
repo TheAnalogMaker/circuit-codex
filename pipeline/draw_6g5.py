@@ -146,7 +146,7 @@ def cathode_pair(x, y, rref, cref, name, bypass="25u 25V", rval="820"):
 
 
 # ============================ TITLE ==================================
-s.note('Rails: BP1 +456 (6L6GC plates; the screens and every dropper hang at the drawing\'s +458 V post-choke node, choke and transformer resistance omitted) · BC +430 (phase inverter) · BA +260 (both channels) · BV +350 (vibrato pair) · BL +275 (oscillator and splitter) · bias -55 V')
+s.note('Rails: BR +460 (ahead of the choke; feeds the 6L6GC plates, printed +456) · BP1 +458 (after the choke; the screens and every dropper), choke and transformer resistance omitted · BC +430 (phase inverter) · BA +260 (both channels) · BV +350 (vibrato pair) · BL +275 (oscillator and splitter) · bias -55 V')
 s.note('K1 and K2 are the two shared cathode pairs the factory sheet letters C and D: both first stages (V1) sit on one 820 Ω / 25 µF, both second stages (V2) on another.')
 s.note('The vibrato oscillator V3A is drawn in full and excluded from the DC model — a running phase-shift oscillator has no static operating point. The splitter V3B and the vibrato pair V4 are modelled.')
 s.note('Heaters, the standby switch and the second of the two 20 µF reservoir cans are omitted here — see the sources list and the board drawing.')

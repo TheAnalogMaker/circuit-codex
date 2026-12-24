@@ -103,10 +103,10 @@ models:
     tubes: [12AY7, 12AX7, 6V6GT, 6V6GT, 5Y3GT]
     key_change: >-
       The definitive tweed Deluxe and the most copied of the line. The narrow-panel
-      cabinet arrives, and the circuit adopts a 12AY7 front end into a 12AX7 driving a
-      cathodyne (split-load) phase inverter, cathode-biased 6V6GT pair, and no negative
-      feedback. Its hallmark is the interaction between the two volume controls, which
-      share a plate load so that turning one up shifts the other's voicing — a quirk,
+      cabinet arrives, and the circuit keeps the 12AY7 front end of the 5D3 but moves from a paraphase to
+      a 12AX7 driving a cathodyne (split-load) phase inverter, cathode-biased 6V6GT pair, and no negative
+      feedback. Its hallmark is the interaction between the two volume controls, whose outputs are
+      joined so that turning one up shifts the other's level and voicing — a quirk,
       not an accident, that defines the amp's overdrive.
     circuit_ref: "5e3"
     sources:
@@ -124,8 +124,8 @@ models:
       The brown-Tolex redesign is a clean break from the tweed circuit: fixed
       (non-adjustable) bias replaces cathode bias, a GZ34 replaces the 5Y3, and the
       amp gains a tremolo and a two-channel (Normal/Bright) front panel with separate
-      controls. The single-knob tweed tone stack and cathodyne inverter give way to
-      the brownface-era topology on the road to the blackface circuit.
+      controls. A long-tailed pair replaces the cathodyne inverter, and each channel gets its own
+      single Tone control in place of the shared one.
     circuit_ref: "6g3"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Brownface Deluxe' — 6G3, 1961-1963, 15 W, two 6V6GT, GZ34, fixed non-adjustable bias, tremolo, dual channel, 7025 + 12AX7"

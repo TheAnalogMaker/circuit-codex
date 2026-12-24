@@ -13,7 +13,7 @@ topology:
   phase_inverter: long-tailed-pair
   tone_stack: per-channel-tb   # each channel carries its own Bass+Treble+Volume network (no Middle) between two gain stages; the Bass channel's own Treble control sits in V3's signal path, between that channel's later two stages
 lineage:
-  derived_from: []              # the 6G6 piggyback line replaced the tweed 5F6-A in the
+  derived_from: ["6g6a"]        # the revision before it. The 6G6 piggyback line replaced the tweed 5F6-A in the
                                 # Bassman catalog but is circuit-wise unrelated
                                 # (two-channel piggyback topology, solid-state
                                 # rectifier) — see history/families/bassman.yaml, which
