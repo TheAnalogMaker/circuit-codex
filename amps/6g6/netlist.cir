@@ -1,0 +1,108 @@
+* 6G6 (Blonde Bassman-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 6G6
+* (B-FA) drawing's component values (see meta.yaml); no drawing reproduced.
+* The drawing labels all four preamp bottles 7025 — an alias for the 12AX7
+* (reference/tubes/12ax7.yaml also_known_as) — so every small-signal stage
+* uses the clean-room 12AX7 model.
+*
+* DC conventions — RAILS. The B-FA schematic runs a GZ34 rectifier through two
+* parallel 20 uF/600 V reservoir capacitors and a standby switch (omitted here)
+* to the +450 V lane feeding the output transformer primary centre tap
+* (TR3-125A5A) and the choke (TR2-125C1A). Node B, the choke's far end, feeds
+* the two 470 Ohm 1 W screen resistors (printed +450 V) and the dropper chain:
+*   node B (+450) -> 4.7k 1W (RD1) -> BP425 (+425 V, PI plates)
+*                 -> 27k 1W (RD2) -> BPA (+375 V, Normal and Bass V2 plates)
+*   node B (+450) -> 56k 1W (RD3) -> BP250 (+250 V, Bass V1A load + V1B plate)
+* Only the two ends of the choke are driven (BP450 and BPB, both at +450 V
+* because the choke DCR and OT primary DCR are not printed on the drawing).
+* All three lower rails are derived through the drawn droppers and checked
+* against the printed chart in voltages.yaml.
+*
+* Channel topology:
+*   Bass channel: V1A (220k plate, 2.7k/25u cathode) direct-coupled to V1B
+*     cathode follower (plate on BP250, 100k cathode) -> Bass tone network
+*     (100 pF + 56k, 1M, dual 0.25u, 25k-L Bass, 820 Ohm) -> 250k-A Volume ->
+*     V2A (100k plate, 1.5k/25u cathode) -> 0.05u coupler + 1M leak -> V2B
+*     (100k plate, 1.5k unbypassed cathode), with a 1M plate-to-plate local
+*     feedback resistor between V2A and V2B plates -> 0.1u -> 100k-L Treble
+*     (.02u to ground) -> 470k mixer into V4A grid.
+*   Normal channel: V3A (100k plate, 1.5k/25u cathode) -> tapped-treble ladder
+*     (250 pF, 100k slope, 0.1u to 70k tap, 0.02u mid, 250k-A Bass, 6.8k foot,
+*     350k-70k tap Treble, 0.005u bleed) -> 1M-A Volume -> V3B (220k plate,
+*     2.7k/0.1u cathode) -> 0.05u coupler -> 470k mixer into V4A grid.
+* Both tone/volume islands are unmodelled at DC; RG2A (V2A grid) and RG3B
+* (V3B grid) represent the Volume pots' DC paths to ground. The Bass Treble
+* wiper is DC-isolated by its 0.1u and 0.02u caps, and Normal V3B is
+* DC-isolated by C3B (0.05u), so V4A's grid receives no DC current from either
+* channel.
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP450 BP450 0 DC 450
+VBPB   BPB   0 DC 450
+RD1 BPB   BP425 4.7k
+RD2 BP425 BPA   27k
+RD3 BPB   BP250 56k
+VBIAS NBIAS 0 DC -56
+
+* --- V1 (7025 = 12AX7) — BASS channel input + direct-coupled cathode follower
+RL1A BP250 P1A 220k
+XV1A P1A G1A K1A 12AX7
+RG1A G1A 0 1meg
+RK1A K1A 0 2700
+
+XV1B BP250 P1A K1B 12AX7
+RK1B K1B 0 100k
+
+* --- V2 (7025 = 12AX7) — BASS channel second tube (1M plate-to-plate NFB)
+RL2A BPA P2A 100k
+XV2A P2A G2A K2A 12AX7
+RG2A G2A 0 1meg
+RK2A K2A 0 1500
+
+RL2B BPA P2B 100k
+XV2B P2B G2B K2B 12AX7
+RG2B G2B 0 1meg
+RK2B K2B 0 1500
+C2A P2A G2B 0.05u
+
+RFB2 P2A P2B 1meg
+
+* --- V3 (7025 = 12AX7) — NORMAL channel
+RL3A BPA P3A 100k
+XV3A P3A G3A K3A 12AX7
+RG3A G3A 0 1meg
+RK3A K3A 0 1500
+
+RL3B BPA P3B 220k
+XV3B P3B G3B K3B 12AX7
+RG3B G3B 0 1meg
+RK3B K3B 0 2700
+
+* Normal channel plate coupler into mixing resistor (DC-open via C3B)
+C3B P3B N3BC 0.05u
+RM1 N3BC G4A 470k
+
+* --- V4 (7025 = 12AX7) — long-tailed-pair phase inverter
+RL4A BP425 P4A 82k
+XV4A P4A G4A KPI 12AX7
+RG4A G4A JPI 1meg
+RL4B BP425 P4B 100k
+XV4B P4B G4B KPI 12AX7
+RG4B G4B JPI 1meg
+RTAIL KPI JPI 820
+RT2   JPI NFB 6800
+RPF   NFB 0 4700
+RNFB  NFB 0 100k
+
+* --- V5, V6 (5881) — fixed-bias push-pull output pair
+RGL5 NBIAS G5 220k
+XV5 BP450 S5 G5 0 5881
+RS5 BPB S5 470
+RGL6 NBIAS G6 220k
+XV6 BP450 S6 G6 0 5881
+RS6 BPB S6 470
+
+* PI plate -> output grid couplers (0.05 uF on the drawing, DC-open)
+C2 P4A G5 0.05u
+C3 P4B G6 0.05u

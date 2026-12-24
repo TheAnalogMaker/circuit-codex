@@ -1,0 +1,32 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "6g6"
+name_style: "Blonde Bassman-style"
+family: other
+era:
+  start: 1960
+  end: 1961
+wattage: 50
+tubes: [7025, 7025, 7025, 7025, 5881, 5881, GZ34]
+topology:
+  rectifier: { kind: tube, tube: GZ34 }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: per-channel-tb   # Bass and Normal each carry their own Bass/Treble/Volume network ahead of the phase inverter
+lineage:
+  derived_from: []              # the 6G6 piggyback head replaced the tweed 5F6-A in the
+                                # Bassman catalog but is a different two-channel piggyback
+                                # topology; see history/families/bassman.yaml for the catalog
+                                # succession
+  influenced: []
+conventions:
+  designators: functional   # designators carry a role code (RD1 dropper, RL1A plate load, CK1A cathode bypass)
+  notation: us
+sources:
+  - desc: "Fender, \"Bassman\" Schematic and Layout, Model 6G6 (drawing code B-FA), two pages. Supplies every component value, the printed voltage chart on both pages, the board layout and the transformer and choke part numbers (power transformer TR1-125P5A, choke TR2-125C1A, output transformer TR3-125A5A). The drawing prints the same notice on both pages: \"Voltages read to ground with electronic voltmeter. Values shown + or - 20%\", \"All resistors 1/2 watt, 10% tolerance unless specified\" and \"All capacitors at least 400 volt rating unless specified\". The five 20 µF filter capacitors are low-resolution and visually resemble \"20-600 P.\", read as 20 µF · 600 V; the pre-choke voltage label beside TR2 is partially filled and read as +450 V. Both pages draw the bias diode with its \"+\" mark toward the transformer tap and its \"−\" mark toward the negative bias node, while the triangle points from \"+\" toward \"−\" (the conventional rectifier polarity-mark convention rather than modern diode-arrow convention). Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6.pdf"
+  - desc: "Wikipedia, \"Fender Bassman\". Supplies the late-1960 production start for the GZ34-rectified 6G6 piggyback head and its early-1961 succession by the solid-state 6G6-A."
+    url: "https://en.wikipedia.org/wiki/Fender_Bassman"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

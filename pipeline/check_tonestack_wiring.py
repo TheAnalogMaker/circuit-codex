@@ -207,6 +207,10 @@ UNCHECKED_NETWORKS = {
              "FMV stack and no lab model.",
 
     # --- networks the lab has no `kind` for at all.
+    "6g6:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
+                "0.25 uF capacitors and a 56 kOhm resistor feeding a 25 kOhm-L Bass "
+                "rheostat ahead of a 250 kOhm-A Volume pot, plus a post-V2B 100 kOhm-L "
+                "Treble control. No lab model.",
     "6g6b:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
                  "0.25 uF capacitors and a 10 kOhm dropper paralleled by a 25 kOhm Bass "
                  "control, and the channel's Treble control sitting in the shared driver "

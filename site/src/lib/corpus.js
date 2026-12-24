@@ -1390,6 +1390,14 @@ const TONE_STACK_GATE_EXTRAS = [
   // are compared against their factory sheets; never plotted as the blackface
   // ladder, which they are not.
   {
+    // The 6G6 Normal channel: same tapped-treble ladder as the 6G6-B (350 kΩ
+    // Treble pot with a 70 kΩ tap, 0.1 µF to the tap, 0.005 µF bleed), with a
+    // 0.02 µF mid capacitor rather than 0.05 µF.
+    id: '6g6', kind: 'tb', wiring: 'tapped-ladder', channel: 'normal',
+    refs: { slope: 'RTN5', trebleCap: 'CTN4', treblePot: 'VR3', bassCap: 'CTN7', bassPot: 'VR4', midCap: 'CTN5', trebleBleedCap: 'CTN6' },
+    midLeg: { kind: 'fixed', ref: 'RTN4' },
+  },
+  {
     // The 6G6-B Normal channel: a blackface-shaped ladder on a Treble pot with
     // a 70 kΩ TAP. The E-FB sheet lands the 0.1 µF on the tap, not on the
     // pot's cold end lug, and bleeds that lug to ground through 0.005 µF.

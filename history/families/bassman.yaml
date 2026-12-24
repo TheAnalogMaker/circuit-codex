@@ -124,24 +124,43 @@ models:
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_5f6a.pdf"
       - desc: "Wikipedia, 'Fender Bassman' — 5F6-A (1958-1960): GZ34 rectifier, presence-circuit modification; widely cited as one of the greatest guitar amps"
         url: "https://en.wikipedia.org/wiki/Fender_Bassman"
-  - designation: "6G6 / 6G6-A"
-    name: "Bassman (brown/blonde piggyback)"
-    years: { start: 1960, end: 1962 }
+  - designation: "6G6"
+    name: "Bassman (blonde piggyback, GZ34 rectifier)"
+    years: { start: 1960, end: 1961 }
     wattage: 50
     output: "push-pull 2x5881"
-    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 5881, 5881, GZ34]
+    tubes: [7025, 7025, 7025, 7025, 5881, 5881, GZ34]
     key_change: >-
       A complete break from the tweed combo: the Bassman became a piggyback rig
-      — a separate head atop its own speaker cabinet — in brown then blonde
-      Tolex, rated around 50 watts. The 6G6 (late 1960) kept a GZ34 rectifier;
-      the 6G6-A (early 1961) moved to a solid-state rectifier and a two-12"
-      cabinet. This brown/blonde era is the bridge between the tweed 4x10
-      guitar classic and the blackface bass head that followed.
+      — a separate head atop its own speaker cabinet — rated around 50 watts.
+      This first piggyback revision (B-FA, late 1960 to early 1961) kept a
+      GZ34 rectifier tube ahead of two 5881 output tubes, a long-tailed-pair
+      phase inverter, and two distinct channels built on four 7025 preamp
+      tubes: a Normal channel with a tapped-treble tone stack, and a Bass
+      channel with a direct-coupled cathode follower, a 1 MΩ plate-to-plate
+      feedback loop across V2, and a Treble control placed after V2B.
+    circuit_ref: "6g6"
+    sources:
+      - desc: "Circuit Codex amp 6g6 (every component value and printed voltage read from both pages of the B-FA factory drawing; GZ34 rectifier, four 7025 preamps, 82k/100k long-tailed-pair PI, -56 V fixed bias, TR1-125P5A, TR2-125C1A, TR3-125A5A)"
+        url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6.pdf"
+      - desc: "Wikipedia, 'Fender Bassman' — 6G6 (late 1960) 50 W blonde/brown piggyback, GZ34 rectifier"
+        url: "https://en.wikipedia.org/wiki/Fender_Bassman"
+  - designation: "6G6-A"
+    name: "Bassman (brown/blonde piggyback, solid-state rectifier)"
+    years: { start: 1961, end: 1962 }
+    wattage: 50
+    output: "push-pull 2x5881"
+    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 5881, 5881]
+    key_change: >-
+      Moved the piggyback Bassman from the 6G6's GZ34 tube rectifier to a
+      solid-state rectifier and paired the head with a two-12" cabinet. This
+      brown/blonde era is the bridge between the tweed 4x10 guitar classic and
+      the blackface bass head that followed.
     circuit_ref: null
     sources:
       - desc: "El34World schematic archive, Fender Bassman 6G6-A drawing (designation-indexed piggyback circuit)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6a.pdf"
-      - desc: "Wikipedia, 'Fender Bassman' — 6G6 (late 1960) 50 W blonde/brown piggyback, GZ34 rectifier, 6G6-A (early 1961) solid-state rectifier and 2x12 cab"
+      - desc: "Wikipedia, 'Fender Bassman' — 6G6-A (early 1961) solid-state rectifier and 2x12 cab"
         url: "https://en.wikipedia.org/wiki/Fender_Bassman"
   - designation: "6G6-B"
     name: "Bassman (blonde piggyback, definitive two-channel circuit)"
@@ -156,8 +175,8 @@ models:
       preamp and their own Bass/Treble/Volume network, mixing only at a shared
       driver stage ahead of the long-tailed-pair phase inverter. It carries
       the 6G6-A's solid-state rectifier forward (no rectifier tube at all in
-      this drawing) and drops the GZ34 the combined 6G6/6G6-A designation
-      above still lists. Discontinued in 1964 when the blackface AA864
+      this drawing) and drops the GZ34 the 6G6 above still carries. Discontinued
+      in 1964 when the blackface AA864
       piggyback head took the Bassman name back to a purpose-built bass
       circuit.
     circuit_ref: 6g6b
