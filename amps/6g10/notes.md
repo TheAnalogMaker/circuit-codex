@@ -1,22 +1,25 @@
 # 6G10 — Brown Harvard-style
 
-The 6G10 carries the Harvard name in cosmetics only. Rather than continuing the
-fixed-bias, push-pull 5F10 Harvard, this rare 1962–1963 amplifier reused leftover
-single-ended 5F2-A tweed Princeton chassis after the brown push-pull 6G2 Princeton
-launched. Produced as a roughly 5 W single-ended combo with one 12AX7, one 6V6GT
-and a 5Y3GT rectifier, its signal path and component values match the 5F2-A
-directly — and unlike the 5F2-A schematic, the 6G10 drawing prints a full
-voltage chart.
+The 6G10 shares the Harvard name with the fixed-bias, push-pull 5F10 but not its
+circuit. It is single-ended, with one 12AX7, one 6V6GT and a 5Y3GT rectifier, and
+its signal path and component values match the 5F2-A Princeton directly. Unlike the
+5F2-A schematic, the 6G10 drawing prints a full voltage chart.
+
+According to Wikipedia's Fender Harvard article, the model was made in 1962–1963
+from leftover 5F2-A tweed Princeton chassis, after the brown push-pull 6G2
+Princeton launched, and gave roughly 5 W. The drawing itself prints no date, power
+rating or chassis history.
 
 ## Circuit walkthrough
 
 Two switched input jacks (1 and 2, each feeding a 68 kΩ stopper, with a 1 MΩ
-grid leak from jack 1's tip to ground) → **V1A** (12AX7, 100 kΩ plate load,
-1.5 kΩ cathode bypassed by 25 µF · 25 V) → 0.02 µF · 400 V coupler →
-**volume/tone blend** → **V1B** (12AX7, 100 kΩ plate load, 1.5 kΩ *unbypassed*
-cathode) → 0.02 µF · 400 V coupler → **V2** 6V6GT (cathode-biased through
-470 Ω · 1 W bypassed by 25 µF · 25 V, 220 kΩ grid leak) → single-ended output
-transformer (125A2A) → switched speaker jack.
+grid leak from jack 1's tip to ground; with nothing plugged in, jack 2's switch
+contact rests on jack 1's tip and jack 1's rests on ground) → **V1A** (12AX7,
+100 kΩ plate load, 1.5 kΩ cathode bypassed by 25 µF · 25 V) → 0.02 µF · 400 V
+coupler → **volume/tone blend** → **V1B** (12AX7, 100 kΩ plate load, 1.5 kΩ
+*unbypassed* cathode) → 0.02 µF · 400 V coupler → **V2** 6V6GT (cathode-biased
+through 470 Ω · 1 W bypassed by 25 µF · 25 V, 220 kΩ grid leak) → single-ended
+output transformer (125A2A) → speaker jack.
 
 The tone control is a single-knob blend, the same arrangement as the 5F2-A and
 5F10. The 0.02 µF coupler lands on the top lug of the 1 MΩ Volume pot and on the
@@ -65,30 +68,34 @@ voltages read to ground with an electronic voltmeter, ±20 %. Resistors are ½ W
 unless otherwise noted; only the 470 Ω 6V6GT cathode resistor and the 10 kΩ
 dropper are marked 1 W. The drawing prints no impedance ratio for the 125A2A
 output transformer, no high-voltage secondary rating for the 125P1A power
-transformer, no pot tapers, no voltage ratings for the 0.005 µF and 500 pF tone
-capacitors and no pin numbers for the 12AX7 sections.
+transformer, no names or tapers for the two pots, no speaker size or impedance,
+no voltage ratings for the 0.005 µF and 500 pF tone capacitors and no tube pin
+numbers. The 6V6GT and 5Y3GT numbers on our sheet are those tubes' standard
+connections; which 12AX7 half serves which stage follows the 5F2-A layout.
 
-One detail on the archived copy is worth noting: its footer reads "Fender
-Musical Instruments, A Division of Columbia Record Distribution Corp., Santa
-Ana, California U.S.A.", showing that the sheet is a later CBS-era reprint of
-the 1962–1963 circuit.
+The sheet is undated. Its footer names Fender Musical Instruments, Santa Ana, as a
+division of a Columbia distribution company; a punch hole in the archived copy
+hides part of the name. That suggests this copy was printed after CBS bought
+Fender.
 
 ## Verification
 
-With B+1 driven at the printed +360 V and output-transformer primary resistance
-omitted, simulation matches every printed voltage on the D-FB chart well inside
-Fender's ±20 % notice (and inside 10 % on every node):
+The drawing prints +360 V at B+1, and the model is given that level. Every other
+printed voltage falls well inside Fender's ±20 % notice (and inside 10 % on every
+node):
 
-- **B+2 (6V6GT screen):** 308.8 V simulated vs +320 V printed (−3.5 %)
+- **6V6GT plate:** 350.0 V simulated vs +350 V printed, by construction (see below)
+- **B+2 (6V6GT screen):** 308.7 V simulated vs +320 V printed (−3.5 %)
 - **B+3 (preamp rail):** 267.2 V simulated vs +280 V printed (−4.6 %)
-- **6V6GT cathode:** 19.3 V simulated vs +20 V printed (−3.5 %)
+- **6V6GT cathode:** 19.3 V simulated vs +20 V printed (−3.6 %)
 - **V1A plate / cathode:** 174.2 V / 1.40 V simulated vs +190 V / +1.4 V printed (−8.3 % / −0.4 %)
 - **V1B plate / cathode:** 171.4 V / 1.35 V simulated vs +190 V / +1.4 V printed (−9.8 % / −3.9 %)
 
-The printed +350 V at the 6V6GT plate sits 10 V below the +360 V B+1 rail,
-reflecting the DC resistance of the 125A2A primary winding, which the model
-omits. The slight drop of V1B's simulated cathode (1.35 V) below V1A's (1.40 V)
-is the DC effect of the 22 kΩ negative-feedback resistor paralleling V1B's
-1.5 kΩ cathode resistor through the speaker secondary. No factory board-layout
-drawing accompanies this single-page schematic, so this page does not include a
-layout drawing.
+The printed +350 V at the 6V6GT plate sits 10 V below B+1. That drop is the DC
+resistance of the 125A2A primary winding, which the drawing does not print. The
+model uses 265 Ω, our estimate sized to those 10 V, so the plate agrees by
+construction and is not a test of the circuit. The slight drop of V1B's
+simulated cathode (1.35 V) below V1A's (1.40 V) is the DC effect of the 22 kΩ
+negative-feedback resistor paralleling V1B's 1.5 kΩ cathode resistor through the
+speaker secondary. No factory board-layout drawing accompanies this single-page
+schematic, so this page does not include a layout drawing.

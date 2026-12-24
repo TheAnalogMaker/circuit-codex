@@ -1,8 +1,10 @@
 # Parts list — reference designators match schematic.kicad_sch exactly.
 # The D-FB drawing assigns no designators; numbering is Circuit Codex's own,
 # following the schematic left-to-right (mirroring amps/5f2a/bom.yaml).
-notes: "The 6G10 has one channel across two switched input jacks (1 and 2), each with its own 68 kΩ stopper sharing a 1 MΩ leak from jack 1's tip to ground. V1B's cathode is deliberately unbypassed — the 22 kΩ negative-feedback resistor from the speaker works against it. The D-FB schematic prints no pin numbers for the 12AX7 halves; assigning V1A to pins 1-2-3 and V1B to pins 6-7-8 follows the 5F2-A layout convention. The pilot lamp and switched speaker jack are drawn only as annotations on the sheet and listed at the end without designators."
+notes: "The 6G10 has one channel across two switched input jacks (1 and 2), each with its own 68 kΩ stopper sharing a 1 MΩ leak from jack 1's tip to ground. V1B's cathode is deliberately unbypassed — the 22 kΩ negative-feedback resistor from the speaker works against it. The D-FB schematic prints no tube pin numbers: the 6V6GT and 5Y3GT numbers on our sheet are those tubes' standard connections, and assigning V1A to pins 1-2-3 and V1B to pins 6-7-8 follows the 5F2-A layout. It also prints no names for the two controls, no component construction types and no jack size; those are this page's choice. The pilot lamp, the speaker and its jack are left off our sheet and listed at the end without designators."
 items:
+  - { ref: J1,  part: "Jack socket, switched",  value: "1/4 in",          role: "Input 1 — its switch contact grounds the tip with nothing plugged in" }
+  - { ref: J2,  part: "Jack socket, switched",  value: "1/4 in",          role: "Input 2 — its switch contact ties the tip to input 1's tip with nothing plugged in" }
   - { ref: R1,  part: "Carbon comp resistor",   value: "68 kΩ · ½ W",     role: "Input grid stopper, jack 1" }
   - { ref: R2,  part: "Carbon comp resistor",   value: "68 kΩ · ½ W",     role: "Input grid stopper, jack 2" }
   - { ref: R3,  part: "Carbon comp resistor",   value: "1 MΩ · ½ W",      role: "Input grid leak, jack 1 tip to ground" }
@@ -35,7 +37,6 @@ items:
   - { ref: T2,  part: "Output transformer",     value: "Fender 125A2A",   role: "Single-ended output (impedance ratio not printed on D-FB)" }
   - { ref: S1,  part: "Switch",                 value: "SPST",            role: "AC power switch" }
   - { ref: F1,  part: "Fuse",                   value: "¾ A",             role: "AC mains fuse" }
-  - { ref: "—", part: "Pilot lamp",             value: "6.3 V (bulb type not printed)", role: "Pilot light (annotation only)" }
-  - { ref: "—", part: "Jack socket, switched",  value: "1/4 in",          role: "Input 1 — normalling contact grounds tip when unplugged (annotation only)" }
-  - { ref: "—", part: "Jack socket, switched",  value: "1/4 in",          role: "Input 2 — normalling contact ties tip to input 1 when unplugged (annotation only)" }
-  - { ref: "—", part: "Jack socket, switched",  value: "1/4 in",          role: "Speaker output jack (annotation only)" }
+  - { ref: "—", part: "Pilot lamp",             value: "6.3 V (bulb type not printed)", role: "Pilot light, off the 6.3 V heater winding" }
+  - { ref: "—", part: "Jack socket",            value: "1/4 in",          role: "Speaker jack, across the output-transformer secondary; no switch contact drawn" }
+  - { ref: "—", part: "Speaker",                value: "size and impedance not printed", role: "Plugs into the speaker jack; the grounded side of its voice coil is also wired to its frame" }

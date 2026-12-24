@@ -15,29 +15,40 @@ from schematic_lib import Sch
 OUT = Path(__file__).resolve().parent.parent / "amps" / "6g10" / "schematic.kicad_sch"
 s = Sch()
 
-# ---- input: two jacks, 68k stoppers, 1M leak at jack 1's tip -----------
-s.glabel("INPUT-1", 22, 94, 180)
-s.wire(22, 94, 28.48, 94)
-la, ra = s.series_h("R", "R1", "68k", 32.29, 94)
-s.wire(28.48, 94, la, 94)
-s.wire(ra, 94, 44, 94)
+# ---- input: two switched jacks, 68k stoppers, 1M leak at jack 1's tip ---
+# Jack 2 sits above jack 1. Jack 2's switch contact returns to jack 1's tip,
+# jack 1's to ground; both are closed with nothing plugged in.
+j2 = s.jack_sw("J2", "input 2", 6, 93.46, mirror=True, lx=-8.5, ly=-7.0)
+j1 = s.jack_sw("J1", "input 1", 6, 106.54, mirror=True, lx=-8.5, ly=-7.0)
+for j in (j2, j1):
+    sx, sy = j["sleeve"]
+    s.wire(sx, sy, 14, sy)
+    s.wire(14, sy, 14, sy + 2.5)
+    s.gnd(14, sy + 2.5)
+y2, y1 = j2["tip"][1], j1["tip"][1]
+lb, rb = s.series_h("R", "R2", "68k", 32.29, y2)
+s.wire(j2["tip"][0], y2, lb, y2)
+s.wire(rb, y2, 44, y2)
+la, ra = s.series_h("R", "R1", "68k", 32.29, y1)
+s.wire(j1["tip"][0], y1, 21, y1)
+s.wire(21, y1, la, y1)
+s.wire(ra, y1, 44, y1)
 
-s.glabel("INPUT-2", 22, 106, 180)
-s.wire(22, 106, 28.48, 106)
-lb, rb = s.series_h("R", "R2", "68k", 32.29, 106)
-s.wire(28.48, 106, lb, 106)
-s.wire(rb, 106, 44, 106)
+# Jack 2's contact -> jack 1's tip; jack 1's contact -> ground
+s.wire(j2["norm"][0], j2["norm"][1], 21, j2["norm"][1])
+s.wire(21, j2["norm"][1], 21, y1)
+s.wire(j1["norm"][0], j1["norm"][1], 14, j1["norm"][1])
+s.wire(14, j1["norm"][1], 14, j1["sleeve"][1])
+s.junction(14, j1["sleeve"][1])
 
-# Vertical bus x=44 collects both jacks; V1A grid taps the middle at y=100
-s.wire(44, 94, 44, 106)
-s.junction(44, 94)
-s.junction(44, 106)
+# 1M grid leak R3 from jack 1's tip to ground (jack side of R1)
+s.junction(21, y1)
+s.sym("R", "R3", "1M", 21, y1 + 3.81, lx=2.4, ly=0.0)
+s.gnd(21, y1 + 7.62)
+
+# Vertical bus x=44 joins both stoppers; V1A's grid taps it at y=100
+s.wire(44, y2, 44, y1)
 s.junction(44, 100)
-
-# 1M grid leak R3 from jack 1's tip node to ground (jack side of R1)
-s.junction(26, 94)
-s.sym("R", "R3", "1M", 26, 90.19, lx=-7.4)
-s.gnd(26, 86.38, 90)
 
 # ---- V1A input stage ---------------------------------------------------
 # D-FB prints no 12AX7 pin numbers; unit 2 (pins 1-2-3) for V1A and unit 1
@@ -124,9 +135,14 @@ s.gnd(218, ot["sec_c"][1], 0)
 
 # ---- power supply: T1 (125P1A), 5Y3GT full-wave ------------------------
 s.note(
-    "Power supply — 125P1A PT, 5Y3GT full-wave; 125A2A SE OT. "
-    "6.3 V heaters, pilot lamp, input/speaker jack contacts and 5 V filament "
-    "winding omitted — see the netlist, parts list and sources."
+    "Single-ended 6V6GT; blend tone control + speaker-to-V1B-cathode feedback. "
+    "Not drawn: 6.3 V heaters and pilot lamp, the 5 V rectifier filament "
+    "winding, the speaker and its jack. The parts list names them."
+)
+s.note(
+    "The source drawing prints no pin numbers. The 6V6GT and 5Y3GT numbers are "
+    "those tubes' standard connections; which 12AX7 half serves which stage "
+    "follows the 5F2-A layout."
 )
 s.glabel("MAINS A", 20, 168.92, 180)
 s.wire(20, 168.92, 24, 168.92)
@@ -193,8 +209,5 @@ s.wire(218, 166, 218, 174)
 s.sym("C", "C10", "8u 450V", 224, 177.81)
 s.gnd(224, 181.62)
 
-s.write(OUT, [
-    "Single-ended 6V6GT; blend tone control + speaker-to-V1B-cathode feedback. "
-    "6.3 V heaters and 5 V rectifier filament omitted — see the netlist and sources list.",
-])
+s.write(OUT)
 print(f"wrote {OUT}")

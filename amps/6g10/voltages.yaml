@@ -2,10 +2,13 @@
 # D-FB notice: "ALL VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER.
 # VALUES SHOWN + OR - 20%". Rails use 10% (derived through modeled screen and
 # preamp currents); tube pins use the printed 20% convention.
-# The printed +350 V 6V6GT plate sits ~10 V below the +360 V B+1 rail due to
-# 125A2A output-transformer primary DCR, which the DC netlist omits.
-source: "Fender Harvard 6G10 (D-FB) schematic, printed voltages (±20% electronic voltmeter): rails +360 (B+1) / +320 (6V6GT screen) / +280 (preamp); 6V6GT plate +350 (primary DCR omitted in model), cathode +20; 12AX7 V1A plate +190, cathode +1.4; V1B plate +190, cathode +1.4"
+# +360 V is printed at B+1 too. The netlist drives that node, so it is an input
+# and not a test, and it has no row below.
+# The printed +350 V 6V6GT plate sits 10 V below B+1. The 125A2A's winding
+# resistance is not printed; the netlist estimates it from this drop.
+source: "Fender Harvard 6G10 (D-FB) schematic, printed voltages (±20% electronic voltmeter): rails +360 (B+1, printed, and the level the model is given) / +320 (6V6GT screen) / +280 (preamp); 6V6GT plate +350, cathode +20; 12AX7 V1A plate +190, cathode +1.4; V1B plate +190, cathode +1.4"
 nodes:
+  PL:   { chart: 350, tol_pct: 20, note: "6V6GT plate, printed +350 V, 10 V under B+1. The output transformer's winding resistance is not printed; the model's 265 Ω is estimated from this drop, so agreement here is by construction" }
   BP2:  { chart: 320, tol_pct: 10, note: "6V6GT screen node, after the 10 kΩ 1 W dropper" }
   BP3:  { chart: 280, tol_pct: 10, note: "preamp node, after the 22 kΩ dropper" }
   P1A:  { chart: 190, tol_pct: 20, note: "V1A 12AX7 plate, printed pin value" }
