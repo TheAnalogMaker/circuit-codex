@@ -21,6 +21,7 @@
 # between R43 and the lead rising from V4B's plate. It is recorded here as an
 # unplaced figure rather than forced onto a node; see notes.md.
 source: "Silvertone factory drawing, title block 'SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040', voltages lettered on the nodes and measured (note 3) with a 20,000 Ω/volt meter. Printed: 6L6GC plates 475 V and the rail above them 480 V; 6L6GC screens 340 V; fixed bias −36 V; V1 plates 100 V and shared cathode 1.1 V; V2 plates 93 V and cathodes 1.1 V; V3A plate 100 V and cathode 4 V; V3B plate 225 V and cathode-side tap 125 V; V4A plate 160 V and cathode 1.5 V, V4B cathode 0.8 V; V5 plates 215 V and shared cathode 8.2 V; V6 plate 120 V and cathode 1.5 V; the tremolo network 205 V and −1.5 V; and an unplaced 55 V beside R43."
+output_plate_chart: 475   # printed at the output plates; see docs/schema.md
 nodes:
   # --- gated: derived by the netlist, compared against the printed figure -------
   K1:
