@@ -370,3 +370,12 @@ Every part value, connection, tube pin and printed voltage matched. Fixed:
 
 Open: which input jack goes to which half of each 12AY7 is a probable reading, because each
 pair of wires shares an eyelet. Fender prints no voltage at the output plates.
+
+### 6G9-A (Fender drawing H-FA, schematic and layout)
+
+Every part value, connection, tube pin and printed voltage matched. The fixes were to text:
+the schematic and layout pages were named the wrong way round, and one layout voltage was
+called doubtful although it is clear.
+
+Open: the tremolo tube's second plate prints 364 V on the schematic and 365 V on the layout.
+This page follows the schematic.
