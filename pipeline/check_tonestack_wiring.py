@@ -576,17 +576,27 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: treble bleed cap {r['trebleBleedCap']} does not run from "
                        f"{tp}'s cold end lug to ground")
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
-        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
-        bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
+        # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to one
+        # end lug (6G6-B) or wiper + one end lug with the third lug left bare
+        # (6G9-B / 6G6-A / 6G16 layout idiom, waived in sch_open_pins.yaml).
+        bp = {p: nets.pin(r["bassPot"], p) for p in ("1", "2", "3")}
+        bwiper = bp[POT_WIPER]
+        bends = {bp[p] for p in POT_ENDS}
         if bwiper == out:
             raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output")
+        if n4 in bends:
+            n5 = next(x for x in bends if x != n4)
+            if bwiper not in (n4, n5):
+                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
+                           "sheet draws a rheostat, so the wiper ties to one end of its track")
+        elif bwiper == n4:
+            live_ends = [n for n in bends if len(nets.nets().get(n, ())) > 1]
+            if len(live_ends) != 1:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is on the bass-cap node "
+                           "but does not have exactly one live end lug and one free lug")
+            n5 = live_ends[0]
+        else:
+            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
 
         mc = [nets.pin(r["midCap"], "1"), nets.pin(r["midCap"], "2")]
         if {n2, n5} != set(mc):

@@ -942,6 +942,32 @@ stages:
   ot_primary_note: 45268 — Push-pull-parallel output transformer
   sim_ip_ma: 13.0411
   sim_ig2_ma: 0.0
+- amp: '6g9b'
+  name_style: Blonde Tremolux-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP
+  plate_v: 365.0
+  screen_node: SG5
+  screen_v: 363.327
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -36.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -36.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A6A — TR3 — push-pull output
+  sim_ip_ma: 38.2515
+  sim_ig2_ma: 2.0164
 - amp: 'aa1164'
   name_style: Blackface Princeton Reverb-style
   tube: '6V6GT'

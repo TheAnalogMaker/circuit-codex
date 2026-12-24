@@ -72,26 +72,44 @@ models:
         url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-tremolux"
       - desc: "Fender 'Tremolux' Model 5G9 drawing (B-EI), schematic and layout — every component value and printed voltage in this corpus's 5G9 entry was read from this published sheet; the drawing is not reproduced"
         url: "https://schematicheaven.net/fenderamps/tremolux_5g9_schem.pdf"
-  - designation: "6G9 / 6G9-A / 6G9-B"
-    name: "Tremolux 6G9 series (blonde piggyback)"
+  - designation: "6G9 / 6G9-A"
+    name: "Tremolux 6G9 / 6G9-A (blonde piggyback)"
     years: { start: 1961, end: 1963 }
     wattage: 30
-    output: "push-pull 2x6BQ5 (6G9), then 2x6L6GC"
+    output: "push-pull 2x6BQ5 (6G9), then 2x6L6GC (6G9-A)"
     tubes: [7025, 6L6GC, 6L6GC, GZ34]
     key_change: >-
       The Tremolux leaves the combo cabinet for a blonde-Tolex piggyback head and
-      roughly doubles its output. The 6G9 runs a pair of 6BQ5; the 6G9-A and 6G9-B
-      move to 6L6GC. Fixed non-adjustable bias and a GZ34 rectifier throughout, a
-      7025 front end, and a two-channel Normal / Bright panel with treble and bass
-      on each — the tweed line's single tone control does not survive the move. The
+      roughly doubles its output. The 6G9 runs a pair of 6BQ5; the 6G9-A moves to
+      6L6GC. Fixed non-adjustable bias and a GZ34 rectifier throughout, a 7025
+      front end, and a two-channel Normal / Bright panel with treble and bass on
+      each — the tweed line's single tone control does not survive the move. The
       speaker cabinet goes from one 10-inch to a sealed pair.
     circuit_ref: null
     era_note: >-
-      One row covers all three 6G9 revisions, so its years span the whole
-      blonde-piggyback run and its wattage is the low end of the field guide's
-      30-35 W range.
+      One row covers both unread early blonde revisions (6G9 and 6G9-A), so its
+      years span the blonde-piggyback run and its wattage is the low end of the
+      field guide's 30–35 W range. Neither drawing is read here.
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Fender Blonde Tremolux' — 1961-1963, 30-35 W, piggyback; schematics 6G9, 6G9-A and 6G9-B; 7025 preamp, 6G9 with two 6BQ5 and the 6G9-A/B with two 6L6GC; fixed non-adjustable bias, GZ34 rectifier; Normal and Bright channels each with volume, treble and bass"
+        url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
+  - designation: "6G9-B"
+    name: "Tremolux 6G9-B (blonde piggyback)"
+    years: { start: 1961, end: 1963 }
+    wattage: 35
+    output: "push-pull 2x6L6GC"
+    tubes: [7025, 7025, 12AX7, 12AX7, 6L6GC, 6L6GC, GZ34]
+    key_change: >-
+      The final blonde-Tolex Tremolux revision: two 7025 channels (Normal and
+      Bright) with identical tapped-ladder tone stacks feeding a shared recovery
+      cathode, a 12AX7 long-tailed-pair phase inverter, a bias-varying 12AX7
+      tremolo, fixed non-adjustable bias (−36 V), a GZ34 rectifier and a pair of
+      6L6GC output tubes.
+    circuit_ref: "6g9b"
+    sources:
+      - desc: "Fender, \"Tremolux\" Model 6G9-B schematic and layout (drawing code C-FB). Supplies every component value, printed voltage and transformer part number recorded on the 6G9-B page. Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/tremolux_6g9b_schem.pdf"
+      - desc: "Mojotone/Ampwares Fender field guide, \"Fender Blonde Tremolux\". Supplies the 1961–1963 production span and the 30–35 W rating."
         url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
   - designation: "AA763"
     name: "Tremolux AA763 (blackface piggyback)"

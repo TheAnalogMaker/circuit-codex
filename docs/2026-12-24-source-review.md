@@ -317,3 +317,14 @@ Every part value, connection and tube pin matched. Fixed:
 
 Open: the layout prints 210 V at one plate where the schematic prints 200 V. The mains
 capacitor is .047 on the schematic and .05 on the layout.
+
+### 6G9-B (Fender drawing C-FB, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- One voltage in the phase inverter was entered as 17.5 V and tied to the wrong point. It is
+  17.3 V, as far as the scan lets us read it.
+
+Open: the feedback resistor is 100K on the schematic and 56K on the layout. We use 100K and
+state both. The printed 19 V and 17.3 V in the phase inverter do not fit Fender's own plate
+voltages.

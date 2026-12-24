@@ -1,0 +1,121 @@
+* 6G9-B (Blonde Tremolux-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 6G9-B
+* (C-FB) drawing's component values (see meta.yaml); no drawing reproduced.
+*
+* DC conventions. TWO nodes are driven, both at values the sheet prints:
+* BP = +365 V, the reservoir fed by the GZ34 (two parallel 16 uF / 450 V cans)
+* and connected to the output transformer's centre tap; and NBIAS = -36 V, the
+* fixed-bias supply rail. Every other rail is DERIVED through the drawing's
+* choke and resistor chain:
+*   BP -> RCHOKE -> BA  (node A, printed +364 V; 6L6GC screens and tremolo)
+*   BA -> RD1 10k-1W -> BB  (printed +310 V; phase-inverter plate supply)
+*   BB -> RD2 10k-1W -> BC  (printed +275 V; Normal and Bright preamp supply)
+*
+* APPROXIMATIONS, stated rather than assumed.
+*   RCHOKE — Fender TR2-125C3A; the drawing prints no winding resistance. The
+*   sheet steps +365 V -> +364 V across it (1 V drop). It is modelled at 75 Ohm
+*   DCR, an estimate matching that ~1 V step at the modelled screen + dropper
+*   current. It is an estimate, not a read value.
+*   OT primary DCR is omitted outright: both 6L6GC plates and the centre tap
+*   share node BP. OT secondary DCR is likewise omitted, so the negative-
+*   feedback resistor's far end (speaker hot) returns to ground at DC.
+*   RNFB — the two factory pages disagree: the schematic prints 100k and the
+*   layout prints 56k. This netlist uses the schematic page's 100k; changing
+*   it to 56k lowers the NFB node by about 0.3 V at DC (8.8 V to 8.5 V), because
+*   it sits in parallel with the 4.7k foot resistor.
+*   The bias supply (100k-5% off one HT leg, diode, 33k-5% bleeder, 25 uF /
+*   50 V filter with + to ground) is AC/ripple hardware replaced by the ideal
+*   -36 V source. The 250k-L Intensity pot sits between that rail and the
+*   tremolo output coupler with its wiper feeding the two 220k-5% output grid
+*   leaks; the grids draw no DC current, so both leaks return straight to NBIAS.
+*   INPUTS are modelled with nothing plugged in: jack 1's contact grounds its
+*   tip and jack 2's contact ties its tip to jack 1's, so each first grid
+*   returns to ground through its two 68k resistors, and the 1M leak at jack 1
+*   (RG1, RG2) is shorted out. With no DC grid current this moves nothing.
+*   The per-channel tone stacks and volume controls sit between V1A/V2A plates
+*   and V1B/V2B grids (control islands, DC-isolated at V1B/V2B grids by the
+*   500 pF / 0.1 uF / 0.05 uF / 0.005 uF caps); V1B and V2B grids return to
+*   ground through their 1M-A Volume pots (modelled as 1M to ground, sch_map
+*   element_pins).
+*
+* EXCLUDED — the whole tremolo bottle, V3 (12AX7). V3A is a running phase-shift
+* oscillator whose printed pins (+190 V plate, +1.7 V cathode) are meter
+* averages while oscillating, not static DC bias points; V3B is a cathode
+* follower direct-coupled to V3A's swinging plate (+364 V plate, +200 V
+* cathode). Both take their plate current from node A (BA); leaving them out
+* omits roughly 0.4 mA (V3A) + 0.4 mA (V3B) = ~0.8 mA from BA, shifting BA by
+* about 0.06 V across the choke estimate and changing nothing downstream of RD1.
+* The 7025 preamp tubes use models/12ax7.inc (7025 is the low-noise 12AX7
+* equivalent).
+.include models/12ax7.inc
+.include models/6l6gc.inc
+
+VBP BP 0 DC 365
+VNBIAS NBIAS 0 DC -36
+
+* rail chain: reservoir -> choke (DCR estimate) -> node A -> 10k-1W -> +310 V -> 10k-1W -> +275 V
+RCHOKE BP BA 75
+RD1 BA BB 10k
+RD2 BB BC 10k
+
+* --- Normal channel (V1, 7025): V1A input + V1B recovery ---
+* V1A: 100k plate load off BC, 1.5k || 25 uF cathode, unplugged input jacks -> 68k || 68k
+RL1A BC P1A 100k
+XV1A P1A G1A K1A 12AX7
+R1n G1A 0 68k
+R2n G1A 0 68k
+RK1A K1A 0 1500
+CK1A K1A 0 25u
+
+* V1B: 100k || 0.001 uF plate load off BC, cathode shared with V2B (KB)
+RL1B BC P1B 100k
+CL1B BC P1B 0.001u
+XV1B P1B G1B KB 12AX7
+* DC return for V1B grid is the 1M-A Normal Volume pot to ground (no grid leak)
+RVR3 G1B 0 1meg
+
+* --- Bright channel (V2, 7025): V2A input + V2B recovery ---
+* V2A: 100k plate load off BC, 1.5k || 25 uF cathode, unplugged input jacks -> 68k || 68k
+RL2A BC P2A 100k
+XV2A P2A G2A K2A 12AX7
+R3n G2A 0 68k
+R4n G2A 0 68k
+RK2A K2A 0 1500
+CK2A K2A 0 25u
+
+* V2B: 100k plate load off BC, cathode shared with V1B (KB)
+RL2B BC P2B 100k
+XV2B P2B G2B KB 12AX7
+* DC return for V2B grid is the 1M-A Bright Volume pot to ground (no grid leak)
+RVR6 G2B 0 1meg
+
+* Shared V1B/V2B cathode (node B on schematic): 820 Ohm || 25 uF
+RKB KB 0 820
+CKB KB 0 25u
+
+* --- V4 phase inverter (12AX7 long-tailed pair) ---
+* 82k-5% (hot) and 100k-5% (cold) plate loads off BB (+310 V).
+* Cathodes joined at KPI -> 820 Ohm -> JPI -> 6.8k -> NFB -> 4.7k -> ground.
+* RNFB (100k schematic, 56k layout) returns from speaker hot (0 at DC) to NFB.
+RLA BB PPIA 82k
+XV4A PPIA GPIA KPI 12AX7
+RGA GPIA JPI 1meg
+RLB BB PPIB 100k
+XV4B PPIB GPIB KPI 12AX7
+RGB GPIB JPI 1meg
+C3 PPIA PPIB 100p
+RTAIL KPI JPI 820
+RT2 JPI NFB 6800
+RPF NFB 0 4700
+RNFB NFB 0 100k
+C2 GPIB NFB 0.1u
+
+* --- Output pair 6L6GC (fixed bias, no grid stoppers) ---
+RS5 BA SG5 470
+RS6 BA SG6 470
+RG5 NBIAS G5 220k
+RG6 NBIAS G6 220k
+XV5 BP SG5 G5 0 6L6GC
+XV6 BP SG6 G6 0 6L6GC
+C4 PPIA G5 0.1u
+C5 PPIB G6 0.1u
