@@ -1,0 +1,31 @@
+# Printed voltage chart read from the published Fender "TREMOLUX-AMP AA763"
+# (drawing code I-FC) schematic (page 1) and layout (page 2).
+# Notice: "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%."
+#
+# One rail is DRIVEN at its printed value (BP1 = +410 V, post-choke node [A]
+# and 6L6GC plates; OT primary DCR omitted). Both lower rails are DERIVED
+# through the drawing's printed 10 kOhm droppers: BC (+340 V, phase-inverter
+# supply) and BD (+300 V, node [B] feeding all four 100 kOhm 7025 plate loads).
+#
+# Small page-1 vs page-2 chart differences:
+#   - Vibrato V2B plate (pin 6): p.1 prints +200 V; p.2 prints +210 V.
+#   - Vibrato V2A/V2B cathodes (pins 3 & 8): p.1 prints +1.6 V; p.2 prints +1.5 V.
+#     Both Normal cathodes print +1.5 V on both pages, and box [C] ties V1B and
+#     V2B together on one 820 Ohm / 25 uF network (node KA).
+#   - BC (+340 V) is printed on p.1 only; p.2 omits that label.
+source: "Fender AA763 Tremolux-Amp drawing (I-FC), printed voltages: +415 (post-standby / OT centre tap), +410 (node [A] and 6L6GC plates), +405 (6L6GC screens), +340 (phase-inverter rail, p.1 only), +300 (preamp rail [B]), +200 (Normal plates and Vibrato V2A; V2B prints +200 on p.1 and +210 on p.2), +1.5 (Normal cathodes; Vibrato cathodes print +1.6 on p.1 and +1.5 on p.2), +180 (both 12AT7 PI plates), +90 (PI cathodes), −45 (6L6GC fixed bias), −55 (raw bias cap); tremolo 12AX7 (excluded) prints +270/+1.9 and +350/+5.0"
+nodes:
+  S51:  { chart: 405, tol_pct: 8,  note: "6L6GC (V5) screen after its 470 Ω · 1 W resistor, off the +410 V rail [A]" }
+  G51:  { chart: -45, tol_pct: 8,  note: "6L6GC (V5) grid, fixed bias via 220 kΩ · 5% from the −45 V wiper" }
+  BC:   { chart: 340, tol_pct: 8,  note: "Phase-inverter rail, derived from +410 V [A] through 10 kΩ dropper (p.1 only)" }
+  BD:   { chart: 300, tol_pct: 8,  note: "Preamp rail [B], derived from BC through the second 10 kΩ dropper" }
+  PN1:  { chart: 200, tol_pct: 20, note: "Normal input V1A plate, 100 kΩ from [B] (pin 1)" }
+  KN1:  { chart: 1.5, tol_pct: 20, note: "Normal input V1A cathode over 1.5 kΩ (pin 3)" }
+  PN2:  { chart: 200, tol_pct: 20, note: "Normal 2nd-stage V1B plate, 100 kΩ from [B] (pin 6)" }
+  PV1:  { chart: 200, tol_pct: 20, note: "Vibrato input V2A plate, 100 kΩ from [B] (pin 1)" }
+  KV1:  { chart: 1.6, tol_pct: 20, note: "Vibrato input V2A cathode over 1.5 kΩ (pin 3; p.1 prints +1.6 V, p.2 prints +1.5 V)" }
+  PV2:  { chart: 200, tol_pct: 20, note: "Vibrato 2nd-stage V2B plate, 100 kΩ from [B] (pin 6; p.1 prints +200 V, p.2 prints +210 V)" }
+  KA:   { chart: 1.5, tol_pct: 20, note: "Shared box [C] cathode (V1B + V2B pins 8) over one 820 Ω; p.1 prints +1.5 V at Normal and +1.6 V at Vibrato, p.2 prints +1.5 V at both" }
+  PPIA: { chart: 180, tol_pct: 20, note: "PI hot plate (V4A, pin 1), 100 kΩ · 5%" }
+  PPIB: { chart: 180, tol_pct: 20, note: "PI cold plate (V4B, pin 6), 100 kΩ · 5%" }
+  KPI:  { chart: 90,  tol_pct: 20, note: "PI joined cathodes (pins 3 and 8), above the 470 Ω" }

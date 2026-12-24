@@ -1,0 +1,24 @@
+# amps/aa763-trem/sch_map.yaml — schematic <-> netlist reconciliation.
+# See docs/schematic-nets.md.
+
+anchors:
+  T3.1: BP1                # OT primary, V5 plate end — primary DCR omitted
+  T3.2: BP1                # OT primary centre tap (+415 V reservoir / +410 V [A] merged)
+  T3.3: BP1                # OT primary, V6 plate end
+  T3.4: "0"                # OT secondary hot — secondary DCR folded into ground
+  # netlist.cir models no element for filter choke T2 (125C3A); reservoir B+1
+  # (+415 V) and post-choke B+2 / [A] (+410 V) are merged on BP1.
+  T2.1: BP1
+  T2.2: BP1
+
+series_bridge:
+  # 68 k jack-1 input stoppers carry no DC grid current; the 1 M leaks hang on
+  # jack 1's tip (jack side of R1n/R1v), so GN1/GV1 run through them.
+  R1n: "68 k Normal jack-1 grid stopper — netlist node GN1 runs through it to the 1 M leak at jack 1"
+  R1v: "68 k Vibrato jack-1 grid stopper — netlist node GV1 runs through it to the 1 M leak at jack 1"
+
+element_pins:
+  # The second stages' DC grid returns are their 1 M-A volume pots (wiper to
+  # grounded bottom lug); no discrete grid-leak resistor is drawn on I-FC.
+  RGN2: [VRVN.2, VRVN.3]
+  RGV2: [VRVV.2, VRVV.3]

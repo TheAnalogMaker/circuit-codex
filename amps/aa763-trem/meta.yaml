@@ -1,0 +1,31 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "aa763-trem"
+name_style: "Blackface Tremolux Trem-style"
+family: blackface
+era:
+  start: 1963
+  end: 1966
+wattage: 35
+tubes: [12AX7, 12AX7, 12AX7, 12AT7, 6L6GC, 6L6GC, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: tb
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional   # designators carry a role code (RD1 dropper, RLN1 plate load, CKN1 cathode bypass)
+  notation: us
+sources:
+  - desc: "Fender, \"TREMOLUX-AMP AA763\" schematic and layout (drawing code I-FC). Supplies every component value, the printed voltage chart, the board and socket pin assignments, and the transformer table (power transformer 125P26A domestic and 125P31A export, choke 125C3A, output transformer 125A6A). The notice prints \"VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%\", \"ALL RESISTORS 1/2 WATT, 10% TOLERANCE IF NOT SPECIFIED\" and \"ALL CAPACITORS AT LEAST 400 VOLT RATING IF NOT SPECIFIED\". Both channel tubes are labelled 7025 (an equivalent of the 12AX7). Boxed node [C] joins the Normal and Vibrato second stages onto one 820 Ω / 25 µF cathode network. Three small differences appear between the two pages: the ground-switch capacitor reads \".047-600V\" on the schematic and \".05-600\" on the layout; the Vibrato second-stage plate reads +200 V on the schematic and +210 V on the layout (pin 6); and both Vibrato cathodes read +1.6 V on the schematic and +1.5 V on the layout. Not reproduced here; archived at Elektrotanya."
+    url: "https://elektrotanya.com/fender_tremolux_aa763_schem.pdf/detail.html"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Fender Blackface Tremolux\". Supplies the 1963–1966 production window, the 35 W factory rating, the piggyback head format, and confirmation of the AA763 designation. Not reproduced here."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-blackface-tremolux"
+verification:
+  status: draft
+added: 2026-12-24
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V3: "excluded — the tremolo bottle: a running phase-shift oscillator (printed +270 V plate / +1.9 V cathode) and the optocoupler neon-lamp driver it swings (printed +350 V plate / +5.0 V cathode); neither has a static operating point, and both return to box [A], the driven node BP1"
+contributors: [TheAnalogMaker]

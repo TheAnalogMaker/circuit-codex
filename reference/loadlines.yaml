@@ -622,6 +622,32 @@ stages:
   ot_primary_note: Fender 125A10B — Push-pull 6V6 output
   sim_ip_ma: 38.6912
   sim_ig2_ma: 2.217
+- amp: 'aa763-trem'
+  name_style: Blackface Tremolux Trem-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP1
+  plate_v: 410.0
+  screen_node: S51
+  screen_v: 409.495
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G51
+  grid_v: -45.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -45.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A6A — Push-pull 6L6GC output
+  sim_ip_ma: 29.5576
+  sim_ig2_ma: 1.074
 - amp: 'aa764'
   name_style: Blackface Champ-style
   tube: '6V6GT'
