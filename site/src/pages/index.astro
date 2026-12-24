@@ -17,7 +17,7 @@ const famAnchor = (f) => `line-${f.key.replace(/^[a-z]+:/, '').replace(/[^a-z0-9
 // and how many are documented — omitting any part the data doesn't carry.
 const famMeta = (f) => [
   f.styles.filter((s) => s !== f.title).join(' · ') || null,
-  f.eraStart != null ? `${f.eraStart}–${f.eraEnd}` : null,
+  f.eraStart != null ? eraText({ start: f.eraStart, end: f.eraEnd }) : null,
   `${f.amps.length} circuit${f.amps.length === 1 ? '' : 's'}`,
 ].filter(Boolean).join(' · ');
 
