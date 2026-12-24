@@ -1,0 +1,143 @@
+# Parts list — read from pages 1 (schematic) and 3 (layout) of Fender
+# "Vibroverb-Amp" Model 6G16 (D-FC). Pages 2, 4 and 5 of the compilation PDF
+# are secondary sheets and are not cited as factory evidence.
+# Resistors ½ W 10% and capacitors ≥400 V unless otherwise marked (sheet notice).
+notes: "The D-FC drawing letters no resistor or capacitor designators, so the designators here are functional. Four dual triodes are lettered 7025 (a low-noise equivalent of the 12AX7). The reverb driver (V4) is a paralleled 12AX7 — not a 12AT7. Both channels use a 350 kΩ-A Treble pot with a fixed 70 kΩ tap bled to ground through 0.005 µF. Readings that differ or are unclear: the phase-inverter tail foot (RNF1) is 470 Ω on layout page 3 and 4700 Ω on schematic page 1; page 3's bias box prints −52 V, while the first digit at page 1's output grid leaks is smudged and reads 62 or 52; and the 100 pF capacitor across the phase-inverter plates appears on page 3 only. The tremolo bottle (V5) is excluded from the DC model because a running oscillator has no static operating point."
+items:
+  # --- Normal channel (V1) ---
+  - { ref: JN1, part: "Jack socket", value: "1/4 in", role: "Normal input 1; switched, its contact grounds the tip when unplugged" }
+  - { ref: JN2, part: "Jack socket", value: "1/4 in", role: "Normal input 2; switched, its contact ties to jack 1's tip when unplugged" }
+  - { ref: R1n, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Normal input-1 grid stopper" }
+  - { ref: R2n, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Normal input-2 grid stopper" }
+  - { ref: RGN1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Normal input-1 grid leak to ground (at jack 1)" }
+  - { ref: RLN1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1A plate load off rail [D]" }
+  - { ref: RKN1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V1A cathode resistor (lettered 1500)" }
+  - { ref: CKN1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1A cathode bypass" }
+  - { ref: RSN, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Normal tone-stack slope resistor" }
+  - { ref: CTN, part: "Mica capacitor", value: "250 pF", role: "Normal treble cap (lettered .00025)" }
+  - { ref: VRTN, part: "Potentiometer (tapped)", value: "350 kΩ, 70 kΩ tap", role: "Normal Treble control (audio taper); bass cap lands on the 70 kΩ tap" }
+  - { ref: CTBN, part: "Film capacitor", value: "0.005 µF", role: "Normal Treble cold-lug bleed to ground" }
+  - { ref: CBN, part: "Film capacitor", value: "0.1 µF", role: "Normal slope foot to Treble tap and Bass wiper" }
+  - { ref: VRBN, part: "Potentiometer", value: "250 kΩ-A", role: "Normal Bass rheostat (wiper to the 0.1 µF and Treble tap, one end to the 6.8 kΩ foot, other end unused)" }
+  - { ref: CMN, part: "Film capacitor", value: "0.05 µF", role: "Normal slope foot to Bass foot" }
+  - { ref: RSLN, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W", role: "Normal tone-stack foot resistor (lettered 6800)" }
+  - { ref: VRVN, part: "Potentiometer", value: "1 MΩ-A", role: "Normal Volume (wiper drives V1B grid; track is its DC return)" }
+  - { ref: RLN2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V1B plate load off rail [D]" }
+  - { ref: RMN2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Normal-channel mixing resistor to the phase-inverter input coupler" }
+  # --- Bright channel (V2) ---
+  - { ref: JB1, part: "Jack socket", value: "1/4 in", role: "Bright input 1; switched, its contact grounds the tip when unplugged" }
+  - { ref: JB2, part: "Jack socket", value: "1/4 in", role: "Bright input 2; switched, its contact ties to jack 1's tip when unplugged" }
+  - { ref: R1b, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Bright input-1 grid stopper" }
+  - { ref: R2b, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Bright input-2 grid stopper" }
+  - { ref: RGB1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Bright input-1 grid leak to ground (at jack 1)" }
+  - { ref: RLB1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V2A plate load off rail [D]" }
+  - { ref: RKB1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V2A cathode resistor (lettered 1500)" }
+  - { ref: CKB1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V2A cathode bypass" }
+  - { ref: RSB, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Bright tone-stack slope resistor" }
+  - { ref: CTB, part: "Mica capacitor", value: "250 pF", role: "Bright treble cap (lettered .00025)" }
+  - { ref: VRTB, part: "Potentiometer (tapped)", value: "350 kΩ, 70 kΩ tap", role: "Bright Treble control (audio taper); bass cap lands on the 70 kΩ tap" }
+  - { ref: CTBB, part: "Film capacitor", value: "0.005 µF", role: "Bright Treble cold-lug bleed to ground" }
+  - { ref: CBB, part: "Film capacitor", value: "0.1 µF", role: "Bright slope foot to Treble tap and Bass wiper" }
+  - { ref: VRBB, part: "Potentiometer", value: "250 kΩ-A", role: "Bright Bass rheostat (wiper to the 0.1 µF and Treble tap, one end to the 6.8 kΩ foot, other end unused)" }
+  - { ref: CMB, part: "Film capacitor", value: "0.05 µF", role: "Bright slope foot to Bass foot" }
+  - { ref: RSLB, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W", role: "Bright tone-stack foot resistor (lettered 6800)" }
+  - { ref: VRVB, part: "Potentiometer", value: "1 MΩ-A", role: "Bright Volume (wiper drives V2B grid; track is its DC return)" }
+  - { ref: CBRB, part: "Mica capacitor", value: "47 pF", role: "Bright cap across Bright Volume (hot lug to wiper)" }
+  - { ref: RLB2, part: "Carbon comp resistor", value: "82 kΩ · ½ W", role: "V2B lower plate load, plate to decoupler junction [Z]" }
+  - { ref: RDB2, part: "Carbon comp resistor", value: "22 kΩ · ½ W", role: "V2B upper decoupler, junction [Z] to rail [D]" }
+  - { ref: CCBS, part: "Film capacitor", value: "0.02 µF", role: "Dry Bright send from junction [Z] into mix resistor RMB" }
+  - { ref: RMB, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Dry Bright mixing resistor into V3A grid" }
+  - { ref: CRS, part: "Mica capacitor", value: "500 pF", role: "Reverb send from V2B plate to paralleled driver V4 grids" }
+  # --- Shared cathode [A] ---
+  - { ref: RKA, part: "Carbon comp resistor", value: "820 Ω · ½ W", role: "Shared cathode [A] for both second stages (V1B and V2B)" }
+  - { ref: CKA, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared cathode [A] bypass" }
+  # --- Reverb driver, tank, recovery, and mix (V3, V4) ---
+  - { ref: RGRD, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Reverb-driver V4 grid leak to ground" }
+  - { ref: RKRD, part: "Power resistor", value: "1 kΩ · 1 W", role: "Reverb-driver V4 shared cathode resistor" }
+  - { ref: CKRD, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Reverb-driver V4 cathode bypass" }
+  - { ref: T4, part: "Reverb driver transformer", value: "Fender 125A20A", role: "V4 plates (from [B]) to reverb tank input" }
+  - { ref: JRI, part: "Jack socket", value: "RCA", role: "Reverb unit input jack" }
+  - { ref: "—", part: "Reverb unit", value: "spring reverb unit", role: "Reverb delay line between JRI and JRO (annotation only)" }
+  - { ref: JRO, part: "Jack socket", value: "RCA", role: "Reverb unit output jack" }
+  - { ref: JRP, part: "Jack socket", value: "RCA", role: "Reverb pedal jack (grounds V3B grid to mute reverb)" }
+  - { ref: RGR1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V3B reverb-recovery grid leak to ground (mounted at pedal jack)" }
+  - { ref: RLR1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3B plate load off rail [D]" }
+  - { ref: RKR1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V3B cathode resistor (lettered 1500)" }
+  - { ref: CKR1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V3B cathode bypass" }
+  - { ref: CCR1, part: "Film capacitor", value: "0.003 µF", role: "V3B plate coupler to Reverb pot" }
+  - { ref: VRREV, part: "Potentiometer", value: "100 kΩ-L", role: "Reverb level control" }
+  - { ref: RMR, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Reverb wiper mixing resistor into V3A grid" }
+  - { ref: RLM1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3A mix-stage plate load off rail [D]" }
+  - { ref: RKM1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V3A mix-stage cathode resistor (unbypassed)" }
+  - { ref: RMM1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "V3A plate mixing resistor to phase-inverter input coupler" }
+  # --- Tremolo (V5, excluded from DC netlist) ---
+  - { ref: JVIB, part: "Jack socket", value: "RCA", role: "Vibrato pedal jack (grounds ladder to stop oscillation)" }
+  - { ref: CTO1, part: "Film capacitor", value: "0.01 µF", role: "Phase-shift ladder capacitor, middle node to outer node (annotation)" }
+  - { ref: CTO2, part: "Film capacitor", value: "0.01 µF", role: "Phase-shift ladder capacitor, outer node to V5A grid (annotation)" }
+  - { ref: CTO3, part: "Film capacitor", value: "0.02 µF", role: "Phase-shift feedback capacitor, V5A plate to V5A cathode (annotation)" }
+  - { ref: CTO4, part: "Film capacitor", value: "0.02 µF", role: "Phase-shift ladder capacitor, V5A plate to middle node (annotation)" }
+  - { ref: RTOG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Ladder outer node to V5A cathode (annotation)" }
+  - { ref: RTOG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "V5A grid leak to ground (annotation)" }
+  - { ref: RTOP, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V5A oscillator plate load off [B] (annotation)" }
+  - { ref: RTOK, part: "Carbon comp resistor", value: "4.7 kΩ · ½ W", role: "V5A cathode resistor (lettered 4700; annotation)" }
+  - { ref: CTOK, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V5A cathode bypass (annotation)" }
+  - { ref: VRSPD, part: "Potentiometer", value: "3 MΩ-RA", role: "Speed control in series with RSPD to ground (annotation)" }
+  - { ref: RSPD, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Speed end resistor to ground (annotation)" }
+  - { ref: RTM1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V5B cathode-follower load to ground (annotation)" }
+  - { ref: RTM2, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "V5B modulator feed resistor (annotation)" }
+  - { ref: CTM1, part: "Film capacitor", value: "0.1 µF", role: "Modulator shunt capacitor to ground (annotation)" }
+  - { ref: CTM2, part: "Film capacitor", value: "0.1 µF", role: "Modulator coupling capacitor to Intensity pot (annotation)" }
+  - { ref: VRINT, part: "Potentiometer", value: "250 kΩ-L", role: "Intensity control injecting LFO onto the fixed-bias line (annotation)" }
+  # --- Phase inverter (V6) ---
+  - { ref: CPIA, part: "Mica capacitor", value: "500 pF", role: "PI hot-grid input coupler (lettered .0005)" }
+  - { ref: RLPA, part: "Carbon comp resistor", value: "82 kΩ · ½ W · 5%", role: "PI hot plate load off rail [C]" }
+  - { ref: RLPB, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "PI cold plate load off rail [C]" }
+  - { ref: CPP, part: "Mica capacitor", value: "100 pF", role: "Across the two PI plates (lettered .0001 on layout page 3 only; absent on schematic page 1)" }
+  - { ref: RGPA, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "PI hot grid leak to tail junction" }
+  - { ref: RGPB, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "PI cold grid leak to tail junction" }
+  - { ref: RTAIL, part: "Carbon comp resistor", value: "820 Ω · ½ W", role: "PI shared cathode resistor" }
+  - { ref: RT2, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W", role: "PI tail resistor to feedback node (lettered 6800)" }
+  - { ref: RNF1, part: "Carbon comp resistor", value: "470 Ω · ½ W", role: "Feedback foot resistor to ground (lettered 470 on layout page 3 and 4700 on schematic page 1; 470 fits the printed +19.0 V at the inverter cathodes)" }
+  - { ref: RNFB, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "Negative feedback from speaker hot lead to tail foot" }
+  - { ref: CPIB, part: "Film capacitor", value: "0.1 µF · 200 V", role: "PI cold-grid bypass to feedback node" }
+  - { ref: C1, part: "Coupling capacitor", value: "0.1 µF", role: "PI hot plate to V7 grid" }
+  - { ref: C2, part: "Coupling capacitor", value: "0.1 µF", role: "PI cold plate to V8 grid" }
+  # --- Output stage (V7, V8) ---
+  - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V7 fixed-bias grid leak" }
+  - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V8 fixed-bias grid leak" }
+  - { ref: RS1, part: "Power resistor", value: "470 Ω · 1 W", role: "V7 screen stopper off rail [B]" }
+  - { ref: RS2, part: "Power resistor", value: "470 Ω · 1 W", role: "V8 screen stopper off rail [B]" }
+  - { ref: T3, part: "Output transformer", value: "Fender 125A6A", role: "Push-pull 6L6GC output transformer (impedances not printed)" }
+  - { ref: JSPK, part: "Jack socket", value: "1/4 in", role: "Main speaker jack; switched, its contact shorts the output when unplugged" }
+  - { ref: JEXT, part: "Jack socket", value: "1/4 in", role: "External speaker jack" }
+  - { ref: "—", part: "Speakers", value: "two, in parallel", role: "Loudspeakers on the main speaker jack (annotation only; impedance not printed)" }
+  # --- Power supply and fixed bias (V9, T1, T2) ---
+  - { ref: T1, part: "Power transformer", value: "Fender 125P26A", role: "380-0-380 V HT, bias tap, floating 5 V GZ34 filament (pins 2 and 8 at B+), 6.3 V CT heaters; export 125P31A" }
+  - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Mains AC switch" }
+  - { ref: SW2, part: "Switch", value: "SPST", role: "Standby switch between GZ34 cathode and reservoir" }
+  - { ref: SW3, part: "Switch", value: "SPDT", role: "Ground switch: takes CDEATH to either mains lead, on the cord side of the AC switch and fuse" }
+  - { ref: "—", part: "Pilot lamp", value: "6.3 V (bulb type not printed)", role: "Pilot light (annotation only)" }
+  - { ref: CDEATH, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Period ground-switch capacitor, from the ground switch to chassis (not fitted in modern builds)" }
+  - { ref: CF1, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter can #1 (ahead of choke T2)" }
+  - { ref: CF2, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter can #2 (paralleled with CF1)" }
+  - { ref: T2, part: "Filter choke", value: "Fender 125C1A", role: "Choke between reservoir (+440 V) and screen rail [B] (+440 V at the screen supply; layout page 3 also prints +420 V where the choke output meets the board)" }
+  - { ref: CF3, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter can at rail [B]" }
+  - { ref: RD1, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "Rail dropper, [B] to [C]" }
+  - { ref: CF4, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter can at rail [C]" }
+  - { ref: RD2, part: "Power resistor", value: "10 kΩ · 1 W", role: "Rail dropper, [C] to [D]" }
+  - { ref: CF5, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter can at rail [D]" }
+  - { ref: RBIAS1, part: "Power resistor", value: "1 kΩ · 1 W · 5%", role: "Bias-supply series resistor from HT bias tap (lettered 1000-5% 1W on layout)" }
+  - { ref: DBIAS, part: "Diode", value: "type not printed", role: "Bias-supply half-wave rectifier (both pages show only the symbol)" }
+  - { ref: RBIAS2, part: "Carbon comp resistor", value: "33 kΩ · ½ W · 5%", role: "Bias bleeder to ground" }
+  - { ref: CB1, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias filter can (+ to ground, − to bias line)" }
+  # --- Tubes ---
+  - { ref: V1, part: "Preamp tube", value: "12AX7 (7025)", role: "Normal channel: V1A 1st stage, V1B 2nd stage (cathode on [A])" }
+  - { ref: V2, part: "Preamp tube", value: "12AX7 (7025)", role: "Bright channel: V2A 1st stage, V2B 2nd stage (cathode on [A])" }
+  - { ref: V3, part: "Preamp tube", value: "12AX7 (7025)", role: "V3B reverb recovery, V3A Bright/reverb mix stage" }
+  - { ref: V4, part: "Preamp tube", value: "12AX7", role: "Reverb driver (both halves paralleled)" }
+  - { ref: V5, part: "Preamp tube", value: "12AX7", role: "Tremolo oscillator (V5A) and cathode-follower modulator (V5B) — excluded from DC model" }
+  - { ref: V6, part: "Preamp tube", value: "12AX7 (7025)", role: "Long-tailed-pair phase inverter (V6A hot 82 kΩ, V6B cold 100 kΩ)" }
+  - { ref: V7, part: "Power tube", value: "6L6GC", role: "Push-pull output (hot side)" }
+  - { ref: V8, part: "Power tube", value: "6L6GC", role: "Push-pull output (cold side)" }
+  - { ref: V9, part: "Rectifier tube", value: "GZ34", role: "Full-wave rectifier (V9A/V9B; floating 5 V winding on pins 2 and 8)" }

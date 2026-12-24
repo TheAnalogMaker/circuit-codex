@@ -1,0 +1,99 @@
+* or120 (120-watt Graphic OR120-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
+* read off the Musonic Inc. distributor-service sheet titled "ORANGE 120 WATT
+* GRAPHIC Mk II" (10 January 1974; see meta.yaml). No drawing reproduced.
+*
+* Designators: the sheet letters NO reference designators on valves, resistors
+* or capacitors, so all designators are functional (this archive's own).
+*
+* DC conventions:
+*   - Terminal A (reservoir after bridge and 1 A fuse, OT primary centre tap) is
+*     DRIVEN at 480 V (boxed value on scan is soft/blobby: reads 480 or 490 V).
+*   - Terminal B (after filter choke, EL34 screens and dropper chain) is DRIVEN
+*     at 470 V (boxed 470, first digit filled in; no choke DCR is printed on the sheet).
+*   - Terminal D (bias-adjust wiper) is DRIVEN at -37 V (sheet notes "ADJUST
+*     BIAS To -37 VDC").
+*   - Preamp/PI rails BPI (+370 V) and BP12 (+330 V) are DERIVED through the two
+*     33 kOhm 1 W droppers.
+*   - OT primary DCR is omitted, so all four EL34 anodes sit at terminal A.
+*   - RVR3 represents the DC path to ground of V1B's grid through the 1 MOhm
+*     Volume potentiometer (VR3). A second DC path runs from the Volume pot's
+*     top through RTL, the Bass track and RBF to ground, so 1 MOhm is the upper
+*     limit. The modelled grid draws no current, so the bias is the same.
+*   - With nothing plugged in, the jack contacts ground both 68 kOhm stoppers,
+*     in parallel with RG1A. V1A's grid sits at ground either way.
+*   - RVR4 represents the DC path to ground of V2A's cathode through the 1 kOhm
+*     Boost potentiometer (VR4); its wiper connects only to a DC-open 0.47 uF
+*     capacitor, so its DC resistance from K2A to ground is always 1 kOhm.
+*   - RNFB (15 kOhm) returns to ground through the OT secondary (DCR omitted).
+*   - RL2A is modelled at 390 kOhm (printed value reads 390K or 340K, its middle
+*     digit is filled in; a handwritten "390K" with an arrow stands beside it).
+*   - DC-open caps are included where both ends sit on named DC nodes (CF1, CF2,
+*     CK1A, CK1B, CS2A, CC3, CC4) to fix push-pull phase and bypass placement.
+*     CC3's last digit is soft (reads .068 or .065); it is open at DC.
+*   - Heaters, the mains primary, the rectifier bridge and the bias-adjust
+*     divider ahead of terminal D are not simulated.
+*
+* Output-stage model caveat: at Va = 480 V, Vg2 = 464 V and Vg1 = -37 V, the
+* single-anchor clean-room EL34 model (fitted at Vg2 = 250 V) predicts ~100 mA
+* plate current per valve (~48 W plate dissipation against the 25 W limit).
+* This is the same high-screen extrapolation documented on the DR103.
+.include models/12ax7.inc
+.include models/el34.inc
+
+VA   A 0 DC 480
+VB   B 0 DC 470
+VD   D 0 DC -37
+
+* --- Power-supply dropper chain and rail filter cans ------------------------
+RD1  B    BPI  33k
+CF1  BPI  0    16u
+RD2  BPI  BP12 33k
+CF2  BP12 0    16u
+
+* --- V1A ECC83 input stage --------------------------------------------------
+RG1A G1A  0    220k
+RL1A BP12 P1A  220k
+XV1A P1A  G1A  K1A 12AX7
+RK1A K1A  0    2.2k
+CK1A K1A  0    47u
+
+* --- V1B ECC83 second stage (after passive Bass/Treble + Volume) ------------
+RVR3 G1B  0    1meg
+RL1B BP12 P1B  220k
+XV1B P1B  G1B  K1B 12AX7
+RK1B K1B  0    2.2k
+CK1B K1B  0    47u
+
+* --- V2A ECC83 driver (after FAC + Echo/Slave loop) -------------------------
+RG2A G2A  0    1meg
+RL2A BPI  P2A  390k
+CS2A BPI  P2A  1000p
+XV2A P2A  G2A  K2A 12AX7
+RK2A K2A  0    1.5k
+RVR4 K2A  0    1k
+RNFB K2A  0    15k
+
+* --- V2B ECC83 direct-coupled cathodyne phase inverter ----------------------
+RL2B BPI  P2B  100k
+XV2B P2B  P2A  K2B 12AX7
+RK2B K2B  0    100k
+
+* --- 4x EL34 parallel push-pull output stage (fixed bias) -------------------
+CC3  P2B  NG1  0.068u
+RGL1 NG1  D    220k
+RS3  NG1  G3   2.2k
+RS4  NG1  G4   2.2k
+RSC3 B    S3    1k
+RSC4 B    S4    1k
+XV3  A    S3    G3 0 EL34
+XV4  A    S4    G4 0 EL34
+
+CC4  K2B  NG2   0.068u
+RGL2 NG2  D     220k
+RS5  NG2  G5    2.2k
+RS6  NG2  G6    2.2k
+RSC5 B    S5    1k
+RSC6 B    S6    1k
+XV5  A    S5    G5 0 EL34
+XV6  A    S6    G6 0 EL34
