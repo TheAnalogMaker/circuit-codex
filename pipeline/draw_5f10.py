@@ -111,10 +111,11 @@ s.junction(114, 120)
 # RK2 label lifted so its reference clears the 56k NFB wire at y=120
 s.sym("R", "RK2", "1.5k", 114, 123.81, ly=-5.0)
 s.gnd(114, 127.62)
-nl, nr = s.series_h("R", "RNFB", "56k", 124, 120)
+nl, nr = s.series_h("R", "RNFB", "56k", 122, 120)
 s.wire(114, 120, nl, 120)
-s.wire(nr, 120, 131, 120)
-s.glabel("SPKR", 131, 120, 0)
+s.wire(nr, 120, 128, 120)
+s.wire(128, 120, 128, 123.5)
+s.glabel("SPKR", 128, 123.5, 270)
 
 # ---- V2B 12AX7 cathodyne phase inverter --------------------------------
 # driver plate -> .02u -> PI grid; 1M leak to the 1.5k/56k cathode junction
@@ -164,10 +165,13 @@ s.wire(kr, 120, 158.75, 120)
 s.wire(158.75, 120, 158.75, 132)
 
 # ---- 6V6GT pair, fixed bias --------------------------------------------
+# Shift V3/V4 and T1 right by +7 mm to leave a clear wire lead between
+# Rs1/Rs2 and the g1 pin so V3's grid voltage label belongs plainly to it.
+PX = 182.26
 for y, vref, gl, st in [(92, "V3", "RG1", "Rs1"), (132, "V4", "RG2", "Rs2")]:
     l, r = s.series_h("R", st, "1.5k", 163.83, y)
     s.wire(158.75, y, l, y)
-    p = s.pentode(vref, "6V6GT", 175.26, y)
+    p = s.pentode(vref, "6V6GT", PX, y)
     s.wire(r, y, p["g1"][0], y)
     s.junction(158.75, y)
     s.sym("R", gl, "220k", 158.75, y + 3.81)
@@ -175,24 +179,25 @@ for y, vref, gl, st in [(92, "V3", "RG1", "Rs1"), (132, "V4", "RG2", "Rs2")]:
     s.glabel("-27V", 158.75, y + 10.16, 270)
     s.wire(p["g2"][0], p["g2"][1], p["g2"][0] + 2.54, p["g2"][1])
     s.glabel("B+2", p["g2"][0] + 2.54, p["g2"][1], 0)
-    s.gnd(175.26, p["k"][1])           # cathode to ground (fixed bias)
+    s.gnd(PX, p["k"][1])               # cathode to ground (fixed bias)
 
 # ---- output transformer -------------------------------------------------
-s.sym("OT_PP", "T1", "PP OT", 203.2, 112)
-s.wire(175.26, 83.745, 175.26, 81.28)
-s.wire(175.26, 81.28, 194.31, 81.28)
-s.wire(194.31, 81.28, 194.31, 106.92)   # upper plate -> PRI_A
-s.wire(175.26, 123.745, 175.26, 121.3)
-s.wire(175.26, 121.3, 190, 121.3)
-s.wire(190, 121.3, 190, 117.08)
-s.wire(190, 117.08, 194.31, 117.08)     # lower plate -> PRI_B
-s.wire(194.31, 112, 191.77, 112)
-s.wire(191.77, 112, 191.77, 109)
-s.glabel("B+1", 191.77, 109, 90)        # center tap
-s.wire(212.09, 109.46, 214.63, 109.46)
-s.glabel("SPKR", 214.63, 109.46, 0)     # NFB taps this node
-s.wire(212.09, 114.54, 214.63, 114.54)
-s.glabel("GND", 214.63, 114.54, 0)
+TX = 7.0
+s.sym("OT_PP", "T1", "PP OT", 203.2 + TX, 112)
+s.wire(PX, 83.745, PX, 81.28)
+s.wire(PX, 81.28, 194.31 + TX, 81.28)
+s.wire(194.31 + TX, 81.28, 194.31 + TX, 106.92)   # upper plate -> PRI_A
+s.wire(PX, 123.745, PX, 121.3)
+s.wire(PX, 121.3, 190 + TX, 121.3)
+s.wire(190 + TX, 121.3, 190 + TX, 117.08)
+s.wire(190 + TX, 117.08, 194.31 + TX, 117.08)     # lower plate -> PRI_B
+s.wire(194.31 + TX, 112, 191.77 + TX, 112)
+s.wire(191.77 + TX, 112, 191.77 + TX, 109)
+s.glabel("B+1", 191.77 + TX, 109, 90)             # center tap
+s.wire(212.09 + TX, 109.46, 214.63 + TX, 109.46)
+s.glabel("SPKR", 214.63 + TX, 109.46, 0)          # NFB taps this node
+s.wire(212.09 + TX, 114.54, 214.63 + TX, 114.54)
+s.glabel("GND", 214.63 + TX, 114.54, 0)
 
 # ---- power supply -------------------------------------------------------
 s.text("Power supply — HT winding, 5Y3GT full-wave (heaters, AC switch/fuse omitted)", 22, 158, 1.5)
@@ -236,14 +241,14 @@ l, r = s.series_h("R", "RB1", "6.8k", 145.5, 168)
 s.wire(138, 168, l, 168)
 s.wire(r, 168, 151.92, 168)
 s.sym("DIODE_SS", "D1", "SEL", 157, 168, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
-s.wire(162.08, 168, 171.12, 168)
-s.junction(166.04, 168)
-s.sym("R", "RB2", "56k", 166.04, 171.81)
-s.gnd(166.04, 175.62)
-s.junction(168.58, 168)
-s.sym("C", "C11", "25u", 168.58, 171.81, lx=2.2)
-s.gnd(168.58, 175.62)
-s.glabel("-27V", 171.12, 168, 0)
+s.wire(162.08, 168, 180.0, 168)
+s.junction(165.0, 168)
+s.sym("R", "RB2", "56k", 165.0, 171.81)
+s.gnd(165.0, 175.62)
+s.junction(175.0, 168)
+s.sym("C", "C11", "25u", 175.0, 171.81, lx=2.2)
+s.gnd(175.0, 175.62)
+s.glabel("-27V", 180.0, 168, 0)
 
 # ---- power transformer (HT winding + bias tap) -------------------------
 # Drawn so the bias feed starts where F-EF starts it: a fourth terminal on the
