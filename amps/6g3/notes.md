@@ -6,8 +6,8 @@ everything else: cathode bias gives way to a **−26 V fixed-bias supply**, the
 5Y3GT to a **GZ34**, the cathodyne inverter to a **long-tailed pair**, and the
 single interactive volume pair to two properly separated channels — Normal and
 Bright — each with its own volume and tone. It also gains a tremolo, and not the
-usual kind: this one modulates the output tubes' bias directly. Every structural
-choice here reappears two years later in the blackface Deluxe Reverb.
+usual kind: this one modulates the output tubes' bias directly. Most of the other structural choices here reappear two years later in the blackface
+Deluxe Reverb.
 
 The drawing labels the first bottle **7025**, the low-noise selected version of
 the 12AX7; the other two small bottles are 12AX7s.

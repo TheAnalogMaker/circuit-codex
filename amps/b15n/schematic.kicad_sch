@@ -270,7 +270,7 @@
         (pin passive line (at 6.35 2.54 180) (length 2.54) (name "P1" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
         (pin passive line (at 6.35 -2.54 180) (length 2.54) (name "P2" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))))))
 
-  (text "Channel 1 — 6SL7 pins 4/5/6 then 1/2/3. No cathode bypass anywhere in either channel: 5.6 kOhm and 2.2 kOhm both left undegenerated." (at 30.7 13.82 0)
+  (text "Channel 1 — 6SL7 pins 4/5/6 then 1/2/3. No cathode bypass anywhere in either channel: 5.6 kOhm and 2.2 kOhm both left unbypassed." (at 30.7 13.82 0)
     (effects (font (size 1.6 1.6)) (justify left)) (uuid "cc52abb6-03ce-5e9c-9604-4e26aa30c027"))
   (symbol (lib_id "cx:JACK") (at 26.7 53.36 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (uuid "4dccb433-3695-5b79-b31a-6d8182249a29")
@@ -1440,7 +1440,7 @@
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "dc32c4cf-2051-5fbe-8689-93e706d4b065"))
   (text "The 6.3 V heater chain (green pair, VR7 100 Ohm hum balance, sockets V1..V5 on pins 7/8 and 7/2), the mains side beyond the transformer primary (POWER SW6, POLAR. SW7, the 3 A and 6 A fuses, the switched AC outlet, C18 and CM2) and the panel pilot lamp are omitted here — see the parts list and the board layout. The drawing puts that pilot straight across the mains primary, not on the heater chain." (at 12.7 315.378 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "14ed1fbc-3e32-5ecb-92b3-ad809cdb5e24"))
-  (text "Two printed voltages on the driver cannot be true and are carried as disputed rather than fitted: 3 V across R25 220 Ohm is 13.6 mA, six times a 6SL7 unit's Class-A point and 3.2 W in a 1 W plate, and 2.2 V across R24 1 kOhm needs a 489 V rail behind the drawn 120 kOhm in an amplifier whose highest node is 450 V. See the circuit story." (at 12.7 319.778 0)
+  (text "Three printed voltages on the driver cannot be true and are carried as disputed rather than fitted: 3 V across R25 220 Ohm is 13.6 mA, six times a 6SL7 unit's Class-A point and 3.2 W in a 1 W plate, and 2.2 V across R24 1 kOhm needs a 489 V rail behind the drawn 120 kOhm in an amplifier whose highest node is 450 V. Unit 2's 235 V plate is the other half of that same pair. See the circuit story." (at 12.7 319.778 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "8cf2a558-08d5-5642-bb16-1a561e9be4e9"))
   (text "The OT-214 secondary is tapped — GRN., YEL. and BLK. on the drawing — and the EXT. SPKR. jack J6 normals the internal 8 Ohm speaker. Only the green and black ends are drawn here, with R41 250 Ohm 10 W across them; the yellow tap, J6 and the speaker are the annotation layer." (at 12.7 324.178 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "1cd1e74d-2a17-576f-b19c-98e29c158f18"))
