@@ -1,0 +1,29 @@
+# Printed voltage chart read from the published Fender "Vibrolux" Model 6G11
+# drawing (I-FA, marked "P/B"), both pages. Notice on both pages:
+# "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%."
+#
+# BP (+365 V, reservoir / OT centre tap), BS (+364 V, post-choke screen node A)
+# and NBIAS (-45 V fixed bias line) are driven. BC (+310 V) and BD (+275 V) are
+# solved through the printed 10 kΩ · 1 W droppers RD1 and RD2.
+source: "Fender 'Vibrolux' Model 6G11 drawing (I-FA, marked 'P/B'), two pages: schematic and layout (https://schematicheaven.net/fenderamps/vibrolux_6g11_schem.pdf), printed voltages. On both pages: +365 V (reservoir / OT centre tap, and both 6L6GC plates), +364 V (post-choke screen node A and pin 6 tie lugs on both 6L6GC sockets), +310 V (PI rail), +275 V (preamp rail), +180 V (all four 7025 plates), +1.3 V (both input cathodes), +1.5 V (shared recovery cathode B), +225 V / +215 V (PI plates), +19 V (joined PI cathodes), +17.3 V (PI tail junction), −45 V (bias supply output and bias feed to the two 220 kΩ · 5% grid leaks; neither page prints a figure at pin 5), and around tremolo V3 (excluded): +190 V (V3A plate / V3B grid), +1.7 V (V3A cathode), +200 V (V3B cathode). The pages differ at V3B's plate: +364 V on the schematic, +365 V on the layout (last figure filled in, probably a 5). On the layout page only: +363 V at pin 4 (screen) of both 6L6GC sockets."
+output_plate_chart: 365   # printed at both 6L6GC plates on both pages; see docs/schema.md
+nodes:
+  BP:   { chart: 365, tol_pct: 8,  note: "reservoir and OT primary centre tap (+365 V on both pages) — driven directly; both 6L6GC plates also print +365 V on both pages (primary DCR omitted)" }
+  BS:   { chart: 364, tol_pct: 8,  note: "post-choke screen node (boxed A) and pin 6 tie lugs on both 6L6GC sockets (+364 V on both pages) — driven directly (choke DCR not printed)" }
+  BC:   { chart: 310, tol_pct: 8,  note: "phase-inverter rail, 10 kΩ · 1 W below the +364 V screen node — internal target" }
+  BD:   { chart: 275, tol_pct: 8,  note: "preamp rail, 10 kΩ · 1 W below the phase-inverter rail — internal target" }
+  PN1:  { chart: 180, tol_pct: 20, note: "Normal input plate (V1A, pins 1/2/3), 100 kΩ from +275 V" }
+  KN1:  { chart: 1.3, tol_pct: 20, note: "Normal input cathode (V1A) over 1.5 kΩ" }
+  PN2:  { chart: 180, tol_pct: 20, note: "Normal recovery plate (V1B, pins 6/7/8), 100 kΩ from +275 V" }
+  PB1:  { chart: 180, tol_pct: 20, note: "Bright input plate (V2A, pins 1/2/3), 100 kΩ from +275 V" }
+  KB1:  { chart: 1.3, tol_pct: 20, note: "Bright input cathode (V2A) over 1.5 kΩ" }
+  PB2:  { chart: 180, tol_pct: 20, note: "Bright recovery plate (V2B, pins 6/7/8), 100 kΩ from +275 V" }
+  KR:   { chart: 1.5, tol_pct: 20, note: "shared V1B/V2B recovery cathode (boxed B) over 820 Ω" }
+  PPIA: { chart: 225, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% (hot) side (V4A, pins 1/2/3)" }
+  PPIB: { chart: 215, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% (cold) side (V4B, pins 6/7/8)" }
+  KPI:  { chart: 19,  tol_pct: 20, note: "joined phase-inverter cathodes above the 820 Ω" }
+  JPI:  { chart: 17.3, tol_pct: 20, note: "phase-inverter tail junction (820 Ω / 6.8 kΩ), grid-leak return" }
+  S51:  { chart: 363, tol_pct: 20, note: "V5 6L6GC screen (pin 4), after 470 Ω · 1 W from the +364 V node; layout page prints +363 V at pin 4 and +364 V at pin 6 (schematic prints +364 V at node A only)" }
+  S61:  { chart: 363, tol_pct: 20, note: "V6 6L6GC screen (pin 4), after 470 Ω · 1 W from the +364 V node; layout page prints +363 V at pin 4 and +364 V at pin 6 (schematic prints +364 V at node A only)" }
+  NBIAS: { chart: -45, tol_pct: 8, note: "bias line feeding the two 220 kΩ · 5% grid leaks, printed −45 V on both pages; the netlist drives this node, so it is not a test. Neither page prints a figure at the 6L6GC grid pins (pin 5)" }
+  NFB:  { chart: null, note: "foot of the inverter tail (1.5 kΩ to ground paralleled by 56 kΩ feedback resistor); no voltage printed here" }

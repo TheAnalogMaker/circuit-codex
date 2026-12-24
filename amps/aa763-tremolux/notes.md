@@ -1,4 +1,4 @@
-# AA763 — Blackface Tremolux AA763-style
+# AA763 — Blackface Tremolux-style
 
 The AA763 Tremolux is Fender's 1963–1966 blackface piggyback head: 35 W from a
 pair of 6L6GC power tubes, two blackface channels with bright switches, an

@@ -379,3 +379,13 @@ called doubtful although it is clear.
 
 Open: the tremolo tube's second plate prints 364 V on the schematic and 365 V on the layout.
 This page follows the schematic.
+
+### 6G11 (Fender drawing I-FA, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The page said both drawings print 364 V at the tremolo tube's second plate. The layout
+  prints 365 V. This page follows the schematic.
+
+Open: the .003 capacitor on the Normal channel is poorly formed on both pages, and neither
+page draws the ground side of the pedal jack.
