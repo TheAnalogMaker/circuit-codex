@@ -1,0 +1,84 @@
+* 5E5 (Tweed Pro-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5E5
+* schematic and layout (see meta.yaml); no drawing reproduced.
+*
+* DC conventions: BP1 driven at the printed +395 V (rectifier output and
+* 6L6GB plates, ahead of the 2.5 k dropper); downstream rails DERIVED.
+* No filter choke on the 5E5 — two RC droppers only (2.5 k and 10 k).
+* OT primary DCR omitted. DC-open caps are MODELLED where both leads land on
+* a named DC node (couplers, cathode bypasses, filter cans); caps inside the
+* wiper-fed volume / single-knob tone blend network stay out.
+* Heaters and pilot lamp are not modelled.
+*
+* Note on input stages: V1 (Instrument) and V2 (Mic) are each a FULL 12AY7
+* bottle with both triode halves paralleled at the plate and cathode, sharing
+* a single 470 R / 25 uF cathode bias network. Their two grids are wired
+* separately to jacks 1 and 2 via dual 1 M resistors (no 68 k stoppers):
+* RG1/RG3 return jack 1's tip (V1A/V2A grid) to ground; RG2/RG4 link jack 2's
+* tip (V1B/V2B grid) to jack 1's tip. With zero grid current, all four grids
+* sit at 0 V DC.
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 395
+
+* Power-supply rails: no choke; 2500 R -> screens, 10 k -> driver/PI/preamp
+RD1 BP1 BP2 2.5k
+RD2 BP2 BP3 10k
+C11 BP1 0 16u
+C12 BP1 0 16u
+C13 BP2 0 16u
+C14 BP3 0 16u
+
+* V1 12AY7 — Instrument channel (both halves paralleled at P and K)
+RL1 BP3 P1 100k
+XV1A P1 G1A K12 12AY7
+XV1B P1 G1B K12 12AY7
+RG1 G1A 0 1meg
+RG2 G1B G1A 1meg
+
+* V2 12AY7 — Microphone channel (both halves paralleled at P and K)
+RL2 BP3 P2 100k
+XV2A P2 G2A K12 12AY7
+XV2B P2 G2B K12 12AY7
+RG3 G2A 0 1meg
+RG4 G2B G2A 1meg
+
+* Shared V1 + V2 cathode bias (470 R bypassed by 25 uF)
+RK1 K12 0 470
+C8  K12 0 25u
+
+* V3A 12AX7 driver. Both 1 M volume pots are wiper-fed with one end grounded
+* and the other end tied to G3A (the tone pot wiper also sits on G3A, cap-
+* isolated at both ends). RG3A stands in for the two 1 M volume tracks in
+* parallel; with no grid current, G3A sits at 0 V DC regardless of knob setting.
+RL3 BP3 P3A 100k
+XV3A P3A G3A K3A 12AX7
+RG3A G3A 0 500k
+RK2 K3A 0 1.5k
+C9  K3A 0 25u
+
+* V3B 12AX7 split-load cathodyne phase inverter
+C5 P3A GPI 0.02u
+RL4 BP3 PPI 56k
+XV3B PPI GPI KPI 12AX7
+RKA KPI JPI 1.5k
+RKB JPI 0 56k
+RGPI GPI JPI 1meg
+
+* 6L6GB pair — cathode-biased (shared 250 R / 10 W bypassed by 25 uF),
+* screens straight on BP2, no negative feedback, no Presence control.
+* (6L6GB modeled using models/5881.inc, matching 5e5a/5e6a/5f4 convention.)
+C6 PPI NG6A 0.1u
+R1s NG6A G6A 1.5k
+RG6A NG6A 0 220k
+XV4 BP1 BP2 G6A K66 5881
+
+C7 KPI NG6B 0.1u
+R2s NG6B G6B 1.5k
+RG6B NG6B 0 220k
+XV5 BP1 BP2 G6B K66 5881
+
+RK66 K66 0 250
+C10 K66 0 25u

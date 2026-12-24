@@ -1,0 +1,19 @@
+# Printed voltages from the published Fender 5E5 schematic and layout sheet
+# set (both pages print the exact same twelve figures). Both pages carry
+# Fender's notice: "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES
+# SHOWN + OR - 20%". Supply rails get the repo's tighter 10% house tolerance;
+# tube pins keep Fender's printed ±20%.
+source: "Fender Model 5E5 schematic and layout (no drawing code printed). Both pages print the same figures: rails +395 / +370 / +300 V; V1 (12AY7, Instrument) parallel plates +100 V; V2 (12AY7, Mic) parallel plates +100 V; shared V1/V2 cathode +1.8 V; V3A (12AX7 driver) plate +200 V and cathode +1.5 V; V3B (12AX7 cathodyne) plate +250 V, cathode +50 V and 1.5 kΩ / 56 kΩ junction +48.5 V; shared 6L6GB cathode +26 V."
+nodes:
+  BP1: { chart: 395, tol_pct: 10, note: "rectifier output and 6L6GB plates, ahead of the 2.5 kΩ dropper — the simulation drives this node at the printed figure, so it matches by construction" }
+  BP2: { chart: 370, tol_pct: 10, note: "6L6GB screens, after the 2.5 kΩ dropper (25 V drop = 10 mA total)" }
+  BP3: { chart: 300, tol_pct: 10, note: "driver, phase inverter and both 12AY7 preamp stages, after the 10 kΩ dropper (70 V drop = 7.0 mA)" }
+  P1:  { chart: 100, tol_pct: 20, note: "V1 (Instrument 12AY7) paralleled plates — 200 V drop across 100 kΩ = 2.0 mA" }
+  P2:  { chart: 100, tol_pct: 20, note: "V2 (Mic 12AY7) paralleled plates — 200 V drop across 100 kΩ = 2.0 mA" }
+  K12: { chart: 1.8, tol_pct: 20, note: "shared V1 + V2 cathode (470 Ω bypassed by 25 µF) — ~4.0 mA × 470 Ω = 1.88 V" }
+  P3A: { chart: 200, tol_pct: 20, note: "V3A (12AX7 driver) plate — 100 V drop across 100 kΩ = 1.0 mA" }
+  K3A: { chart: 1.5, tol_pct: 20, note: "V3A (12AX7 driver) cathode (1.5 kΩ bypassed by 25 µF) — 1.0 mA × 1.5 kΩ = 1.5 V" }
+  PPI: { chart: 250, tol_pct: 20, note: "V3B (12AX7 cathodyne) plate, 56 kΩ load from +300 V" }
+  KPI: { chart: 50, tol_pct: 20, note: "V3B (12AX7 cathodyne) cathode, 1.5 kΩ above the 56 kΩ leg" }
+  JPI: { chart: 48.5, tol_pct: 20, note: "1.5 kΩ / 56 kΩ junction — the cathodyne grid's DC reference through the 1 MΩ leak" }
+  K66: { chart: 26, tol_pct: 20, note: "shared 6L6GB cathode (250 Ω · 10 W bypassed by 25 µF) — 26 V / 250 Ω = 104 mA total" }

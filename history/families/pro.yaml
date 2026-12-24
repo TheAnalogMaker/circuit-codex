@@ -104,20 +104,22 @@ models:
     years: { start: 1955, end: 1956 }
     wattage: 25
     output: "push-pull 2x6L6GB"
-    tubes: [12AY7, 12AY7, 12AX7, 6L6GB, 6L6GB, 5U4G]
+    tubes: [12AY7, 12AY7, 12AX7, 6L6GB, 6L6GB, 5U4GA]
     key_change: >-
-      The narrow-panel cabinet revision, one year ahead of the 5E5-A this
-      site documents in full. Circuit-wise it is close to a
-      scaled-up 5E3 Deluxe: the phase inverter moves from the 5D5's paraphase
-      arrangement to the split-load (cathodyne) topology the 5E5-A keeps, but
-      the power section stays cathode-biased and the negative-feedback loop
-      the 5D5 had added is removed outright — the two changes the 5E5-A would
-      each partially reverse (fixed bias returns, and NFB comes back paired
-      with a new Presence control). Wattage is an estimate: cathode bias on
-      the same tube set as the fixed-biased 5E5-A typically yields somewhat
-      less clean headroom, not an independently published figure.
-    circuit_ref: null
+      The narrow-panel cabinet revision, one year ahead of the 5E5-A.
+      It pairs two full 12AY7 input bottles (each with paralleled plates
+      and cathodes and split grids fed through dual 1 MΩ input resistors)
+      with a single-knob Tone blend inside the interactive volume pair, a
+      12AX7 driver and split-load (cathodyne) phase inverter, and a
+      cathode-biased 6L6GB pair with no negative feedback and no Presence
+      control. Power uses a 5U4GA rectifier with RC droppers only (no
+      filter choke). Wattage is an estimate: cathode bias on the same tube
+      set as the fixed-biased 5E5-A typically yields somewhat less clean
+      headroom, not an independently published figure.
+    circuit_ref: "5e5"
     sources:
+      - desc: "Fender, \"Pro-Amp\" Model 5E5 schematic and layout (no drawing code printed). Supplies every component value, the printed voltage chart, the 5U4GA rectifier and the tube complement."
+        url: "https://schematicheaven.net/fenderamps/pro_5e5_schem.pdf"
       - desc: "Mojotone Fender Field Guide, 'Fender Narrow Panel Tweed Pro' — 5E5 (1955): 12AY7 mic-channel and instrument-channel preamp, half-12AX7 phase inverter (split-load), 2x6L6GB, 5U4GA rectifier, cathode-biased power section, negative feedback loop removed on this revision"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-pro"
       - desc: "JazzGuitar.be forum (search-indexed excerpt), 'Fender Tweed Pro' — '5E5 moved from the paraphase PI to the cathodyne PI and is still cathode biased in the power section...a big 5E3. Model 5E5 had the negative feedback loop removed'"

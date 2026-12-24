@@ -176,6 +176,11 @@ UNCHECKED_NETWORKS = {
            "the V2A grid line the two volumes' end lugs feed (the volumes are fed on their "
            "wipers). Drawn plate-to-PI-grid until the 2026-10-03 V1 audit found both "
            "drawings had it wrong (F-EE, both pages). No lab model.",
+    "5e5": "Single-knob blend inside the interactive volume pair, the 5E3's network: "
+           "the 1 M tone pot runs from the instrument volume's wiper (the C1 coupler "
+           "node) through 500 pF mica to one end and through 0.005 uF to ground from "
+           "the other, with its wiper on the V3A driver grid line fed by the two "
+           "wiper-fed volume pots' end lugs. No lab model.",
     "5g9": "Single-knob blend as the 5D3 draws it (500 pF treble path, 0.005 uF cut), "
            "wiper on the mixing node. No lab model.",
     "6g3:normal": "Single-knob blend, one per channel — the 6G3 draws the 5D3 network "
