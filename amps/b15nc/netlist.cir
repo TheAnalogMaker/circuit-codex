@@ -4,15 +4,22 @@
 * (see meta.yaml). No drawing is reproduced.
 *
 * Component designators are sequential (R1..R40, C1..C24, VR1..VR7, J1..J5,
-* SW1..SW3, V1..V6, T1..T2): sheet 1164 letters only valves (V1..V6),
+* SW1..SW3, F1, PL1, V1..V6, T1..T2): sheet 1164 letters only valves (V1..V6),
 * transformers (PT-108, OT208) and the #1847 pilot lamp.
 *
 * DC conventions: ONE node is driven at the value printed on sheet 1164:
 *   BP1 = +440 V — the 5AR4 cathode / C20 40 uF reservoir, which is also the
-*         OT208 primary centre tap and (omitting OT primary DCR) both 6L6GC
-*         anodes. Sheet 1164 prints 440 V on this rail and 430 V at both
-*         6L6GC anodes; the 10 V difference is the OT208 half-primary DCR drop
-*         (about 160 Ohm at ~63 mA).
+*         OT208 primary centre tap.
+* The drawing prints 430 V at both 6L6GC anodes, 10 V under the tap, and no
+* winding resistance. ROT is an ESTIMATE (80 Ohm) sized to that 10 V drop at
+* the modelled current. Both half-primaries are lumped into one resistor that
+* carries both plate currents, so the plates share node PL and agree with the
+* printed 430 V by construction. That agreement is not an independent check.
+*
+* INPUT GRIDS AT REST (nothing plugged in): the channel 2 jack's switch contact
+* grounds its tip, so V2A's grid is node 0 and R14 2.2 M is shorted. In channel
+* 1, J2's contact ties its tip to the node it shares with the sleeve, which
+* reaches ground through R3 1 M; J1 has no contact, so R1 carries nothing.
 *
 * SUPPLY CHAIN, as drawn:
 *   BP1 (+440 V) -> R38 1 kOhm 10 W -> BP2 (screen supply rail, C21 40 uF)
@@ -25,9 +32,9 @@
 * output couplers C17/C18, output cathode bypass C19).
 *
 * NOT MODELLED: heaters (6.3 V winding, #1847 pilot, VR7 100 Ohm hum balance
-* elevated to KOUT), mains switching/fuse/anti-hum cap (SW2, SW3, C24), 5AR4
+* elevated to KOUT), mains switching/fuse/anti-hum cap (SW2, SW3, F1, C24), 5AR4
 * rectifier (V6) and PT-108 (T1), speaker/EXT. SPKR. jack/4-pin plug interlock,
-* EXT. AMP. jack (J4), input jacks (J1-J3) and stoppers/shunts (R1-R3), and the
+* EXT. AMP. jack (J4), input jacks (J1-J3), R1, R14, and the
 * passive tone/volume networks (lumped grid returns RG1B, RG2B, RG3A stand in
 * for the DC paths through those pots and resistors; with no grid-current model
 * their exact resistances do not move the operating point).
@@ -35,6 +42,9 @@
 .include models/6l6gc.inc
 
 VBP1 BP1 0 DC 440
+
+* Output transformer primary: estimated winding resistance (see header)
+ROT BP1 PL 80
 
 * --- supply chain -------------------------------------------------------------
 C20 BP1 0 40u
@@ -50,6 +60,8 @@ C23 BP3 0 20u
 R5 BP3 P1A 470k
 XV1A P1A G1A K1A 6SL7GT
 R4 G1A 0 5.6meg
+R2 G1A NJ2 120k
+R3 NJ2 0 1meg
 R6 K1A 0 2.2k
 
 R11 BP3 P1B 470k
@@ -59,8 +71,7 @@ R12 K1B 0 5.6k
 
 * --- V2, channel 2 (6SL7: pins 1/2/3 first stage, pins 4/5/6 second stage) ---
 R15 BP3 P2A 470k
-XV2A P2A G2A K2A 6SL7GT
-R14 G2A 0 2.2meg
+XV2A P2A 0 K2A 6SL7GT
 R16 K2A 0 2.2k
 
 R21 BP3 P2B 470k
@@ -96,11 +107,11 @@ C15 NPP G3B 0.022u
 * fed together through R36 1.5 kOhm from BP2.
 R32 G4N 0 270k
 R31 G4N G4 1k
-XV4 BP1 G2OUT G4 KOUT 6L6GC
+XV4 PL G2OUT G4 KOUT 6L6GC
 
 R34 G5N 0 270k
 R33 G5N G5 1k
-XV5 BP1 G2OUT G5 KOUT 6L6GC
+XV5 PL G2OUT G5 KOUT 6L6GC
 
 R35 KOUT 0 250
 C19 KOUT 0 50u

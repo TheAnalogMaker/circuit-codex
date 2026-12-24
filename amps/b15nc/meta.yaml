@@ -24,9 +24,9 @@ conventions:
   designators: sequential    # sheet 1164 letters only valves (V1..V6), iron
                              # (PT-108, OT208) and the #1847 pilot lamp, so all
                              # passive refs are sequential (R1..R40, C1..C24,
-                             # VR1..VR7, J1..J5, SW1..SW3)
+                             # VR1..VR7, J1..J5, SW1..SW3, F1, PL1)
 sources:
-  - desc: "Ampeg, \"MODEL B-12NC — B-15NC\" factory schematic (sheet 1164). Carries the Ampeg Co., Inc., Industrial Park, Linden, N.J. block and the note \"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED\". Supplies every component value, the annotated DC pin and rail voltages, the transformer part numbers (power transformer PT-108, output transformer OT-208) and the shared cathode-biased 6L6GC output stage. The sheet covers both the 12-inch B-12NC and the 15-inch B-15NC with one circuit diagram and prints no component designators (only V1–V6, PT-108, OT208 and #1847), no resistor wattages other than those noted on the parts list, no capacitor voltage ratings except the electrolytics, no pot tapers and no meter-sensitivity note. Not reproduced here."
+  - desc: "Ampeg, \"MODEL B-12NC — B-15NC\" factory schematic, marked only \"1164\" (probably November 1964). Carries the Ampeg Co., Inc., Industrial Park, Linden, N.J. block and the note \"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED\". Supplies every component value, the annotated DC pin and rail voltages, the transformer part numbers (power transformer PT-108, output transformer OT-208) and the shared cathode-biased 6L6GC output stage. The sheet covers both the 12-inch B-12NC and the 15-inch B-15NC with one circuit diagram and prints no component designators (only V1–V6, PT-108, OT208 and #1847), no resistor wattages other than those noted on the parts list, no capacitor voltage ratings except the electrolytics, no pot tapers and no meter-sensitivity note. Not reproduced here."
     url: "https://ampeg.com/data/6/0a0005091412661ff6c6cb01e/application/pdf/"
   - desc: "Wikipedia, \"Ampeg Portaflex\". Supplies the 1964 model chronology and 25 W rating: the line returned to a tube rectifier and moved to a printed circuit board in 1964."
     url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
@@ -37,14 +37,10 @@ sources:
   - desc: "General Electric, 5AR4 data sheet. Confirms the 5AR4 shares the EIA 5DA octal basing and 5.0 V, 1.9 A ratings of the GZ34, so this page maps the sheet's 5AR4 to the site's GZ34 reference entry."
     url: "https://frank.pocnet.net/sheets/093/5/5AR4.pdf"
 verification:
-  status: draft   # Every annotated voltage on sheet 1164 simulates inside ±20 %
-                  # (worst preamp plate +12.3 %, screen node −2.2 %, driver
-                  # nodes −4.7 % to +4.6 %, output cathode −7.4 %), with no
-                  # disputed nodes. Kept draft until human maintainer review:
-                  # sheet 1164 omits most wattages, film-capacitor voltage
-                  # ratings, pot tapers and meter sensitivity; the middle digit
-                  # of channel 2's tone-network shunt resistor (R19) is smudged
-                  # on the scan; and no factory board-layout drawing is
-                  # included here.
+  status: draft   # Every annotated voltage simulates inside ±20 % (see notes.md).
+                  # Open: the sheet omits most wattages, film-capacitor ratings,
+                  # pot tapers and meter sensitivity; R4, the fuse and the middle
+                  # digit of R19 are blurred on the scan; no factory board-layout
+                  # drawing is included here.
 added: 2026-12-24
 contributors: [TheAnalogMaker]
