@@ -5,10 +5,10 @@ Values per the CBS-era reprint of the Fender "Super-Amp" Model 5C4 schematic
 and layout sheets (see amps/5c4/meta.yaml). Redrawn from circuit facts; never
 a trace of a factory drawing.
 
-Both pages letter the three preamp sockets "6SC7" with parenthetical glass
-miniature replacements "(12AY7)", "(12AY7)", "(12AX7)" and the note:
-"NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s, (SEE
-PARENTHESES)". This sheet models the parenthetical miniature revision.
+Which version: both pages draw three octal 6SC7 preamp tubes and give 12AY7,
+12AY7 and 12AX7 in parentheses for the latest models. This sheet draws the
+miniature version. The layout page numbers only the octal sockets; the pin
+numbers on this sheet are the miniatures' own, from their data sheets.
 
 Rails: B+1 = +390 V (assumed — the 5C4 drawing prints no voltage chart; +390 V
 is borrowed from the 5E4-A Super chart), B+2 = screens after 10k, B+3 = preamp
@@ -23,40 +23,37 @@ s = Sch()
 
 # ============================== NOTES ======================================
 s.note(
-    "Parenthetical revision modelled: both pages print 6SC7 sockets with "
-    "\"NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s, "
-    "(SEE PARENTHESES)\" — V1 (12AY7), V2 (12AY7), V3 (12AX7). Original octal "
-    "complement: 3× 6SC7, 2× 6L6G, 5U4G."
+    "Version drawn: the latest one, with miniature preamp tubes (V1, V2 12AY7; "
+    "V3 12AX7). Both Fender pages draw 6SC7 octals and give these types in "
+    "parentheses. The pins numbered here on V1–V3 are the miniatures', from "
+    "their data sheets; Fender's layout numbers only the octal sockets."
 )
 s.note(
-    "CBS-era reprint (footed Columbia Records Distribution Corp., Santa Ana; "
-    "no drawing code). Neither page prints a voltage chart — only Fender's "
-    "±20 % voltmeter notice. B+1 (+390 V) is assumed from the 5E4-A Super."
+    "Neither page prints any voltage. B+1 (+390 V) is assumed, borrowed from "
+    "the 5E4-A Super, a different circuit. The figures in blue are simulated."
 )
 s.note(
-    "Page 1 notes: early models have only one speaker jack; later models add "
-    "a 1 MΩ feedback resistor from voice coil to 2nd 6L6G grid (not drawn on "
-    "either page). Pilot lamp shown on layout page 1 only (6.3 V winding)."
+    "Volume controls: each coupler feeds the wiper; the clockwise ends are "
+    "joined at V3A's grid and the other ends are grounded, as both pages show."
 )
 s.note(
-    "Tone control follows schematic page 2 (wiper to mixer, 500 pF from VR1 "
-    "CW to VR3 CW, 0.005 µF to ground). Layout page 1 draws VR3 wiper and CW "
-    "swapped. Heaters (6.3 V, one side grounded) are not drawn."
+    "Speaker jacks follow the layout page (J5 shorts to ground when empty). The "
+    "schematic page shows one jack and two speakers in parallel; early models "
+    "had one jack. J6's ground side is not drawn by Fender."
 )
 s.note(
-    "Speaker jacks J5 (main, shorting to ground when unplugged) and J6 (external) "
-    "feed two 10 in speakers in parallel (impedances not printed). "
-    "PT 6516's 6.3 V winding (one side grounded) feeds all filaments and the "
-    "pilot lamp drawn on page 1."
+    "Not drawn here: the speakers, heaters, pilot lamp, the rectifier's 5 V "
+    "winding, and the 1 MΩ feedback resistor of later models (voice coil to "
+    "the second 6L6G's grid), which Fender mentions but does not draw."
 )
 s.note(
-    "No part designators appear on either page; all labels here are functional. "
-    "6L6G simulation borrows the 5881 model. V1/V2 are grid-leak biased with "
-    "grounded cathodes and 5 MΩ leaks (see notes for zero-grid-current caveat)."
+    "All part designators are ours. The simulation uses the 5881 model for the "
+    "6L6G. V1 and V2 have grounded cathodes and 5 MΩ grid leaks; the "
+    "model carries no grid current, so their plate figures read low."
 )
 
-# ================= CHANNEL 1 — paralleled 12AY7 (ex-6SC7) ==================
-s.caption("Channel 1 — V1 (6SC7 / 12AY7), paralleled, grid-leak biased", 16, 22, 1.5)
+# ================= CHANNEL 1 — paralleled 12AY7 ==================
+s.caption("Channel 1 — V1 12AY7 (early: 6SC7), paralleled, grid-leak biased", 16, 22, 1.5)
 for jref, y, cin, rg, vref in [
     ("J1", 44, "CIN1", "RG1A", "V1A"),
     ("J2", 68, "CIN2", "RG1B", "V1B"),
@@ -98,19 +95,22 @@ s.junction(88, v1b["k"][1])
 s.wire(88, v1b["k"][1], 88, v1b["k"][1] + 4)
 s.gnd(88, v1b["k"][1] + 4)
 
-# coupler CC1 -> VR1 CW lug (and CT1 feed)
+# coupler CC1 -> VR1 WIPER (and CT1 feed). rot=180 puts the wiper on the left,
+# pin 3 (clockwise end, to the mixer) on top and pin 1 (grounded) at the bottom.
 cl, cr = s.series_h("C", "CC1", ".1u 600V", 104, TEE1)
 s.wire(66, TEE1, cl, TEE1)
 s.junction(66, TEE1)
-s.wire(cr, TEE1, 122, TEE1)
-s.junction(122, TEE1)
-s.wire(122, TEE1, 122, 48.19)
-s.sym("POT", "VR1", "1M vol", 122, 52, rot=0, lx=-13.8, ly=-0.8)
-s.gnd(122, 55.81)
-s.wire(127.08, 52, 136, 52)
+s.wire(cr, TEE1, 114, TEE1)
+s.junction(114, TEE1)
+s.wire(114, TEE1, 114, 52)
+s.wire(114, 52, 118.92, 52)
+s.sym("POT", "VR1", "1M vol", 124, 52, rot=180, lx=3.0, ly=1.0, label_rot=0)
+s.gnd(124, 55.81)
+s.wire(124, 48.19, 124, 44)
+s.wire(124, 44, 136, 44)
 
-# ================= CHANNEL 2 — paralleled 12AY7 (ex-6SC7) ==================
-s.caption("Channel 2 — V2 (6SC7 / 12AY7), paralleled, grid-leak biased", 16, 82, 1.5)
+# ================= CHANNEL 2 — paralleled 12AY7 ==================
+s.caption("Channel 2 — V2 12AY7 (early: 6SC7), paralleled, grid-leak biased", 16, 82, 1.5)
 for jref, y, cin, rg, vref in [
     ("J3", 104, "CIN3", "RG2A", "V2A"),
     ("J4", 128, "CIN4", "RG2B", "V2B"),
@@ -152,19 +152,22 @@ s.junction(88, v2b["k"][1])
 s.wire(88, v2b["k"][1], 88, v2b["k"][1] + 4)
 s.gnd(88, v2b["k"][1] + 4)
 
-# coupler CC2 -> VR2 CW lug
+# coupler CC2 -> VR2 wiper, the same way round as VR1
 cl, cr = s.series_h("C", "CC2", ".1u 600V", 104, TEE2)
 s.wire(66, TEE2, cl, TEE2)
 s.junction(66, TEE2)
-s.wire(cr, TEE2, 122, TEE2)
-s.wire(122, TEE2, 122, 108.19)
-s.sym("POT", "VR2", "1M vol", 122, 112, rot=0, lx=-13.8, ly=-0.8)
-s.gnd(122, 115.81)
-s.wire(127.08, 112, 136, 112)
+s.wire(cr, TEE2, 114, TEE2)
+s.wire(114, TEE2, 114, 112)
+s.wire(114, 112, 118.92, 112)
+s.sym("POT", "VR2", "1M vol", 124, 112, rot=180, lx=3.0, ly=1.0, label_rot=0)
+s.gnd(124, 115.81)
+s.wire(124, 108.19, 124, 104)
+s.wire(124, 104, 136, 104)
 
 # ================= MIXER + SINGLE-KNOB TONE CONTROL ========================
-# Vertical mixer bus joining VR1 wiper, VR2 wiper, VR3 wiper -> V3A grid
-s.wire(136, 52, 136, 112)
+# Vertical mixer bus joining the VR1 and VR2 clockwise ends and the VR3 wiper
+# -> V3A grid
+s.wire(136, 44, 136, 104)
 s.junction(136, 62)
 s.junction(136, 82)
 
@@ -172,9 +175,9 @@ s.junction(136, 82)
 s.sym("POT", "VR3", "1M tone", 150, 82, rot=180, lx=3.2, ly=-1.4, label_rot=0)
 s.wire(144.92, 82, 136, 82)
 
-# CT1 500p from CC1/VR1 CW (y=TEE1) -> VR3 top lug (pin 3, y=78.19)
+# CT1 500p from the CC1/VR1 wiper node (y=TEE1) -> VR3 top lug (pin 3, y=78.19)
 cl, cr = s.series_h("C", "CT1", "500p", 136, TEE1)
-s.wire(122, TEE1, cl, TEE1)
+s.wire(114, TEE1, cl, TEE1)
 s.wire(cr, TEE1, 150, TEE1)
 s.wire(150, TEE1, 150, 78.19)
 
@@ -183,8 +186,8 @@ s.wire(150, 85.81, 150, 91.19)
 s.sym("C", "CT2", ".005u 600V", 150, 95, lx=2.8, ly=-0.4)
 s.gnd(150, 98.81)
 
-# ======== PHASE INVERTER — V3 (6SC7 / 12AX7), grounded-bottom paraphase ===
-s.caption("Paraphase inverter — V3 (6SC7 / 12AX7)", 172, 22, 1.5)
+# ======== PHASE INVERTER — V3 12AX7, grounded-bottom paraphase ===
+s.caption("Paraphase inverter — V3 12AX7 (early: 6SC7)", 172, 22, 1.5)
 v3a = s.triode("V3A", "12AX7", 190, 62)
 v3b = s.triode("V3B", "12AX7", 190, 118)
 # MIX line -> V3A grid (passes cleanly above VR3 body at y=82)
@@ -234,11 +237,7 @@ s.junction(248, 80)
 s.sym("R", "RPP", "6.8k", 248, 83.81, lx=2.8)
 s.gnd(248, 87.62)
 
-# G3B tap back to V3B grid (clean horizontal run at y=80? Use a flag to avoid
-# crossing CPB, RLA/RLB, and RK3 bus cleanly — wait, label or wire?
-# A direct wire from (248,80) -> (248,148) -> (172,148) -> (172,118) -> V3B grid
-#? Even simpler: route (248,80) down to 148? No, RPP sits right below!
-# Use (248,80) -> (238,80) -> (238,146) -> (172,146) -> (172,118) -> V3B grid!
+# G3B tap back to V3B grid, routed under the inverter
 s.wire(248, 80, 238, 80)
 s.wire(238, 80, 238, 148)
 s.wire(238, 148, 174, 148)

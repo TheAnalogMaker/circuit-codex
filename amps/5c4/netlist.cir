@@ -2,19 +2,17 @@
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
 * Model 5C4 schematic and layout sheets (see meta.yaml); no drawing reproduced.
 *
-* TUBE REVISION NOTE: both pages letter the three preamp sockets "6SC7" with
-* parenthetical miniature replacements "(12AY7)", "(12AY7)", "(12AX7)" and the
-* note: "NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s,
-* (SEE PARENTHESES)". This netlist models the parenthetical miniature revision
-* [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G] using the corpus's clean-room
-* 12ay7.inc, 12ax7.inc, and 5881.inc models (no separate 6L6G or 6SC7 model is
-* carried; see reference/tubes/6l6g.yaml and notes.md).
+* TUBE VERSION: both pages draw three octal 6SC7 preamp tubes and give 12AY7,
+* 12AY7 and 12AX7 in parentheses for the latest models ("same circuit", says the
+* layout). This netlist models that latest version with the corpus's 12ay7.inc,
+* 12ax7.inc and 5881.inc (no 6L6G or 6SC7 model is carried; see
+* reference/tubes/6l6g.yaml and notes.md).
 *
 * DC conventions:
-*  - B+1 is DRIVEN at +390 V. Neither page of the 5C4 drawing prints a voltage
-*    chart (only Fender's standard +/-20% measurement notice). +390 V is an
-*    input assumption borrowed from the nearest Super drawing in this archive
-*    that prints voltages (5E4-A, 5U4GA rectifier). It is NOT a published or
+*  - B+1 is DRIVEN at +390 V. Neither page of the 5C4 drawing prints a
+*    voltage (only the usual +/-20% notice on the layout). +390 V is an
+*    input assumption borrowed from the 5E4-A Super drawing, a different
+*    circuit (fixed-bias 6V6GT pair, 5U4GA rectifier). It is NOT a published or
 *    measured 5C4 figure. Every node below B+1 is DERIVED.
 *  - Output-transformer primary DCR is omitted, so both 6L6G plates sit at
 *    B+1. The 5U4G rectifier and PT 6516 are not simulated.
@@ -24,9 +22,10 @@
 *    each 250 kOhm load and dropping P1/P2 down to ~27 V. Real tubes with 5 MOhm
 *    grid leaks develop contact-potential bias of roughly -0.5 to -1 V, lifting
 *    the plates well above this zero-grid-current estimate (see notes.md).
-*  - RG3A (500 kOhm) is the DC stand-in for the two paralleled 1 MOhm volume
-*    pot tracks returning V3A's grid to ground (no grid current flows, so its
-*    exact value moves no DC node).
+*  - RG3A (500 kOhm) is the DC stand-in for the two 1 MOhm volume pot tracks,
+*    each joining V3A's grid (clockwise end) to ground (the other end), in
+*    parallel. The couplers feed the wipers and pass no DC. No grid current
+*    flows, so its exact value moves no DC node.
 *  - DC-open caps (filter cans, cathode bypasses, inter-stage couplers, and the
 *    100 pF across V3A/V3B plates) are modelled where both leads land on named
 *    DC nodes; open at DC, they move no operating point.
