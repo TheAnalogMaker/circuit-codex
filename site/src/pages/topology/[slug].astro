@@ -21,7 +21,7 @@ const COPY = {
     prose: [
       `A push-pull output stage needs two copies of the signal ${G('phase-inverter', 'exactly out of phase')} with each other — one to push each side of the ${G('push-pull', 'push-pull pair')}. The ${G('long-tailed-pair', 'long-tailed pair')} produces them with two triodes that share a single large "tail" resistor at their joined cathodes. Signal drives one grid; the shared tail forces the second triode to mirror it in antiphase, so the two plates swing equal and opposite. It is a differential amplifier borrowed from instrumentation, and it splits phase while also adding gain.`,
       `Designers reached for it whenever an amp had to drive a real output stage hard. Unlike the single-tube alternatives it delivers voltage gain as well as a phase split, its two sides stay closely balanced as the amp is pushed, and it presents a low, symmetric drive to both output tubes — exactly what a 22 W to 50 W stage wants. It is also the natural place to close the ${G('nfb', 'negative-feedback')} loop, injected into the second grid. Once Fender and Marshall standardised on it in the late tweed and blackface eras, it became the default for everything bigger than a student amp.`,
-      `Sonically that shows up as clean headroom and a firm, symmetric breakup: the sound of a big amp holding together where a simpler splitter would already be folding. For the contrast, the archive keeps both simpler splitters — the ${G('cathodyne', 'cathodyne')}, which splits phase with no gain, and the ${G('single-ended', 'single-ended')} small amps that need no splitter at all.`,
+      `Sonically that shows up as clean headroom and a firm, symmetric breakup: the sound of a big amp holding together where a simpler splitter would already be folding. For the contrast, the archive keeps the alternatives — the ${G('cathodyne', 'cathodyne')}, which splits phase with no gain, <a href="/topology/phase-inverter-paraphase/">the paraphase</a>, and the ${G('single-ended', 'single-ended')} small amps that need no splitter at all.`,
     ],
   },
   'phase-inverter-cathodyne': {
@@ -52,7 +52,7 @@ const COPY = {
     prose: [
       `In a ${G('bias', 'fixed-bias')} output stage a separate negative supply holds the output tubes' grids below their near-grounded cathodes, setting the idle current directly. "Fixed" means the bias voltage doesn't move with the signal — not that it can't be adjusted; many of these amps carry a bias-set trimmer. It is the counterpart to ${G('bias', 'cathode bias')}, where the tube sets its own operating point.`,
       `Designers chose it to get more out of a given pair of tubes. Because the cathodes sit near ground rather than lifted by a resistor, the tubes see more of the ${G('b-plus', 'B+ rail')} and can be run closer to class B, so a fixed-bias stage makes more power, holds a firmer low end, and stays clean further up than the same tubes cathode-biased. The price is the extra bias supply and the need to set — and occasionally reset — the idle current when tubes are changed.`,
-      `That is the sound of the bigger amps in the archive: tighter, louder, and clean until pushed genuinely hard, where the earlier softness of a cathode-biased tweed is gone. Every higher-power circuit here — the tweed Super and Bassman, the blackface and British lead amps — is fixed-bias.`,
+      `That is the sound of the bigger amps in the archive: tighter, louder, and clean until pushed genuinely hard, where the earlier softness of a cathode-biased tweed is gone. Most higher-power circuits here — the later tweed Supers and the Bassman, the blackface and British lead amps — are fixed-bias; the AC30 and the wide-panel Supers are the exceptions.`,
     ],
   },
   'bias-cathode': {
@@ -62,7 +62,7 @@ const COPY = {
     prose: [
       `${G('bias', 'Cathode bias')} — self-bias — develops the output tube's operating point from its own current: a resistor in the cathode lifts it above ground, and a ${G('bypass-cap', 'bypass cap')} across it keeps that voltage steady for signal. There is no separate bias supply and nothing to set; the tube self-corrects as it warms and ages. It is the simplest way to bias an output stage.`,
       `It was the tweed-era default for small and medium amps, and it runs the tubes richer — closer to class A — than ${G('bias', 'fixed bias')} does. That costs efficiency: a few watts are dropped across the cathode resistor and the stage makes less clean power. In return the rail and the bias move together under a hard transient, so the amp compresses and "browns out" musically as it is driven.`,
-      `The result is the softer, spongier, earlier breakup that people mean by the tweed voice — sag and compression built into how the output stage biases itself. The Champ, Deluxe, and Princeton here are all cathode-biased; the larger circuits switch to fixed bias for headroom.`,
+      `The result is the softer, spongier, earlier breakup that people mean by the tweed voice — sag and compression built into how the output stage biases itself. The tweed Champ, Deluxe, and Princeton here are all cathode-biased; most of the larger circuits, and the later Deluxes and Princetons, use fixed bias for headroom.`,
     ],
   },
   'rectifier-tube': {
@@ -91,7 +91,7 @@ const COPY = {
     lede: 'The three-knob stack, cathode-follower-driven — the template for lead tone.',
     prose: [
       `The ${G('fmv', 'FMV')} stack — bass, middle, and treble in a passive RC network — is the ${G('tone-stack', 'tone stack')} that defined both American and British lead tone. It is lossy by nature, so it is fed from a ${G('cathode-follower', 'cathode follower')}: a triode wired for a low output impedance that drives the network cleanly without the preceding gain stage having to.`,
-      `Fender introduced the arrangement on the tweed Bassman, and Marshall carried it straight into the first British lead amps — which is why the same three interacting controls, with their characteristic scooped midrange, sit at the heart of amps that otherwise sound very different. The cathode follower is what makes it practical: without that low-impedance drive the passive stack would load the signal down and the interaction between the controls would collapse.`,
+      `Fender introduced the arrangement on the tweed Bassman, and Marshall carried it straight into the first British lead amps — which is why the same three interacting controls, with their characteristic scooped midrange, sit at the heart of amps that otherwise sound very different. The cathode follower gives it a low-impedance drive. A plate can feed the same kind of stack, as the blackface Super and Twin Reverb show, but the stack then loads that stage more.`,
       `That scooped, aggressive voice is the through-line of this group, and it is a direct circuit ancestry — see how the ${'<a href=\"/lineage/\">lineage</a>'} runs from the Bassman into the British amps. The archive also keeps the simpler relatives: the two-knob ${'<a href=\"/topology/tone-stack-cf-tb/\">cathode-follower treble/bass stack</a>'} and the ${'<a href=\"/topology/tone-stack-tb/\">plain treble/bass stack</a>'}.`,
     ],
   },

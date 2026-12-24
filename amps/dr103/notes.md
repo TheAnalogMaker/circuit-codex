@@ -81,9 +81,8 @@ this archive, so `lineage.derived_from` is empty rather than pointed at a guess.
 The DR103's siblings are the rest of the Hiwatt line — the 50-watt DR504, the
 200-watt DR201 and the 400-watt DR405 — and one of the factory-lineage hand
 sheets makes the relationship explicit: it is headed "HIWATT PREAMP AND DRIVE"
-and lists, in one line, "DR504 DR405 DR103 DR201 ALL COMBO'S". The preamp and
-driver documented here is the whole line's; what changes between models is the
-number of output valves and the size of the supply.
+and lists, in one line, "DR504 DR405 DR103 DR201 ALL COMBO'S". The [DR504](/amps/dr504/) on this site follows later pages of that family, whose preamp
+differs from the one documented here.
 
 ## Two drawings, two decades — and which one this is
 

@@ -6,8 +6,9 @@ summary: >-
   1947 as the twin-speaker "Dual Professional" — Fender's first two-speaker amp and an
   early finger-jointed cabinet — soon renamed Super, and runs through the tweed
   sequence gaining inputs, jacks, a standby switch, and finally the narrow-panel 5F4
-  with its cathode-follower treble/bass tone stack and long-tailed-pair inverter. The
-  1960 brown redesign moves to fixed bias, a GZ34 rectifier, and vibrato before the
+  with its cathode-follower treble/bass tone stack and split-load (cathodyne) inverter.
+  The 1960 brown redesign brings a long-tailed-pair inverter, a GZ34 rectifier, and
+  vibrato before the
   name passes to the blackface Super Reverb. As with all tweed circuits the early
   production dates are approximate, and factory power ratings across this family are
   notably inconsistent.
@@ -149,8 +150,7 @@ models:
     key_change: >-
       The definitive tweed Super and a sibling to the 5F6-A Bassman preamp
       architecture: a 12AY7 two-channel front end into a 12AX7 gain stage and a
-      DC-coupled cathode follower feeding a treble/bass tone stack, then a 12AX7
-      long-tailed-pair phase inverter driving a fixed-biased 6L6G pair on a 5U4G. A
+      DC-coupled cathode follower feeding a treble/bass tone stack, then a 12AX7 driver and split-load (cathodyne) phase inverter driving a fixed-biased 6L6G pair on a 5U4G. A
       selenium rectifier sits in the bias circuit. Published output is inconsistent —
       this site's own circuit is documented at 26 W, while the field guide
       lists the narrow-panel Super at 30 W.
@@ -168,8 +168,8 @@ models:
     tubes: [7025, 7025, 7025, 7025, 7025, 6L6GC, 6L6GC, GZ34]
     key_change: >-
       The brown-Tolex redesign, the last amp to carry the plain Super name before it
-      passed to the blackface Super Reverb. Fixed non-adjustable bias and a GZ34
-      rectifier replace the tweed cathode-bias/5U4G scheme, and the amp gains vibrato
+      passed to the blackface Super Reverb. It keeps the fixed bias of the last tweed Supers; a GZ34 replaces the 5U4G, a
+      long-tailed pair replaces the cathodyne inverter, and the amp gains vibrato
       plus a Normal/Bright two-channel panel with presence. The 6G4 ran 6L6GC output
       tubes; the later 6G4-A moved to 5881s. Twin 10-inch speakers continue; the field
       guide's 40 W rating is a factory figure and higher than the tweed Super's.
@@ -193,10 +193,7 @@ models:
       place of the 6G4's two 10s. Unlike the Deluxe Reverb and Twin Reverb siblings on
       this same platform, the two channels' tone stacks are asymmetric as printed: the
       Normal channel keeps a fixed two-knob (Treble/Bass) ladder, while the Vibrato
-      channel's third position is a genuine Middle potentiometer. Adjustable bias (a
-      10 kΩ pot on the negative supply) and a 1.5 kΩ grid stopper ahead of each 6L6GC's
-      220 kΩ bias leak are two more details this drawing prints that the Deluxe Reverb's
-      6V6GT stage does not carry. This is the Super Reverb's own AB763, documented
+      channel's third position is a genuine Middle potentiometer. The bias is adjustable, from a 10 kΩ pot on the negative supply. This is the Super Reverb's own AB763, documented
       in full here, where the printed AB763 voltage chart is read and simulated.
     circuit_ref: "ab763-super"
     sources:

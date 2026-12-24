@@ -8,8 +8,7 @@ two input triodes that used to sit side by side as separate channels are wired
 **in series** — V1a into a volume control into V1b — so the preamp has three gain
 stages ahead of the tone stack instead of two.
 
-That cascaded front end is the circuit's whole character. Later it was
-repackaged, in 1981, with a new cabinet and a new panel and sold as the JCM800.
+That cascaded front end is the circuit's whole character. Later it was repackaged, from late 1980, with a new cabinet and a new panel and sold as the JCM800.
 
 ## Circuit walkthrough (short form)
 

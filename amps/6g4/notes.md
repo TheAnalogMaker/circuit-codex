@@ -4,10 +4,9 @@ Fender's brown-Tolex remake of the Super, the two-10-inch step above the
 Deluxe. Production ran 1960–1963 on the 6G4 chassis documented here, a
 40-watt combo running a fixed-biased **6L6GC** pair off a **GZ34** rectifier,
 before the 6G4-A revision swapped in a 5881 output pair and before the name
-passed to the blackface Super Reverb. Where the tweed [5F4](/amps/5f4/) it
-replaces cathode-biased its 6L6G pair through a selenium-assisted bias
-network and a cathode-follower-fed tone stack, the 6G4 moves to a proper
-fixed-bias supply, a long-tailed-pair inverter, and a **harmonic vibrato** —
+passed to the blackface Super Reverb. The tweed [5F4](/amps/5f4/) it replaces was already fixed-biased, with a
+cathode-follower-fed tone stack and a cathodyne inverter. The 6G4 keeps the fixed bias
+and brings a plate-fed tone stack, a long-tailed-pair inverter, and a **harmonic vibrato** —
 a circuit that sweeps the bass and treble halves of the signal against each
 other rather than simply turning the volume up and down. All five small
 bottles are marked **7025** on the drawing, the low-noise selected version of

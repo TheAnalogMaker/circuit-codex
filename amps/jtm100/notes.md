@@ -80,10 +80,8 @@ model 1987.
 
 ## The tone network, as the drawing wires it
 
-The stack is the JTM45's, one component value apart: 56 kΩ slope resistor,
-270 pF across the treble pot, 250 kΩ treble, 1 MΩ bass, 25 kΩ middle. Where the
-JTM45 uses 0.01 µF for the middle cap this sheet letters **0.02 µF**, so both
-the bass and middle caps read the same value. The later cataloged 1959 drawing
+The stack is the JTM45's, value for value: 56 kΩ slope resistor,
+270 pF across the treble pot, 250 kΩ treble, 1 MΩ bass, 25 kΩ middle. Both the bass and the middle capacitor are **0.02 µF**. The later cataloged 1959 drawing
 replaces the whole front of the stack with 500 pF and 33 kΩ; that change is not
 in this sheet.
 
