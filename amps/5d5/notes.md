@@ -41,7 +41,9 @@ or speaker impedance.
   250 Ω · 10 W resistor bypassed by 25 µF · 25 V (22 V printed), with no grid
   stoppers and no screen resistors. A 1 MΩ resistor feeds negative feedback
   from the output transformer secondary hot lead straight back to V4's grid
-  (the 220 kΩ side of the paraphase pair). Main and extension speaker jacks
+  (the 220 kΩ side of the paraphase pair). Neither page marks the
+  secondary's phase, so the drawing alone does not show which way round the
+  output leads must go for the feedback to be negative. Main and extension speaker jacks
   sit in parallel on the secondary; the main jack's shunt contact grounds the
   secondary when unplugged.
 - **Power supply (V6 — 5U4G):** Switched HT centre tap (standby switch to
@@ -53,7 +55,7 @@ or speaker impedance.
   with a fixed 0.05 µF · 600 V line-to-chassis capacitor on the transformer side
   of the fuse (no ground switch; do not build this capacitor as drawn under
   modern grounded wiring). The 6.3 V heater winding has one end grounded and
-  feeds the tube heaters and the chassis-grounded pilot lamp (page 2).
+  feeds the tube heaters and the pilot lamp (page 2).
 
 ## Differences between page 1 and page 2 (`I-ED`)
 
@@ -63,7 +65,7 @@ switched input jacks. They differ in these details:
 
 1. **Printed voltages:** Page 1 prints no voltages and no tolerance notice.
    Page 2 prints eleven eyelet voltages under the ±20 % electronic-voltmeter
-   notice (`370 V` at the parallel reservoir/OT CT eyelet, `280 V`, `235 V`,
+   notice (`370 V` at the parallel reservoir eyelet, `280 V`, `235 V`,
    `22 V`, `155 V` ×2, `1.2 V` ×2, `90 V` ×2, `1.6 V`).
 2. **Resistor wattages:** Page 1 prints a blanket 1/2 W note plus explicit
    ratings on the two 10 kΩ droppers (1 W), the 470 Ω shared cathode resistor
@@ -73,18 +75,24 @@ switched input jacks. They differ in these details:
    capacitor, labels the 500 pF tone capacitor "MICA", and letters the
    100 pF inverter bridge capacitor "100 MMF" (page 1 letters ".0001").
 4. **Pilot lamp:** Drawn on page 2 only, connected to the 6.3 V green heater
-   wire at the left 6L6G socket with its body grounded to the chassis.
+   wire at the left 6L6G socket. Only that one wire is drawn; the chassis return
+   on our sheet is our reading, since the winding's other end is grounded.
 5. **Tube pin numbers, heater wiring and pot orientation:** Page 2 supplies all
    socket pin assignments (including 12AX7 driver on pins 1-2-3 and inverter on
    pins 6-7-8, 12AY7 input 1 to pin 7 and input 2 to pin 2, pins 4+5 hot and
    pin 9 grounded on the three noval sockets, 6L6G pins 1+2 grounded and pin 7
-   hot, and 5U4G plates pins 4/6 and filament pins 2/8) and the CW/wiper/CCW
-   lug assignments on the volume and tone pots. Page 1 omits pin numbers and
-   heater wiring.
+   hot, and 5U4G plates pins 4/6 and filament pins 2/8) and which lug of each
+   pot takes which wire. The lugs are not lettered CW or CCW; those names are
+   ours. The two input wires of each channel pass side by side through one
+   shared eyelet, and we read them as keeping their order (input 1 to pin 7).
+   Page 1 omits pin numbers and socket wiring, showing only the 6.3 V winding
+   with one end grounded and the other feeding the filaments.
 6. **Transformer lead colours:** Page 2 names the power-transformer leads
    (black primary, red HT, red-yellow HT centre tap, yellow 5 V filament,
    green 6.3 V heater) and output-transformer primary leads (red centre tap,
-   green to the 220 kΩ/NFB 6L6G plate, brown to the 270 kΩ 6L6G plate). Neither
+   brown to the plate of the 6L6G with the 220 kΩ leak and feedback, V4, in
+   the right-hand socket; green to the plate of the one with the 270 kΩ leak,
+   V5, in the left-hand socket). Neither
    page prints part numbers, HT winding voltages or speaker impedances.
 7. **Speaker symbol:** Page 1 shows a mated speaker plug and speaker cone on
    the main speaker jack; page 2 draws the chassis speaker and extension

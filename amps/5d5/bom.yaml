@@ -1,12 +1,12 @@
 # Parts list — reference designators match schematic.kicad_sch and netlist.cir.
-notes: "Designators are functional (this site's own; the factory sheets letter none). Resistor wattages follow page 1's note (\"all resistors 1/2 watt unless otherwise specified\") and its explicit 1 W and 10 W markings; page 2 marks only the 250 Ω 10 W cathode resistor. Capacitor voltage ratings combine page 1 and page 2: page 2 adds 600 V on CT2, labels CT1 \"MICA\", and letters CB1 \"100 MMF\" (page 1 letters \".0001\"). Neither page prints resistor construction, capacitor dielectrics other than mica on CT1, potentiometer tapers, jack size, pilot-lamp bulb number, transformer part numbers or impedances, or speaker size and impedance."
+notes: "Designators are functional (this site's own; the factory sheets letter none). Resistor wattages follow page 1's note (\"all resistors 1/2 watt unless otherwise specified\") and its explicit 1 W and 10 W markings; page 2 marks only the 250 Ω 10 W cathode resistor. Capacitor voltage ratings combine page 1 and page 2: page 2 adds 600 V on CT2, labels CT1 \"MICA\", and letters CB1 \"100 MMF\" (page 1 letters \".0001\"). Page 2 draws the pot lugs but does not letter CW or CCW; those names are this site's reading, taking the grounded lug as CCW on the volumes and the lug in the same position as CCW on the tone pot. Neither page prints resistor construction, capacitor dielectrics other than mica on CT1, potentiometer tapers, jack size, pilot-lamp bulb number, transformer part numbers or impedances, or speaker size and impedance."
 items:
   # --- bottles ---
   - { ref: V1,   part: "Preamp tube",               value: "12AY7",             role: "Channel 1 input stage — plates (pins 1 and 6) and cathodes (pins 3 and 8) strapped; separate grids (V1A pin 7 from J1, V1B pin 2 from J2)" }
   - { ref: V2,   part: "Preamp tube",               value: "12AY7",             role: "Channel 2 input stage — plates (pins 1 and 6) and cathodes (pins 3 and 8) strapped; separate grids (V2A pin 7 from J3, V2B pin 2 from J4)" }
   - { ref: V3,   part: "Preamp tube",               value: "12AX7",             role: "Driver (V3A, pins 1-2-3) and self-balancing paraphase inverter (V3B, pins 6-7-8)" }
-  - { ref: V4,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, upper (left socket on page 2; 220 kΩ leak and 1 MΩ feedback return; green OT primary lead)" }
-  - { ref: V5,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, lower (right socket on page 2; 270 kΩ leak; brown OT primary lead)" }
+  - { ref: V4,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, upper (right-hand 6L6G socket on page 2; 220 kΩ leak and 1 MΩ feedback return; brown OT primary lead)" }
+  - { ref: V5,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, lower (left-hand 6L6G socket on page 2; 270 kΩ leak; green OT primary lead)" }
   - { ref: V6,   part: "Rectifier tube",            value: "5U4G",              role: "Full-wave rectifier (V6A/V6B, plates pins 4 and 6, 5 V filament pins 2 and 8); B+ and red OT centre tap leave from pin 8" }
   # --- iron ---
   - { ref: T1,   part: "Power transformer",         value: "centre-tapped HT · 6.3 V · 5 V (voltages not marked)", role: "Mains transformer — HT winding with switched centre tap (red-yellow), 5 V rectifier filament (yellow) and 6.3 V heater winding (green, other end grounded); no part number or HT voltage printed" }
@@ -46,7 +46,7 @@ items:
   - { ref: RPB,  part: "Resistor",                  value: "270 kΩ · ½ W",      role: "V5 grid leak to the paraphase junction" }
   - { ref: RPT,  part: "Resistor",                  value: "50 kΩ · ½ W",       role: "Paraphase junction to ground (note 50 kΩ, not 56 kΩ)" }
   # --- negative feedback, output stage and speaker jacks ---
-  - { ref: RFB,  part: "Resistor",                  value: "1 MΩ · ½ W",        role: "Negative feedback — output transformer secondary hot lead to V4 grid (the 220 kΩ side)" }
+  - { ref: RFB,  part: "Resistor",                  value: "1 MΩ · ½ W",        role: "Negative feedback — output transformer secondary hot lead to V4 grid (the 220 kΩ side); neither page marks the secondary's phase" }
   - { ref: RK66, part: "Power resistor",            value: "250 Ω · 10 W",      role: "Shared V4/V5 cathode bias (page 2 letters \"250 OHMS 10 WATTS\")" }
   - { ref: CK3,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "Shared V4/V5 cathode bypass, positive to cathodes" }
   - { ref: JSPK, part: "Jack socket, switched",     value: "1/4 in",            role: "Main speaker jack — shunt contact grounds the output secondary when unplugged" }
@@ -62,6 +62,6 @@ items:
   - { ref: CF2,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter reservoir, B+1 (second of parallel pair, 32 µF total), positive to B+1" }
   - { ref: CF3,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter, B+2 (6L6G screens), positive to B+2" }
   - { ref: CF4,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter, B+3 (all preamp and inverter plate loads), positive to B+3" }
-  - { ref: PL1,  part: "Pilot lamp",                value: "6.3 V (bulb type not marked)", role: "Pilot lamp on the 6.3 V heater line, grounded at chassis — drawn on page 2 only" }
+  - { ref: PL1,  part: "Pilot lamp",                value: "6.3 V (bulb type not marked)", role: "Pilot lamp on the 6.3 V heater line — page 2 only, which draws one wire; the chassis return is this site's reading" }
   # --- annotation only ---
   - { ref: "—",  part: "Speaker",                   value: "not marked (15 in per Mojotone field guide; impedance not marked)", role: "Single loudspeaker on the main speaker jack (drawn as a speaker symbol on page 1 only; annotation only)" }

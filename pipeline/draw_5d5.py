@@ -25,7 +25,7 @@ s = Sch()
 s.note("Page 1 (schematic, I-ED) prints no voltages. The eleven eyelet "
        "voltages on this sheet are from page 2 (layout, I-ED) under Fender's "
        "±20% electronic-voltmeter notice; 370 V is printed beside the parallel "
-       "16 µF reservoir / OT centre-tap eyelet, not at the 6L6G plates.")
+       "16 µF reservoir eyelet, not at the 6L6G plates.")
 s.note("Each 12AY7 straps plates (pins 1+6) and cathodes (pins 3+8) together "
        "with separate grids (input 1 to pin 7, input 2 to pin 2; no 68 kΩ "
        "stoppers). Input 1's contact grounds its tip when unplugged and input "
@@ -34,10 +34,12 @@ s.note("Each 12AY7 straps plates (pins 1+6) and cathodes (pins 3+8) together "
        "(25 µF · 25 V).")
 s.note("RFB (1 MΩ) returns negative feedback from the output transformer "
        "secondary hot lead to V4's grid (the 220 kΩ side). The paraphase "
-       "return RPT is 50 kΩ (not 56 kΩ).")
+       "return RPT is 50 kΩ (not 56 kΩ). Page 2 takes V4's plate to the brown "
+       "OT lead and V5's to the green; neither page marks the secondary's phase.")
 s.note("Page 1 marks 1 W on RD1, RD2 and RK1 and 10 W on RK66; page 2 marks "
        "only RK66 (10 W), adds 600 V on CT2, labels CT1 \"MICA\", letters CB1 "
-       "\"100 MMF\", and draws the 6.3 V pilot lamp PL1. Do not build CGND "
+       "\"100 MMF\", and draws the 6.3 V pilot lamp PL1 (one wire "
+       "only; its ground return is our reading). Do not build CGND "
        "(fixed 0.05 µF · 600 V mains line-to-chassis cap) as drawn.")
 s.note("Omitted: the 5 V rectifier winding, the 6.3 V heater winding (one end "
        "grounded) and valve heaters, and page 1's loudspeaker symbol. Jacks "
