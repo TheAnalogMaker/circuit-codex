@@ -1,6 +1,138 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: 5c1-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5c1']
+    title: 5C1 rectifier, speaker and 6SJ7 wiring
+    description: 'The board took the high voltage from pin 8 of the 5Y3GT; the factory layout takes it from pin 2. The board also drew one lead for the speaker winding. It now draws both, with one side grounded, and the strap between pins 1 and 2 of the 6SJ7.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5e1-tube-halves-2026-12-22
+    date: '2026-12-22'
+    amps: ['5e1']
+    title: 5E1 12AX7 halves
+    description: 'The two halves of the 12AX7 were swapped on the board and schematic. As on the factory layout, the input stage is now on pins 1, 2 and 3 and the driver on pins 6, 7 and 8.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5f1-tube-halves-2026-12-22
+    date: '2026-12-22'
+    amps: ['5f1']
+    title: 5F1 12AX7 halves and speaker lead
+    description: 'The two halves of the 12AX7 were swapped on the board and schematic. As on the factory layout, the input stage is now on pins 1, 2 and 3 and the driver on pins 6, 7 and 8. The board now draws the output transformer''s speaker leads, which it had left out, and the parts list adds the fuse and the line capacitor.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5e3-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5e3']
+    title: 5E3 tube halves, output pair and coupling capacitor
+    description: 'The two halves of the second 12AX7 were swapped on the board and schematic, and the two 6V6GT sockets took each other''s coupling capacitor. Both now follow the factory layout, with the output transformer''s plate leads in the layout''s yellow and green. The capacitor into the phase inverter, listed as not legible, is now read from the layout as 0.02 µF, 600 V.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5f10-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5f10']
+    title: 5F10 tube halves and output transformer leads
+    description: 'The two halves of the 12AX7 were swapped on the board and schematic, and the two 6V6GT sockets took each other''s coupling capacitor. Both now follow the factory layout. The output transformer''s green, yellow and red leads are drawn; the page had said that the layout gives them no colours.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5e4a-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5e4a']
+    title: 5E4-A output stage, speaker leads and tube halves
+    description: 'Several connections now follow the factory drawings. The board had both speaker-winding leads on one terminal, which shorts the winding. The 6V6 sockets took each other''s coupling capacitor, which would make the feedback positive in an amp built that way. The 220 kΩ grid resistors joined the grid side of the 1.5 kΩ resistors rather than the capacitor side, the two halves of the second 12AY7 were swapped, and the 56 kΩ feedback resistor was missing from the board.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5f4-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5f4']
+    title: 5F4 output stage, speaker leads and tube halves
+    description: 'Several connections now follow the factory drawings. The board had both speaker-winding leads on one terminal, which shorts the winding. The 6L6G sockets took each other''s coupling capacitor, which would make the feedback positive in an amp built that way. The 220 kΩ grid resistors joined the grid side of the 1.5 kΩ resistors rather than the capacitor side, and the two halves of the second preamp tube were swapped.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5f6-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5f6']
+    title: 5F6 output pair and Bass control
+    description: 'The board connected the output transformer''s blue and brown leads to the wrong 5881 sockets, which would make the feedback positive in an amp built that way. The leads now follow the factory layout. The Bass control is wired to the lugs the layout uses, with its third lug left empty, and the bias rectifier''s direction is marked.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5f6a-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5f6a']
+    title: 5F6-A output stage, bias rectifier and tube halves
+    description: 'Several connections now follow the factory layout. The board had both speaker-winding leads on one terminal, which shorts the winding. The 5881 sockets took each other''s coupling capacitor, which would make the feedback positive in an amp built that way. The bias rectifier was missing from the board, the two halves of the second preamp tube were swapped, and the 47 pF capacitor across the phase inverter''s plates was not drawn.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 6g2-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['6g2']
+    title: 6G2 7025 halves and Speed control
+    description: 'The two halves of the 7025 were swapped on the board and schematic, and the board''s Speed control was wired backwards. Both now follow the factory layout. The output transformer''s black speaker lead is drawn, and the ground switch is shown as a two-way switch.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 6g3-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['6g3']
+    title: 6G3 tube halves, Speed control and bias feed
+    description: 'The two halves of the 7025 and of the driver and tremolo 12AX7 were swapped on the board and schematic, and the board''s Speed control was wired backwards. Both now follow the factory layout. The bias supply is fed from pin 4 of the rectifier rather than pin 6, the output transformer''s black speaker lead is drawn, and the tremolo pedal jack is listed as a plain two-contact jack.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 6g3-heater-wiring-2026-12-22
+    date: '2026-12-22'
+    amps: ['6g3']
+    title: 6G3 6.3 V heater wiring
+    description: 'The board had the pilot lamp in series with the heater chain and pins 4 and 5 of each nine-pin tube on opposite legs, which is the 12.6 V arrangement; pin 9 was not wired and no centre tap was drawn. It now follows the factory drawing: a 6.3 V winding with its centre tap grounded, the lamp across the pair, and pins 4 and 5 tied together. The drawing marks the heater runs with arrows, so the route and socket order remain this site''s own.'
+    commit: a9654654f8c0724b0471af926b420eda7e7e5ff9
+  - id: aa1164-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['aa1164']
+    title: AA1164 mains wiring and transformer leads
+    description: 'The schematic had the fuse and the AC switch in the same mains lead. As on the factory drawing, they are now in separate leads, and the ground switch joins its capacitor to either lead. The board now draws the black leads of the output and reverb transformers.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: aa764-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['aa764']
+    title: AA764 controls and cathode capacitor
+    description: 'The board''s Volume, Treble and Bass controls were wired backwards. They now follow the factory layout. The capacitor on the second stage''s cathode is 2 µF, not 25 µF; the layout letters it 2-25, for 2 µF at 25 V.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: aa864-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['aa864-bassman']
+    title: AA864 Bassman output pair, controls and preamp voltage
+    description: 'The board and schematic gave the two 6L6GC sockets each other''s drive, which would make the feedback positive in an amp built that way. All six Volume, Treble and Bass controls were wired backwards on the board, and the Bright and Deep switches were each missing a lead. All now follow the factory layout. The preamp supply is +380 V on both factory pages; this page had said that they disagree. The ground switch is shown as a two-way switch.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: aa964-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['aa964']
+    title: AA964 controls, speaker leads and mains wiring
+    description: 'The board had all five controls wired backwards, and it swapped the output transformer''s green and black speaker leads, which would make the feedback positive in an amp built that way. Both now follow the factory layout. On the schematic, the fuse and the AC switch are now in separate mains leads, and the ground switch joins its capacitor to either lead.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: ab165-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['ab165']
+    title: AB165 speaker leads, mains wiring and printed voltages
+    description: 'The board had the output transformer''s green lead as the live side of the speaker winding and did not draw the black lead. On the factory layout black is live and green is grounded; an amp built the other way would have positive feedback. On the schematic, the fuse and the AC switch are now in separate mains leads, and the ground switch joins its capacitor to either lead. The page now notes that the two factory pages print different voltages at V1 pin 6 and V2 pin 1.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: ab763-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['ab763']
+    title: AB763 Deluxe Reverb bias feed, controls and reverb transformer
+    description: 'The bias supply is now fed from the power transformer''s separate bias tap, as the factory drawing shows, rather than from an end of the high-voltage winding. On the board, both Treble controls, both Bass controls and the Speed control were wired backwards, and the reverb transformer''s green lead went to ground; that lead drives the reverb tank, and the black one is grounded. The power transformer is 125P23B; 125P33A is the export part.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: ab763-twin-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['ab763-twin']
+    title: AB763 Twin Reverb tube halves, Speed control and reverb transformer
+    description: 'The two halves of the first two preamp tubes and of the phase inverter were swapped on the board and schematic, and the board''s Speed control was wired backwards. The reverb transformer''s green lead went to ground; that lead drives the reverb tank, and the black one is grounded. All now follow the factory layout.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: speaker-winding-shorts-2026-12-22
+    date: '2026-12-22'
+    amps: ['jtm45', '5e5a', '5f8a', '6g6b', 'dr103', 'jtm100', 'm1959', 'm1987']
+    title: Speaker winding shorted on eight boards
+    description: 'These boards drew both ends of the output transformer''s speaker winding on one terminal, which shorts the winding. One end now goes to the speaker jack''s tip and the other to its grounded side. On the 6G6-B, the output transformer''s centre tap, which had been joined to one plate lead, now goes to the high-voltage supply. The schematics already kept the two ends apart.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: 5f2a-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['5f2a']
+    title: 5F2-A 12AX7 halves and Volume control
+    description: 'The two halves of the 12AX7 were swapped on the board and schematic, and the board''s Volume control was wired backwards. Both now follow the factory layout, with the input stage on pins 1, 2 and 3 and the driver on pins 6, 7 and 8.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
+  - id: aa764-vibro-layout-reread-2026-12-22
+    date: '2026-12-22'
+    amps: ['aa764-vibro']
+    title: AA764 Vibro Champ controls and cathode capacitor
+    description: 'The board''s Volume, Treble and Bass controls were wired backwards. They now follow the factory layout. The capacitor on the second stage''s cathode is 2 µF, not 25 µF.'
+    commit: a7f48344a76d7efd9f1180102173f092b389b698
   - id: m1974-primary-sheet-2026-12-19
     date: '2026-12-19'
     amps: ['m1974']
