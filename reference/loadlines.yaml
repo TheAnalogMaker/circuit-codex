@@ -1709,6 +1709,33 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga5-skylark'
+  name_style: Gibson GA-5 Skylark-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: BP1
+  plate_v: 380.0
+  screen_node: BP2
+  screen_v: 331.989
+  cathode_node: K2
+  cathode_v: 21.003
+  rk_total: 470.0
+  rk_per_tube: 470.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 'Gibson GA5-O — Single-ended output transformer driving an 8 Ω speaker. Factory parts
+    list: "OUTPUT TRANSFORMER #GA5-O"; no primary impedance or winding resistance is printed'
+  sim_ip_ma: 41.216
+  sim_ig2_ma: 3.4718
 - amp: 'ga8-gibsonette'
   name_style: Gibson GA-8 Gibsonette-style
   tube: '6V6GT'

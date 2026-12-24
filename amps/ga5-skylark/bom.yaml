@@ -1,0 +1,52 @@
+# Parts list for the Gibson GA-5 Skylark, read directly from Gibson's undated
+# "GA-5" factory schematic and printed PARTS LIST (meta.yaml, first source).
+#
+# Reference designators for every passive and transformer (R1–R12, C1–C7, T1,
+# T2) follow the factory sheet verbatim, including R5 for the 1 MΩ linear
+# volume potentiometer. The factory drawing numbers the two 12AX7 triode halves
+# separately as V1 and V2, the 6V6 as V3 and the 5Y3 as V4; here the three
+# physical sockets are lettered V1 (V1A/V1B, 12AX7), V2 (6V6GT) and V3
+# (V3A/V3B, 5Y3GT). Input jacks J1/J2, fuse F1 and power switch SW1 carry
+# sequential designators here because the factory sheet draws them without
+# reference letters.
+notes: "Every resistor value, wattage rating, capacitor working voltage and transformer part number comes straight from the printed PARTS LIST on Gibson's \"GA-5\" factory schematic. The sheet prints no resistor or non-polar capacitor construction types, no tolerances, no power-transformer heater voltages and no output-transformer primary impedance. Tube pin numbers are omitted on the factory sheet. The speaker (lettered \"SP1\" on the drawing) and the heater-bus pilot lamp are listed at the end as annotations because they are not drawn as symbols on the redrawn schematic."
+items:
+  # --- bottles ---
+  - { ref: V1,  part: "Preamp tube",             value: "12AX7",            role: "Both voltage-amplifier stages — the factory drawing letters the first half \"V1\" (drawn V1A here) and the second half \"V2\" (drawn V1B here) and prints no pin numbers" }
+  - { ref: V2,  part: "Power tube",              value: "6V6GT",            role: "Single-ended output beam power tube — lettered \"V3\" on the factory drawing (\"6V6\" in the tube-location diagram; misprinted \"6V3\" in the voltage table)" }
+  - { ref: V3,  part: "Rectifier tube",          value: "5Y3GT",            role: "Directly-heated full-wave rectifier (V3A/V3B) — lettered \"V4\" on the factory drawing" }
+  # --- iron ---
+  - { ref: T1,  part: "Power transformer",       value: "Gibson GA5P",      role: "Mains transformer — 117 V 50–60 Hz primary, centre-tapped HT secondary (300 V AC per plate in the voltage table, tap grounded), rectifier filament winding, heater winding and grounded electrostatic shield. Factory parts list: \"POWER TRANSFORMER #GA5P\"" }
+  - { ref: T2,  part: "Output transformer",      value: "Gibson GA5-O",     role: "Single-ended output transformer driving an 8 Ω speaker. Factory parts list: \"OUTPUT TRANSFORMER #GA5-O\"; no primary impedance or winding resistance is printed" }
+  # --- inputs ---
+  - { ref: J1,  part: "Jack socket, switched",   value: "1/4 in",           role: "Input 1 — unplugged, its normalling shunt contact grounds its own tip, giving V1A's grid a 47 kΩ DC return through R1. Factory note: \"When only one instrument is used plug into #1 input jack.\"" }
+  - { ref: J2,  part: "Jack socket",             value: "1/4 in",           role: "Input 2 — open-circuit jack (no shunt contact on the factory drawing), wired through R2 into V1A's grid" }
+  - { ref: R1,  part: "Resistor",                value: "47 kΩ · ½ W",      role: "Input 1 series resistor to V1A grid (also the grid's DC return to ground when J1 is unplugged)" }
+  - { ref: R2,  part: "Resistor",                value: "47 kΩ · ½ W",      role: "Input 2 series resistor to V1A grid" }
+  # --- V1A (sheet V1), first stage ---
+  - { ref: R3,  part: "Resistor",                value: "2.2 kΩ · ½ W",     role: "V1A cathode bias" }
+  - { ref: C1,  part: "Electrolytic capacitor",  value: "20 µF · 25 V",     role: "V1A cathode bypass, positive to cathode" }
+  - { ref: R4,  part: "Resistor",                value: "220 kΩ · ½ W",     role: "V1A plate load off the preamp rail (C5)" }
+  - { ref: C2,  part: "Capacitor",               value: "0.02 µF · 400 V",  role: "Coupling capacitor, V1A plate → top of volume control R5" }
+  - { ref: R5,  part: "Linear potentiometer",    value: "1 MΩ",             role: "Volume — lettered \"1M Linear\" on the schematic and \"1MEG LINEAR TAPER\" in the parts list; wiper feeds V1B's grid" }
+  # --- V1B (sheet V2), driver + negative feedback ---
+  - { ref: R6,  part: "Resistor",                value: "2.2 kΩ · ½ W",     role: "V1B cathode bias (unbypassed; negative feedback R7 lands at its top)" }
+  - { ref: R7,  part: "Resistor",                value: "47 kΩ · ½ W",      role: "Negative feedback from the 8 Ω speaker secondary hot lead back to V1B's cathode" }
+  - { ref: R8,  part: "Resistor",                value: "220 kΩ · ½ W",     role: "V1B plate load off the preamp rail (C5)" }
+  - { ref: C3,  part: "Capacitor",               value: "0.02 µF · 400 V",  role: "Coupling capacitor, V1B plate → 6V6 control grid" }
+  # --- V2 (sheet V3), 6V6 output stage ---
+  - { ref: R9,  part: "Resistor",                value: "220 kΩ · ½ W",     role: "6V6 control-grid leak to ground" }
+  - { ref: R11, part: "Resistor",                value: "470 Ω · 1 W",      role: "6V6 cathode bias (at the printed 20 V it dissipates about 0.85 W, close to its 1 W factory rating)" }
+  - { ref: C4,  part: "Electrolytic capacitor",  value: "20 µF · 25 V",     role: "6V6 cathode bypass, positive to cathode" }
+  # --- power supply ---
+  - { ref: C7,  part: "Electrolytic capacitor",  value: "20 µF · 450 V",    role: "Reservoir filter at the 5Y3 filament (B+1, printed 380 V) — feeds T2 primary and R12" }
+  - { ref: R12, part: "Resistor",                value: "10 kΩ · 1 W",      role: "Rail dropper B+1 → B+2 (6V6 screen node)" }
+  - { ref: C6,  part: "Electrolytic capacitor",  value: "10 µF · 450 V",    role: "Filter capacitor at the 6V6 screen node (B+2, printed 350 V)" }
+  - { ref: R10, part: "Resistor",                value: "22 kΩ · 1 W",      role: "Rail dropper B+2 → B+3 (preamp plate rail)" }
+  - { ref: C5,  part: "Electrolytic capacitor",  value: "10 µF · 450 V",    role: "Filter capacitor at the preamp rail (B+3), feeding R4 and R8" }
+  # --- mains ---
+  - { ref: F1,  part: "Fuse",                    value: "1 A",              role: "AC mains fuse, drawn in one primary leg and on the chassis diagram; factory note specifies \"one ampere, type 3 A.G.\"" }
+  - { ref: SW1, part: "Toggle switch",           value: "SPST",             role: "AC mains on/off switch in the other primary leg (toggle switch on the chassis diagram)" }
+  # --- annotation only ---
+  - { ref: "—", part: "Speaker",                 value: "8 in · 8 Ω",       role: "Single speaker on T2's secondary (lettered \"SP1\" on the drawing; parts list reads \"8\\\" dia, 8 Ω VC, Type 8J11\"; annotation only)" }
+  - { ref: "—", part: "Pilot lamp",              value: "not printed",      role: "Pilot lamp across T1's heater winding (\"HTRS\"); neither bulb type nor winding voltage is printed on the factory sheet (annotation only)" }

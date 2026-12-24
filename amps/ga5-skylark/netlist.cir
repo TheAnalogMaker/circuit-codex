@@ -1,0 +1,65 @@
+* GA-5 Skylark (Gibson GA-5 Skylark-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of Gibson's undated "GA-5" factory schematic and parts list (see
+* meta.yaml). No factory drawing reproduced.
+*
+* DESIGNATORS. Passive designators (R1–R12, C1–C7) match the factory sheet
+* verbatim, including R5 for the 1 MΩ linear volume control. The factory sheet
+* labels the two 12AX7 halves V1 and V2, the 6V6 as V3 and the 5Y3 as V4; here
+* the physical sockets are V1 (V1A/V1B), V2 (6V6GT) and V3 (5Y3GT).
+*
+* ASSUMPTIONS — stated, not hidden.
+*  - RECTIFIER & MAINS: T1 and the 5Y3 rectifier are omitted (corpus DC
+*    convention). The reservoir node BP1 (C7) is driven at the +380 V the
+*    voltage table prints at V4 (5Y3) cathode. Every downstream rail and tube
+*    pin is DERIVED through the sheet's own resistors (R12 10 kΩ, R10 22 kΩ).
+*  - OUTPUT TRANSFORMER: T2 (#GA5-O) prints no primary impedance or winding
+*    resistance. Primary DCR is omitted, so V2's plate sits at BP1 (+380 V);
+*    the factory table prints +375 V at the 6V6 plate (a 5 V winding drop),
+*    recorded as output_plate_chart in voltages.yaml.
+*  - INPUT JACKS (UNPLUGGED STATE): J1 is a switched (shorting) jack whose
+*    normalling contact grounds its tip when unplugged, so V1A's grid returns
+*    to ground through R1 (47 kΩ). There is no 1 MΩ input grid leak on this
+*    circuit. J2 is an open-circuit jack, so R2 is open at DC when unplugged
+*    and is not in the DC netlist.
+*  - VOLUME POT & NFB: V1B's grid sits on R5's wiper and returns to ground
+*    through R5's 1 MΩ track at DC (with zero DC grid current the wiper setting
+*    does not change the operating point). R7 (47 kΩ) returns from T2's 8 Ω
+*    secondary hot lead (DC ground via the secondary winding) to V1B's cathode,
+*    paralleling R6 (2.2 kΩ) at DC.
+*  - DC-OPEN CAPS: modelled where BOTH leads land on named DC nodes (C1, C3,
+*    C4); filter cans (C5–C7) and C2 (which lands on the top lug of R5) stay
+*    out — open at DC, they move no operating point.
+.include models/12ax7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 380
+
+* --- power-supply droppers: reservoir (C7) -> 10k -> screen (C6) -> 22k -> preamp (C5)
+R12 BP1 BP2 10k
+R10 BP2 BP3 22k
+
+* --- V1A (sheet V1), first 1/2 12AX7 ---------------------------------------
+* Unplugged J1 shorts its tip to ground, so R1 (47 kΩ) is V1A's DC grid return.
+R1   G1A 0 47k
+R4   BP3 P1A 220k
+XV1A P1A G1A K1A 12AX7
+R3   K1A 0 2.2k
+C1   K1A 0 20u
+
+* --- V1B (sheet V2), second 1/2 12AX7 (driver + NFB cathode) ---------------
+* Grid returns to ground through volume pot R5 (1 MΩ linear); 47 kΩ NFB (R7)
+* parallels unbypassed 2.2 kΩ cathode resistor R6 at DC through T2 secondary.
+R5   G1B 0 1meg
+R8   BP3 P1B 220k
+XV1B P1B G1B K1B 12AX7
+R6   K1B 0 2.2k
+R7   K1B 0 47k
+
+* --- V2 (sheet V3), single-ended 6V6GT output ------------------------------
+* Plate on BP1 (OT primary DCR omitted; printed plate is 375 V = 5 V drop).
+C3   P1B G2 0.02u
+R9   G2  0 220k
+XV2  BP1 BP2 G2 K2 6V6GT
+R11  K2  0 470
+C4   K2  0 20u

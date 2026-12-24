@@ -1,0 +1,43 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+#
+# WHICH GA-5. Gibson reused the GA-5 designation across at least two unrelated
+# amplifiers. This entry is the original single-ended GA-5 Skylark with one
+# 12AX7, one 6V6 and one 5Y3 (and a single linear-taper volume control), read
+# from Gibson's factory "GA-5" schematic. A later Crestline GA-5 schematic
+# (6EU7, 6C4, two 6AQ5 in push-pull, 6X4) is cited below only to show what this
+# page is not.
+id: "ga5-skylark"
+name_style: "Gibson GA-5 Skylark-style"
+family: other
+era:
+  # Gibson's "GA-5" drawing carries no date, drawing number or output rating.
+  # The 1958-1962 production bracket and 4.5 W figure come from the Blue Book
+  # of Guitar Values entry for the first-version GA-5 Skylark.
+  start: 1958
+  end: 1962
+wattage: 4.5
+tubes: [12AX7, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: none
+  tone_stack: none
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: sequential
+  notation: us
+sources:
+  - desc: "Gibson, \"GA-5\" factory schematic and parts list (undated). Supplies every component value, wattage and working-voltage rating, reference designators R1–R12, C1–C7, T1 (#GA5P), T2 (#GA5-O) and SP1 (8 in, 8 Ω voice coil, Type 8J11), the switched #1 input jack and open #2 input jack, the 47 kΩ negative-feedback loop, the tube-location chassis diagram, the 1 A type 3AG fuse note, and the DC VTVM (11 MΩ input) voltage table. The sheet prints no date, no output wattage, no tube pin numbers, no heater voltage and no transformer primary impedance; its voltage table misprints \"6V3\" for \"6V6\" in the V3 row (the tube-location diagram reads \"6V6\"). Not reproduced here; published on Gibson's legacy support pages."
+    url: "https://images.gibson.com/Lifestyle/Support/Files/Schematics/GA-5.pdf"
+  - desc: "Gibson, \"GA-5\" factory schematic reprint inside an EL34World page frame. Clean high-contrast copy of the same factory drawing, used to cross-check every value, wiring joint and table figure against the Gibson scan. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Gibson/Gibson_ga_5.pdf"
+  - desc: "Blue Book of Guitar Values, \"Gibson Electric Tube Amplifiers: GA (GA-5 - GA-20) Series\". Supplies the Skylark model name, the 1958–1962 production range, the 4.5 W output rating and the 8-inch Jensen speaker reference (the Gibson sheet itself prints no date or wattage). Lists the preamp tube as 7025 (a low-noise 12AX7)."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-5-ga-20-series/models"
+  - desc: "Gibson, later Crestline \"GA-5\" schematic. A different, later push-pull amplifier under the same model number (6EU7, 6C4, two 6AQ5 and a 6X4 rectifier), cited only to show what this page is not. No part or voltage on this page comes from it. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/gibsonamps/ga5_crest.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]
