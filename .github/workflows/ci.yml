@@ -200,6 +200,9 @@ jobs:
       # hold no raw "<" (which could end their <script> early).
       - run: node --test scripts/check-built-site.mjs
         working-directory: site
+      # The print pack's board pages: no cut goes through a part, nothing is lost.
+      - run: node --test scripts/check-board-pages.mjs
+        working-directory: site
       # The bench calculators and the resistor color-code tool share one reader
       # for 4k7 / 1M / 0.02mfd. A second copy is how "MFD" (the units guide's
       # own word for µF) was refused as a negative.
