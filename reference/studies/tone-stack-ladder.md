@@ -17,9 +17,9 @@ resistor's foot, the
 treble and bass wipers meeting at one output node, the middle capacitor sitting
 on top of a rheostat-wired middle pot.
 
-Sixteen circuits in this archive carry a multi-knob tone network, and each one
-rests on a published factory drawing. Eleven of those drawings have been read at
-lug level. **The canonical network appears on none of them.** Ten draw a
+When this study was written, in August 2026, sixteen circuits in this archive carried a
+multi-knob tone network, each resting on a published factory drawing, and eleven of
+those drawings had been read at lug level. **The canonical network appears on none of them.** Ten draw a
 different wiring of the same parts — a ladder. The eleventh, the tweed Super,
 draws a third network altogether. This is the write-up of that reading: what
 the sheets show, what the difference does to the curve, and how the wrong
@@ -201,9 +201,8 @@ the wiring its own sheet draws:
 [AA1164](/reference/guides/tone-stack-lab/?preset=aa1164#lab) ·
 [5F4](/reference/guides/tone-stack-lab/?preset=5f4#lab).
 Set Bass and Middle to zero on any three-knob preset and watch the curve stop
-around thirty decibels down instead of falling off the chart. Two more drawings
-— the AA764's and the AB165's — are read and gated like the rest; their parts
-are not yet built into lab presets.
+around thirty decibels down instead of falling off the chart. Other drawings, the AA764's and the AB165's among them, are read and gated like the
+rest; their parts are not yet built into lab presets.
 
 ## Why the error propagates
 
@@ -268,8 +267,7 @@ the reference designators out of the site's own preset table — and out of a
 companion table carrying the multi-knob networks the lab does not yet plot —
 walks the nets in each circuit's schematic file, and asserts the node set of
 the wiring each declares: treble-wiper-only output, bass wiper strapped to an
-end lug, mid capacitor on the wiper, and no two stack nodes shorted. It
-currently reports 13 of 13 — the nine multi-knob presets, the AB763's vibrato
+end lug, mid capacitor on the wiper, and no two stack nodes shorted. At the time of this study it reported 13 of 13 — the nine multi-knob presets, the AB763's vibrato
 channel, the AA764's stack, and both of the AB165's channels. A schematic edited
 back toward the joined network, in any of the eleven circuits read at lug level
 and on either channel of the two that draw the ladder twice, fails the build.
@@ -313,18 +311,16 @@ rehosted.
 **Adopted corpus-wide on 2026-08-03.** All eleven schematics draw the network
 their own sheets draw; the board diagrams and their captions follow the same
 sheets; each amp's notes state the wiring in words; and every lab preset
-declares which wiring it is solved with. The wiring gate reports 13 of 13, the
-layout-to-netlist equivalence gate is green, and the [5F4](/amps/5f4/)
+declares which wiring it is solved with. The wiring gate reported 13 of 13 that day and has gained more circuits since, the
+layout-to-netlist equivalence gate was green, and the [5F4](/amps/5f4/)
 agrees with its printed chart, with its phase-inverter
 dispute withdrawn.
 
-Five multi-knob circuits in the archive have not had this reading yet — the
-brown Super 6G4 and Pro 6G5, the blackface Bassman AA864, the tweed Pro 5E5-A
-and the tweed Bassman 5E6-A. Their schematics draw a tone network, but none is
-declared to the wiring gate, so none is held to what this study found. A
-reading pass moves it into the
-count above, and any that turns out to draw something else gets written up here
-the way the 5F4 was.
+Five more multi-knob circuits were unread when the study was published and have been
+read since. The blackface Bassman AA864 draws the ladder. The tweed Pro 5E5-A and tweed
+Bassman 5E6-A draw the same split network as the 5F4. The brown Super 6G4 and Pro 6G5
+draw a fourth form, with the bass control wired as a divider. All five are now held by
+the wiring gate.
 
 The joined network is kept in the solver, and only there — as the reference form
 this study is written against. No preset uses it, because no drawing this

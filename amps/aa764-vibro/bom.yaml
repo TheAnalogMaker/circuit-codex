@@ -33,7 +33,7 @@ items:
   - { ref: C8,  part: "Electrolytic capacitor",     value: "20 µF · 450 V",    role: "Filter, B+1 (reservoir)" }
   - { ref: C9,  part: "Electrolytic capacitor",     value: "20 µF · 450 V",    role: "Filter, B+2 (screen)" }
   - { ref: C10, part: "Electrolytic capacitor",     value: "20 µF · 450 V",    role: "Filter, B+3 (preamp)" }
-  - { ref: C11, part: "Film capacitor",              value: "0.047 µF · 600 V", role: "Across the AC line (period part; omitted in modern builds)" }
+  - { ref: C11, part: "Film capacitor",              value: "0.047 µF · 600 V", role: "Line cap, from the transformer side of the fuse to chassis (period part; omitted in modern builds)" }
   - { ref: V1,  part: "Preamp tube",                 value: "12AX7",            role: "Both audio-path gain stages (V1A/V1B)" }
   - { ref: V2,  part: "Power tube",                  value: "6V6GT",            role: "Single-ended output" }
   - { ref: V3,  part: "Rectifier tube",              value: "5Y3GT",            role: "Full-wave rectifier" }

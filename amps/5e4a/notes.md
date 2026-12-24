@@ -81,8 +81,7 @@ through a 1.5 kΩ stopper.
 
 **Feedback and presence.** A 56 kΩ resistor from the speaker winding lands on
 the driver's cathode, with a 5 kΩ presence pot in series and 0.1 µF from its
-wiper to ground — the tweed presence circuit exactly as the 5F6-A and 5F4 use
-it. At DC the feedback path parallels the driver's 1.5 kΩ cathode resistor with
+wiper to ground — the tweed presence circuit as the 5F4 uses it. At DC the feedback path parallels the driver's 1.5 kΩ cathode resistor with
 roughly 56 kΩ through the output secondary: a 2.6% shift on a 1.6 V node,
 recorded here and not modelled.
 
