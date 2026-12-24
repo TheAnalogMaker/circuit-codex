@@ -4,7 +4,7 @@ maker_style: "Fender-style"
 summary: >-
   The Twin is Fender's flagship: two 12-inch speakers in one cabinet, and a circuit
   that spends fifteen years chasing more clean volume than the speakers of the day
-  could take. It starts in the tweed era as a 25 W pair of 6L6s, gains a third
+  could take. It starts in the tweed era as a 25 W pair of 6L6s, gains a fourth
   preamp tube and a presence control, then in 1957 doubles its output bottles to four
   and adopts the long-tailed-pair inverter that carries it to 80 W. Fixed bias arrives
   earlier in this line than its literature usually places it: the wide-panel amps run
@@ -43,19 +43,21 @@ models:
     years: { start: 1954, end: 1955 }
     wattage: 25
     output: "push-pull 2x6L6G"
-    tubes: [12AY7, 12AY7, 12AY7, 6L6G, 6L6G, 5Y3GT, 5Y3GT]
+    tubes: [12AY7, 12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5Y3GT, 5Y3GT]
     key_change: >-
-      The wide-panel revision retires the octal preamp for three 12AY7s and adds a
-      presence control to the top panel — the first on a Twin. It also doubles the
-      rectifier, running a pair of 5Y3GTs where the 5C8 used a single 5U4G, which is
-      the first sign of the supply-stiffening that defines the rest of the line.
-      Output stays a cathode-biased 6L6 pair at the same 25 W rating.
-    circuit_ref: null
+      The wide-panel revision retires the octal preamp for three 12AY7s (two
+      dual-triode input channels plus a mixer and cathode follower) and one 12AX7
+      paraphase phase inverter, and adds a 5 kΩ presence control to the top panel —
+      the first on a Twin. It also replaces the single 5U4G rectifier with two
+      parallel 5Y3GTs (the schematic notes that earlier units still carried one
+      5U4G). Output stays a cathode-biased 6L6G pair on a shared 250 Ω · 10 W
+      resistor bypassed by 25 µF · 25 V at the same 25 W rating.
+    circuit_ref: "5d8"
     sources:
-      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Twin' — 5D8 preamp three 12AY7, output two 6L6G, two 5Y3GT rectifiers, cathode bias, and a Presence control listed on the 5D8 only"
-        url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-twin"
-      - desc: "Fender 'Twin' 5D8 schematic (drawing F-ED) archived at EL34World, read from the Internet Archive's capture of it at about 675 ppi: the two 6L6G share a 250 Ω 10 W cathode resistor bypassed by 25 µF and their grid leaks return to ground — cathode bias, the arrangement the narrow-panel 5E8 drops. Drawing not reproduced"
+      - desc: "Fender, \"Twin-Amp\" Model 5D8 schematic and layout (drawing code F-ED). Supplies every component value, the tube complement, the cathode-bias output stage, the dual 5Y3GT rectifiers and the printed layout voltages. Not reproduced here; archived at EL34World."
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_twin_5d8.pdf"
+      - desc: "Mojotone/Ampwares, Fender field guide, \"Wide Panel Tweed Twin\". Supplies the approximate wide-panel production window and 25 W output rating, and lists a Presence control on the 5D8 only. Note: the field guide lists three 12AY7s without the 12AX7 inverter printed on Fender drawing F-ED."
+        url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-twin"
   - designation: "5E8 / 5E8-A"
     name: "Twin 5E8 and 5E8-A (narrow-panel tweed)"
     years: { start: 1955, end: 1957 }

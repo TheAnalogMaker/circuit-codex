@@ -286,6 +286,11 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "5d8": "Wide-panel tweed cathode-follower treble/bass network (Fender drawing F-ED): "
+           "220 pF feeds the 1 MOhm Treble pot (0.003 uF shunt to ground), while 0.1 uF feeds "
+           "a 270 kOhm leak and a 270 kOhm series resistor into a 2 MOhm Bass pot bridged by "
+           "100 pF (hot to wiper) and 0.0047 uF (wiper to cold) over a 56 kOhm foot resistor, "
+           "with 270 kOhm linking Bass wiper to Treble wiper. No lab model.",
     "b15nf": "Two identical passive Bass + Treble boards (one per channel), related to "
              "the B-15N James board but with a difference the james model does not "
              "represent: a 270 kOhm resistor shunts the Bass wiper node to ground. "

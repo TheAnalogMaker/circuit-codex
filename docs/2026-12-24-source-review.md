@@ -284,3 +284,13 @@ Every part value we could read and every connection matched. Fixed:
 
 Open: only the last digit of C23 is legible. The sheet draws each end of the reverb unit as
 one square, and we read each as two contacts.
+
+### 5D8 (Fender drawing F-ED, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The simulation held the output plates at the supply's 390 V. Fender prints 380 V there.
+- A junction in the phase inverter was missing its dot.
+
+Open: Fender prints no speaker impedance for the main speakers, no pot tapers and no
+transformer numbers.

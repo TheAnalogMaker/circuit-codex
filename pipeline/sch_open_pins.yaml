@@ -118,6 +118,11 @@ amps:
       reason: "The F-EF sheet draws each input jack as its tip and its normalling contact only, with no sleeve, so the sheet leaves the sleeve pin unwired rather than assert a connection the source does not show."
       added: 2026-10-02
 
+  5d8:
+    - pin: VR5.3
+      reason: "Presence is wired as a rheostat (hot lug on V4A's cathode, wiper to C10 and ground); both pages of Fender drawing F-ED leave its cold lug open."
+      added: 2026-12-24
+
   s1484:
     - pin: R51.1
       reason: "Tremolo Speed is a rheostat on the factory drawing: the wiper goes to the junction of C21 and C22, one end goes on through R52 to the ground bus, and the other end is drawn with no lead at all, so that lug is free in the amplifier as well as on the sheet."

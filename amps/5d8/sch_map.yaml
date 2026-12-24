@@ -1,0 +1,23 @@
+# amps/5d8/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code. See docs/schematic-nets.md.
+#
+# Input jacks J1-J4 draw their switch contacts (cx:JACK_SW), closed with
+# nothing plugged in: J1's contact ties V1A's grid (G1A) to VR1's hot lug
+# (leaving RG1 and C1 across named DC nodes G1A/0 and SUM1/G1A), J3's ties
+# V2A's grid (G2A) to VR2's hot lug (leaving RG3 and C2 across G2A/0 and
+# SUM2/G2A), and J2/J4 ground V1B/V2B grids directly (shorting RG2 and RG4).
+
+anchors:
+  T2.1: PL                 # OT primary, V5 plate end; both plate ends share one modelled node
+  T2.2: BP1                # OT primary centre tap (the B+1 rail)
+  T2.3: PL                 # OT primary, V6 plate end (equal currents, equal volts)
+  T2.4: "0"                # OT secondary hot — DC ground for RNF 27 kΩ return
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+
+netlist_undrawn:
+  RG3A: "V3A's grid return. At DC it runs through the two 270 kΩ mixers (RM5, RM6) and the two 1 MΩ volume pots (VR1, VR2), all drawn on the sheet."
+  RG4A: "V4A's grid return. At DC it runs through the 270 kΩ link (RTM1), the 2 MΩ bass pot (VR4) and the 56 kΩ foot resistor (RBF1), in parallel with RSL1 and RSH1, all drawn on the sheet."
