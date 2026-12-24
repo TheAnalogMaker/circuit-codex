@@ -14,7 +14,7 @@ topology:
   tone_stack: single-knob
 lineage:
   derived_from: []   # 5A5 and 5B5 have no circuit pages yet — see history/families/pro.yaml
-  influenced: []     # 5D5 and 5E5 sit between this circuit and the 5E5-A
+  influenced: ["5d5"]
 conventions:
   designators: functional   # designators carry a role code (RL plate load, RD dropper, RK cathode resistor, CF filter cap)
   notation: us

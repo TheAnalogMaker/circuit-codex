@@ -161,4 +161,4 @@ site documents — and the metadata carries the derivation edge. The brown
 circuit keeps the tweed Pro's 40 W-class output pair and its Presence control,
 and replaces the tube rectifier with silicon diodes, the split-load cathodyne
 with a long-tailed pair, and adds a harmonic vibrato. It is the same shape of redesign the 6G3 applies to the tweed
-Deluxe. Behind the 5E5-A stand the earlier tweed Pros, the [5C5](/amps/5c5/) and the 5D5.
+Deluxe. Behind the 5E5-A stand the earlier tweed Pros, the [5C5](/amps/5c5/), [5D5](/amps/5d5/) and [5E5](/amps/5e5/).

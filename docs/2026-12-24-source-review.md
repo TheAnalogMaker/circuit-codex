@@ -360,3 +360,13 @@ Every part value, connection, tube pin and printed voltage matched. Fixed:
 
 Open: the fuse is 3 A on the schematic and 2 A on the layout. Neither page prints a taper for
 the Treble pots or a voltage for the inverter's supply.
+
+### 5D5 (Fender drawing I-ED, schematic and layout)
+
+Every part value, connection, tube pin and printed voltage matched. Fixed:
+
+- The parts list had the two output tubes in each other's sockets, on each other's
+  transformer leads. Built that way, the feedback would have had the wrong sense.
+
+Open: which input jack goes to which half of each 12AY7 is a probable reading, because each
+pair of wires shares an eyelet. Fender prints no voltage at the output plates.

@@ -181,6 +181,9 @@ UNCHECKED_NETWORKS = {
            "together to feed V1B's grid. No lab model.",
     "5d3": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "and a 0.005 uF cut path, with its wiper feeding the next grid. No lab model.",
+    "5d5": "Single-knob blend as the 5D3 draws it: the 1 M tone pot divides between a "
+           "500 pF mica treble path (from channel 1's coupler node) and a 0.005 uF cut "
+           "path, with its wiper feeding the V3A grid bus. No lab model.",
     "5e2": "Pre-volume single-knob blend (E-EE, both pages): 500 pF from V1A's plate to "
            "one end of the 250 k tone pot, 0.005 uF from the other end to ground, and "
            "the tone wiper tied to the 1 M volume pot's top lug alongside the 100 k "

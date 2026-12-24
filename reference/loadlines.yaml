@@ -199,6 +199,34 @@ stages:
     part number or impedance printed on I-ED)
   sim_ip_ma: 39.3458
   sim_ig2_ma: 2.5013
+- amp: '5d5'
+  name_style: Wide-panel Tweed Pro-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 370.0
+  screen_node: BP2
+  screen_v: 275.277
+  cathode_node: K66
+  cathode_v: 20.924
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G6A
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull (impedances not marked) — Push-pull output transformer (primary leads red
+    CT, green, brown on page 2) feeding the main and extension speaker jacks; no part number or impedance
+    printed
+  sim_ip_ma: 39.3458
+  sim_ig2_ma: 2.5013
 - amp: '5d8'
   name_style: Wide-panel Tweed Twin-style
   tube: '5881'

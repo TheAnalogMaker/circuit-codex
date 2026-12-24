@@ -92,15 +92,19 @@ models:
     years: { start: 1953, end: 1955 }
     wattage: 20
     output: "push-pull 2x6L6G"
-    tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4]
+    tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
     key_change: >-
       The wide-panel tweed cabinet revision, still cathode-biased with a
-      single tone control and separate mic/instrument volumes, and the first Pro whose drawing builds in a negative-feedback loop (the 5C5 layout
+      single tone control and two volume controls (left unlabelled on the
+      factory sheets, named mic and instrument in the field guide). It is the
+      first Pro whose drawing builds in a negative-feedback loop (the 5C5 layout
       already shows an external-speaker jack and notes a feedback resistor on later
       models) — the loop this line's next revision (5E5) would remove and the one after
       that (5E5-A) would restore.
-    circuit_ref: null
+    circuit_ref: "5d5"
     sources:
+      - desc: "Fender 'Pro-Amp' Model 5D5 schematic and layout (I-ED) — the 5D5's own page carries the full component-level citation; both pages letter the rectifier 5U4G"
+        url: "https://schematicheaven.net/fenderamps/pro_5d5_schem.pdf"
       - desc: "Mojotone Fender Field Guide, 'Fender Wide Panel Tweed Pro' — Model 5D5 (1953-1955), 18-25 W, 1x15\" Jensen P15N, cathode-biased, 12AY7 mic/instrument preamp + 12AX7 phase inverter + 2x6L6G + 5U4 rectifier, single tone control, external-speaker jack and negative-feedback loop added on this revision"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-pro"
 
@@ -192,9 +196,9 @@ notes: >-
   guide as a running change to the 6G5, and the row above carries the pair's
   shared 1960-1963 window under a combined designation — the same treatment
   the Super line's 6G4 / 6G4-A row gets. A contributor drawing the -A should
-  split it into a row of its own here, not a new family. Four circuits in this
-  line have full entries — the TV-front 5C5, the narrow-panel 5E5 and 5E5-A, and
-  the brown 6G5. The 6G5 drawing has no lamp or photocell, so its effect is a
-  harmonic vibrato, as the field guide says; earlier versions of this page
-  called it an optical tremolo. Every other row is history only, until the
-  circuit behind it is drawn.
+  split it into a row of its own here, not a new family. Five circuits in this
+  line have full entries — the TV-front 5C5, the wide-panel 5D5, the narrow-panel
+  5E5 and 5E5-A, and the brown 6G5. The 6G5 drawing has no lamp or photocell, so
+  its effect is a harmonic vibrato, as the field guide says; earlier versions of
+  this page called it an optical tremolo. Every other row is history only, until
+  the circuit behind it is drawn.
