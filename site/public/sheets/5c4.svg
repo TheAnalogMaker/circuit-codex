@@ -458,8 +458,22 @@
 <text x="1587.8" y="1425.5" font-size="16.8" font-weight="700" text-anchor="middle" fill="#1c1812">B+1</text>
 <text x="2035.8" y="1425.5" font-size="16.8" font-weight="700" text-anchor="middle" fill="#1c1812">B+2</text>
 <text x="2483.8" y="1425.5" font-size="16.8" font-weight="700" text-anchor="middle" fill="#1c1812">B+3</text>
+<text x="649.8" y="274.4" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="P1" data-at="V1A plate, pin 6">(26.8 V)</text>
+<text x="649.8" y="466.4" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="P1" data-at="V1B plate, pin 1">(26.8 V)</text>
+<text x="649.8" y="754.4" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="P2" data-at="V2A plate, pin 6">(26.8 V)</text>
+<text x="649.8" y="946.4" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="P2" data-at="V2B plate, pin 1">(26.8 V)</text>
+<text x="1549.8" y="430.4" font-size="16.4" font-weight="700" text-anchor="end" fill="#285a86" font-style="italic" data-layer="volts" data-net="P3A" data-at="V3A plate, pin 6">(181 V)</text>
+<text x="1549.8" y="552.3" font-size="16.4" font-weight="700" text-anchor="end" fill="#285a86" font-style="italic" data-layer="volts" data-net="K3" data-at="V3A cathode, pin 8">(1.9 V)</text>
+<text x="1549.8" y="878.4" font-size="16.4" font-weight="700" text-anchor="end" fill="#285a86" font-style="italic" data-layer="volts" data-net="P3B" data-at="V3B plate, pin 1">(181 V)</text>
+<text x="1549.8" y="1000.3" font-size="16.4" font-weight="700" text-anchor="end" fill="#285a86" font-style="italic" data-layer="volts" data-net="K3" data-at="V3B cathode, pin 3">(1.9 V)</text>
+<text x="2326.7" y="380.4" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BP2" data-at="V4 screen, pin 4">(306 V)</text>
+<text x="2253.8" y="458.4" font-size="16.4" font-weight="700" text-anchor="end" fill="#285a86" font-style="italic" data-layer="volts" data-net="KOUT" data-at="V4 cathode, pin 8">(23.6 V)</text>
+<text x="2326.7" y="828.4" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BP2" data-at="V5 screen, pin 4">(306 V)</text>
+<text x="2253.8" y="906.4" font-size="16.4" font-weight="700" text-anchor="end" fill="#285a86" font-style="italic" data-layer="volts" data-net="KOUT" data-at="V5 cathode, pin 8">(23.6 V)</text>
 <text x="1353.8" y="1551.3" font-size="16.4" font-weight="700" text-anchor="start" fill="#6b5d47" data-layer="volts" data-net="BP1" data-at="CF1A supply">[390 V]</text>
 <text x="1513.8" y="1551.3" font-size="16.4" font-weight="700" text-anchor="start" fill="#6b5d47" data-layer="volts" data-net="BP1" data-at="CF1B supply">[390 V]</text>
+<text x="1961.8" y="1551.3" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BP2" data-at="CF2 supply">(306 V)</text>
+<text x="2409.8" y="1551.3" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BP3" data-at="CF3 supply">(278 V)</text>
 <text x="163.8" y="115.3" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Channel 1 — V1 12AY7 (early: 6SC7), paralleled, grid-leak biased</text>
 <text x="67.8" y="635.3" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Channel 2 — V2 12AY7 (early: 6SC7), paralleled, grid-leak biased</text>
 <text x="1411.8" y="171.3" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Paraphase inverter — V3 12AX7 (early: 6SC7)</text>
@@ -470,8 +484,10 @@
 <text x="83.8" y="1737.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">joined</text>
 <polyline points="153.6,1732.5 177.6,1732.5" fill="none" stroke="#1c1812" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="165.6,1721.3 165.6,1743.7" fill="none" stroke="#1c1812" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="185.6" y="1737.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">crossing, not joined</text>
-<text x="340.1" y="1737.3" font-size="15.6" font-weight="700" fill="#6b5d47" text-anchor="start">[370 V]</text>
-<text x="395.1" y="1737.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">supply voltage the simulation is given</text>
+<text x="340.1" y="1737.3" font-size="15.6" font-weight="700" fill="#285a86" text-anchor="start" font-style="italic">(1.8 V)</text>
+<text x="391.1" y="1737.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">worked out by the simulation, where the source gives no figure or a disputed one</text>
+<text x="921.3" y="1737.3" font-size="15.6" font-weight="700" fill="#6b5d47" text-anchor="start">[370 V]</text>
+<text x="976.3" y="1737.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">supply voltage the simulation is given</text>
 <text x="67.8" y="1764.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Version drawn: the latest one, with miniature preamp tubes (V1, V2 12AY7; V3 12AX7). Both Fender pages draw 6SC7 octals and give these types in parentheses. The pins numbered here on V1–V3 are the miniatures', from their data sheets; Fender's layout numbers only the octal sockets.</text>
 <text x="67.8" y="1786.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Neither page prints any voltage. B+1 (+390 V) is assumed, borrowed from the 5E4-A Super, a different circuit. The figures in blue are simulated.</text>
 <text x="67.8" y="1807.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Volume controls: each coupler feeds the wiper; the clockwise ends are joined at V3A's grid and the other ends are grounded, as both pages show.</text>
