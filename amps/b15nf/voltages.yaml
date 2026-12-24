@@ -1,0 +1,26 @@
+# Voltages printed beside tube pins and nodes on the official Ampeg
+# "MODEL NOS B-12-NF & B-15-NF" schematic (U.S. Patent 3183305, page -58-).
+# Sheet notes: "Voltage reading with 20,000 Ω/volt meter." and
+# "D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED."
+#
+# BP1 = +430 V (both 6L6GC plates / OT-214 centre tap / CF1 reservoir) and
+# NBIAS = -50 V (fixed-bias line between the two 270 kΩ grid returns) are
+# driven in netlist.cir; every other node is solved from the drawn parts.
+source: "Ampeg \"MODEL NOS B-12-NF & B-15-NF\" factory schematic (manual page -58-): 165 V / 2.2 V and 175 V / 2 V at each channel's two 6SL7 stages; 235 V / 2.4 V (pins 2/3) and 225 V / 2.2 V (pins 5/6) at V3; 430 V at both 6L6GC plates, 425 V at their screens, −50 V at the fixed-bias line. Sheet note: 'Voltage reading with 20,000 Ω/volt meter. D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED.'"
+nodes:
+  BP2: { chart: 425, tol_pct: 8,  note: "6L6GC screen node after RD1 1 kΩ · 10 W dropper from BP1 (430 V); CF2 40 µF · 500 V filter" }
+  P1A: { chart: 165, tol_pct: 20, note: "Channel 1 first 6SL7 stage (pin 5), 470 kΩ load; 20,000 Ω/V meter loading accounts for simulating slightly high" }
+  K1A: { chart: 2.2, tol_pct: 20, note: "Channel 1 first stage cathode (pin 6), 5.6 kΩ unbypassed" }
+  P1B: { chart: 175, tol_pct: 20, note: "Channel 1 second 6SL7 stage (pin 2), 220 kΩ load" }
+  K1B: { chart: 2,   tol_pct: 20, note: "Channel 1 second stage cathode (pin 3), 2.2 kΩ unbypassed" }
+  P2A: { chart: 165, tol_pct: 20, note: "Channel 2 first 6SL7 stage (pin 5), 470 kΩ load" }
+  K2A: { chart: 2.2, tol_pct: 20, note: "Channel 2 first stage cathode (pin 6), 5.6 kΩ unbypassed" }
+  P2B: { chart: 175, tol_pct: 20, note: "Channel 2 second 6SL7 stage (pin 2), 220 kΩ load" }
+  K2B: { chart: 2,   tol_pct: 20, note: "Channel 2 second stage cathode (pin 3), 2.2 kΩ unbypassed" }
+  P3B: { chart: 235, tol_pct: 20, note: "Driver V3 unit 2 plate (pin 2), 120 kΩ load off BP4" }
+  K3B: { chart: 2.4, tol_pct: 20, note: "Driver V3 unit 2 cathode (pin 3), stacked over RK3B 220 Ω to K3A with RNFB 10 kΩ returning here from OT green" }
+  P3A: { chart: 225, tol_pct: 20, note: "Driver V3 unit 1 plate (pin 5), inverted half, 120 kΩ load off BP4" }
+  K3A: { chart: 2.2, tol_pct: 20, note: "Driver V3 unit 1 cathode (pin 6), shared RK3A 1 kΩ bypassed by CK3A 25 µF to interlock (F) / ground" }
+  BP3: { chart: null, note: "informational — shared preamp rail after RD2 22 kΩ · 1 W from BP2 (CF3 40 µF · 500 V)" }
+  BP4: { chart: null, note: "informational — driver rail after RD3 22 kΩ · 1 W from BP2 (CF4 40 µF · 500 V)" }
+  NPP: { chart: null, note: "informational — paraphase divider midpoint (RP1 470 kΩ / RP2 510 kΩ)" }

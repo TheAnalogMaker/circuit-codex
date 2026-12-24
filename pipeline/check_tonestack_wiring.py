@@ -228,6 +228,11 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "b15nf": "Two identical passive Bass + Treble boards (one per channel), related to "
+             "the B-15N James board but with two differences the james model does not "
+             "represent: a 270 kOhm resistor shunts the Bass wiper node to ground, and "
+             "the Treble pot wiper is strapped to its top lug where the 270 kOhm mixing "
+             "resistor leaves. No lab model.",
 }
 
 

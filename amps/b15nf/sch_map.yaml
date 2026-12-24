@@ -1,0 +1,17 @@
+# amps/b15nf/sch_map.yaml — schematic <-> netlist reconciliation.
+# See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT-214 primary, V4 plate end (brown) — primary DCR omitted
+  T2.2: BP1                # OT-214 primary centre tap (BP1, 430 V)
+  T2.3: BP1                # OT-214 primary, V5 plate end (blue)
+  T2.4: "0"                # OT-214 secondary 16 Ω green tap — DCR folded to ground (RNFB DC return)
+  T2.5: "0"                # OT-214 secondary black common — grounded via speaker plug pin 2–3 jumper
+
+netlist_undrawn:
+  RVR1: "Channel 1 volume VR1 — the netlist models its 1 MΩ track as a DC grid return (G1B -> 0); the sheet draws the pot VR1."
+  RVR4: "Channel 2 volume VR4 — the same, for G2B."
+  RG3B: "Driver grid DC return, lumped at 1 MΩ (G3B -> 0); on the sheet the return runs back through RM1/RM2 and both tone boards' 120 kΩ links, Bass pots, and 22 kΩ / 270 kΩ legs to ground."
+
+# Draft landing: leave unclaimed until maintainer review.
+# schematic_claim: verified

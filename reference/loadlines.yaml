@@ -911,6 +911,33 @@ stages:
     scan
   sim_ip_ma: 28.8742
   sim_ig2_ma: 0.8467
+- amp: 'b15nf'
+  name_style: Ampeg B-15NF Portaflex-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP1
+  plate_v: 430.0
+  screen_node: BP2
+  screen_v: 424.282
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -50.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -50.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Ampeg OT-214 — Push-pull primary (blue/CT/brown); tapped secondary (green 16 Ω, yellow
+    8 Ω, black common to interlock F)
+  sim_ip_ma: 21.5654
+  sim_ig2_ma: 0.369
 - amp: 'dr103'
   name_style: Hiwatt Custom 100-style
   tube: 'EL34'

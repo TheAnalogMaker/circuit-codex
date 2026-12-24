@@ -1,0 +1,37 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: b15nf
+name_style: "Ampeg B-15NF Portaflex-style"
+family: other
+era:
+  # Model production years matching history/families/ampeg-portaflex.yaml.
+  # The published B-12-NF & B-15-NF sheet itself carries no issue date.
+  start: 1965
+  end: 1971
+wattage: 25
+tubes: [6SL7, 6SL7, 6SL7, 6L6GC, 6L6GC, 5AR4]
+topology:
+  rectifier: { kind: tube, type: "5AR4" }
+  bias: fixed              # −50 V line from 10D6 half-wave supply, 270 kΩ grid returns, cathodes grounded
+  phase_inverter: paraphase  # self-balancing (floating) paraphase: 470 kΩ / 510 kΩ divider across V3 plates
+  tone_stack: per-channel-tb # each channel has its own passive Bass + Treble P.E.C. board with 270 kΩ wiper shunt and rheostat Treble
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: us
+  designators: functional  # the B-12-NF / B-15-NF sheet prints no passive designators; only V1–V6, PT-108 and OT-214
+sources:
+  - desc: "Ampeg, \"MODEL NOS B-12-NF & B-15-NF\" factory schematic (U.S. Patent 3183305, manual page -58-). Supplies every component value, the circuit topology, the transformer part numbers (PT-108 and OT-214), the tube strip (6SL7, 6SL7, 6SL7, 6L6GC, 6L6GC, 5AR4), and all printed DC voltages, with the notes \"Voltage reading with 20,000 Ω/volt meter\" and \"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED\". The sheet carries no issue date, no passive reference designators and no printed layout drawing. Not reproduced here."
+    url: "https://ampeg.com/data/6/0a000509142f661ff7d9e701b/application/pdf/"
+  - desc: "Wikipedia, \"Ampeg Portaflex\". Supplies the mid-1965 introduction of the fixed-bias, single-baffle revision and the 25 W model lineage."
+    url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
+  - desc: "RCA, 6SL7-GT data sheet (November 5, 1954). Supplies the Class A1 operating anchor behind the site's 6SL7GT model (Va = 250 V, Vg = −2 V, Ia = 2.3 mA, rp = 44 kΩ, gm = 1600 µmho, µ = 70) and the 8BD octal basing (pins 1/2/3 unit 2, pins 4/5/6 unit 1)."
+    url: "https://frank.pocnet.net/sheets/049/6/6SL7GT.pdf"
+  - desc: "RCA, 6L6-GC data sheet (DATA 1, August 1960). Supplies the Class A1 operating anchor and design-maximum limits behind the site's 6L6GC model (30 W plate dissipation, 500 V plate, 450 V screen)."
+    url: "https://frank.pocnet.net/sheets/049/6/6L6GC.pdf"
+  - desc: "General Electric, 5AR4 data sheet (and Mullard GZ34 data sheet, Issue 2). Supplies the 5AR4-to-GZ34 equivalence and 5DA basing used by the site's GZ34 rectifier model."
+    url: "https://frank.pocnet.net/sheets/093/5/5AR4.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]
