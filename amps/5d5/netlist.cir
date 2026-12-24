@@ -1,0 +1,78 @@
+* 5D5 (Wide-panel Tweed Pro-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5D5
+* (I-ED) drawing's component values and page-2 eyelet voltages (see meta.yaml);
+* no drawing reproduced.
+*
+* DC conventions:
+*  - B+1 driven at 370 V, the figure printed beside the parallel reservoir
+*    capacitors on page 2. The rectifier and power transformer are not modelled;
+*    every downstream node is DERIVED by simulation.
+*  - Output-transformer primary DCR is omitted (6L6G plates sit on BP1).
+*  - The 6L6G pair uses models/5881.inc per reference/tubes/6l6g.yaml (no
+*    separate coke-bottle 6L6G model is carried; see that file's caveat).
+*  - Both halves of V1 (12AY7) are strapped in parallel for channel 1, and both
+*    halves of V2 (12AY7) for channel 2, matching page 2's socket wiring; all
+*    four cathodes share RK1 (470 Ω · 1 W) and CK1 (25 µF · 25 V).
+*  - No grid-current model is carried, so the paraphase junction GPI and both
+*    output grids (G6A, G6B) idle at exactly 0 V.
+*  - RFB (1 MΩ) runs from G6A to the output transformer secondary's hot end,
+*    which is grounded through the secondary winding (DCR omitted), so it
+*    lands on node 0 here.
+*  - DC-open capacitors whose two leads both land on named DC nodes are
+*    modelled for routing completeness; filter cans and tone/volume network
+*    parts stay out except the two volume pots' DC return paths (RV1, RV2).
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 370
+
+* rail droppers — 10 kΩ · 1 W then 10 kΩ · 1 W (4 × 16 µF / 450 V cans)
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+
+* V1 12AY7 — channel 1, both triodes in parallel (no 68 kΩ stoppers)
+RL1 BP3 PAY1 100k
+XV1A PAY1 GAY1 KAY 12AY7
+XV1B PAY1 GAY1 KAY 12AY7
+RG1 GAY1 0 1meg
+RG2 GAY1 0 1meg
+
+* V2 12AY7 — channel 2, both triodes in parallel (no 68 kΩ stoppers)
+RL2 BP3 PAY2 100k
+XV2A PAY2 GAY2 KAY 12AY7
+XV2B PAY2 GAY2 KAY 12AY7
+RG3 GAY2 0 1meg
+RG4 GAY2 0 1meg
+
+* shared cathode across all four 12AY7 triodes
+RK1 KAY 0 470
+CK1 KAY 0 25u
+
+* V3A 12AX7 driver — grid returns through both 1 MΩ volume pots
+RL3 BP3 P3A 100k
+XV3A P3A G3A K3A 12AX7
+RV1 G3A 0 1meg
+RV2 G3A 0 1meg
+RK2 K3A 0 1.5k
+CK2 K3A 0 25u
+
+* V3B 12AX7 self-balancing paraphase inverter (50 kΩ return, not 56 kΩ)
+RL4 BP3 P3B 100k
+XV3B P3B GPI K3B 12AX7
+RK3 K3B 0 1.5k
+RPA G6A GPI 220k
+RPB G6B GPI 270k
+RPT GPI 0 50k
+RFB G6A 0 1meg
+CB1 P3A P3B 100p
+
+* V4/V5 6L6G push-pull pair (5881 family model) — shared 250 Ω · 10 W cathode
+XV4 BP1 BP2 G6A K66 5881
+XV5 BP1 BP2 G6B K66 5881
+RK66 K66 0 250
+CK3 K66 0 25u
+
+* DC-open interstage couplers (both leads on named DC nodes)
+CC3 P3A G6A 0.05u
+CC4 P3B G6B 0.05u

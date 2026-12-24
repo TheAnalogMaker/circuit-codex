@@ -170,6 +170,9 @@ UNCHECKED_NETWORKS = {
     # (trebleCutElements) but not the blend, and the two are different networks.
     "5d3": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "and a 0.005 uF cut path, with its wiper feeding the next grid. No lab model.",
+    "5d5": "Single-knob blend as the 5D3 draws it: the 1 M tone pot divides between a "
+           "500 pF mica treble path (from channel 1's coupler node) and a 0.005 uF cut "
+           "path, with its wiper feeding the V3A grid bus. No lab model.",
     "5e3": "Single-knob blend inside the interactive volume pair: the 1 M tone pot "
            "runs from the instrument volume's wiper (the C1 coupler node) through 500 pF "
            "to one end and through 0.005 uF to ground from the other, with its wiper on "
