@@ -217,7 +217,7 @@ def draw_channel(
 
 # ============================ TITLE NOTES ====================================
 s.note('Fender "Tremolux" Model 6G9-B (drawing code C-FB, marked P/B) · Rails: B+1 +365 V (reservoir · OT centre tap) · B+2 +364 V (node A, post-choke: 6L6GC screens and tremolo) · B+3 +310 V (phase inverter) · B+4 +275 V (preamp) · bias line −36 V. No standby switch.')
-s.note('Schematic vs. layout: RNFB is drawn 100 kΩ (schematic page); the layout page prints 56 kΩ. The layout page alone prints 117 V AC mains, 330 V AC per side on the HT secondary and +363 V on the 6L6GC screen pins, plus the bare CW lugs on both Bass pots and the Speed wiper strap.')
+s.note('Schematic vs. layout: RNFB is drawn 100 kΩ (schematic page); the layout page prints 56 kΩ. The layout page alone prints 117 V AC mains, 330 V AC per side on the HT secondary (second figure unclear, possibly 350) and +363 V on the 6L6GC screen pins, plus the bare CW lugs on both Bass pots and the Speed wiper strap.')
 s.note('Omitted: the 5 V and 6.3 V heater windings, tube filaments and the two parallel speakers on JSPK (size and impedance not printed). Jacks are drawn with nothing plugged in. V3 is drawn; its DC operating point is excluded from the netlist.')
 
 # ============================ NORMAL CHANNEL (V1) ============================

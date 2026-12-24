@@ -9,20 +9,23 @@
 # TREMOLO CONDITION. V3 (12AX7) is excluded from netlist.cir: neither its
 # running phase-shift oscillator (V3A) nor the cathode follower direct-coupled
 # to it (V3B) has a static operating point. Their printed voltages (+190 V /
-# +1.7 V on V3A, +364 V / +200 V on V3B) are reported in notes.md, not gated.
-source: "Fender \"Tremolux\" Model 6G9-B drawing (C-FB, marked P/B), two pages: schematic and layout (https://schematicheaven.net/fenderamps/tremolux_6g9b_schem.pdf), printed voltages. Both pages print:
-  +365 V (reservoir / OT centre tap, and both 6L6GC plates), +364 V (node A after choke,
-  tremolo follower plate), +310 V (phase-inverter supply), +275 V (preamp
+# +1.7 V on V3A, +364 V or +365 V / +200 V on V3B) are reported in notes.md, not gated.
+source: "Fender \"Tremolux\" Model 6G9-B drawing (C-FB, marked P/B), two pages: schematic and layout (https://schematicheaven.net/fenderamps/tremolux_6g9b_schem.pdf), printed voltages. Both pages letter:
+  +365 V (reservoir / OT centre tap, and both 6L6GC plates), +364 V (node A after choke), +310 V (phase-inverter supply), +275 V (preamp
   supply), +180 V (all four 7025 plates), +1.3 V (V1A and V2A cathodes),
   +1.5 V (shared V1B/V2B cathode, node B), +225 V and +215 V (phase-inverter
-  plates), +19 V (joined inverter cathodes), +17.5 V (inverter tail junction),
+  plates), +19 V (joined inverter cathodes), +17.3 V (inverter tail junction;
+  the last figure is small and partly filled in),
   -36 V (bias supply line — neither page prints a figure at the 6L6GC grid pins),
-  and in the excluded tremolo bottle +190 V / +1.7 V / +364 V / +200 V. Layout
+  and in the excluded tremolo bottle +190 V and +200 V. The oscillator cathode is
+  +1.7 V on the layout; the schematic shows the figures 17 with no visible point.
+  The follower plate is +364 V on the schematic and reads +365 V on the layout. Layout
   page only: +363 V at both 6L6GC screen pins (pin 4) and +364 V at both pin 6
-  tie points; 330 V AC on both GZ34 plates; 117 V AC on the mains cord."
+  tie points; 330 V AC on both GZ34 plates (the second figure is filled in, so
+  350 V cannot be ruled out); 117 V AC on the mains cord."
 output_plate_chart: 365   # printed +365 V at both 6L6GC plates on both pages; see docs/schema.md
 nodes:
-  BP:    { chart: 365, tol_pct: 8,  note: "reservoir and OT primary centre tap — driven directly; both pages also print +365 V at both 6L6GC plates (primary DCR omitted)" }
+  BP:    { chart: 365, tol_pct: 8,  note: "reservoir and OT primary centre tap — driven directly; both pages also letter the 6L6GC plates +365 V (the last figure at one plate on the layout is unclear, 365 or 366; primary DCR omitted)" }
   BA:    { chart: 364, tol_pct: 8,  note: "node A, post-choke (TR2-125C3A) — solved through an estimated 75 Ω winding DCR (stated in netlist.cir); internal target" }
   BB:    { chart: 310, tol_pct: 8,  note: "phase-inverter supply, one 10 kΩ · 1 W dropper below node A — internal target" }
   BC:    { chart: 275, tol_pct: 8,  note: "Normal and Bright preamp supply, a second 10 kΩ · 1 W dropper below +310 V — internal target" }
@@ -41,10 +44,10 @@ nodes:
     disputed: true
     dispute_note: "The printed plate voltages (+225 V on 82 kΩ, +215 V on 100 kΩ off +310 V) imply (310 − 225)/82 kΩ = 1.04 mA and (310 − 215)/100 kΩ = 0.95 mA, for 1.99 mA total tail current. Across the printed 820 Ω + 6.8 kΩ + (4.7 kΩ ‖ 100 kΩ) tail chain (12.11 kΩ; 11.96 kΩ with the layout's 56 kΩ feedback resistor), 1.99 mA requires +24.1 V at the joined cathodes (+23.8 V with 56 kΩ), not +19 V. This simulation finds 1.95 mA and +23.6 V (+24.4 %). See JPI."
   JPI:
-    chart: 17.5
+    chart: 17.3
     tol_pct: 20
     disputed: true
-    dispute_note: "Half of the same self-contradiction as KPI. The printed +17.5 V at the 6.8 kΩ / 4.7 kΩ junction implies only 1.55 mA (17.5 / 11.29 kΩ), which would leave the inverter plates near +248 V and +234 V rather than +225 V and +215 V. The printed 1.99 mA implied by the plates requires +22.5 V here (+22.2 V with the layout's 56 kΩ feedback resistor). This simulation lands at +22.0 V (+25.9 %)."
+    dispute_note: "Half of the same self-contradiction as KPI. The last figure is small and partly filled in; it reads as 17.3 V. At the junction of the 820 Ω, the 6.8 kΩ and the two 1 MΩ grid leaks, +17.3 V implies only 1.53 mA (17.3 V / 11.29 kΩ), which would leave the inverter plates near +244 V and +237 V rather than +225 V and +215 V. The 1.99 mA implied by the plates requires +22.5 V here (+22.2 V with the layout's 56 kΩ feedback resistor). The printed 1.7 V across the 820 Ω (19 − 17.3) is 2.07 mA and agrees with the plates. This simulation lands at +22.0 V (+27.3 %)."
   NFB:   { chart: null, note: "negative-feedback junction (6.8 kΩ / 4.7 kΩ / RNFB) — printed on neither page" }
   GPIA:  { chart: null, note: "phase-inverter hot grid — printed on neither page" }
   GPIB:  { chart: null, note: "phase-inverter cold grid — printed on neither page" }

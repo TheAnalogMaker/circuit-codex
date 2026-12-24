@@ -21,7 +21,7 @@
 *   feedback resistor's far end (speaker hot) returns to ground at DC.
 *   RNFB — the two factory pages disagree: the schematic prints 100k and the
 *   layout prints 56k. This netlist uses the schematic page's 100k; changing
-*   it to 56k shifts the NFB node by less than a tenth of a volt at DC because
+*   it to 56k lowers the NFB node by about 0.3 V at DC (8.8 V to 8.5 V), because
 *   it sits in parallel with the 4.7k foot resistor.
 *   The bias supply (100k-5% off one HT leg, diode, 33k-5% bleeder, 25 uF /
 *   50 V filter with + to ground) is AC/ripple hardware replaced by the ideal
