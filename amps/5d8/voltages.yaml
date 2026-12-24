@@ -5,15 +5,17 @@
 #
 # B+1 is driven at the printed +390 V reservoir node. Downstream rails get 8%
 # internal tolerance; tube pins get Fender's printed 20%.
-source: "Fender \"Twin-Amp\" Model 5D8 layout drawing (F-ED), page 1: rails +390/+285/+220/+170 V; 6L6G plates +380 V (×2), shared cathode +22 V; 12AX7 PI plates +125 V (×2), cathodes +1.1 V (×2); V3A plate +82 V, cathode +1.2 V; V3B CF cathode +85 V; V1/V2 plates +88 V (×4), shared cathode +1.7 V"
+source: "Fender \"Twin-Amp\" Model 5D8 layout drawing (F-ED), page 1 (https://el34world.com/charts/Schematics/files/Fender/Fender_twin_5d8.pdf): rails +390/+285/+220/+170 V; 6L6G plates +380 V (×2), shared cathode +22 V; 12AX7 PI plates +125 V (×2), cathodes +1.1 V (×2); V3A plate +82 V, cathode +1.2 V; V3B CF cathode +85 V; V1/V2 plates +88 V (×4), shared cathode +1.7 V"
+output_plate_chart: 380   # printed "+380 V." at both 6L6G plates (pin 3) on layout page 1; see docs/schema.md
 nodes:
+  BP1:   { chart: 390, tol_pct: 8,  note: "reservoir at the two parallel 16 µF · 450 V cans and OT primary centre tap — the netlist drives this node at the printed figure, so it is not a test" }
   BP2:   { chart: 285, tol_pct: 8,  note: "screens node after first 10 kΩ dropper" }
   BP3:   { chart: 220, tol_pct: 8,  note: "phase-inverter supply after second 10 kΩ dropper" }
   BP4:   { chart: 170, tol_pct: 8,  note: "preamp supply after third 10 kΩ dropper" }
-  PAY1A: { chart: 88,  tol_pct: 20, note: "V1A plate (Instrument/bright channel)" }
-  PAY1B: { chart: 88,  tol_pct: 20, note: "V1B plate (Instrument/bright channel)" }
-  PAY2A: { chart: 88,  tol_pct: 20, note: "V2A plate (Microphone/normal channel)" }
-  PAY2B: { chart: 88,  tol_pct: 20, note: "V2B plate (Microphone/normal channel)" }
+  PAY1A: { chart: 88,  tol_pct: 20, note: "V1A plate (channel 1, bright volume)" }
+  PAY1B: { chart: 88,  tol_pct: 20, note: "V1B plate (channel 1, bright volume)" }
+  PAY2A: { chart: 88,  tol_pct: 20, note: "V2A plate (channel 2, normal volume)" }
+  PAY2B: { chart: 88,  tol_pct: 20, note: "V2B plate (channel 2, normal volume)" }
   KAY12: { chart: 1.7, tol_pct: 20, note: "shared V1/V2 cathode across 470 Ω" }
   P3A:   { chart: 82,  tol_pct: 20, note: "V3A mixer/gain plate = V3B CF grid (direct-coupled)" }
   K3A:   { chart: 1.2, tol_pct: 20, note: "V3A cathode across 1.5 kΩ" }

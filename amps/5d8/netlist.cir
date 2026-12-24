@@ -8,11 +8,13 @@
 *  - Output-transformer primary DCR is omitted, so both 6L6G plates share BP1
 *    (the layout page prints +380 V on both plates, ~10 V below the reservoir).
 *  - Dual parallel 5Y3GT rectifiers and standby switch ahead of B+1 are omitted.
-*  - With nothing plugged into either channel, the shorting input jacks
-*    (J1->J2->GND, J3->J4->GND) ground all four input grids directly at DC,
-*    shorting RG1-RG4 out until a plug opens the contact; the grid node is
-*    therefore node 0 here (identical DC voltage to 1 MΩ leaks with zero grid
-*    current).
+*  - With nothing plugged into either channel, J2's and J4's shorting contacts
+*    ground V1B's and V2B's grids directly at DC (shorting RG2 and RG4 out, so
+*    those grids sit at node 0 here). J1's and J3's shorting contacts connect
+*    V1A's and V2A's grids (G1A, G2A) to the hot lugs of VR1 and VR2 behind C1
+*    and C2, so RG1 and RG3 are NOT shorted out at DC (each sits in parallel
+*    with its 1 MΩ volume-pot track to ground; with zero DC grid current, G1A
+*    and G2A still sit at 0 V).
 *  - Tone network and volume pots are AC-isolated at DC; V3A's and V4A's grid
 *    DC returns are modelled as single 1 MΩ leaks (RG3A, RG4A), declared in
 *    sch_map.yaml.
@@ -35,17 +37,19 @@ RD1 BP1 BP2 10k
 RD2 BP2 BP3 10k
 RD3 BP3 BP4 10k
 
-* V1 12AY7 — Instrument/bright channel, shared plate/mix 100 kΩ network
+* V1 12AY7 — Channel 1 (bright volume), shared plate/mix 100 kΩ network
 RL1 BP4 PAY1A 100k
-XV1A PAY1A 0 KAY12 12AY7
+XV1A PAY1A G1A KAY12 12AY7
+RG1 G1A 0 1meg
 RL2 BP4 PAY1B 100k
 XV1B PAY1B 0 KAY12 12AY7
 RM1 PAY1A SUM1 100k
 RM2 PAY1B SUM1 100k
 
-* V2 12AY7 — Microphone/normal channel, shared plate/mix 100 kΩ network
+* V2 12AY7 — Channel 2 (normal volume), shared plate/mix 100 kΩ network
 RL3 BP4 PAY2A 100k
-XV2A PAY2A 0 KAY12 12AY7
+XV2A PAY2A G2A KAY12 12AY7
+RG3 G2A 0 1meg
 RL4 BP4 PAY2B 100k
 XV2B PAY2B 0 KAY12 12AY7
 RM3 PAY2A SUM2 100k
@@ -86,6 +90,8 @@ RK5 K56 0 250
 CK5 K56 0 25u
 
 * DC-open capacitors (both leads on named DC nodes)
+C1  SUM1 G1A 0.02u
+C2  SUM2 G2A 0.02u
 C8  P4A G5 0.05u
 C9  P4B G6 0.05u
 C11 P4A P4B 100p

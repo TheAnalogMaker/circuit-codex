@@ -8,20 +8,20 @@ era:
 wattage: 25
 tubes: [12AY7, 12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5Y3GT, 5Y3GT]
 topology:
-  rectifier: { kind: tube, type: "5Y3GT" }
+  rectifier: { kind: tube, type: "5Y3GT", count: 2, note: "two 5Y3GT rectifiers in parallel; schematic notes earlier units used one 5U4G" }
   bias: cathode
   phase_inverter: paraphase
   tone_stack: cathode-follower-tb
 lineage:
   derived_from: []   # 5C8 is not yet in this archive
-  influenced: []     # 5E8 / 5E8-A are not yet in this archive
+  influenced: []     # narrow-panel 5E8 is not yet documented; 5E8-A is in amps/5e8a
 conventions:
   designators: functional
   notation: us
 sources:
-  - desc: "Fender, \"Twin-Amp\" Model 5D8 layout drawing (drawing code F-ED), page 1. Supplies the component placement and wiring, the pot and switch wiring, the transformer lead colours, the mains fuse and ground-capacitor placement, and every printed voltage on this page (with Fender's notice: \"ALL VOLTAGES READ TO GROUND WITH ELECTRONIC VOLT-METER. VALUES SHOWN + OR - 20 %\"). That drawing is redrawn from the published facts, never traced. Not reproduced here; archived at EL34World."
+  - desc: "Fender, \"Twin-Amp\" Model 5D8 layout drawing (drawing code F-ED), page 1. Supplies the component placement, tube socket pin assignments, pot, jack and switch wiring, the pilot lamp (\"PILOT LITE\"), 6.3 V heater bus wiring, transformer lead colours, mains fuse and fixed ground-capacitor placement, and every printed voltage on this page (with Fender's notice: \"ALL VOLTAGES READ TO GROUND WITH ELECTRONIC VOLT-METER. VALUES SHOWN + OR - 20 %\"). That drawing is redrawn from the published facts, never traced. Not reproduced here; archived at EL34World."
     url: "https://el34world.com/charts/Schematics/files/Fender/Fender_twin_5d8.pdf"
-  - desc: "Fender, \"Twin-Amp\" Model 5D8 schematic (drawing code F-ED), page 2. Supplies every component value, the circuit topology, the extension-speaker jack label (\"EXTRA 8-Ω SPKR.\") and the rectifier note (\"NOTE - EARLIER MODELS HAVE ONE 5U4G IN PLACE OF 2 5Y3GTs\"). The schematic prints no voltages, no transformer part numbers, no power-transformer ratings, no pot tapers and no resistor wattages other than the 10 W output cathode resistor. Not reproduced here; archived at EL34World."
+  - desc: "Fender, \"Twin-Amp\" Model 5D8 schematic (drawing code F-ED), page 2. Supplies every component value, the circuit topology, two parallel internal speakers, the extension-speaker jack label (\"EXTRA 8 Ω SPKR.\") and the rectifier note (\"NOTE - EARLIER MODELS HAVE ONE 5U4G IN PLACE OF 2 5Y3GTs\"). Page 2 prints no voltages and omits the pilot lamp. Neither page prints channel names, transformer part numbers or ratings, speaker sizes, pot tapers, resistor or capacitor construction types, or resistor wattages other than the 10 W output cathode resistor. Not reproduced here; archived at EL34World."
     url: "https://el34world.com/charts/Schematics/files/Fender/Fender_twin_5d8.pdf"
   - desc: "Mojotone/Ampwares, Fender field guide, \"Wide Panel Tweed Twin\". Supplies the approximate wide-panel production window and the nominal 25 W output rating, neither of which the factory drawing prints. Not reproduced here."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-twin"

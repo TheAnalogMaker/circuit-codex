@@ -1,20 +1,27 @@
 # 5D8 — Wide-panel Tweed Twin-style
 
 The wide-panel revision of Fender's original 25 W Twin-Amp (drawing code
-F-ED). It replaces the 5C8's octal preamp with three 12AY7s and one 12AX7,
-adds a 5 kΩ presence control, and runs two parallel 5Y3GT rectifiers in place
-of a single 5U4G. The output stage remains a cathode-biased pair of 6L6Gs
-sharing a 250 Ω · 10 W resistor bypassed by 25 µF · 25 V.
+F-ED; the nominal 25 W rating and 1954–1955 wide-panel production window come
+from secondary guides, not the factory drawing). It replaces the 5C8's octal
+preamp with three 12AY7s and one 12AX7, adds a 5 kΩ presence control, and
+runs two parallel 5Y3GT rectifiers in place of a single 5U4G. The output
+stage remains a cathode-biased pair of 6L6Gs sharing a 250 Ω · 10 W resistor
+bypassed by 25 µF · 25 V.
 
 ## Circuit walkthrough
 
-Two input channels — Instrument (bright) and Microphone (normal) — each pair
-two shorting jacks directly into the two grids of a dedicated 12AY7 (V1 and V2)
-with 1 MΩ leaks and no input stoppers. Each triode has its own 100 kΩ plate
-load to the +170 V rail and its own 100 kΩ summing resistor feeding a single
-0.02 µF · 600 V coupling capacitor into a 1 MΩ volume control. The Instrument
-volume pot carries a 100 pF bright cap between its hot lug and wiper. All four
-input triodes share a single 470 Ω cathode resistor bypassed by 250 µF · 6 V.
+Drawing F-ED prints no channel names on the two volume controls (page 1
+letters both `"VOL. CONT. 1 MEG."`). Channel 1 carries a 100 pF bright
+capacitor across its volume control and channel 2 does not. Each channel
+pairs two shorting jacks directly into the two grids of a dedicated 12AY7
+(V1 and V2: pins 6/7/8 on input 1, pins 1/2/3 on input 2) with 1 MΩ grid
+leaks and no input stoppers. On both pages of F-ED, each channel's first jack
+(J1, J3) returns its normalling contact to the hot lug of its own volume pot
+behind the 0.02 µF · 600 V coupling capacitor, while the second jack (J2, J4)
+grounds its tip directly when unplugged. Each input triode has its own 100 kΩ
+plate load to the +170 V rail and its own 100 kΩ summing resistor feeding its
+channel's 0.02 µF · 600 V coupler. All four input triodes share a single
+470 Ω cathode resistor bypassed by 250 µF · 6 V.
 
 Both volume wipers mix through 270 kΩ resistors into V3A (12AY7, pins 1/2/3),
 a common-cathode stage (100 kΩ plate load, 1.5 kΩ cathode bypassed by
@@ -42,33 +49,49 @@ capacitors to the 6L6G grids. V5's grid leak (220 kΩ) and V6's grid leak
 (270 kΩ) meet at a junction returned to ground through 56 kΩ, which drives
 V4B's grid (pins 6/7/8); V4B's cathode returns to ground through 1.5 kΩ.
 
-Power enters through a 3 A fuse on one leg (with a 0.05 µF · 600 V capacitor
-from the transformer side of the fuse to ground) and a power switch on the
-other. Two 5Y3GT rectifiers run in parallel across the high-voltage winding,
-whose centre tap reaches ground through the standby switch. Three 10 kΩ
-droppers step down the rail chain: two parallel 16 µF · 450 V reservoir caps
-(+390 V) → 10 kΩ → 16 µF · 450 V screens (+285 V) → 10 kΩ → 16 µF · 450 V
-phase inverter (+220 V) → 10 kΩ → 8 µF · 450 V preamp (+170 V).
+Power enters through a 3 A fuse on one leg (with a fixed 0.05 µF · 600 V
+capacitor from the transformer side of the fuse to ground, and no ground
+switch) and an AC power switch on the other. Two 5Y3GT rectifiers run in
+parallel across the high-voltage winding, whose centre tap reaches ground
+through the standby switch. Three 10 kΩ droppers step down the rail chain:
+two parallel 16 µF · 450 V reservoir caps (+390 V) → 10 kΩ → 16 µF · 450 V
+screens (+285 V) → 10 kΩ → 16 µF · 450 V phase inverter (+220 V) → 10 kΩ →
+8 µF · 450 V preamp (+170 V).
 
 ## Comparison of pages 1 and 2 of drawing F-ED
 
 Both pages of drawing F-ED agree on the tube complement, every component value
-and the signal/power-supply wiring. The differences are what each page
-chooses to print:
+and every signal and power-supply connection. Every difference is what each
+page chooses to print:
 
-- **Voltages:** page 1 (layout) prints every rail and tube-pin voltage under
-  Fender's ±20 % notice; page 2 (schematic) prints none.
+- **Voltages:** page 1 (layout) prints all 19 rail and tube-pin DC voltages
+  under Fender's ±20 % notice; page 2 (schematic) prints none.
+- **Pilot lamp:** page 1 draws `"PILOT LITE"` connected to the 6.3 V heater
+  bus at the first 6L6G pin 7; page 2 omits the pilot lamp.
+- **Heater wiring:** page 1 shows the 6.3 V heater bus across the sockets
+  (6L6G pin 2 grounded, pin 7 hot; preamp pins 4 and 5 strapped to hot, pin 9
+  grounded) without drawing the power transformer's 6.3 V leads; page 2 shows
+  the 6.3 V secondary (one side grounded, the other labelled `"TO ALL 6.3 VOLT
+  FILAMENTS"`) without drawing individual tube heaters.
 - **Rectifier note:** page 2 carries `"NOTE - EARLIER MODELS HAVE ONE 5U4G IN
   PLACE OF 2 5Y3GTs"`; page 1 omits it.
-- **Speaker jack label:** page 2 labels the extension jack `"EXTRA 8-Ω SPKR."`
-  and shows two internal speakers in parallel; page 1 labels the jacks
-  `"SPKR. JACK"` and `"EXT. SPKR. JACK"` with no impedance.
+- **Speaker jacks and speakers:** page 2 draws two parallel internal speakers
+  plugged into the main shorting speaker jack and labels the extension jack
+  `"EXTRA 8 Ω SPKR."`; page 1 labels `"SPKR. JACK"` and `"EXT. SPKR. JACK"`
+  with the output transformer's green and black leads and prints no impedance
+  or speaker symbols.
+- **100 pF capacitor notation:** page 1 writes `"100 MMF"` on CB1, C6 and
+  C11; page 2 writes `".0001"` (in µF) on all three — the same 100 pF value.
 
 ## What the drawing does not print
 
-- Power-transformer part number, primary/secondary voltages, and output-
-  transformer part number and primary impedance.
-- Potentiometer tapers (left unstated in the parts list).
+- Channel names on the two volume controls (both are lettered `"VOL. CONT.
+  1 MEG."` on page 1).
+- Power-transformer part number and winding voltages, and output-transformer
+  part number and primary impedance.
+- Internal speaker diameters and impedance (the 2 × 12-inch format and 25 W
+  rating come from secondary sources).
+- Potentiometer tapers and resistor or non-polar capacitor construction types.
 - Resistor wattages other than the 10 W rating on RK5 (250 Ω). At the printed
   voltages, RD1 drops about 105 V across 10 kΩ — roughly 1.1 W — so no ½ W
   rating is assumed for the droppers.
@@ -78,11 +101,12 @@ chooses to print:
 ## Operating point
 
 With B+1 held at the layout page's printed +390 V reservoir voltage, all 16
-printed downstream figures fall within tolerance (rails within 2.7 %; tube
+downstream printed figures fall within tolerance (rails within 2.7 %; tube
 pins within 17.1 % against Fender's printed ±20 % notice):
 
 | Node | Description | Printed | Simulated | Difference |
 |---|---|---:|---:|---:|
+| B+1 | Reservoir (two parallel 16 µF · 450 V cans, driven) | +390 V | +390.0 V | driven |
 | B+2 | Screens supply (after RD1, 10 kΩ) | +285 V | +277.3 V | −2.7 % |
 | B+3 | Phase-inverter supply (after RD2, 10 kΩ) | +220 V | +214.9 V | −2.3 % |
 | B+4 | Preamp supply (after RD3, 10 kΩ) | +170 V | +168.0 V | −1.2 % |
@@ -101,4 +125,3 @@ The paraphase divider junction (220 kΩ / 270 kΩ / 56 kΩ) prints no voltage an
 simulates at 0.0 V. The output-transformer primary winding resistance is
 omitted, so both 6L6G plates sit at B+1 (+390 V) in simulation against the
 layout page's printed +380 V (about 10 V drop across each half-primary).
-

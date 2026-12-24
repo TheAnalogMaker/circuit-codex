@@ -1,13 +1,14 @@
 # Parts list — reference designators match schematic.kicad_sch exactly.
 # Read from Fender "Twin-Amp" Model 5D8 (drawing code F-ED), both pages.
-# The drawing prints no general resistor-wattage note (only 250 Ω · 10 W on
-# RK5) and prints no potentiometer tapers.
-notes: "Both pages of Fender drawing F-ED agree on the tube complement (three 12AY7s, one 12AX7, two 6L6Gs and two parallel 5Y3GTs) and on every component value. The layout page prints the DC voltage figures; the schematic prints none, adds the note \"NOTE - EARLIER MODELS HAVE ONE 5U4G IN PLACE OF 2 5Y3GTs\" and labels the extension jack \"EXTRA 8-Ω SPKR.\". Neither page prints transformer part numbers, output-transformer primary impedance, potentiometer tapers or resistor wattages other than RK5 (10 W); RD1 drops about 105 V across 10 kΩ (~1.1 W dissipated), so its rating is left unstated rather than guessed as ½ W. The 6L6G output pair is simulated with the 5881 model per this site's 6L6G tube entry."
+# The drawing prints no channel names, no general resistor-wattage note (only
+# 250 Ω · 10 W on RK5), no potentiometer tapers and no resistor or non-polar
+# capacitor construction types.
+notes: "Both pages of Fender drawing F-ED agree on the tube complement (three 12AY7s, one 12AX7, two 6L6Gs and two parallel 5Y3GTs), every component value and every electrical connection. Page 1 (layout) prints the DC voltage figures, the pilot lamp (\"PILOT LITE\") and the 6.3 V heater bus; page 2 (schematic) omits voltages and the pilot lamp, draws two internal speakers in parallel, labels the extension jack \"EXTRA 8 Ω SPKR.\" and adds \"NOTE - EARLIER MODELS HAVE ONE 5U4G IN PLACE OF 2 5Y3GTs\". Neither page prints channel names on the two volume controls (both are lettered \"VOL. CONT. 1 MEG.\" on page 1; channel 1 carries the 100 pF bright capacitor and channel 2 does not), transformer part numbers or ratings, speaker diameters, potentiometer tapers, resistor or capacitor construction types, or resistor wattages other than RK5 (10 W). RD1 drops about 105 V across 10 kΩ (~1.1 W dissipated), so its rating is left unstated rather than guessed as ½ W. The 6L6G output pair is simulated with the 5881 model per this site's 6L6G tube entry."
 items:
-  - { ref: RG1,  part: "Resistor", value: "1 MΩ", role: "Instrument channel jack-1 grid leak" }
-  - { ref: RG2,  part: "Resistor", value: "1 MΩ", role: "Instrument channel jack-2 grid leak" }
-  - { ref: RG3,  part: "Resistor", value: "1 MΩ", role: "Microphone channel jack-1 grid leak" }
-  - { ref: RG4,  part: "Resistor", value: "1 MΩ", role: "Microphone channel jack-2 grid leak" }
+  - { ref: RG1,  part: "Resistor", value: "1 MΩ", role: "Channel 1 (bright) jack-1 grid leak" }
+  - { ref: RG2,  part: "Resistor", value: "1 MΩ", role: "Channel 1 (bright) jack-2 grid leak" }
+  - { ref: RG3,  part: "Resistor", value: "1 MΩ", role: "Channel 2 (normal) jack-1 grid leak" }
+  - { ref: RG4,  part: "Resistor", value: "1 MΩ", role: "Channel 2 (normal) jack-2 grid leak" }
   - { ref: RL1,  part: "Resistor", value: "100 kΩ", role: "V1A plate load" }
   - { ref: RL2,  part: "Resistor", value: "100 kΩ", role: "V1B plate load" }
   - { ref: RM1,  part: "Resistor", value: "100 kΩ", role: "V1A summing resistor to C1" }
@@ -18,42 +19,42 @@ items:
   - { ref: RM4,  part: "Resistor", value: "100 kΩ", role: "V2B summing resistor to C2" }
   - { ref: RK1,  part: "Resistor", value: "470 Ω", role: "Shared V1/V2 cathode bias" }
   - { ref: CK1,  part: "Electrolytic capacitor", value: "250 µF · 6 V", role: "Shared V1/V2 cathode bypass" }
-  - { ref: C1,   part: "Coupling capacitor", value: "0.02 µF · 600 V", role: "Instrument channel summing node → VR1" }
-  - { ref: C2,   part: "Coupling capacitor", value: "0.02 µF · 600 V", role: "Microphone channel summing node → VR2" }
-  - { ref: CB1,  part: "Mica capacitor", value: "100 pF", role: "Bright cap across VR1 hot lug and wiper" }
-  - { ref: VR1,  part: "Potentiometer", value: "1 MΩ", role: "Instrument/bright channel volume (taper not marked on the drawing)" }
-  - { ref: VR2,  part: "Potentiometer", value: "1 MΩ", role: "Microphone/normal channel volume (taper not marked on the drawing)" }
-  - { ref: RM5,  part: "Resistor", value: "270 kΩ", role: "Instrument volume mixer to V3A grid" }
-  - { ref: RM6,  part: "Resistor", value: "270 kΩ", role: "Microphone volume mixer to V3A grid" }
+  - { ref: C1,   part: "Capacitor", value: "0.02 µF · 600 V", role: "Channel 1 (bright) summing node → VR1 hot lug" }
+  - { ref: C2,   part: "Capacitor", value: "0.02 µF · 600 V", role: "Channel 2 (normal) summing node → VR2 hot lug" }
+  - { ref: CB1,  part: "Capacitor", value: "100 pF", role: "Bright cap across VR1 hot lug and wiper (\"100 MMF\" on page 1, \".0001\" on page 2)" }
+  - { ref: VR1,  part: "Potentiometer", value: "1 MΩ", role: "Channel 1 (bright) volume (taper and channel name not marked on the drawing)" }
+  - { ref: VR2,  part: "Potentiometer", value: "1 MΩ", role: "Channel 2 (normal) volume (taper and channel name not marked on the drawing)" }
+  - { ref: RM5,  part: "Resistor", value: "270 kΩ", role: "Channel 1 volume mixer to V3A grid" }
+  - { ref: RM6,  part: "Resistor", value: "270 kΩ", role: "Channel 2 volume mixer to V3A grid" }
   - { ref: RL5,  part: "Resistor", value: "100 kΩ", role: "V3A plate load" }
   - { ref: RK2,  part: "Resistor", value: "1.5 kΩ", role: "V3A cathode bias" }
   - { ref: CK2,  part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V3A cathode bypass" }
   - { ref: RKCF, part: "Resistor", value: "100 kΩ", role: "V3B cathode-follower load" }
-  - { ref: C3,   part: "Mica capacitor", value: "220 pF", role: "Tone network — treble feed from V3B cathode" }
+  - { ref: C3,   part: "Capacitor", value: "220 pF", role: "Tone network — treble feed from V3B cathode (\".00022\" on both pages)" }
   - { ref: VR3,  part: "Potentiometer", value: "1 MΩ", role: "Treble (taper not marked on the drawing)" }
-  - { ref: C4,   part: "Film capacitor", value: "0.003 µF · 600 V", role: "Tone network — treble cold end to ground" }
-  - { ref: C5,   part: "Film capacitor", value: "0.1 µF · 200 V", role: "Tone network — low-branch feed from V3B cathode" }
+  - { ref: C4,   part: "Capacitor", value: "0.003 µF · 600 V", role: "Tone network — treble cold lug to ground" }
+  - { ref: C5,   part: "Capacitor", value: "0.1 µF · 200 V", role: "Tone network — low-branch feed from V3B cathode" }
   - { ref: RSH1, part: "Resistor", value: "270 kΩ", role: "Tone network — low-branch leak to ground" }
   - { ref: RSL1, part: "Resistor", value: "270 kΩ", role: "Tone network — low-branch series to bass hot lug" }
   - { ref: VR4,  part: "Potentiometer", value: "2 MΩ", role: "Bass (taper not marked on the drawing)" }
-  - { ref: C6,   part: "Mica capacitor", value: "100 pF", role: "Tone network — bass hot lug to wiper" }
-  - { ref: C7,   part: "Film capacitor", value: "0.0047 µF", role: "Tone network — bass wiper to cold lug" }
+  - { ref: C6,   part: "Capacitor", value: "100 pF", role: "Tone network — bass hot lug to wiper (\"100 MMF\" on page 1, \".0001\" on page 2)" }
+  - { ref: C7,   part: "Capacitor", value: "0.0047 µF", role: "Tone network — bass wiper to cold lug" }
   - { ref: RBF1, part: "Resistor", value: "56 kΩ", role: "Tone network — bass cold lug to ground" }
   - { ref: RTM1, part: "Resistor", value: "270 kΩ", role: "Tone network — bass wiper to treble wiper" }
   - { ref: RL6,  part: "Resistor", value: "100 kΩ", role: "V4A phase-inverter plate load" }
   - { ref: RL7,  part: "Resistor", value: "100 kΩ", role: "V4B phase-inverter plate load" }
   - { ref: RK3,  part: "Resistor", value: "1.5 kΩ", role: "V4A cathode bias (negative feedback and presence land here)" }
   - { ref: RK4,  part: "Resistor", value: "1.5 kΩ", role: "V4B cathode bias" }
-  - { ref: C11,  part: "Mica capacitor", value: "100 pF", role: "Across V4A and V4B plates" }
-  - { ref: C8,   part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "V4A plate → V5 grid" }
-  - { ref: C9,   part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "V4B plate → V6 grid" }
+  - { ref: C11,  part: "Capacitor", value: "100 pF", role: "Across V4A and V4B plates (\"100 MMF\" on page 1, \".0001\" on page 2)" }
+  - { ref: C8,   part: "Capacitor", value: "0.05 µF · 600 V", role: "V4A plate → V5 grid" }
+  - { ref: C9,   part: "Capacitor", value: "0.05 µF · 600 V", role: "V4B plate → V6 grid" }
   - { ref: RGL1, part: "Resistor", value: "220 kΩ", role: "V5 grid leak to paraphase junction" }
   - { ref: RGL2, part: "Resistor", value: "270 kΩ", role: "V6 grid leak to paraphase junction" }
   - { ref: RPT,  part: "Resistor", value: "56 kΩ", role: "Paraphase junction return to ground" }
   - { ref: RNF,  part: "Resistor", value: "27 kΩ", role: "Negative feedback, speaker output to V4A cathode" }
   - { ref: VR5,  part: "Potentiometer", value: "5 kΩ", role: "Presence (taper not marked on the drawing; hot lug on V4A cathode, wiper to C10, cold lug open)" }
-  - { ref: C10,  part: "Film capacitor", value: "0.1 µF · 200 V", role: "Presence wiper to ground" }
-  - { ref: RK5,  part: "Wirewound resistor", value: "250 Ω · 10 W", role: "Shared V5/V6 cathode bias" }
+  - { ref: C10,  part: "Capacitor", value: "0.1 µF · 200 V", role: "Presence wiper to ground" }
+  - { ref: RK5,  part: "Resistor", value: "250 Ω · 10 W", role: "Shared V5/V6 cathode bias (construction type not marked on the drawing)" }
   - { ref: CK5,  part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared V5/V6 cathode bypass" }
   - { ref: RD1,  part: "Resistor", value: "10 kΩ", role: "Rail dropper B+1 → B+2 (wattage not marked; ~1.1 W dissipated at printed rails)" }
   - { ref: RD2,  part: "Resistor", value: "10 kΩ", role: "Rail dropper B+2 → B+3 (wattage not marked on the drawing)" }
@@ -63,24 +64,25 @@ items:
   - { ref: C14,  part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+2 screens" }
   - { ref: C15,  part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+3 phase inverter" }
   - { ref: C16,  part: "Electrolytic capacitor", value: "8 µF · 450 V", role: "Filter, B+4 preamp" }
-  - { ref: C17,  part: "Film capacitor", value: "0.05 µF · 600 V", role: "Mains line-to-ground capacitor (transformer side of fuse)" }
-  - { ref: V1,   part: "Preamp tube", value: "12AY7", role: "Instrument/bright channel, two triodes with 100 kΩ plate and summing resistors (V1A/V1B)" }
-  - { ref: V2,   part: "Preamp tube", value: "12AY7", role: "Microphone/normal channel, two triodes with 100 kΩ plate and summing resistors (V2A/V2B)" }
+  - { ref: C17,  part: "Capacitor", value: "0.05 µF · 600 V", role: "Fixed mains line-to-ground capacitor (transformer side of fuse; no ground switch)" }
+  - { ref: V1,   part: "Preamp tube", value: "12AY7", role: "Channel 1 (bright), two triodes with 100 kΩ plate and summing resistors (V1A pins 6/7/8, V1B pins 1/2/3)" }
+  - { ref: V2,   part: "Preamp tube", value: "12AY7", role: "Channel 2 (normal), two triodes with 100 kΩ plate and summing resistors (V2A pins 6/7/8, V2B pins 1/2/3)" }
   - { ref: V3,   part: "Preamp tube", value: "12AY7", role: "Mixer/gain stage (V3A, pins 1/2/3) + DC-coupled cathode follower (V3B, pins 6/7/8)" }
   - { ref: V4,   part: "Preamp tube", value: "12AX7", role: "Paraphase phase inverter (V4A pins 1/2/3 with NFB cathode, V4B pins 6/7/8)" }
   - { ref: V5,   part: "Power tube", value: "6L6G", role: "Push-pull output (upper)" }
   - { ref: V6,   part: "Power tube", value: "6L6G", role: "Push-pull output (lower)" }
-  - { ref: V7,   part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier (paralleled with V8; earlier units used one 5U4G)" }
-  - { ref: V8,   part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier (paralleled with V7; earlier units used one 5U4G)" }
+  - { ref: V7,   part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier (paralleled with V8; schematic notes earlier units used one 5U4G)" }
+  - { ref: V8,   part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier (paralleled with V7; schematic notes earlier units used one 5U4G)" }
   - { ref: T1,   part: "Power transformer", value: "Not marked", role: "Centre-tapped HT secondary, 5 V rectifier filament and 6.3 V heater windings (part number and voltage ratings not printed)" }
-  - { ref: T2,   part: "Output transformer", value: "Not marked", role: "Push-pull output into two parallel speakers; schematic prints \"EXTRA 8-Ω SPKR.\" at extension jack (part number and primary impedance not printed)" }
+  - { ref: T2,   part: "Output transformer", value: "Not marked", role: "Push-pull output into two parallel speakers; schematic prints \"EXTRA 8 Ω SPKR.\" at extension jack (part number and primary impedance not printed)" }
   - { ref: F1,   part: "Fuse", value: "3 A", role: "Mains fuse" }
   - { ref: SW1,  part: "Switch", value: "SPST", role: "AC mains power switch" }
   - { ref: SW2,  part: "Switch", value: "SPST", role: "Standby switch (grounds HT centre tap)" }
-  - { ref: PL1,  part: "Pilot lamp", value: "6.3 V", role: "Heater-bus pilot lamp" }
-  - { ref: J1,   part: "Phone jack (shorting)", value: "1/4 in", role: "Instrument channel input 1 (normalling contact to J2 tip)" }
-  - { ref: J2,   part: "Phone jack (shorting)", value: "1/4 in", role: "Instrument channel input 2 (normalling contact to ground)" }
-  - { ref: J3,   part: "Phone jack (shorting)", value: "1/4 in", role: "Microphone channel input 1 (normalling contact to J4 tip)" }
-  - { ref: J4,   part: "Phone jack (shorting)", value: "1/4 in", role: "Microphone channel input 2 (normalling contact to ground)" }
+  - { ref: PL1,  part: "Pilot lamp", value: "6.3 V", role: "Heater-bus pilot lamp (\"PILOT LITE\" on layout page 1; omitted on schematic page 2; bulb number not printed)" }
+  - { ref: J1,   part: "Phone jack (shorting)", value: "1/4 in", role: "Channel 1 (bright) input 1 (normalling contact to VR1 hot lug behind C1)" }
+  - { ref: J2,   part: "Phone jack (shorting)", value: "1/4 in", role: "Channel 1 (bright) input 2 (normalling contact to ground)" }
+  - { ref: J3,   part: "Phone jack (shorting)", value: "1/4 in", role: "Channel 2 (normal) input 1 (normalling contact to VR2 hot lug behind C2)" }
+  - { ref: J4,   part: "Phone jack (shorting)", value: "1/4 in", role: "Channel 2 (normal) input 2 (normalling contact to ground)" }
   - { ref: J5,   part: "Phone jack (shorting)", value: "1/4 in", role: "Main speaker jack (shorts secondary to ground when unplugged)" }
-  - { ref: J6,   part: "Phone jack", value: "1/4 in", role: "Extension speaker jack (schematic prints \"EXTRA 8-Ω SPKR.\")" }
+  - { ref: J6,   part: "Phone jack", value: "1/4 in", role: "Extension speaker jack (schematic prints \"EXTRA 8 Ω SPKR.\")" }
+  - { ref: "—",  part: "Speakers", value: "two, in parallel", role: "Internal speakers on the main speaker jack (drawn on schematic page 2; size and impedance not printed on F-ED)" }

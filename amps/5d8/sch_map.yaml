@@ -1,5 +1,11 @@
 # amps/5d8/sch_map.yaml — schematic <-> netlist reconciliation.
 # Data, never a guess in code. See docs/schematic-nets.md.
+#
+# Input jacks J1-J4 draw their switch contacts (cx:JACK_SW), closed with
+# nothing plugged in: J1's contact ties V1A's grid (G1A) to VR1's hot lug
+# (leaving RG1 and C1 across named DC nodes G1A/0 and SUM1/G1A), J3's ties
+# V2A's grid (G2A) to VR2's hot lug (leaving RG3 and C2 across G2A/0 and
+# SUM2/G2A), and J2/J4 ground V1B/V2B grids directly (shorting RG2 and RG4).
 
 anchors:
   # Primary DCR omitted: both 6L6G plates and centre tap collapse to BP1

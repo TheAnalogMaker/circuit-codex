@@ -19,18 +19,21 @@ def run(*pts):
         s.wire(a[0], a[1], b[0], b[1])
 
 
-# ---- Input channels: V1 (Inst/Bright) + V2 (Mic/Normal) ------------------
-# Each 12AY7 pairs two shorting jacks directly into the two grids with 1 MΩ
-# leaks and no stoppers. Each triode has its own 100 kΩ plate load to B+4 and
-# its own 100 kΩ summing resistor feeding a single .02u 600V coupler into a
-# 1M volume control. Only V1 (Inst/Bright) carries a 100 pF bright cap (CB1).
-# All four input triodes share RK1 470 Ω / CK1 250 µF 6 V to ground.
+# ---- Input channels: V1 (Channel 1, bright) + V2 (Channel 2, normal) ------
+# Both pages of F-ED pair two shorting jacks directly into the two grids of
+# each 12AY7 with 1 MΩ leaks and no stoppers (V1A/V2A on pins 6/7/8 = unit 1;
+# V1B/V2B on pins 1/2/3 = unit 2). Jack 1's normalling contact returns to the
+# hot lug of its channel's 1 MΩ volume pot (after the 0.02 µF coupler), while
+# jack 2's normalling contact goes directly to ground. Each triode has its own
+# 100 kΩ plate load to B+4 and its own 100 kΩ summing resistor into the channel
+# coupler. Only channel 1 carries a 100 pF bright cap (CB1). All four input
+# triodes share RK1 470 Ω ‖ CK1 250 µF · 6 V to ground.
 VX = 62.0
 YS = [
-    (66.0, "J1", "RG1", "V1A", 1, "RL1", "RM1"),
+    (66.0,  "J1", "RG1", "V1A", 1, "RL1", "RM1"),
     (106.0, "J2", "RG2", "V1B", 2, "RL2", "RM2"),
-    (152.0, "J3", "RG3", "V2A", 1, "RL3", "RM3"),
-    (192.0, "J4", "RG4", "V2B", 2, "RL4", "RM4"),
+    (162.0, "J3", "RG3", "V2A", 1, "RL3", "RM3"),
+    (202.0, "J4", "RG4", "V2B", 2, "RL4", "RM4"),
 ]
 
 jacks = {}
@@ -38,7 +41,6 @@ triodes = {}
 for y, jref, gref, vref, unit, rlref, rmref in YS:
     j = s.jack_sw(jref, "", 20.0, y + 2.54, mirror=True, lx=-4.8, ly=-5.8)
     jacks[jref] = j
-    s.gnd(j["sleeve"][0], j["sleeve"][1], rot=270)
     gx = 38.0
     run(j["tip"], (gx, y))
     s.junction(gx, y)
@@ -54,17 +56,18 @@ for y, jref, gref, vref, unit, rlref, rmref in YS:
     run((VX, tee_y), (rml, tee_y))
     run((rmr, tee_y), (86.0, tee_y))
 
-# Normalling contacts: J1->J2 tip (J2->GND), J3->J4 tip (J4->GND).
-# Stub J2/J4 norm leads clear to the right before dropping to GND so the flag
-# stays off the jack symbol body.
-run(jacks["J1"]["norm"], (29.0, 68.54), (29.0, 106.0), (38.0, 106.0))
-s.junction(38.0, 106.0)
-run(jacks["J2"]["norm"], (30.5, jacks["J2"]["norm"][1]), (30.5, 114.0))
-s.gnd(30.5, 114.0, rot=270)
-run(jacks["J3"]["norm"], (29.0, 154.54), (29.0, 192.0), (38.0, 192.0))
-s.junction(38.0, 192.0)
-run(jacks["J4"]["norm"], (30.5, jacks["J4"]["norm"][1]), (30.5, 200.0))
-s.gnd(30.5, 200.0, rot=270)
+# Jack sleeves & normalling contacts (both pages of F-ED):
+#   J1 norm -> VR1 hot lug (top), J2 norm -> GND
+#   J3 norm -> VR2 hot lug (top), J4 norm -> GND
+for jref in ("J1", "J3"):
+    s.gnd(jacks[jref]["sleeve"][0], jacks[jref]["sleeve"][1], rot=270)
+for jref in ("J2", "J4"):
+    sl = jacks[jref]["sleeve"]
+    nm = jacks[jref]["norm"]
+    run(nm, (29.0, nm[1]), (29.0, sl[1]))
+    run(sl, (29.0, sl[1]))
+    s.junction(29.0, sl[1])
+    s.gnd(29.0, sl[1], rot=270)
 
 # Shared V1/V2 cathode bus -> RK1 470 Ω ‖ CK1 250u 6V to ground
 KBUS_X = 69.0
@@ -73,10 +76,10 @@ for vref in ("V1A", "V1B", "V2A", "V2B"):
     run(kp, (kp[0], kp[1] + 2.5), (KBUS_X, kp[1] + 2.5))
     if vref != "V1A":
         s.junction(KBUS_X, kp[1] + 2.5)
-run((KBUS_X, triodes["V1A"]["k"][1] + 2.5), (KBUS_X, 208.0))
-s.shunt_rc("RK1", "470", "CK1", "250u 6V", KBUS_X, 208.0, dx=8.89)
+run((KBUS_X, triodes["V1A"]["k"][1] + 2.5), (KBUS_X, 218.0))
+s.shunt_rc("RK1", "470", "CK1", "250u 6V", KBUS_X, 218.0, dx=8.89)
 
-# Channel 1 (Inst/Bright) summing node -> C1 -> VR1 (+ CB1 100p) -> RM5
+# Channel 1 (bright) summing node -> C1 -> VR1 (+ CB1 100p) -> RM5
 SUM1_Y = 74.38
 run((86.0, triodes["V1A"]["p"][1] - 4.0), (86.0, triodes["V1B"]["p"][1] - 4.0))
 s.junction(86.0, SUM1_Y)
@@ -94,8 +97,13 @@ run((117.08, SUM1_Y + 3.81), (124.0, SUM1_Y + 3.81))
 rm5l, rm5r = s.series_h("R", "RM5", "270k", 132.0, SUM1_Y + 3.81)
 run((124.0, SUM1_Y + 3.81), (rm5l, SUM1_Y + 3.81))
 
-# Channel 2 (Mic/Normal) summing node -> C2 -> VR2 -> RM6
-SUM2_Y = 160.38
+# J1 normalling return -> VR1 hot lug (routed cleanly above V1A's B+4 flag)
+run(jacks["J1"]["norm"], (29.0, jacks["J1"]["norm"][1]), (29.0, 32.0),
+    (112.0, 32.0), (112.0, SUM1_Y - 9.0))
+s.junction(112.0, SUM1_Y - 9.0)
+
+# Channel 2 (normal) summing node -> C2 -> VR2 -> RM6
+SUM2_Y = 170.38
 run((86.0, triodes["V2A"]["p"][1] - 4.0), (86.0, triodes["V2B"]["p"][1] - 4.0))
 s.junction(86.0, SUM2_Y)
 cl2, cr2 = s.series_h("C", "C2", ".02u 600V", 96.0, SUM2_Y)
@@ -105,6 +113,11 @@ s.sym("POT", "VR2", "1M vol", 112.0, SUM2_Y + 3.81, lx=-11.5, ly=1.0)
 s.gnd(112.0, SUM2_Y + 7.62)
 rm6l, rm6r = s.series_h("R", "RM6", "270k", 132.0, SUM2_Y + 3.81)
 run((117.08, SUM2_Y + 3.81), (rm6l, SUM2_Y + 3.81))
+
+# J3 normalling return -> VR2 hot lug (routed cleanly between channels 1 and 2)
+run(jacks["J3"]["norm"], (29.0, jacks["J3"]["norm"][1]), (29.0, 127.0),
+    (112.0, 127.0), (112.0, SUM2_Y))
+s.junction(112.0, SUM2_Y)
 
 # Mix node -> V3A grid
 MIX_X, MIX_Y = 142.0, 122.0
@@ -172,11 +185,10 @@ run((248.0, 142.81), (248.0, BASS_Y))
 s.junction(248.0, BASS_Y)
 run((BASS_X + 5.08, BASS_Y), (248.0, BASS_Y))
 
-s.sym("C", "C7", ".0047u", 248.0, 150.5, lx=2.6, ly=0.0)
-run((248.0, BASS_Y), (248.0, 146.69))
-run((248.0, 154.31), (BASS_X, 154.31))
+s.sym("C", "C7", ".0047u", 248.0, 150.38, lx=2.6, ly=0.0)
+run((248.0, BASS_Y), (248.0, 146.57))
+run((248.0, 154.19), (BASS_X, 154.19))
 s.junction(BASS_X, 154.19)
-run((BASS_X, 154.19), (BASS_X, 154.31))
 
 # Bass wiper -> RTM1 270k -> treble wiper -> V4A grid
 PI_G_Y = 101.81
@@ -198,8 +210,8 @@ run(t4a["k"], (V4_X, 114.0))
 s.junction(V4_X, 114.0)
 s.shunt_r("RK3", "1.5k", V4_X, 114.0)
 
-# NFB + Presence node off V4A cathode — pushed right to x=298 for plenty of
-# air beside C11 (at x=288) and VR5/C10's GND flag.
+# NFB + Presence node off V4A cathode — pushed right to x=300 for plenty of
+# air beside C11 (at x=286) and VR5/C10's GND flag.
 NFB_Y = 114.0
 PRES_X = 300.0
 run((V4_X, NFB_Y), (PRES_X, NFB_Y))
@@ -243,9 +255,9 @@ t5 = s.pentode("V5", "6L6G", V5_X, v4a_tee, lx=6.2, ly=-7.8)
 t6 = s.pentode("V6", "6L6G", V5_X, v4b_tee, lx=6.2, ly=-7.8)
 
 # Paraphase divider junction GPI cleanly separated from V6 grid line:
-#   - V5 grid (y = v4a_tee) -> RGL1 220k down to GPI_Y (174)
-#   - V6 grid (y = v4b_tee) -> RGL2 270k at x=344 down to GPI_Y (174)
-#   - RPT 56k from GPI (344, 174) down to GND
+#   - V5 grid (y = v4a_tee) -> RGL1 220k down to GPI_Y (176)
+#   - V6 grid (y = v4b_tee) -> RGL2 270k at x=344 down to GPI_Y (176)
+#   - RPT 56k from GPI (344, 176) down to GND
 #   - GPI wire returns left below RK4 to V4B.g
 RGL1_X = 332.0
 RGL2_X = 344.0
@@ -292,31 +304,32 @@ run(t2["ct"], (396.0, t2["ct"][1]))
 s.glabel("B+1", 396.0, t2["ct"][1], 180)
 s.gnd(t2["sec_c"][0], t2["sec_c"][1], rot=270)
 
-# Speaker jacks J5 (main, shorting) & J6 (extension "EXTRA 8-Ω SPKR.") + NFB loop
+# Speaker jacks J5 (main, shorting) & J6 (extension "EXTRA 8 Ω SPKR.") + NFB loop
 SPK_Y = t2["sec_h"][1]
 j5 = s.jack_sw("J5", "SPKR", 438.0, SPK_Y + 2.54, lx=3.2, ly=-6.0)
 j6 = s.jack("J6", "EXT 8Ω", 438.0, SPK_Y + 18.0, lx=3.2, ly=-6.0)
 run(t2["sec_h"], (427.0, SPK_Y), j5["tip"])
 s.junction(427.0, SPK_Y)
 run((427.0, SPK_Y), (427.0, j6["tip"][1]), j6["tip"])
-run(j5["norm"], (430.0, j5["norm"][1]), (430.0, SPK_Y + 9.0))
-s.gnd(430.0, SPK_Y + 9.0, rot=270)
-s.gnd(j5["sleeve"][0], j5["sleeve"][1], rot=270)
+run(j5["norm"], (430.0, j5["norm"][1]), (430.0, j5["sleeve"][1]))
+run(j5["sleeve"], (430.0, j5["sleeve"][1]))
+s.junction(430.0, j5["sleeve"][1])
+s.gnd(430.0, j5["sleeve"][1], rot=270)
 s.gnd(j6["sleeve"][0], j6["sleeve"][1], rot=270)
 # NFB loop back to RNF on top rail (y=52)
 run((427.0, SPK_Y), (427.0, 52.0), (rnfr, 52.0))
 
 
 # ---- Power supply (bottom row) -------------------------------------------
-PY = 248.0
+PY = 262.0
 s.glabel("AC_L", 22.0, PY - 5.08, 180)
 s.glabel("AC_N", 22.0, PY + 5.08, 180)
-sw1l, sw1r = s.switch("SW1", "POWER", 34.0, PY - 5.08)
+sw1l, sw1r = s.switch("SW1", "AC", 34.0, PY - 5.08)
 f1l, f1r = s.fuse("F1", "3A", 34.0, PY + 5.08)
 run((22.0, PY - 5.08), (sw1l, PY - 5.08))
 run((22.0, PY + 5.08), (f1l, PY + 5.08))
 
-# Ground cap C17 (.05u 600V) from transformer side of fuse to GND
+# Fixed ground cap C17 (.05u 600V) from transformer side of fuse to GND
 s.junction(43.0, PY + 5.08)
 s.shunt_r("C17", ".05u 600V", 43.0, PY + 5.08, lib="C")
 
@@ -331,15 +344,15 @@ s.gnd(sw2r, PY, rot=0)
 
 # Dual parallel 5Y3GT rectifiers: V7 (A/B) and V8 (A/B)
 V7A_X, V7B_X, V8A_X, V8B_X = 104.0, 120.0, 140.0, 156.0
-RY = 248.0
+RY = PY
 v7a = s.diode_tube("V7A", "5Y3GT", V7A_X, RY, unit=1, lx=-3.0, ly=-11.0)
 v7b = s.diode_tube("V7B", "5Y3GT", V7B_X, RY, unit=2, lx=-3.0, ly=-11.0)
 v8a = s.diode_tube("V8A", "5Y3GT", V8A_X, RY, unit=1, lx=-3.0, ly=-11.0)
 v8b = s.diode_tube("V8B", "5Y3GT", V8B_X, RY, unit=2, lx=-3.0, ly=-11.0)
 
 # HT_A feeds V7A and V8A anodes; HT_B feeds V7B and V8B anodes
-HTA_Y = 236.0
-HTB_Y = 232.0
+HTA_Y = PY - 12.0
+HTB_Y = PY - 16.0
 run(t1["ht_a"], (72.0, t1["ht_a"][1]), (72.0, HTA_Y), (V8A_X, HTA_Y), v8a["a"])
 s.junction(V7A_X, HTA_Y)
 run((V7A_X, HTA_Y), v7a["a"])
@@ -349,7 +362,7 @@ s.junction(V7B_X, HTB_Y)
 run((V7B_X, HTB_Y), v7b["a"])
 
 # All four rectifier cathodes tied to B+1 bus
-B_Y = 260.0
+B_Y = PY + 12.0
 run(v7a["k"], (V7A_X, B_Y), (178.0, B_Y))
 for xp in (V7B_X, V8A_X, V8B_X):
     run((xp, RY + 7.62), (xp, B_Y))
@@ -388,18 +401,19 @@ s.glabel("B+4", 304.0, B_Y - 6.0, 90)
 run((304.0, B_Y), (304.0, B_Y - 6.0))
 s.shunt_r("C16", "8u 450V", 304.0, B_Y, lib="C")
 
-# Pilot lamp PL1 (6.3 V heater bus, one side grounded)
-s.glabel("6.3V", 344.0, 246.0, 90)
-pl = s.lamp("PL1", "6.3V", 344.0, 256.0, lx=4.2, ly=0.0)
-run((344.0, 246.0), pl["hi"])
+# Pilot lamp PL1 (6.3 V heater bus, one side grounded; layout page 1 only)
+s.glabel("6.3V", 344.0, PY - 2.0, 90)
+pl = s.lamp("PL1", "6.3V", 344.0, PY + 8.0, lx=4.2, ly=0.0)
+run((344.0, PY - 2.0), pl["hi"])
 s.gnd(pl["lo"][0], pl["lo"][1], rot=270)
-s.text("to all 6.3 V heaters", 352.0, 247.0, 1.2)
+s.text("to all 6.3 V heaters", 352.0, PY - 1.0, 1.2)
 
 s.note("Fender 'Twin-Amp' Model 5D8 (drawing code F-ED). Redrawn from extracted facts, not traced.")
+s.note("Input jack switching (both pages of F-ED): J1's normalling contact returns to VR1's hot lug and J3's to VR2's hot lug; J2 and J4 ground their tips when unplugged.")
 s.note("Rectifier note printed on the F-ED schematic: \"NOTE - EARLIER MODELS HAVE ONE 5U4G IN PLACE OF 2 5Y3GTs\".")
 s.note("Voltages shown on this sheet come from page 1 (layout) under Fender's notice: ±20 % read to ground with an electronic voltmeter. Page 2 (schematic) prints no voltages.")
-s.note("Heaters: 6.3 V winding has one side grounded (6L6G pin 2 and preamp pin 9); hot leg feeds 6L6G pin 7, preamp pins 4+5 and pilot lamp PL1. Two 5Y3GT 5 V filaments run in parallel on a separate floating 5 V winding.")
-s.note("Power and output transformer part numbers, primary impedance, potentiometer tapers and resistor wattages other than RK5 (250 Ω · 10 W) are not printed on either page of F-ED.")
+s.note("Heaters and pilot lamp: 6.3 V winding has one side grounded (6L6G pin 2 and preamp pin 9); hot leg feeds 6L6G pin 7, preamp pins 4+5 and pilot lamp PL1 (shown on page 1 only). Two 5Y3GT 5 V filaments run in parallel on a separate floating 5 V winding.")
+s.note("Channel names, power and output transformer part numbers, primary impedance, potentiometer tapers, resistor/capacitor construction types and resistor wattages other than RK5 (250 Ω · 10 W) are not printed on either page of F-ED.")
 
 s.write(OUT)
 print(f"wrote {OUT}")
