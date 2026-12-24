@@ -1,0 +1,15 @@
+# amps/j12/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: A                  # OT primary, V3 plate end — primary DCR omitted
+  T2.2: A                  # OT primary centre tap (rail A)
+  T2.3: A                  # OT primary, V4 plate end
+  T2.4: "0"                # OT 8 Ω secondary hot — speaker node; NFB returns here
+  T2.5: "0"                # OT 8 Ω secondary cold
+
+netlist_undrawn:
+  RVR1: "DC return of the 1 MΩ Volume track; the sheet draws VR1, not a discrete resistor."
+  RVR1W: "V2A grid's DC return through the Volume pot track; mid-position modelled as 500 kΩ."
+
+schematic_claim: verified

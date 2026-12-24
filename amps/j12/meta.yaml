@@ -1,0 +1,45 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: j12
+name_style: "Ampeg J-12 Jet-style"
+family: other
+era:
+  # Era bracket follows history/families/ampeg-portaflex.yaml (the first-version
+  # 6V6GT J-12 Jet made 1958–1963, before the later 1967–1970 7591 revision).
+  # Every component value, pin number and DC voltage here comes from page 1 of
+  # the Ampeg PDF only, headed "MODEL NO. J-12  JULY 1961". Page 2 of the same
+  # PDF is the later May 1968 7591 / 12AX7 revision and is not mixed in.
+  start: 1958
+  end: 1963
+wattage: 12   # history/families/ampeg-portaflex.yaml (Blue Book); the July 1961 sheet prints no rating
+tubes: [6SL7, 6SL7, 6V6GT, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: paraphase   # 6SL7 floating (self-balancing) paraphase
+  tone_stack: single-knob     # 500 kΩ blend between Volume top and wiper
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: us
+  designators: sequential     # the July 1961 sheet prints no designators; all
+                              # sequential refs (R1–R27, C1–C20, VR1–VR3, V1–V5)
+                              # are assigned here
+sources:
+  - desc: "Ampeg, \"MODEL NO. J-12\" schematic (July 1961, page 1 of a two-page PDF). Supplies every component value, pin number, speaker impedance (8 Ω) and the 11-entry VOLTAGE MEASUREMENTS table on this page. The title block reads \"MODEL NO. J-12 / JULY 1961 / Tube Location (from left to right) / 6SL7 6SL7 6V6 6V6 5Y3 / the Ampeg co., inc. / INDUSTRIAL PARK, LINDEN, N. J. / PHONE: 201 925-6700\". Page 2 of the PDF is the later May 1968 7591 / 12AX7 revision and is not used here. The sheet prints no reference designators, no wattage rating, no transformer part numbers, no capacitor voltage ratings, no pot tapers, no meter-loading note and no 5Y3 pin numbers. The 500 pF capacitor on V2A's plate is printed \"500\" without a unit suffix (matching \"500 MM\" on V2B's grid), and the negative-feedback resistor is printed as a range (\"F.B. 6-10K\"). Not reproduced here."
+    url: "https://ampeg.com/data/6/0a0005091d2866204eef4bb8c/application/pdf/"
+  - desc: "RCA, 6SL7-GT data sheet (November 5, 1954). The anchor for the site's 6SL7GT tube model, used here for the input/tremolo bottle (V1) and the floating-paraphase inverter (V2). Basing 8BD. See the 6SL7GT reference page."
+    url: "https://frank.pocnet.net/sheets/049/6/6SL7GT.pdf"
+  - desc: "GE, \"6V6-GT\" data sheet (ET-T914, March 1955) and RCA Receiving Tube Manual RC-19 (1959). Anchor and ratings for the site's 6V6GT output-tube model. See the 6V6GT reference page."
+    url: "https://frank.pocnet.net/sheets/093/6/6V6GT.pdf"
+  - desc: "RCA Receiving Tube Manual RC-19 (1959) and GE \"5Y3-GT\" data sheet (ET-T965, October 1955). Anchor and basing for the site's 5Y3GT rectifier model. See the 5Y3GT reference page."
+    url: "https://frank.pocnet.net/sheets/093/5/5Y3GT.pdf"
+  - desc: "Blue Book of Guitar Values, \"Ampeg Electric Tube Amps: Universal Series (Jet, Mercury, & Rocket Models)\". Supplies the Jet model name (the July 1961 sheet prints only \"MODEL NO. J-12\"), the 1958–1963 production dates and the 12 W rating cited in the Ampeg timeline. Note that this reference lists 6SN7 preamp tubes, whereas Ampeg's own July 1961 factory drawing prints 6SL7."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-universal-series-jet-mercury-rocket-models/models"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:
+  V1B: "excluded — the tremolo phase-shift oscillator half of V1 (pins 1/2/3). The sheet's VOLTAGE MEASUREMENTS table prints Ep2 = 110 V and Ek3 = 1.2 V. A running oscillator has no single static DC operating point, so this half is excluded from the DC simulation"

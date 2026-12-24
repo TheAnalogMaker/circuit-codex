@@ -1,0 +1,92 @@
+* J-12 Jet (Ampeg sheet, July 1961) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of page 1 of the Ampeg PDF ("MODEL NO. J-12  JULY 1961", see meta.yaml).
+* Page 2 (the later May 1968 7591 / 12AX7 revision) is NOT used. No drawing reproduced.
+*
+* Sequential designators assigned here (the July 1961 sheet prints none).
+*
+* TEST CONDITIONS: the sheet prints no meter-loading or signal-condition note.
+* Simulated with no input signal applied.
+*
+* SCOPE: covers V1A input stage, V2A/V2B floating-paraphase phase inverter,
+* and the cathode-biased V3/V4 6V6GT output pair.
+*
+* SIMPLIFICATIONS / EXCLUDED:
+*   - V1B (tremolo phase-shift oscillator, pins 1/2/3) is excluded (meta.yaml
+*     sections:). A running oscillator has no single static DC operating point
+*     (table prints Ep2 = 110 V, Ek3 = 1.2 V). Because its 270 kΩ plate load
+*     (R7) hangs off rail B, ~0.7 mA of oscillator DC draw is absent from rail B
+*     (<1 V across R26 1 kΩ).
+*   - The 5Y3GT rectifier (V5) and power transformer (T1) are omitted; rail A
+*     is DRIVEN at 310 V (the printed 6V6 plate voltage Ep — no separate rail A
+*     voltage is printed in the table). Rails B and C are DERIVED through
+*     R26 (1 kΩ · 10 W) and R27 (22 kΩ · 1 W).
+*   - Output-transformer (T2) primary and secondary winding resistances are
+*     omitted, so both 6V6GT plates sit on rail A (310 V) and the negative-
+*     feedback resistor R20 returns V2A's cathode to ground at DC.
+*   - R20 (negative feedback, printed "F.B. 6-10K") is modelled at its 8 kΩ
+*     midpoint; across the entire 6–10 kΩ range V2A's DC cathode voltage shifts
+*     by ~0.01 V.
+*   - Volume (VR1 1 MΩ) is represented as a grounded DC track at mid-position
+*     for V2A's grid return (no discrete grid leak sits on V2A pin 1; C2, C3 and
+*     C4 block DC around the Tone network).
+*   - The two 270 kΩ output-grid leaks R22/R24 meet at the tremolo bus (GT),
+*     whose sole DC return to ground is the discrete 1 MΩ resistor R12 in the
+*     tremolo output network.
+.include models/6sl7gt.inc
+.include models/6v6gt.inc
+
+VA A 0 DC 310
+
+* --- supply droppers and filter caps ----------------------------------------
+R26 A B 1k
+R27 B C 22k
+C18 A 0 20u
+C19 B 0 20u
+C20 C 0 20u
+
+* --- V1A 6SL7GT input stage (pins 4/5/6) ------------------------------------
+R4  G1A 0 5.6meg
+R5  C P1A 120k
+XV1A P1A G1A K1A 6SL7GT
+R6  K1A 0 2.2k
+C1  K1A 0 100u
+C2  P1A VOLTOP 0.02u
+RVR1 VOLTOP 0 1meg
+
+* --- V2A/V2B 6SL7GT floating-paraphase phase inverter -----------------------
+* V2A grid (pin 1) returns to ground through Volume (VR1 1 MΩ) track.
+RVR1W G2A 0 500k
+R13 C P2A 120k
+C10 P2A 0 500p
+XV2A P2A G2A K2A 6SL7GT
+R15 K2A K2 220
+* NFB resistor R20 (printed 6-10K, midpoint 8 kΩ) returns to T2 8 Ω hot = ground at DC.
+R20 K2A 0 8k
+
+R14 C P2B 120k
+XV2B P2B G2B K2 6SL7GT
+R16 K2 0 1k
+C11 K2 0 100u
+
+* Floating-paraphase divider across plates feeds V2B grid through C12.
+R17 P2A PM 470k
+R18 PM P2B 510k
+C12 PM G2B 0.02u
+R19 G2B 0 470k
+C13 G2B 0 500p
+
+C14 P2A G3A 0.02u
+C15 P2B G4A 0.02u
+
+* --- V3 / V4 6V6GT push-pull, cathode bias ----------------------------------
+* Both 270 kΩ grid leaks meet at the tremolo bus (GT), grounded through R12 (1 MΩ).
+R12 GT 0 1meg
+R22 G3A GT 270k
+R21 G3A G3 1k
+R24 G4A GT 270k
+R23 G4A G4 1k
+XV3 A B G3 KOUT 6V6GT
+XV4 A B G4 KOUT 6V6GT
+R25 KOUT 0 250
+C16 KOUT 0 20u
