@@ -334,6 +334,33 @@ stages:
     jack
   sim_ip_ma: 35.7586
   sim_ig2_ma: 2.0843
+- amp: '5e5'
+  name_style: Tweed Pro-style
+  tube: '5881'
+  tube_lettered: '6L6GB'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 395.0
+  screen_node: BP2
+  screen_v: 363.577
+  cathode_node: K66
+  cathode_v: 28.652
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G6A
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull output transformer — Push-pull output (schematic prints "8 Ω" at extra-speaker
+    jack; primary impedance and part number are not printed)
+  sim_ip_ma: 53.9512
+  sim_ig2_ma: 3.3522
 - amp: '5e5a'
   name_style: Tweed Pro-style
   tube: '5881'

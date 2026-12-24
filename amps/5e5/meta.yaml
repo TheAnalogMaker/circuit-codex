@@ -1,0 +1,31 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5e5"
+name_style: "Tweed Pro-style"
+family: tweed
+era:
+  start: 1955
+  end: 1956
+wattage: 25   # Estimated (cathode-biased 2×6L6GB vs the fixed-bias 5E5-A's 30 W)
+tubes: [12AY7, 12AY7, 12AX7, 6L6GB, 6L6GB, 5U4GA]
+topology:
+  rectifier: { kind: tube, type: "5U4GA" }
+  bias: cathode
+  phase_inverter: cathodyne
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # 5D5 (wide-panel tweed Pro) is not yet in the corpus
+  influenced: ["5e5a"]
+conventions:
+  designators: functional
+  notation: us
+sources:
+  - desc: "Fender, \"Pro-Amp\" Model 5E5 schematic (no drawing code printed). Supplies every component value, the printed voltage chart under Fender's notice \"VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%\", the 5U4GA rectifier, the cathode-biased 6L6GB pair, the paralleled 12AY7 input stages, the two-position ground switch and the HT centre-tap standby switch. It prints no transformer part numbers, primary impedances, high-tension winding voltage, pot tapers or resistor wattages (other than 250 Ω · 10 W), omits the 1 and 2 labels and channel names on the input jacks, and draws a plugged speaker with no shorting contact alongside \"EXTRA 8 Ω SPKR.\". Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/pro_5e5_schem.pdf"
+  - desc: "Fender, \"Pro-Amp\" Model 5E5 layout drawing (no drawing code printed), from the same sheet set. Confirms the tube complement (5U4GA, two 6L6GB, 12AX7, two 12AY7), all twelve printed voltages, the 1 MΩ Tone, Instrument Volume and Microphone Volume pots, and the capacitor ratings and mica marking (500 pF mica, 0.005 µF · 600 V, 0.02 µF · 600 V, 25 µF · 25 V, 16 µF · 450 V). It shows every socket pin assignment: both 12AY7 sockets parallel plates (pins 1 and 6) and cathodes (pins 3 and 8) while splitting the two grids across pins 2 (jack 1) and 7 (jack 2); the 12AX7 puts the driver on pins 1-2-3 and the cathodyne on pins 6-7-8. It labels the upper input jack \"1\" (grounded normalling contact) and lower jack \"2\" (reversing the schematic page's vertical order), and draws \"SPKR JACK\" with a grounded shorting contact alongside \"EXT. SPKR.\"."
+    url: "https://schematicheaven.net/fenderamps/pro_5e5_schem.pdf"
+  - desc: "Mojotone, Fender Field Guide, \"Fender Narrow Panel Tweed Pro\". Supplies the 1955 introduction date (ahead of the 5E5-A in 1956) and confirms the single 15-inch speaker, cathode-biased 2×6L6GB output, 5U4GA rectifier and removal of the negative-feedback loop ahead of the 5E5-A."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-pro"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

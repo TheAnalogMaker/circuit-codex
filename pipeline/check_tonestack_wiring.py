@@ -194,6 +194,11 @@ UNCHECKED_NETWORKS = {
            "the V2A grid line the two volumes' end lugs feed (the volumes are fed on their "
            "wipers). Drawn plate-to-PI-grid until the 2026-10-03 V1 audit found both "
            "drawings had it wrong (F-EE, both pages). No lab model.",
+    "5e5": "Single-knob blend inside the interactive volume pair, the 5E3's network: "
+           "the 1 M tone pot runs from the instrument volume's wiper (the C1 coupler "
+           "node) through 500 pF mica to one end and through 0.005 uF to ground from "
+           "the other, with its wiper on the V3A driver grid line fed by the two "
+           "wiper-fed volume pots' end lugs. No lab model.",
     "5e9a": "Single-knob blend as the 5E3 and 5G9 draw it (500 pF treble path, "
             "0.005 uF cut), wiper on the mixing node feeding V2A's grid directly. "
             "No lab model.",
@@ -401,6 +406,32 @@ def _sheet(amp: str, path=None) -> Path:
     return Path(path) if path else ROOT / "amps" / amp / "schematic.kicad_sch"
 
 
+def _bass_rheostat(nets, amp: str, ref: str, n4, out):
+    """The bass pot as a rheostat from N4 to the foot; returns the foot node.
+
+    Two wirings are the same rheostat. Schematic pages strap the wiper to one
+    end lug. Layout pages often leave one end lug bare (waived in
+    sch_open_pins.yaml), so the wiper and the other end lug carry the circuit."""
+    wiper = nets.pin(ref, POT_WIPER)
+    ends = [nets.pin(ref, p) for p in POT_ENDS]
+    if wiper == out:
+        raise Fail(f"{amp}: bass pot {ref} wiper reaches the output — "
+                   "that is the joined wiring, not the ladder the preset claims")
+    members = nets.nets()
+    live = [e for e in ends if len(members.get(e, ())) > 1]
+    if len(members.get(wiper, ())) < 2:
+        raise Fail(f"{amp}: bass pot {ref} wiper is not connected")
+    if len(live) == 2 and wiper not in ends:
+        raise Fail(f"{amp}: bass pot {ref} wiper is not strapped — the "
+                   "sheet draws a rheostat, so the wiper ties to one end of its track")
+    if not live or len(set(live) | {wiper}) != 2:
+        raise Fail(f"{amp}: bass pot {ref} is wired neither as a strapped rheostat "
+                   "nor with one live end lug and one bare end lug")
+    if n4 not in (*live, wiper):
+        raise Fail(f"{amp}: bass pot {ref} does not sit on the bass-cap node")
+    return next(x for x in (*live, wiper) if x != n4)
+
+
 def check_ladder(amp: str, spec: dict, path=None) -> list:
     """The published-sheet wiring: treble-wiper-only output, bass rheostat,
     mid cap into the mid pot's wiper (or onto the fixed leg's top)."""
@@ -435,62 +466,8 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
         out = nets.pin(r["treblePot"], POT_WIPER)
         _pot(nets, r["treblePot"], (n3, n4), out, amp)
 
-        # Bass pot: a rheostat from N4 down to N5 — either the wiper strapped
-        # to an end lug, or the wiper on one side and one end lug on the other
-        # with the far end lug left bare (waived in sch_open_pins.yaml, as the
-        # Fender blackface layouts wire 250 kOhm-A bass controls).
-        # Bass pot: a rheostat from N4 down to N5. Either the two end lugs sit
-        # on N4 and N5 with the wiper strapped to one of them, or the wiper sits
-        # on one of (N4, N5), one end lug sits on the other, and the unused end
-        # lug is left bare (unwired — waived in sch_open_pins.yaml).
-        bpins = {p: nets.pin(r["bassPot"], p) for p in ("1", "2", "3")}
-        bwiper = bpins[POT_WIPER]
-        if bwiper == out:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output — "
-                       "that is the joined wiring, not the ladder the preset claims")
-        bends = [bpins["1"], bpins["3"]]
-        bare = [n for n in bends if len(nets.nets().get(n, ())) == 1]
-        if len(bare) == 1:
-            live_end = next(n for n in bends if n != bare[0])
-            if {live_end, bwiper} == {live_end} or n4 not in (live_end, bwiper):
-                raise Fail(f"{amp}: bass pot {r['bassPot']} does not bridge the bass-cap "
-                           "node and the foot")
-            n5 = live_end if bwiper == n4 else bwiper
-        else:
-            if n4 not in bends:
-                raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        if n4 in bends:
-            n5 = next((x for x in bends if x != n4), None)
-            if n5 is None:
-                raise Fail(f"{amp}: bass pot {r['bassPot']} has both end lugs on the bass-cap node")
-        # Bass pot: a rheostat from N4 down to N5. On Fender schematic pages
-        # the wiper is strapped to an end lug; on the corresponding layout pages
-        # the unused third lug is left bare (waived in sch_open_pins.yaml) while
-        # the wiper sits on N4 and one end lug on N5. Both are the same rheostat.
-        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper == out:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output — "
-                       "that is the joined wiring, not the ladder the preset claims")
-        if n4 in bends:
-            n5 = next(x for x in bends if x != n4)
-            if bwiper not in (n4, n5):
-                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                           "sheet draws a rheostat, so the wiper ties to one end of its track")
-        elif bwiper == n4:
-            live_ends = [x for x in bends if len(nets.nets().get(x, ())) > 1]
-            if len(live_ends) != 1 or live_ends[0] == n4:
-                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper sits on the bass-cap node, "
-                           "so exactly one end lug must carry the foot and the other must be free")
-            n5 = live_ends[0]
-            all_nets = nets.nets()
-            live = [e for e in bends if len(all_nets.get(e, ())) > 1]
-            if len(live) != 1 or live[0] == n4:
-                raise Fail(f"{amp}: bass pot {r['bassPot']} is wired neither as a strapped "
-                           "rheostat nor with one live end lug and one bare end lug")
-            n5 = live[0]
-        else:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
+        # Bass pot: a rheostat from N4 down to N5.
+        n5 = _bass_rheostat(nets, amp, r["bassPot"], n4, out)
 
         if "midPot" in r:
             pins = {p: nets.pin(r["midPot"], p) for p in ("1", "2", "3")}
@@ -580,34 +557,8 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: treble bleed cap {r['trebleBleedCap']} does not run from "
                        f"{tp}'s cold end lug to ground")
 
-        # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to an
-        # end lug (6G6-B) or a two-terminal rheostat (wiper + one end lug, the
-        # third lug left bare as on the 6G6 B-FA and 6G6-A A-FB layout pages).
-        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to one
-        # end lug (6G6-B) or wiper + one end lug with the third lug left bare
-        # (6G9-B / 6G6-A / 6G16 layout idiom, waived in sch_open_pins.yaml).
-        bp = {p: nets.pin(r["bassPot"], p) for p in ("1", "2", "3")}
-        bwiper = bp[POT_WIPER]
-        bends = {bp[p] for p in POT_ENDS}
-        if bwiper == out:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output")
-        if n4 in bends:
-            n5 = next(x for x in bends if x != n4)
-            if bwiper not in (n4, n5):
-                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                           "sheet draws a rheostat, so the wiper ties to one end of its track")
-        elif bwiper == n4:
-            live_ends = [n for n in bends if len(nets.nets().get(n, ())) > 1]
-            if len(live_ends) != 1:
-                raise Fail(f"{amp}: bass pot {r['bassPot']} (wiper on the bass-cap node) "
-                           "must connect exactly one end lug to the foot and leave the other bare")
-                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is on the bass-cap node "
-                           "but does not have exactly one live end lug and one free lug")
-            n5 = live_ends[0]
-        else:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
+        # Bass pot: a rheostat from N4 down to N5.
+        n5 = _bass_rheostat(nets, amp, r["bassPot"], n4, out)
 
         mc = [nets.pin(r["midCap"], "1"), nets.pin(r["midCap"], "2")]
         if {n2, n5} != set(mc):
@@ -1088,6 +1039,19 @@ def selftest() -> int:
          "track bridged)",
          lambda sch: _delete_wires_at(sch, _pin_xy("b15n", "CTB2", "2")),
          "CTB2"),
+        ("aa763-deluxe", None,
+         "the wiper lead deleted from a Bass pot that already has one bare end lug",
+         lambda sch: _delete_wires_at(sch, _pin_xy("aa763-deluxe", "VRBN", POT_WIPER)),
+         "VRBN"),
+        ("aa763-deluxe", None,
+         "the one live end lug's lead deleted from the same Bass pot",
+         lambda sch: _delete_wires_at(sch, _pin_xy("aa763-deluxe", "VRBN", "3")),
+         "VRBN"),
+        ("aa763-deluxe", None,
+         "the same Bass pot's wiper lead moved onto its live end lug",
+         lambda sch: _move_wire_end(sch, _pin_xy("aa763-deluxe", "VRBN", POT_WIPER),
+                                    _pin_xy("aa763-deluxe", "VRBN", "3")),
+         "VRBN"),
     ]
     fails = []
     for amp, channel, label, edit, ref in cases:

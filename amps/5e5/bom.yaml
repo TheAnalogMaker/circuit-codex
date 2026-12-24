@@ -1,0 +1,65 @@
+# Parts list — reference designators match schematic.kicad_sch and netlist.cir.
+# Neither page of the Fender 5E5 sheet set prints reference designators,
+# potentiometer tapers, transformer part numbers/voltages/impedances, resistor
+# wattages (except 250 Ω · 10 W on RK66) or component construction types (except
+# ".0005 MICA" on the layout page). None of those unprinted specs are invented.
+notes: "Each channel has two switched input jacks wired with dual 1 MΩ resistors and no 68 kΩ grid stoppers: one triode grid of the channel's 12AY7 connects to each jack tip, while the plates and cathodes are paralleled. On the schematic page the lower jack's normalling contact is grounded (upper jack's contact goes to the lower jack's tip) and neither jack is numbered; on the layout page the upper jack is labeled \"1\" with its normalling contact grounded and the lower jack is labeled \"2\" with its contact going to jack 1's tip. Both orders are electrically identical. On the output side, the layout page draws SPKR JACK with a grounded shorting contact and \"EXT. SPKR.\", while the schematic page draws a speaker plugged into an unswitched main jack and labels the parallel jack \"EXTRA 8 Ω SPKR.\". Neither page prints resistor wattages (other than 250 Ω · 10 W on RK66), potentiometer tapers, transformer part numbers or ratings, speaker diameter, or resistor and capacitor types (other than \".0005 MICA\" on the layout); generic component types listed here are typical, not read from the drawing."
+items:
+  - { ref: JI1, part: "Jack socket, switched", value: "1/4 in", role: "Instrument input 1; normalling contact grounds tip with nothing plugged in (upper jack on layout, lower on schematic)" }
+  - { ref: JI2, part: "Jack socket, switched", value: "1/4 in", role: "Instrument input 2; normalling contact ties tip to JI1 tip with nothing plugged in" }
+  - { ref: JM1, part: "Jack socket, switched", value: "1/4 in", role: "Mic input 1; normalling contact grounds tip with nothing plugged in (upper jack on layout, lower on schematic)" }
+  - { ref: JM2, part: "Jack socket, switched", value: "1/4 in", role: "Mic input 2; normalling contact ties tip to JM1 tip with nothing plugged in" }
+  - { ref: RG1, part: "Resistor", value: "1 MΩ", role: "Instrument jack 1 tip (V1A grid) leak to ground" }
+  - { ref: RG2, part: "Resistor", value: "1 MΩ", role: "Instrument jack 2 tip (V1B grid) to jack 1 tip (V1A grid)" }
+  - { ref: RG3, part: "Resistor", value: "1 MΩ", role: "Mic jack 1 tip (V2A grid) leak to ground" }
+  - { ref: RG4, part: "Resistor", value: "1 MΩ", role: "Mic jack 2 tip (V2B grid) to jack 1 tip (V2A grid)" }
+  - { ref: RL1, part: "Resistor", value: "100 kΩ", role: "V1 (Instrument 12AY7) paralleled plate load" }
+  - { ref: RL2, part: "Resistor", value: "100 kΩ", role: "V2 (Mic 12AY7) paralleled plate load" }
+  - { ref: RK1, part: "Resistor", value: "470 Ω", role: "Shared V1 + V2 cathode bias" }
+  - { ref: C8, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared V1 + V2 cathode bypass" }
+  - { ref: C1, part: "Coupling capacitor", value: "0.1 µF · 400 V", role: "V1 plates → Instrument volume wiper" }
+  - { ref: C2, part: "Coupling capacitor", value: "0.1 µF · 400 V", role: "V2 plates → Mic volume wiper" }
+  - { ref: VR1, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Instrument volume: fed on its wiper; left lug (as the layout draws it) to ground, right lug to the V3A grid line" }
+  - { ref: VR2, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Mic volume: fed on its wiper; left lug (as the layout draws it) to ground, right lug to the V3A grid line" }
+  - { ref: C3, part: "Mica capacitor", value: "500 pF", role: "Tone treble leg: Instrument volume wiper → Tone pot, right lug on the layout (printed \".0005\" on schematic, \".0005 MICA\" on layout; voltage rating not printed)" }
+  - { ref: VR3, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Tone: track between the 500 pF (right lug on the layout) and the 0.005 µF (left lug), wiper on the V3A grid line" }
+  - { ref: C4, part: "Capacitor", value: "0.005 µF · 600 V", role: "Tone cut leg: Tone pot, left lug on the layout → ground (printed \".005\" on schematic, \".005-600\" on layout)" }
+  - { ref: RL3, part: "Resistor", value: "100 kΩ", role: "V3A (12AX7 driver) plate load" }
+  - { ref: RK2, part: "Resistor", value: "1.5 kΩ", role: "V3A (12AX7 driver) cathode bias" }
+  - { ref: C9, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V3A (12AX7 driver) cathode bypass" }
+  - { ref: C5, part: "Coupling capacitor", value: "0.02 µF · 600 V", role: "V3A plate → V3B cathodyne grid (printed \".02-600\" on schematic, \".02 MFD. 600 VOLTS\" on layout)" }
+  - { ref: RL4, part: "Resistor", value: "56 kΩ", role: "V3B cathodyne plate load" }
+  - { ref: RKA, part: "Resistor", value: "1.5 kΩ", role: "V3B cathodyne bias (cathode → junction)" }
+  - { ref: RKB, part: "Resistor", value: "56 kΩ", role: "V3B cathodyne cathode load (junction → ground)" }
+  - { ref: RGPI, part: "Resistor", value: "1 MΩ", role: "V3B cathodyne grid leak, returned to the junction" }
+  - { ref: C6, part: "Coupling capacitor", value: "0.1 µF · 400 V", role: "V3B cathodyne plate → V4 grid leak and stopper" }
+  - { ref: C7, part: "Coupling capacitor", value: "0.1 µF · 200 V", role: "V3B cathodyne cathode → V5 grid leak and stopper" }
+  - { ref: R1s, part: "Resistor", value: "1.5 kΩ", role: "V4 (6L6GB) grid stopper (soldered at socket pins 6–5 on layout)" }
+  - { ref: R2s, part: "Resistor", value: "1.5 kΩ", role: "V5 (6L6GB) grid stopper (soldered at socket pins 6–5 on layout)" }
+  - { ref: RG6A, part: "Resistor", value: "220 kΩ", role: "V4 (6L6GB) grid leak (coupler side of stopper)" }
+  - { ref: RG6B, part: "Resistor", value: "220 kΩ", role: "V5 (6L6GB) grid leak (coupler side of stopper)" }
+  - { ref: RK66, part: "Power resistor", value: "250 Ω · 10 W", role: "Shared 6L6GB cathode bias (printed \"250-10W\" on schematic, \"250 Ω 10 WATT\" on layout)" }
+  - { ref: C10, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared 6L6GB cathode bypass" }
+  - { ref: RD1, part: "Power resistor", value: "2.5 kΩ", role: "Rail dropper B+1 → B+2 (+395 V → +370 V; wattage not printed)" }
+  - { ref: RD2, part: "Power resistor", value: "10 kΩ", role: "Rail dropper B+2 → B+3 (+370 V → +300 V; wattage not printed)" }
+  - { ref: C11, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+1 (first of two parallel cans at +395 V)" }
+  - { ref: C12, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+1 (second of two parallel cans at +395 V)" }
+  - { ref: C13, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+2 (screens, +370 V)" }
+  - { ref: C14, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+3 (driver, PI and preamp, +300 V)" }
+  - { ref: V1, part: "Preamp tube", value: "12AY7", role: "Instrument channel (both halves paralleled at plate and cathode; pin 2 jack 1, pin 7 jack 2)" }
+  - { ref: V2, part: "Preamp tube", value: "12AY7", role: "Mic channel (both halves paralleled at plate and cathode; pin 2 jack 1, pin 7 jack 2)" }
+  - { ref: V3, part: "Preamp tube", value: "12AX7", role: "Driver (V3A, pins 1-2-3) + cathodyne PI (V3B, pins 6-7-8)" }
+  - { ref: V4, part: "Power tube", value: "6L6GB", role: "Push-pull output (upper on schematic, right-hand socket on layout)" }
+  - { ref: V5, part: "Power tube", value: "6L6GB", role: "Push-pull output (lower on schematic, left-hand socket on layout)" }
+  - { ref: V6, part: "Rectifier tube", value: "5U4GA", role: "Full-wave rectifier" }
+  - { ref: T1, part: "Power transformer", value: "HT c.t. · 6.3 V · rectifier filament", role: "Centre-tapped HT winding, rectifier filament winding and 6.3 V heater winding (neither page prints a part number, the HT voltage or the rectifier filament voltage)" }
+  - { ref: T2, part: "Output transformer", value: "push-pull output transformer", role: "Push-pull output (schematic prints \"8 Ω\" at extra-speaker jack; primary impedance and part number are not printed)" }
+  - { ref: JSPK, part: "Jack socket, switched", value: "1/4 in", role: "Main speaker jack; layout page draws a grounded normalling contact that shorts the output winding when unplugged (schematic page draws a speaker plugged in with no shorting contact)" }
+  - { ref: JEXT, part: "Jack socket", value: "1/4 in", role: "External speaker jack in parallel with JSPK (schematic prints \"EXTRA 8 Ω SPKR.\"; layout prints \"EXT. SPKR.\")" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "AC power switch, in one mains lead" }
+  - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse, in the other mains lead" }
+  - { ref: SW3, part: "Switch", value: "SPDT", role: "Ground switch — two-position changeover throwing CGND to either mains lead on the cord side of SW1 and F1" }
+  - { ref: CGND, part: "Capacitor", value: "0.05 µF · 600 V", role: "AC-line ground-switch capacitor from SW3 common to chassis ground" }
+  - { ref: SW2, part: "Switch", value: "SPST", role: "Standby switch — grounds the HT secondary centre tap" }
+  - { ref: PL1, part: "Pilot lamp", value: "6.3 V (bulb type not printed)", role: "Panel pilot lamp on the 6.3 V heater feed (one leg of the 6.3 V winding is grounded)" }
+  - { ref: "—", part: "Speaker", value: "15 in", role: "Internal speaker plugged into JSPK (size from Mojotone's field guide; neither factory page prints its size or impedance — the schematic's \"8 Ω\" is lettered at the extra-speaker jack; not on our schematic)" }

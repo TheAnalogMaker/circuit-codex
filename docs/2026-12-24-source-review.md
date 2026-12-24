@@ -339,3 +339,12 @@ Every part value, connection and tube pin matched. Fixed:
 Open: both pages feed the Bass channel's second tube from the 375 V point. Fender's printed
 voltages fit only if it runs from the 250 V point, as on the 6G6-A and 6G6-B. We draw it as
 printed and say so on the sheet.
+
+### 5E5 (Fender drawing, schematic and layout)
+
+Every part value, connection, tube pin and printed voltage matched. Fixed:
+
+- The ground switch was drawn resting on the wrong mains lead.
+
+Open: Fender prints no voltage at the output plates and no pot tapers. The layout draws a
+shorting contact on the speaker jack and the schematic does not.
