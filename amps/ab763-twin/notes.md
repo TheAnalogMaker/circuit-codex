@@ -134,7 +134,7 @@ the shared-cathode node showing itself, because the chart prints +270 V at the
 other end of the same 820 Ω and two stages on one resistor cannot in fact sit
 30 V apart.
 
-This circuit is published as **verified**: every node the chart prints for a
+Every node the chart prints for a
 modelled stage is compared, none is set aside as disputed, and the worst gap is
 the one described just above.
 

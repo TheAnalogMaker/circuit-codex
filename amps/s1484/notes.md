@@ -63,8 +63,7 @@ of being driven at its plates. This page does not do that yet. The figures do
 agree with the wiring: 340 V less the printed 100 V across R34's 100 kΩ is
 2.4 mA, against the 2.7 mA the printed 4 V implies in the 1.5 kΩ cathode
 resistor; and 340 V less the printed 225 V across R33's 68 kΩ is 1.7 mA, against
-1.8 mA for the printed 125 V across R30. That gap is the first reason the circuit
-is a draft.
+1.8 mA for the printed 125 V across R30. That gap is the first thing still open.
 
 ## The cathodyne, and the wire that isn't a junction
 
@@ -111,7 +110,7 @@ does not.
 V3A's cathode is the miss, and it is a real one: the model idles that 6CG7 at
 about 2.1 mA where the printed 4 V across 1.5 kΩ implies 2.7 mA. It sits just
 outside the ±20% convention this site applies to a tube pin, and it is the
-second reason the entry is a draft. The 6CG7 model is fitted to a
+second thing still open. The 6CG7 model is fitted to a
 single datasheet operating point, the sheet's 250 V column — and it is running at
 100 V in this socket, a long way from that point. The residual runs in the
 same direction the model's own published low-voltage check misses in (8.42 mA
@@ -139,8 +138,8 @@ the sheet whose voltage is otherwise never given. It also has no plate load of
 its own: its only DC path is R26, 560 kΩ, into the mixer node, so it has to sit
 well below the two V2 plates the sheet prints at 93 V. But the drawing does not
 put the figure on that lead. It is recorded as an unplaced figure rather than
-moved onto a node this page would like it to fit, and it is the third reason the
-circuit is a draft.
+moved onto a node this page would like it to fit, and it is the third thing
+still open.
 
 ## Four parts the factory never numbered
 

@@ -69,6 +69,6 @@ heater check proves every pilot lamp sits across the supply's two legs.
 The component values come from the published Fender drawing. It does not print
 the power transformer's high-tension voltage or the output transformer's primary
 impedance. The F-EE sheet carries no factory voltage chart (only Fender's ±20 %
-measurement notice), so this circuit is verified against the best published DC measurements instead:
+measurement notice), so this circuit is compared with the best published DC measurements instead:
 all seven reference nodes simulate within 13 % — rails within 8 %, stage
 plates within 13 %, and the 6V6 cathode within 8 %.

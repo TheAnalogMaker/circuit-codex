@@ -9,32 +9,22 @@ const ROOT = path.resolve(process.cwd(), '..');
 export const parseReport = (text) => yaml.load(text, { schema: yaml.FAILSAFE_SCHEMA });
 let reports;
 export function loadVerificationReports() {
-  if (!reports) reports = Object.fromEntries(['sheet-board', 'heaters', 'electrolytics', 'verification-freshness'].map((name) => {
+  if (!reports) reports = Object.fromEntries(['sheet-board', 'heaters', 'electrolytics', 'verification-freshness', 'source-reviews'].map((name) => {
     const file = path.join(ROOT, 'reference', `${name}.yaml`);
     return [name, fs.existsSync(file) ? parseReport(fs.readFileSync(file, 'utf8')) : null];
   }));
   return reports;
 }
 
-// reference/verification-freshness.yaml (pipeline/verification_freshness.py)
-// lists every verified circuit whose facts - netlist, chart values, BOM, the
-// two drawings' nets - no longer match what the maintainer stamped at review,
-// or that carries no stamp. Such a circuit is still verified, on its date; the
-// page adds that the changes since then await re-review. Presence by id is the
-// whole contract: the file's values are never decoded here.
-export function reviewPending(amp, reports = loadVerificationReports()) {
-  return amp.meta?.verification?.status === 'verified'
-    && Boolean(reports['verification-freshness']?.amps?.[amp.id]);
+// reference/source-reviews.yaml records a line-by-line comparison with the factory
+// drawing; reference/verification-freshness.yaml lists the compared circuits whose
+// facts have changed since (pipeline/verification_freshness.py). Null when no
+// comparison is on record.
+export function factoryComparison(id, reports = loadVerificationReports()) {
+  const r = reports['source-reviews']?.reviews?.[id];
+  return r ? { date: r.date, by: r.by, url: r.url,
+    changed: Boolean(reports['verification-freshness']?.amps?.[id]) } : null;
 }
-export const REVIEW_PENDING_NOTE = 'changes since then are awaiting maintainer re-review';
-// What a draft badge means, wherever one is shown on its own.
-export const DRAFT_NOTE = 'this circuit is still under validation and review';
-const isoDate = (value) => {
-  if (!value) return null;
-  const d = value instanceof Date ? value : new Date(value);
-  return Number.isNaN(d.getTime()) ? String(value) : d.toISOString().slice(0, 10);
-};
-
 const yes = (value) => value === true || value === 'true';
 const count = (value) => value !== undefined && value !== null && /^\d+$/.test(String(value))
   ? Number(value) : null;
@@ -57,13 +47,8 @@ export function verificationRows(amp, { schematicChecked = false, opRows = [], r
     `${missing.length} of ${counted(gated.length, 'reference node')} ${missing.length === 1 ? 'lacks' : 'lack'} a complete comparison.`, [], 'attention');
   else if (outside.length) dc = row('dc', 'DC operating point', 'Outside target',
     `${outside.length} of ${counted(gated.length, 'reference node')} ${outside.length === 1 ? 'falls outside its' : 'fall outside their'} stated tolerance.`, [], 'attention');
-  else if (gated.length) dc = row('dc', 'DC operating point',
-    amp.meta?.verification?.status === 'verified' ? 'Verified' : 'Within target',
-    `${counted(gated.length, 'reference node')} ${gated.length === 1 ? 'is' : 'are'} within tolerance.`
-      + (amp.meta?.verification?.status !== 'verified' ? ' The circuit remains a draft awaiting maintainer review.'
-        : reviewPending(amp, reports) ? ` Maintainer verification is recorded${isoDate(amp.meta.verification.date) ? ` for ${isoDate(amp.meta.verification.date)}` : ''}; ${REVIEW_PENDING_NOTE}.`
-          : ' Maintainer verification is recorded.'), [], 'checked');
-  if (reviewPending(amp, reports)) dc.details.push('The circuit\'s facts (netlist, reference voltages, parts list, both drawings\' connections, capacitor polarity marks and heater declarations) have changed since the maintainer\'s review, or no review fingerprint is on record yet. The badge stands on its date until the maintainer re-reviews.');
+  else if (gated.length) dc = row('dc', 'DC operating point', 'Within target',
+    `${counted(gated.length, 'reference node')} ${gated.length === 1 ? 'is' : 'are'} within tolerance.`, [], 'checked');
   if (disputed) dc.details.push(`${counted(disputed, 'disputed node')} ${disputed === 1 ? 'is' : 'are'} excluded from the tolerance result; ${disputed === 1 ? 'its' : 'their'} reasoning is listed in the operating-point table.`);
   dc.details.push('This compares simulated DC conditions with the cited reference. It does not test sound, physical construction or every part of the circuit.');
   result.push(dc);

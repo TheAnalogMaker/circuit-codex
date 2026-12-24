@@ -114,8 +114,7 @@ prints a different one:
   need 0.6 mA, which over 1.5 kΩ is +0.9 V, not +1.8 V. So the wiring is drawn
   the same way twice and the +260 V is the figure that does not fit.
 
-Everything else in the chart is gated at the sheet's own ±20 % convention, and
-this circuit is published as **verified** on that basis — nineteen nodes
+Everything else in the chart is gated at the sheet's own ±20 % convention, with nineteen nodes
 compared, the worst of them the inverter plate pair above.
 
 ## Lineage

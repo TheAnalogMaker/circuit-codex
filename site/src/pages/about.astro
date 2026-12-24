@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadCorpus, datasetJsonLd, schematicNetsVerified, GITHUB } from '../lib/corpus.js';
+import { factoryComparison } from '../lib/verification.js';
 
 const amps = loadCorpus();
 const nCircuits = amps.length;
-const nVerified = amps.filter((a) => a.meta.verification?.status === 'verified').length;
-const nDraft = nCircuits - nVerified;
+const nCompared = amps.filter((a) => factoryComparison(a.id)).length;
 
 // How far the schematic-equivalence check reaches, counted rather than written
 // into the prose: a sheet is hard-gated only where its own sch_map.yaml claims
@@ -40,7 +40,7 @@ const dataset = datasetJsonLd(Astro.site);
       <a href="#what">What this is</a>
       <a href="#map">What's on the site</a>
       <a href="#history">History &amp; lineage</a>
-      <a href="#verified">What “verified” means</a>
+      <a href="#checked">What has been checked</a>
       <a href="#limitations">Known limitations</a>
       <a href="#ai">Built with AI</a>
       <a href="#contribute">How to contribute</a>
@@ -59,7 +59,7 @@ const dataset = datasetJsonLd(Astro.site);
       schematic, a board-layout diagram, a simulation-checked operating point, a parts list,
       and a sourced circuit story.</p>
     <p>The archive currently documents <strong>{nCircuits} circuits</strong>
-      ({nVerified} verified, {nDraft} draft) with an open-licensed tube SPICE model set.
+      ({nCompared} of them compared line by line with the factory drawing) with an open-licensed tube SPICE model set.
       Everything is free and stays free: circuit data CC-BY-SA&nbsp;4.0, code MIT,
       tube models CC0. The corpus lives in a
       <a href={GITHUB}>public GitHub repository</a>; this site is generated from it on
@@ -101,51 +101,39 @@ const dataset = datasetJsonLd(Astro.site);
     </dl>
   </section>
 
-  <section id="verified">
-    <h2>What “verified” means — and what it doesn't</h2>
-    <p>The <span class="chip ok">✓ verified</span> badge is earned through a chain of
-      checks that runs on every change:</p>
-    <ol>
-      <li><strong>Read, then redrawn.</strong> Values and chart voltages are read from the
-        published drawings and cited; the schematic and board diagram are drawn again from
-        those facts.</li>
-      <li><strong>Simulation vs. the published chart.</strong> The circuit's netlist is
-        simulated in ngspice and the DC operating point must land within stated tolerance
-        of the printed chart — tube pins within the ±20% measurement convention the era's
-        charts themselves printed, power rails within tighter internal targets.</li>
-      <li><strong>Structural cross-checks.</strong> The schematic round-trips through
-        KiCad tooling; the parts list and schematic must agree on every reference
-        designator, in both directions.</li>
-      <li><strong>Layout wiring equivalence.</strong> The board layout's drawn wiring is
-        proven electrically equivalent to the simulated netlist — same net structure,
-        terminal for terminal — by a checker that is itself tested with planted faults:
-        in its last full audit, ten planted faults were five caught, five explicitly
-        enumerated as outside the DC model, and none silent.</li>
-      <li><strong>Human sign-off.</strong> A maintainer reviews before any badge is
-        granted. CI can block a claim; it can never grant one.</li>
-    </ol>
+  <section id="checked">
+    <h2 id="verified">What has been checked, and what hasn't</h2>
+    <p>There is no single “verified” badge here. One word cannot say what was checked, and
+      drawings that all agree can still share the same mistake. Each circuit page states
+      four things separately:</p>
+    <ul>
+      <li><strong>Drawings agree.</strong> The schematic, the board and the simulated netlist
+        connect the same way. Checked automatically on every change. It cannot catch an error
+        that all three share.</li>
+      <li><strong>Voltages match published figures.</strong> The circuit is simulated, and each
+        voltage lands within tolerance of the published one: the tolerance the source states,
+        or the ±20% the era's charts printed, with tighter targets for power rails. Checked
+        automatically. Many circuits have no published voltages, and their pages say so.</li>
+      <li><strong>Compared with the factory drawing.</strong> The factory pages were read
+        separately, without our files open, then compared with this circuit line by line. The
+        differences found were fixed or listed, with a date and a link to the record.
+        {nCompared} circuits have this so far. The reading was AI-assisted, so it lowers the
+        chance of an error but does not rule one out.</li>
+      <li><strong>Built or measured by people.</strong> Somebody built one, or measured a real
+        amplifier, and <a href={`${GITHUB}/issues/new?template=build-report.yml`}>reported what
+        they found</a>. A maintainer reads each report before it counts.</li>
+    </ul>
+    <p>A comparison covers the circuit as it stood that day. If a value or a connection changes
+      afterwards, the page adds <em>changed since</em> automatically until it is compared again.
+      Each page also shows how many <a href="/corrections/">corrections</a> are on record.</p>
     <p>Where a printed factory chart is internally impossible — it happens; {disputedPhrase}
       — the affected node is excluded as
       <span class="chip">chart disputed</span> with the arithmetic shown, never silently
-      forced to fit. Circuits that haven't completed the chain carry a
-      <span class="chip">draft</span> badge.</p>
-    <p>A badge is a review of the circuit as it stood on its date. When the maintainer
-      grants or re-confirms it, a fingerprint of the circuit's facts — netlist, chart
-      values and tolerances, disputed flags, parts list, the connections both drawings
-      make, the board's capacitor polarity marks and its heater wiring declarations — is recorded with it. If those facts change afterwards (a corrected value, a
-      redrawn connection), the badge keeps its date and the page adds
-      <em>changes since then are awaiting maintainer re-review</em>
-      (<span class="chip">re-review pending</span> on the circuit cards) until the
-      maintainer reviews it again. Comments, layout routing and lettering are not facts and
-      never trigger it. Only the maintainer records a review.</p>
+      forced to fit.</p>
 
-    {/* The drawing checks are deliberately NOT items in the list above: that list
-        is the chain that earns the badge, and the schematic gate is independent
-        of it — a sheet can be proved equivalent to a netlist whose voltages were
-        never gated, and the reverse. Told once, here, as the distinction it is. */}
     <h3>Two proofs, and what each one covers</h3>
     <p>A circuit here can carry two connectivity proofs, and they are worth keeping
-      apart. The badge above is about the <strong>netlist</strong>: it is simulated,
+      apart. The first is about the <strong>netlist</strong>: it is simulated,
       and its operating point has to land inside the published chart. The second is
       about the <strong>drawings</strong>: the redrawn schematic is checked against
       that same netlist node for node — every component the netlist models with its
@@ -158,16 +146,16 @@ const dataset = datasetJsonLd(Astro.site);
       a chart; a netlist can sit well inside its chart while the sheet printed beside
       it is drawn wrong. The schematic check's first pass found exactly that — a
       long-tailed-pair tail taken off the wrong pin, repeated across sheets that had
-      already passed every other gate, three of them carrying a verified badge. Neither
+      already passed every other gate. Neither
       proof says the netlist is a faithful reading of the factory drawing; that rests on
       the cited sources and on the chart comparison above. {nSheetsChecked} of the
       {nSheets} redrawn sheets currently claim the drawing check; where a sheet does not,
-      its verification panel identifies that check as unavailable.</p>
-    <p>The verification panel on each circuit page also lists the separate
+      its checks panel says so.</p>
+    <p>The checks panel on each circuit page also lists the separate
       schematic-to-board comparison, heater coverage and capacitor-polarity checks.
       An open finding identifies a disagreement or missing evidence; a source review
       determines the correction. A partial check does not establish the remaining
-      connections. These reports do not grant or replace maintainer verification.</p>
+      connections.</p>
   </section>
 
   <section id="limitations">
@@ -180,7 +168,7 @@ const dataset = datasetJsonLd(Astro.site);
         captured. Parts outside the DC model (control-network internals, the heater chain,
         the AC side) are outside the DC equivalence check. Separate checks cover
         drawing-to-board agreement, declared heater circuits and polarity where
-        the DC model can decide it. Each circuit's verification panel identifies
+        the DC model can decide it. Each circuit's checks panel identifies
         incomplete coverage and open findings.</li>
       <li><strong>Tube models are DC operating-point fits.</strong> They are fitted to
         published datasheet anchor points and validated in ngspice for bias-point work.
@@ -188,13 +176,12 @@ const dataset = datasetJsonLd(Astro.site);
       <li><strong>Charts are single published sources.</strong> Most circuits have exactly
         one printed voltage chart, measured to the era's ±20% convention on
         1950s-tolerance components. Real amplifiers of the same model vary.</li>
-      <li><strong>Simulation checks DC conditions, not sound.</strong> A verified
+      <li><strong>Simulation checks DC conditions, not sound.</strong> A matching
         operating point says the circuit's documented numbers are self-consistent — not
         how it behaves with signal.</li>
       <li><strong>Coverage is small and growing.</strong> {nCircuits} circuits today,
-        against hundreds of historically significant designs. Draft circuits
-        (currently {nDraft}) are published early with their status stated rather than
-        held back.</li>
+        against hundreds of historically significant designs. Circuits are published
+        early, with what is unchecked stated rather than held back.</li>
     </ul>
   </section>
 
@@ -208,8 +195,8 @@ const dataset = datasetJsonLd(Astro.site);
       plainly rather than leave you to wonder.</p>
     <p>The engineering assumption is that <strong>every author — human or AI — makes
       mistakes</strong>, so nothing merges on trust. Every change passes the full CI gate
-      suite; adversarial review passes deliberately try to break the site's claims; and a
-      human maintainer signs off on every verified badge. When errors are found, they are
+      suite, adversarial review passes deliberately try to break the site's claims, and a
+      human maintainer decides what merges. When errors are found, they are
       fixed in public — the repository history is the audit trail. (Example: the layout
       equivalence gate, on its first full run, found thirteen errors — eleven wiring
       errors in the drawings and two netlist naming errors — in work that had already
@@ -228,8 +215,7 @@ const dataset = datasetJsonLd(Astro.site);
   <section id="contribute">
     <h2>How to contribute</h2>
     <p>The project is community-driven by design and curator-controlled in practice:
-      anyone can propose, CI and maintainers gate what merges, and only a maintainer
-      grants the verified badge. CI can block a claim; it can never grant one.
+      anyone can propose, and CI and maintainers gate what merges.
       Ways in, easiest first:</p>
     <ol class="ways">
       <li><strong>Report an error.</strong> Spot a wrong value, a broken link, a claim
@@ -238,7 +224,8 @@ const dataset = datasetJsonLd(Astro.site);
         contributions this project gets.</li>
       <li><strong>Share bench measurements.</strong> Voltages measured on a real,
         era-correct amplifier — with the meter, conditions, and mains voltage noted —
-        become primary data the charts can be cross-referenced against.
+        become primary data the charts can be cross-referenced against. Use the
+        <a href={`${GITHUB}/issues/new?template=build-report.yml`}>I built or measured this</a> form.
         <em>Only if you have high-voltage training</em>; read the
         <a href="/reference/safety/">safety primer</a> first, and never open a chassis
         for our benefit.</li>
@@ -251,7 +238,7 @@ const dataset = datasetJsonLd(Astro.site);
       <li><strong>Add a whole circuit.</strong> Copy the template directory, fill in the
         data files (metadata, netlist, chart voltages, parts list, schematic, layout),
         and open a PR — CI runs every gate described above and a maintainer reviews. New
-        circuits land as draft; verified is earned, not granted on merge. Full
+        a new circuit's page says what has not been checked yet. Full
         instructions: <a href={`${GITHUB}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a>.
         Not sure where to start? Check the
         <a href={`${GITHUB}/issues?q=is%3Aissue+is%3Aopen+label%3A%22wanted+circuits%22`}>wanted-circuits list</a>.</li>

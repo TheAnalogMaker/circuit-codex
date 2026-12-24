@@ -1,20 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { corpusByFamily, corpusStats, displayId, datasetJsonLd, outputStageLabel, GITHUB } from '../lib/corpus.js';
-import { reviewPending } from '../lib/verification.js';
+import { factoryComparison } from '../lib/verification.js';
 // The corpus grid is grouped by amp line — the family that documents each circuit
 // in the history tier, oldest cosmetic era first. Grouping and order both come from
 // the data (see corpusByFamily), so a new circuit files itself under the right
 // heading and a new family line adds its own section.
 const families = corpusByFamily();
 const stats = corpusStats();
-// Verified circuits whose facts changed after the maintainer's review. The badge
-// stands on its date, so the headline count says how many of them await re-review
-// rather than letting "verified" read as current for every one.
-const pending = families.flatMap((f) => f.amps).filter((a) => reviewPending(a)).length;
-const verifiedLabel = pending === 0 ? 'verified'
-  : pending === stats.verified ? 'verified · all awaiting re-review'
-  : `verified · ${pending} awaiting re-review`;
+const compared = (a) => Boolean(factoryComparison(a.id));
 // In-page anchor for each line, for the jump control a phone uses instead of
 // scrolling past every card.
 const famAnchor = (f) => `line-${f.key.replace(/^[a-z]+:/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
@@ -47,7 +41,7 @@ const itemList = {
 };
 ---
 <Base title="Circuit Codex — the open archive of classic guitar amp circuits"
-      description={`${stats.circuits} classic tube amp circuits — redrawn KiCad schematics, ngspice-verified netlists, and the lineage that connects them. Open, machine-readable, CC-BY-SA.`}
+      description={`${stats.circuits} classic tube amp circuits — redrawn KiCad schematics, simulated voltages, and the lineage that connects them. Open, machine-readable, CC-BY-SA.`}
       jsonld={[dataset, itemList]}>
 <div class="wrap">
   <header class="hero">
@@ -58,20 +52,19 @@ const itemList = {
         page documenting a few dozen — the one claim left on this site that its
         own data could not back. The three-beat second line is unchanged: the
         site's social card (site/scripts/og-card.svg) sets the same cadence. */}
-    <h1>Classic tube amp circuits.<br />Redrawn. Verified. Connected.</h1>
+    <h1>Classic tube amp circuits.<br />Redrawn. Checked. Connected.</h1>
     <p class="lede">Redrawn schematics, board layouts and simulated voltages for
       {stats.circuits} classic guitar tube amps, free to study and reuse (CC-BY-SA).
-      Every circuit is redrawn from the facts on its published factory drawings, and a
-      <a href="/about/#verified">verified</a> badge means the circuit's simulated
-      voltages land inside the voltage chart published for it.</p>
+      Every circuit is redrawn from the facts on its published factory drawings, and each
+      page says plainly <a href="/about/#checked">what has been checked</a> and what has not.</p>
     <p class="lede lede-2">Under the hood: clean KiCad schematics,
       <strong>simulation-checked netlists</strong> and structured metadata, built in
-      the open and checked automatically; a draft is a circuit still under validation and review.
+      the open and checked automatically. It is a reference and <a href="/notice/">may contain errors</a>.
       New here? <a href="/about/">Start with what this is, what it proves, and how to
       contribute</a>.</p>
     <div class="stats" role="list">
       <div class="stat" role="listitem"><div class="n">{stats.circuits}</div><div class="l">circuit{stats.circuits === 1 ? '' : 's'}</div></div>
-      <div class="stat" role="listitem"><div class="n">{stats.verified}</div><div class="l">{verifiedLabel}</div></div>
+      <div class="stat" role="listitem"><div class="n">{stats.compared}</div><div class="l">compared with the factory drawing</div></div>
       <div class="stat" role="listitem"><div class="n">{stats.models}</div><div class="l">CC0 tube SPICE models</div></div>
       <div class="stat" role="listitem"><div class="n">{stats.historyModels}</div><div class="l">models on the timeline</div></div>
     </div>
@@ -113,13 +106,12 @@ const itemList = {
       <a href={`${GITHUB}/blob/main/CONTRIBUTING.md`}>contributions welcome</a>.</p>
     <div class="corpus-filter" role="group" aria-label="Filter circuits by status">
       <button type="button" class="chip v" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="chip" data-filter="verified" aria-pressed="false">Verified</button>
-      <button type="button" class="chip" data-filter="draft" aria-pressed="false">Draft</button>
+      <button type="button" class="chip" data-filter="compared" aria-pressed="false">Compared with the factory drawing</button>
+      <button type="button" class="chip" data-filter="uncompared" aria-pressed="false">Not yet compared</button>
     </div>
-    {pending > 0 && <p class="status-note">A <span class="chip v">verified · re-review pending</span> circuit
-      was verified on the date shown on its page; changes since then are awaiting maintainer
-      re-review. A <span class="chip">draft</span> circuit is still under validation and
-      review. <a href="/about/#verified">What verified means</a>.</p>}
+    <p class="status-note"><span class="chip ok">✓ factory drawing</span> means somebody compared the
+      circuit line by line with its factory drawing and the differences found were fixed or listed.
+      <a href="/about/#checked">What each check covers</a>.</p>
     <label class="fam-jump" hidden>Jump to line
       <select>
         <option value="">Choose a line…</option>
@@ -135,16 +127,14 @@ const itemList = {
         <div class="grid">
           {f.amps.map((a) => (
             <a class="card" href={`/amps/${a.id}/`}
-               data-status={a.meta.verification?.status === 'verified' ? 'verified' : 'draft'}>
+               data-status={compared(a) ? 'compared' : 'uncompared'}>
               <div class="id">{displayId(a.id)}</div>
               <div class="style">{a.meta.name_style} · {a.meta.wattage} W</div>
               <div class="tubes">{a.meta.tubes.join(' · ')}</div>
               <div class="chips">
                 <span class="chip">{a.meta.era.start}–{a.meta.era.end}</span>
                 <span class="chip">{a.meta.topology.phase_inverter === 'none' ? outputStageLabel(a.meta) : a.meta.topology.phase_inverter}</span>
-                {a.meta.verification?.status === 'verified'
-                  ? <span class="chip v status">{reviewPending(a) ? 'verified · re-review pending' : 'verified'}</span>
-                  : <span class="chip status">draft</span>}
+                {compared(a) && <span class="chip ok status">✓ factory drawing{factoryComparison(a.id).changed && ' · changed since'}</span>}
               </div>
             </a>
           ))}
@@ -161,7 +151,7 @@ const itemList = {
       const fams = root.querySelectorAll('.fam');
 
       function apply(status) {
-        const allowed = status === 'verified' || status === 'draft' ? status : 'all';
+        const allowed = status === 'compared' || status === 'uncompared' ? status : 'all';
         buttons.forEach(function (b) {
           const on = b.getAttribute('data-filter') === allowed;
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -194,7 +184,7 @@ const itemList = {
         });
       }
       const initial = new URLSearchParams(location.search).get('status');
-      apply(initial === 'verified' || initial === 'draft' ? initial : 'all');
+      apply(initial === 'compared' || initial === 'uncompared' ? initial : 'all');
       root.addEventListener('click', function (e) {
         const btn = e.target.closest('[data-filter]');
         if (btn && root.contains(btn)) apply(btn.getAttribute('data-filter'));

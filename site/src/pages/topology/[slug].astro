@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { topologyPages, displayId, topologyValueDisplay } from '../../lib/corpus.js';
-import { reviewPending } from '../../lib/verification.js';
+import { factoryComparison } from '../../lib/verification.js';
 
 export async function getStaticPaths() {
   return topologyPages().map((page) => ({ params: { slug: page.slug }, props: { page } }));
@@ -229,9 +229,7 @@ const breadcrumbs = [
           <div class="tubes">{a.meta.tubes.join(' · ')}</div>
           <div class="chips">
             <span class="chip">{a.meta.era.start}–{a.meta.era.end}</span>
-            {a.meta.verification?.status === 'verified'
-              ? <span class="chip v">{reviewPending(a) ? 'verified · re-review pending' : 'verified'}</span>
-              : <span class="chip">draft</span>}
+            {factoryComparison(a.id) && <span class="chip ok">✓ factory drawing{factoryComparison(a.id).changed && ' · changed since'}</span>}
           </div>
         </a>
       ))}

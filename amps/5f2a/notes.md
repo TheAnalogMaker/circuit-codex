@@ -82,5 +82,5 @@ a ~19 V drop across the 6V6's 470 Ω cathode resistor, and 12AX7 plates near
 
 The match is well inside Fender's ±20 % convention, but the reference is a sibling
 model rather than the 5F2-A itself — a different power transformer could shift the
-absolute B+ — so this circuit is published as a draft pending a voltage chart
-measured on a 5F2-A.
+absolute B+ — so these voltages stay unconfirmed until a chart measured on a
+5F2-A is available.

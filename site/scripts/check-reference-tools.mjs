@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseReport, verificationRows, loadVerificationReports, reviewPending } from '../src/lib/verification.js';
+import { parseReport, verificationRows, loadVerificationReports, factoryComparison } from '../src/lib/verification.js';
 import { loadCorpus, ampOpPoints, schematicNetsVerified } from '../src/lib/corpus.js';
 import { comparisonSelection, comparisonUrl, difference, fieldDifference } from '../src/lib/comparison-state.js';
 import { comparisonCircuits } from '../src/lib/comparison.js';
 import { circuitDownload, bomCsv, csvCell } from '../src/lib/downloads.js';
+import { ampEvidence, builtFact, voltagesFact, comparedFact } from '../src/lib/evidence.js';
 import { loadCorrections } from '../src/lib/revisions.js';
 
 const amps = loadCorpus();
@@ -43,31 +44,40 @@ test('only complete per-amp capacitor counts establish clean polarity coverage',
   assert.equal(result({ counts: {cans:3,right:2,wrong:0,undecided:1,unmarked:0} }), 'Partial');
   assert.equal(result({ counts: {cans:3,right:1,wrong:0,undecided:0,unmarked:0} }), 'Not checked');
 });
-test('voltage mismatch and missing simulation override a recorded verified badge', () => {
+test('a voltage mismatch or a missing simulation is never reported as within target', () => {
   const current = { gated:true, disputed:false, chart:100, sim:110, within:false };
   assert.equal(status(verificationRows(amp, { opRows:[current] }), 'dc'), 'Outside target');
   assert.equal(status(verificationRows(amp, { opRows:[{...current,sim:null,within:null}] }), 'dc'), 'Incomplete');
-  assert.equal(status(verificationRows({...amp,meta:{verification:{status:'draft'}}}, {opRows:[{...current,within:true}]}), 'dc'), 'Within target');
+  assert.equal(status(verificationRows(amp, {opRows:[{...current,within:true}]}), 'dc'), 'Within target');
   for (const n of [{gated:true,sim:42}, {...current,sim:NaN}, {...current,within:undefined}, {...current,chart:undefined}]) {
     assert.equal(status(verificationRows(amp, {opRows:[n]}), 'dc'), 'Incomplete');
   }
 });
-test('a verified circuit on the re-review worklist keeps its badge and says the review is pending', () => {
-  const ok = { gated:true, disputed:false, chart:100, sim:101, within:true };
-  const listed = { 'verification-freshness': { amps: { [amp.id]: { reason: 'never stamped' } } } };
-  const pending = verificationRows(amp, { opRows:[ok], reports:listed }).find((r) => r.id === 'dc');
-  assert.equal(pending.status, 'Verified');
-  assert.match(pending.summary, /awaiting maintainer re-review/);
-  const current = verificationRows(amp, { opRows:[ok], reports:{ 'verification-freshness': { amps: {} } } }).find((r) => r.id === 'dc');
-  assert.doesNotMatch(current.summary, /re-review/);
-  assert.equal(reviewPending({...amp, meta:{verification:{status:'draft'}}}, listed), false);
-  // the committed worklist: every listed id is a verified circuit, and each is pending
-  const published = loadVerificationReports()['verification-freshness'];
-  assert.ok(published && published.amps);
-  for (const id of Object.keys(published.amps)) {
-    const a = amps.find((x) => x.id === id);
-    assert.ok(a && a.meta.verification?.status === 'verified', id);
-    assert.ok(reviewPending(a), id);
+test('a factory comparison comes only from its record, and says when the circuit changed since', () => {
+  const rec = { date: '2026-01-02', by: 'person', url: 'https://example.org/' };
+  const r = (changed) => ({ 'source-reviews': { reviews: { x1: rec } }, 'verification-freshness': { amps: changed ? { x1: {} } : {} } });
+  assert.equal(factoryComparison('x1', r(false)).changed, false);
+  assert.equal(factoryComparison('x1', r(true)).changed, true);
+  assert.equal(factoryComparison('x2', r(false)), null);
+  const published = loadVerificationReports()['source-reviews'].reviews;
+  for (const a of amps) assert.equal(comparedFact(a.id).ok || comparedFact(a.id).label.endsWith('changed since'), a.id in published, a.id);
+  // JTM45 passes the chart gate, but nobody has compared it: the two never merge
+  assert.equal(comparedFact('jtm45').ok, false);
+});
+test('a voltage label claims a match only when every published voltage was compared and fits', () => {
+  const n = { gated:true, disputed:false, chart:100, sim:101, within:true };
+  assert.equal(voltagesFact([n]).ok, true);
+  for (const bad of [[], [{...n,gated:false}], [n,{...n,within:false}], [n,{...n,sim:null,within:null}]]) assert.equal(voltagesFact(bad).ok, false);
+});
+test('one person counts once in build reports, and none claims nothing', () => {
+  const r = (by) => ({ amp:'5e3', by, issue:1, kind:'built' });
+  assert.equal(builtFact('5e3', [r('A'), r('a'), r('b')]).label, 'Built or measured by 2 people');
+  assert.equal(builtFact('5e3', []).ok, false);
+});
+test('no page data carries the retired verified or draft grade', () => {
+  for (const a of amps) {
+    for (const f of ampEvidence(a).facts) assert.doesNotMatch(`${f.label} ${f.note}`, /\bverified\b|\bdraft\b/i, a.id);
+    assert.equal('verification' in circuitDownload(a).metadata, false, a.id);
   }
 });
 test('comparison URLs round-trip, reject unknown and duplicate circuits, preserve missing data', () => {
@@ -105,11 +115,11 @@ test('downloads write dates as YYYY-MM-DD and tube names as strings, without tou
   const isoTimestamp = /\d{4}-\d{2}-\d{2}T\d{2}:/;
   for (const amp of amps) {
     const data = circuitDownload(amp);
-    assert.equal(data.version, 2);
+    assert.equal(data.version, 3);
     const text = JSON.stringify(data);
     assert.ok(!isoTimestamp.test(text), `${amp.id}: a date serialised as a timestamp`);
     for (const t of data.metadata.tubes || []) assert.equal(typeof t, 'string', `${amp.id}: tube ${t}`);
-    if (amp.meta.verification?.date) assert.match(String(data.metadata.verification.date), /^\d{4}-\d{2}-\d{2}$/);
+    if (amp.meta.added) assert.match(String(data.metadata.added), /^\d{4}-\d{2}-\d{2}$/);
   }
   // The shared corpus copy keeps its own types: 5F6 still letters 5881 as a number there.
   const f6 = amps.find((a) => a.id === '5f6');

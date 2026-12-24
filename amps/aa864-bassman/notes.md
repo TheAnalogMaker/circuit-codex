@@ -125,6 +125,5 @@ characteristics — so the ratings the load-line explorer draws over this circui
 are the 6L6GC's 30 W plate dissipation on a 500 V ceiling, which is the headroom
 a +422 V plate rail is asking for.
 
-This circuit is published as a **draft**. Its component values and voltage chart
-are read from the published drawings and its operating point is solved against
-that chart, but it has not been through the maintainer's review.
+The component values and voltage chart are read from the published drawings, and
+the operating point is solved against that chart.

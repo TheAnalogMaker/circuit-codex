@@ -3,8 +3,8 @@
 Contributions are welcome — new circuits, corrections to existing ones, tube models,
 pipeline improvements. This project is community-driven by design and
 curator-controlled in practice: anyone can propose, CI and maintainers gate what
-merges, and only a maintainer grants the `verified` badge. CI can block a
-claim; it can never grant one.
+merges, and
+no page claims a check that did not happen.
 
 ## The three hard rules
 
@@ -51,15 +51,16 @@ Pull requests that break these are closed regardless of quality:
    `python3 pipeline/check_value_consistency.py` before you push: it reads every
    surface your part appears on and reports any two that state different
    quantities.
-6. A maintainer reviews. Circuits land as `draft`; the `verified` badge requires the
-   simulated operating point within tolerance of the published chart **and**
-   maintainer sign-off.
-   A verified circuit's review is pinned to a fingerprint of its facts; if your
-   change alters a value, a connection or a dispute on one, re-export
-   `reference/verification-freshness.yaml`
-   (`python3 pipeline/verification_freshness.py --export`) and its page will say
-   the change awaits the maintainer's re-review. Only the maintainer stamps a
-   review (`pipeline/stamp_verification.py`).
+6. A maintainer reviews and merges. The page then states each check separately: whether
+   the drawings agree, whether the voltages match published figures, whether anybody has
+   compared it line by line with the factory drawing (`reference/source-reviews.yaml`),
+   and who has built or measured one. If your change alters a value or a connection on a
+   compared circuit, re-export `reference/verification-freshness.yaml`
+   (`python3 pipeline/verification_freshness.py --export`); its page will say
+   "changed since".
+
+**Built or measured one?** Open the "I built or measured this" issue form. A maintainer
+reads it and adds it to `reference/build-reports.yaml`.
 
 New here — human or AI agent? Start with the site's
 [About page](https://circuitcodex.com/about/) and this repo's `AGENTS.md` for the
@@ -85,10 +86,12 @@ looked at it. One amp, or a few related ones, per pull request:
    Change positions only. **Never change a value, a connection, a designator or a
    voltage to clear a fault, never edit another amp, and never loosen the check.**
    If you think a fact is wrong, open an issue with the source and leave it.
+   A resistor drawn hard against a tube's grid leaves no room for the grid voltage:
+   keep a short wire between them.
    - *has no + known*: nothing in the repository says which end is positive. Don't
      guess. Cite the source, and declare it in `layout.yaml` (`plus:`) or, for a can
      the board does not draw, in its parts-list role (`+ to ground`).
-4. Prove that you moved only positions. The `current` fingerprint that
+4. Prove that you moved only positions. The fingerprint that
    `python3 pipeline/verification_freshness.py <id>` prints must be the same as on
    `main`, and these must pass:
    ```

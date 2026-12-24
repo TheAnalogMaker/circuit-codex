@@ -93,10 +93,9 @@ different tail connection.
 The inverter cathode simulates about 36.5 V against the Mark II chart's
 18.5 V. The chart's own plate figures carry 1.77 mA, which gives exactly 18.5 V
 only through a 10 kΩ tail returned straight to ground — a connection neither
-drawing shows — so that figure is recorded as printed and marked **disputed**,
-and the circuit stays a **draft**.
+drawing shows — so that figure is recorded as printed and marked **disputed**.
 The EL34 output stage also has no published figures of its own:
 its plate and screen voltages here are derived from a rail taken as an
 assumption, and the idle current is a choice within the range these amplifiers
-are set to rather than a reading. Verified is earned against measurements, and
-the measurements that exist do not cover this output stage.
+are set to rather than a reading. The measurements
+that exist do not cover this output stage.

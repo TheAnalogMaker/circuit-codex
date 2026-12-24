@@ -1,5 +1,6 @@
 import { loadCorpus, displayId, circuitFamilyMap, loadLoadlineStages, toneStackPresetIds, ampOpPoints, schematicNetsVerified, TOPOLOGY_DIMENSIONS } from './corpus.js';
-import { loadVerificationReports, reviewPending, verificationRows } from './verification.js';
+import { loadVerificationReports, verificationRows } from './verification.js';
+import { ampEvidence } from './evidence.js';
 
 export function comparisonCircuits() {
   const topology = (key, meta) => {
@@ -29,8 +30,7 @@ export function comparisonCircuits() {
         bias: topology('bias', m),
         inverter: topology('phase_inverter', m),
         tone: topology('tone_stack', m),
-        status: m.verification?.status === 'verified'
-          ? (reviewPending(amp, reports) ? 'Verified, re-review pending' : 'Verified') : 'Draft',
+        ...Object.fromEntries(ampEvidence(amp).facts.map((f) => [`fact-${f.id}`, f.label])),
         reference: amp.voltages?.source || null,
         ...Object.fromEntries(checks.map((r) => [`check-${r.id}`, `${r.status} — ${r.summary}`])),
       },
@@ -40,7 +40,8 @@ export function comparisonCircuits() {
 export const COMPARISON_FIELDS = [
   ['family', 'Family line'], ['years', 'Years'], ['power', 'Output power'], ['output', 'Output valves'],
   ['tubes', 'Tube complement'], ['rectifier', 'Rectifier'], ['bias', 'Bias'],
-  ['inverter', 'Phase inverter'], ['tone', 'Tone network'], ['status', 'Circuit status'],
+  ['inverter', 'Phase inverter'], ['tone', 'Tone network'], ['fact-drawings', 'Drawings'],
+  ['fact-voltages', 'Published voltages'], ['fact-compared', 'Factory drawing'], ['fact-built', 'Built or measured'],
   ['reference', 'Voltage reference'], ['check-dc', 'DC comparison'],
   ['check-schematic', 'Schematic check'], ['check-board', 'Board check'],
   ['check-drawings', 'Drawing comparison'], ['check-heaters', 'Heaters'], ['check-polarity', 'Capacitor polarity'],

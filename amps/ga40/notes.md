@@ -112,8 +112,7 @@ the most. The same loading is worth only about 3 V at the anode, behind 100 kΩ,
 and nothing at all at the cathode.
 
 What remains is a limitation of the archive's first-generation tube fits — a
-single-anchor model asked to work far from its anchor. It is one of the three
-reasons this circuit is a draft, and it is left visible rather than hidden
+single-anchor model asked to work far from its anchor. It is left visible rather than hidden
 behind an ungated node.
 
 ## Channel 2 and the tremolo — read, not lettered

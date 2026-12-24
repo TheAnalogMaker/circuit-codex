@@ -1,0 +1,13 @@
+# Reports from people who built or measured an amplifier. Each accepted report
+# adds one to "Built or measured by N people" on that amp's page.
+#
+# Reports arrive through the "I built or measured this" issue form. A maintainer
+# reads one and adds an entry here; nothing is added without a public issue.
+#
+#   amp     circuit id
+#   date    day the report was accepted
+#   kind    built | measured | both
+#   issue   the public issue number
+#   by      the reporter's GitHub name; one person counts once per amp
+#   note    one plain sentence: what was checked, and what was found
+reports: []

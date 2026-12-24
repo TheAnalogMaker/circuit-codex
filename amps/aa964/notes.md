@@ -141,11 +141,11 @@ pots. The board layout here draws the filter sections, the third dropper and the
 controls as off-board parts. It leaves out the negative supply, the 68 kΩ
 stoppers and the 1 MΩ leak; the schematic shows those.
 
-This circuit is published as **verified**. Everything the entry claims is on the
+Everything the entry claims is on the
 page — the component values, the netlist they came from, the comparison against
 the factory chart and the parts list — and the comparison reads clean: the worst
 gated node is 5.5 % out and the rails sit inside 2.4 %. Both drawings are here
 too: a redrawn schematic, and a board layout whose point-to-point wiring is
-machine-checked electrically equivalent to the netlist. What that badge does
-*not* claim is spelled out on the About page: it means simulation agrees with
-the published chart, not that anyone measured this amplifier.
+machine-checked electrically equivalent to the netlist. That means
+simulation agrees with the published chart, not that anyone measured this
+amplifier.
