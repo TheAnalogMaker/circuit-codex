@@ -1,0 +1,117 @@
+* 5E8-A (Low-Power Tweed Twin-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5E8-A
+* (A-EE) drawing's component values (see meta.yaml); no drawing reproduced.
+*
+* The schematic page draws nine triode/pentode sections on six audio bottles
+* (plus two parallel 5U4GA rectifiers): two 12AY7 input bottles (V1A/V1B for
+* the Bright channel, V2A/V2B for the Normal channel), each using a pair of
+* 100 k plate loads and a pair of 100 k summing resistors into its 0.02 uF
+* coupler, all four triodes sharing a single 470 R / 250 uF cathode; a third
+* 12AY7 holding a gain stage (V3A) direct-coupled to a cathode follower (V3B);
+* the split treble/bass tone network fed from the follower's cathode; a 12AX7
+* holding a driver (V4A) and a split-load cathodyne (V4B); and the fixed-bias
+* 6L6G pair.
+*
+* DC conventions: B+1 is driven at the printed +415 V, the first 16 uF can
+* after the standby switch. A choke follows it, and the drawing prints
+* +415 -> +405 V across it. The drawing prints no winding resistance, so
+* RCHOKE is an ESTIMATE (115 R) sized to that printed 10 V drop at the
+* modelled current: B+2 agrees with the chart by construction and is not an
+* independent check. The OT centre tap and both screens land on B+2. OT
+* primary DCR is omitted, so both plates sit on B+2 (the drawing prints +400 V
+* at each plate, 5 V under the tap). Two 10 k droppers derive B+3 (+300 V:
+* driver and cathodyne) and B+4 (+235 V: V1, V2, V3A plate load, V3B plate).
+*
+* Bias supply replaced by an ideal -42 V source. Its 3300 R -> selenium ->
+* 100 uF / 56 k network is the AC-to-DC conversion and its filter.
+*
+* The two 5U4GA rectifiers are not instantiated: DC models treat the rectifier
+* and power transformer as an ideal B+ source. Output tubes are drawn "6L6G";
+* the 6L6-family 5881 model stands in for them (reference/tubes/6l6g.yaml).
+*
+* Volume pots, 270 k mixers, tone-network pots and capacitors in that network
+* are DC-open or pot-dependent. Each grid they feed gets one stand-in return
+* to ground instead (RG3A, RGD below), matching amps/5e6a and amps/5f4.
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 415
+VBIAS NBIAS 0 DC -42
+
+* rail: choke (DCR estimate) -> screens/OT node, 10k -> PI node, 10k -> preamp node
+RCHOKE BP1 BP2 115
+RD1 BP2 BP3 10k
+RD2 BP3 BP4 10k
+
+* V1 12AY7 — Bright channel: two halves with separate 100 k plate loads and
+* separate 100 k summing resistors into the coupler node P1S (no direct plate
+* tie). At DC zero current flows in the coupler, so each triode sees 100 k.
+RL1A BP4 P1A 100k
+RL1B BP4 P1B 100k
+RSUM1A P1A P1S 100k
+RSUM1B P1B P1S 100k
+XV1A P1A G1A K12 12AY7
+XV1B P1B G1B K12 12AY7
+RG1A G1A 0 1meg
+RG1B G1B 0 1meg
+
+* V2 12AY7 — Normal channel: the same 100 k load / 100 k summing bridge.
+RL2A BP4 P2A 100k
+RL2B BP4 P2B 100k
+RSUM2A P2A P2S 100k
+RSUM2B P2B P2S 100k
+XV2A P2A G2A K12 12AY7
+XV2B P2B G2B K12 12AY7
+RG2A G2A 0 1meg
+RG2B G2B 0 1meg
+
+* Shared cathode for all four input triodes (470 R / 250 uF 6 V).
+RK1 K12 0 470
+C1 K12 0 250u
+
+* V3A 12AY7 gain stage — 100 k plate load from B+4, 1.5 k / 25 uF cathode.
+RL3 BP4 P3A 100k
+XV3A P3A G3A K3A 12AY7
+RG3A G3A 0 1meg
+RK2 K3A 0 1.5k
+C2 K3A 0 25u
+
+* V3B 12AY7 cathode follower — grid direct-coupled to V3A plate, plate on B+4,
+* 100 k cathode load.
+XV3B BP4 P3A KCF 12AY7
+RKCF KCF 0 100k
+
+* V4A 12AX7 driver — grid from Treble wiper (stand-in 470 k return RGD),
+* 100 k plate load from B+3, 1.5 k cathode. 56 k NFB from the speaker line
+* parallels RK3 at DC (OT secondary DCR folded to ground); the 5 k Presence
+* pot returns only through its 0.1 uF cap (DC-open) and is omitted.
+RLD BP3 PDR 100k
+XV4A PDR GDR KDR 12AX7
+RGD GDR 0 470k
+RK3 KDR 0 1.5k
+RNF KDR 0 56k
+CC3 PDR GPI 0.02u
+
+* V4B 12AX7 split-load (cathodyne) phase inverter — 56 k plate load from B+3,
+* 1.5 k then 56 k under the cathode, 1 M grid leak returned to their junction.
+RLA BP3 PPI 56k
+XV4B PPI GPI KPI 12AX7
+RGPI GPI JPI 1meg
+RKA KPI JPI 1.5k
+RKB JPI 0 56k
+
+* Cathodyne -> 6L6G grids: 0.1 uF couplers (C5 from the plate, C6 from the
+* cathode; DC-open) onto the junction of each 220 k leak from -42 V, then a
+* 1.5 k stopper to the grid.
+C5 PPI NG51 0.1u
+RGL1 NBIAS NG51 220k
+R5S NG51 G51 1.5k
+C6 KPI NG52 0.1u
+RGL2 NBIAS NG52 220k
+R6S NG52 G52 1.5k
+
+* 6L6G pair (simulated as 5881 — see header). No screen resistors: screens
+* and the OT centre tap share B+2.
+XV5 BP2 BP2 G51 0 5881
+XV6 BP2 BP2 G52 0 5881

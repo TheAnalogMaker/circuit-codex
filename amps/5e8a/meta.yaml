@@ -1,0 +1,31 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5e8a"
+name_style: "Low-Power Tweed Twin-style"
+family: tweed
+era:
+  start: 1955
+  end: 1957
+wattage: 25
+tubes: [12AY7, 12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4GA, 5U4GA]
+topology:
+  rectifier: { kind: tube, type: "5U4GA", count: 2, note: "two rectifier tubes in parallel, each HT lead to one plate of each bottle, into a 16 µF can and then a choke" }
+  bias: fixed
+  phase_inverter: cathodyne
+  tone_stack: cathode-follower-tb   # the 5E6-A/5F4 split treble/bass network off a cathode follower, with a separate presence control on the driver's cathode
+lineage:
+  derived_from: []   # 5C8, 5D8 and plain 5E8 are not yet documented circuits here
+  influenced: []
+conventions:
+  designators: functional   # designators carry a role code (RD1 dropper, RL3 plate load, RK2 cathode, CC3 coupler)
+  notation: us
+sources:
+  - desc: "Fender, \"Twin-Amp\" Model 5E8-A schematic (drawing code A-EE). Supplies every component value, the stage chain and the printed voltage chart. The drawing prints no transformer or choke part numbers, no power rating and no production years. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_twin_5e8a.pdf"
+  - desc: "Fender, \"Twin-Amp\" Model 5E8-A layout (drawing code A-EE), page 1 of the same file. Supplies the socket pin assignments, the physical order of parts on the board, the \"100 MMF.\" bright capacitor on the left volume pot, a \"47 MMF.\" capacitor across the treble control that the schematic does not draw, and the \"600 V.\" rating on the bass-pot capacitor and the treble shunt capacitor (the schematic prints \".01-400\" for the treble shunt). Two printed socket voltages disagree with the schematic and with the board's own eyelets: the layout prints \"+385 V.\" on the wire joining the two 6L6G screen pins where the eyelet and schematic print +405 V, and prints \"−32 V.\" at both 6L6G pin-6 tie lugs where the bias supply prints −42 V on both pages. It also letters the two 5U4GA rectifiers as \"5U4G\". Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_twin_5e8a.pdf"
+  - desc: "Wikipedia, \"Fender Twin\". Supplies the nominal 25 W output rating for the two-6L6 Twin and the 1955–1957 context for the narrow-panel 5E8 revision with dual 5U4 rectifiers and two 12-inch speakers."
+    url: "https://en.wikipedia.org/wiki/Fender_Twin"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

@@ -223,6 +223,32 @@ stages:
   ot_primary_note: no number printed — Push-pull output into four 10-inch speakers
   sim_ip_ma: 40.3964
   sim_ig2_ma: 1.9566
+- amp: '5e8a'
+  name_style: Low-Power Tweed Twin-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP2
+  plate_v: 404.88
+  screen_node: BP2
+  screen_v: 404.88
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G51
+  grid_v: -42.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -42.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: no number printed — Push-pull output into two 12-inch speakers
+  sim_ip_ma: 37.6965
+  sim_ig2_ma: 1.7632
 - amp: '5f1'
   name_style: Tweed Champ-style
   tube: '6V6GT'
