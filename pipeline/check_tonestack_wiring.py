@@ -211,6 +211,12 @@ UNCHECKED_NETWORKS = {
                  "0.25 uF capacitors and a 10 kOhm dropper paralleled by a 25 kOhm Bass "
                  "control, and the channel's Treble control sitting in the shared driver "
                  "bottle's own signal path. No lab model.",
+    "6g8a:normal": "Tapped-treble ladder (100 kOhm slope, 250 pF treble, 350 kOhm-A "
+                   "treble pot with 70 kOhm tap, 0.1 uF mid cap to tap, 0.05 uF bass "
+                   "cap to 6.8 kOhm foot, 250 kOhm-A bass rheostat, 0.003 uF cold-lug "
+                   "bleed). No lab model yet.",
+    "6g8a:vibrato": "Second copy of the 6G8-A tapped-treble ladder on the Vibrato "
+                    "channel (identical values to Normal). No lab model yet.",
     "ac15": "Top Cut is a differential control — 250 kOhm and 0.005 uF across the two "
             "phase-inverter outputs — not a stack fed from one stage. The Vibrato "
             "channel's switched TONE I / TONE II voicing network is annotation only. "

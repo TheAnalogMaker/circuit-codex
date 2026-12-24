@@ -1,0 +1,153 @@
+* 6G8-A (Blonde Twin-Amp-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "Twin-Amp" Model 6G8-A (K-FJ) schematic and layout component values (see
+* meta.yaml); no drawing reproduced. V1, V2, V5 and V6 are printed 7025 (a
+* 12AX7 alias in reference/tubes/12ax7.yaml); V3 and V4 are printed 12AX7.
+* The four output tubes are printed 5881 and simulated on models/5881.inc.
+*
+* Socket order on the layout page (right to left, preamp to power):
+*   V1 (7025): Normal channel — V1A (pins 1-3, 1st stage), V1B (pins 6-8, 2nd)
+*   V2 (7025): Vibrato channel — V2A (pins 1-3, 1st stage), V2B (pins 6-8, 2nd)
+*     V1B and V2B share cathode node KD ([D], 820 Ohm || 25 uF / 25 V).
+*   V3 (12AX7): Vibrato oscillator (V3A, pins 1-3) + direct-coupled cathode
+*     follower (V3B, pins 6-8) — EXCLUDED: no static DC operating point.
+*   V4 (12AX7): V4A (pins 1-3) UNUSED; V4B (pins 6-8) cathodyne phase splitter
+*     for the vibrato — MODELLED (ordinary cathode-biased stage with printed
+*     +295 V plate, +70 V cathode, +68.5 V junction).
+*   V5 (7025): Harmonic vibrato band-split mixer pair — V5A (high-pass, pins
+*     1-3) and V5B (low-pass, pins 6-8), shared 4.7 kOhm || 2 uF / 25 V cathode.
+*   V6 (7025): Long-tailed-pair phase inverter — V6A (82 kOhm 5%, pins 1-3)
+*     and V6B (100 kOhm 5%, pins 6-8).
+*   V7-V10 (4x 5881): Push-pull-parallel fixed-bias output stage.
+*
+* DC conventions. The schematic prints +432 V ahead of choke TR2 (125C1A)
+* where output transformer TR3's centre tap lands, +430 V after it (node [A],
+* screens and droppers), and +430 V at the four 5881 plates. BR (+432 V), BP1
+* (+430 V) and NBIAS (-55 V) are driven. Choke DCR and OT primary DCR are
+* omitted; the silicon rectifier (3 series diodes per leg) and the single-diode
+* bias supply are replaced by ideal DC sources, matching the rest of the
+* archive.
+*
+* Dropper chain (every value from K-FJ schematic):
+*   BP1 (+430 V) -> RD1 4.7k 1W -> BC (+415 V, PI plates)
+*   BC  (+415 V) -> RD2 27k  1W -> BA (+300 V, [B], V1 & V2 plates)
+*   BP1 (+430 V) -> RD3 27k  1W -> BV (+370 V, [C], V5 plates & V4B splitter)
+*   BV  (+370 V) -> RD4 27k  1W -> BL (+350 V, V3 oscillator & follower — unloaded)
+*
+* Omitted DC-open external subcircuits: tone stacks (both channels use the
+* tapped-treble ladder on a 350 kOhm-A pot with a 70 kOhm tap), volume pots
+* (represented at V1B and V2B grids by 1 MOhm leaks RG1B and RG2B), the
+* oscillator ladder and Speed/Intensity controls, the Presence RC branch
+* (25 kOhm-L + 0.1 uF / 200 V), the mains/standby/rectifier switches and
+* diodes, and heaters.
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBR BR 0 DC 432
+VBP1 BP1 0 DC 430
+VBIAS NBIAS 0 DC -55
+
+* --- Dropper chain ---
+RD1 BP1 BC 4.7k
+RD2 BC BA 27k
+RD3 BP1 BV 27k
+RD4 BV BL 27k
+
+* --- V1: Normal channel (7025) ---
+RL1A BA P1A 100k
+XV1A P1A G1A K1A 12AX7
+RG1A G1A 0 1meg
+RK1A K1A 0 1.5k
+CK1A K1A 0 25u
+
+RL1B BA P1B 100k
+XV1B P1B G1B KD 12AX7
+RG1B G1B 0 1meg
+
+* --- V2: Vibrato channel (7025) ---
+RL2A BA P2A 100k
+XV2A P2A G2A K2A 12AX7
+RG2A G2A 0 1meg
+RK2A K2A 0 1.5k
+CK2A K2A 0 25u
+
+* V2B plate load is 100k + 22k in series, bypassed end-to-end by 0.003 uF;
+* output taps the junction N2D.
+RL2B N2D P2B 100k
+RLD2 BA N2D 22k
+CPB2 P2B BA 0.003u
+XV2B P2B G2B KD 12AX7
+RG2B G2B 0 1meg
+
+* Shared cathode [D] for V1B and V2B
+RK2 KD 0 820
+CK2 KD 0 25u
+
+* --- Harmonic vibrato band-split filters (off Vibrato channel) ---
+* Omitted from the DC netlist: CC2O (0.05u), CHP (250p), RLP (220k),
+* CLP1 (0.01u) and CLP2 (0.005u) form a purely AC-coupled island isolated
+* from ground at DC by capacitors on every branch, which leaves VIN floating
+* in ngspice's DC matrix. Drawn in full on schematic.kicad_sch.
+
+* --- V4B: Vibrato cathodyne phase splitter (V4A unused, V3 excluded) ---
+* Grid leak RGS returns to the 1.5k / 56k junction KS2 (+68.5 V), NOT ground.
+RLS BV PS 56k
+XV4B PS GS KS1 12AX7
+RKS1 KS1 KS2 1.5k
+RKS2 KS2 0 56k
+RGS GS KS2 1meg
+CPS1 PS 0 0.1u
+CPS2 KS1 0 0.1u
+CSP1 PS XSP1 0.05u
+RSP1 XSP1 GV1 1meg
+CSP2 KS1 XSP2 0.05u
+RSP2 XSP2 GV2 1meg
+
+* --- V5: Harmonic vibrato mixer pair (7025) ---
+RLV1 BV PV1 100k
+XV5A PV1 GV1 KV 12AX7
+RGV1 GV1 0 1meg
+RLV2 BV PV2 100k
+XV5B PV2 GV2 KV 12AX7
+RGV2 GV2 0 1meg
+RKV KV 0 4.7k
+CKV KV 0 2u
+RMV1 PV1 VMIX 470k
+RMV2 PV2 VMIX 470k
+
+* --- Normal channel into mixing node ---
+CC1O P1B X1M 0.05u
+RM1 X1M VMIX 220k
+
+* --- V6: Long-tailed-pair phase inverter (7025) ---
+CPIN VMIX GPIA 0.001u
+RLA BC PPIA 82k
+XV6A PPIA GPIA KPI 12AX7
+RGA GPIA JPI 1meg
+RLB BC PPIB 100k
+XV6B PPIB GPIB KPI 12AX7
+RGB GPIB JPI 1meg
+RTAIL KPI JPI 820
+RT2 JPI NFT 6.8k
+RPF NFT 0 4.7k
+RNFB NFT 0 56k
+CGB GPIB NFT 0.1u
+CPP PPIA PPIB 100p
+
+* --- Output stage: 4x 5881 push-pull-parallel, fixed bias ---
+C1 PPIA G71 0.1u
+C2 PPIB G91 0.1u
+
+RGL1 NBIAS G71 220k
+RGS1 G71 G81 1.5k
+RSC1 BP1 S71 470
+XV7 BR S71 G71 0 5881
+RSC2 BP1 S81 470
+XV8 BR S81 G81 0 5881
+
+RGL2 NBIAS G91 220k
+RGS2 G91 G101 1.5k
+RSC3 BP1 S91 470
+XV9 BR S91 G91 0 5881
+RSC4 BP1 S101 470
+XV10 BR S101 G101 0 5881
