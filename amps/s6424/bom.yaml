@@ -1,0 +1,117 @@
+# Parts list for the Supro S6424 Dual-Tone, read directly from the factory
+# drawing titled "Supro Model S6424" (see meta.yaml).
+#
+# DESIGNATORS. The factory drawing prints sequential designators for nearly
+# every part: V1–V6, R1–R40 (including the six potentiometers R14, R22,
+# R25–R28), C1–C25 (including the three-section filter can C22A/B/C), J1–J5,
+# SW-1, SW-2, T1 (6487 output transformer) and T2 (3693 power transformer).
+# Those factory numbers are preserved verbatim except where corpus rules
+# forbid punctuation or uppercase capacitor suffixes: SW-1 -> SW1, SW-2 -> SW2,
+# and C22A/C22B/C22C -> C22a/C22b/C22c (uppercase suffixes are reserved for
+# multi-section valve designators). Two unmarked mains-side parts drawn on the
+# sheet are assigned sequential refs so the schematic can draw them: F1 (the
+# 2 A fuse) and PL1 (the neon pilot lamp). The speaker carries ref "—" as
+# annotation only.
+#
+# RATINGS. Only ratings explicitly printed on the factory "Supro Model S6424"
+# sheet are listed: resistor wattages on R38 ("250/7-WATT") and R40
+# ("1K/1 WATT"), and capacitor working voltages on C4 ("35/50"), C21
+# ("35/50"), C22a ("10/450"), C22b ("10/450") and C22c ("20/450"). No pot
+# tapers, resistor tolerances, dielectrics or film/ceramic voltage ratings are
+# printed on the sheet.
+notes: "Only ratings explicitly printed on the factory 'Supro Model S6424' drawing are recorded here: wattages on R38 (7 W) and R40 (1 W), and working voltages on the three electrolytics (C4 and C21 at 50 V; C22a, C22b and C22c at 450 V). The sheet prints no pot tapers, no resistor tolerances and no film or ceramic voltage ratings. Notice that the factory sheet numbers the output transformer T1 (6487) and the power transformer T2 (3693), and carries two independent per-channel tone controls (R27 with C15 0.0033 µF on channel 1, R28 with C25 0.0033 µF on channel 2). A widely circulated third-party redraw of the Supro 1624T misprints R38 as '250K 7W', draws one shared tone control (0.005 µF), omits R3 and letters C9 as 0.05 µF; every value here follows the factory S6424 sheet."
+items:
+  # --- bottles ---
+  - { ref: V1, part: "Tube", value: "12AX7", role: "Dual preamp — channel 1 on pins 6/7/8 (V1A) and tremolo-modulated channel 2 on pins 1/2/3 (V1B)" }
+  - { ref: V2, part: "Tube", value: "12AX7", role: "Paraphase phase inverter — driver on pins 1/2/3 (V2A) and inverting half on pins 6/7/8 (V2B)" }
+  - { ref: V3, part: "Tube", value: "12AX7", role: "Tremolo — phase-shift oscillator on pins 6/7/8 (V3A, excluded from DC netlist) and cathode-follower modulator on pins 1/2/3 (V3B)" }
+  - { ref: V4, part: "Tube", value: "6973", role: "Upper output beam power tube (plate pin 9, screens pins 1-8, grids pins 6-3, cathode pin 7)" }
+  - { ref: V5, part: "Tube", value: "6973", role: "Lower output beam power tube (plate pin 9, screens pins 1-8, grids pins 6-3, cathode pin 7)" }
+  - { ref: V6, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave vacuum rectifier (plates pins 4 and 6, filament pins 2 and 8; printed 5Y3)" }
+  # --- iron, mains, switches and jacks ---
+  - { ref: T1, part: "Output transformer", value: "Valco 6487", role: "Push-pull output transformer, centre-tapped primary fed from reservoir C22c (352 V); secondary drives the 8 Ω 12-inch speaker with no ground symbol and no negative feedback" }
+  - { ref: T2, part: "Power transformer", value: "Valco 3693", role: "Mains transformer (117 V AC 60 Hz primary): centre-tapped HV secondary (CT grounded), 5 V rectifier filament winding, and centre-tapped 6.3 V heater winding with its centre tap grounded to chassis" }
+  - { ref: "—", part: "Speaker", value: "12 in · 8 Ω · 550-29", role: "Factory 12-inch 8 Ω speaker, part number 550-29, wired across T1 secondary (annotation only)" }
+  - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Mains ON/OFF switch (printed SW-1) in the upper primary lead ahead of the neon pilot and T2 primary" }
+  - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse (printed 'FUSE 2 AMP', unmarked designator) in the lower primary lead" }
+  - { ref: PL1, part: "Pilot lamp", value: "neon", role: "Mains-side neon pilot lamp (printed 'NEON', unmarked designator) across T2 primary behind SW1 and F1" }
+  - { ref: C23, part: "Capacitor", value: "0.01 µF", role: "AC line-to-chassis capacitor from the transformer side of F1 to ground (printed '.01'; no safety rating or voltage printed)" }
+  - { ref: SW2, part: "Toggle switch", value: "SPST", role: "Tremolo on/off switch (printed SW-2), in series between the insulated footswitch jack J5 tip and R23" }
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel 1 HIGH input jack (unswitched, sleeve grounded); feeds C1" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Channel 1 LOW input jack (switched, shunt tied to grounded sleeve); grounds R1 when unplugged" }
+  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Channel 2 HIGH input jack (unswitched, sleeve grounded); feeds C5" }
+  - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Channel 2 LOW input jack (switched, shunt tied to grounded sleeve); grounds R12 when unplugged" }
+  - { ref: J5, part: "Jack socket", value: "1/4 in", role: "TREMOLO FOOT SWITCH jack (insulated closed-circuit jack; sleeve and shunt tied to the R20/C24 node, tip to SW2)" }
+  # --- V1A, channel 1 preamp ---
+  - { ref: C1, part: "Capacitor", value: "0.005 µF", role: "Channel 1 HIGH-input coupling capacitor (printed '.005')" }
+  - { ref: R1, part: "Resistor", value: "100 kΩ", role: "Channel 1 LOW-input series resistor; grounded through J2's normalling contact when J2 is unplugged" }
+  - { ref: R2, part: "Resistor", value: "470 kΩ", role: "Channel 1 grid leak" }
+  - { ref: R3, part: "Resistor", value: "2.2 kΩ", role: "Channel 1 grid stopper into V1 pin 7 (printed '2200')" }
+  - { ref: R4, part: "Resistor", value: "2.2 kΩ", role: "Channel 1 cathode bias resistor on V1 pin 8 — unbypassed (printed '2200')" }
+  - { ref: R5, part: "Resistor", value: "270 kΩ", role: "Channel 1 plate load on V1 pin 6" }
+  - { ref: R6, part: "Resistor", value: "100 kΩ", role: "Channel 1 plate-supply decoupling resistor from the 290 V rail" }
+  - { ref: C2, part: "Capacitor", value: "0.05 µF", role: "Channel 1 plate-supply decoupling capacitor at the R5/R6 junction (printed '.05')" }
+  # --- V1B, channel 2 preamp (tremolo-modulated) ---
+  - { ref: C5, part: "Capacitor", value: "0.005 µF", role: "Channel 2 HIGH-input coupling capacitor (printed '.005')" }
+  - { ref: R12, part: "Resistor", value: "100 kΩ", role: "Channel 2 LOW-input series resistor; grounded through J4's normalling contact when J4 is unplugged" }
+  - { ref: R11, part: "Resistor", value: "470 kΩ", role: "Channel 2 grid leak" }
+  - { ref: R10, part: "Resistor", value: "2.2 kΩ", role: "Channel 2 grid stopper into V1 pin 2 (printed '2200')" }
+  - { ref: R9, part: "Resistor", value: "1.5 kΩ", role: "Channel 2 cathode bias resistor on V1 pin 3 — shared with tremolo follower V3 pin 3 via node C (printed '1500')" }
+  - { ref: C4, part: "Electrolytic capacitor", value: "35 µF · 50 V", role: "Channel 2 / tremolo-follower shared cathode bypass capacitor (printed '35/50')" }
+  - { ref: R7, part: "Resistor", value: "270 kΩ", role: "Channel 2 plate load on V1 pin 1" }
+  - { ref: R8, part: "Resistor", value: "100 kΩ", role: "Channel 2 plate-supply decoupling resistor from the 290 V rail" }
+  - { ref: C3, part: "Capacitor", value: "0.05 µF", role: "Channel 2 plate-supply decoupling capacitor at the R7/R8 junction (printed '.05')" }
+  # --- channel 1 & channel 2 volume, tone and mixer ---
+  - { ref: C11, part: "Capacitor", value: "0.005 µF", role: "Channel 1 plate coupling capacitor from V1 pin 6 to R25 top (printed '.005')" }
+  - { ref: R25, part: "Potentiometer", value: "500 kΩ", role: "Channel 1 VOLUME (printed '500K VOL.'; no taper printed)" }
+  - { ref: C12, part: "Capacitor", value: "500 pF", role: "Channel 1 volume bright capacitor from R25 top to wiper (printed '.0005')" }
+  - { ref: R27, part: "Potentiometer", value: "500 kΩ", role: "Channel 1 TONE (printed '500K TONE'; three-terminal divider from R25 wiper to C15, wiper to R29; no taper printed)" }
+  - { ref: C15, part: "Capacitor", value: "0.0033 µF", role: "Channel 1 tone treble-cut capacitor from R27 bottom to ground (printed '.0033')" }
+  - { ref: R29, part: "Resistor", value: "270 kΩ", role: "Channel 1 mixing resistor from R27 wiper to V2 pin 2" }
+  - { ref: C13, part: "Capacitor", value: "0.005 µF", role: "Channel 2 first interstage high-pass coupler from V1 pin 1 (printed '.005')" }
+  - { ref: R24, part: "Resistor", value: "270 kΩ", role: "Channel 2 interstage shunt resistor between C13 and C14 (blocks tremolo LFO thump)" }
+  - { ref: C14, part: "Capacitor", value: "0.005 µF", role: "Channel 2 second interstage high-pass coupler into R26 top (printed '.005')" }
+  - { ref: R26, part: "Potentiometer", value: "500 kΩ", role: "Channel 2 VOLUME (printed '500K VOL.'; no taper printed)" }
+  - { ref: C16, part: "Capacitor", value: "500 pF", role: "Channel 2 volume bright capacitor from R26 top to wiper (printed '.0005')" }
+  - { ref: R28, part: "Potentiometer", value: "500 kΩ", role: "Channel 2 TONE (printed '500K TONE'; three-terminal divider from R26 wiper to C25, wiper to R30; no taper printed)" }
+  - { ref: C25, part: "Capacitor", value: "0.0033 µF", role: "Channel 2 tone treble-cut capacitor from R28 bottom to ground (printed '.0033')" }
+  - { ref: R30, part: "Resistor", value: "270 kΩ", role: "Channel 2 mixing resistor from R28 wiper to V2 pin 2" }
+  - { ref: C17, part: "Capacitor", value: "500 pF", role: "Fixed treble shunt from the R29/R30 mixer node (V2 pin 2) to ground (printed '.0005')" }
+  # --- V2, paraphase phase inverter ---
+  - { ref: R33, part: "Resistor", value: "270 kΩ", role: "Phase-inverter driver plate load on V2 pin 1" }
+  - { ref: R31, part: "Resistor", value: "2.2 kΩ", role: "Phase-inverter driver cathode bias resistor on V2 pin 3" }
+  - { ref: C18, part: "Capacitor", value: "0.05 µF", role: "Phase-inverter driver cathode bypass capacitor across R31 (printed '.05')" }
+  - { ref: R34, part: "Resistor", value: "270 kΩ", role: "Phase-inverter inverting-half plate load on V2 pin 6" }
+  - { ref: R32, part: "Resistor", value: "3.9 kΩ", role: "Phase-inverter inverting-half cathode bias resistor on V2 pin 8 — unbypassed (printed '3900')" }
+  - { ref: R35, part: "Resistor", value: "270 kΩ", role: "Paraphase voltage-divider upper leg from V4 grid down to V2 pin 7" }
+  - { ref: R36, part: "Resistor", value: "12 kΩ", role: "Paraphase voltage-divider lower leg from V2 pin 7 to ground; sets push-pull balance" }
+  # --- V4 / V5, 6973 push-pull output stage ---
+  - { ref: C19, part: "Capacitor", value: "0.01 µF", role: "Inverter driver plate (V2 pin 1) coupling capacitor to V4 grid (printed '.01')" }
+  - { ref: C20, part: "Capacitor", value: "0.01 µF", role: "Inverter inverting plate (V2 pin 6) coupling capacitor to V5 grid (printed '.01')" }
+  - { ref: R37, part: "Resistor", value: "470 kΩ", role: "V5 control-grid leak resistor to ground" }
+  - { ref: R38, part: "Power resistor", value: "250 Ω · 7 W", role: "Shared V4/V5 cathode bias resistor (printed '250/7-WATT')" }
+  - { ref: C21, part: "Electrolytic capacitor", value: "35 µF · 50 V", role: "Shared V4/V5 cathode bypass capacitor across R38 (printed '35/50')" }
+  # --- V3, tremolo oscillator and cathode follower ---
+  - { ref: R19, part: "Resistor", value: "270 kΩ", role: "Tremolo oscillator (V3A) plate load on V3 pin 6, off the 290 V rail" }
+  - { ref: R18, part: "Resistor", value: "1 kΩ", role: "Tremolo oscillator cathode resistor on V3 pin 8 (printed '1000')" }
+  - { ref: R16, part: "Resistor", value: "2.2 kΩ", role: "Tremolo oscillator grid stopper into V3 pin 7" }
+  - { ref: C6, part: "Capacitor", value: "0.03 µF", role: "Tremolo phase-shift ladder capacitor 1, V3 pin 6 to C7/R13 (printed '.03')" }
+  - { ref: C7, part: "Capacitor", value: "0.02 µF", role: "Tremolo phase-shift ladder capacitor 2, C6/R13 to C8/R15 (printed '.02')" }
+  - { ref: C8, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift ladder capacitor 3, C7/R15 to R16/R17 (printed '.01')" }
+  - { ref: R13, part: "Resistor", value: "100 kΩ", role: "Tremolo Speed series resistor from the C6/C7 junction to R14 top" }
+  - { ref: R14, part: "Potentiometer", value: "500 kΩ", role: "Tremolo SPEED rheostat — wiper tied to bottom lug and ground (printed '500K SPEED'; no taper printed)" }
+  - { ref: R15, part: "Resistor", value: "1 MΩ", role: "Tremolo phase-shift ladder return resistor from C7/C8 to ground (printed '1MEG')" }
+  - { ref: R17, part: "Resistor", value: "1.5 MΩ", role: "Tremolo phase-shift ladder grid return resistor from C8/R16 to ground (printed '1.5MEG')" }
+  - { ref: C9, part: "Capacitor", value: "0.005 µF", role: "Tremolo oscillator output coupling capacitor from V3 pin 6 to R20 (printed '.005')" }
+  - { ref: R20, part: "Resistor", value: "1 MΩ", role: "Tremolo LFO filter series resistor from C9 to J5/C24 (printed '1MEG')" }
+  - { ref: C24, part: "Capacitor", value: "0.02 µF", role: "Tremolo LFO filter shunt capacitor from the R20/J5 node to ground (printed '.02')" }
+  - { ref: R23, part: "Resistor", value: "2.2 MΩ", role: "Tremolo LFO series resistor from SW2 to the Intensity node (printed '2.2MEG')" }
+  - { ref: R22, part: "Potentiometer", value: "500 kΩ", role: "Tremolo INTENSITY rheostat — wiper tied to bottom lug and ground; also provides V3B's DC grid return (printed '500K INTENSITY'; no taper printed)" }
+  - { ref: C10, part: "Capacitor", value: "0.05 µF", role: "Tremolo follower grid filter capacitor across R22 to ground (printed '.05')" }
+  - { ref: R21, part: "Resistor", value: "2.2 kΩ", role: "Tremolo cathode-follower grid stopper into V3 pin 2" }
+  # --- power supply ---
+  - { ref: C22c, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Multi-section filter can section C (printed 'C22C 20/450') — reservoir node feeding T1 primary CT (352 V)" }
+  - { ref: R40, part: "Power resistor", value: "1 kΩ · 1 W", role: "Reservoir-to-screen dropping resistor (printed '1K/1 WATT')" }
+  - { ref: C22b, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "Multi-section filter can section B (printed 'C22B 10/450') — 6973 screen node (350 V)" }
+  - { ref: R39, part: "Resistor", value: "15 kΩ", role: "Screen-to-preamp dropping resistor (printed '15K')" }
+  - { ref: C22a, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "Multi-section filter can section A (printed 'C22A 10/450') — preamp, inverter and tremolo rail (290 V)" }

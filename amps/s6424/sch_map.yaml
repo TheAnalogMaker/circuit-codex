@@ -1,0 +1,16 @@
+# amps/s6424/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T1.1: BP1                # OT primary, V4 plate end — primary DCR omitted
+  T1.2: BP1                # OT primary centre tap (C22c reservoir, BP1)
+  T1.3: BP1                # OT primary, V5 plate end
+
+element_pins:
+  RINT: [R22.1, R22.2]     # Intensity rheostat R22 (500 kΩ, wiper tied to grounded lug 3), modelled at 250 kΩ
+  RTW1: [R27.2, R25.3]     # Ch. 1 Tone (R27) + Volume (R25) wiper-to-ground DC path, modelled at 500 kΩ
+  RTW2: [R28.2, R26.3]     # Ch. 2 Tone (R28) + Volume (R26) wiper-to-ground DC path, modelled at 500 kΩ
+
+# Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
+schematic_claim: verified

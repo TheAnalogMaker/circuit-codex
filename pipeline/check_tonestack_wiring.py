@@ -241,6 +241,11 @@ UNCHECKED_NETWORKS = {
             "treble path and 0.01 uF cut: the tone wiper sits on the 1 MOhm volume top "
             "lug, one end bleeds to ground through 0.01 uF and the other reaches the "
             "volume wiper through 0.002 uF (Ampeg R-12-R, May 1961). No lab model.",
+    "s6424": "Two independent per-channel three-terminal 500 kOhm Tone dividers (R27 "
+             "with C15 0.0033 uF on channel 1, R28 with C25 0.0033 uF on channel 2): "
+             "each channel's Volume wiper feeds its Tone pot's top lug, the bottom lug "
+             "bleeds to ground through 0.0033 uF, and the wiper feeds a 270 kOhm mixing "
+             "resistor (R29/R30) into V2A's grid with a fixed 500 pF shunt (C17). No lab model.",
     "m1974": "Per-channel tone + volume on the Normal channel: 0.005 uF from the "
              "paralleled V1 anodes straight to the top of the 500 k volume pot, and 0.1 uF "
              "from the same anodes into one end of the 500 k tone pot, whose other end "

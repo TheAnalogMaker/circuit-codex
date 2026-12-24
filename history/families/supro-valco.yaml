@@ -133,35 +133,44 @@ models:
           production from 1964 to 1968.
         url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
 
-  - designation: "1624T"
-    name: "Supro Dual Tone"
-    years: { start: 1965, end: 1965 }
-    wattage: null
+  - designation: "1624T / S6424"
+    name: "Supro Dual-Tone"
+    years: { start: 1964, end: 1968 }
+    wattage: 16
     output: "push-pull 2×6973"
     tubes: [12AX7, 12AX7, 12AX7, 6973, 6973, 5Y3GT]
     key_change: >-
-      The Supro-badged sibling of the 6973 chassis, and the reason this site
-      can report any voltages for it at all. The two published drawings agree
-      part for part on the whole supply chain, on the shared 250 Ω output
-      cathode resistor and its bypass, on the 270 kΩ/12 kΩ paraphase divider and
-      on both inverter cathodes; the front ends differ in their control layout,
-      the Supro carrying conventional volume and tone controls in place of the
-      Treble and Bass jack pairs. Only one dated example is documented by the
-      sources cited here — a 1965 amplifier, measured — so this bracket records
-      what is documented rather than the span the model was actually built over.
-    circuit_ref: null
+      The Supro-badged Dual-Tone sibling of the 6973 chassis, documented here
+      directly from the authentic factory "Supro Model S6424" drawing. It
+      shares the 6161's supply chain, 250 Ω / 7 W shared output cathode
+      resistor with 35 µF bypass, 270 kΩ/12 kΩ paraphase divider, unbypassed
+      3.9 kΩ inverter cathode and cathode-modulated channel-2 tremolo, but
+      gives each channel its own 500 kΩ Volume and 500 kΩ Tone control (over
+      0.0033 µF each) ahead of the mixer, grounds the 6.3 V heater centre tap
+      to chassis, drives a single 12-inch 8 Ω speaker (550-29) via output
+      transformer 6487, and prints 16 DC node voltages directly on the sheet.
+      A widely circulated third-party redraw of the 1624T differs on the tone
+      controls (drawing one shared tone pot), omits channel 1's 2.2 kΩ grid
+      stopper and misprints the output cathode resistor as "250K 7W".
+    circuit_ref: s6424
     sources:
-      - desc: "Published redrawn Supro 1624T schematic, captioned 'Supro 1624T' and signed 'Drawn by Ryan@ClassicTubeAmps.com' — three 12AX7s, two 6973s, 5Y3 rectifier, 250 Ω shared output cathode resistor with 35 µF bypass, 270 kΩ/12 kΩ paraphase divider, and the 15 kΩ / 1 kΩ · 1 W dropper chain with 10/10/20 µF cans"
+      - desc: "Valco, factory schematic titled \"Supro Model S6424\" — three 12AX7s, two 6973s, 5Y3 rectifier, full sequential designators R1–R40 and C1–C25, two per-channel 500 kΩ Volume and Tone controls (0.0033 µF cut each), 250 Ω / 7 W shared output cathode resistor with 35 µF / 50 V bypass, 270 kΩ/12 kΩ paraphase divider, 15 kΩ / 1 kΩ · 1 W dropper chain with 10/10/20 µF 450 V filter can, output transformer 6487, power transformer 3693, 12-inch 8 Ω speaker 550-29, and 16 printed DC node voltages"
+        url: "https://schematicheaven.net/bargainbin/supro_s6424.pdf"
+      - desc: "Blue Book of Guitar Values, \"Supro Electric Tube Amplifiers: Early Models\". Supplies the 1964–1968 production span for the Dual-Tone Tremolo (S6424/S6524)"
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
+      - desc: "Published redrawn Supro 1624T schematic, captioned 'Supro 1624T' and signed 'Drawn by Ryan@ClassicTubeAmps.com' — secondary cross-reference sharing the 6973 output stage, paraphase inverter, supply chain and cathode-modulated tremolo while differing from the factory S6424 sheet on tone controls, R3, C9 and the '250K 7W' typo on R38"
         url: "https://el34world.com/charts/Schematics/files/Supro/Supro_1624t_schematic_263.pdf"
       - desc: "Measurement set taken on a 1965 Supro 1624T and published by Stevem on The Amp Garage, 17 August 2022: HT secondary 336 V AC per leg unloaded and 323 V loaded at idle, '6973 plate=369', '6973 screen=350', '6973 grid resistor =250 ohm, idle voltage 24', preamp readings by socket, and 16 W RMS into 8 Ω at clipping with 19.6 W peak"
         url: "https://ampgarage.com/forum/viewtopic.php?t=35643"
 notes: >-
-  The two 6161 rows and the 1624T rest on factory drawings, published redraws
-  and measured examples, and say what each source supplies. The three
-  S-numbered rows from 1964 rest on one reference, the Blue Book of Guitar
-  Values, which gives valves, ratings and production years for the Supro
-  catalogue models; no Valco drawing was read for them, and their dates are
-  the reference's production ranges rather than dated documents. The Blue
-  Book also lists a Dual-Tone Tremolo (S6424/S6524) with two 6973s, made 1964
-  to 1968, which is not added as a separate row: how it relates to the 1624T
-  above is not settled by anything read here.
+  The two 6161 rows and the 1624T / S6424 Dual-Tone row rest on factory
+  drawings, published redraws and measured examples, and say what each source
+  supplies. Reading the authentic factory "Supro Model S6424" drawing settled
+  the relationship between the Blue Book's Dual-Tone Tremolo (S6424/S6524,
+  1964–1968) and the 1624T sibling: both use the same Valco 3×12AX7 / 2×6973 /
+  5Y3 chassis, with the factory S6424 sheet documenting the Dual-Tone's two
+  independent channel tone controls and full 16-node voltage set. The three
+  other S-numbered rows from 1964 rest on one reference, the Blue Book of
+  Guitar Values, which gives valves, ratings and production years for the
+  Supro catalogue models; no Valco drawing was read for them, and their dates
+  are the reference's production ranges rather than dated documents.

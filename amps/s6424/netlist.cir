@@ -1,0 +1,111 @@
+* S6424 (Supro S6424 Dual-Tone-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of the factory drawing titled "Supro Model S6424" (see meta.yaml).
+* No drawing reproduced.
+*
+* Sequential designators follow the factory S6424 drawing (R1–R40, C1–C25,
+* V1–V6); multi-section filter can C22A/B/C uses lowercase suffixes (C22a–C22c)
+* to match bom.yaml and schematic.kicad_sch.
+*
+* TEST CONDITIONS: the factory drawing prints 16 DC node voltages directly on
+* the schematic (no meter-loading or control-position note). Simulated with no
+* input signal and both switched LOW input jacks (J2, J4) unplugged, so their
+* normalling contacts ground R1 (100 kΩ) and R12 (100 kΩ) in parallel with
+* R2 and R11 (470 kΩ).
+*
+* SCOPE: covers both preamp channels (V1A, V1B), the tremolo cathode follower
+* (V3B, DC-coupled onto V1B's shared 1.5 kΩ cathode resistor R9), the paraphase
+* phase inverter (V2A, V2B), and the cathode-biased 6973 output pair (V4, V5).
+*
+* EXCLUDED: V3A (tremolo phase-shift oscillator, pins 6/7/8) is excluded from
+* the DC netlist and declared in meta.yaml sections:. A running phase-shift
+* oscillator is shifted by grid-leak detection and has no single static DC
+* operating point. Because its 270 kΩ plate load (R19) taps the derived 290 V
+* rail (B1), omitting its ~0.5 mA average draw leaves B1 reading ~6 V high
+* (296.2 V vs 290 V printed), well within ±20%.
+*
+* SIMPLIFICATIONS:
+*   - Power transformer T2 (3693) and 5Y3 rectifier V6 are omitted; reservoir
+*     node BP1 (C22c) is DRIVEN at the printed 352 V, and BP2 (screens) and B1
+*     (preamp/inverter rail) are DERIVED through R40 (1 kΩ) and R39 (15 kΩ).
+*   - Output transformer T1 (6487) primary DCR is omitted, so both 6973 plates
+*     sit on BP1 (352 V vs 350 V printed at the plates — a 2 V winding drop;
+*     voltages.yaml sets output_plate_chart: 350).
+*   - Volume (R25, R26), Tone (R27, R28) and Intensity (R22) pots are grounded
+*     DC paths; R22 is represented at mid-position (250 kΩ) as RINT, and each
+*     channel's Volume+Tone wiper path into R29/R30 is represented at
+*     mid-position (500 kΩ) as RTW1/RTW2 (reconciled in sch_map.yaml).
+.include models/12ax7.inc
+.include models/6973.inc
+
+VBP1 BP1 0 DC 352
+
+* --- power supply chain: reservoir (BP1) -> screens (BP2) -> preamp (B1) -----
+R40  BP1 BP2 1k
+C22c BP1 0 20u
+R39  BP2 B1 15k
+C22b BP2 0 10u
+C22a B1 0 10u
+
+* --- V1A, channel 1 preamp (pins 6/7/8) --------------------------------------
+* J2 (LOW) normalling contact grounds R1 (100 kΩ) when unplugged, paralleling
+* R2 (470 kΩ) ahead of grid stopper R3 (2.2 kΩ). R4 (2.2 kΩ) is unbypassed.
+R6   B1 BC1 100k
+C2   BC1 0 0.05u
+R5   BC1 P1A 270k
+XV1A P1A G1A K1A 12AX7
+R3   G1A N1 2.2k
+R2   N1 0 470k
+R1   N1 0 100k
+R4   K1A 0 2.2k
+
+* --- V1B, channel 2 preamp (pins 1/2/3, tremolo-modulated) -------------------
+* J4 (LOW) normalling contact grounds R12 (100 kΩ) when unplugged. K1B is node
+* C, shared with tremolo cathode follower V3B over R9 (1.5 kΩ) || C4 (35 µF).
+R8   B1 BC2 100k
+C3   BC2 0 0.05u
+R7   BC2 P1B 270k
+XV1B P1B G1B K1B 12AX7
+R10  G1B N2 2.2k
+R11  N2 0 470k
+R12  N2 0 100k
+R9   K1B 0 1.5k
+C4   K1B 0 35u
+
+* --- V3B, tremolo cathode follower (pins 1/2/3; oscillator V3A excluded) -----
+* Anode straight to B1 (290 V), cathode onto K1B (node C). Grid returns to
+* ground via stopper R21 (2.2 kΩ) and Intensity rheostat R22 (mid: 250 kΩ).
+XV3B B1 G3B K1B 12AX7
+R21  G3B NTI 2.2k
+C10  NTI 0 0.05u
+RINT NTI 0 250k
+
+* --- V2, paraphase phase inverter (driver pins 1/2/3, inverter pins 6/7/8) ---
+* V2A grid (G2A) returns to ground through mixing resistors R29/R30 (270 kΩ)
+* and the per-channel Tone/Volume pots (RTW1/RTW2 at mid-position), shunted by
+* C17 (500 pF). V2B grid taps V4's grid through the R35 (270 kΩ) / R36 (12 kΩ)
+* paraphase divider over an unbypassed 3.9 kΩ cathode (R32).
+R29  G2A TW1 270k
+RTW1 TW1 0 500k
+R30  G2A TW2 270k
+RTW2 TW2 0 500k
+C17  G2A 0 500p
+R33  B1 P2A 270k
+XV2A P2A G2A K2A 12AX7
+R31  K2A 0 2.2k
+C18  K2A 0 0.05u
+
+R34  B1 P2B 270k
+XV2B P2B G2B K2B 12AX7
+R32  K2B 0 3.9k
+R35  G4 G2B 270k
+R36  G2B 0 12k
+
+* --- V4 / V5, 6973 push-pull output pair, shared cathode bias ----------------
+C19  P2A G4 0.01u
+C20  P2B G5 0.01u
+R37  G5 0 470k
+XV4  BP1 BP2 G4 KOUT 6973
+XV5  BP1 BP2 G5 KOUT 6973
+R38  KOUT 0 250
+C21  KOUT 0 35u
