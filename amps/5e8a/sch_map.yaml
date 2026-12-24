@@ -1,0 +1,31 @@
+# amps/5e8a/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: PL                 # OT primary, V5 plate end; both plate ends share one modelled node
+  T2.2: BP2                # OT primary centre tap, on <B+2> after the choke
+  T2.3: PL                 # OT primary, V6 plate end (equal currents, equal volts)
+  T2.4: "0"                # OT secondary hot — secondary DCR folded into ground,
+                           # so RNF's speaker end reads as ground at DC.
+
+symbols:
+  # netlist RCHOKE BP1 BP2 115 Ω is the choke's winding resistance, not a
+  # discrete resistor: the sheet draws the choke itself as L1.
+  RCHOKE: L1
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+
+# Input jacks JB1, JB2, JN1 and JN2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts all four input grids on ground, as
+# netlist.cir has them, and shorts the 1 MΩ leaks RG1A-RG2B.
+
+netlist_undrawn:
+  RG3A: "gain stage grid reference — the netlist's single 1 MΩ abstraction of the grid network (270 kΩ mixers RM1/RM2 returning through the volume controls, and RFB 10 MΩ returning to the tone network's first node, which RBL holds at ground); no discrete part corresponds"
+  RGD: "driver grid DC reference — the netlist's single 470 kΩ abstraction of the tone network's path to ground (RTO 220 kΩ, then the Bass control's track in parallel with RTS and RBL); no discrete part corresponds"
+
+# Draft landing: leave unclaimed until reviewed by a maintainer.
+# schematic_claim: verified

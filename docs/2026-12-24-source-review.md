@@ -160,3 +160,16 @@ Fixed:
 Open: the 8 Ω tap, the speaker and the safety link through the speaker plug are labelled or
 described, not drawn. The scan is unclear at the fuse, one 5.6M resistor and one 270K
 resistor. The output transformer's winding resistance is our estimate.
+
+### 5E8-A (Fender drawing A-EE, schematic and layout)
+
+Fixed:
+
+- The halves of both input tubes were swapped. Input 1 goes to pin 7 and input 2 to pin 2.
+- 405 V was shown at the output plates. Both pages print 400 V there.
+- -42 V was shown at the output grids. The schematic prints it at the bias supply, and the
+  layout prints -32 V at the sockets.
+- The input jacks were drawn without their shorting contacts.
+
+Open: the output transformer's winding resistance is our estimate, chosen to give the
+printed plate voltage. The speaker jack is described, not drawn.

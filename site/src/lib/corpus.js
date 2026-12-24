@@ -1365,6 +1365,14 @@ const TONE_STACK_GATE_EXTRAS = [
     refs: { trebleCap: 'C4', treblePot: 'VR3', trebleShuntCap: 'C7', bassCoupler: 'C3', bassShunt: 'RBL', bassSeries: 'RTS', bassPot: 'VR4', bassLegCap: 'CBS', outSeries: 'RTO' },
   },
   {
+    // The 5E8-A draws the same split network off its cathode follower as the
+    // 5E6-A (both drawing code A-EE), with 220 kOhm in the bass branch and a
+    // 10 MOhm return to V3A's grid. Wiring-only: the layout page's 47 pF
+    // across the Treble control is not an element the solver models.
+    id: '5e8a', kind: 'split', wiring: 'split',
+    refs: { trebleCap: 'C4', treblePot: 'VR3', trebleShuntCap: 'C7', bassCoupler: 'C3', bassShunt: 'RBL', bassSeries: 'RTS', bassPot: 'VR4', bassLegCap: 'CBS', outSeries: 'RTO' },
+  },
+  {
     id: '5e5a', kind: 'split', wiring: 'split',
     refs: { trebleCap: 'C8', treblePot: 'VR4', trebleShuntCap: 'C7', bassCoupler: 'C14', bassShunt: 'RSH', bassSeries: 'RSL', bassPot: 'VR3', bassLegCap: 'C15', outSeries: 'RSR' },
   },

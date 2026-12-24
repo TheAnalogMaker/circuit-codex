@@ -1,0 +1,41 @@
+# Printed voltage chart read from both pages of the published Fender 5E8-A
+# drawing. Printed convention: every value +/-20%, electronic voltmeter.
+# This page's own limits: rails 8%, tube pins the printed 20%.
+#
+# Two socket figures printed on the layout page disagree with the schematic
+# and with the board's own eyelets:
+#   - the wire joining both 6L6G screen pins (pin 4) is lettered "+385 V." on
+#     the layout, while the eyelet feeding it and the schematic both print
+#     +405 V (the node after the choke).
+#   - both 6L6G pin-6 tie lugs (upstream of the 1.5 kΩ grid stoppers) are
+#     lettered "−32 V." on the layout, while the bias supply prints −42 V on
+#     both pages (and no DC grid current flows through the 220 kΩ leaks).
+#     The −42 V is therefore entered at the bias supply, where it is printed;
+#     neither page prints a figure at the grid pins (pin 5).
+# Both discrepancies are recorded below rather than reconciled.
+source: >-
+  Fender 5E8-A schematic printed voltages: rails +415 (first filter,
+  after the standby switch), +405 (after the choke: screens and OT centre tap),
+  +300, +235; bias −42; 6L6G plates +400; V1 and V2 12AY7 plates +130, shared
+  cathode +2.1; V3A 12AY7 gain stage plate +110, cathode +1.8; V3B cathode
+  follower cathode +112; V4A 12AX7 driver plate +210, cathode +1.5; V4B
+  cathodyne plate +250, cathode +50.
+nodes:
+  BP1: { chart: 415, tol_pct: 8, note: "first filter can, after the standby switch; the netlist drives this node" }
+  BP2: { chart: 405, tol_pct: 8, note: "after the choke: both screens and the OT centre tap. The choke's resistance (115 Ω) is estimated from this printed 10 V drop, so agreement here is by construction. The layout also prints +385 V on the screen bridge wire between both pin 4s" }
+  PL: { chart: 400, tol_pct: 20, note: "both 6L6G plates (pin 3), printed +400 V on both pages, 5 V under the centre tap. The output transformer's winding resistance is not printed; the model's 65 Ω, both halves lumped together, is estimated from this 5 V drop, so agreement here is by construction" }
+  BP3: { chart: 300, tol_pct: 8, note: "driver and cathodyne supply, after the first 10 kΩ dropper" }
+  BP4: { chart: 235, tol_pct: 8, note: "preamp supply after the second 10 kΩ dropper: V1, V2, V3A plate load and V3B plate" }
+  P1A: { chart: 130, tol_pct: 20, note: "Bright-channel input plate (V1A, 12AY7)" }
+  P1B: { chart: 130, tol_pct: 20, note: "Bright-channel input plate (V1B, 12AY7)" }
+  P2A: { chart: 130, tol_pct: 20, note: "Normal-channel input plate (V2A, 12AY7)" }
+  P2B: { chart: 130, tol_pct: 20, note: "Normal-channel input plate (V2B, 12AY7)" }
+  K12: { chart: 2.1, tol_pct: 20, note: "shared cathode for all four input triodes (470 Ω with 250 µF · 6 V)" }
+  P3A: { chart: 110, tol_pct: 20, note: "gain stage plate (V3A, 12AY7), 100 kΩ load; direct-coupled to V3B's grid" }
+  K3A: { chart: 1.8, tol_pct: 20, note: "gain stage cathode (1.5 kΩ with 25 µF · 25 V)" }
+  KCF: { chart: 112, tol_pct: 20, note: "cathode follower's cathode (100 kΩ to ground); feeds the tone network" }
+  PDR: { chart: 210, tol_pct: 20, note: "driver plate (V4A, 12AX7), 100 kΩ load" }
+  KDR: { chart: 1.5, tol_pct: 20, note: "driver cathode: 1.5 kΩ to ground, paralleled at DC by the 56 kΩ feedback resistor" }
+  PPI: { chart: 250, tol_pct: 20, note: "cathodyne plate (V4B, 12AX7), 56 kΩ load" }
+  KPI: { chart: 50, tol_pct: 20, note: "cathodyne cathode pin, above the 1.5 kΩ + 56 kΩ legs" }
+  NBIAS: { chart: -42, tol_pct: 8, note: "bias supply at the selenium rectifier, printed −42 V on both pages; the netlist drives this node, so it is not a test. It reaches each 6L6G grid through 220 kΩ and 1.5 kΩ. The layout prints −32 V at both pin-6 tie lugs, between those two resistors" }

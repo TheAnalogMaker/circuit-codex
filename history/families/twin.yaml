@@ -60,20 +60,23 @@ models:
     name: "Twin 5E8 and 5E8-A (narrow-panel tweed)"
     years: { start: 1955, end: 1957 }
     wattage: null
-    output: "push-pull 2x6L6"
-    tubes: [12AY7, 12AX7, 6L6, 6L6, 5U4G, 5U4G]
+    output: "push-pull 2x6L6G"
+    tubes: [12AY7, 12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4GA, 5U4GA]
     key_change: >-
       The narrow-panel redesign, and the point at which the Twin's supply stops being
       the limit. The circuit carries twin 5U4 rectifiers — the same arrangement its
       exact contemporary the 5E6/5E6-A Bassman uses, though not the later
       narrow-panel 5F6-A, which rectifies on one GZ34 — in Fender's pursuit of a
-      louder, cleaner amplifier, still driving a 6L6 pair. It is also where the line leaves cathode bias: where
-      the wide-panel amps sat their output pair on a shared 250 Ω cathode resistor,
-      both narrow-panel drawings ground the output cathodes and hold the grids negative
-      from a separate supply — a selenium rectifier, a series resistor, a 100 µF/25 V
-      reservoir and a 56 kΩ bleeder, with the 5E8-A printing −42 V on that line. Every
-      Twin after this one is fixed-bias. This is the last Twin with two output bottles.
-    circuit_ref: null
+      louder, cleaner amplifier, still driving a 6L6G pair. Unlike the Bassman, each
+      input channel gets its own 12AY7 with separate 100 kΩ plate loads and summing
+      resistors, giving three 12AY7s and one 12AX7 in the preamp. It is also where
+      the line leaves cathode bias: where the wide-panel amps sat their output pair
+      on a shared 250 Ω cathode resistor, both narrow-panel drawings ground the output
+      cathodes and hold the grids negative from a separate supply — a selenium
+      rectifier, a series resistor, a 100 µF/25 V reservoir and a 56 kΩ bleeder, with
+      the 5E8-A printing −42 V on that line. Every Twin after this one is fixed-bias.
+      This is the last Twin with two output bottles.
+    circuit_ref: "5e8a"
     sources:
       - desc: "Wikipedia, 'Fender Twin' — the narrow-panel Twin (model 5E8, 1955) with dual 5U4 rectifiers and 6L6 power tubes, twin 12-inch speakers; the dual-rectifier design shared with the Bassman and described as part of Fender's pursuit of a louder, cleaner amplifier"
         url: "https://en.wikipedia.org/wiki/Fender_Twin"
