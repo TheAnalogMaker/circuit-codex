@@ -452,7 +452,9 @@ def card_svg(amp_id: str) -> str:
                  f'</g>')
 
     # --- style name + era ---------------------------------------------------
-    yrs = f"{era['start']}–{era.get('end', era['start'])}" if era.get("start") else ""
+    end = era.get("end", era.get("start"))
+    yrs = str(era["start"]) if era.get("start") == end else f"{era['start']}–{end}"
+    yrs = yrs if era.get("start") else ""
     era_w = adv(yrs, 32, 3) + 40 if yrs else 0
     name_size = 46
     while name_size > 34 and adv(name, name_size, 1.2) > (PAD_R - PAD_L - era_w):
