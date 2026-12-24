@@ -14,7 +14,7 @@ topology:
   tone_stack: cathode-follower-fmv
 lineage:
   derived_from: ["5f6a"]   # Marshall's copy of the tweed 5F6-A
-  influenced: ["m1959", "m1987"]   # the EL34 evolution at 100 W and 50 W: KT66→EL34, GZ34→silicon rectifier
+  influenced: ["jtm100", "m1959", "m1987"]   # the EL34 evolution at 100 W and 50 W: KT66→EL34, GZ34→silicon rectifier
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)
 sources:

@@ -4,10 +4,9 @@ Fender's brown-Tolex remake of the Super, the two-10-inch step above the
 Deluxe. Production ran 1960–1963 on the 6G4 chassis documented here, a
 40-watt combo running a fixed-biased **6L6GC** pair off a **GZ34** rectifier,
 before the 6G4-A revision swapped in a 5881 output pair and before the name
-passed to the blackface Super Reverb. Where the tweed [5F4](/amps/5f4/) it
-replaces cathode-biased its 6L6G pair through a selenium-assisted bias
-network and a cathode-follower-fed tone stack, the 6G4 moves to a proper
-fixed-bias supply, a long-tailed-pair inverter, and a **harmonic vibrato** —
+passed to the blackface Super Reverb. The tweed [5F4](/amps/5f4/) it replaces was already fixed-biased, with a
+cathode-follower-fed tone stack and a cathodyne inverter. The 6G4 keeps the fixed bias
+and brings a plate-fed tone stack, a long-tailed-pair inverter, and a **harmonic vibrato** —
 a circuit that sweeps the bass and treble halves of the signal against each
 other rather than simply turning the volume up and down. All five small
 bottles are marked **7025** on the drawing, the low-noise selected version of
@@ -39,10 +38,9 @@ runs through a 0.05 µF coupler into its own **Bass/Treble** network and a
 share one bottle, V2, and one 820 Ω / 25 µF cathode pair (the boxed **D**,
 **+1.1 V**).
 
-The tone network is not the blackface ladder, though it shares the ladder's
-front half. From the coupler, a 250 pF treble capacitor feeds the hot lug of
+The tone network is not the blackface ladder. From the coupler, a 250 pF treble capacitor feeds the hot lug of
 a 250 kΩ-L Treble pot and a 100 kΩ slope resistor drops to the slope foot,
-where the Treble pot's cold lug also sits — so far as the AB763 draws it. The
+where the Treble pot's cold lug also sits. (In the AB763 a 0.1 µF capacitor separates those two points.) The
 Bass control is different: a 250 kΩ-A pot wired as a **divider** from the
 slope foot to ground, with the 0.01 µF bass capacitor across its upper
 section (hot lug to wiper) and a 10 kΩ foot resistor across its lower (wiper
@@ -156,7 +154,7 @@ complement — a different drawing, and the one this page's own sources
 distinguish it from). That one scan is enough: at its full resolution it
 letters every dropper and every rail this circuit uses.
 
-## Nine sections, five bottles
+## Ten sections, five bottles
 
 The published layout page draws exactly five noval sockets alongside the GZ34
 and the two 6L6GCs, and the voltages it letters at each socket say which

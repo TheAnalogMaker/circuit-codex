@@ -18,7 +18,7 @@ sections:
   V3A: "excluded — vibrato oscillator: a running phase-shift oscillator has no static DC point"
 lineage:
   derived_from: ["5f4"]   # the tweed Super this circuit replaces (family: history/families/super.yaml)
-  influenced: []
+  influenced: ["ab763-super"]   # the blackface Super Reverb
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL1I plate load, CKI cathode bypass)
 sources:

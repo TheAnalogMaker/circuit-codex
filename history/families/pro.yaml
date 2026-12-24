@@ -8,10 +8,10 @@ summary: >-
   catalogue — five narrow-designation steps from the TV-front 5A5 to the
   narrow-panel 5E5-A alone — settling on its best-known form in 1956: a
   two-channel 12AY7 front end with an unusually deep shared second gain
-  stage, a passive James tone network, and a driver + split-load cathodyne
+  stage, a split treble and bass network fed by a cathode follower, and a driver + split-load cathodyne
   phase inverter feeding a fixed-bias 6L6 pair. The name moved onto an
   entirely different circuit in 1960, when the brown-panel 6G5 dropped the
-  tube rectifier for solid-state and added an optical tremolo — the amplifier
+  tube rectifier for solid-state and added a harmonic vibrato — the amplifier
   the Pro name carried until the line was discontinued ahead of the blackface
   era.
 models:
@@ -133,12 +133,11 @@ models:
     output: "push-pull 2x6L6GB"
     tubes: [12AY7, 12AY7, 12AX7, 6L6GB, 6L6GB, 5U4GA]
     key_change: >-
-      The definitive tweed Pro, and the circuit this site documents in full
-      for the line. Fixed bias returns, paired with a restored
+      The definitive tweed Pro. Fixed bias returns, paired with a restored
       negative-feedback loop and the line's first Presence control, over the
       same driver + split-load cathodyne phase inverter the 5E5 introduced.
-      The passive James tone network (separate Bass and Treble pots, no
-      single shared tone knob) is unique to this revision within the line —
+      The split tone network (separate Bass and Treble pots fed by a cathode follower,
+      no single shared tone knob) is unique to this revision within the line —
       neither the cathode-biased 5D5/5E5 nor the later solid-state-rectified
       6G5 use it in this exact two-knob form.
     circuit_ref: "5e5a"
@@ -158,13 +157,10 @@ models:
       The name moves onto a different circuit entirely: a brown-tolex combo
       that drops the tube rectifier for a solid-state one, replaces the
       cathodyne with a long-tailed-pair phase inverter (one 7025 bottle doing
-      the whole job, both halves), and adds tremolo — a phase-shift oscillator
-      on a 7025 of its own, driving a lamp and photoresistor that shunt the
-      channel-mixing node to ground. That is the optical tremolo the drawing
-      shows, not the phase-mixed harmonic vibrato a secondary field guide
-      names it; the oscillator and the driver stage ahead of the inverter
-      account for two of the amp's five 7025 bottles, the two channels for
-      two more. No reverb. Still a single 15-inch speaker combo,
+      the whole job, both halves), and adds a harmonic vibrato, which sweeps the bass and treble halves of the signal
+      against each other. The two channels share V1 and V2, one bottle per stage; V3 is
+      the vibrato oscillator and its phase splitter, V4 the pair that mixes the two
+      bands, and V5 the inverter. No reverb. Still a single 15-inch speaker combo,
       still carrying a Presence control, and still fixed-bias — the one
       thread that survives from the 5E5-A across the discontinuity. The 6G5
       ran 6L6GC output tubes; the 6G5-A that follows it inside this window
@@ -173,7 +169,7 @@ models:
       carries.
     circuit_ref: "6g5"
     sources:
-      - desc: "Fender 'Pro-Amp' Model 6G5 drawing (A-FJ), schematic + layout — the 6G5's own page carries the full component-level citation. The drawing's own layout page shows five 7025 sockets and the two 6L6GC, and draws a lamp/photoresistor tremolo in the audio path rather than the phase-mixed harmonic vibrato a secondary field guide names"
+      - desc: "Fender 'Pro-Amp' Model 6G5 drawing (A-FJ), schematic + layout — the 6G5's own page carries the full component-level citation. The drawing's own layout page shows five 7025 sockets and the two 6L6GC, and draws a harmonic vibrato in the audio path"
         url: "https://schematicheaven.net/fenderamps/pro_6g5_schem.pdf"
       - desc: "Mojotone Fender Field Guide, 'Fender Brownface Pro' — 6G5/6G5-A (1960-1963), 40 W, 1x15\" combo, Normal/Bright channels each one 7025, long-tailed-pair phase inverter (one 7025), 6G5 tremolo on two 7025s, 6L6GC output (6G5-A: 5881), solid-state rectifier, fixed/nonadjustable bias, Presence control, no reverb"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-brownface-pro"
@@ -193,8 +189,7 @@ notes: >-
   shared 1960-1963 window under a combined designation — the same treatment
   the Super line's 6G4 / 6G4-A row gets. A contributor drawing the -A should
   split it into a row of its own here, not a new family. Three circuits in this
-  line have full pages — the 5D5, the 5E5-A and the brown 6G5, which is where
-  the line's tremolo type is settled: the drawing wires a lamp and
-  photoresistor into the audio path, so it is called an optical tremolo here
-  rather than following the field guide's "harmonic vibrato" label. Every other
-  row is history only, until the circuit behind it is drawn.
+  line have full entries — the 5D5, the 5E5-A and the brown 6G5. The 6G5 drawing has no lamp or photocell, so its effect
+  is a harmonic vibrato, as the field guide says; earlier versions of this page called
+  it an optical tremolo. Every other row is
+  history only, until the circuit behind it is drawn.
