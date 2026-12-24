@@ -4,6 +4,8 @@ This page documents the **120-watt Graphic** amplifier from the Musonic Inc.
 distributor-service sheet titled *"ORANGE 120 WATT GRAPHIC Mk II"* (dated
 10 January 1974). The sheet carries the name and Des Plaines, Illinois address
 of Musonic Inc., a marketing and sales firm; factory authorship is not proven.
+This page was [compared line by line with that sheet](https://github.com/TheAnalogMaker/circuit-codex/blob/main/docs/2026-12-24-source-review.md)
+on 24 December 2026.
 That date is the only one on the sheet, so 1974 is the only year given here. A printed note
 says the 80-watt unit is identical with only two EL34 output valves.
 

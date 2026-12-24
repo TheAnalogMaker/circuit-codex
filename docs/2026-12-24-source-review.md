@@ -37,3 +37,22 @@ Fixed:
 Open: the schematic page letters 5Y3GT. Several printed voltages have a filled-in digit.
 The depth readings printed at the oscillator's cathode probably belong to the phase
 inverter's.
+
+### OR120 (Musonic Inc. sheet, 10 January 1974, schematic only)
+
+This sheet carries a sales company's name and is not proven to be a factory drawing. The
+OR120 page therefore does not say it was compared with one. The work was the same.
+
+Fixed:
+
+- The input jacks' switching contacts and the 1M were wired to the wrong points.
+- The speaker jacks sat on the feedback take-off. They go through an impedance selector,
+  and only the feedback stays on the 15 ohm end.
+- The mains side showed one switch pole, no earth and no voltage selector.
+- The phase inverter's cathode voltage was quoted as 140 V. Its middle digit cannot be
+  read, so no figure is given; about 100 V is what the drawn resistors allow.
+- The years were given as 1974 to 1979. Only 1974 has a source.
+
+Open: the top of the scan is cut off, so two filter capacitors and their ground are
+inferred. The driver's plate resistor prints 390K or 340K, with 390K written beside it.
+The treble pot's value is not printed.
