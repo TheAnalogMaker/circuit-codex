@@ -129,7 +129,7 @@ models:
   - designation: "6G8-A"
     name: "Twin-Amp 6G8-A (blonde Tolex)"
     years: { start: 1960, end: 1963 }
-    wattage: 80
+    wattage: null
     output: "push-pull-parallel 4x5881"
     tubes: [7025, 7025, 12AX7, 12AX7, 7025, 7025, 5881, 5881, 5881, 5881]
     key_change: >-
@@ -141,9 +141,9 @@ models:
       band-split mixer pair. The output stage keeps the tweed 5F8-A's four
       5881s, grounded cathodes, 220 kΩ · 5% grid leaks off a non-adjustable
       −55 V bias rail, one 1.5 kΩ stopper per parallel pair, 470 Ω · 1 W screen
-      resistors, and the 45268 output transformer. Neither factory page prints a
-      date or an output rating; the 1960–1963 span and the 80 W figure (from the
-      80–100 W published range) come from the secondary sources cited below.
+      resistors, and the 45268 output transformer. Neither factory page prints a date or an output rating. The 1960–1963 span comes
+      from the secondary sources cited below, which give the output only loosely, as
+      80–100 W.
     circuit_ref: "6g8a"
     sources:
       - desc: "Fender, \"Twin-Amp\" Model 6G8-A drawing (drawing code K-FJ), two pages (layout and schematic). Supplies the full tube complement (four 7025, two 12AX7, four 5881), every component value, printed voltages, three-diode-per-leg silicon rectifier, −55 V non-adjustable bias (8 µF · 150 V, 10 kΩ, 8 µF · 150 V and 56 kΩ), and transformer part numbers TR1-125P7A (export TR1-68249), TR2-125C1A and TR3-45268. Neither page prints a date or an output power. Not reproduced here; archived at EL34World."

@@ -107,7 +107,7 @@ neither is descended from the other. The Deluxe Reverb is a 22-watt amp on two 6
 `ab763` for the Deluxe Reverb, which reached it first, and qualifies this one by
 its model.
 
-The circuit this amp actually descends from is the blonde 6G8-A Twin — four
+The circuit this amp actually descends from is the blonde [6G8-A](/amps/6g8a/) Twin — four
 bottles, fixed bias, solid-state rectification and a long-tailed pair were all
 in place before the blackface redesign added the reverb and the middle controls.
 
