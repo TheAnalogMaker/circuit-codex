@@ -17,7 +17,7 @@ lineage:
                            # 12AY7 front end, same cathode-follower treble/bass network, same
                            # driver + split-load cathodyne, same selenium bias supply. The 5F4
                            # changes the output pair back to 6L6G and lifts the rails.
-  influenced: []     # front-half sibling to the 5F6-A Bassman (shared 12AY7 + CF preamp); its tone network and cathodyne PI are its own — see notes
+  influenced: ["6g4"]     # the brown Super that replaces it. Front-half sibling to the 5F6-A Bassman (shared 12AY7 + CF preamp); its tone network and cathodyne PI are its own — see notes
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)
 sources:

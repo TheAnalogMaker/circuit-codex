@@ -14,7 +14,7 @@ topology:
   tone_stack: single-knob
 lineage:
   derived_from: []   # 5C2 is the direct ancestor — edge added when amps/5c2 lands
-  influenced: []     # 5E2 is the direct successor — edge added when amps/5e2 lands
+  influenced: ["5e2"]   # the narrow-panel Princeton that follows
 conventions:
   designators: sequential   # numbering is this site's own; the source sheet prints no designators
 sources:

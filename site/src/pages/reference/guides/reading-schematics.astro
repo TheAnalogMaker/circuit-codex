@@ -278,9 +278,8 @@ const LIBURL = `${GITHUB}/blob/main/pipeline/schematic_lib.py`;
 
   <section aria-labelledby="symbols-h">
     <h2 id="symbols-h">The symbols</h2>
-    <p class="sub">These are the exact shapes used in this archive&rsquo;s schematics, redrawn from
-      its <a href={LIBURL} rel="external nofollow">KiCad symbol library</a>. Every circuit page is
-      built from them, so a symbol learned here appears unchanged on every amplifier. Colour marks
+    <p class="sub">These are the shapes used in the interactive KiCad view of this archive&rsquo;s schematics, redrawn from
+      its <a href={LIBURL} rel="external nofollow">KiCad symbol library</a>. Many circuit pages also have a drawn sheet in the style of the period, which uses zig-zag resistors and tube envelopes instead; the connections and part names are the same. Colour marks
       the electrodes of each tube — plate amber, control grid green, screen grid gold, cathode teal —
       the same coding as the <a href="/reference/guides/tube-pinouts/">pinout diagrams</a>.</p>
     <div class="sym-grid">
@@ -326,7 +325,7 @@ const LIBURL = `${GITHUB}/blob/main/pipeline/schematic_lib.py`;
     <p class="sub">Supply rails carry the plate voltage — hundreds of volts — and enter a stage from
       above; several appear because the voltage is dropped and cleaned in steps (B+1 is the highest,
       B+3 the lowest and quietest). Ground is the 0 V return everything measures against and is drawn
-      at the bottom. This archive marks ground with a <span class="k">GND</span> label rather than the
+      at the bottom. The KiCad view marks ground with a <span class="k">GND</span> label rather than the
       three-line ground symbol above, but they name the same node.</p>
   </section>
 

@@ -13,7 +13,7 @@ topology:
   phase_inverter: long-tailed-pair
   tone_stack: cathode-follower-fmv
 lineage:
-  derived_from: ["jtm45"]   # via the 4xKT66 100-watt head; KT66 -> EL34, GZ34 -> silicon
+  derived_from: ["jtm45", "jtm100"]   # via the 4xKT66 100-watt head; KT66 -> EL34, GZ34 -> silicon
   influenced: []
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)

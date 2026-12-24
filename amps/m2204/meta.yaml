@@ -8,7 +8,7 @@ era:
 wattage: 50
 tubes: [ECC83, ECC83, ECC83, EL34, EL34]
 topology:
-  rectifier: { kind: solid-state, type: "silicon bridge" }
+  rectifier: { kind: solid-state, type: "silicon, full-wave (two series pairs)" }
   bias: fixed
   phase_inverter: long-tailed-pair
   tone_stack: cathode-follower-fmv

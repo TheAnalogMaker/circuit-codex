@@ -152,6 +152,12 @@ python3 pipeline/verify_sheet_vs_board.py    # sheet<->board net equivalence ove
                                   #   swaps are searched for. EXCLUDES heaters
                                   #   and the pilot lamp (check_heaters owns
                                   #   them) and lists what it could not anchor.
+                                  #   Findings are report-only: the worklist
+                                  #   reference/sheet-board.yaml is gated for
+                                  #   drift (regenerate with --export), and
+                                  #   --strict (exit 1 on findings on amps whose
+                                  #   sheet AND board claim verified) enters CI
+                                  #   once that worklist is clean for them.
 python3 pipeline/verification_freshness.py --selftest && \
 python3 pipeline/verification_freshness.py   # has a circuit changed since it was
                                   #   compared with the factory drawing? Checks
@@ -172,12 +178,6 @@ python3 pipeline/check_sections.py           # every valve section the tube comp
                                   #   the netlist and the sheet is invisible to
                                   #   every equivalence gate; this is where the
                                   #   omission has to be said.
-                                  #   Findings are report-only: the worklist
-                                  #   reference/sheet-board.yaml is gated for
-                                  #   drift (regenerate with --export), and
-                                  #   --strict (exit 1 on findings on amps whose
-                                  #   sheet AND board claim verified) enters CI
-                                  #   once that worklist is clean for them.
                                   #   Declarations: docs/layout-schema.md.
 python3 pipeline/check_architectures.py --selftest && \
 python3 pipeline/check_architectures.py     # reference architectures partition the
