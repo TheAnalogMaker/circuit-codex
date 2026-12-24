@@ -2,6 +2,8 @@
 # (drawing code I-ED, page 1). Notice printed on page 1:
 # "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%."
 # B+1 is driven at the printed 370 V; every downstream node is derived.
+# No figure is printed at the 6L6G plates; 370 V is at the first filter node, which
+# also feeds the output transformer's centre tap.
 source: "Fender, \"Super-Amp\" Model 5D4 layout sheet (drawing code I-ED, page 1). Values shown ±20 % with electronic voltmeter. B+1 driven at 370 V; downstream nodes derived."
 nodes:
   BP2:  { chart: 280, tol_pct: 20, note: "screens and second filter node after the first 10 kΩ dropper" }
@@ -11,7 +13,7 @@ nodes:
   P3B:  { chart: 155, tol_pct: 20, note: "12AX7 paraphase inverter plate" }
   K3A:  { chart: 1.2, tol_pct: 20, note: "12AX7 driver cathode, 1.5 kΩ bypassed" }
   K3B:  { chart: 1.2, tol_pct: 20, note: "12AX7 inverter cathode, 1.5 kΩ unbypassed" }
-  PAY1: { chart: 90,  tol_pct: 20, note: "V1 paralleled 12AY7 plates (Channel 1)" }
-  PAY2: { chart: 90,  tol_pct: 20, note: "V2 paralleled 12AY7 plates (Channel 2)" }
-  KAY:  { chart: 1.6, tol_pct: 20, note: "shared cathode for all four 12AY7 sections across 470 Ω 1 W" }
+  PAY1: { chart: 90,  tol_pct: 20, note: "V1 12AY7, both plates tied (Channel 1)" }
+  PAY2: { chart: 90,  tol_pct: 20, note: "V2 12AY7, both plates tied (Channel 2)" }
+  KAY:  { chart: 1.6, tol_pct: 20, note: "shared cathode for all four 12AY7 sections across 470 Ω 1 W. The printed supply and plate figures imply 2.9 mA here, or 1.36 V" }
   GPI:  { chart: null, note: "informational — paraphase junction (220 kΩ/270 kΩ meeting 50 kΩ return); idles at 0 V with no grid-current model" }

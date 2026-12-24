@@ -6,12 +6,10 @@ and 2 (schematic). Redrawn from circuit facts; never a trace of a factory
 drawing.
 
 The sheet reads left to right:
-  - Channel 1 (top left): two switching input jacks (no stoppers), 1 MΩ grid
-    leaks, paralleled 12AY7 (V1A/V1B), 100 kΩ plate load, 0.05 µF coupler to
-    VR1 wiper.
-  - Channel 2 (bottom left): matching two switching input jacks (no stoppers),
-    1 MΩ grid leaks, paralleled 12AY7 (V2A/V2B), 100 kΩ plate load, 0.05 µF
-    coupler to VR2 wiper.
+  - Channel 1 (top left): two switching input jacks (no stoppers), each with its
+    own 1 MΩ leak and its own 12AY7 grid (jack 1 pin 7, jack 2 pin 2), plates
+    tied (V1A/V1B), 100 kΩ plate load, 0.05 µF coupler to VR1 wiper.
+  - Channel 2 (bottom left): the same around V2A/V2B and VR2.
   - Shared 470 Ω 1 W cathode resistor bypassed by 25 µF 25 V serves all four
     12AY7 triode sections.
   - Wiper-fed 1 MΩ volume pots (VR1, VR2) and 1 MΩ blend tone pot (VR3: 500 pF
@@ -21,13 +19,12 @@ The sheet reads left to right:
     unbypassed 1.5 kΩ), 100 pF across plates, 220 kΩ / 270 kΩ grid leaks
     meeting at the 50 kΩ return.
   - V4 / V5 6L6G push-pull output pair on a shared 250 Ω 10 W / 25 µF cathode,
-    screens straight on B+2, 1 MΩ global NFB from OT secondary hot lead to V4
+    screens straight on B+2, 1 MΩ feedback from OT secondary live lead to V4
     grid, main + extension speaker jacks.
   - Bottom: mains fuse (2 A), AC switch, 0.05 µF 600 V line cap, PT with
     standby switch on the HT centre tap to ground, 5U4G full-wave rectifier,
     pilot lamp (page 1 only), two 10 kΩ 1 W droppers and four 16 µF 450 V
-    filter caps (page 2 places C11 in parallel with C13 on B+3; page 1 places
-    C11 in parallel with C10 on B+1).
+    filter caps (C10 and C11 in parallel on B+1, on both pages).
 """
 from pathlib import Path
 
@@ -43,32 +40,29 @@ s.note(
     "SHOWN + OR - 20%\" (page 1)."
 )
 s.note(
-    "Discrepancy between I-ED pages: both draw four 16 µF · 450 V filter cans "
-    "(C10–C13). Page 2 (schematic, drawn here) parallels C11 with C13 on B+3 "
-    "(+235 V preamp rail); page 1 (layout) parallels C11 with C10 on B+1 "
-    "(+370 V reservoir). Page 2 marks 470 Ω and both 10 kΩ resistors 1 W; "
-    "page 1 omits those wattage ratings."
+    "Each 12AY7 has its plates tied (pins 1–6) and its cathodes tied (pins 3–8); "
+    "its two grids stay separate, jack 1 on pin 7 and jack 2 on pin 2. All four "
+    "cathodes share one 470 Ω · 1 W / 25 µF network. The 1 W ratings are on "
+    "page 2 only. Jacks are drawn with nothing plugged in."
 )
 s.note(
-    "Both 12AY7 bottles (V1, V2) wire both halves in parallel (page 1 straps "
-    "pins 1–6, 2–7 and 3–8 on both sockets). All four sections share one "
-    "470 Ω · 1 W / 25 µF cathode. Neither page prints transformer part "
-    "numbers or impedances; 6.3 V heaters are omitted."
+    "No voltage is printed at the 6L6G plates, and no polarity for the 1 MΩ "
+    "feedback path. The main speaker jack (JS1) feeds two speakers in parallel, "
+    "not drawn here. Transformer types and impedances are not printed."
 )
 s.note(
-    "Pilot lamp PL1 appears on page 1 (layout) wired to the 6.3 V heater bus "
-    "and is omitted on page 2. Twin parallel 10-inch speakers on the main "
-    "speaker jack (JS1) are noted here; impedance is not marked on I-ED."
+    "Pilot lamp PL1 is on page 1 only, which draws one of its leads; the ground "
+    "return follows page 2, where one side of the 6.3 V winding is grounded. "
+    "Tube heaters and the rectifier heater winding are not drawn."
 )
 
 # ==================== INPUTS + PARALLELED 12AY7 PREAMPS ====================
-s.caption("Channel 1 — paralleled 12AY7 (V1A/V1B), no grid stoppers", 16, 22, 1.6)
-s.caption("Channel 2 — paralleled 12AY7 (V2A/V2B), no grid stoppers", 16, 86, 1.6)
+s.caption("Channel 1 — two 12AY7 halves, plates tied (V1A/V1B), no grid stoppers", 16, 22, 1.6)
+s.caption("Channel 2 — two 12AY7 halves, plates tied (V2A/V2B), no grid stoppers", 16, 86, 1.6)
 
-# Channel 1: J1/J2 (switching) -> V1A/V1B paralleled (pins 2-7 strapped per p1)
-# Channel 2: J3/J4 (switching) -> V2A/V2B paralleled (pins 2-7 strapped per p1)
-def draw_ch(j1ref, j2ref, rg1, rg2, va_ref, vb_ref, rl_ref, y_top, y_bot, plate_x=86, grid_x=66):
-    y_mid = (y_top + y_bot) / 2
+# Channel 1: J1 -> V1A grid (pin 7), J2 -> V1B grid (pin 2); no 2-7 strap on p1
+# Channel 2: J3 -> V2A grid (pin 7), J4 -> V2B grid (pin 2)
+def draw_ch(j1ref, j2ref, rg1, rg2, va_ref, vb_ref, rl_ref, y_top, y_bot, plate_x=86):
     # Jack 1 (top)
     j1 = s.jack_sw(j1ref, "1/4 in", 22, y_top + 2.54, mirror=True)
     s.wire(j1["tip"][0], y_top, 46, y_top)
@@ -90,23 +84,16 @@ def draw_ch(j1ref, j2ref, rg1, rg2, va_ref, vb_ref, rl_ref, y_top, y_bot, plate_
     s.gnd(46, y_bot + 7.62)
     s.wire(j2["sleeve"][0], y_bot + 5.08, 31, y_bot + 5.08)
     s.gnd(31, y_bot + 5.08)
-    # J2 normalling contact links to J1 tip (parallel feed when J2 empty)
-    s.wire(j2["norm"][0], y_bot + 2.54, 54, y_bot + 2.54)
-    s.wire(54, y_bot + 2.54, 54, y_top)
-    s.junction(54, y_top)
+    # J2 normalling contact links to J1 tip (jack 1 feeds both grids when J2 empty)
+    s.wire(j2["norm"][0], y_bot + 2.54, 41, y_bot + 2.54)
+    s.wire(41, y_bot + 2.54, 41, y_top)
+    s.junction(41, y_top)
 
-    # Parallel grid strap (pins 2-7 tied on p1 sockets)
-    s.wire(46, y_top, grid_x, y_top)
-    s.wire(46, y_bot, grid_x, y_bot)
-    s.wire(grid_x, y_top, grid_x, y_bot)
-    s.junction(grid_x, y_top)
-    s.junction(grid_x, y_bot)
-
-    # Triode pair (leaves short wire leads before grid pins for pin/voltage labels)
+    # Each jack to its own grid
     va = s.triode(va_ref, "12AY7", plate_x, y_top)
     vb = s.triode(vb_ref, "12AY7", plate_x, y_bot)
-    s.wire(grid_x, y_top, va["g"][0], y_top)
-    s.wire(grid_x, y_bot, vb["g"][0], y_bot)
+    s.wire(46, y_top, va["g"][0], y_top)
+    s.wire(46, y_bot, vb["g"][0], y_bot)
 
     # Paralleled plates — tie OFF the bottle axis so vertical wire misses cathodes
     px = plate_x - 10.0
@@ -136,7 +123,7 @@ s.shunt_rc("RK1", "470 1W", "C1", "25u 25V", KX, 144, dx=10.16)
 # ============ COUPLERS, WIPER-FED VOLUMES & BLEND TONE CONTROL ============
 s.caption("Volume + blend tone control", 122, 22, 1.6)
 
-# Ch 1 coupler (C2) -> VR1 wiper (top/CCW grounded, bottom/CW to mixing line)
+# Ch 1 coupler (C2) -> VR1 wiper (top end grounded, bottom end to mixing line)
 TY1 = p1_tee[1]
 s.junction(p1_tee[0], TY1)
 s.wire(p1_tee[0], TY1, 114, TY1)
@@ -148,7 +135,7 @@ s.gnd(152, TY1 - 3.81, 90)
 MIX_Y = 74.0
 s.wire(152, TY1 + 3.81, 152, MIX_Y)
 
-# Ch 2 coupler (C3) -> VR2 wiper (bottom/CCW grounded, top/CW to mixing line)
+# Ch 2 coupler (C3) -> VR2 wiper (bottom end grounded, top end to mixing line)
 TY2 = p2_tee[1]
 s.junction(p2_tee[0], TY2)
 s.wire(p2_tee[0], TY2, 114, TY2)
@@ -237,8 +224,8 @@ s.wire(254, PAR_Y, 198, PAR_Y)
 s.wire(198, PAR_Y, 198, 128)
 s.wire(198, 128, v3b["g"][0], 128)
 
-# ============ OUTPUT STAGE — 6L6G PAIR, CATHODE BIAS, 1 MΩ NFB =============
-s.caption("Output — 6L6G pair, cathode bias, 1 MΩ global NFB", 282, 22, 1.6)
+# ============ OUTPUT STAGE — 6L6G PAIR, CATHODE BIAS, 1 MΩ FEEDBACK =========
+s.caption("Output — 6L6G pair, cathode bias, 1 MΩ feedback", 282, 22, 1.6)
 
 v4 = s.pentode("V4", "6L6G", 294, TEE_3A)
 v5 = s.pentode("V5", "6L6G", 294, TEE_3B)
@@ -260,11 +247,11 @@ s.wire(314, v4["k"][1] + 5.0, 314, 144)
 s.junction(314, v5["k"][1] + 5.0)
 s.shunt_rc("RK66", "250 10W", "C9", "25u 25V", 314, 144, dx=10.16)
 
-# Global NFB: 1 MΩ from OT secondary hot lead / speaker jacks to V4 grid (after C7)
+# Feedback: 1 MΩ from OT secondary live lead / speaker jacks to V4 grid (after C7)
 s.junction(274, TEE_3A)
 s.wire(274, TEE_3A, 274, 34)
 s.wire(274, 34, 314, 34)
-nl, nr = s.series_h("R", "RNFB", "1M NFB", 324, 34)
+nl, nr = s.series_h("R", "RNFB", "1M", 324, 34)
 s.wire(314, 34, nl, 34)
 s.wire(nr, 34, 356, 34)
 s.wire(356, 34, 356, 86.46)
@@ -284,7 +271,7 @@ s.wire(330, ot["pri_b"][1], ot["pri_b"][0], ot["pri_b"][1])
 s.wire(ot["ct"][0], ot["ct"][1], 325, ot["ct"][1])
 s.glabel("B+1", 325, ot["ct"][1], 180)
 
-# Secondary -> JS1 (main speaker, switching to ground) + JS2 (ext speaker) + NFB
+# Secondary -> JS1 (main speaker, switching to ground) + JS2 (ext speaker) + feedback
 s.wire(ot["sec_h"][0], ot["sec_h"][1], 374, ot["sec_h"][1])
 s.junction(356, ot["sec_h"][1])
 s.wire(ot["sec_c"][0], ot["sec_c"][1], 362, ot["sec_c"][1])
@@ -299,7 +286,7 @@ s.wire(js1["sleeve"][0], js1["sleeve"][1], 374, js1["sleeve"][1])
 s.gnd(374, js1["sleeve"][1])
 
 # Extension speaker jack in parallel
-s.junction(356, ot["sec_h"][1])
+s.junction(356, 70)
 s.wire(356, 70, 374, 70)
 js2 = s.jack("JS2", "EXT SPKR", 380, 72.54)
 s.wire(374, 70, js2["tip"][0], js2["tip"][1])
@@ -358,37 +345,37 @@ for x, ref, ht in [(142, "V6A", "HT_A"), (158, "V6B", "HT_B")]:
 s.wire(142, 200, 186, 200)
 s.junction(158, 200)
 
-# B+1 reservoir (+370 V): C10
+# B+1 reservoir (+370 V): C10 + C11 in parallel (both pages)
 s.junction(174, 200)
 s.sym("C", "C10", "16u 450V", 174, 203.81, lx=2.6)
 s.gnd(174, 207.62)
 s.wire(186, 200, 186, 188)
 s.glabel("B+1", 186, 188, 90)
 s.junction(186, 200)
+s.junction(192, 200)
+s.sym("C", "C11", "16u 450V", 192, 203.81, lx=2.6)
+s.gnd(192, 207.62)
 
 # RD1 (10k 1W) -> B+2 screens (+280 V): C12
-r1l, r1r = s.series_h("R", "RD1", "10k 1W", 204, 200)
+r1l, r1r = s.series_h("R", "RD1", "10k 1W", 210, 200)
 s.wire(186, 200, r1l, 200)
 s.wire(r1r, 200, 236, 200)
-s.junction(220, 200)
-s.sym("C", "C12", "16u 450V", 220, 203.81, lx=2.6)
-s.gnd(220, 207.62)
+s.junction(224, 200)
+s.sym("C", "C12", "16u 450V", 224, 203.81, lx=2.6)
+s.gnd(224, 207.62)
 s.wire(236, 200, 236, 188)
 s.glabel("B+2", 236, 188, 90)
 s.junction(236, 200)
 
-# RD2 (10k 1W) -> B+3 preamp (+235 V): C13 + C11 (parallel per page 2)
+# RD2 (10k 1W) -> B+3 preamp (+235 V): C13
 r2l, r2r = s.series_h("R", "RD2", "10k 1W", 254, 200)
 s.wire(236, 200, r2l, 200)
-s.wire(r2r, 200, 304, 200)
+s.wire(r2r, 200, 288, 200)
 s.junction(272, 200)
 s.sym("C", "C13", "16u 450V", 272, 203.81, lx=2.6)
 s.gnd(272, 207.62)
-s.junction(292, 200)
-s.sym("C", "C11", "16u 450V", 292, 203.81, lx=2.6)
-s.gnd(292, 207.62)
-s.wire(304, 200, 304, 188)
-s.glabel("B+3", 304, 188, 90)
+s.wire(288, 200, 288, 188)
+s.glabel("B+3", 288, 188, 90)
 
 s.write(OUT)
 print(f"wrote {OUT}")

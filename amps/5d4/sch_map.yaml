@@ -8,11 +8,15 @@ anchors:
   T2.2: BP1                # OT primary centre tap (the <B+1> rail)
   T2.3: BP1                # OT primary, V5 plate end
   # Secondary hot lead returns to DC ground through the OT secondary winding.
-  T2.4: "0"                # OT secondary hot lead (RNFB source node)
+  T2.4: "0"                # OT secondary live lead (RNFB source node)
+
+# Input jacks J1-J4 draw their switch contacts (cx:JACK_SW), closed with nothing
+# plugged in. That puts all four input grids on ground, as netlist.cir has them,
+# and shorts the 1 MΩ leaks RG1-RG4.
 
 netlist_undrawn:
   RV1: "channel-1 volume pot VR1 — the netlist models its DC return as a grid-leak (G3A -> 0)"
   RV2: "channel-2 volume pot VR2 — the netlist models its DC return as a grid-leak (G3A -> 0)"
 
-# Draft landing: leave unclaimed until maintainer review.
+# Draft landing: leave unclaimed until reviewed by a maintainer.
 # schematic_claim: verified

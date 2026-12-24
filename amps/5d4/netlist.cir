@@ -6,14 +6,17 @@
 *  - B+1 driven at +370 V, printed on I-ED page 1 (layout); downstream nodes DERIVED.
 *  - Output-transformer primary DCR omitted (6L6G plate nodes = B+1).
 *  - Output tubes are lettered 6L6G on both pages; the 6L6-family 5881 model stands in.
-*  - Both 12AY7 bottles (V1 and V2) have both triode halves wired in parallel:
-*    page 1 straps pins 1-6 (plates), 2-7 (grids) and 3-8 (cathodes) on both sockets.
-*  - Global negative feedback resistor RNFB (1 MΩ) runs from the OT secondary hot
-*    lead (DC ground through the secondary winding) to V4's grid (G6A).
-*  - Filter caps (four 16 µF/450 V cans) are open at DC and omitted from the solver;
-*    page 1 and page 2 disagree on whether C11 parallels C10 (B+1) or C13 (B+3).
+*  - Each 12AY7 has its plates (pins 1-6) and cathodes (pins 3-8) strapped; the
+*    two grids are separate, jack 1 on pin 7 (section A), jack 2 on pin 2 (B).
+*  - Nothing plugged in: jack 1's contact grounds its tip and jack 2's ties its
+*    tip to jack 1's, so all four input grids are at node 0 and the 1 MΩ leaks
+*    RG1-RG4 are shorted. The sheet draws the leaks and the contacts.
+*  - Feedback resistor RNFB (1 MΩ) runs from the OT secondary live lead (DC
+*    ground through the winding) to V4's grid (G6A). Its polarity is not printed.
+*  - Filter caps (four 16 µF/450 V cans: C10 and C11 on B+1, C12 on B+2, C13 on
+*    B+3, on both pages) are open at DC and omitted from the solver.
 *  - DC-open caps with both leads on named DC nodes are modelled (C1, C4, C9, C7, C8, C14).
-*  - No grid-current model (models/METHODOLOGY.md), so GAY1/GAY2/G3A/GPI/G6A/G6B sit at 0 V.
+*  - No grid-current model (models/METHODOLOGY.md), so G3A/GPI/G6A/G6B sit at 0 V.
 .include models/12ay7.inc
 .include models/12ax7.inc
 .include models/5881.inc
@@ -24,19 +27,15 @@ VBP1 BP1 0 DC 370
 RD1 BP1 BP2 10k
 RD2 BP2 BP3 10k
 
-* V1 12AY7 — Channel 1, BOTH halves paralleled (no grid stoppers)
+* V1 12AY7 — Channel 1, plates and cathodes tied (no grid stoppers)
 RL1 BP3 PAY1 100k
-XV1A PAY1 GAY1 KAY 12AY7
-XV1B PAY1 GAY1 KAY 12AY7
-RG1 GAY1 0 1meg
-RG2 GAY1 0 1meg
+XV1A PAY1 0 KAY 12AY7
+XV1B PAY1 0 KAY 12AY7
 
-* V2 12AY7 — Channel 2, BOTH halves paralleled (no grid stoppers)
+* V2 12AY7 — Channel 2, plates and cathodes tied (no grid stoppers)
 RL2 BP3 PAY2 100k
-XV2A PAY2 GAY2 KAY 12AY7
-XV2B PAY2 GAY2 KAY 12AY7
-RG3 GAY2 0 1meg
-RG4 GAY2 0 1meg
+XV2A PAY2 0 KAY 12AY7
+XV2B PAY2 0 KAY 12AY7
 
 * Shared cathode for all four 12AY7 triodes: 470 Ω 1 W bypassed by 25 µF 25 V
 RK1 KAY 0 470
@@ -58,7 +57,7 @@ RPA G6A GPI 220k
 RPB G6B GPI 270k
 RPT GPI 0 50k
 
-* Global NFB: 1 MΩ from OT secondary hot lead (DC ground) to V4 grid
+* Feedback: 1 MΩ from OT secondary live lead (DC ground) to V4 grid
 RNFB G6A 0 1meg
 
 * 6L6G pair — plates at B+1, screens at B+2, shared 250 Ω 10 W cathode
