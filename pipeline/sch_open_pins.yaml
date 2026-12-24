@@ -84,11 +84,8 @@ amps:
     - pin: VR1.3
       reason: "The Bass-channel Bass control is a rheostat: the B-FA layout page wires only its wiper (to the 56 k junction) and one end lug (to the 820 foot), leaving the third lug bare."
       added: 2026-12-24
-    - pin: T1.1
-      reason: "The mains side is deliberately outside this drawing (the PT primary, ground switch, fuse and standby switch are omitted per meta.yaml and the sheet's own notes), so the primary pins carry no lead."
-      added: 2026-12-24
-    - pin: T1.2
-      reason: "The mains side is deliberately outside this drawing (the PT primary, ground switch, fuse and standby switch are omitted per meta.yaml and the sheet's own notes), so the primary pins carry no lead."
+    - pin: VR4.1
+      reason: "The Normal-channel Bass control is a rheostat: the B-FA layout page wires only its wiper (to the Treble pot's 70 k tap) and one end lug (to the 6.8 k foot), leaving the third lug bare."
       added: 2026-12-24
 
   6g6a:

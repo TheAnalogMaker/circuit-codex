@@ -499,17 +499,26 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: treble bleed cap {r['trebleBleedCap']} does not run from "
                        f"{tp}'s cold end lug to ground")
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
+        # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to an
+        # end lug (6G6-B) or a two-terminal rheostat (wiper + one end lug, the
+        # third lug left bare as on the 6G6 B-FA and 6G6-A A-FB layout pages).
         bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
         bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
         if bwiper == out:
             raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output")
+        if n4 in bends:
+            n5 = next(x for x in bends if x != n4)
+            if bwiper not in (n4, n5):
+                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
+                           "sheet draws a rheostat, so the wiper ties to one end of its track")
+        elif bwiper == n4:
+            live_ends = [n for n in bends if len(nets.nets().get(n, ())) > 1]
+            if len(live_ends) != 1:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} (wiper on the bass-cap node) "
+                           "must connect exactly one end lug to the foot and leave the other bare")
+            n5 = live_ends[0]
+        else:
+            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
 
         mc = [nets.pin(r["midCap"], "1"), nets.pin(r["midCap"], "2")]
         if {n2, n5} != set(mc):
