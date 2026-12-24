@@ -1,0 +1,20 @@
+# Printed voltage chart read from the Fender "Deluxe-Amp AA763" (I-FC) schematic and layout.
+# Notice: "Voltages read to ground with electronic voltmeter. Values shown + or - 20%."
+# +88.5 V at the PI tail junction is printed on the schematic only (omitted on the layout).
+source: "Fender Deluxe-Amp AA763 (I-FC) schematic and layout: +420 (OT CT / standby), +410 (6V6 plates, node [A]), +405 (6V6 screens), +340 (PI rail), +230 (node [B] preamp rail), +170/+1.6 (V1a/V1b/V2a/V2b; box [C] printed at both ends), +180/+90 (PI plates/cathodes), +88.5 (PI tail junction, schematic only), +340/+250/+5.0/+2.2 (tremolo, excluded), -35 (6V6 fixed bias), -55 (raw bias)"
+nodes:
+  S51:  { chart: 405,  tol_pct: 8,  note: "6V6 (V5) screen after its 470 Ohm-1W stopper, off +410 V rail [A]" }
+  G51:  { chart: -35,  tol_pct: 8,  note: "6V6 (V5) grid, fixed bias via 220k from -35 V wiper" }
+  BC:   { chart: 340,  tol_pct: 10, note: "phase-inverter rail after 10k dropper RD1 from +410 V node [A]" }
+  BB:   { chart: 230,  tol_pct: 10, note: "preamp rail [B] after 27k dropper RD2 from +340 V PI rail" }
+  PN1:  { chart: 170,  tol_pct: 20, note: "Normal-channel input plate, 100k from [B]" }
+  KN1:  { chart: 1.6,  tol_pct: 20, note: "Normal-channel input cathode over 1.5k" }
+  PN2:  { chart: 170,  tol_pct: 20, note: "Normal-channel 2nd-stage plate, 100k from [B]" }
+  PV1:  { chart: 170,  tol_pct: 20, note: "Vibrato-channel input plate, 100k from [B]" }
+  KV1:  { chart: 1.6,  tol_pct: 20, note: "Vibrato-channel input cathode over 1.5k" }
+  PV2:  { chart: 170,  tol_pct: 20, note: "Vibrato-channel 2nd-stage plate, 100k from [B]" }
+  KC:   { chart: 1.6,  tol_pct: 20, note: "boxed [C] — shared 820 Ohm cathode carrying Normal V1b and Vibrato V2b" }
+  PPIA: { chart: 180,  tol_pct: 20, note: "PI plate (hot side), 100k 5%" }
+  PPIB: { chart: 180,  tol_pct: 20, note: "PI plate (cold side), 100k 5%" }
+  KPI:  { chart: 90,   tol_pct: 20, note: "PI joined cathodes above 470 Ohm" }
+  JPI:  { chart: 88.5, tol_pct: 20, note: "PI tail junction (470 Ohm / 27k), printed on schematic only" }

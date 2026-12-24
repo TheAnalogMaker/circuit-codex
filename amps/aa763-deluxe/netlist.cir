@@ -1,0 +1,85 @@
+* AA763-Deluxe (Blackface non-reverb Deluxe-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the Fender
+* "Deluxe-Amp AA763" (I-FC) schematic and layout values (see meta.yaml); no
+* drawing reproduced. Preamp tubes V1 and V2 are lettered 7025 on the drawing
+* (low-noise 12AX7 equivalent); V4 is a 12AT7 phase inverter.
+*
+* SHARED CATHODE NETWORK. Boxed [C] ties the Normal channel 2nd stage (V1b)
+* and the Vibrato channel 2nd stage (V2b) to ONE 820 Ohm / 25 uF network (KC).
+* The schematic draws that network beneath V1b; the layout places it beside
+* V2b's pin 8 with a jumper from V1b's pin 8. Both ends print +1.6 V.
+*
+* DC conventions. BP1 (+410 V) represents both the 6V6GT plate node (OT
+* primary DCR omitted; CT feed prints +420 V) and post-choke screen rail [A]
+* (+410 V). The phase-inverter rail BC (+340 V) and preamp rail BB (+230 V,
+* drawing node [B]) are derived through the factory 10 kOhm and 27 kOhm
+* droppers (RD1, RD2), so both rail voltages are checks on the printed chart
+* rather than inputs to it. Fixed-bias supply (-35 V) is driven at its
+* charted wiper setting.
+*
+* EXCLUDED — tremolo bottle V3 (12AX7): running phase-shift oscillator and
+* optocoupler lamp driver; no static operating point. Its plate loads return
+* to node [A] (driven BP1), so excluding it moves no gated node.
+.include models/12ax7.inc
+.include models/12at7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 410
+VBIAS NBIAS 0 DC -35
+
+* Rail droppers: [A] (+410 V) -> 10k -> BC (+340 V) -> 27k -> BB ([B], +230 V)
+RD1 BP1 BC 10k
+RD2 BC BB 27k
+
+* --- Normal channel input V1a (12AX7)
+RLN1 BB PN1 100k
+XV1A PN1 GN1 KN1 12AX7
+RGN1 GN1 0 1meg
+RKN1 KN1 0 1500
+CKN1 KN1 0 25u
+
+* --- Normal channel 2nd stage V1b (12AX7); cathode on shared node KC ([C])
+RLN2 BB PN2 100k
+XV1B PN2 GN2 KC 12AX7
+RGN2 GN2 0 1meg
+
+* --- Vibrato channel input V2a (12AX7)
+RLV1 BB PV1 100k
+XV2A PV1 GV1 KV1 12AX7
+RGV1 GV1 0 1meg
+RKV1 KV1 0 1500
+CKV1 KV1 0 25u
+
+* --- Vibrato channel 2nd stage V2b (12AX7); cathode on shared node KC ([C])
+RLV2 BB PV2 100k
+XV2B PV2 GV2 KC 12AX7
+RGV2 GV2 0 1meg
+
+* --- Shared cathode network [C]: one 820 Ohm / 25 uF for V1b and V2b
+RKV2 KC 0 820
+CKV2 KC 0 25u
+
+* --- Phase inverter V4 (12AT7 LTP): matched 100k 5% plate loads from BC,
+*     470 Ohm cathode resistor, 27k tail to 820/47 feedback node.
+RLPA BC PPIA 100k
+XV4A PPIA GPIA KPI 12AT7
+RGPA GPIA JPI 1meg
+RLPB BC PPIB 100k
+XV4B PPIB GPIB KPI 12AT7
+RGPB GPIB JPI 1meg
+RTAIL KPI JPI 470
+RT2 JPI NFB 27k
+RNF2 NFB 0 47
+RNFB NFB 0 820
+
+* --- Output pair 6V6GT (fixed bias, no socket grid stoppers)
+RGL1 NBIAS G51 220k
+XV5 BP1 S51 G51 0 6V6GT
+RS1 BP1 S51 470
+RGL2 NBIAS G52 220k
+XV6 BP1 S52 G52 0 6V6GT
+RS2 BP1 S52 470
+
+* PI -> 6V6 coupling caps (DC-open)
+C1 PPIA G51 0.1u
+C2 PPIB G52 0.1u

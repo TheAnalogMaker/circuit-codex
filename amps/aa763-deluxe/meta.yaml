@@ -1,0 +1,33 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "aa763-deluxe"
+name_style: "Blackface Deluxe-style"
+family: blackface
+era:
+  start: 1963
+  end: 1964
+wattage: 22
+tubes: [12AX7, 12AX7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: tb
+lineage:
+  derived_from: ["6g3"]
+  influenced: []
+conventions:
+  designators: functional
+  notation: us
+sources:
+  - desc: "Fender, \"Deluxe-Amp AA763\" schematic and layout (drawing code I-FC). Supplies every component value, the printed voltage chart, the board wiring, and the transformer and choke part numbers (power transformer 125P23B, export 125P33A; choke 125C3A; output transformer 125A1A). The sheet's notice reads: voltages read to ground with an electronic voltmeter, values shown ±20%; all resistors ½ W 10% and all capacitors at least 400 V unless specified. The two channel preamp tubes are labelled 7025 (a low-noise equivalent of the 12AX7). Boxed node [C] joins the Normal and Vibrato second-stage cathodes onto one 820 Ω resistor and 25 µF capacitor. The schematic prints +88.5 V at the phase-inverter tail junction; the layout omits that figure. The layout prints 2-35 beneath the 50 kΩ Intensity pot; the schematic omits it. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_aa763.pdf"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Blackface Deluxe\" (non-reverb). Supplies the 1963–1966 blackface non-reverb Deluxe era context and the 22 W nominal rating."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-blackface-deluxe"
+  - desc: "RCA, 12AT7 data sheet (March 1, 1954). Supplies the tabulated Class A1 characteristics for the site's open (CC0) 12AT7 tube model used for the phase inverter."
+    url: "https://frank.pocnet.net/sheets/049/1/12AT7.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+sections:
+  V3: "excluded — the tremolo bottle: a running phase-shift oscillator and its lamp driver; neither has a static operating point, and their plate loads return to box [A], the driven screen node BP1, so no gated node moves"
+contributors: [TheAnalogMaker]
