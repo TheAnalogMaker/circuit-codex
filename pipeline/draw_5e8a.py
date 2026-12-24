@@ -2,14 +2,15 @@
 """Generate amps/5e8a/schematic.kicad_sch from the stage-template library.
 
 Values and topology per both pages of the published Fender "Twin-Amp" Model
-5E8-A (drawing code A-EE) — see amps/5e8a/meta.yaml. Redrawn from the facts
+5E8-A — see amps/5e8a/meta.yaml. Redrawn from the facts
 read there, never traced.
 
-The drawing has nine audio stages on six bottles plus two parallel 5U4GA
+The drawing has ten triode and pentode sections on six bottles plus two parallel 5U4GA
 rectifiers:
 
-  - Bright channel (V1, 12AY7): two input jacks (no grid stoppers, 1 M leaks
-    to ground), each feeding one triode half. Each half has its own 100 k plate
+  - Bright channel (V1, 12AY7): two input jacks with switch contacts (no grid
+    stoppers, 1 M leaks to ground), each feeding one triode half: jack 1 the
+    pin 6/7/8 half, jack 2 the pin 1/2/3 half, per the layout page. Each half has its own 100 k plate
     load from B+4 and its own 100 k summing resistor into CC1 (.02 uF 600 V) —
     no direct plate-to-plate tie.
   - Normal channel (V2, 12AY7): the same 100 k load / 100 k summing bridge into
@@ -54,24 +55,39 @@ def series_hl(lib, ref, val, x, y, lx, ly):
 # summing resistors meeting at the coupler node. Short wire leads ahead of
 # every grid leave room for voltage labels. All four cathodes share RK1/C1.
 CH_SPECS = [
-    # (y_a, y_b, lbl_a, lbl_b, rg_a, rg_b, p_a, p_b, rl_a, rl_b, rs_a, rs_b, cc, vr, rm, bright)
-    (40, 84, "BRT-2", "BRT-1", "RG1A", "RG1B", "V1A", "V1B",
+    # (y_a, y_b, jack_a, jack_b, rg_a, rg_b, p_a, p_b, rl_a, rl_b, rs_a, rs_b, cc, vr, rm, bright)
+    (40, 84, "JB2", "JB1", "RG1A", "RG1B", "V1A", "V1B",
      "RL1A", "RL1B", "RSUM1A", "RSUM1B", "CC1", "VR1", "RM1", True),
-    (128, 172, "NRM-2", "NRM-1", "RG2A", "RG2B", "V2A", "V2B",
+    (128, 172, "JN2", "JN1", "RG2A", "RG2B", "V2A", "V2B",
      "RL2A", "RL2B", "RSUM2A", "RSUM2B", "CC2", "VR2", "RM2", False),
 ]
 
+JX = 12.0            # input-jack centres (mirrored: contacts face right)
 cathode_x = 63.0
 cathode_ys = []
 
 for (ya, yb, la, lb, rga, rgb, pa, pb, rla, rlb, rsa, rsb, cc, vr, rm, bright) in CH_SPECS:
-    ta = s.triode(pa, "12AY7", 52, ya, lx=-11.5, ly=3.4, unit=1)
-    tb = s.triode(pb, "12AY7", 52, yb, lx=-11.5, ly=3.4, unit=2)
+    ta = s.triode(pa, "12AY7", 52, ya, lx=-11.5, ly=3.4, unit=2)
+    tb = s.triode(pb, "12AY7", 52, yb, lx=-11.5, ly=3.4, unit=1)
 
-    # Inputs: jack label -> 1 M leak -> short lead to grid
-    for y, lbl, rg, t in [(ya, la, rga, ta), (yb, lb, rgb, tb)]:
-        s.glabel(lbl, 24, y, 180)
-        s.wire(24, y, t["g"][0], y)
+    # Inputs: jack -> 1 M leak -> short lead to grid. Both pages draw both
+    # switch contacts: jack 1's to ground, jack 2's to jack 1's tip.
+    ja = s.jack_sw(la, "input 2", JX, ya + 2.54, mirror=True, lx=-8.5)
+    jb = s.jack_sw(lb, "input 1", JX, yb + 2.54, mirror=True, lx=-8.5)
+    for j in (ja, jb):
+        sx, sy = j["sleeve"]
+        s.wire(sx, sy, sx + 2.5, sy)
+        s.gnd(sx + 2.5, sy)
+    nx, ny = jb["norm"]
+    s.wire(nx, ny, nx + 2.5, ny)
+    s.wire(nx + 2.5, ny, nx + 2.5, jb["sleeve"][1])
+    s.junction(nx + 2.5, jb["sleeve"][1])
+    nx, ny = ja["norm"]
+    s.wire(nx, ny, 23.0, ny)
+    s.wire(23.0, ny, 23.0, yb)
+    s.junction(23.0, yb)
+    for y, j, rg, t in [(ya, ja, rga, ta), (yb, jb, rgb, tb)]:
+        s.wire(j["tip"][0], y, t["g"][0], y)
         s.junction(34, y)
         s.sym("R", rg, "1M", 34, y + 3.81, lx=-9.8, ly=0.0)
         s.gnd(34, y + 7.62)
@@ -142,6 +158,7 @@ s.plate_load("RL3", "100k", t3a["p"], "B+4")
 
 # RFB 10 M back to V3A grid from tone network's first node (N1)
 s.wire(120.0, 95.0, 120.0, 68.0)
+s.junction(120.0, 68.0)
 fl, fr = s.series_h("R", "RFB", "10M", 154.0, 68.0)
 s.wire(120.0, 68.0, fl, 68.0)
 s.wire(fr, 68.0, 174.0, 68.0)
@@ -227,8 +244,10 @@ tee4a = 118.0 - 7.62 - 3.48  # 106.9
 s.junction(230.0, tee4a)
 c3cl, c3cr = s.series_h("C", "CC3", ".02u 600V", 221.0, tee4a)
 s.wire(c3cr, tee4a, 230.0, tee4a)
-s.wire(c3cl, tee4a, 206.0, tee4a)
-s.wire(206.0, tee4a, 206.0, 74.0)
+s.wire(c3cl, tee4a, 215.0, tee4a)
+s.wire(215.0, tee4a, 215.0, 100.0)  # up, clear of RTO's lead to the driver grid
+s.wire(215.0, 100.0, 206.0, 100.0)
+s.wire(206.0, 100.0, 206.0, 74.0)
 s.wire(206.0, 74.0, tp["g"][0], 74.0)  # generous lead for GPI voltage label
 
 # Cathodyne cathode chain: 1.5 k -> JPI -> 56 k -> ground
@@ -263,7 +282,7 @@ s.gnd(224.0, 158.43)
 
 # ---- 6L6G pair (V5, V6), fixed bias -------------------------------------
 # Leave a generous wire lead between the 1.5 k stopper and the 6L6G grid pin
-# so the simulated/chart -42 V label sits plainly on the pin lead.
+# so the grid reads plainly.
 tee4b = 74.0 - 7.62 - 3.48  # 62.9
 for gy, pref, cref, cval, glref, gstop in [
     (66.0, "V5", "C5", ".1u 400V", "RGL1", "R5S"),
@@ -285,7 +304,7 @@ for gy, pref, cref, cval, glref, gstop in [
     p = s.pentode(pref, "6L6G", 288.0, gy, lx=-14.0, ly=-12.0)
     gl, gr = s.series_h("R", gstop, "1.5k", 268.0, gy)
     s.wire(260.0, gy, gl, gy)
-    s.wire(gr, gy, p["g1"][0], gy)  # ~8.5 mm lead for -42 V grid label
+    s.wire(gr, gy, p["g1"][0], gy)
     s.junction(260.0, gy)
     s.sym("R", glref, "220k", 260.0, gy + 3.81, lx=-10.2, ly=0.0)
     s.wire(260.0, gy + 7.62, 260.0, gy + 11.0)
@@ -391,8 +410,9 @@ s.glabel("HT_B", pt["ht_b"][0] + 4, pt["ht_b"][1], 0)
 
 s.note(
     "No grid stoppers on the input jacks; each jack tip feeds its own triode "
-    "grid with a 1 MΩ leak to ground. Jack 2's normalled switch ties both "
-    "grids together when only jack 1 is plugged in."
+    "grid with a 1 MΩ leak to ground. Jack 2's switch contact ties both grids "
+    "together when only jack 1 is plugged in; jack 1's grounds its tip when "
+    "empty. JB = bright, JN = normal: our names, not the drawing's."
 )
 s.note(
     "C8 (47 pF) is lettered on the layout page across the Treble control; the "
@@ -401,6 +421,6 @@ s.note(
     "both 6L6G pin-6 lugs (see notes)."
 )
 s.write(OUT, [
-    "Heaters, mains switch, fuse, ground and standby switches, pilot lamp, speakers and the two 0.05 µF bypass caps omitted — see the sources list",
+    "Heaters, mains switch, fuse, ground and standby switches, pilot lamp, the 5 V and 6.3 V windings, speaker jack, speakers and the two 0.05 µF bypass caps omitted — see the sources list",
 ])
 print(f"wrote {OUT}")

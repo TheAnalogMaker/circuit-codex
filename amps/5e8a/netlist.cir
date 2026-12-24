@@ -1,8 +1,12 @@
 * 5E8-A (Low-Power Tweed Twin-style) — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5E8-A
-* (A-EE) drawing's component values (see meta.yaml); no drawing reproduced.
+* drawing's component values (see meta.yaml); no drawing reproduced.
 *
-* The schematic page draws nine triode/pentode sections on six audio bottles
+* The two channels are unlabelled on the drawing. "Bright" (the volume control
+* with the 100 pF capacitor) and "Normal" are this page's names. V1A and V2A are
+* the jack 2 halves (pins 1/2/3), V1B and V2B the jack 1 halves (pins 6/7/8).
+*
+* The schematic page draws ten triode/pentode sections on six audio bottles
 * (plus two parallel 5U4GA rectifiers): two 12AY7 input bottles (V1A/V1B for
 * the Bright channel, V2A/V2B for the Normal channel), each using a pair of
 * 100 k plate loads and a pair of 100 k summing resistors into its 0.02 uF
@@ -17,9 +21,11 @@
 * +415 -> +405 V across it. The drawing prints no winding resistance, so
 * RCHOKE is an ESTIMATE (115 R) sized to that printed 10 V drop at the
 * modelled current: B+2 agrees with the chart by construction and is not an
-* independent check. The OT centre tap and both screens land on B+2. OT
-* primary DCR is omitted, so both plates sit on B+2 (the drawing prints +400 V
-* at each plate, 5 V under the tap). Two 10 k droppers derive B+3 (+300 V:
+* independent check. The OT centre tap and both screens land on B+2. Both pages
+* print +400 V at each 6L6G plate, 5 V under the tap, and no winding
+* resistance. ROT is an ESTIMATE too (65 R), sized to that 5 V drop: the two
+* half-primaries are lumped into one resistor carrying both plate currents, so
+* the plates share node PL and agree by construction. Two 10 k droppers derive B+3 (+300 V:
 * driver and cathodyne) and B+4 (+235 V: V1, V2, V3A plate load, V3B plate).
 *
 * Bias supply replaced by an ideal -42 V source. Its 3300 R -> selenium ->
@@ -28,6 +34,11 @@
 * The two 5U4GA rectifiers are not instantiated: DC models treat the rectifier
 * and power transformer as an ideal B+ source. Output tubes are drawn "6L6G";
 * the 6L6-family 5881 model stands in for them (reference/tubes/6l6g.yaml).
+*
+* Input grids: with nothing plugged in, jack 1's switch contact grounds its tip
+* and jack 2's contact ties its tip to jack 1's. So all four input grids sit at
+* ground, and the 1 M leaks are shorted and carry no current. The schematic
+* draws the leaks and the contacts; the model uses node 0.
 *
 * Volume pots, 270 k mixers, tone-network pots and capacitors in that network
 * are DC-open or pot-dependent. Each grid they feed gets one stand-in return
@@ -51,20 +62,16 @@ RL1A BP4 P1A 100k
 RL1B BP4 P1B 100k
 RSUM1A P1A P1S 100k
 RSUM1B P1B P1S 100k
-XV1A P1A G1A K12 12AY7
-XV1B P1B G1B K12 12AY7
-RG1A G1A 0 1meg
-RG1B G1B 0 1meg
+XV1A P1A 0 K12 12AY7
+XV1B P1B 0 K12 12AY7
 
 * V2 12AY7 — Normal channel: the same 100 k load / 100 k summing bridge.
 RL2A BP4 P2A 100k
 RL2B BP4 P2B 100k
 RSUM2A P2A P2S 100k
 RSUM2B P2B P2S 100k
-XV2A P2A G2A K12 12AY7
-XV2B P2B G2B K12 12AY7
-RG2A G2A 0 1meg
-RG2B G2B 0 1meg
+XV2A P2A 0 K12 12AY7
+XV2B P2B 0 K12 12AY7
 
 * Shared cathode for all four input triodes (470 R / 250 uF 6 V).
 RK1 K12 0 470
@@ -112,6 +119,7 @@ RGL2 NBIAS NG52 220k
 R6S NG52 G52 1.5k
 
 * 6L6G pair (simulated as 5881 — see header). No screen resistors: screens
-* and the OT centre tap share B+2.
-XV5 BP2 BP2 G51 0 5881
-XV6 BP2 BP2 G52 0 5881
+* and the OT centre tap share B+2; both plates sit below it across ROT.
+ROT BP2 PL 65
+XV5 PL BP2 G51 0 5881
+XV6 PL BP2 G52 0 5881

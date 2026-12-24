@@ -230,10 +230,10 @@ stages:
   output_tubes: 2
   config: push-pull
   bias: fixed
-  plate_node: BP2
-  plate_v: 404.88
+  plate_node: PL
+  plate_v: 399.987
   screen_node: BP2
-  screen_v: 404.88
+  screen_v: 404.885
   cathode_node: '0'
   cathode_v: 0.0
   rk_total: null
@@ -247,8 +247,8 @@ stages:
   ot_primary_z: null
   ot_primary_approx: false
   ot_primary_note: no number printed — Push-pull output into two 12-inch speakers
-  sim_ip_ma: 37.6965
-  sim_ig2_ma: 1.7632
+  sim_ip_ma: 37.6763
+  sim_ig2_ma: 1.7633
 - amp: '5e9a'
   name_style: Tweed Tremolux-style
   tube: '6V6GT'
