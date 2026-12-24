@@ -864,6 +864,32 @@ stages:
     on this sheet'
   sim_ip_ma: 21.6637
   sim_ig2_ma: 0.2334
+- amp: '6g6'
+  name_style: Blonde Bassman-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP450
+  plate_v: 450.0
+  screen_node: S5
+  screen_v: 449.996
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -56.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -56.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A5A (TR3) — Push-pull output transformer
+  sim_ip_ma: 16.8587
+  sim_ig2_ma: 0.0087
 - amp: '6g6a'
   name_style: Blonde Bassman-style
   tube: '5881'

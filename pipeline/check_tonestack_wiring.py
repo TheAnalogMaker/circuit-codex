@@ -247,6 +247,10 @@ UNCHECKED_NETWORKS = {
              "No lab model.",
 
     # --- networks the lab has no `kind` for at all.
+    "6g6:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
+                "0.25 uF capacitors and a 56 kOhm resistor feeding a 25 kOhm-L Bass "
+                "rheostat ahead of a 250 kOhm-A Volume pot, plus a post-V2B 100 kOhm-L "
+                "Treble control. No lab model.",
     "6g6a:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
                  "0.25 uF capacitors, a 100 pF + 27 kOhm treble branch and a 27 kOhm "
                  "series resistor into a 25 kOhm-L Bass rheostat, plus a 100 kOhm-L "
@@ -576,6 +580,11 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: treble bleed cap {r['trebleBleedCap']} does not run from "
                        f"{tp}'s cold end lug to ground")
 
+        # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to an
+        # end lug (6G6-B) or a two-terminal rheostat (wiper + one end lug, the
+        # third lug left bare as on the 6G6 B-FA and 6G6-A A-FB layout pages).
+        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
+        bwiper = nets.pin(r["bassPot"], POT_WIPER)
         # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to one
         # end lug (6G6-B) or wiper + one end lug with the third lug left bare
         # (6G9-B / 6G6-A / 6G16 layout idiom, waived in sch_open_pins.yaml).
@@ -592,6 +601,8 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
         elif bwiper == n4:
             live_ends = [n for n in bends if len(nets.nets().get(n, ())) > 1]
             if len(live_ends) != 1:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} (wiper on the bass-cap node) "
+                           "must connect exactly one end lug to the foot and leave the other bare")
                 raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is on the bass-cap node "
                            "but does not have exactly one live end lug and one free lug")
             n5 = live_ends[0]

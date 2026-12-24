@@ -328,3 +328,14 @@ Every part value, connection and tube pin matched. Fixed:
 Open: the feedback resistor is 100K on the schematic and 56K on the layout. We use 100K and
 state both. The printed 19 V and 17.3 V in the phase inverter do not fit Fender's own plate
 voltages.
+
+### 6G6 (Fender drawing B-FA, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The notes said Fender draws the bias diode backwards. Fender's two pages match our sheet.
+- The notes placed the filter capacitors where the layout does not show them.
+
+Open: both pages feed the Bass channel's second tube from the 375 V point. Fender's printed
+voltages fit only if it runs from the 250 V point, as on the 6G6-A and 6G6-B. We draw it as
+printed and say so on the sheet.
