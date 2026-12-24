@@ -3,8 +3,10 @@
 # following the schematic left to right. J-ED prints no resistor wattages, no
 # potentiometer tapers, no power or output transformer part numbers, no HT
 # winding voltage and no output-transformer impedance, so none are invented.
-notes: "The 5D2 has one channel across two input jacks, each with its own 68 kΩ series resistor summing into a 0.02 µF · 600 V input coupling capacitor and 10 MΩ grid leak on V1A's grounded-cathode grid. The tone/volume network is a passive dual-wiper blend feeding V1B's grid. V1B's cathode is unbypassed with no negative feedback. B+2 feeds the output transformer primary and B+3 feeds both the 6V6GT screen and the 12AX7 plates. Resistor wattages, pot tapers, and transformer part numbers and impedances are not printed on the drawing."
+notes: "The 5D2 has one channel across two input jacks, each with its own 68 kΩ series resistor summing into a 0.02 µF · 600 V input coupling capacitor and 10 MΩ grid leak on V1A's grounded-cathode grid. The tone/volume network is a passive dual-wiper blend feeding V1B's grid. V1B's cathode is unbypassed with no negative feedback. B+2 feeds the output transformer primary and B+3 feeds both the 6V6GT screen and the 12AX7 plates. Resistor wattages, pot tapers, and transformer part numbers and impedances are not printed on the drawing. Part types (carbon comp, film, electrolytic) and the jack size are this page's choice; the drawing does not print them, and it does not number the input jacks."
 items:
+  - { ref: J1,  part: "Jack socket, switched", value: "1/4 in",         role: "Input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: J2,  part: "Jack socket, switched", value: "1/4 in",         role: "Input 2; its contact grounds the tip with nothing plugged in" }
   - { ref: R1,  part: "Carbon comp resistor", value: "68 kΩ",           role: "Input grid stopper, jack 1 (wattage not printed)" }
   - { ref: R2,  part: "Carbon comp resistor", value: "68 kΩ",           role: "Input grid stopper, jack 2 (wattage not printed)" }
   - { ref: R3,  part: "Carbon comp resistor", value: "10 MΩ",           role: "V1A grid-leak bias resistor, grid to ground (wattage not printed)" }
@@ -27,11 +29,13 @@ items:
   - { ref: C7,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, B+1 (reservoir)" }
   - { ref: C8,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, B+2 (output transformer primary)" }
   - { ref: C9,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, B+3 (6V6GT screen and preamp)" }
-  - { ref: C10, part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Mains line capacitor, fuse side of power transformer primary to chassis" }
+  - { ref: C10, part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Mains line capacitor, from the joint of fuse and power transformer primary (the transformer side of the fuse) to chassis" }
   - { ref: V1,  part: "Preamp tube",          value: "12AX7",           role: "Dual triode: V1A input stage (pins 1-2-3), V1B driver stage (pins 6-7-8)" }
   - { ref: V2,  part: "Power tube",           value: "6V6GT",           role: "Single-ended output" }
   - { ref: V3,  part: "Rectifier tube",       value: "5Y3GT",           role: "Full-wave rectifier (V3A/V3B)" }
   - { ref: T2,  part: "Output transformer",   value: "OT",              role: "Single-ended output (part number and impedances not printed; layout shows blue plate lead and red B+2 lead)" }
-  - { ref: "—", part: "Power transformer",    value: "HT c.t. · 6.3 V · 5 V", role: "Part number and HT winding voltage not printed; layout shows black primary, red/red-yellow HT, yellow 5 V and green 6.3 V leads" }
-  - { ref: "—", part: "Fuse",                 value: "2 A",             role: "Mains fuse, in series with one side of the power transformer primary" }
-  - { ref: "—", part: "Switch",               value: "SPST",            role: "Mains power switch, mounted on the back of Tone pot VR2" }
+  - { ref: T1,  part: "Power transformer",    value: "HT c.t. · 6.3 V · 5 V", role: "Part number and HT winding voltage not printed; layout shows black primary, red/red-yellow HT, yellow 5 V and green 6.3 V leads" }
+  - { ref: F1,  part: "Fuse",                 value: "2 A",             role: "Mains fuse, in series with one side of the power transformer primary" }
+  - { ref: SW1, part: "Switch",               value: "SPST",            role: "Mains power switch, mounted on the back of Tone pot VR2" }
+  - { ref: J3,  part: "Jack socket, switched", value: "1/4 in",         role: "Speaker; its contact shorts the output transformer secondary with nothing plugged in" }
+  - { ref: "—", part: "Pilot lamp",           value: "not printed",     role: "Across the 6.3 V heater supply; shown on the layout page only" }

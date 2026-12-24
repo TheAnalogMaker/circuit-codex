@@ -10,5 +10,8 @@ element_pins:
   RVOL: [VR1.2, VR1.3]     # V1B's grid returns to ground through the volume
                            # control: wiper (2) -> track -> grounded lug (3)
 
-# Draft landing: leave unclaimed until the sheet is reviewed against netlist.cir.
+# Leave unclaimed until the sheet is reviewed against netlist.cir.
 # schematic_claim: verified
+
+# J1 and J2 draw their shunt contacts, closed with nothing plugged in, so R1 and
+# R2 return C1's input side (MIX) to ground, as netlist.cir has them.

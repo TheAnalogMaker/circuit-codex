@@ -11,23 +11,21 @@ from schematic_lib import Sch
 OUT = Path(__file__).resolve().parent.parent / "amps" / "5d2" / "schematic.kicad_sch"
 s = Sch()
 
-# ---- input: two shorting jacks, 68k stoppers, C1 (.02u) + 10M grid leak -
-s.glabel("INPUT-1", 22, 94, 180)
-s.wire(22, 94, 26.48, 94)
-la, ra = s.series_h("R", "R1", "68k", 30.29, 94)
-s.wire(26.48, 94, la, 94)
-s.wire(ra, 94, 40, 94)
-
-s.glabel("INPUT-2", 22, 106, 180)
-s.wire(22, 106, 26.48, 106)
-lb, rb = s.series_h("R", "R2", "68k", 30.29, 106)
-s.wire(26.48, 106, lb, 106)
-s.wire(rb, 106, 40, 106)
+# ---- input: two switched jacks, 68k stoppers, C1 (.02u) + 10M grid leak -
+# Both J-ED pages rest each jack's own contact on its tip and ground it.
+for ref, name, rr, y in (("J1", "input 1", "R1", 94), ("J2", "input 2", "R2", 106)):
+    j = s.jack_sw(ref, name, 8, y + 2.54, mirror=True, lx=-17.0, ly=-0.8)
+    cx, sy = j["sleeve"]
+    s.wire(cx, j["norm"][1], cx + 2.5, j["norm"][1])
+    s.wire(cx + 2.5, j["norm"][1], cx + 2.5, sy)
+    s.wire(cx, sy, cx + 2.5, sy)
+    s.gnd(cx + 2.5, sy, 0)
+    left, right = s.series_h("R", rr, "68k", 30.29, y)
+    s.wire(cx, y, left, y)
+    s.wire(right, y, 40, y)
 
 # Vertical bus collects both jacks; tap center at y=100 into C1
 s.wire(40, 94, 40, 106)
-s.junction(40, 94)
-s.junction(40, 106)
 s.junction(40, 100)
 
 c1l, c1r = s.series_h("C", "C1", ".02u", 46.81, 100)
@@ -119,56 +117,75 @@ s.wire(189.11, 86, 189.11, 87.46)        # 6V6GT plate -> PRI_P
 s.wire(189.11, 92.54, 186, 92.54)        # PRI_B -> B+2
 s.wire(186, 92.54, 186, 96)
 s.glabel("B+2", 186, 96, 270)
-s.wire(206.89, 87.46, 211, 87.46)        # SEC_H -> speaker jack
-s.glabel("SPKR", 211, 87.46, 0)
-s.wire(206.89, 92.54, 211, 92.54)        # SEC_C -> gnd
-s.glabel("GND", 211, 92.54, 0)
+# speaker jack: its contact shorts the secondary with nothing plugged in
+j3 = s.jack_sw("J3", "speaker", 226, 90, lx=6.6, ly=-1.0)
+s.wire(206.89, 87.46, *j3["tip"])
+s.wire(206.89, 92.54, *j3["sleeve"])
+s.wire(*j3["norm"], 217, 90)
+s.wire(217, 90, 217, 92.54)
+s.junction(217, 92.54)
+s.gnd(217, 92.54)
 
 # ---- power supply (5Y3GT full-wave, 3x 8u, 470 + 20k droppers) ----------
-s.note("Power supply — 5Y3GT full-wave, three 8 µF · 450 V filters, 470 Ω and 20 kΩ droppers. B+2 feeds the OT primary; B+3 feeds the 6V6GT screen and both 12AX7 plates. PT part number, HT voltage, OT impedance, resistor wattages and pot tapers are not printed on J-ED. Heaters, PT primary, 2 A fuse and switch on VR2 omitted — see the parts list.")
+s.note("Power supply — 5Y3GT full-wave, three 8 µF · 450 V filters, 470 Ω and 20 kΩ droppers. B+2 feeds the OT primary; B+3 feeds the 6V6GT screen and both 12AX7 plates. PT part number, HT voltage, OT impedance, resistor wattages and pot tapers are not printed on J-ED. Not drawn: 5 V and 6.3 V windings, heaters, pilot lamp.")
+s.note("V1A plate: the layout page prints 100 V. The blue figure is our simulation, which reads low because the tube model has no grid current. V2 cathode: the layout appears to print 1.5 V, probably an error for 15 V.")
 
-# 0.05 uF line cap (C10) to chassis on fuse side of PT primary
-s.glabel("AC", 32, 156, 90)
-s.wire(32, 156, 32, 159)
-s.sym("C", "C10", ".05u", 32, 162.81)
-s.gnd(32, 166.62)
+# Mains side: switch in one lead, fuse in the other; C10 on the transformer side
+# of the fuse (both J-ED pages)
+pt = s.pt("T1", "PT", 54, 164)
+s.glabel("MAINS A", 12, 158.92, 180)
+sl, sr = s.switch("SW1", "AC switch", 26, 158.92, lx=-5.2, ly=-5.5)
+s.wire(12, 158.92, sl, 158.92)
+s.wire(sr, 158.92, *pt["pri1"])
+s.glabel("MAINS B", 12, 169.08, 180)
+fl, fr = s.fuse("F1", "2 A", 26, 169.08, lx=-2.8, ly=-5.5)
+s.wire(12, 169.08, fl, 169.08)
+s.wire(fr, 169.08, *pt["pri2"])
+s.junction(38, 169.08)
+s.sym("C", "C10", ".05u", 38, 172.89)
+s.gnd(38, 176.7)
+for k, name in (("ht_a", "HT_A"), ("ht_b", "HT_B")):
+    s.wire(*pt[k], pt[k][0] + 3, pt[k][1])
+    s.glabel(name, pt[k][0] + 3, pt[k][1], 0)
+s.wire(*pt["ht_ct"], pt["ht_ct"][0] + 3, pt["ht_ct"][1])
+s.gnd(pt["ht_ct"][0] + 3, pt["ht_ct"][1], 0)
 
-for x, ref, ht in [(52, "V3A", "HT_A"), (64.7, "V3B", "HT_B")]:
+for x, ref, ht in [(96, "V3A", "HT_A"), (108.7, "V3B", "HT_B")]:
     s.glabel(ht, x, 153, 90)
     s.wire(x, 153, x, 156.38)
     s.diode_tube(ref, "5Y3GT", x, 164, lx=(-11.4 if ref == "V3A" else 6.0))
     s.wire(x, 171.62, x, 174)
-s.wire(52, 174, 88, 174)
-s.junction(64.7, 174)
+s.wire(96, 174, 132, 174)
+s.junction(108.7, 174)
 
 # B+1 (340 V): first 8u filter cap
-s.junction(78, 174)
-s.sym("C", "C7", "8u", 78, 177.81)
-s.gnd(78, 181.62)
-s.glabel("B+1", 88, 168, 90)
-s.wire(88, 168, 88, 174)
-s.junction(88, 174)
+s.junction(122, 174)
+s.sym("C", "C7", "8u", 122, 177.81)
+s.gnd(122, 181.62)
+s.glabel("B+1", 132, 168, 90)
+s.wire(132, 168, 132, 174)
+s.junction(132, 174)
 
 # 470 ohm dropper -> B+2 (325 V): second 8u filter cap
-l1, r1 = s.series_h("R", "R10", "470", 102, 174)
-s.wire(88, 174, l1, 174)
-s.wire(r1, 174, 126, 174)
-s.junction(116, 174)
-s.sym("C", "C8", "8u", 116, 177.81)
-s.gnd(116, 181.62)
-s.glabel("B+2", 126, 168, 90)
-s.wire(126, 168, 126, 174)
-s.junction(126, 174)
+l1, r1 = s.series_h("R", "R10", "470", 146, 174)
+s.wire(132, 174, l1, 174)
+s.wire(r1, 174, 170, 174)
+s.junction(160, 174)
+s.sym("C", "C8", "8u", 160, 177.81)
+s.gnd(160, 181.62)
+s.glabel("B+2", 170, 168, 90)
+s.wire(170, 168, 170, 174)
+s.junction(170, 174)
 
 # 20k dropper -> B+3 (250 V): third 8u filter cap
-l2, r2 = s.series_h("R", "R11", "20k", 142, 174)
-s.wire(126, 174, l2, 174)
-s.wire(r2, 174, 168, 174)
-s.junction(158, 174)
-s.sym("C", "C9", "8u", 158, 177.81)
-s.gnd(158, 181.62)
-s.glabel("B+3", 168, 168, 90)
-s.wire(168, 168, 168, 174)
+l2, r2 = s.series_h("R", "R11", "20k", 186, 174)
+s.wire(170, 174, l2, 174)
+s.wire(r2, 174, 212, 174)
+s.junction(202, 174)
+s.sym("C", "C9", "8u", 202, 177.81)
+s.gnd(202, 181.62)
+s.glabel("B+3", 212, 168, 90)
+s.wire(212, 168, 212, 174)
 
 s.write(OUT, [
     "Single-ended 6V6GT; grid-leak 12AX7 input (10 MΩ, grounded cathode); passive dual-wiper tone/volume blend; no NFB.",
