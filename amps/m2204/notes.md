@@ -8,8 +8,7 @@ two input triodes that used to sit side by side as separate channels are wired
 **in series** — V1a into a volume control into V1b — so the preamp has three gain
 stages ahead of the tone stack instead of two.
 
-That cascaded front end is the circuit's whole character. Later it was
-repackaged, in 1981, with a new cabinet and a new panel and sold as the JCM800.
+That cascaded front end is the circuit's whole character. Later it was repackaged, from late 1980, with a new cabinet and a new panel and sold as the JCM800.
 
 ## Circuit walkthrough (short form)
 
@@ -42,8 +41,8 @@ secondary through 100 kΩ to the foot of the tail, where a 4.7 kΩ resistor to
 ground and a 22 kΩ presence pot behind a 0.1 µF cap set how much of it comes back
 at the top end.
 
-Power: a mains transformer with 240/220/120 V primary taps, a four-diode silicon
-bridge into a 50+50 µF reservoir, an HT fuse and a filter choke. The output
+Power: a mains transformer with 240/220/120 V primary taps, four silicon diodes as a full-wave pair off a centre-tapped winding (two in series per
+leg) into a 50+50 µF reservoir, an HT fuse and a filter choke. The output
 transformer's centre tap is taken **ahead** of the choke, so only the screens and
 the preamp are fed through it; 10 kΩ / 1 W droppers then step the rail down for
 the phase inverter and second stage, and again for the input stage. The negative

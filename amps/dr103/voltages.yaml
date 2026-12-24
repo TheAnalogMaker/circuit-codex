@@ -54,7 +54,7 @@ nodes:
   PPIA: { chart: null, note: "phase-inverter plate, 82 kOhm side (V4A, the driven half)" }
   PPIB: { chart: null, note: "phase-inverter plate, 91 kOhm side (V4B). The unequal loads compensate the long-tailed pair's inherent imbalance" }
   KPI:  { chart: null, note: "phase-inverter shared cathode, sitting a couple of volts above its grids — which are themselves lifted to the V3A cathode voltage" }
-  JPI:  { chart: null, note: "tail junction between the 22 kOhm tail and the 2.2 kOhm to ground. The 10 kOhm negative-feedback resistor from the output transformer's 16 Ohm tap also lands here, and since that tap is at DC ground it is a second path to ground: it moves this node, unlike the arrangement in the Marshall heads where feedback returns to a grounded point" }
+  JPI:  { chart: null, note: "tail junction between the 22 kOhm tail and the 2.2 kOhm to ground. The 10 kOhm negative-feedback resistor from the output transformer's 16 Ohm tap also lands here, and since that tap is at DC ground it is a second path to ground: it moves this node. In the Marshall heads the feedback returns lower down, to the top of the presence pot at the foot of the tail" }
   GPIB: { chart: null, note: "V4B grid, referred to V4A's grid through 1 MOhm and tied to the tail junction for signal by the 100 nF cap" }
   NGA:  { chart: null, note: "grid line of the V5/V6 pair, off the 82 kOhm plate through a 47 nF coupler, held at the bias line by a 100 kOhm leak" }
   NGB:  { chart: null, note: "grid line of the V7/V8 pair, off the 91 kOhm plate — the other push-pull phase" }

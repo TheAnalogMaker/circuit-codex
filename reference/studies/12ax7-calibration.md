@@ -246,12 +246,12 @@ drift only slightly, exactly as the corpus table above lays out.
 
 The record of how that decision was reached is worth keeping, because it was *not*
 adopted on the strength of the 5F4 alone. The bar first proposed for the change was
-that the 5F4's worst 12AX7 stage improve materially with no regressions; the 5F4's
-worst nodes are its phase-inverter, whose printed chart is internally inconsistent, so
-they cannot improve and in fact drift slightly. That bar was never met — and the honest
+that the 5F4's worst 12AX7 stage improve materially with no regressions; the 5F4's worst nodes were then thought to be its phase inverter, whose printed chart
+looked internally inconsistent, so they could not improve and in fact drifted slightly. That bar was never met — and the honest
 conclusion there was that the 5F4 page needs its disputed nodes marked, not a model
-tuned to hit impossible targets. Those disputed phase-inverter nodes stay marked as
-disputed; the adoption did not touch them, because they were never a model problem.
+tuned to hit impossible targets. The phase-inverter nodes have since been re-read as a cathodyne and agree with the
+chart. The nodes still marked as disputed are the V2A plate and cathode and the cathode
+follower that V2A drives; they were never a model problem.
 
 What carried the adoption was the separate, corpus-wide question the study handed over:
 judged on overall accuracy across *every* circuit rather than on the 5F4, the two-point
