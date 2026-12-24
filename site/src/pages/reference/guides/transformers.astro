@@ -14,7 +14,7 @@ const WIRE = { black: '#1c1c1c', red: '#b23b2e', yellow: '#d8b53a', green: '#3f8
 
 const LEAD_ROWS = [
   { key: 'pri',  chips: ['black'],           name: 'Black + Black',       count: '×2', winding: 'Primary',                  service: 'Mains input, ~120 V AC — switched through the fuse and power switch' },
-  { key: 'ht',   chips: ['red'],             name: 'Red + Red',           count: '×2', winding: 'High-voltage secondary',   service: 'Plate supply to the rectifier — the ends of the HT winding (325-0-325 V AC on both drawings)' },
+  { key: 'ht',   chips: ['red'],             name: 'Red + Red',           count: '×2', winding: 'High-voltage secondary',   service: 'Plate supply to the rectifier — the ends of the HT winding (325-0-325 V AC on the 5F6-A)' },
   { key: 'ht',   chips: ['red', 'yellow'],   name: 'Red / yellow',        count: '×1', winding: 'HT centre tap',            service: 'Midpoint of the HT winding — the B+ return, to the first filter / ground' },
   { key: 'rec',  chips: ['yellow'],          name: 'Yellow + Yellow',     count: '×2', winding: 'Rectifier filament',       service: '5 V for the tube rectifier\'s filament or heater — 5Y3GT and 5U4G (directly heated) or GZ34 (indirectly heated) — a winding that floats at B+' },
   { key: 'htr',  chips: ['green'],           name: 'Green + Green',        count: '×2', winding: 'Heater secondary',        service: '6.3 V for the preamp and power-tube heaters' },
@@ -38,7 +38,7 @@ const GROUPS = [
   {
     id: 'ht',
     label: ['HT / plate', '325-0-325 V'], labelX: 632, labelY: 92, labelAnchor: 'start',
-    readout: 'High-voltage secondary — two RED end leads + a RED-YELLOW centre tap · the plate supply, 325-0-325 V AC to the rectifier.',
+    readout: 'High-voltage secondary — two RED end leads + a RED-YELLOW centre tap · the plate supply, 325-0-325 V AC to the rectifier on the 5F6-A.',
     aria: 'High-voltage secondary, two red leads and a red-yellow centre tap',
     leads: [
       { base: 'red',                  d: 'M420 176 C 502 176, 520 60, 604 56',  x: 604, y: 56 },

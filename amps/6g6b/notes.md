@@ -1,6 +1,6 @@
 # 6G6-B — Blonde Bassman-style
 
-The middle circuit of the piggyback Bassman's three-revision run: a
+The last circuit of the piggyback Bassman's three-revision run: a
 50-watt head-and-cabinet rig that replaced the tweed 4x10 combo entirely.
 Fender moved the Bassman name onto a genuinely different amplifier here —
 two full input channels (Bass, Normal), each with its own Bass/Treble/Volume
