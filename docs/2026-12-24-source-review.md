@@ -294,3 +294,15 @@ Every part value, connection and tube pin matched. Fixed:
 
 Open: Fender prints no speaker impedance for the main speakers, no pot tapers and no
 transformer numbers.
+
+### AA763 Deluxe (Fender drawing I-FC, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The simulation had one 410 V supply point where Fender prints two: 420 V at the output
+  transformer and 410 V past the choke.
+- The notes said both pages wire the Bass control the same way. Only the layout shows which
+  lugs are used.
+
+Open: Fender's own preamp voltages do not agree with each other. Our simulated figures are
+within 20 % of most of them.

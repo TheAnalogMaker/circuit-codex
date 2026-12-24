@@ -1305,6 +1305,14 @@ const TONE_STACK_SPECS = [
     refs: { tonePot: 'VR3', cutCap: 'CT1' },
     note: 'The control\'s signal node is the inverter plate, which reaches the first output valve\'s grid through a 0.02 µF coupler; that grid returns to ground through the paraphase divider, 470 kΩ over 7.5 kΩ, which is the load entered here. The drawing prints no taper for the Tone pot.',
   },
+  {
+    id: 'aa763-deluxe', kind: 'tb', wiring: 'ladder',
+    blurb: 'The non-reverb blackface Deluxe two-knob stack, plotted from the normal channel as the AA763 (I-FC) sheet wires it: treble-wiper output, bass rheostat above the 6.8 kΩ fixed leg, and a 0.033 µF middle-leg capacitor instead of the Deluxe Reverb\'s 0.047 µF. The vibrato channel draws the identical network.',
+    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
+    load: 'VRVN',
+    refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
+    midLeg: { kind: 'fixed', ref: 'RSLN' },
+  },
 ];
 
 // Read but not plotted: multi-knob tone networks the wiring gate asserts that
@@ -1453,6 +1461,11 @@ const TONE_STACK_GATE_EXTRAS = [
     // Intensity and the LDR sit between its coupler and the board.
     id: 'g12', kind: 'james', wiring: 'james', channel: 'channel 2',
     refs: { coupler: 'C13', bassSeries: 'R67', bassPot: 'VR5', bassTopCap: 'C45', bassFootCap: 'C46', bassFoot: 'R68', link: 'R20', trebleCap: 'C44', treblePot: 'VR6', trebleFootCap: 'C47' },
+  },
+  {
+    id: 'aa763-deluxe', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
+    midLeg: { kind: 'fixed', ref: 'RSLV' },
   },
 ];
 

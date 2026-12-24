@@ -431,6 +431,20 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
         out = nets.pin(r["treblePot"], POT_WIPER)
         _pot(nets, r["treblePot"], (n3, n4), out, amp)
 
+        # Bass pot: a rheostat from N4 down to N5. Either the two end lugs sit
+        # on N4 and N5 with the wiper strapped to one of them, or the wiper sits
+        # on one of (N4, N5), one end lug sits on the other, and the unused end
+        # lug is left bare (unwired — waived in sch_open_pins.yaml).
+        bpins = {p: nets.pin(r["bassPot"], p) for p in ("1", "2", "3")}
+        bwiper = bpins[POT_WIPER]
+        if bwiper == out:
+            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output — "
+                       "that is the joined wiring, not the ladder the preset claims")
+        bends = [bpins["1"], bpins["3"]]
+        if n4 in bends:
+            n5 = next((x for x in bends if x != n4), None)
+            if n5 is None:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} has both end lugs on the bass-cap node")
         # Bass pot: a rheostat from N4 down to N5. On Fender schematic pages
         # the wiper is strapped to an end lug; on the corresponding layout pages
         # the unused third lug is left bare (waived in sch_open_pins.yaml) while
@@ -446,6 +460,11 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
                 raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
                            "sheet draws a rheostat, so the wiper ties to one end of its track")
         elif bwiper == n4:
+            live_ends = [x for x in bends if len(nets.nets().get(x, ())) > 1]
+            if len(live_ends) != 1 or live_ends[0] == n4:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper sits on the bass-cap node, "
+                           "so exactly one end lug must carry the foot and the other must be free")
+            n5 = live_ends[0]
             all_nets = nets.nets()
             live = [e for e in bends if len(all_nets.get(e, ())) > 1]
             if len(live) != 1 or live[0] == n4:
