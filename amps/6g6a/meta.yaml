@@ -20,15 +20,11 @@ conventions:
   designators: functional   # designators carry a role code (RD dropper, RL plate load, CK cathode bypass)
   notation: us
 sources:
-  - desc: "Fender, \"Bassman\" Model 6G6-A drawing (drawing code A-FB, marked P/B), two pages (board layout and schematic). Supplies every component value, the printed voltage chart and the transformer part numbers (TR1-125P7A power, TR2-125C1A choke, TR3-125A13A output). Both pages show solid-state rectification — two legs of three series silicon diodes, with no rectifier tube — and print +470 V at both ends of the choke and at both 5881 plates. The sheet's notice reads \"Voltages read to ground with electronic voltmeter. Values shown + or - 20%\", \"All resistors 1/2 watt, 10% tolerance unless specified\" and \"All capacitors at least 400 volt rating unless specified.\" Not reproduced here; archived at EL34World."
+  - desc: "Fender, \"Bassman\" Model 6G6-A drawing (drawing code A-FB, marked P/B), two pages (board layout and schematic). Supplies the component values, the printed voltage chart and the transformer part numbers (TR1-125P7A power, TR2-125C1A choke, TR3-125A13A output). Both pages show solid-state rectification — two legs of three series silicon diodes, with no rectifier tube — and print +470 V at both ends of the choke and at both 5881 plates. Neither page prints a date or an output power. The sheet's notice reads \"Voltages read to ground with electronic voltmeter. Values shown + or - 20%\", \"All resistors 1/2 watt, 10% tolerance unless specified\" and \"All capacitors at least 400 volt rating unless specified.\" Not reproduced here; archived at EL34World."
     url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6a.pdf"
   - desc: "Wikipedia, \"Fender Bassman\". Supplies the brown/blonde piggyback production window and the distinction between the late-1960 6G6 (reported with a GZ34 tube rectifier) and the early-1961 6G6-A (solid-state rectifier and 2×12\" cabinet), carried forward into the 6G6-B through 1963."
     url: "https://en.wikipedia.org/wiki/Fender_Bassman"
 verification:
-  status: draft   # Draft entry: no factory board layout redrawn in layout.yaml,
-                  # and maintainer sign-off is required before promoting to
-                  # verified. Both pages of A-FB were read at 600 dpi; every
-                  # component value, polarity mark and printed voltage matches
-                  # the source sheet.
+  status: draft   # No board layout has been drawn in layout.yaml yet.
 added: 2026-12-24
 contributors: [TheAnalogMaker]

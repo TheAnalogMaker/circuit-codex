@@ -16,7 +16,9 @@ mixing resistors.
 
 ## Circuit walkthrough
 
-**Bass channel**: two inputs (68 kΩ stoppers, 1 MΩ leak at jack 1's tip)
+**Bass channel**: two switched input jacks (68 kΩ from each tip, 1 MΩ leak at
+jack 1's tip; with nothing plugged in, jack 2's contact rests on jack 1's tip
+and jack 1's on ground)
 → **V1A** (2.7 kΩ cathode bypassed by 25 µF, 220 kΩ plate off +250 V;
 printed +160 V / +1.3 V) → **V1B**, a direct-coupled cathode follower
 (plate straight to +250 V, 100 kΩ cathode load to ground; printed +160 V).
@@ -32,13 +34,13 @@ plate off +250 V with no parallel capacitor; printed +170 V / +1.3 V) → a
 0.1 µF capacitor into the top of the 100 kΩ-L Treble pot, whose foot goes
 to ground through 0.02 µF. Its wiper drives a 470 kΩ mixing resistor.
 
-**Normal channel**: two inputs (68 kΩ stoppers, 1 MΩ leak at jack 1's tip)
+**Normal channel**: the same input wiring
 → **V2A** (1.5 kΩ cathode bypassed by 25 µF, 100 kΩ plate off +390 V;
 printed +260 V / +2.0 V) → the two-knob ladder on a tapped Treble pot
 (100 kΩ slope; 250 pF into the hot lug of a 350 kΩ pot with a 70 kΩ tap;
-0.1 µF from slope foot to the tap; 250 kΩ-A Bass rheostat from the tap to
-the 6.8 kΩ foot; 0.05 µF from slope foot to the Bass foot; 0.005 µF from
-the Treble cold lug to ground) → 1 MΩ-A Volume pot → **V2B** (2.7 kΩ
+0.1 µF from slope foot to the tap; 250 kΩ-A Bass rheostat, wiper on the tap
+and one end on the 6.8 kΩ foot; 0.05 µF from slope foot to the Bass foot;
+0.005 µF from the Treble cold lug to ground) → 1 MΩ-A Volume pot → **V2B** (2.7 kΩ
 cathode bypassed by 25 µF, 220 kΩ plate off +390 V; printed +235 V /
 +2.1 V) → a 0.05 µF coupling capacitor into a 470 kΩ mixing resistor.
 
@@ -56,19 +58,34 @@ Presence rheostat in series with 0.1 µF · 200 V to ground, and a second
 **Output**: 0.05 µF phase-inverter coupling capacitors drive two fixed-bias
 5881s through 220 kΩ 5% grid leaks from −58 V, with grounded cathodes and
 470 Ω · 1 W screen stoppers off node B (+470 V). The output transformer
-(`125A13A`) centre tap and both 5881 plates print +470 V.
+(`125A13A`) centre tap and both 5881 plates print +470 V. The main speaker
+jack has a contact that shorts the output winding with nothing plugged in; the
+extension jack is wired in parallel with it. The schematic page draws two
+speakers and prints neither their size nor their impedance.
 
 **Power supply**: the power transformer (`125P7A`) centre-tapped HT
-winding feeds two legs of three series silicon diodes (no rectifier tube).
+winding feeds two legs of three series silicon diodes (no rectifier tube),
+then two 20 µF · 600 V reservoir capacitors in parallel, then the standby
+switch. The output-transformer centre tap and the choke both follow the switch.
+In the mains side, the AC switch is in one lead and the 3 A fuse in the other; a
+ground switch takes a 0.05 µF · 600 V capacitor from chassis to either lead.
 Both pages print +470 V at both ends of the filter choke (`125C1A`). Each
-rail carries a 20 µF · 600 V filter capacitor (two in parallel at the
-reservoir): 4.7 kΩ · 1 W drops node B to +450 V (phase inverter), 27 kΩ ·
-1 W drops +450 V to +390 V (Normal channel, node A), and 56 kΩ · 1 W drops
+rail after the choke carries one 20 µF · 600 V filter capacitor: 4.7 kΩ · 1 W
+drops node B to +450 V (phase inverter), 27 kΩ · 1 W drops +450 V to +390 V (Normal channel, node A), and 56 kΩ · 1 W drops
 node B to +250 V (Bass channel). The bias supply taps a dedicated AC lead
 (red-blue on the layout) through one silicon diode (cathode `+` toward the
 tap, anode `−` toward the filter) into an RC ladder of two 8 µF · 150 V
 capacitors (both marked `+` to ground on both pages), a 10 kΩ series
-resistor and a 56 kΩ bleeder, yielding −58 V.
+resistor and a 56 kΩ bleeder, yielding −58 V. That figure is printed on the
+bias line; neither page prints one at the 5881 grid pins.
+
+## What the drawing leaves open
+
+Neither page prints a date, an output power, the speaker impedance, the
+resistance of the choke or the output transformer, or a taper for the 350 kΩ
+tapped Treble pot. The dates and the 50-watt rating come from the secondary
+source listed below the circuit. The Normal Bass pot's lug wiring is taken from
+the layout page, because the schematic page shows only a rheostat arrow.
 
 ## Key differences from 6G6-B (`E-FB`)
 

@@ -8,12 +8,10 @@ anchors:
   T3.3: BP470              # OT primary, V6 plate end
   T3.4: "0"                # OT secondary hot — secondary DCR folded into ground
 
-series_bridge:
-  # The 1 M input leaks hang from each channel's jack-1 tip, the jack side of
-  # its jack-1 stopper, as both A-FB pages draw them; the stopper carries no
-  # DC grid current, so netlist RG1A/RG2A run their grid node through it.
-  R2s: "68 k Bass ch. jack-1 grid stopper — netlist node G1A runs through it to the 1 M leak at jack-1 tip"
-  R4s: "68 k Normal ch. jack-1 grid stopper — netlist node G2A runs through it to the 1 M leak at jack-1 tip"
+# Input jacks JB1, JB2, JN1 and JN2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of the two 68 k resistors
+# of each channel where netlist.cir has them, grid to ground, and shorts the
+# 1 M leaks RG1A and RG2A, which the netlist therefore leaves out.
 
 element_pins:
   # No discrete grid leak is drawn at V2B or V3A on either A-FB page. Each

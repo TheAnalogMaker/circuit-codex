@@ -130,20 +130,22 @@ models:
     era_note: >-
       This row carries the combined 6G6 / 6G6-A designation, so it spans both
       revisions (1960-1962). The documented circuit is the 6G6-A (drawing code
-      A-FB), which dates to 1961-1962 and uses solid-state silicon diodes (two
+      A-FB; the drawing prints no date), which secondary sources place in
+      1961-1962. It uses solid-state silicon diodes (two
       legs of three series diodes, no rectifier tube). Secondary sources report
       a GZ34 tube rectifier on the earlier late-1960 6G6 revision.
     wattage: 50
     output: "push-pull 2x5881"
-    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 5881, 5881]
+    tubes: [7025, 7025, 7025, 7025, 5881, 5881]
     key_change: >-
       A complete break from the tweed combo: the Bassman became a piggyback rig
       — a separate head atop its own speaker cabinet — in brown then blonde
       Tolex, rated around 50 watts. Historical summaries report a GZ34 tube
       rectifier on the late-1960 6G6; the early-1961 6G6-A drawing (A-FB, both
       layout and schematic pages) shows solid-state rectification — two legs of
-      three series silicon diodes, with no rectifier tube — and a two-12"
-      cabinet. This brown/blonde era is the bridge between the tweed 4x10
+      three series silicon diodes, with no rectifier tube. The same summaries
+      give the 6G6-A a two-12" cabinet; the drawing shows two speakers and no
+      size. This brown/blonde era is the bridge between the tweed 4x10
       guitar classic and the blackface bass head that followed.
     circuit_ref: "6g6a"
     sources:

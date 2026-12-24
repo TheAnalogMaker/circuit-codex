@@ -1,13 +1,13 @@
 # Printed voltage chart read from the published Fender "Bassman" Model 6G6-A
-# (A-FB) drawing, schematic page. Notice on both pages: "Voltages read to
+# (A-FB) drawing, both pages. Notice on both pages: "Voltages read to
 # ground with electronic voltmeter. Values shown + or - 20%." Tube pins get
 # 20%; B+ rails use the corpus's tighter 8% internal target.
 # Both ends of the choke (TR2 125C1A) are printed +470 V on A-FB and driven
 # directly because the choke's DCR is not printed; the remaining three rails
 # (+450 V, +390 V, +250 V) are derived through the drawn droppers.
-source: "Fender 'Bassman' Model 6G6-A drawing (A-FB), schematic page 2 (https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6a.pdf), printed voltages: +470 (reservoir, OT primary centre tap, both 5881 plates, and node B post-choke), +450 (phase-inverter plate lane), +390 (Normal-channel B+ lane, node A), +250 (Bass-row B+ lane), -58 (fixed bias); tube pins +160/+1.3 (V1A plate/cathode), +160 (V1B cathode-follower output), +260/+2 (V2A plate/cathode), +235/+2.1 (V2B plate/cathode), +170/+1.3 (V3A plate/cathode), +170/+1.3 (V3B plate/cathode), +330 (V4A plate, 82k), +320 (V4B plate, 100k), +35 (phase-inverter shared cathodes)"
+source: "Fender 'Bassman' Model 6G6-A drawing (A-FB), two pages: layout and schematic (https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6a.pdf), printed voltages. On the schematic page: +470 (OT primary centre tap, both 5881 plates, and node B post-choke), +450 (phase-inverter plate lane), +390 (Normal-channel B+ lane, node A), +250 (Bass-row B+ lane), -58 (fixed bias); tube pins +160/+1.3 (V1A plate/cathode), +160 (V1B cathode-follower output), +260/+2 (V2A plate/cathode), +235/+2.1 (V2B plate/cathode), +170/+1.3 (V3A plate/cathode), +170/+1.3 (V3B plate/cathode), +330 (V4A plate, 82k), +320 (V4B plate, 100k), +35 (phase-inverter shared cathodes). On the layout page only: +470 at the reservoir, ahead of the standby switch. The layout repeats the other figures"
 nodes:
-  BP470:  { chart: 470, tol_pct: 8, note: "reservoir and OT primary centre tap — driven directly; both 5881 plates also print +470 V on A-FB (primary DCR omitted)" }
+  BP470:  { chart: 470, tol_pct: 8, note: "OT primary centre tap and choke input, after the standby switch — driven directly. The layout page also prints +470 V at the reservoir, ahead of the switch; both 5881 plates also print +470 V on A-FB (primary DCR omitted)" }
   BP470B: { chart: 470, tol_pct: 8, note: "node B, post-choke — driven directly; A-FB prints +470 V at both ends of TR2 (choke DCR omitted); feeds both 470 Ω screen stoppers and the droppers" }
   BP450:  { chart: 450, tol_pct: 8, note: "phase-inverter plate lane — derived from node B through 4.7 kΩ · 1 W" }
   BP390:  { chart: 390, tol_pct: 8, note: "Normal-channel B+ lane (node A) — derived from +450 V through 27 kΩ · 1 W" }
@@ -26,4 +26,4 @@ nodes:
   P4A:  { chart: 330, tol_pct: 20, note: "phase-inverter plate, 82 kΩ (hot) off BP450" }
   P4B:  { chart: 320, tol_pct: 20, note: "phase-inverter plate, 100 kΩ (cold) off BP450" }
   KPI:  { chart: 35,  tol_pct: 20, note: "phase-inverter shared cathodes, above the 820 Ω" }
-  G5:   { chart: -58, tol_pct: 8,  note: "5881 (V5) grid, fixed bias through 220 kΩ leak from the −58 V supply" }
+  NBIAS: { chart: -58, tol_pct: 8, note: "bias line feeding the two 220 kΩ grid resistors, lettered −58 V on both pages; the netlist drives this node, so it is not a test. Neither page prints a figure at the grid pins (pin 5)" }

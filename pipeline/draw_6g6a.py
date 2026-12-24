@@ -11,7 +11,9 @@ network. Both channels are AC-coupled ahead of their 470 kOhm mixing resistors
 0.02 uF to ground), and the mixing node feeds V4A's grid directly with no
 500 pF capacitor. Long-tailed-pair phase inverter (V4) ahead of a fixed-bias
 5881 pair (V5/V6) off a solid-state full-wave rectifier (two legs of three
-series silicon diodes — no rectifier tube).
+series silicon diodes — no rectifier tube). The mains side (AC switch, 3 A fuse,
+ground switch), the standby switch and every jack contact are drawn; the 6.3 V
+heater winding and the pilot light are not.
 
 Valve numbering: V1 = Bass channel input + cathode follower, V2 = Normal
 channel (both stages), V3 = Bass channel later two stages (0.05 uF + 1 MOhm
@@ -25,34 +27,52 @@ from schematic_lib import Sch
 OUT = Path(__file__).resolve().parent.parent / "amps" / "6g6a" / "schematic.kicad_sch"
 s = Sch()
 
+
+
+def input_pair(ch, y, j1, j2, r1, r2, rleak, gx):
+    """Two switched jacks, a 68k from each tip to the grid, 1M at jack 1's tip.
+    Jack 2's contact rests on jack 1's tip, jack 1's on ground (both pages)."""
+    gb = gx - 6.0
+    ja = s.jack_sw(j2, f"{ch} in 2", 14, y - 6.54, mirror=True, lx=-8.5, ly=-7.0)
+    jb = s.jack_sw(j1, f"{ch} in 1", 14, y + 6.54, mirror=True, lx=-8.5, ly=-7.0)
+    for j in (ja, jb):
+        sx, sy = j["sleeve"]
+        s.wire(sx, sy, 22, sy)
+        s.wire(22, sy, 22, sy + 2.5)
+        s.gnd(22, sy + 2.5)
+    for j, ref in ((ja, r2), (jb, r1)):
+        ty = j["tip"][1]
+        s.wire(j["tip"][0], ty, 26, ty)
+        left, right = s.series_h("R", ref, "68k", 33, ty)
+        s.wire(26, ty, left, ty)
+        s.wire(right, ty, gb, ty)
+        s.wire(gb, ty, gb, y)
+    y1 = jb["tip"][1]
+    s.junction(26, y1)
+    s.sym("R", rleak, "1M", 26, y1 + 3.81, lx=2.4, ly=0.0)
+    s.gnd(26, y1 + 7.62)
+    nx, ny = ja["norm"]
+    s.wire(nx, ny, 26, ny)
+    s.wire(26, ny, 26, y1)
+    nx, ny = jb["norm"]
+    s.wire(nx, ny, 22, ny)
+    s.wire(22, ny, 22, jb["sleeve"][1])
+    s.junction(22, jb["sleeve"][1])
+    s.junction(gb, y)
+    s.wire(gb, y, gx, y)
+
+
 MIXG_X = 222.0  # vertical bus carrying the Bass Volume's wiper to V3A's grid
 
 # ============================ BASS CHANNEL (V1A/V1B) =========================
 BY = 44.0
 t1a = s.triode("V1A", "7025", 58, BY, unit=2)
 gx = t1a["g"][0]
-s.glabel("BASS2", 18, BY - 4, 180)
-s.wire(18, BY - 4, 26, BY - 4)
-hl, hr = s.series_h("R", "R1s", "68k", 31, BY - 4)
-s.wire(26, BY - 4, hl, BY - 4)
-s.wire(hr, BY - 4, gx - 6.0, BY - 4)
-s.wire(gx - 6.0, BY - 4, gx - 6.0, BY)
-s.glabel("BASS1", 18, BY + 6, 180)
-s.wire(18, BY + 6, 26, BY + 6)
-ll, lr = s.series_h("R", "R2s", "68k", 31, BY + 6)
-s.wire(26, BY + 6, ll, BY + 6)
-s.wire(lr, BY + 6, gx - 6.0, BY + 6)
-s.wire(gx - 6.0, BY + 6, gx - 6.0, BY)
-s.junction(gx - 6.0, BY)
-s.wire(gx - 6.0, BY, gx, BY)
-# 1M leak hangs from jack 1's tip, jack side of R2s (both A-FB pages)
-s.junction(23, BY + 6)
-s.sym("R", "RG1A", "1M", 23, BY + 6 + 3.81, lx=2.2, ly=0.0)
-s.gnd(23, BY + 6 + 7.62)
-# V1A cathode: 2700 || 25uF dual-can
+input_pair("Bass", BY, "JB1", "JB2", "R2s", "R1s", "RG1A", gx)
+# V1A cathode: 2700 || 25uF 25V
 s.wire(58, BY + 7.62, 58, BY + 10)
 s.wire(58, BY + 10, 64, BY + 10)
-s.shunt_rc("RK1A", "2.7k", "CK1A", "25u", 64, BY + 10)
+s.shunt_rc("RK1A", "2.7k", "CK1A", "25u 25V", 64, BY + 10)
 # V1A plate -> 220k -> +250V rail
 s.plate_load("RL1A", "220k", t1a["p"], "BP250")
 P1A_Y = BY - 7.62 - 3.48
@@ -135,28 +155,12 @@ s.text("Not modelled in the DC netlist (control island).", 168, 85.5, 1.15)
 
 # ============================ NORMAL CHANNEL (V2A/V2B) ========================
 NY0 = 136.0
-t2a = s.triode("V2A", "7025", 58, NY0, unit=1)
+t2a = s.triode("V2A", "7025", 58, NY0, unit=2)
 gx2 = t2a["g"][0]
-s.glabel("NORM2", 18, NY0 - 4, 180)
-s.wire(18, NY0 - 4, 26, NY0 - 4)
-hl, hr = s.series_h("R", "R3s", "68k", 31, NY0 - 4)
-s.wire(26, NY0 - 4, hl, NY0 - 4)
-s.wire(hr, NY0 - 4, gx2 - 6.0, NY0 - 4)
-s.wire(gx2 - 6.0, NY0 - 4, gx2 - 6.0, NY0)
-s.glabel("NORM1", 18, NY0 + 6, 180)
-s.wire(18, NY0 + 6, 26, NY0 + 6)
-ll, lr = s.series_h("R", "R4s", "68k", 31, NY0 + 6)
-s.wire(26, NY0 + 6, ll, NY0 + 6)
-s.wire(lr, NY0 + 6, gx2 - 6.0, NY0 + 6)
-s.wire(gx2 - 6.0, NY0 + 6, gx2 - 6.0, NY0)
-s.junction(gx2 - 6.0, NY0)
-s.wire(gx2 - 6.0, NY0, gx2, NY0)
-s.junction(23, NY0 + 6)
-s.sym("R", "RG2A", "1M", 23, NY0 + 6 + 3.81, lx=2.2, ly=0.0)
-s.gnd(23, NY0 + 6 + 7.62)
+input_pair("Norm.", NY0, "JN1", "JN2", "R4s", "R3s", "RG2A", gx2)
 s.wire(58, NY0 + 7.62, 58, NY0 + 10)
 s.wire(58, NY0 + 10, 64, NY0 + 10)
-s.shunt_rc("RK2A", "1.5k", "CK2A", "25u", 64, NY0 + 10)
+s.shunt_rc("RK2A", "1.5k", "CK2A", "25u 25V", 64, NY0 + 10)
 s.plate_load("RL2A", "100k", t2a["p"], "BP390")
 P2A_Y = NY0 - 7.62 - 3.48
 s.junction(58, P2A_Y)
@@ -184,19 +188,18 @@ s.wire(102, A_Y, 110, A_Y)
 s.junction(110, A_Y)
 s.wire(110, A_Y, 120.19, A_Y)
 cl7, cr7 = s.series_h("C", "CTN7", ".1u", 124, A_Y)
-s.wire(cr7, A_Y, 134, A_Y)
-s.junction(131, A_Y)
+s.wire(cr7, A_Y, 131, A_Y)
 s.wire(131, A_Y, 131, TAP_Y)
 s.wire(131, TAP_Y, 146.92, TAP_Y)
 # .05u: node A -> node C
 s.sym("C", "CTN5", ".05u", 110, A_Y + 3.81, lx=-8.6, ly=0.0)
-# Bass pot (rheostat)
+# Bass pot, lug for lug as the layout wires it: wiper on the tap node, end lug
+# (pin 3) on the 6.8k foot, pin 1 bare (waived in sch_open_pins.yaml)
 VR4_CY = A_Y + 3.81
 s.sym("POT", "VR4", "250k-A", 134, VR4_CY, lx=2.4, ly=-1.5)
-s.wire(139.08, VR4_CY, 140.0, VR4_CY)
-s.wire(140.0, VR4_CY, 140.0, C_Y)
-s.wire(140.0, C_Y, 134, C_Y)
-s.junction(134, C_Y)
+s.wire(139.08, VR4_CY, 141.0, VR4_CY)
+s.wire(141.0, VR4_CY, 141.0, TAP_Y)
+s.junction(141.0, TAP_Y)
 s.wire(110, C_Y, 134, C_Y)
 s.junction(122, C_Y)
 s.sym("R", "RTN4", "6.8k", 122, C_Y + 3.81, lx=2.4, ly=1.0)
@@ -206,12 +209,12 @@ s.wire(152, VR3_CY + 3.81, 152, P2A_Y + 2)
 s.sym("C", "CTN6", ".005u", 152, P2A_Y + 5.81, lx=2.4, ly=0.0)
 s.gnd(152, A_Y)
 s.note("Normal ch. tone network: 100 kΩ slope; 250 pF into the hot lug of a 350 kΩ "
-       "Treble pot with a 70 kΩ tap; 0.1 µF from slope foot to that tap, where the "
-       "250 kΩ-A Bass rheostat hangs; 0.05 µF from slope foot to Bass foot and "
+       "Treble pot with a 70 kΩ tap; 0.1 µF from slope foot to that tap, which "
+       "the wiper of the 250 kΩ-A Bass control joins; 0.05 µF from slope foot to Bass foot and "
        "6.8 kΩ to ground; Treble cold lug bled to ground through 0.005 µF. Wiper "
        "into 1 MΩ-A Volume ahead of V2B.")
 # Treble wiper -> Volume -> V2B grid (short lead before grid pin)
-t2b = s.triode("V2B", "7025", 192, NY0, unit=2)
+t2b = s.triode("V2B", "7025", 192, NY0, unit=1)
 gx2b = t2b["g"][0]
 W_Y = VR3_CY
 s.wire(157.08, W_Y, 172, W_Y)
@@ -225,7 +228,7 @@ s.wire(gx2b - 5.0, NY0, gx2b, NY0)
 # V2B cathode + plate off +390V rail
 s.wire(192, NY0 + 7.62, 192, NY0 + 10)
 s.wire(192, NY0 + 10, 198, NY0 + 10)
-s.shunt_rc("RK2B", "2.7k", "CK2B", "25u", 198, NY0 + 10)
+s.shunt_rc("RK2B", "2.7k", "CK2B", "25u 25V", 198, NY0 + 10)
 s.plate_load("RL2B", "220k", t2b["p"], "BP390")
 P2B_Y = NY0 - 7.62 - 3.48
 s.junction(192, P2B_Y)
@@ -243,7 +246,7 @@ t3a = s.triode("V3A", "7025", 242, DY, unit=2)
 s.wire(MIXG_X, DY, t3a["g"][0], DY)
 s.wire(242, DY + 7.62, 242, DY + 10)
 s.wire(242, DY + 10, 248, DY + 10)
-s.shunt_rc("RK3A", "1.5k", "CK3A", "25u", 248, DY + 10)
+s.shunt_rc("RK3A", "1.5k", "CK3A", "25u 25V", 248, DY + 10)
 s.plate_load("RL3A", "100k", t3a["p"], "BP250")
 P3A_Y = DY - 7.62 - 3.48
 # V3A plate -> CC3A (.05u) -> RG3B (1M to gnd) -> V3B grid
@@ -376,7 +379,7 @@ s.sym("R", "RGL5", "220k 5%", t5["g1"][0] - 11, PIY_A + 9, lx=-11.5)
 s.wire(t5["g1"][0] - 11, PIY_A, t5["g1"][0], PIY_A)
 s.wire(t5["g1"][0] - 11, PIY_A, t5["g1"][0] - 11, PIY_A + 5.19)
 s.wire(t5["g1"][0] - 11, PIY_A + 12.81, t5["g1"][0] - 11, PIY_A + 16)
-s.glabel("NBIAS", t5["g1"][0] - 11, PIY_A + 16, 270)
+s.glabel("-58V", t5["g1"][0] - 11, PIY_A + 16, 270)
 s.wire(t5["g2"][0], t5["g2"][1], t5["g2"][0] + 3, t5["g2"][1])
 sc1, sc2 = s.series_h("R", "RS5", "470 1W", t5["g2"][0] + 6.81, t5["g2"][1])
 s.wire(sc2, t5["g2"][1], t5["g2"][0] + 12, t5["g2"][1])
@@ -392,7 +395,7 @@ s.sym("R", "RGL6", "220k 5%", t6["g1"][0] - 11, PIY_B + 9, lx=-11.5)
 s.wire(t6["g1"][0] - 11, PIY_B, t6["g1"][0], PIY_B)
 s.wire(t6["g1"][0] - 11, PIY_B, t6["g1"][0] - 11, PIY_B + 5.19)
 s.wire(t6["g1"][0] - 11, PIY_B + 12.81, t6["g1"][0] - 11, PIY_B + 16)
-s.glabel("NBIAS", t6["g1"][0] - 11, PIY_B + 16, 270)
+s.glabel("-58V", t6["g1"][0] - 11, PIY_B + 16, 270)
 s.wire(t6["g2"][0], t6["g2"][1], t6["g2"][0] + 3, t6["g2"][1])
 sc3, sc4 = s.series_h("R", "RS6", "470 1W", t6["g2"][0] + 6.81, t6["g2"][1])
 s.wire(sc4, t6["g2"][1], t6["g2"][0] + 12, t6["g2"][1])
@@ -408,14 +411,32 @@ s.wire(t6["p"][0], t6["p"][1], t6["p"][0], 233.08)
 s.wire(t6["p"][0], 233.08, 473.11, 233.08)
 s.wire(473.11, 228, 464, 228)
 s.glabel("BP470", 464, 228, 180)
-s.wire(490.89, 225.46, 498, 225.46)
-s.glabel("SPKR", 498, 225.46, 0)
-s.wire(490.89, 230.54, 498, 230.54)
-s.glabel("GND", 498, 230.54, 0)
+s.wire(490.89, 225.46, 500, 225.46)
+s.junction(500, 225.46)
+s.glabel("SPKR", 500, 221, 90)
+s.wire(500, 221, 500, 225.46)
+s.wire(490.89, 230.54, 500, 230.54)
+s.gnd(500, 230.54, 0)
+# Main jack: its contact rests on the tip and grounds the winding with no plug
+# in. Extension jack in parallel, no contact (schematic page).
+jspk = s.jack_sw("JSPK", "speaker", 514, 228, lx=3.8, ly=-2.5)
+jext = s.jack("JEXT", "ext. speaker", 514, 242, lx=3.8, ly=-2.5)
+s.wire(500, 225.46, jspk["tip"][0], 225.46)
+s.junction(504, 225.46)
+s.wire(504, 225.46, 504, 239.46)
+s.wire(504, 239.46, jext["tip"][0], 239.46)
+s.wire(jspk["sleeve"][0], 230.54, 506, 230.54)
+s.gnd(506, 230.54, 270)
+s.wire(jspk["norm"][0], 228, 506, 228)
+s.wire(506, 228, 506, 230.54)
+s.junction(506, 230.54)
+s.wire(jext["sleeve"][0], 244.54, 506, 244.54)
+s.gnd(506, 244.54, 270)
 
-# ============================ POWER SUPPLY (solid-state bridge) ==============
+# ============================ POWER SUPPLY (solid-state full wave) ===========
 PY = 320.0
-pt = s.pt("T1", "125P7A", 22, PY - 20, lx=-6.35, ly=-11.9, tap=True)
+PX = 50.0   # the supply row starts clear of the mains side at its left
+pt = s.pt("T1", "125P7A", 22 + PX, PY - 20, lx=-6.35, ly=-11.9, tap=True)
 s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 2, pt["tap"][1])
 s.glabel("HT_TAP", pt["tap"][0] + 2, pt["tap"][1], 0)
 s.wire(pt["ht_ct"][0], pt["ht_ct"][1], pt["ht_ct"][0] + 4, pt["ht_ct"][1])
@@ -424,9 +445,36 @@ s.wire(pt["ht_a"][0], pt["ht_a"][1], pt["ht_a"][0] + 3, pt["ht_a"][1])
 s.glabel("HT_A", pt["ht_a"][0] + 3, pt["ht_a"][1], 0)
 s.wire(pt["ht_b"][0], pt["ht_b"][1], pt["ht_b"][0] + 3, pt["ht_b"][1])
 s.glabel("HT_B", pt["ht_b"][0] + 3, pt["ht_b"][1], 0)
-s.note('Power — TR1 (125P7A) centre-tapped HT winding feeding two 3-diode series silicon legs (no rectifier tube). Both ends of choke TR2 (125C1A) and both 5881 plates print +470 V on A-FB. Droppers: 4.7 k/1 W to +450 V (PI), 27 k/1 W to +390 V (Normal), 56 k/1 W to +250 V (Bass). Bias: silicon diode off AC tap into 8 uF/150 V (+ to ground), 10 k series, 8 uF/150 V (+ to ground) and 56 k bleeder -> -58 V.')
-for x, dU, dM, dL, lab in [(44, "DR1", "DR2", "DR3", "HT_A"),
-                            (64, "DR4", "DR5", "DR6", "HT_B")]:
+s.note('Power — TR1 (125P7A) centre-tapped HT winding feeding two 3-diode series silicon legs (no rectifier tube), then two 20 µF · 600 V reservoir capacitors in parallel, ahead of the standby switch. Both ends of choke TR2 (125C1A) and both 5881 plates print +470 V on A-FB. Droppers: 4.7 k/1 W to +450 V (PI), 27 k/1 W to +390 V (Normal), 56 k/1 W to +250 V (Bass). Bias: silicon diode off AC tap into 8 uF/150 V (+ to ground), 10 k series, 8 uF/150 V (+ to ground) and 56 k bleeder -> -58 V.')
+# Mains side (schematic page): AC switch in one lead, 3 A fuse in the other. The
+# ground switch takes the .05-600 to either lead, on the cord side of both, and
+# is drawn resting on the switched lead's contact, as the source draws it.
+MY = PY - 20
+s.glabel("MAINS A", 30, MY - 5.08, 180)
+swl, swr = s.switch("SW1", "AC switch", 46, MY - 5.08, lx=-5.2, ly=-5.5)
+s.wire(30, MY - 5.08, swl, MY - 5.08)
+s.wire(swr, MY - 5.08, pt["pri1"][0], MY - 5.08)
+s.glabel("MAINS B", 30, MY + 5.08, 180)
+fl1, fr1 = s.fuse("F1", "3 A", 46, MY + 5.08, lx=-2.8, ly=4.5)
+s.wire(30, MY + 5.08, fl1, MY + 5.08)
+s.wire(fr1, MY + 5.08, pt["pri2"][0], MY + 5.08)
+YG = MY + 26.0
+s.gnd(38, YG)
+cgl, cgr = s.series_h("C", "CGND", ".05u 600V", 45, YG)
+s.wire(38, YG, cgl, YG)
+s.sym("SWITCH", "SW3", "ground switch", 57, YG, lx=-3.2, ly=-6.0)
+s.wire(cgr, YG, 51.92, YG)
+s.junction(36, MY - 5.08)
+s.wire(36, MY - 5.08, 36, YG - 11)
+s.wire(36, YG - 11, 62.08, YG - 11)
+s.wire(62.08, YG - 11, 62.08, YG)              # upper contact
+s.junction(32, MY + 5.08)
+s.wire(32, MY + 5.08, 32, YG + 8)
+s.wire(32, YG + 8, 62.08, YG + 8)
+s.wire(62.08, YG + 8, 62.08, YG + 4)           # lower contact: an open end
+
+for x, dU, dM, dL, lab in [(44 + PX, "DR1", "DR2", "DR3", "HT_A"),
+                            (64 + PX, "DR4", "DR5", "DR6", "HT_B")]:
     s.sym("DIODE_SS", dU, "Si", x, PY + 6, rot=270, lx=2.6, ly=-1.2, label_rot=0)
     s.sym("DIODE_SS", dM, "Si", x, PY + 16, rot=270, lx=2.6, ly=-1.2, label_rot=0)
     s.sym("DIODE_SS", dL, "Si", x, PY + 26, rot=270, lx=2.6, ly=-1.2, label_rot=0)
@@ -436,56 +484,61 @@ for x, dU, dM, dL, lab in [(44, "DR1", "DR2", "DR3", "HT_A"),
     s.wire(x, PY + 29.825, x, PY + 32)
     s.glabel(lab, x, PY - 3, 90)
     s.wire(x, PY, x, PY - 3)
-s.wire(44, PY + 32, 64, PY + 32)
-s.junction(54, PY + 32)
-s.wire(54, PY + 32, 54, PY + 40)
-s.wire(54, PY + 40, 96, PY + 40)
-s.sym("C", "C10", "20u 600V", 96, PY + 43.81)
-s.gnd(96, PY + 47.62)
-s.junction(96, PY + 40)
-s.wire(96, PY + 40, 96, PY + 34)
-s.glabel("BP470", 96, PY + 34, 90)
-s.sym("CHOKE", "L1", "125C1A", 114, PY + 40)
-s.wire(96, PY + 40, 106.38, PY + 40)
-s.wire(121.62, PY + 40, 132, PY + 40)
-s.sym("C", "C11", "20u 600V", 132, PY + 43.81)
-s.gnd(132, PY + 47.62)
-s.junction(132, PY + 40)
-s.wire(132, PY + 40, 132, PY + 34)
-s.glabel("BP470B", 132, PY + 34, 90)
-s.wire(132, PY + 40, 138, PY + 40)
-dl2, dr2 = s.series_h("R", "RD1", "4.7k 1W", 148, PY + 40)
-s.wire(138, PY + 40, dl2, PY + 40)
-s.wire(dr2, PY + 40, 162, PY + 40)
-s.sym("C", "C12", "20u 600V", 162, PY + 43.81)
-s.gnd(162, PY + 47.62)
-s.junction(162, PY + 40)
-s.wire(162, PY + 40, 162, PY + 34)
-s.glabel("BP450", 162, PY + 34, 90)
-dl3, dr3 = s.series_h("R", "RD2", "27k 1W", 176, PY + 40)
-s.wire(162, PY + 40, dl3, PY + 40)
-s.wire(dr3, PY + 40, 190, PY + 40)
-s.sym("C", "C15", "20u 600V", 190, PY + 43.81)
-s.gnd(190, PY + 47.62)
-s.junction(190, PY + 40)
-s.wire(190, PY + 40, 190, PY + 34)
-s.glabel("BP390", 190, PY + 34, 90)
-s.junction(138, PY + 40)
-s.wire(138, PY + 40, 138, PY + 56)
-dl6, dr6 = s.series_h("R", "RD3", "56k 1W", 176, PY + 56)
-s.wire(138, PY + 56, dl6, PY + 56)
-s.wire(dr6, PY + 56, 190, PY + 56)
-s.sym("C", "C14", "20u 600V", 190, PY + 59.81)
-s.gnd(190, PY + 63.62)
-s.junction(190, PY + 56)
-s.wire(190, PY + 56, 198, PY + 56)
-s.glabel("BP250", 198, PY + 56, 0)
+s.wire(94, PY + 32, 114, PY + 32)
+s.junction(104, PY + 32)
+s.wire(104, PY + 32, 104, PY + 40)
+# reservoir: two cans in parallel, ahead of the standby switch
+s.wire(104, PY + 40, 132, PY + 40)
+for ref, cx in (("C10A", 104), ("C10B", 122)):
+    s.sym("C", ref, "20u 600V", cx, PY + 43.81)
+    s.gnd(cx, PY + 47.62)
+    s.junction(cx, PY + 40)
+sbl, sbr = s.switch("SW2", "standby", 137.08, PY + 40, lx=-4.0, ly=-5.5)
+s.wire(sbr, PY + 40, 146, PY + 40)
+s.junction(146, PY + 40)
+s.wire(146, PY + 40, 146, PY + 34)
+s.glabel("BP470", 146, PY + 34, 90)
+s.sym("CHOKE", "L1", "125C1A", 164, PY + 40)
+s.wire(146, PY + 40, 156.38, PY + 40)
+s.wire(171.62, PY + 40, 182, PY + 40)
+s.sym("C", "C11", "20u 600V", 182, PY + 43.81)
+s.gnd(182, PY + 47.62)
+s.junction(182, PY + 40)
+s.wire(182, PY + 40, 182, PY + 34)
+s.glabel("BP470B", 182, PY + 34, 90)
+s.wire(182, PY + 40, 188, PY + 40)
+dl2, dr2 = s.series_h("R", "RD1", "4.7k 1W", 198, PY + 40)
+s.wire(188, PY + 40, dl2, PY + 40)
+s.wire(dr2, PY + 40, 212, PY + 40)
+s.sym("C", "C12", "20u 600V", 212, PY + 43.81)
+s.gnd(212, PY + 47.62)
+s.junction(212, PY + 40)
+s.wire(212, PY + 40, 212, PY + 34)
+s.glabel("BP450", 212, PY + 34, 90)
+dl3, dr3 = s.series_h("R", "RD2", "27k 1W", 226, PY + 40)
+s.wire(212, PY + 40, dl3, PY + 40)
+s.wire(dr3, PY + 40, 240, PY + 40)
+s.sym("C", "C15", "20u 600V", 240, PY + 43.81)
+s.gnd(240, PY + 47.62)
+s.junction(240, PY + 40)
+s.wire(240, PY + 40, 240, PY + 34)
+s.glabel("BP390", 240, PY + 34, 90)
+s.junction(188, PY + 40)
+s.wire(188, PY + 40, 188, PY + 56)
+dl6, dr6 = s.series_h("R", "RD3", "56k 1W", 226, PY + 56)
+s.wire(188, PY + 56, dl6, PY + 56)
+s.wire(dr6, PY + 56, 240, PY + 56)
+s.sym("C", "C14", "20u 600V", 240, PY + 59.81)
+s.gnd(240, PY + 63.62)
+s.junction(240, PY + 56)
+s.wire(240, PY + 56, 248, PY + 56)
+s.glabel("BP250", 248, PY + 56, 0)
 
 # ============================ BIAS SUPPLY =====================================
 BSY = 304.0
 # A-FB both pages: HT_TAP (red-blue) -> DB1 (cathode + on AC tap, anode -
 # on negative node) -> C13 (8u 150V, + to gnd) -> RB1 (10k) -> C16 (8u 150V,
-# + to gnd) + RB2 (56k bleeder to gnd) -> NBIAS (-58 V).
+# + to gnd) + RB2 (56k bleeder to gnd) -> -58V bias line (netlist NBIAS).
 s.glabel("HT_TAP", 224, BSY, 180)
 s.wire(224, BSY, 232.92, BSY)
 s.sym("DIODE_SS", "DB1", "Si", 238, BSY, rot=180, lx=-2.4, ly=-5.4, label_rot=0)
@@ -504,11 +557,11 @@ s.wire(286, BSY, dl5, BSY)
 s.wire(dr5, BSY, 314, BSY)
 s.gnd(314, BSY)
 s.wire(286, BSY, 286, BSY - 8)
-s.glabel("NBIAS", 286, BSY - 8, 90)
+s.glabel("-58V", 286, BSY - 8, 90)
 s.text("Bias supply (A-FB): Si diode off AC tap -> 8 µF/150 V (+ gnd) -> 10 k -> 8 µF/150 V (+ gnd) || 56 k -> -58 V.", 224, 317, 1.1)
 
 s.write(OUT, [
     "Two full channels (Bass, Normal), AC-coupled ahead of 470k mixing resistors into a long-tailed-pair phase inverter (no 500 pF cap) and fixed-bias 5881 pair off a solid-state rectifier (two 3-diode silicon legs; no rectifier tube).",
-    "Heaters, PT primary, ground switch, 3 A fuse and standby switch omitted; no factory board layout redrawn in layout.yaml.",
+    "Omitted: the 6.3 V heater winding (centre tap grounded), the pilot light and the two speakers. Jacks are drawn with nothing plugged in. No board layout has been drawn for this circuit yet.",
 ])
 print(f"wrote {OUT}")

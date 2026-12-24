@@ -84,11 +84,8 @@ amps:
     - pin: VR1.3
       reason: "The Bass-channel Bass control is a rheostat: the A-FB layout page wires only its wiper and one end lug (the 820 foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
       added: 2026-12-24
-    - pin: T1.1
-      reason: "The mains side is outside this drawing (PT primary, ground switch, 3 A fuse and standby switch are omitted per meta.yaml and the sheet's notes), and netlist.cir models no transformer, so the primary pins carry no lead."
-      added: 2026-12-24
-    - pin: T1.2
-      reason: "The mains side is outside this drawing (PT primary, ground switch, 3 A fuse and standby switch are omitted per meta.yaml and the sheet's notes), and netlist.cir models no transformer, so the primary pins carry no lead."
+    - pin: VR4.1
+      reason: "The Normal-channel Bass control is a rheostat: the A-FB layout page wires only its wiper (to the Treble pot's tap) and one end lug (to the 6.8k foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
       added: 2026-12-24
 
   6g6b:
