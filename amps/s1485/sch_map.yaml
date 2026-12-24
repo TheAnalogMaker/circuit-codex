@@ -1,0 +1,27 @@
+# amps/s1485/sch_map.yaml — schematic <-> netlist reconciliation.
+# See docs/schematic-nets.md.
+
+anchors:
+  # The netlist drives all four 6L6GC plates at the printed 500 V centre-tap
+  # rail and models no output-transformer primary resistance, so all four plate
+  # ends and both centre taps represent one DC node (PLATE).
+  T2.1: PLATE              # T2 primary, V8 plate end
+  T2.2: PLATE              # T2 primary centre tap (500 V rail)
+  T2.3: PLATE              # T2 primary, V7 plate end
+  T3.1: PLATE              # T3 primary, V10 plate end
+  T3.2: PLATE              # T3 primary centre tap (500 V rail)
+  T3.3: PLATE              # T3 primary, V9 plate end
+
+element_pins:
+  # Each V2 half's grid is the wiper of its channel's VOLUME control, whose
+  # bottom end is grounded; the netlist models that path as a 1 M leak.
+  RG2A: [R20.2, R20.3]     # channel 1 VOLUME, wiper -> grounded end
+  RG2B: [R21.2, R21.3]     # channel 2 VOLUME, wiper -> grounded end
+
+# Transformer terminals drawn as global labels rather than a T1 symbol.
+winding_labels:
+  HT1_A: ht_a      # upper HT winding (3.2 ohm), C26/C27 junction
+  HT1_B: ht_b      # its other end; doubler diodes D1 and D2
+  HT2_A: ht_a      # lower HT winding (3.4 ohm), C28/C29 junction
+  HT2_B: ht_b      # its other end; doubler diodes D3 and D4
+  BIAS_AC: bias    # bias winding live end (4.2 ohm), bias rectifier D5

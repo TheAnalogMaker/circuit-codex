@@ -1,0 +1,27 @@
+# amps/6g9a/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T3.1: BP365              # OT primary, V5 plate end — primary DCR omitted
+  T3.2: BP365              # OT primary centre tap (+365 V reservoir)
+  T3.3: BP365              # OT primary, V6 plate end
+  T3.4: "0"                # OT secondary hot — secondary DCR folded into ground
+                           # (RNFB's return)
+  L1.1: BP365              # choke TR2-125C3A reservoir end (+365 V)
+  L1.2: BP364              # choke TR2-125C3A post-choke end (node A, +364 V)
+  VR8.2: NBIAS             # 250 kΩ-A Intensity pot wiper (BIAS GRID -> RG5/RG6)
+  VR8.3: NBIAS             # 250 kΩ-A Intensity pot cold lug (-45 V bias supply):
+                           # output grids draw no DC current, so cold lug and
+                           # wiper share DC node NBIAS
+
+# Input jacks JN1, JN2, JB1 and JB2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of the two 68 k resistors
+# of each channel where netlist.cir has them, grid to ground, and shorts the
+# 1 M leaks RG1A and RG2A, which the netlist therefore leaves out.
+
+element_pins:
+  # Neither H-FA page draws a discrete grid leak at V1B or V2B. Each grid's DC
+  # return to ground is its 1 M-A Volume pot (wiper -> track -> grounded lug).
+  RG1B: [VR3.2, VR3.3]
+  RG2B: [VR6.2, VR6.3]

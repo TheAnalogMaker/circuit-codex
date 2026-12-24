@@ -1,0 +1,78 @@
+# Printed voltage chart read directly from the published 6G6 (B-FA) drawing,
+# both pages (schematic p. 1 and layout p. 2). Notice printed on both pages:
+# "Voltages read to ground with electronic voltmeter. Values shown + or - 20%."
+# Tube pins take 20%; B+ rails carry the 8% internal target this corpus uses.
+# Only the two ends of the choke (TR2-125C1A) are driven directly — BP450
+# (post-standby / OT centre tap) and BPB (node B, choke output feeding 5881
+# screens and dropper chain). All three lower rails (BP425, BPA, BP250) are
+# derived through the drawn droppers and checked against the printed chart.
+#
+# DISPUTED RAIL ASSIGNMENT ON B-FA: both p. 1 and p. 2 literally flag V2's
+# (Bass second tube's) two 100 kOhm plate loads with boxed "A" (BPA, +375 V)
+# rather than the +250 V lane (BP250). Simulated strictly as drawn, BPA and
+# BP250 collapse together to ~315 V because RD2 (27 kOhm) carries V2+V3 while
+# RD3 (56 kOhm) carries only V1. Moving V2A/V2B onto BP250 (where the
+# Bass channel's second tube sits on the later 6G6-A and 6G6-B) brings every rail and tube pin within 6% of the
+# printed chart: BPA = 374.2 V, BP250 = 247.8 V, P1A = 136.0 V, K1A = 1.37 V,
+# K1B = 136.3 V, P2A/P2B = 160.9 V, K2A/K2B = 1.30 V, P3A = 247.1 V,
+# K3A = 1.91 V, P3B = 214.6 V, K3B = 1.96 V, P4A = 312.4 V, P4B = 303.1 V,
+# KPI = 32.2 V.
+source: "Fender 'Bassman' Model 6G6 drawing (B-FA, P/B), schematic p. 1 and layout p. 2 (https://schematicheaven.net/fenderamps/bassman_6g6_schem.pdf), printed voltages: +450 (both 5881 plates on p. 1 and p. 2, and post-choke node B / 5881 screens on both pages; the vertical pre-choke label beside TR2 on p. 1 and the standby eyelet label on p. 2 have a filled middle digit and are unclear), +425 (PI plate lane), +375 (node A, Normal lane), +250 (Bass V1 lane), -56 (printed on the bias line on both pages, not at pin 5); tube pins +140/+1.3 (V1A), +140 (V1B CF cathode), +160/+1.3 (V2A), +160/+1.3 (V2B), +240/+1.8 (V3A; the last digit is partly filled on both pages), +220/+2 (V3B), +305 (V4A 82k plate), +300 (V4B 100k plate), +33 (PI joined cathodes)."
+output_plate_chart: 450   # printed at both 5881 plates on p. 1 and p. 2; see docs/schema.md
+nodes:
+  BP450: { chart: 450, tol_pct: 8, note: "post-standby lane and OT primary centre tap (5881 plates, primary DCR omitted) — driven directly. The vertical label beside TR2 on p. 1 (and the leftmost eyelet on p. 2) has a filled/unclear middle digit; both 5881 plates clearly print +450 V on both pages." }
+  BPB:   { chart: 450, tol_pct: 8, note: "node B, choke (TR2-125C1A) output — driven directly; feeds the two 470 Ω · 1 W screen resistors (printed +450 V on the screen feed on p. 1 and at the 5881 screen tie point on p. 2) and both dropper branches (4.7 kΩ and 56 kΩ)." }
+  BP425: { chart: 425, tol_pct: 8, note: "phase-inverter plate lane — derived from node B through the printed 4.7 kΩ · 1 W dropper (419.6 V as drawn; 428.1 V with V2 on BP250)." }
+  BPA:
+    chart: 375
+    tol_pct: 8
+    disputed: true
+    dispute_note: "Both pages of B-FA literally flag V2A/V2B (Bass second tube) with boxed 'A' (this +375 V rail) alongside V3A/V3B (Normal), leaving only V1A/V1B on the +250 V rail (BP250). With V2 on BPA, RD2 (27 kΩ) carries four triodes (~3.9 mA) instead of two (~2.0 mA), dropping BPA to 315.1 V (−16.0% vs +375 V). Moving V2 onto BP250 — the lane the later 6G6-A and 6G6-B use for the Bass channel's second tube — yields BPA = 374.2 V (−0.2%). The drawing is followed literally; the printed chart reflects V2 fed from BP250."
+  BP250:
+    chart: 250
+    tol_pct: 8
+    disputed: true
+    dispute_note: "Half of the same B-FA rail-assignment contradiction as BPA. With only V1A/V1B on BP250, RD3 (56 kΩ) carries ~2.4 mA instead of ~3.6 mA, pushing BP250 up to 315.2 V (+26.1% vs +250 V). With V2A/V2B on BP250 (matching 6G6-A and 6G6-B), BP250 drops to 247.8 V (−0.9%)."
+  P1A:
+    chart: 140
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Inherits the elevated BP250 rail (315.2 V vs 250 V) caused by B-FA flagging V2 with boxed 'A': simulates at 178.1 V (+27.2%). With V2 on BP250, P1A simulates at 136.0 V (−2.9%)."
+  K1A:
+    chart: 1.3
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Inherits the elevated BP250 rail: simulates at 1.68 V (+29.4%). With V2 on BP250, K1A simulates at 1.37 V (+5.6%)."
+  K1B:
+    chart: 140
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Direct-coupled cathode follower off P1A, so it inherits the elevated BP250 rail: simulates at 178.5 V (+27.5%). With V2 on BP250, K1B simulates at 136.3 V (−2.6%)."
+  P2A:
+    chart: 160
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Drawn with boxed 'A' on both B-FA pages, so its 100 kΩ load sits on BPA (315.1 V as drawn) and simulates at 207.0 V (+29.4% vs +160 V). By Ohm's law, the printed 1.3 V across 1.5 kΩ is 0.87 mA, placing the rail at 160 + 87 = 247 V (BP250), not 375 V. With V2 on BP250, P2A simulates at 160.9 V (+0.6%)."
+  K2A:
+    chart: 1.3
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Half of the same B-FA rail-assignment contradiction as P2A: simulates at 1.62 V (+24.8%). With V2 on BP250, K2A simulates at 1.30 V (+0.3%)."
+  P2B:
+    chart: 160
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Drawn with boxed 'A' on both B-FA pages alongside P2A, simulating at 207.0 V (+29.4% vs +160 V). With V2 on BP250, P2B simulates at 160.9 V (+0.6%)."
+  K2B:
+    chart: 1.3
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Half of the same B-FA rail-assignment contradiction as P2B: simulates at 1.62 V (+24.8%). With V2 on BP250, K2B simulates at 1.30 V (+0.3%)."
+  P3A:   { chart: 240, tol_pct: 20, note: "Normal ch. V3A plate, 100 kΩ off node A (207.0 V as drawn, −13.8%; 247.1 V with V2 on BP250)." }
+  K3A:   { chart: 1.8, tol_pct: 20, note: "Normal ch. V3A cathode, 1.5 kΩ (bypassed by 25 µF · 25 V). The last digit is partly filled on both pages and is read as 8; (375 − 240) / 100 kΩ × 1.5 kΩ ≈ 2.0 V supports 1.8 rather than 1.3." }
+  P3B:   { chart: 220, tol_pct: 20, note: "Normal ch. V3B plate, 220 kΩ off node A (178.1 V as drawn, −19.1%; 214.6 V with V2 on BP250)." }
+  K3B:   { chart: 2.0, tol_pct: 20, note: "Normal ch. V3B cathode, 2.7 kΩ (bypassed by 0.1 µF)." }
+  P4A:   { chart: 305, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% (hot) side off BP425." }
+  P4B:   { chart: 300, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% (cold) side off BP425." }
+  KPI:   { chart: 33,  tol_pct: 20, note: "phase-inverter joined cathodes, above the 820 Ω resistor." }
+  NBIAS: { chart: -56, tol_pct: 8,  note: "bias line feeding the two 220 kΩ · 5% grid resistors, lettered −56 V on both pages; the netlist drives this node, so it is not a test. Neither page prints a figure at the 5881 grid pins (pin 5)." }

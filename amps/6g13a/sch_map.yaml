@@ -1,0 +1,25 @@
+# amps/6g13a/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/6g13a/schematic.kicad_sch and netlist.cir.
+
+anchors:
+  TR3.1: B_RES             # OT primary, V7 plate end — primary DCR omitted
+  TR3.2: B_RES             # OT primary centre tap
+  TR3.3: B_RES             # OT primary, V8 plate end
+  TR3.4: "0"               # OT secondary hot — secondary DCR folded into ground
+                           # (the RNFB return)
+
+# Input jacks J1N, J2N, J1V and J2V draw their normalling contacts (cx:JACK_SW),
+# closed with nothing plugged in: jack 1's contact grounds its tip (shorting
+# the 1 MOhm leak RG1A / RG2A) and jack 2's contact ties its tip to jack 1's,
+# putting both 68 kOhm stoppers (R1H/R1N and R2H/R2N) from grid to ground as
+# netlist.cir models them.
+
+element_pins:
+  # netlist RG1B / RG2B (1 MOhm to ground) stand for the DC grid return of
+  # Normal V1B / Vibrato V2B through each channel's 1 MOhm-A Volume pot
+  # (wiper pin 2 -> grounded cold lug pin 3).
+  RG1B: [VRV1.2, VRV1.3]
+  RG2B: [VRV2.2, VRV2.3]
+
+# Do NOT set schematic_claim: verified until a maintainer reviews the sheet.

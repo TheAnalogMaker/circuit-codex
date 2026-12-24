@@ -1,0 +1,29 @@
+# amps/6g9/sch_map.yaml — schematic <-> netlist reconciliation.
+# Every line below states a real abstraction between the drawn sheet and the DC
+# netlist so verify_schematic_nets.py proves equivalence honestly.
+
+anchors:
+  TR3.1: BR                # OT primary, V5 plate end — primary DCR omitted
+  TR3.2: BR                # OT primary centre tap (+400 V)
+  TR3.3: BR                # OT primary, V6 plate end — primary DCR omitted
+  TR3.4: "0"               # OT secondary hot — secondary DCR folded into ground
+                           # (the RNFB 27 kΩ return)
+  TR3.5: "0"               # OT secondary cold — grounded on the sheet
+
+# Input jacks JB1, JB2, JN1 and JN2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of the two 68 kΩ
+# stoppers of each channel where netlist.cir has them, grid to ground, and
+# shorts the 1 MΩ leaks RG1A and RG2A, which the netlist therefore leaves out.
+
+series_bridge:
+  VRINT: "250 kΩ-A Intensity control in the −22.5 V bias line — the output
+    grids draw no grid current, so no DC flows through the pot and both the
+    cold end (pin 3, −22.5 V) and wiper (pin 2, to the 220 kΩ grid leaks) are
+    the one node NBIAS."
+
+element_pins:
+  # No separate grid leak is drawn at V1B or V2B on D-FA. Each grid's DC return
+  # is its 1 MΩ-A Volume pot (wiper -> track -> grounded end); RG1B and RG2B in
+  # netlist.cir stand for those returns.
+  RG1B: [VRV1.2, VRV1.3]
+  RG2B: [VRV2.2, VRV2.3]

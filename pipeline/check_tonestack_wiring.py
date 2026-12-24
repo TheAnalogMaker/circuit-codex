@@ -168,6 +168,10 @@ UNCHECKED_NETWORKS = {
     # --- single-knob blends: the pot divides between a treble path and a cut
     # path, so its wiper sits on a third live net. tonestack.js models the cut
     # (trebleCutElements) but not the blend, and the two are different networks.
+    "5c5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot runs from Channel 1's coupler node through 500 pF to one end and "
+           "through 0.005 uF to ground from the other, with its wiper on the shared "
+           "V3A grid mixing node (both pages). No lab model.",
     "5c4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "from the channel 1 coupler and a 0.005 uF cut path to ground, with its wiper "
            "feeding the mixed V3A grid. No lab model.",
@@ -177,6 +181,9 @@ UNCHECKED_NETWORKS = {
            "together to feed V1B's grid. No lab model.",
     "5d3": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "and a 0.005 uF cut path, with its wiper feeding the next grid. No lab model.",
+    "5d5": "Single-knob blend as the 5D3 draws it: the 1 M tone pot divides between a "
+           "500 pF mica treble path (from channel 1's coupler node) and a 0.005 uF cut "
+           "path, with its wiper feeding the V3A grid bus. No lab model.",
     "5e2": "Pre-volume single-knob blend (E-EE, both pages): 500 pF from V1A's plate to "
            "one end of the 250 k tone pot, 0.005 uF from the other end to ground, and "
            "the tone wiper tied to the 1 M volume pot's top lug alongside the 100 k "
@@ -190,6 +197,11 @@ UNCHECKED_NETWORKS = {
            "the V2A grid line the two volumes' end lugs feed (the volumes are fed on their "
            "wipers). Drawn plate-to-PI-grid until the 2026-10-03 V1 audit found both "
            "drawings had it wrong (F-EE, both pages). No lab model.",
+    "5e5": "Single-knob blend inside the interactive volume pair, the 5E3's network: "
+           "the 1 M tone pot runs from the instrument volume's wiper (the C1 coupler "
+           "node) through 500 pF mica to one end and through 0.005 uF to ground from "
+           "the other, with its wiper on the V3A driver grid line fed by the two "
+           "wiper-fed volume pots' end lugs. No lab model.",
     "5e9a": "Single-knob blend as the 5E3 and 5G9 draw it (500 pF treble path, "
             "0.005 uF cut), wiper on the mixing node feeding V2A's grid directly. "
             "No lab model.",
@@ -243,6 +255,10 @@ UNCHECKED_NETWORKS = {
              "No lab model.",
 
     # --- networks the lab has no `kind` for at all.
+    "6g6:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
+                "0.25 uF capacitors and a 56 kOhm resistor feeding a 25 kOhm-L Bass "
+                "rheostat ahead of a 250 kOhm-A Volume pot, plus a post-V2B 100 kOhm-L "
+                "Treble control. No lab model.",
     "6g6a:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
                  "0.25 uF capacitors, a 100 pF + 27 kOhm treble branch and a 27 kOhm "
                  "series resistor into a 25 kOhm-L Bass rheostat, plus a 100 kOhm-L "
@@ -255,6 +271,12 @@ UNCHECKED_NETWORKS = {
                  "0.25 uF capacitors and a 10 kOhm dropper paralleled by a 25 kOhm Bass "
                  "control, and the channel's Treble control sitting in the shared driver "
                  "bottle's own signal path. No lab model.",
+    "6g8a:normal": "Tapped-treble ladder (100 kOhm slope, 250 pF treble, 350 kOhm-A "
+                   "treble pot with 70 kOhm tap, 0.1 uF mid cap to tap, 0.05 uF bass "
+                   "cap to 6.8 kOhm foot, 250 kOhm-A bass rheostat, 0.003 uF cold-lug "
+                   "bleed). No lab model yet.",
+    "6g8a:vibrato": "Second copy of the 6G8-A tapped-treble ladder on the Vibrato "
+                    "channel (identical values to Normal). No lab model yet.",
     "ac15": "Top Cut is a differential control — 250 kOhm and 0.005 uF across the two "
             "phase-inverter outputs — not a stack fed from one stage. The Vibrato "
             "channel's switched TONE I / TONE II voicing network is annotation only. "
@@ -269,9 +291,18 @@ UNCHECKED_NETWORKS = {
              "input, whose foot goes to ground through 0.01 uF and whose wiper is that same "
              "Volume-top node (all three Treble terminals used; factory sheet 185.11040). "
              "No lab model.",
+    "s1485": "Same per-channel Bass + Treble network as s1484, drawn twice between V1 and "
+             "V2 (100 kOhm into 1 MOhm Bass bridged by 0.0015 uF and 0.02 uF with a 68 kOhm "
+             "foot, 100 kOhm from Bass wiper to Volume top, and 1 MOhm Treble fed by 680 pF "
+             "with 0.01 uF to ground and wiper to Volume top). No lab model.",
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "5d8": "Wide-panel tweed cathode-follower treble/bass network (Fender drawing F-ED): "
+           "220 pF feeds the 1 MOhm Treble pot (0.003 uF shunt to ground), while 0.1 uF feeds "
+           "a 270 kOhm leak and a 270 kOhm series resistor into a 2 MOhm Bass pot bridged by "
+           "100 pF (hot to wiper) and 0.0047 uF (wiper to cold) over a 56 kOhm foot resistor, "
+           "with 270 kOhm linking Bass wiper to Treble wiper. No lab model.",
     "b15nf": "Two identical passive Bass + Treble boards (one per channel), related to "
              "the B-15N James board but with a difference the james model does not "
              "represent: a 270 kOhm resistor shunts the Bass wiper node to ground. "
@@ -295,6 +326,10 @@ UNCHECKED_NETWORKS = {
              "Treble pot of unprinted value over 0.01 uF; 100 kOhm linking the two wipers "
              "to the top of the 1 MOhm log Volume pot) plus a 6-position FAC series-cap "
              "selector after V1B. No lab model.",
+    "6g13a": "Tapped-treble ladder on both channels (100 kOhm slope, 250 pF treble, "
+             "350 kOhm / 70 kOhm tap Treble pot, 0.003 uF cold-lug bleed, 0.1 uF to "
+             "tap, 0.02 uF to 6.8 kOhm Bass foot, 250 kOhm-A Bass rheostat; K-FJ). "
+             "Same topology as 6G6-B Normal; no corpus.js preset yet.",
 }
 
 
@@ -378,6 +413,32 @@ def _sheet(amp: str, path=None) -> Path:
     return Path(path) if path else ROOT / "amps" / amp / "schematic.kicad_sch"
 
 
+def _bass_rheostat(nets, amp: str, ref: str, n4, out):
+    """The bass pot as a rheostat from N4 to the foot; returns the foot node.
+
+    Two wirings are the same rheostat. Schematic pages strap the wiper to one
+    end lug. Layout pages often leave one end lug bare (waived in
+    sch_open_pins.yaml), so the wiper and the other end lug carry the circuit."""
+    wiper = nets.pin(ref, POT_WIPER)
+    ends = [nets.pin(ref, p) for p in POT_ENDS]
+    if wiper == out:
+        raise Fail(f"{amp}: bass pot {ref} wiper reaches the output — "
+                   "that is the joined wiring, not the ladder the preset claims")
+    members = nets.nets()
+    live = [e for e in ends if len(members.get(e, ())) > 1]
+    if len(members.get(wiper, ())) < 2:
+        raise Fail(f"{amp}: bass pot {ref} wiper is not connected")
+    if len(live) == 2 and wiper not in ends:
+        raise Fail(f"{amp}: bass pot {ref} wiper is not strapped — the "
+                   "sheet draws a rheostat, so the wiper ties to one end of its track")
+    if not live or len(set(live) | {wiper}) != 2:
+        raise Fail(f"{amp}: bass pot {ref} is wired neither as a strapped rheostat "
+                   "nor with one live end lug and one bare end lug")
+    if n4 not in (*live, wiper):
+        raise Fail(f"{amp}: bass pot {ref} does not sit on the bass-cap node")
+    return next(x for x in (*live, wiper) if x != n4)
+
+
 def check_ladder(amp: str, spec: dict, path=None) -> list:
     """The published-sheet wiring: treble-wiper-only output, bass rheostat,
     mid cap into the mid pot's wiper (or onto the fixed leg's top)."""
@@ -412,18 +473,8 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
         out = nets.pin(r["treblePot"], POT_WIPER)
         _pot(nets, r["treblePot"], (n3, n4), out, amp)
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
-        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
-        bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
-        if bwiper == out:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output — "
-                       "that is the joined wiring, not the ladder the preset claims")
+        # Bass pot: a rheostat from N4 down to N5.
+        n5 = _bass_rheostat(nets, amp, r["bassPot"], n4, out)
 
         if "midPot" in r:
             pins = {p: nets.pin(r["midPot"], p) for p in ("1", "2", "3")}
@@ -513,17 +564,8 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: treble bleed cap {r['trebleBleedCap']} does not run from "
                        f"{tp}'s cold end lug to ground")
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
-        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
-        bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
-        if bwiper == out:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output")
+        # Bass pot: a rheostat from N4 down to N5.
+        n5 = _bass_rheostat(nets, amp, r["bassPot"], n4, out)
 
         mc = [nets.pin(r["midCap"], "1"), nets.pin(r["midCap"], "2")]
         if {n2, n5} != set(mc):
@@ -1004,6 +1046,19 @@ def selftest() -> int:
          "track bridged)",
          lambda sch: _delete_wires_at(sch, _pin_xy("b15n", "CTB2", "2")),
          "CTB2"),
+        ("aa763-deluxe", None,
+         "the wiper lead deleted from a Bass pot that already has one bare end lug",
+         lambda sch: _delete_wires_at(sch, _pin_xy("aa763-deluxe", "VRBN", POT_WIPER)),
+         "VRBN"),
+        ("aa763-deluxe", None,
+         "the one live end lug's lead deleted from the same Bass pot",
+         lambda sch: _delete_wires_at(sch, _pin_xy("aa763-deluxe", "VRBN", "3")),
+         "VRBN"),
+        ("aa763-deluxe", None,
+         "the same Bass pot's wiper lead moved onto its live end lug",
+         lambda sch: _move_wire_end(sch, _pin_xy("aa763-deluxe", "VRBN", POT_WIPER),
+                                    _pin_xy("aa763-deluxe", "VRBN", "3")),
+         "VRBN"),
     ]
     fails = []
     for amp, channel, label, edit, ref in cases:

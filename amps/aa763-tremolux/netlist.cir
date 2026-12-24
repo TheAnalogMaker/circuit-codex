@@ -1,0 +1,120 @@
+* AA763 (Blackface Tremolux-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published
+* "TREMOLUX-AMP AA763" (drawing code I-FC) component values (see meta.yaml);
+* no drawing reproduced. Preamp tubes V1 and V2 are labelled 7025 on the
+* factory drawing — an equivalent of the 12AX7 (reference/tubes/12ax7.yaml
+* also_known_as). Tremolo bottle V3 is labelled 12AX7, phase inverter V4 is
+* labelled 12AT7, and the output pair V5/V6 is labelled 6L6GC.
+*
+* SHARED CATHODE NETWORK. The schematic carries boxed letters where a lead
+* jumps across the sheet. Box [C] (node KA) joins the Normal second stage (V1B)
+* and the Vibrato second stage (V2B) onto ONE 820 Ohm / 25 uF cathode network,
+* drawn at the Normal stage on the schematic and wired on the layout with a
+* horizontal jumper from V1 pin 8 to V2 pin 8. Both triodes' plate current
+* passes through that single 820 Ohm resistor.
+*
+* DC conventions. One printed rail is DRIVEN at its charted value; the two
+* lower rails are DERIVED through the drawing's printed 10 kOhm droppers, so
+* their simulated values check the chart rather than echo it:
+*   BP1 = +410 V — post-choke node [A] and 6L6GC plates (OT primary DCR omitted;
+*                  the +415 V OT centre tap sits 5 V above [A]
+*                  across choke TR2, 125C3A). Also feeds the 6L6GC screens
+*                  through 470 Ohm · 1 W stoppers.
+*   BP1 -> 10k -> BC (printed +340 V on schematic) — phase-inverter plate rail.
+*   BC  -> 10k -> BD (drawing node [B], printed +300 V) — preamp plate rail
+*                  feeding all four 100 kOhm 7025 plate loads.
+*
+* The negative-bias supply (TR1 HV tap -> 470 Ohm · 1 W -> bias rectifier ->
+* 25 uF · 50 V with + to ground -> 10 kOhm-L pot -> 22 kOhm to ground; raw
+* node printed -55 V, pot wiper -45 V) is replaced by an ideal -45 V source.
+* The DC-open coupling caps from the PI plates to the 6L6GC grids (C1, C2) and
+* the cathode bypass caps (CKN1, CKV1, CKA) are modelled because both leads
+* land on named DC nodes; open at DC, they move no operating point.
+*
+* INPUTS are modelled with nothing plugged in: jack 1's contact grounds its tip
+* and jack 2's contact ties its tip to jack 1's, so each first grid returns to
+* ground through its two 68 kOhm stoppers, and the 1 MOhm at jack 1 (RGN1,
+* RGV1) is shorted out. With no DC grid current this moves nothing.
+*
+* RGN2 and RGV2 are NOT discrete parts: I-FC draws no grid-leak resistor at
+* V1B or V2B; each stands for the 1 MOhm-A Volume pot returning that grid to
+* ground (sch_map element_pins).
+*
+* EXCLUDED — tremolo bottle V3 (12AX7), both halves: V3A is a running
+* phase-shift oscillator (+270 V plate / +1.9 V cathode) and V3B drives the
+* optocoupler's neon lamp (+350 V plate / +5.0 V cathode), with V3B's grid tied
+* directly to V3A's grid on both pages. Both tap the driven node [A]
+* (BP1 = +410 V), so excluding V3 shifts no gated node.
+.include models/12ax7.inc
+.include models/12at7.inc
+.include models/6l6gc.inc
+
+VBP1 BP1 0 DC 410
+VBIAS NBIAS 0 DC -45
+
+* Rail droppers (BOM RD1, RD2): BP1 (+410 V) -> 10k -> BC (+340 V) -> 10k -> BD (+300 V)
+RD1 BP1 BC 10k
+RD2 BC BD 10k
+
+* --- Normal channel input V1A (7025 / 12AX7): 100k plate, 1.5k || 25uF cathode,
+*     grid returned to ground through paired 68k stoppers (jacks unplugged).
+RLN1 BD PN1 100k
+XV1A PN1 GN1 KN1 12AX7
+R1n GN1 0 68k
+R2n GN1 0 68k
+RKN1 KN1 0 1500
+CKN1 KN1 0 25u
+
+* --- Normal channel 2nd stage V1B (7025 / 12AX7): 100k plate, grid returned to
+*     ground through the 1M-A volume pot (~0 V DC). Cathode on shared node KA [C].
+RLN2 BD PN2 100k
+XV1B PN2 GN2 KA 12AX7
+RGN2 GN2 0 1meg
+
+* --- Vibrato channel input V2A (7025 / 12AX7): identical topology to V1A.
+RLV1 BD PV1 100k
+XV2A PV1 GV1 KV1 12AX7
+R1v GV1 0 68k
+R2v GV1 0 68k
+RKV1 KV1 0 1500
+CKV1 KV1 0 25u
+
+* --- Vibrato channel 2nd stage V2B (7025 / 12AX7): 100k plate, grid returned
+*     through the 1M-A volume pot (~0 V DC). Cathode on shared node KA [C].
+RLV2 BD PV2 100k
+XV2B PV2 GV2 KA 12AX7
+RGV2 GV2 0 1meg
+
+* --- Shared cathode network [C]: ONE 820 Ohm || 25 uF carrying both V1B and V2B.
+RKA KA 0 820
+CKA KA 0 25u
+
+* --- Phase inverter V4 (12AT7 long-tailed pair): BOTH plate loads are 100k 5%
+*     on both pages; cathodes joined at
+*     KPI, 470 Ohm to tail junction JPI, 27k tail from JPI to feedback node NFB,
+*     both 1M grid leaks to JPI. NFB sits at the junction of 100 Ohm to ground
+*     and 820 Ohm from the speaker hot (OT secondary DCR folded into ground).
+RLPA BC PPIA 100k
+XV4A PPIA GPIA KPI 12AT7
+RGPA GPIA JPI 1meg
+RLPB BC PPIB 100k
+XV4B PPIB GPIB KPI 12AT7
+RGPB GPIB JPI 1meg
+RTAIL KPI JPI 470
+RT2 JPI NFB 27k
+RFB1 NFB 0 100
+RNFB NFB 0 820
+
+* --- Output pair V5/V6 (6L6GC, fixed bias): NO grid stoppers; grids straight
+*     to -45 V through 220k 5% leaks, screens off BP1 through 470 Ohm · 1 W,
+*     cathodes grounded, plates at BP1 (OT primary DCR omitted).
+RGL1 NBIAS G51 220k
+XV5 BP1 S51 G51 0 6L6GC
+RS1 BP1 S51 470
+RGL2 NBIAS G61 220k
+XV6 BP1 S61 G61 0 6L6GC
+RS2 BP1 S61 470
+
+* PI plate -> 6L6GC grid coupling caps (0.1u, DC-open).
+C1 PPIA G51 0.1u
+C2 PPIB G61 0.1u

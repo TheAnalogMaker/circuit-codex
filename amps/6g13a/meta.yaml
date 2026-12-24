@@ -1,0 +1,35 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "6g13a"
+name_style: "Brown Vibrasonic-style"
+family: other
+era:
+  start: 1961
+  end: 1963
+wattage: 40
+tubes: [7025, 7025, 12AX7, 12AX7, 7025, 7025, 5881, 5881]
+topology:
+  rectifier: { kind: solid-state, type: "silicon, three diodes per leg" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: per-channel-tb
+# Valve sections the tube complement supplies that the netlist does not
+# instantiate — declare, never infer.
+sections:
+  V3A: "excluded — vibrato oscillator: a running phase-shift oscillator has no static DC point"
+  V3B: "excluded — vibrato cathode follower: direct-coupled to V3A's oscillating plate, so it has no static DC point"
+  V4A: "unused — the factory schematic draws only one triode here and the layout leaves pins 1, 2 and 3 unwired"
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional
+  notation: us
+sources:
+  - desc: "Fender, \"Vibrasonic\" Model 6G13-A schematic and layout (drawing code K-FJ), two pages. Supplies every component value, the tube complement and socket pinouts, the printed voltage chart, and the transformer and choke part numbers (power transformer 67233, choke 125C1A, output transformer 45550 for 16 Ω or 45548 for 8 Ω). Both pages state that voltages are read to ground with an electronic voltmeter (±20%), resistors are ½ W 10% unless specified, and capacitors are at least 400 V unless specified. The two pages differ in a few details: the resistor from V3B's cathode toward Intensity has an ink-filled first digit on both, which looks like 8.2 MΩ on page 1 and 2.2 MΩ on page 2; the external speaker jack and the pot lugs (including a bare clockwise lug on both Bass controls) appear on page 2 only; and page 1's +175 V at V3B's cathode and −55 V on the bias line are left out of page 2. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/vibrasonic_6g13a_schem.pdf"
+  - desc: "Wikipedia, \"Fender Vibrasonic\". Supplies the 6G13-A production span (1961–1963) within the brownface Vibrasonic run, the 40 W nominal rating, and the 1×15-inch combo format."
+    url: "https://en.wikipedia.org/wiki/Fender_Vibrasonic"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]
