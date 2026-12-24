@@ -224,3 +224,19 @@ Every part value, tube pin and printed voltage matched. Fixed:
 
 Open: the 6V6GT's grid resistor is 220K on the schematic and 270K on the layout, both
 legible. We use 220K and state both.
+
+### B-15NF (Ampeg drawing for the B-12-NF and B-15-NF, page 58)
+
+Every part value we could read matched. Fixed:
+
+- Both treble controls had the wiper joined to the top end of the pot. Ampeg's line crosses
+  that wire without touching it.
+- The extension speaker jack was wired across the 16 ohm winding with one side grounded. It
+  switches the internal speaker from the 8 ohm tap to a series connection, and neither
+  side is grounded.
+- The second channel's jack was missing its shorting contact, the ground switch had only one
+  of its two positions, and the fuse was only in a note.
+- 430 V was given as the supply. Ampeg prints it at the two output plates.
+
+Open: the first digit of the bias voltage is blotted. We read it as 50 V negative. Several
+other digits are clogged and are listed on the page.
