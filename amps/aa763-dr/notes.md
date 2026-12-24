@@ -33,22 +33,24 @@ later [AB763](/amps/ab763/) (C-FD) drawing:
 
 ## Schematic page vs. layout page (J-FC)
 
-Both pages of J-FC were traced independently. Every component value and every
-socket pin assignment agrees, with six drawing differences between the two
-pages:
+The component values on the two pages of J-FC agree. Socket pin numbers and
+transformer lead colours are printed on the layout page only. The pages differ
+in these points:
 
-- **Bass potentiometer lugs:** the schematic page straps each Bass control's
-  wiper to its clockwise lug (both on the 0.1 µF / Treble counter-clockwise
-  node), while the layout page leaves the clockwise lug bare and wires only the
-  wiper and the counter-clockwise lug (at 0.033 µF and 6.8 kΩ). Both wire the
-  same rheostat; the schematic here follows the layout's bare lug.
+- **Bass potentiometer lugs:** the schematic page draws each Bass control as a
+  plain variable resistor and shows no lugs. The layout page leaves the
+  clockwise lug bare and wires only the wiper and the counter-clockwise lug (at
+  0.033 µF and 6.8 kΩ); the schematic here follows it.
 - **Phase-inverter tail-junction voltage:** **+75.5 V** at the
   470 Ω / 27 kΩ / 1 MΩ junction is printed on the schematic page only.
+- **Where +420 V is lettered:** at the output transformer's centre tap, after
+  the standby switch, on the schematic page; on the board terminal fed by the
+  rectifier, before the switch, on the layout page. The two points are joined
+  when the standby switch is closed.
 - **Filter-capacitor bank and droppers:** the five 16 µF · 450 V filter
   capacitors (including the two parallel reservoir cans ahead of the standby
-  switch) and the two 10 kΩ B+ droppers are drawn on the schematic page only;
-  on the under-chassis layout page they sit in the top-side filter pan, fed
-  through grommet leads at the left end of the board.
+  switch) and the two 10 kΩ B+ droppers are drawn on the schematic page only.
+  The layout page shows just their leads, passing through holes in the chassis.
 - **Control markings:** the schematic prints `3M-RA` (Speed) and `50K-RA`
   (Intensity), where the layout prints `3.0M RA` and `50K-RA 2-35`.
 - **Vibrato pedal jack ground:** the schematic shows the footswitch across the
@@ -92,7 +94,7 @@ drawing:
 - The 0.1 µF capacitor runs from the slope foot to the node shared by the treble
   pot's counter-clockwise lug and the bass pot's wiper.
 - The bass pot acts as a rheostat above the 6.8 kΩ fixed leg (clockwise lug bare
-  on the layout page, strapped on the schematic page), with the 0.033 µF
+  on the layout page), with the 0.033 µF
   capacitor running from the slope foot to its counter-clockwise lug and foot
   resistor.
 - The treble pot's wiper alone feeds the volume control.
@@ -136,6 +138,8 @@ capacitor. Two 0.1 µF capacitors couple the inverter plates to the **6V6GT**
 grids (**V7**, **V8**), fixed-biased from the **−35 V** line through
 220 kΩ · 5% leaks with no grid stoppers. Screen resistors are 470 Ω · 1 W from
 node **B** (+415 V), and the output transformer is part number 125A1A (`T3`).
+On the layout page V7's plate (pin 3) takes the transformer's blue lead
+and V8's the brown one.
 The main speaker jack (`JSPK`) carries a shorting contact that grounds the
 secondary when no speaker is plugged in; the extension speaker jack (`JEXT`)
 sits in parallel without a contact.
@@ -157,7 +161,7 @@ transformer centre tap), the 125C3A filter choke (`T2`) feeds node **B**
 6.3 V winding feeds all heaters and the pilot light.
 
 The negative fixed-bias supply taps the high-voltage winding through a
-470 Ω · 1 W resistor, a silicon rectifier (marked `"+"` on the cathode toward
+470 Ω · 1 W resistor, a diode (type not printed, drawn here as silicon; marked `"+"` on the cathode toward
 the transformer tap and `"−"` on the anode toward the filter) and one
 25 µF · 50 V capacitor (`"−25 / +50"` on the schematic) with its positive end
 grounded. An internal 10 kΩ linear bias-adjust potentiometer (`VRBAL`) in
@@ -170,11 +174,16 @@ The J-FC drawing prints voltages across the circuit with a ±20% notice, read to
 ground with an electronic voltmeter. Because choke and output-transformer
 winding resistances are not printed, the simulation drives both ends of choke
 `T2` at their printed figures (B+1 = +420 V at the output-transformer centre
-tap, with +415 V lettered at both 6V6GT plates, and B+2 = +415 V at node B) and
+tap and B+2 = +415 V at node B) and
 the bias line at −35 V, then derives both lower rails (node C through RD1 and
-node D through RD2) and every tube pin. Every checked node lands inside
-tolerance:
+node D through RD2) and every tube pin. Two winding
+resistances are this page's estimates: 200 Ω for the reverb transformer's
+primary, and 65 Ω for the output transformer (both halves lumped together),
+sized to the 5 V printed between the centre tap and the plates. Every checked
+node lands inside tolerance:
 
+- Both **6V6GT plates** sit at **+415.0 V** against **+415 V** printed. This
+  agreement is by construction, from the 65 Ω estimate.
 - Node **C** derives to **+330.6 V** through the 10 kΩ dropper RD1 against
   **+325 V** printed (+1.7% off, inside the 8% rail target); derived node **D**
   settles at **+274.9 V**.
@@ -191,6 +200,6 @@ tolerance:
   (cold, +4.0%).
 
 The tremolo tube (V5) is excluded from the DC simulation because it is a running
-phase-shift oscillator whose printed readings (+270 V, +2.1 V, +345 V, +5.0 V)
-are running averages shifted by grid-leak detection. Its plate loads return to
+phase-shift oscillator with no fixed operating point. The drawing prints +270 V
+and +2.1 V at the oscillator and +345 V and +5.0 V at the lamp driver. Its plate loads return to
 node B (+415 V), so leaving it out moves no other node.

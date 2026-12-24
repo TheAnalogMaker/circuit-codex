@@ -5,7 +5,7 @@
 # schematic (schematic.kicad_sch) by pipeline/validate.py, in both directions.
 # Values are the drawing's; the notice sets 1/2 W 10% resistors and at least
 # 400 V capacitors unless specified.
-notes: "Every printed value is read from both pages of Fender drawing J-FC. Each channel has two switched input jacks (2 and 1), a 68 kΩ resistor from each tip to the grid and one 1 MΩ leak at jack 1's tip. Both Bass controls (VRBN, VRBV) are wired as rheostats with their clockwise lugs bare on the layout page (page 2), whereas the schematic page (page 1) straps the wiper to the clockwise lug. Two cathode networks are shared, each listed once where the schematic draws it: RKV2/CKV2 carry both second stages (boxed [A]), and RKR1/CKR1 carry both reverb recovery and mix driver (boxed [E]). Both parallel 16 µF · 450 V reservoir capacitors ahead of the standby switch are listed separately (C10A, C10B). Unlike the later AB763 (C-FD), neither page of J-FC draws 1.5 kΩ output-tube grid stoppers. Tube numbering follows the physical J-FC layout page right to left from the Normal inputs (V3 = 12AT7 reverb driver, V4 = 7025 reverb recovery and mix driver). Resistor and capacitor construction types (carbon comp, mica, film) and jack sizes (1/4 in, RCA) are this page's choice; the drawing does not print them."
+notes: "Every printed value is read from both pages of Fender drawing J-FC. Each channel has two switched input jacks (2 and 1), a 68 kΩ resistor from each tip to the grid and one 1 MΩ leak at jack 1's tip. Both Bass controls (VRBN, VRBV) are wired as rheostats with their clockwise lugs bare on the layout page (page 2), whereas the schematic page (page 1) draws a plain variable resistor and shows no lugs. Two cathode networks are shared, each listed once where the schematic draws it: RKV2/CKV2 carry both second stages (boxed [A]), and RKR1/CKR1 carry both reverb recovery and mix driver (boxed [E]). Both parallel 16 µF · 450 V reservoir capacitors ahead of the standby switch are listed separately (C10A, C10B). Unlike the later AB763 (C-FD), neither page of J-FC draws 1.5 kΩ output-tube grid stoppers. Tube numbering follows the physical J-FC layout page right to left from the Normal inputs (V3 = 12AT7 reverb driver, V4 = 7025 reverb recovery and mix driver). Resistor, capacitor and bias-diode types (carbon comp, mica, film, silicon) and jack sizes (1/4 in, RCA) are this page's choice; the drawing does not print them."
 items:
   # --- Normal channel input (V1A) ---
   - { ref: JN1, part: "Jack socket, switched", value: "1/4 in", role: "Normal input 1; its contact grounds the tip with nothing plugged in" }
@@ -21,7 +21,7 @@ items:
   - { ref: VRTN, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Normal treble (marked 250K-A 2-35 on both pages)" }
   - { ref: RSN, part: "Carbon comp resistor", value: "100 kΩ · ½ W",   role: "Normal tone-stack slope resistor" }
   - { ref: CBN, part: "Film capacitor",       value: "0.1 µF",         role: "Normal tone-stack bass cap, slope foot to Treble CCW and Bass wiper" }
-  - { ref: VRBN, part: "Audio-taper potentiometer (rheostat)", value: "250 kΩ-A", role: "Normal bass: rheostat (clockwise lug bare on layout p. 2, strapped to wiper on schematic p. 1)" }
+  - { ref: VRBN, part: "Audio-taper potentiometer (rheostat)", value: "250 kΩ-A", role: "Normal bass: rheostat (clockwise lug bare on layout p. 2; schematic p. 1 draws a plain variable resistor)" }
   - { ref: CBN2, part: "Film capacitor",      value: "0.033 µF",       role: "Normal tone-stack middle-leg cap, slope foot to Bass CCW and 6.8 kΩ foot" }
   - { ref: RSLN, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W",  role: "Normal tone-stack foot resistor, mounted at the Bass pot on the layout" }
   - { ref: VRVN, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Normal volume (marked 1M-A 2-35 on both pages)" }
@@ -43,7 +43,7 @@ items:
   - { ref: VRTV, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Vibrato treble (marked 250K-A 2-35 on both pages)" }
   - { ref: RSV, part: "Carbon comp resistor", value: "100 kΩ · ½ W",   role: "Vibrato tone-stack slope resistor" }
   - { ref: CBV, part: "Film capacitor",       value: "0.1 µF",         role: "Vibrato tone-stack bass cap, slope foot to Treble CCW and Bass wiper" }
-  - { ref: VRBV, part: "Audio-taper potentiometer (rheostat)", value: "250 kΩ-A", role: "Vibrato bass: rheostat (clockwise lug bare on layout p. 2, strapped to wiper on schematic p. 1)" }
+  - { ref: VRBV, part: "Audio-taper potentiometer (rheostat)", value: "250 kΩ-A", role: "Vibrato bass: rheostat (clockwise lug bare on layout p. 2; schematic p. 1 draws a plain variable resistor)" }
   - { ref: CBV2, part: "Film capacitor",      value: "0.033 µF",       role: "Vibrato tone-stack middle-leg cap, slope foot to Bass CCW and 6.8 kΩ foot" }
   - { ref: RSLV, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W",  role: "Vibrato tone-stack foot resistor, mounted at the Bass pot on the layout" }
   - { ref: VRVV, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Vibrato volume (marked 1M-A 2-35 on both pages)" }
@@ -142,8 +142,8 @@ items:
   - { ref: V4,  part: "Preamp tube",          value: "7025 (12AX7-family)", role: "Reverb recovery (V4A, pins 1-2-3) and Vibrato/reverb mix driver (V4B, pins 6-7-8)" }
   - { ref: V5,  part: "Preamp tube",          value: "12AX7",         role: "Tremolo oscillator (V5A, pins 1-2-3) and neon-lamp driver (V5B, pins 6-7-8); DC point excluded" }
   - { ref: V6,  part: "Preamp/driver tube",   value: "12AT7",         role: "Long-tailed-pair phase inverter (V6A hot pins 1-2-3, V6B cold pins 6-7-8)" }
-  - { ref: V7,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output (upper / brown OT lead on layout)" }
-  - { ref: V8,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output (lower / blue OT lead on layout)" }
+  - { ref: V7,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output, driven from V6A (pin 1); blue T3 lead at pin 3 on layout p. 2" }
+  - { ref: V8,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output, driven from V6B (pin 6); brown T3 lead at pin 3 on layout p. 2" }
   - { ref: V9,  part: "Rectifier tube",       value: "GZ34",          role: "Full-wave rectifier (V9A/V9B)" }
   # --- Offboard items shown on J-FC but not drawn as symbols here ---
   - { ref: "—", part: "Loudspeaker",          value: "single speaker (size and impedance not printed)", role: "Plugged into main speaker jack JSPK on the schematic page" }

@@ -30,14 +30,17 @@
 * DC conventions — RAILS. Choke TR2 (125C3A) and OT TR3 (125A1A) winding DCRs
 * are not printed on J-FC. Both ends of the choke are therefore driven at their
 * printed figures: BP1 = +420 V (post-standby OT primary centre tap and choke
-* input; output plates share BP1 with primary DCR omitted and voltages.yaml
-* sets output_plate_chart: 415 for the printed +415 V plate figure) and
+* input) and
 * BP2 = +415 V (post-choke node [B], feeding the 470 Ohm 1W screen stoppers,
 * TR4 primary, tremolo and the dropper chain). Both lower rails are derived
 * through the drawn 10k droppers:
 *   BP2 (+415 V) -> RD1 (10k) -> BC (node [C], printed +325 V, PI plates)
 *                -> RD2 (10k) -> BD (node [D], unprinted, all six preamp plates).
-* Reverb driver hangs from BP2 through TR4 (125A20B) primary DCR (modeled 200 Ohm).
+* Both pages print +415 V at each 6V6GT plate, 5 V under the centre tap. ROT is
+* an ESTIMATE (65 Ohm) sized to that 5 V drop at the modelled current: the two
+* half-primaries are lumped into one resistor carrying both plate currents, so
+* the plates share node PL and agree by construction.
+* Reverb driver hangs from BP2 through TR4 (125A20B) primary DCR (200 Ohm, an ESTIMATE).
 * Fixed-bias supply (470 1W + diode + 25 uF 50 V + 10k-L/10k) is modeled as -35 V.
 * Excluded: tremolo bottle V5 (12AX7) — running phase-shift oscillator returning
 * to BP2 ([B]), so omitting it moves no gated node.
@@ -117,12 +120,13 @@ RT2 JPI NFB 27k
 RNF2 NFB 0 47
 RNFB NFB 0 820
 
-* --- Output pair 6V6GT (fixed bias -35 V): 220k 5% grid leaks, 470 1W screens off BP2, plates on BP1.
+* --- Output pair 6V6GT (fixed bias -35 V): 220k 5% grid leaks, 470 1W screens off BP2, plates below BP1 across ROT.
+ROT BP1 PL 65
 RGL1 NBIAS G61 220k
-XV7 BP1 S61 G61 0 6V6GT
+XV7 PL S61 G61 0 6V6GT
 RS1 BP2 S61 470
 RGL2 NBIAS G62 220k
-XV8 BP1 S62 G62 0 6V6GT
+XV8 PL S62 G62 0 6V6GT
 RS2 BP2 S62 470
 
 * PI-plate -> 6V6-grid coupling caps (0.1u, DC-open).

@@ -9,8 +9,7 @@
 # drawn 10 kOhm droppers: BC (node [C], printed +325 V) via RD1 and BD
 # (node [D], unprinted) via RD2.
 #
-# Printed locations: +415 V is printed at both 6V6GT plates (carried via
-# output_plate_chart) and on the post-choke screen supply bus [B] ahead of the
+# Printed locations: +415 V is printed at both 6V6GT plates (node PL) and on the post-choke screen supply bus [B] ahead of the
 # 470 Ohm 1W screen stoppers — neither page prints a voltage at screen pin 4.
 # Likewise, -35 V is printed on the bias feed line / bias-pot wiper ahead of
 # the two 220 kOhm 5% grid leaks (NBIAS), not at pin 5.
@@ -20,9 +19,9 @@
 # on the cold plate (pin 6). +75.5 V at the tail junction is printed on page 1
 # (schematic) only; all other figures appear on both pages.
 source: "Fender 'DELUXE REVERB-AMP AA763' drawing (J-FC), two pages: schematic and layout (https://schematicheaven.net/fenderamps/deluxe_reverb_aa763_schem.pdf), printed voltages: +420 (OT centre tap / choke input after standby), +415 (both 6V6GT plates and post-choke node [B] feeding screens ahead of the 470 Ω · 1 W resistors), +410 (V3 reverb-driver plates), +345/+270/+5.0/+2.1 (V5 tremolo oscillator and lamp driver, excluded), +325 (phase-inverter plate node [C]), +180/+170 (preamp plates), PI +170/+180 plates with +77 cathodes and +75.5 tail junction (schematic page only), +8.7 (reverb-driver cathodes), +1.3 (preamp cathodes; boxes [A] and [E] each printed at both ends), −35 (bias line from the 10 kΩ-L wiper to the 220 kΩ · 5% grid leaks; not printed at pin 5)"
-output_plate_chart: 415   # printed at both 6V6GT plates on both J-FC pages; see docs/schema.md
 nodes:
-  BP1:  { chart: 420,  tol_pct: 8,  note: "OT primary centre tap and choke input, after the standby switch — driven directly (OT primary DCR omitted; both 6V6GT plates print +415 V)" }
+  BP1:  { chart: 420,  tol_pct: 8,  note: "OT primary centre tap and choke input, after the standby switch — driven directly. The schematic page letters +420 V here, the layout page on the rectifier side of the standby switch" }
+  PL:   { chart: 415,  tol_pct: 20, note: "both 6V6GT plates (pin 3), printed +415 V on both pages, 5 V under the centre tap. The output transformer's winding resistance is not printed; the model's 65 Ω, both halves lumped together, is estimated from this 5 V drop, so agreement here is by construction" }
   BP2:  { chart: 415,  tol_pct: 8,  note: "post-choke node [B] — driven directly (choke DCR not printed); feeds the two 470 Ω · 1 W screen stoppers (neither page prints a voltage at pin 4), TR4 primary, tremolo and RD1" }
   BC:   { chart: 325,  tol_pct: 8,  note: "phase-inverter plate rail, drawing node [C] — derived from BP2 (+415 V) through RD1 (10 kΩ)" }
   BD:   { chart: null, note: "preamp rail, drawing node [D] — prints no voltage on either page; derived from BC through RD2 (10 kΩ)" }

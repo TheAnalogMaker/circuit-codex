@@ -1796,7 +1796,7 @@
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "32836bc6-18e5-5a48-8358-7f1a331baa67"))
   (text "Rails: B+1 +420 V at the output transformer centre tap (+415 V at both 6V6GT plates) · B+2 +415 V node [B] (screens bus ahead of 470 Ω · 1 W stoppers, T4 primary, tremolo, RD1) · B+3 +325 V node [C] · B+4 node [D], unprinted · bias −35 V on the feed line (not printed at pin 5)." (at 12.7 285.229 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "c317924f-9e15-52ed-a829-a6443a86e202"))
-  (text "Shared cathodes: V1B and V2B share RKV2/CKV2 (820 Ω / 25 µF · 25 V, boxed [A]); V4A and V4B share RKR1/CKR1 (820 Ω / 25 µF · 25 V, boxed [E]). Both Bass controls (VRBN, VRBV) leave their clockwise lug bare per layout p. 2 (strapped to the wiper on schematic p. 1)." (at 12.7 289.629 0)
+  (text "Shared cathodes: V1B and V2B share RKV2/CKV2 (820 Ω / 25 µF · 25 V, boxed [A]); V4A and V4B share RKR1/CKR1 (820 Ω / 25 µF · 25 V, boxed [E]). Both Bass controls (VRBN, VRBV) leave their clockwise lug bare per layout p. 2 (schematic p. 1 draws a plain variable resistor)." (at 12.7 289.629 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "191cc843-9c7b-5781-b6e9-1e8130e45658"))
   (text "CDEATH (0.047 µF · 600 V) and two-position ground switch SW3 sit on the cord side of SW1 and F1 (period parts; omitted in modern builds)." (at 12.7 294.029 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "f8b08e69-f11b-5c96-b1fc-7c24ae18e116"))

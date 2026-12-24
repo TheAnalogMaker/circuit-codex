@@ -112,7 +112,7 @@ def input_pair(ch, y, j1, j2, r1, r2, rleak, gx):
 # ============================ NOTES ==================================
 s.note('Not drawn: the 5 V rectifier filament winding, the centre-tapped 6.3 V heater winding and pilot light, the unswitched AC convenience outlet across the mains cord, the external spring reverb tank (plugs into JRI/JRO), the reverb and vibrato footswitches (plug into JRP/JVIB), and the loudspeaker on JSPK.')
 s.note('Rails: B+1 +420 V at the output transformer centre tap (+415 V at both 6V6GT plates) · B+2 +415 V node [B] (screens bus ahead of 470 Ω · 1 W stoppers, T4 primary, tremolo, RD1) · B+3 +325 V node [C] · B+4 node [D], unprinted · bias −35 V on the feed line (not printed at pin 5).')
-s.note('Shared cathodes: V1B and V2B share RKV2/CKV2 (820 Ω / 25 µF · 25 V, boxed [A]); V4A and V4B share RKR1/CKR1 (820 Ω / 25 µF · 25 V, boxed [E]). Both Bass controls (VRBN, VRBV) leave their clockwise lug bare per layout p. 2 (strapped to the wiper on schematic p. 1).')
+s.note('Shared cathodes: V1B and V2B share RKV2/CKV2 (820 Ω / 25 µF · 25 V, boxed [A]); V4A and V4B share RKR1/CKR1 (820 Ω / 25 µF · 25 V, boxed [E]). Both Bass controls (VRBN, VRBV) leave their clockwise lug bare per layout p. 2 (schematic p. 1 draws a plain variable resistor).')
 s.note('CDEATH (0.047 µF · 600 V) and two-position ground switch SW3 sit on the cord side of SW1 and F1 (period parts; omitted in modern builds).')
 
 # ============================ THE TWO CHANNELS =======================
@@ -350,7 +350,7 @@ run((XMID, YLD), (XMID, (YLD + TT) / 2 - 3.81))
 run((XMID, (YLD + TT) / 2 + 3.81), (XMID, TT), (X5A, TT))
 cathode_rc("RKTO1", "2.7k", "CKTO1", "25u 25V", X5A, YT)
 
-# Speed pot VRSPD (3M-RA): wiper strapped to CCW lug -> RTO1 100k -> ground (both pages)
+# Speed pot VRSPD (3M-RA): wiper strapped to CCW lug -> RTO1 100k -> ground (lugs per layout p. 2)
 s.sym("POT", "VRSPD", "3M-RA", XSP, YLD + 6.0, lx=2.4, ly=-5.9)
 run((XSP, YLD + 9.81), (XSP, YLD + 14.0))
 run((XSP + 5.08, YLD + 6.0), (XSP + 8.0, YLD + 6.0), (XSP + 8.0, YLD + 12.0), (XSP, YLD + 12.0))
