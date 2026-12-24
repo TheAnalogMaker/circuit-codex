@@ -1,0 +1,57 @@
+# Parts list — reference designators match netlist.cir and schematic.kicad_sch.
+notes: "Fender I-ED prints no resistor wattages except 470 Ω 1 W, 10 kΩ 1 W (on page 2) and 250 Ω 10 W; all other resistors default to ½ W per the schematic note. Neither page prints transformer part numbers or impedances. Capacitor types are named only where the drawing names them: 500 pF is lettered mica. Pot tapers are not marked."
+items:
+  - { ref: J1,   part: "Phone jack, switching",    value: "¼ in",              role: "Channel 1 input 1; normalling contact returns to ground" }
+  - { ref: J2,   part: "Phone jack, switching",    value: "¼ in",              role: "Channel 1 input 2; normalling contact links to J1 tip" }
+  - { ref: J3,   part: "Phone jack, switching",    value: "¼ in",              role: "Channel 2 input 1; normalling contact returns to ground" }
+  - { ref: J4,   part: "Phone jack, switching",    value: "¼ in",              role: "Channel 2 input 2; normalling contact links to J3 tip" }
+  - { ref: RG1,  part: "Carbon comp resistor",     value: "1 MΩ · ½ W",        role: "Channel 1 grid leak, jack 1 (no grid stopper)" }
+  - { ref: RG2,  part: "Carbon comp resistor",     value: "1 MΩ · ½ W",        role: "Channel 1 grid leak, jack 2 (no grid stopper)" }
+  - { ref: RG3,  part: "Carbon comp resistor",     value: "1 MΩ · ½ W",        role: "Channel 2 grid leak, jack 1 (no grid stopper)" }
+  - { ref: RG4,  part: "Carbon comp resistor",     value: "1 MΩ · ½ W",        role: "Channel 2 grid leak, jack 2 (no grid stopper)" }
+  - { ref: RL1,  part: "Carbon comp resistor",     value: "100 kΩ · ½ W",      role: "V1 plate load (both 12AY7 plates tied)" }
+  - { ref: RL2,  part: "Carbon comp resistor",     value: "100 kΩ · ½ W",      role: "V2 plate load (both 12AY7 plates tied)" }
+  - { ref: RK1,  part: "Carbon comp resistor",     value: "470 Ω · 1 W",       role: "Shared cathode bias for all four 12AY7 triodes" }
+  - { ref: C1,   part: "Electrolytic capacitor",   value: "25 µF · 25 V",      role: "Shared 12AY7 cathode bypass" }
+  - { ref: C2,   part: "Coupling capacitor",       value: "0.05 µF · 600 V",   role: "V1 plate → Channel 1 volume wiper" }
+  - { ref: C3,   part: "Coupling capacitor",       value: "0.05 µF · 600 V",   role: "V2 plate → Channel 2 volume wiper" }
+  - { ref: VR1,  part: "Potentiometer",            value: "1 MΩ",              role: "Channel 1 volume (wiper-fed)" }
+  - { ref: VR2,  part: "Potentiometer",            value: "1 MΩ",              role: "Channel 2 volume (wiper-fed)" }
+  - { ref: VR3,  part: "Potentiometer",            value: "1 MΩ",              role: "Tone control (blends treble path and cut path into mixing node)" }
+  - { ref: C5,   part: "Mica capacitor",           value: "500 pF",            role: "Tone — treble path from VR1 wiper to VR3 top" }
+  - { ref: C6,   part: "Capacitor",                value: "0.005 µF · 600 V",  role: "Tone — cut path from VR3 bottom to ground" }
+  - { ref: RL3,  part: "Carbon comp resistor",     value: "100 kΩ · ½ W",      role: "V3A driver plate load" }
+  - { ref: RK2,  part: "Carbon comp resistor",     value: "1.5 kΩ · ½ W",      role: "V3A driver cathode bias" }
+  - { ref: C4,   part: "Electrolytic capacitor",   value: "25 µF · 25 V",      role: "V3A driver cathode bypass" }
+  - { ref: RL4,  part: "Carbon comp resistor",     value: "100 kΩ · ½ W",      role: "V3B paraphase inverter plate load" }
+  - { ref: RK3,  part: "Carbon comp resistor",     value: "1.5 kΩ · ½ W",      role: "V3B paraphase inverter cathode bias (unbypassed)" }
+  - { ref: C14,  part: "Capacitor",                value: "100 pF",            role: "Across V3A and V3B plates (drawn as a round part on page 1; type not printed)" }
+  - { ref: C7,   part: "Coupling capacitor",       value: "0.05 µF · 600 V",   role: "V3A plate → V4 grid" }
+  - { ref: C8,   part: "Coupling capacitor",       value: "0.05 µF · 600 V",   role: "V3B plate → V5 grid" }
+  - { ref: RPA,  part: "Carbon comp resistor",     value: "220 kΩ · ½ W",      role: "V4 grid leak to paraphase junction" }
+  - { ref: RPB,  part: "Carbon comp resistor",     value: "270 kΩ · ½ W",      role: "V5 grid leak to paraphase junction" }
+  - { ref: RPT,  part: "Carbon comp resistor",     value: "50 kΩ · ½ W",       role: "Paraphase junction → ground (both pages print 50 K)" }
+  - { ref: RNFB, part: "Carbon comp resistor",     value: "1 MΩ · ½ W",        role: "Feedback from OT secondary live lead to V4 grid (polarity not marked)" }
+  - { ref: RK66, part: "Wirewound resistor",       value: "250 Ω · 10 W",      role: "Shared 6L6G cathode bias" }
+  - { ref: C9,   part: "Electrolytic capacitor",   value: "25 µF · 25 V",      role: "Shared 6L6G cathode bypass" }
+  - { ref: RD1,  part: "Carbon comp resistor",     value: "10 kΩ · 1 W",       role: "Rail dropper B+1 → B+2 (1 W on page 2; wattage unprinted on page 1)" }
+  - { ref: RD2,  part: "Carbon comp resistor",     value: "10 kΩ · 1 W",       role: "Rail dropper B+2 → B+3 (1 W on page 2; wattage unprinted on page 1)" }
+  - { ref: C10,  part: "Electrolytic capacitor",   value: "16 µF · 450 V",     role: "Filter, B+1 reservoir" }
+  - { ref: C11,  part: "Electrolytic capacitor",   value: "16 µF · 450 V",     role: "Filter — parallel with C10 on B+1 (both pages)" }
+  - { ref: C12,  part: "Electrolytic capacitor",   value: "16 µF · 450 V",     role: "Filter, B+2 screens" }
+  - { ref: C13,  part: "Electrolytic capacitor",   value: "16 µF · 450 V",     role: "Filter, B+3 preamp and phase inverter" }
+  - { ref: CM1,  part: "Capacitor",                value: "0.05 µF · 600 V",   role: "Mains-to-ground cap, transformer side of the fuse" }
+  - { ref: F1,   part: "Fuse",                     value: "2 A",               role: "Mains fuse" }
+  - { ref: SW1,  part: "Toggle switch",            value: "SPST",              role: "Mains power switch" }
+  - { ref: SW2,  part: "Toggle switch",            value: "SPST",              role: "Standby switch on HT centre tap to ground" }
+  - { ref: PL1,  part: "Pilot lamp",               value: "6.3 V",             role: "Panel pilot lamp (shown on page 1 layout only; omitted on page 2)" }
+  - { ref: JS1,  part: "Phone jack, switching",    value: "¼ in",              role: "Main speaker jack; normalling contact returns to ground" }
+  - { ref: JS2,  part: "Phone jack",               value: "¼ in",              role: "Extension speaker jack in parallel with JS1" }
+  - { ref: V1,   part: "Preamp tube",              value: "12AY7",             role: "Channel 1 input stage (V1A from jack 1, V1B from jack 2; plates and cathodes tied)" }
+  - { ref: V2,   part: "Preamp tube",              value: "12AY7",             role: "Channel 2 input stage (V2A from jack 1, V2B from jack 2; plates and cathodes tied)" }
+  - { ref: V3,   part: "Preamp tube",              value: "12AX7",             role: "Driver + self-balancing paraphase inverter (V3A/V3B)" }
+  - { ref: V4,   part: "Power tube",               value: "6L6G",              role: "Push-pull output (upper; takes the 1 MΩ feedback at pin 5)" }
+  - { ref: V5,   part: "Power tube",               value: "6L6G",              role: "Push-pull output (lower)" }
+  - { ref: V6,   part: "Rectifier tube",           value: "5U4G",              role: "Full-wave rectifier (V6A/V6B)" }
+  - { ref: T1,   part: "Power transformer",        value: "centre-tapped HT · 6.3 V · rectifier heater winding (ratings not marked)", role: "Power transformer (no part number or HT voltage printed on I-ED)" }
+  - { ref: T2,   part: "Output transformer",       value: "push-pull (impedance not marked)", role: "Push-pull output driving two parallel speakers (no part number or impedance printed on I-ED)" }

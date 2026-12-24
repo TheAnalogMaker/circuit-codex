@@ -17,7 +17,7 @@ pair of resistors.
 
 A 6973 is a beam power tube in a nine-pin bottle the size of an EL84's, and it
 behaves like neither of its neighbours. It takes about the drive of a 6L6 while
-dissipating only **12 watts** at the plate — barely more than an EL84 — and its
+dissipating only **12 watts** at the plate — the same as an EL84 — and its
 screen grid is rated for 2 W and 330 V, less headroom still. A pair of them is
 asked to make roughly 20 W. There is very little thermal margin in the design,
 which is exactly why the amplifier lets go early and hard rather than stiffening

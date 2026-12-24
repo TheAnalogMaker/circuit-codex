@@ -10,8 +10,8 @@ amplifier with most of a brownface amplifier inside it.
 The drawing's own title block says **5G9**, and that is how this page is filed.
 A note on the same sheet reads *"Late 5E9-A models are similar to this model."*
 Similar is not the same, and a note about a neighbouring designation is not a
-licence to merge two of them: the 5E9-A has its own published drawing, and if it
-is ever documented here it will be documented from that drawing. This archive
+licence to merge two of them: the [5E9-A](/amps/5e9a/) has its own published drawing, and its page is read from that
+drawing. This archive
 files a circuit under the designation its own title block prints — the rule the
 5E4-A entry already carries.
 

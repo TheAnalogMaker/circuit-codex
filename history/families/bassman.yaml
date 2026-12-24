@@ -71,9 +71,7 @@ models:
       the cathodyne with a long-tailed pair and adds the three-knob tone stack. The 5E6-A's only documented change from the
       plain 5E6 is a bias-supply resistor swap (recorded as a handwritten
       correction on the 5E6 drawing) that deepens the 6L6 bias to run the
-      plates cooler; the 5E6-A's own page tells that story. The tube complement
-      and rectifier count above were corrected from the placeholder (12AY7,
-      12AX7, 12AX7; no rectifier) once that entry read them off the drawing.
+      plates cooler; the 5E6-A's own page tells that story. The tube complement and rectifier count above are read off the drawing.
     circuit_ref: "5e6a"
     sources:
       - desc: "El34World schematic archive, Fender Bassman 5E6 drawing (designation-indexed; the drawing prints model + values)"
@@ -111,8 +109,7 @@ models:
     output: "push-pull 2x5881"
     tubes: [12AY7, 12AX7, 12AX7, 5881, 5881, GZ34]
     key_change: >-
-      The definitive tweed Bassman, and one of the six circuits in this line
-      documented in full. It refined the 5F6 mainly in the power supply and presence
+      The definitive tweed Bassman, and one of the circuits in this line documented in full. It refined the 5F6 mainly in the power supply and presence
       circuit, adopting the GZ34 rectifier in place of the 83. Its combination
       of the 4x10 cab, cathode-follower tone stack, long-tailed-pair inverter
       and fixed-bias 5881 pair became a reference point for guitar tone — and
@@ -161,10 +158,9 @@ models:
     tubes: [7025, 7025, 7025, 7025, 5881, 5881]
     key_change: >-
       The last and most fully worked-out revision of the piggyback Bassman
-      before the blackface changeover: still blonde Tolex, but now a genuine
-      two-channel amplifier — Bass and Normal each carry their own two-stage
-      preamp and their own Bass/Treble/Volume network, mixing only at a shared
-      driver stage ahead of the long-tailed-pair phase inverter. It carries
+      before the blackface changeover: still blonde Tolex, and still two channels — Bass and Normal each carry their own
+      two-stage preamp and their own Bass/Treble/Volume network, mixing through two 470
+      kΩ resistors just ahead of the long-tailed-pair phase inverter. It carries
       the 6G6-A's solid-state rectifier forward (no rectifier tube in either
       the A-FB or E-FB drawing). Discontinued in 1964 when the blackface AA864
       piggyback head took the Bassman name back to a purpose-built bass
@@ -185,12 +181,12 @@ models:
       The first blackface Bassman: black Tolex, black control panel, a 50-watt
       head over a separate cabinet, and a redesigned two-channel (Bass and
       Normal) circuit built for bass duty again rather than the tweed guitar
-      voicing. Solid-state rectification replaced the rectifier tube — two
-      strings of three series silicon diodes, a standby switch and a choke. The
+      voicing. The supply stays solid-state — two strings of three series silicon diodes, a
+      standby switch and a choke. The
       two channels are not the same amplifier: Normal is the ordinary blackface
       pair of gain stages either side of a two-knob ladder, while the Bass
       channel adds a third stage behind a 2:1 divider and swaps the ladder for a
-      two-rung version with a 50k treble pot under a 250k series resistor, a 10k
+      two-rung version with a 50k treble pot under a 220k series resistor, a 10k
       bass pot, and a Deep switch that parallels a second 0.1 uF into the foot.
       This is a wholly different amplifier that inherited the name, not the
       tweed circuit.

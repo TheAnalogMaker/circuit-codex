@@ -45,7 +45,9 @@ const oneLine = (s) => {
 const plateUnits = (t) => new Set(Object.values(t.basing.pins || {})
   .filter((p) => p.element === 'plate').map((p) => p.unit ?? 1)).size;
 const novalTwins = noval.filter((t) => hasPin(t, 'grid') && !hasPin(t, 'screen-grid') && plateUnits(t) === 2);
-const novalPentPre = noval.filter((t) => hasPin(t, 'grid') && hasPin(t, 'screen-grid') && isSignal(t));
+// A triode and a pentode in one bottle (the 7199): a screen grid and two plates.
+const novalTriPent = noval.filter((t) => hasPin(t, 'screen-grid') && plateUnits(t) === 2);
+const novalPentPre = noval.filter((t) => hasPin(t, 'grid') && hasPin(t, 'screen-grid') && isSignal(t) && !novalTriPent.includes(t));
 const novalPower = noval.filter((t) => hasPin(t, 'grid') && !isSignal(t));
 const novalRect = noval.filter((t) => !hasPin(t, 'grid'));
 const names = (ts) => ts.map((t) => t.name).join(ts.length === 2 ? ' and ' : ', ')
@@ -58,7 +60,7 @@ const names = (ts) => ts.map((t) => t.name).join(ts.length === 2 ? ' and ' : ', 
     <a class="back" href="/reference/">← Reference</a>
     <div class="eyebrow">Practical guide</div>
     <h1>Tube pinout diagrams</h1>
-    <p class="lede">Every tube in this archive, drawn as a bottom-view socket. Hover, tap, or
+    <p class="lede">The noval, 7-pin and octal tubes in this archive, drawn as bottom-view sockets. (The four-pin <a href="/reference/tubes/83/">83</a> rectifier has its own page.) Hover, tap, or
       focus a pin to name it — grouped by base so the shared wiring is easy to see. The
       pins that carry B+ are marked in oxblood.</p>
   </header>
@@ -84,8 +86,7 @@ const names = (ts) => ts.map((t) => t.name).join(ts.length === 2 ? ' and ' : ', 
     <h2>Noval 9-pin (B9A)</h2>
     <p class="sub">The small-button nine-pin base, doing every job in the amplifier.
       {names(novalTwins)} are twin triodes — two independent gain stages in one glass, their
-      pins interleaved around the ring{novalPentPre.length > 0 && <> — while the {names(novalPentPre)} are
-      single preamp pentodes</>}{novalPower.length > 0 && <>, the {names(novalPower)} are output
+      pins interleaved around the ring{novalPentPre.length > 0 && <> — while the {names(novalPentPre)}{' '}{novalPentPre.length === 1 ? 'is a single preamp pentode' : 'are single preamp pentodes'}</>}{novalTriPent.length > 0 && <>, the {names(novalTriPent)} pairs a triode with a pentode</>}{novalPower.length > 0 && <>, the {names(novalPower)} are output
       tubes</>}{novalRect.length > 0 && <>, and the {names(novalRect)}{novalRect.length === 1 ? ' is a rectifier' : ' are rectifiers'}</>}.
       Same base, different sockets: check the code before assuming a shared wiring.</p>
     <div class="pin-grid">

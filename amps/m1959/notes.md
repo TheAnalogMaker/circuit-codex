@@ -59,7 +59,7 @@ The 1959 descends from the JTM45, and through it from the tweed 5F6-A Bassman
 the JTM45 copied. The path runs through the 100-watt heads Marshall built in
 1965 for players who wanted more clean headroom than 45 watts gave: the output
 section was doubled, and the KT66 beam tetrodes gave way to EL34 pentodes as
-KT66 costs rose. The valve rectifier went with them. The front end barely
+KT66 costs rose. The valve rectifier had already gone: the [JTM100](/amps/jtm100/) runs its KT66s on silicon. The front end barely
 moved — four inputs, two channels, a DC-coupled cathode follower and a
 long-tailed-pair inverter all carry straight across from the JTM45.
 
