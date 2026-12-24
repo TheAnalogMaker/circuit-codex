@@ -1239,7 +1239,7 @@ const TONE_STACK_SPECS = [
     midLeg: { kind: 'fixed', ref: 'RSLN' },
   },
   {
-    id: 'aa763-trem', kind: 'tb', wiring: 'ladder', channel: 'normal',
+    id: 'aa763-tremolux', kind: 'tb', wiring: 'ladder', channel: 'normal',
     blurb: 'The blackface Tremolux\'s two-knob stack, fed from a 7025 plate — the Normal channel, plotted as the AA763 sheet wires it: treble-wiper output, bass rheostat, and a fixed 6.8 kΩ mid resistor. The Vibrato channel draws the identical network, part for part.',
     drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
     load: 'VRVN',
@@ -1338,7 +1338,7 @@ const TONE_STACK_GATE_EXTRAS = [
     midLeg: { kind: 'fixed', ref: 'RSLV' },
   },
   {
-    id: 'aa763-trem', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    id: 'aa763-tremolux', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
     refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
     midLeg: { kind: 'fixed', ref: 'RSLV' },
   },

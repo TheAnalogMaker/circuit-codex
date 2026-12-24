@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate amps/aa763-trem/schematic.kicad_sch from the stage-template library.
+"""Generate amps/aa763-tremolux/schematic.kicad_sch from the stage-template library.
 
 Values per both pages of the published Fender "TREMOLUX-AMP AA763" (drawing
-code I-FC) schematic and layout (see amps/aa763-trem/meta.yaml). Redrawn from
+code I-FC) schematic and layout (see amps/aa763-tremolux/meta.yaml). Redrawn from
 circuit facts — never traced from a factory drawing.
 
 One connected circuit, read left to right:
@@ -40,7 +40,7 @@ from pathlib import Path
 
 from schematic_lib import Sch
 
-OUT = Path(__file__).resolve().parent.parent / "amps" / "aa763-trem" / "schematic.kicad_sch"
+OUT = Path(__file__).resolve().parent.parent / "amps" / "aa763-tremolux" / "schematic.kicad_sch"
 s = Sch()
 
 TEE = 12.62      # valve centre -> plate tee
