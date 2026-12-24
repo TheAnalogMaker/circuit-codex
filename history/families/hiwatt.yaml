@@ -86,19 +86,20 @@ models:
     years: { start: 1969, end: 1981 }
     wattage: 50
     output: "push-pull 2×EL34"
-    tubes: [ECC83, ECC83, ECC83, ECC81, EL34, EL34]
+    tubes: [ECC83, ECC83, ECC83, ECC83, EL34, EL34]
     key_change: >
       The same amplifier at half the output valves. Its factory-lineage sheets
       share the preamp and driver page with the DR103, the DR201 and the DR405,
       and change only behind the phase inverter: two EL34s on 22 kΩ grid
       stoppers and 1 kΩ 5 W screen stoppers, a Partridge output transformer
       TG 6556 / TH 7551, and a supply whose sheet prints 460 V at the HT node and
-      −36 V of fixed bias. The introduction year is not pinned by the sources
+      −36 V of fixed bias. The preamp page boxes ECC83 over all four preamp
+      valves, the phase inverter included. The introduction year is not pinned by the sources
       read here, so the row is bracketed to the Reeves-era run; the July 1979
-      sheets are dated evidence of production inside it.
-    circuit_ref: null
+      pages are dated evidence of production inside it.
+    circuit_ref: "dr504"
     sources:
-      - desc: "Hiwatt factory-lineage sheets archived with the DR504: page 2 headed \"HIWATT PREAMP AND DRIVE\" over the model list \"DR504 DR405 DR103 DR201 ALL COMBO'S\", drawing the shared four-valve preamp and driver; the output-stage page headed \"OUTPUT STAGE / DR504 SA112 SA115 SA212\" with \"2 EL34\", 22K grid stoppers, 1K 5W screen stoppers, 100K grid leaks, \"BIAS -36v\" and \"OUTPUT TRANSFORMER PARTRIDGE TG 6556 / TH 7551\"; and the supply page headed \"POWER SUPPLY / DR504 SA212 SA112 SA115\" printing 460 V after the standby switch, a 100 Ω 5 W and 1 K 1 W dropper chain to the second and third HT rails, and \"MAINS TRANSFORMER PARTRIDGE TYPE TH 7550\". All three signed \"HIWATT JULY 79\""
+      - desc: "Hiwatt factory-lineage sheets archived with the DR504: page 2 headed \"HIWATT PREAMP AND DRIVE\" over the model list \"DR504 DR405 DR103 DR201 ALL COMBO'S\", drawing the shared four-valve preamp and driver; the output-stage page headed \"OUTPUT STAGE / DR504 SA112 SA115 SA212\" with \"2 EL34\", 22K grid stoppers, 1K 5W screen stoppers, 100K grid leaks, \"BIAS -36v\" and \"OUTPUT TRANSFORMER PARTRIDGE TG 6556 / TH 7551\"; and the supply page headed \"POWER SUPPLY / DR504 SA212 SA112 SA115\" printing 460 V after the standby switch, a 100 Ω 5 W and 1 K 1 W dropper chain to the second and third HT rails, and \"MAINS TRANSFORMER PARTRIDGE TYPE TH 7550\". The output-stage and supply pages are signed \"HIWATT JULY 79\"; the preamp page shows no date"
         url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_50w_dr504.pdf"
 
   - designation: "DR201"
@@ -247,8 +248,8 @@ notes: >
   both are recorded as they stand. Hiwatt's own 1978/79 catalogue fills in the
   valves of the DR405 and the combos and the DR201's preamp, but it adds one disagreement
   of its own: it lists four ECC83s in the preamp of the 50 W and 100 W
-  amplifiers, where the factory sheets and the DR103 layout put an ECC81 in
-  the fourth socket, the phase inverter. Rows built on a drawing follow the
-  drawing; rows built only on the catalogue follow the catalogue. Only the DR103 has a documented circuit entry
-  on this site at present; every other row is a timeline entry
-  until one is built.
+  amplifiers. The DR504 preamp page agrees with it; the DR103 layout and the
+  S/N 903 drawing put an ECC81 in the fourth socket, the phase inverter. Rows built on a drawing follow the
+  drawing; rows built only on the catalogue follow the catalogue. Only the DR103
+  and DR504 have documented circuit entries on this site at present; every other
+  row is a timeline entry until one is built.

@@ -13,4 +13,7 @@ netlist_undrawn:
   RVR4: "V4B's DC grid return through the 1 MΩ Volume track; the sheet draws VR4, not a discrete leak."
   RTO: "V6A's DC grid return through the channel-1 tone network; the sheet draws that path, not a discrete leak."
 
+open_switches:
+  SW3: "The factory sheet draws the echo foot switch open; closing it grounds the tank send to mute the reverb."
+
 # Left unset until a reviewer confirms the drawing against the netlist.
