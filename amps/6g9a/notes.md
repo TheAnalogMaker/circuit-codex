@@ -11,8 +11,8 @@ Every component value, pin assignment, and printed voltage on this page comes
 from the factory Fender "Tremolux" Model 6G9-A drawing (code `H-FA`, schematic
 page and layout page; Circuit Patent #2817708). Neither page prints a date
 or output wattage; the blonde piggyback production span (1961–1963, shared
-across 6G9, 6G9-A, and 6G9-B without sub-revision dates) and nominal 30 W
-rating (the lower end of a 30–35 W range) come from the Mojotone/Ampwares
+across 6G9, 6G9-A, and 6G9-B without sub-revision dates) and the 35 W
+rating (the top of a 30–35 W range) come from the Mojotone/Ampwares
 Fender field guide.
 
 ## Signal path

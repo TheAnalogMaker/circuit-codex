@@ -5,8 +5,8 @@ The last and best-known tweed revision of Fender's Pro amp: a two-channel
 cathode follower, a follower-fed Treble/Bass network with a Presence control,
 a 12AX7 driver + split-load (cathodyne) phase inverter, and a fixed-bias
 6L6GB pair into a single 15-inch speaker. Produced 1956–1960, it is the
-circuit that reintroduced negative feedback (and the Presence control) after
-the immediately preceding 5E5 had removed both. Mic and instrument each get
+circuit that brought negative feedback back and added a Presence control. The
+[5E5](/amps/5e5/) just before it has neither. Mic and instrument each get
 their own gain stage before they are mixed, and the mixed signal gets a
 second gain stage and a cathode follower before the tone controls — the shape
 the 5F4 Super, 5E4-A Super and 5F6-A Bassman on this site also use.
