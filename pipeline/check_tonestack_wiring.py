@@ -176,6 +176,9 @@ UNCHECKED_NETWORKS = {
            "the V2A grid line the two volumes' end lugs feed (the volumes are fed on their "
            "wipers). Drawn plate-to-PI-grid until the 2026-10-03 V1 audit found both "
            "drawings had it wrong (F-EE, both pages). No lab model.",
+    "5e9a": "Single-knob blend as the 5E3 and 5G9 draw it (500 pF treble path, "
+            "0.005 uF cut), wiper on the mixing node feeding V2A's grid directly. "
+            "No lab model.",
     "5g9": "Single-knob blend as the 5D3 draws it (500 pF treble path, 0.005 uF cut), "
            "wiper on the mixing node. No lab model.",
     "6g3:normal": "Single-knob blend, one per channel — the 6G3 draws the 5D3 network "
@@ -185,6 +188,11 @@ UNCHECKED_NETWORKS = {
             "one end bleeds to ground through 0.005 uF and the other reaches the volume "
             "wiper through 500 pF (F-EF, both pages). Walked as a treble-cut until the "
             "2026-10-03 V1 audit found both drawings had it wrong. No lab model.",
+    "5f2": "Single-knob blend, earlier than the 5F2-A: V1A's plate splits into "
+           "0.02 uF through a 100 kOhm series resistor to the 1 MOhm volume top "
+           "(where the 250 kOhm tone pot's wiper also sits) and 500 pF straight "
+           "to one end of the tone pot; the other end returns to ground through "
+           "0.005 uF (A-EF, both pages). No lab model.",
     "5f2a": "Single-knob blend, the 5F10's network: the 1 M tone pot's wiper sits on the "
             "volume's top lug with the coupler, one end bleeds to ground through 0.005 uF and "
             "the other reaches the volume wiper through 500 pF (K-EG, both pages). Plotted and "
@@ -195,18 +203,40 @@ UNCHECKED_NETWORKS = {
            "reaches the volume wiper through 500 pF (H-FA, both pages). Walked as a "
            "treble-cut until the 2026-10-03 V1 audit found both drawings had it wrong. "
            "No lab model.",
+    "6g10": "Single-knob blend, the 5F2-A and 5F10 network: the 1 M tone pot's wiper sits "
+            "on the volume's top lug with the 0.02 uF coupler, one end bleeds to ground "
+            "through 0.005 uF and the other reaches the volume wiper through 500 pF "
+            "(D-FB schematic). No lab model.",
     "ga8-gibsonette": "Single-knob blend, the 5F10's network with a 0.0047 uF cut: the 1 M "
                       "linear tone pot's wiper sits on the volume's top lug, one end bleeds "
                       "to ground through 0.0047 uF and the other reaches the volume wiper "
                       "through 500 pF (the Gibson drawing lettered GA-8). No lab model.",
+    "r12r": "Single-knob blend, the 5F10's network with a 500 kOhm tone pot, 0.002 uF "
+            "treble path and 0.01 uF cut: the tone wiper sits on the 1 MOhm volume top "
+            "lug, one end bleeds to ground through 0.01 uF and the other reaches the "
+            "volume wiper through 0.002 uF (Ampeg R-12-R, May 1961). No lab model.",
     "m1974": "Per-channel tone + volume on the Normal channel: 0.005 uF from the "
              "paralleled V1 anodes straight to the top of the 500 k volume pot, and 0.1 uF "
              "from the same anodes into one end of the 500 k tone pot, whose other end "
              "returns to the volume top through 100 k and whose wiper goes to chassis. The "
              "Tremolo channel carries its own tone + volume as annotation only. No shared "
              "FMV stack and no lab model.",
+    "dr504": "Plate-driven Hiwatt passive tone stack from the DR504 preamp page: "
+             "100 kOhm slope resistor into two 0.047 uF caps (one to the middle/bass "
+             "junction, one to ground), 1000 pF and 220 pF treble branch with 220 kOhm "
+             "across the 220 kOhm linear treble pot, 22 kOhm down to a 100 kOhm linear "
+             "middle rheostat shunted by 1000 pF, and a 470 kOhm log bass rheostat. "
+             "No lab model.",
 
     # --- networks the lab has no `kind` for at all.
+    "6g6a:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
+                 "0.25 uF capacitors, a 100 pF + 27 kOhm treble branch and a 27 kOhm "
+                 "series resistor into a 25 kOhm-L Bass rheostat, plus a 100 kOhm-L "
+                 "Treble pot (0.02 uF to ground) downstream of V3B (A-FB both pages). "
+                 "No lab model.",
+    "6g6a:normal": "Tapped-ladder network on a 350 kOhm Treble pot with a 70 kOhm tap "
+                   "(same shape and values as 6g6b:normal; A-FB both pages). Not yet "
+                   "added to the lab preset table in site/src/lib/corpus.js.",
     "6g6b:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "
                  "0.25 uF capacitors and a 10 kOhm dropper paralleled by a 25 kOhm Bass "
                  "control, and the channel's Treble control sitting in the shared driver "
@@ -232,6 +262,25 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "b15nc": "Per-channel James/Baxandall bass+treble network between V1A/V2A and "
+             "V1B/V2B (sheet 1164): 220 kOhm into a 1 MOhm Bass pot bridged by "
+             "0.001 uF and 0.01 uF with a 22 kOhm foot, 470 pF into a 1 MOhm "
+             "Treble pot with a 0.0047 uF foot, and a 120 kOhm wiper link — plus "
+             "an extra 270 kOhm shunt resistor from the Bass wiper node to ground "
+             "(middle digit smudged on channel 2). The site's James lab model "
+             "does not include that shunt resistor.",
+    "6g16:normal": "Tapped-treble two-knob ladder on the Normal channel (100 kOhm slope, "
+                   "250 pF treble, 350 kOhm-A Treble pot with a 70 kOhm tap bled to ground "
+                   "through 0.005 uF, 0.1 uF to the tap and 250 kOhm-A Bass rheostat, "
+                   "0.05 uF and 6.8 kOhm foot; D-FC pages 1 and 3). No lab model yet.",
+    "6g16:bright": "The second of the 6G16's two tapped-treble ladders, on the Bright "
+                   "channel (identical values; the 47 pF bright cap sits across the "
+                   "1 MOhm-A Volume control after the stack). No lab model yet.",
+    "or120": "James-style Bass + Treble network ahead of the Volume pot (100 kOhm into "
+             "1 MOhm log Bass bridged by 0.0022 uF and 0.022 uF over 22 kOhm; 0.0015 uF into "
+             "Treble pot of unprinted value over 0.01 uF; 100 kOhm linking the two wipers "
+             "to the top of the 1 MOhm log Volume pot) plus a 6-position FAC series-cap "
+             "selector after V1B. No lab model.",
 }
 
 
