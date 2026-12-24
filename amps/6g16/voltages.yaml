@@ -4,31 +4,33 @@
 #
 # BR (+440 V ahead of choke TR2) and BB (+440 V boxed [B] after TR2) are
 # driven; every lower rail ([C], [D]) and stage pin is solved from them.
-# The fixed-bias line is driven at -62 V (printed at the 220 kOhm grid leaks on
-# page 1); page 3's bias box prints -52 V, flagged as a discrepancy below.
-source: "Fender 'Vibroverb-Amp' Model 6G16 (D-FC), pages 1 and 3: +440 V (6L6GC plates, OT centre tap, screens and boxed [B]), +360 V (boxed [C], diagonally printed on layout page 3), +430 V / +3.3 V (reverb driver V4), +220 V / +1.5 V (Normal 1st), +195 V (Normal 2nd), +210 V / +1.5 V (Bright 1st), +200 V (Bright 2nd), +1.1 V (shared cathode [A]), +210 V / +1.5 V (reverb recovery V3B), +210 V / +1.5 V (mix stage V3A), +250 V / +260 V / +19.0 V (phase inverter V6), −62 V (output grid leaks, page 1) vs −52 V (bias box, page 3)."
+# Layout page 3 also prints +420 V at the board point the choke output feeds, so
+# [B] has two printed figures; +440 V is the one driven.
+# The fixed-bias line is driven at -52 V, printed clearly in page 3's bias box.
+# On page 1, at the 220 kOhm grid leaks, the first digit is smudged: 62 or 52.
+source: "Fender 'Vibroverb-Amp' Model 6G16 (D-FC), pages 1 and 3: +440 V (6L6GC plates, OT centre tap and the screen supply, boxed [B]), +420 V (layout page 3, the board point the choke output feeds), +360 V (boxed [C], diagonally printed on layout page 3), +430 V / +3.3 V (reverb driver V4; the 3.3 is the likely reading), +220 V / +1.5 V (Normal 1st), +195 V (Normal 2nd), +210 V / +1.5 V (Bright 1st; second digit of the cathode figure blotted), +200 V (Bright 2nd), +1.1 V (shared cathode [A]), +210 V / +1.5 V (reverb recovery V3B), +210 V / +1.5 V (mix stage V3A), +250 V / +260 V / +19.0 V (phase inverter V6), −52 V (bias box, page 3) and −62 or −52 V (output grid leaks, page 1; first digit smudged)."
 nodes:
-  S61:  { chart: 440, tol_pct: 8,  note: "6L6GC (V7) screen after 470 Ω · 1 W stopper off driven +440 V rail [B]" }
-  S62:  { chart: 440, tol_pct: 8,  note: "6L6GC (V8) screen after 470 Ω · 1 W stopper off driven +440 V rail [B]" }
-  G61:  { chart: -62, tol_pct: 8,  disputed: true, dispute_note: "Page 1 (schematic) prints −62 V at the junction of the two 220 kΩ · 5% output grid leaks, whereas page 3 (layout) prints −52 V inside the bias-rectifier box. At −62 V each 6L6GC idles at 6.3 mA (2.8 W) in the model; at −52 V each idles at 22.4 mA (9.8 W). The deck drives −62 V pending bench verification.", note: "6L6GC (V7) fixed-bias grid via 220 kΩ · 5% leak" }
-  G62:  { chart: -62, tol_pct: 8,  disputed: true, dispute_note: "Same page 1 (−62 V) vs page 3 (−52 V) discrepancy as G61.", note: "6L6GC (V8) fixed-bias grid via 220 kΩ · 5% leak" }
+  S61:  { chart: null, note: "6L6GC (V7) screen, pin 4, after the 470 Ω · 1 W stopper. The printed +440 V is at the supply end of the stopper (pin 6 on layout page 3). Page 3 prints a separate figure at pin 4, probably +430 V but not certain, so nothing is compared here" }
+  S62:  { chart: null, note: "6L6GC (V8) screen, after the 470 Ω · 1 W stopper; same printed figures as S61" }
+  G61:  { chart: -52, tol_pct: 8,  disputed: true, dispute_note: "Page 3 (layout) prints −52 V clearly inside the bias-rectifier box. On page 1 (schematic), at the junction of the two 220 kΩ · 5% output grid leaks, the first digit is smudged and reads 62 or 52, so the pages may or may not disagree. The model drives this node at −52 V, so its simulated voltage is an input, not a check. At −52 V each 6L6GC idles at 22.4 mA (9.8 W) in the model; at −62 V each would idle at 6.3 mA (2.8 W).", note: "6L6GC (V7) fixed-bias grid via 220 kΩ · 5% leak" }
+  G62:  { chart: -52, tol_pct: 8,  disputed: true, dispute_note: "Same as G61: −52 V is clear on page 3; the first digit on page 1 is smudged and reads 62 or 52. Driven at −52 V.", note: "6L6GC (V8) fixed-bias grid via 220 kΩ · 5% leak" }
   BC:   { chart: 360, tol_pct: 20, note: "boxed [C], after 10 kΩ dropper from [B]; read from layout page 3 (diagonally printed beside the 10 kΩ resistor — least certain glyph, fits +360 V closely)" }
   BD:   { chart: null, note: "boxed [D], after 10 kΩ · 1 W dropper from [C] — no voltage printed on either page" }
   PN1:  { chart: 220, tol_pct: 20, note: "Normal 1st-stage plate (V1A, 100 kΩ off [D])" }
   KN1:  { chart: 1.5, tol_pct: 20, note: "Normal 1st-stage cathode over 1500 Ω / 25 µF" }
-  PN2:  { chart: 195, tol_pct: 20, note: "Normal 2nd-stage plate (V1B, 220 kΩ off [D]); simulates 155.4 V (−20.3%, just outside ±20%)" }
+  PN2:  { chart: 195, tol_pct: 20, note: "Normal 2nd-stage plate (V1B, 220 kΩ off [D]); simulates 155.3 V (−20.4%, just outside ±20%)" }
   PB1:  { chart: 210, tol_pct: 20, note: "Bright 1st-stage plate (V2A, 100 kΩ off [D])" }
-  KB1:  { chart: 1.5, tol_pct: 20, note: "Bright 1st-stage cathode over 1500 Ω / 25 µF" }
+  KB1:  { chart: 1.5, tol_pct: 20, note: "Bright 1st-stage cathode over 1500 Ω / 25 µF. The second digit is blotted on both pages (2, 5 or 8); 1.5 fits the plate current" }
   PB2:  { chart: 200, tol_pct: 20, note: "Bright 2nd-stage plate (V2B, 82 kΩ + 22 kΩ off [D])" }
-  KA:   { chart: 1.1, tol_pct: 20, note: "shared cathode [A] — single 820 Ω / 25 µF carrying V1B and V2B; simulates 1.42 V (+29.5%)" }
+  KA:   { chart: 1.1, tol_pct: 20, note: "shared cathode [A] — single 820 Ω / 25 µF carrying V1B and V2B; simulates 1.42 V (+29.4%)" }
   PR1:  { chart: 210, tol_pct: 20, note: "reverb recovery plate (V3B, 100 kΩ off [D])" }
   KR1:  { chart: 1.5, tol_pct: 20, note: "reverb recovery cathode over 1500 Ω / 25 µF" }
   PM1:  { chart: 210, tol_pct: 20, note: "Bright/reverb mix-stage plate (V3A, 100 kΩ off [D])" }
   KM1:  { chart: 1.5, tol_pct: 20, note: "Bright/reverb mix-stage cathode over 1500 Ω (unbypassed)" }
   PRD:  { chart: 430, tol_pct: 20, note: "reverb-driver paralleled 12AX7 plates (V4), off [B] through TR4 (125A20A) primary DCR (modeled 200 Ω)" }
-  KRD:  { chart: 3.3, tol_pct: 20, note: "reverb-driver shared cathode over 1 kΩ · 1 W / 25 µF (reads +3.3 V on layout page 3)" }
+  KRD:  { chart: 3.3, tol_pct: 20, note: "reverb-driver shared cathode over 1 kΩ · 1 W / 25 µF (likely +3.3 V on layout page 3; on page 1 the last figure is hidden by a line)" }
   PPIA: { chart: 250, tol_pct: 20, note: "phase-inverter hot plate (V6A, 82 kΩ · 5% off [C])" }
   PPIB: { chart: 260, tol_pct: 20, note: "phase-inverter cold plate (V6B, 100 kΩ · 5% off [C])" }
-  KPI:  { chart: 19.0, tol_pct: 20, note: "phase-inverter joined cathodes over 820 Ω; simulates 24.5 V (+28.9%)" }
+  KPI:  { chart: 19.0, tol_pct: 20, note: "phase-inverter joined cathodes over 820 Ω. Simulated with the 470 Ω tail foot of layout page 3; with the 4700 Ω lettered on schematic page 1 it would be 24.5 V (+29%)" }
   JPI:  { chart: null, note: "phase-inverter tail junction (820 Ω / 6.8 kΩ), grid-leak return — unprinted" }
-  NFB:  { chart: null, note: "negative-feedback foot node (6.8 kΩ / 4.7 kΩ || 10 kΩ NFB) — unprinted" }
+  NFB:  { chart: null, note: "negative-feedback foot node (6.8 kΩ / 470 Ω || 10 kΩ NFB; the foot is 470 Ω on layout page 3, 4700 Ω on schematic page 1) — unprinted" }

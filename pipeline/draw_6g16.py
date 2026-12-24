@@ -17,9 +17,11 @@ Bottom-right: Power supply (T1 125P26A, GZ34 V9, choke T2 125C1A, five 16u/450V
 cans) and half-wave fixed-bias supply.
 
 Rails: B+1 = +440 V (6L6GC plates & OT centre tap, ahead of T2), B+B = +440 V
-(boxed [B], post-choke screens, reverb driver, tremolo, droppers), B+C = +360 V
+(boxed [B], post-choke screens, reverb driver, tremolo, droppers; layout p. 3 also
+prints +420 V there), B+C = +360 V
 (boxed [C], layout p. 3, phase inverter), B+D = boxed [D] (unprinted, all
-preamp stages), -62 V = fixed bias (page 1; layout p. 3 bias box prints -52 V).
+preamp stages), BIAS = -52 V (layout p. 3 bias box; the first digit on page 1 is
+smudged and reads 62 or 52).
 """
 from pathlib import Path
 
@@ -31,7 +33,8 @@ s = Sch()
 s.note(
     "Rails: B+1 +440 V (plates / OT CT, ahead of choke) · B+B +440 V (boxed [B], "
     "screens, V4, V5, droppers) · B+C +360 V (boxed [C], layout p. 3) · B+D "
-    "(boxed [D], unprinted) · fixed bias -62 V on p. 1 vs -52 V on p. 3 bias box."
+    "(boxed [D], unprinted) · layout p. 3 also prints +420 V at the choke output feeding B+B. "
+    "Fixed bias: -52 V on p. 3; the first digit on p. 1 is smudged and reads 62 or 52."
 )
 s.note(
     "V1, V2, V3 and V6 are lettered 7025 (12AX7 equivalent). V4 reverb driver is "
@@ -41,15 +44,17 @@ s.note(
 s.note(
     "Shared cathode KA (boxed [A]): single 820 / 25u drawn at V2B serves both "
     "V1B and V2B. CPP (100p across V6 plates) appears on layout p. 3 only. "
+    "RNF1 is 470 on layout p. 3 and 4700 on schematic p. 1; 470 fits the printed 19 V. "
     "Tremolo bottle V5 is excluded from the DC model (running oscillator)."
 )
 
 
 def input_pair(y, j1, j2, r1, r2, rleak, vref, unit):
-    """Two-jack input with 68k stoppers and 1M leak at jack-1 tip."""
+    """Two-jack input with 68k stoppers and 1M leak at jack-1 tip. Both jacks are
+    switched: jack 2's contact returns to jack 1's tip, jack 1's to ground."""
     gb = 44.0
-    ja = s.jack(j2, "1/4 in", 14, y - 6.54, mirror=True, lx=-8.5, ly=-3.0)
-    jb = s.jack(j1, "1/4 in", 14, y + 6.54, mirror=True, lx=-8.5, ly=1.0)
+    ja = s.jack_sw(j2, "1/4 in", 14, y - 6.54, mirror=True, lx=-8.5, ly=-7.0)
+    jb = s.jack_sw(j1, "1/4 in", 14, y + 6.54, mirror=True, lx=-8.5, ly=-7.0)
     s.wire(ja["sleeve"][0], ja["sleeve"][1], 22, ja["sleeve"][1])
     s.wire(22, ja["sleeve"][1], 22, ja["sleeve"][1] + 2.5)
     s.gnd(22, ja["sleeve"][1] + 2.5)
@@ -66,11 +71,20 @@ def input_pair(y, j1, j2, r1, r2, rleak, vref, unit):
 
     s.wire(jb["tip"][0], y_bot, 26, y_bot)
     s.junction(26, y_bot)
-    s.sym("R", rleak, "1M", 26, y_bot + 3.81, lx=-8.2, ly=0.0)
+    s.sym("R", rleak, "1M", 26, y_bot + 3.81, lx=2.4, ly=0.0)
     s.gnd(26, y_bot + 7.62)
     l2, r2x = s.series_h("R", r1, "68k", 33, y_bot)
     s.wire(26, y_bot, l2, y_bot)
     s.wire(r2x, y_bot, gb, y_bot)
+
+    # jack 2's contact -> jack 1's tip; jack 1's contact -> ground
+    nx, ny = ja["norm"]
+    s.wire(nx, ny, 26, ny)
+    s.wire(26, ny, 26, y_bot)
+    nx, ny = jb["norm"]
+    s.wire(nx, ny, 22, ny)
+    s.wire(22, ny, 22, jb["sleeve"][1])
+    s.junction(22, jb["sleeve"][1])
 
     s.wire(gb, y_top, gb, y_bot)
     s.junction(gb, y)
@@ -82,7 +96,7 @@ def input_pair(y, j1, j2, r1, r2, rleak, vref, unit):
 def tapped_stack(y, rslope, ctreb, vtreb, ctbleed, cbass, vbass, cmid, rfoot, vvol,
                  cbright=None):
     """Draw the 6G16 tapped-treble ladder: 100k slope, 250p treble, 350k-A
-    70k-tap treble pot bled via .005u, .1u to tap + 250k-A bass rheostat,
+    70k-tap treble pot bled via .005u, .1u to tap + wiper of the 250k-A bass rheostat,
     .05u + 6.8k foot, and 1M-A volume pot. Returns volume wiper (x, y)."""
     tee = y - 7.62 - 3.48
     tb_y = tee - 8.0
@@ -110,24 +124,23 @@ def tapped_stack(y, rslope, ctreb, vtreb, ctbleed, cbass, vbass, cmid, rfoot, vv
     s.wire(78, a_y, 88, a_y)
     s.junction(88, a_y)
 
-    # .1u from node A to node B (tap + bass hot lug)
+    # .1u from node A to node B (tap + bass wiper)
     cbl, cbr = s.series_h("C", cbass, ".1u", 96, a_y)
     s.wire(88, a_y, cbl, a_y)
-    s.wire(cbr, a_y, 108, a_y)
-    s.junction(105, a_y)
+    s.wire(cbr, a_y, 105, a_y)
     s.wire(105, a_y, 105, tap_y)
     s.wire(105, tap_y, 116.92, tap_y)
 
     # .05u from node A to node C
     s.sym("C", cmid, ".05u", 88, a_y + 3.81, lx=-8.4, ly=0.0)
 
-    # Bass rheostat: pin 1 on B, pin 3 on C, wiper strapped to pin 3
+    # Bass rheostat, as the layout wires its lugs: wiper on B, pin 3 on C,
+    # pin 1 left free (waived in sch_open_pins.yaml)
     vb_cy = a_y + 3.81
-    s.sym("POT", vbass, "250k-A", 108, vb_cy, lx=2.6, ly=-1.5)
-    s.wire(113.08, vb_cy, 116, vb_cy)
-    s.wire(116, vb_cy, 116, c_y)
-    s.wire(116, c_y, 108, c_y)
-    s.junction(108, c_y)
+    s.sym("POT", vbass, "250k-A", 108, vb_cy, lx=-8.0, ly=-0.6)
+    s.wire(113.08, vb_cy, 115, vb_cy)
+    s.wire(115, vb_cy, 115, tap_y)
+    s.junction(115, tap_y)
     s.wire(88, c_y, 108, c_y)
     s.junction(98, c_y)
     s.sym("R", rfoot, "6.8k", 98, c_y + 3.81, lx=2.4, ly=0.5)
@@ -342,7 +355,7 @@ s.sym("C", "CPP", "100p", XPI + 6, (teea + teeb) / 2, lx=2.4, ly=0.0)
 s.wire(XPI + 6, teea, XPI + 6, (teea + teeb) / 2 - 3.81)
 s.wire(XPI + 6, (teea + teeb) / 2 + 3.81, XPI + 6, teeb)
 
-# Shared cathode + 820 -> JPI -> 6.8k -> NFB -> 4.7k
+# Shared cathode + 820 -> JPI -> 6.8k -> NFB -> 470
 JY = 84.0
 s.wire(XPI, YPH + 7.62, XPI, YPH + 10)
 s.wire(XPI, YPH + 10, XPI - 8, YPH + 10)
@@ -378,7 +391,7 @@ s.junction(XPI - 7.62, YPB)
 cbl, cbr = s.series_h("C", "CPIB", ".1u 200V", XPI - 16, YPB)
 s.wire(XPI - 7.62, YPB, cbr, YPB)
 s.wire(XPI - 26, YPB, cbl, YPB)
-# NFB foot: 4.7k to ground, 10k from SPKR
+# NFB foot: 470 to ground (layout p. 3; schematic p. 1 letters 4700), 10k from SPKR
 s.glabel("SPKR", XPI - 54, YPB + 12, 180)
 nl, nr = s.series_h("R", "RNFB", "10k", XPI - 44, YPB + 12)
 s.wire(XPI - 54, YPB + 12, nl, YPB + 12)
@@ -386,7 +399,7 @@ s.wire(nr, YPB + 12, XPI - 36, YPB + 12)
 s.wire(XPI - 36, YPB + 12, XPI - 36, YPB)
 s.wire(XPI - 36, YPB, XPI - 26, YPB)
 s.junction(XPI - 32, YPB)
-s.sym("R", "RNF1", "4.7k", XPI - 32, YPB + 3.81, lx=-9.0, ly=0.0)
+s.sym("R", "RNF1", "470", XPI - 32, YPB + 3.81, lx=-9.0, ly=0.0)
 s.gnd(XPI - 32, YPB + 7.62)
 
 # ============================ OUTPUT STAGE (V7, V8) =========================
@@ -411,7 +424,7 @@ for y, vref, glref, sref in [(60, "V7", "RGL1", "RS1"), (108, "V8", "RGL2", "RS2
     s.junction(XPI + 32, y)
     s.sym("R", glref, "220k 5%", XPI + 32, y + 3.81, lx=2.2, ly=0.0)
     s.wire(XPI + 32, y + 7.62, XPI + 32, y + 10.5)
-    s.glabel("-62V", XPI + 32, y + 10.5, 270)
+    s.glabel("BIAS", XPI + 32, y + 10.5, 270)
     p = s.pentode(vref, "6L6GC", XO, y)
     s.wire(p["g2"][0], p["g2"][1], p["g2"][0] + 2, p["g2"][1])
     sl, sr = s.series_h("R", sref, "470 1W", p["g2"][0] + 5.81, p["g2"][1])
@@ -439,7 +452,7 @@ s.wire(390, 77, 390, 81.46)
 s.wire(380.89, 86.54, 390, 86.54)
 s.gnd(390, 86.54, 0)
 # Speaker & ext speaker jacks
-jspk = s.jack("JSPK", "1/4 in", 404, 84, lx=3.8, ly=-2.5)
+jspk = s.jack_sw("JSPK", "1/4 in", 404, 84, lx=3.8, ly=-2.5)
 jext = s.jack("JEXT", "1/4 in", 404, 98, lx=3.8, ly=-2.5)
 s.wire(390, 81.46, jspk["tip"][0], 81.46)
 s.junction(394, 81.46)
@@ -447,6 +460,10 @@ s.wire(394, 81.46, 394, 95.46)
 s.wire(394, 95.46, jext["tip"][0], 95.46)
 s.wire(jspk["sleeve"][0], jspk["sleeve"][1], 396, jspk["sleeve"][1])
 s.gnd(396, jspk["sleeve"][1], 270)
+# shorting contact: the output is shorted with no speaker plugged in
+s.wire(jspk["norm"][0], jspk["norm"][1], 396, jspk["norm"][1])
+s.wire(396, jspk["norm"][1], 396, jspk["sleeve"][1])
+s.junction(396, jspk["sleeve"][1])
 s.wire(jext["sleeve"][0], jext["sleeve"][1], 396, jext["sleeve"][1])
 s.gnd(396, jext["sleeve"][1], 270)
 
@@ -536,12 +553,12 @@ s.gnd(114, YT + 17.62)
 cl, cr = s.series_h("C", "CTM2", ".1u", 124, YT + 10)
 s.wire(114, YT + 10, cl, YT + 10)
 s.wire(cr, YT + 10, 134, YT + 10)
-# Intensity pot between LFO coupler and BIAS RAW, wiper -> -62V
+# Intensity pot between LFO coupler and BIAS RAW, wiper -> BIAS
 s.sym("POT", "VRINT", "250k-L", 134, YT + 13.81, lx=5.8, ly=-2.0)
 s.wire(134, YT + 17.62, 134, YT + 21)
 s.glabel("BIAS RAW", 134, YT + 21, 270)
 s.wire(139.08, YT + 13.81, 146, YT + 13.81)
-s.glabel("-62V", 146, YT + 13.81, 0)
+s.glabel("BIAS", 146, YT + 13.81, 0)
 
 # ============================ POWER SUPPLY + BIAS ===========================
 YPW = 248.0
@@ -556,15 +573,24 @@ s.wire(182, YPW + 5.08, f1l, YPW + 5.08)
 pt = s.pt("T1", "125P26A", 224, YPW, tap=True, heater_ct="internal")
 s.wire(sw1r, YPW - 5.08, pt["pri1"][0], YPW - 5.08)
 s.wire(f1r, YPW + 5.08, pt["pri2"][0], YPW + 5.08)
-# Period ground switch + .05u 600V cap
-s.junction(206, YPW - 5.08)
-s.wire(206, YPW - 5.08, 206, YPW + 22)
-sw3l, sw3r = s.switch("SW3", "SPDT", 214, YPW + 22, lx=-3.2, ly=4.2)
-s.wire(206, YPW + 22, sw3l, YPW + 22)
-cdl, cdr = s.series_h("C", "CDEATH", ".05u 600V", 228, YPW + 22)
-s.wire(sw3r, YPW + 22, cdl, YPW + 22)
-s.wire(cdr, YPW + 22, 236, YPW + 22)
-s.gnd(236, YPW + 22, 0)
+# Period ground switch + .05u 600V cap. The switch is a changeover on the cord side
+# of both the AC switch and the fuse: its arm takes the cap to either mains lead.
+# Drawn resting on the MAINS A contact, as the schematic page draws it.
+YG = YPW + 26.0
+XG = 214.08                                    # the two contacts' column
+s.gnd(190, YG)
+cdl, cdr = s.series_h("C", "CDEATH", ".05u 600V", 197, YG)
+s.wire(190, YG, cdl, YG)
+s.sym("SWITCH", "SW3", "SPDT", 209, YG, lx=-3.2, ly=-6.0)
+s.wire(cdr, YG, 203.92, YG)
+s.junction(188, YPW - 5.08)
+s.wire(188, YPW - 5.08, 188, YG - 11)
+s.wire(188, YG - 11, XG, YG - 11)
+s.wire(XG, YG - 11, XG, YG)                    # upper contact
+s.junction(184, YPW + 5.08)
+s.wire(184, YPW + 5.08, 184, YG + 8)
+s.wire(184, YG + 8, XG, YG + 8)
+s.wire(XG, YG + 8, XG, YG + 4)                 # lower contact: an open end
 
 s.wire(pt["ht_a"][0], pt["ht_a"][1], pt["ht_a"][0] + 4, pt["ht_a"][1])
 s.glabel("HT_A", pt["ht_a"][0] + 4, pt["ht_a"][1], 0)
@@ -635,7 +661,7 @@ rbl, rbr = s.series_h("R", "RBIAS1", "1k 1W 5%", 298, YBS)
 s.wire(286, YBS, rbl, YBS)
 s.wire(rbr, YBS, 306.92, YBS)
 # rot=180: K on left (toward AC tap), A on right (toward negative bias rail)
-s.sym("DIODE_SS", "DBIAS", "Si", 312, YBS, rot=180, lx=-2.0, ly=-5.2, label_rot=0)
+s.sym("DIODE_SS", "DBIAS", "bias rect", 312, YBS, rot=180, lx=-2.0, ly=-5.2, label_rot=0)
 s.wire(317.08, YBS, 336, YBS)
 s.junction(324, YBS)
 s.sym("R", "RBIAS2", "33k 5%", 324, YBS + 3.81, lx=-9.8, ly=0.0)

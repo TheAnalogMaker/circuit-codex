@@ -19,7 +19,7 @@ conventions:
   designators: functional
   notation: us
 sources:
-  - desc: "Fender, \"Vibroverb-Amp\" Model 6G16 schematic and layout (drawing code D-FC), pages 1 and 3 of a five-page PDF compilation. Supplies every component value, the printed voltage chart, the socket row, and the transformer and choke part numbers (power transformer 125P26A, export power transformer 125P31A, choke 125C1A, output transformer 125A6A, reverb driver transformer 125A20A). Pages 2, 4 and 5 of that PDF are secondary or hand-sketched sheets and are not cited as factory evidence. The notice reads: voltages to ground with an electronic voltmeter, ±20%; all resistors ½ W 10% and all capacitors at least 400 V unless marked. Four tubes are labelled 7025 (an equivalent of the 12AX7). Two readings need care: the schematic prints −62 V at the output grid leaks while the layout's bias box prints −52 V, and the 100 pF capacitor across the phase-inverter plates appears on the layout page only. Not reproduced here; archived at Schematic Heaven."
+  - desc: "Fender, \"Vibroverb-Amp\" Model 6G16 schematic and layout (drawing code D-FC), pages 1 and 3 of a five-page PDF compilation. Supplies every component value, the printed voltage chart, the socket row, and the transformer and choke part numbers (power transformer 125P26A, export power transformer 125P31A, choke 125C1A, output transformer 125A6A, reverb driver transformer 125A20A). Pages 2, 4 and 5 of that PDF are secondary or hand-sketched sheets and are not cited as factory evidence. The notice reads: voltages to ground with an electronic voltmeter, ±20%; all resistors ½ W 10% and all capacitors at least 400 V unless marked. Four tubes are labelled 7025 (an equivalent of the 12AX7). Some readings need care. The resistor at the foot of the phase-inverter tail is 470 Ω on the layout and 4700 Ω on the schematic. The layout's bias box prints −52 V, while the first digit at the schematic's output grid leaks is smudged and reads 62 or 52. The layout prints +420 V where the choke output meets the board, and both pages print +440 V at the screen supply. The 100 pF capacitor across the phase-inverter plates appears on the layout page only. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/fenderamps/vibroverb_6g16_schem.pdf"
   - desc: "Mojotone/Ampwares, Fender field guide, \"Brownface Vibroverb\". Supplies the 1963 production year, the 35–40 W nominal power window (40 W entered here), the dual-10-inch combo format, and the historical note that the 6G16 was Fender's first amplifier with built-in spring reverb."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-brownface-vibroverb"
@@ -31,18 +31,19 @@ sources:
     url: "https://frank.pocnet.net/sheets/129/g/GZ34_Mullard.pdf"
 verification:
   status: draft   # Draft for four reasons.
-                  # (1) The two factory D-FC pages disagree on the fixed-bias
-                  # voltage: page 1 prints -62 V at the output grid leaks while
-                  # page 3's bias box prints -52 V. The DC netlist drives
-                  # -62 V (schematic page) and notes.md reports both points.
+                  # (1) The two factory D-FC pages disagree on the resistor at
+                  # the foot of the phase-inverter tail: 470 on layout page 3,
+                  # 4700 on schematic page 1. The netlist uses 470, which fits
+                  # the printed +19.0 V. The bias voltage is -52 V on page 3;
+                  # the first digit on page 1 is smudged and reads 62 or 52.
+                  # The netlist drives -52 V.
                   # (2) The excluded tremolo bottle (V5) has no static DC point;
                   # its oscillator and cathode-follower modulator tap boxed [B]
-                  # (+440 V driven).
-                  # (3) Three derived nodes sit slightly outside ±20% against
-                  # the printed chart: Normal second stage V1B plate (-20.3%),
-                  # shared cathode [A] (+29.5%), and phase-inverter joined
-                  # cathodes (+28.9%). The +360 V label for rail [C] appears on
-                  # the layout page only and is diagonally overprinted.
+                  # (+440 V driven; page 3 also prints +420 V there).
+                  # (3) Two derived nodes sit outside ±20% against the printed
+                  # chart: Normal second stage V1B plate (-20.4%) and shared
+                  # cathode [A] (+29.4%). The +360 V label for rail [C] appears
+                  # on the layout page only and is diagonally overprinted.
                   # (4) No digitized board layout file is included yet, and
                   # verified is granted only by maintainer review.
 added: 2026-12-22

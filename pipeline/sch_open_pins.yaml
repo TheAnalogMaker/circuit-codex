@@ -51,6 +51,13 @@ amps:
     - pin: VR3.3
       reason: "The Tone control is a rheostat — bom.yaml and layout.yaml both wire only its top lug and its wiper, so its far lug is free in the amplifier as well as on the sheet."
       added: 2026-09-02
+  6g16:
+    - pin: VRBN.1
+      reason: "The Bass control is a rheostat: the factory layout wires only its wiper and the lug at the 6.8k foot, so the far lug is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VRBB.1
+      reason: "The Bass control is a rheostat: the factory layout wires only its wiper and the lug at the 6.8k foot, so the far lug is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
   m1959:
     - pin: C29.1
       reason: "The factory drawing prints this HT-winding snubber as an unconnected annotation, and bom.yaml records that; drawing a lead would claim a connection the source does not show."
