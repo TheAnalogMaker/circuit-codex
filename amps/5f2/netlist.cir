@@ -1,0 +1,51 @@
+* 5F2 (Tweed Princeton-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5F2
+* (A-EF) drawing's component values and printed voltage chart (see meta.yaml);
+* no factory drawing reproduced.
+*
+* DC conventions:
+*  - B+1 = 320 V per the printed A-EF chart (reservoir, first 8 uF node).
+*  - Downstream nodes are DERIVED by simulation, never asserted.
+*  - Filter choke L1 modeled as its estimated DCR (RCHOKE = 350 ohm): the
+*    printed 320 -> 305 V drop over the ~43 mA the output stage + preamp draw
+*    implies ~350 ohm. DCR is not printed on the drawing.
+*  - Output-transformer primary DCR omitted, so the 6V6GT plate sits at B+2
+*    (the same node as the screen on A-EF, both pages).
+*  - Input 68k grid stoppers omitted (carry no DC grid current).
+*  - The tone/volume network is entirely capacitor-coupled from V1A's plate
+*    (C1 0.02 uF and C2 500 pF block DC; C3 0.005 uF blocks DC to ground), so
+*    V1B's grid returns to ground through the 1 M volume pot (VR1) at DC.
+*  - Feedback resistor R12 (22k) parallels V1B's unbypassed 1.5k cathode at DC
+*    through the speaker secondary's ~0 ohm DCR.
+*  - DC-open caps with both leads on named DC nodes (C4, C5) are included so
+*    their topology stays explicit; open at DC, they move no operating point.
+.include models/12ax7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 320
+
+* power rail: filter choke (estimated DCR) then 22k dropper
+RCHOKE BP1 BP2 350
+R11 BP2 BP3 22k
+
+* V1A input stage (unbypassed 1.5k cathode)
+R4  BP3 P1A 100k
+XV1A P1A G1A K1A 12AX7
+R3  G1A 0 1meg
+R5  K1A 0 1.5k
+
+* V1B driver stage (grid returned through 1M volume pot; unbypassed cathode)
+R7  BP3 P1B 100k
+XV1B P1B G1B K1B 12AX7
+RVOL G1B 0 1meg
+R8  K1B 0 1.5k
+R12 K1B 0 22k
+
+* 6V6GT output stage — plate (via OT primary) and screen both at B+2
+XV2 BP2 BP2 G2 K2 6V6GT
+R9  G2 0 220k
+R10 K2 0 470
+
+* DC-open caps (both leads on named DC nodes)
+C5  K2  0 25u
+C4  P1B G2 0.02u

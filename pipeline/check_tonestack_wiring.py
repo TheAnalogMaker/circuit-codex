@@ -185,6 +185,11 @@ UNCHECKED_NETWORKS = {
             "one end bleeds to ground through 0.005 uF and the other reaches the volume "
             "wiper through 500 pF (F-EF, both pages). Walked as a treble-cut until the "
             "2026-10-03 V1 audit found both drawings had it wrong. No lab model.",
+    "5f2": "Single-knob blend, earlier than the 5F2-A: V1A's plate splits into "
+           "0.02 uF through a 100 kOhm series resistor to the 1 MOhm volume top "
+           "(where the 250 kOhm tone pot's wiper also sits) and 500 pF straight "
+           "to one end of the tone pot; the other end returns to ground through "
+           "0.005 uF (A-EF, both pages). No lab model.",
     "5f2a": "Single-knob blend, the 5F10's network: the 1 M tone pot's wiper sits on the "
             "volume's top lug with the coupler, one end bleeds to ground through 0.005 uF and "
             "the other reaches the volume wiper through 500 pF (K-EG, both pages). Plotted and "
