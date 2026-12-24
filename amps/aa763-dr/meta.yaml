@@ -1,0 +1,33 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "aa763-dr"
+name_style: "Blackface Deluxe Reverb (DR) AA763-style"
+family: blackface
+era:
+  start: 1963
+  end: 1964
+wattage: 22
+tubes: [12AX7, 12AX7, 12AT7, 12AX7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: tb
+lineage:
+  derived_from: ["6g3"]
+  influenced: ["ab763"]
+conventions:
+  designators: functional
+  notation: us
+sources:
+  - desc: "Fender, \"DELUXE REVERB-AMP AA763\" schematic and layout (drawing code J-FC). Supplies every component value, the printed voltage chart, the transformer and choke part numbers (power transformer 125P23B, export 125P33A; choke 125C3A; output transformer 125A1A; reverb transformer 125A20B) and the tube pin and potentiometer lug wiring on the layout page. The sheet's notice states voltages are read to ground with an electronic voltmeter, values shown ±20%, resistors ½ W 10% and capacitors at least 400 V unless specified. Preamp tubes are labelled 7025 (an equivalent of the 12AX7) except the tremolo bottle, labelled 12AX7. Boxed node [A] ties the Normal and Vibrato second-stage cathodes to one 820 Ω / 25 µF network; boxed node [E] does the same for the reverb recovery and mix driver. All six 100 kΩ preamp plate loads return to node [D], which prints no voltage. Neither page draws output-tube grid stoppers, and both phase-inverter plate loads are 100 kΩ · 5% against printed voltages of +170 V and +180 V. The schematic draws each Bass control as a plain variable resistor, and the layout leaves its clockwise lug bare; +75.5 V at the phase-inverter tail junction and the five 16 µF · 450 V filter capacitors with their two 10 kΩ droppers appear on the schematic page only. Production dates, output wattage, speaker size and impedance, and resistor or capacitor construction types are not printed on either page. Not reproduced here."
+    url: "https://schematicheaven.net/fenderamps/deluxe_reverb_aa763_schem.pdf"
+  - desc: "RCA, 12AT7 data sheet (March 1, 1954). Supplies the tabulated Class A1 characteristics for the site's open (CC0) 12AT7 tube model, built only from published data: Va = 250 V with 200 Ω cathode bias gives Ia = 10 mA, gm = 5500 µmho and µ = 60; a second point, Va = 100 V with 270 Ω, gives 3.7 mA and 4000 µmho. Basing 9A. Used for the reverb driver and the phase inverter."
+    url: "https://frank.pocnet.net/sheets/049/1/12AT7.pdf"
+  - desc: "Wikipedia, \"Fender Deluxe Amplifier\". Supplies the 1963–1964 production window and Deluxe Reverb spin-off context (22 W nominal rating, adjustable fixed bias, 12AT7 phase inverter)."
+    url: "https://en.wikipedia.org/wiki/Fender_Deluxe_Amp"
+verification:
+  status: draft
+added: 2026-12-24
+sections:
+  V5: "excluded — the tremolo bottle: a running phase-shift oscillator and its neon-lamp driver; neither has a static operating point, and their plate loads return to box [B] (the driven node BP2), so no gated node moves"
+contributors: [TheAnalogMaker]

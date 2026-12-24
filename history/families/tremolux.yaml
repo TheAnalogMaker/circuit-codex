@@ -116,22 +116,27 @@ models:
     years: { start: 1963, end: 1966 }
     wattage: 35
     output: "push-pull 2x6L6GC"
-    tubes: [7025, 6L6GC, 6L6GC]
+    tubes: [7025, 7025, 12AX7, 12AT7, 6L6GC, 6L6GC, GZ34]
     key_change: >-
-      The blackface generation, on the AA763 circuit: 35 W from a 6L6GC pair, a
-      Normal channel and a vibrato channel each with a bright switch and a
-      treble/bass stack, and a standby switch on the back panel. The model is
-      dropped in 1966, and the Tremolux line ends with it.
-    circuit_ref: null
+      The blackface generation, on the AA763 circuit: 35 W from a fixed-bias
+      6L6GC pair on a GZ34 rectifier, a Normal channel and a Vibrato channel
+      each with a bright switch and a two-knob treble/bass stack (fixed 6.8 kΩ
+      mid resistor), an optocoupler tremolo on a 12AX7, a 12AT7 long-tailed-pair
+      phase inverter with matched 100 kΩ · 5% plate loads, and a standby switch
+      on the back panel. The model is dropped in 1966, and the Tremolux line
+      ends with it.
+    circuit_ref: "aa763-tremolux"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Fender Blackface Tremolux' — 1963-1966, 35 W, piggyback, schematic AA763, 7025 preamp, two 6L6GC, fixed bias; Normal and Vibrato channels with bright switches, standby on the back panel"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-blackface-tremolux"
+      - desc: "Fender, \"TREMOLUX-AMP AA763\" schematic and layout (drawing code I-FC) — supplies the full tube complement, component values, printed voltage chart and transformer codes (125P26A, 125P31A for the export model, 125C3A choke, 125A6A output). Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/tremolux_aa763_schem.pdf"
 notes: >-
   Tweed-era sub-circuit dating is approximate: the field guide brackets the whole
   narrow-panel run to 1955-1960 and dates the three drawings 55, 55-56 and 57-60
   without firm boundaries, so those ranges are defensible spans rather than hard
   dates. The 18 W figure is the field guide's rating for the narrow-panel line and
-  is a factory-era number, not a measured output. The 5E9-A and 5G9 are documented circuits here; the other rows are timeline entries.
+  is a factory-era number, not a measured output. The 5E9-A, 5G9 and AA763 are documented circuits here; the other rows are timeline entries.
   The 5G9 sheet's note that late 5E9-A models are similar is the factory's remark
   about a neighbouring revision, not a licence to document one designation from
   the other's drawing.

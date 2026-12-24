@@ -240,3 +240,91 @@ Every part value we could read matched. Fixed:
 
 Open: the first digit of the bias voltage is blotted. We read it as 50 V negative. Several
 other digits are clogged and are listed on the page.
+
+### 5C5 (Fender drawing, schematic and layout)
+
+Every part value and connection matched. Fixed:
+
+- The notes named the wrong 6L6G as the left-hand one on Fender's layout.
+- The load-line page called the output tubes 5881. Fender prints 6L6G.
+
+Open: neither page prints a voltage. The 390 V supply is borrowed from the 5E5-A and marked
+as assumed. The simulated 26.8 V at the input plates is too low, and the sheet says why.
+
+### 6G8-A (Fender drawing K-FJ, schematic and layout)
+
+Every part value matched. Fixed:
+
+- The two halves of the vibrato mixer tube were swapped. The layout wires the 250 pF side to
+  pin 7 and the .005 side to pin 2.
+- An 80 W rating on the family timeline came from the low end of a published 80 to 100 W
+  range. It is now left blank there.
+
+Open: the printed 415 V does not fit the 4.7K resistor that feeds it. We show Fender's figure
+and say so.
+
+### AA763 Deluxe Reverb (Fender drawing J-FC, schematic and layout)
+
+Every part value, connection and tube pin on the schematic matched. Fixed:
+
+- The parts list gave the two output tubes each other's transformer leads. The left-hand 6V6GT
+  on the layout has the brown lead and the right-hand one the blue.
+- The simulation held the output plates at the supply's 420 V. Fender prints 415 V there.
+
+Open: Fender prints no voltage at the last supply point. The figure on the sheet is simulated.
+
+### Silvertone 1485 (factory schematic, title block missing)
+
+Every part value we could read and every connection matched. Fixed:
+
+- The page said the reverb send was the same as the 1484's. The 1485 takes it after the
+  volume control, the 1484 before it.
+- An unlettered symbol across the mains was called an outlet as a fact. It is now given as
+  our reading.
+
+Open: only the last digit of C23 is legible. The sheet draws each end of the reverb unit as
+one square, and we read each as two contacts.
+
+### 5D8 (Fender drawing F-ED, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The simulation held the output plates at the supply's 390 V. Fender prints 380 V there.
+- A junction in the phase inverter was missing its dot.
+
+Open: Fender prints no speaker impedance for the main speakers, no pot tapers and no
+transformer numbers.
+
+### AA763 Deluxe (Fender drawing I-FC, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The simulation had one 410 V supply point where Fender prints two: 420 V at the output
+  transformer and 410 V past the choke.
+- The notes said both pages wire the Bass control the same way. Only the layout shows which
+  lugs are used.
+
+Open: Fender's own preamp voltages do not agree with each other. Our simulated figures are
+within 20 % of most of them.
+
+### AA763 Tremolux (Fender drawing I-FC, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- The Vibrato channel's cathode voltage was entered as 1.6 V for the schematic. Both pages
+  print 1.5 V.
+- The entry was called `aa763-trem`. It is now `aa763-tremolux`.
+
+Open: the layout prints 210 V at one plate where the schematic prints 200 V. The mains
+capacitor is .047 on the schematic and .05 on the layout.
+
+### 6G9-B (Fender drawing C-FB, schematic and layout)
+
+Every part value, connection and tube pin matched. Fixed:
+
+- One voltage in the phase inverter was entered as 17.5 V and tied to the wrong point. It is
+  17.3 V, as far as the scan lets us read it.
+
+Open: the feedback resistor is 100K on the schematic and 56K on the layout. We use 100K and
+state both. The printed 19 V and 17.3 V in the phase inverter do not fit Fender's own plate
+voltages.

@@ -1231,12 +1231,29 @@ const TONE_STACK_SPECS = [
     note: 'The board leaves through the 270 kΩ mixing resistor R18 into the driver grid, which the 10 kΩ feedback resistor R40 ties to the output transformer\'s speaker winding. That node is entered as ground, so the board is loaded by R18 alone; the feedback signal and the other channel\'s board, which also arrive there, are outside this plot. Channel 2 carries an identical board.',
   },
   {
+    id: 'aa763-dr', kind: 'tb', wiring: 'ladder',
+    blurb: 'The blackface AA763 two-knob stack, fed from a plate rather than a follower — the normal channel, plotted as the J-FC sheet wires it: treble-wiper output, a bass rheostat above the fixed 6.8 kΩ leg, and a 0.033 µF middle-leg capacitor (AB763 later changed it to 0.047 µF). The vibrato channel draws the identical network.',
+    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
+    load: 'VRVN',
+    refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
+    midLeg: { kind: 'fixed', ref: 'RSLN' },
+  },
+  {
     id: 'ab763', kind: 'tb', wiring: 'ladder',
     blurb: 'The blackface two-knob stack, fed from a plate rather than a follower — the normal channel, plotted as the AB763 sheet wires it: treble-wiper output and a bass rheostat above the fixed 6.8 kΩ leg. The vibrato channel draws the identical network.',
     drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
     load: 'VRVN',
     refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
     midLeg: { kind: 'fixed', ref: 'RSLN' },
+  },
+  {
+    id: 'aa763-tremolux', kind: 'tb', wiring: 'ladder', channel: 'normal',
+    blurb: 'The blackface Tremolux\'s two-knob stack, fed from a 7025 plate — the Normal channel, plotted as the AA763 sheet wires it: treble-wiper output, bass rheostat, and a fixed 6.8 kΩ mid resistor. The Vibrato channel draws the identical network, part for part.',
+    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
+    load: 'VRVN',
+    refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
+    midLeg: { kind: 'fixed', ref: 'RSLN' },
+    note: 'Both channels carry identical parts, so this preset plots the Normal channel; the Vibrato channel is held by the wiring check below.',
   },
   {
     id: 'aa964', kind: 'tb', wiring: 'ladder',
@@ -1297,6 +1314,14 @@ const TONE_STACK_SPECS = [
     refs: { tonePot: 'VR3', cutCap: 'CT1' },
     note: 'The control\'s signal node is the inverter plate, which reaches the first output valve\'s grid through a 0.02 µF coupler; that grid returns to ground through the paraphase divider, 470 kΩ over 7.5 kΩ, which is the load entered here. The drawing prints no taper for the Tone pot.',
   },
+  {
+    id: 'aa763-deluxe', kind: 'tb', wiring: 'ladder',
+    blurb: 'The non-reverb blackface Deluxe two-knob stack, plotted from the normal channel as the AA763 (I-FC) sheet wires it: treble-wiper output, bass rheostat above the 6.8 kΩ fixed leg, and a 0.033 µF middle-leg capacitor instead of the Deluxe Reverb\'s 0.047 µF. The vibrato channel draws the identical network.',
+    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
+    load: 'VRVN',
+    refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
+    midLeg: { kind: 'fixed', ref: 'RSLN' },
+  },
 ];
 
 // Read but not plotted: multi-knob tone networks the wiring gate asserts that
@@ -1324,7 +1349,17 @@ const TONE_STACK_SPECS = [
 // eslint-disable-next-line no-unused-vars -- read by pipeline/check_tonestack_wiring.py
 const TONE_STACK_GATE_EXTRAS = [
   {
+    id: 'aa763-dr', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
+    midLeg: { kind: 'fixed', ref: 'RSLV' },
+  },
+  {
     id: 'ab763', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
+    midLeg: { kind: 'fixed', ref: 'RSLV' },
+  },
+  {
+    id: 'aa763-tremolux', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
     refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
     midLeg: { kind: 'fixed', ref: 'RSLV' },
   },
@@ -1452,6 +1487,11 @@ const TONE_STACK_GATE_EXTRAS = [
     // Intensity and the LDR sit between its coupler and the board.
     id: 'g12', kind: 'james', wiring: 'james', channel: 'channel 2',
     refs: { coupler: 'C13', bassSeries: 'R67', bassPot: 'VR5', bassTopCap: 'C45', bassFootCap: 'C46', bassFoot: 'R68', link: 'R20', trebleCap: 'C44', treblePot: 'VR6', trebleFootCap: 'C47' },
+  },
+  {
+    id: 'aa763-deluxe', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
+    midLeg: { kind: 'fixed', ref: 'RSLV' },
   },
 ];
 
