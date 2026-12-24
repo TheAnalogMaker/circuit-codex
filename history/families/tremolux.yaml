@@ -72,26 +72,41 @@ models:
         url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-tremolux"
       - desc: "Fender 'Tremolux' Model 5G9 drawing (B-EI), schematic and layout — every component value and printed voltage in this corpus's 5G9 entry was read from this published sheet; the drawing is not reproduced"
         url: "https://schematicheaven.net/fenderamps/tremolux_5g9_schem.pdf"
-  - designation: "6G9 / 6G9-A"
-    name: "Tremolux 6G9 / 6G9-A (blonde piggyback)"
+  - designation: "6G9"
+    name: "Tremolux 6G9 (blonde piggyback)"
     years: { start: 1961, end: 1963 }
     wattage: 30
-    output: "push-pull 2x6BQ5 (6G9), then 2x6L6GC (6G9-A)"
-    tubes: [7025, 6L6GC, 6L6GC, GZ34]
+    output: "push-pull 2x6BQ5"
+    tubes: [7025, 7025, 12AX7, 12AX7, 6BQ5, 6BQ5, GZ34]
     key_change: >-
       The Tremolux leaves the combo cabinet for a blonde-Tolex piggyback head and
-      roughly doubles its output. The 6G9 runs a pair of 6BQ5; the 6G9-A moves to
-      6L6GC. Fixed non-adjustable bias and a GZ34 rectifier throughout, a 7025
-      front end, and a two-channel Normal / Bright panel with treble and bass on
-      each — the tweed line's single tone control does not survive the move. The
-      speaker cabinet goes from one 10-inch to a sealed pair.
-    circuit_ref: null
-    era_note: >-
-      One row covers both unread early blonde revisions (6G9 and 6G9-A), so its
-      years span the blonde-piggyback run and its wattage is the low end of the
-      field guide's 30–35 W range. Neither drawing is read here.
+      steps up to a pair of 6BQ5 output tubes on fixed −22.5 V bias with a GZ34
+      rectifier. Each channel gets its own 7025 and a tapped-ladder Bright or
+      Normal tone stack with Volume, Treble and Bass, mixing into a 12AX7
+      long-tailed-pair phase inverter with a 27 kΩ feedback loop and a
+      direct-coupled bias-vary tremolo.
+    circuit_ref: "6g9"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Fender Blonde Tremolux' — 1961-1963, 30-35 W, piggyback; schematics 6G9, 6G9-A and 6G9-B; 7025 preamp, 6G9 with two 6BQ5 and the 6G9-A/B with two 6L6GC; fixed non-adjustable bias, GZ34 rectifier; Normal and Bright channels each with volume, treble and bass"
+        url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
+      - desc: "Fender 'Tremolux' Model 6G9 drawing (D-FA), schematic and layout pages, both with two 6BQ5 — the component values and printed voltages on this site's 6G9 page were read from them; the drawing is not reproduced"
+        url: "https://el34world.com/charts/Schematics/files/Fender/Fender_tremolux_6g9.pdf"
+  - designation: "6G9-A"
+    name: "Tremolux 6G9-A (blonde piggyback)"
+    years: { start: 1961, end: 1963 }
+    wattage: 35
+    output: "push-pull 2x6L6GC"
+    tubes: [7025, 6L6GC, 6L6GC, GZ34]
+    key_change: >-
+      The blonde Tremolux moves from the 6BQ5 pair of the 6G9 to two 6L6GC
+      output tubes, keeping fixed non-adjustable bias, the GZ34 rectifier and
+      the two-channel 7025 front end.
+    circuit_ref: null
+    era_note: >-
+      This drawing is not read here. The years span the blonde-piggyback run and
+      the wattage is the top end of the field guide's 30-35 W range.
+    sources:
+      - desc: "Mojotone/Ampwares Fender field guide, 'Fender Blonde Tremolux' — 1961-1963, 30-35 W, piggyback; 6G9-A/B with two 6L6GC; fixed non-adjustable bias, GZ34 rectifier"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
   - designation: "6G9-B"
     name: "Tremolux 6G9-B (blonde piggyback)"
@@ -136,7 +151,8 @@ notes: >-
   narrow-panel run to 1955-1960 and dates the three drawings 55, 55-56 and 57-60
   without firm boundaries, so those ranges are defensible spans rather than hard
   dates. The 18 W figure is the field guide's rating for the narrow-panel line and
-  is a factory-era number, not a measured output. The 5E9-A, 5G9 and AA763 are documented circuits here; the other rows are timeline entries.
+  is a factory-era number, not a measured output. Rows with a circuit link have
+  a full page here; the others are timeline entries.
   The 5G9 sheet's note that late 5E9-A models are similar is the factory's remark
   about a neighbouring revision, not a licence to document one designation from
   the other's drawing.

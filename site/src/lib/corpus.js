@@ -1501,6 +1501,18 @@ const TONE_STACK_GATE_EXTRAS = [
     refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
     midLeg: { kind: 'fixed', ref: 'RSLV' },
   },
+  {
+    // The 6G9 Bright and Normal channels: the same tapped-ladder network as
+    // 6G6-B Normal, with a 0.003 µF cold-lug bleed cap instead of 0.005 µF.
+    id: '6g9', kind: 'tb', wiring: 'tapped-ladder', channel: 'bright',
+    refs: { slope: 'RS1', trebleCap: 'CT1', treblePot: 'VRT1', bassCap: 'CB1', bassPot: 'VRB1', midCap: 'CM1', trebleBleedCap: 'CTB1' },
+    midLeg: { kind: 'fixed', ref: 'RF1' },
+  },
+  {
+    id: '6g9', kind: 'tb', wiring: 'tapped-ladder', channel: 'normal',
+    refs: { slope: 'RS2', trebleCap: 'CT2', treblePot: 'VRT2', bassCap: 'CB2', bassPot: 'VRB2', midCap: 'CM2', trebleBleedCap: 'CTB2' },
+    midLeg: { kind: 'fixed', ref: 'RF2' },
+  },
 ];
 
 // Wirings the gate walks that tonestack.js has no element list for: a drawing

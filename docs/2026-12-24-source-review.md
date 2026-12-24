@@ -348,3 +348,15 @@ Every part value, connection, tube pin and printed voltage matched. Fixed:
 
 Open: Fender prints no voltage at the output plates and no pot tapers. The layout draws a
 shorting contact on the speaker jack and the schematic does not.
+
+### 6G9 (Fender drawing D-FA, schematic and layout)
+
+Every part value, connection, tube pin and printed voltage matched. Fixed:
+
+- The Speed and Intensity pots were drawn with their end lugs exchanged, so both would have
+  worked backwards.
+- The layout page was described as a 6L6GC conversion. It is a 6BQ5 layout.
+- A wire was drawn across a resistor.
+
+Open: the fuse is 3 A on the schematic and 2 A on the layout. Neither page prints a taper for
+the Treble pots or a voltage for the inverter's supply.

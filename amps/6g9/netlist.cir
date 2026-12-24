@@ -1,0 +1,134 @@
+* 6G9 (Blonde Tremolux-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "Tremolux" Model 6G9 schematic (drawing code D-FA) and its layout page;
+* no drawing reproduced.
+*
+* Tube mapping:
+*   - V1, V2 are printed 7025 (an alias for 12AX7; models/12ax7.inc).
+*   - V3 (tremolo 12AX7) is excluded — see below.
+*   - V4 is the 12AX7 long-tailed-pair phase inverter (models/12ax7.inc).
+*   - V5, V6 are printed 6BQ5 (US designation for the EL84;
+*     reference/tubes/el84.yaml, models/el84.inc).
+*   - V7 is a GZ34 rectifier (not modelled; first rail is driven directly).
+*
+* DC conventions. The D-FA schematic prints +400 V at the parallel 16 uF /
+* 450 V reservoir cans (ahead of the standby switch and choke, and feeding
+* the output transformer's primary centre tap), +398 V at node [Y] after the
+* choke (feeding both 6BQ5 screens directly with NO screen stopper resistors,
+* the tremolo bottle, and the first 10 kOhm dropper), and +300 V at the
+* preamp rail after a second 10 kOhm dropper. The phase-inverter supply node
+* (between the two 10 kOhm · 1 W droppers) is unprinted.
+*
+* Three nodes are driven at their printed figures:
+*   BR    (+400 V) — reservoir and OT primary centre tap (primary DCR omitted,
+*                    so the printed +398 V at both 6BQ5 plates reflects that
+*                    omitted 2 V primary drop)
+*   BY    (+398 V) — post-choke node [Y] (TR2-125C1A DCR is not printed)
+*   NBIAS (-22.5 V) — fixed-bias line (per corpus convention, the bias diode
+*                     and 39 kOhm / 56 kOhm RC filter are drawn on the
+*                     schematic and listed in bom.yaml, not modelled at DC)
+*
+* Both dropper rails are derived through the drawn 10 kOhm · 1 W resistors:
+*   BY -> RD1 (10 kOhm) -> BC (unprinted PI rail) -> RD2 (10 kOhm) -> BA (+300 V)
+*
+* Preamp and tone stacks. Each 7025 holds one channel: V1 = Bright, V2 = Normal.
+* INPUTS are modelled with nothing plugged in: jack 1's contact grounds its tip
+* and jack 2's contact ties its tip to jack 1's, so each first grid returns to
+* ground through its two 68 kOhm stoppers (R1N/R1H, R2N/R2H), and the 1 MOhm
+* leak at jack 1 (RG1A, RG2A) is shorted out. With no DC grid current this
+* moves nothing. Both first stages (V1A, V2A) have 100 kOhm plate loads off BA
+* and separate 1.5 kOhm / 25 uF cathodes. Both second stages (V1B, V2B) have
+* 220 kOhm plate loads off BA and share ONE 1.5 kOhm / 25 uF cathode pair
+* (boxed [X] on the schematic). Neither second-stage grid draws a separate grid
+* leak on the drawing; each returns to ground through its 1 MOhm-A Volume pot
+* (RG1B, RG2B stand for those returns, mapped via sch_map.yaml element_pins).
+* The tapped tone-stack ladders are omitted as control islands, as throughout
+* this corpus.
+*
+* Tremolo (V3, excluded). V3A is a running phase-shift oscillator (470 kOhm
+* plate load to BY, 4.7 kOhm / 25 uF cathode) direct-coupled to V3B, a cathode
+* follower (plate direct on BY, 470 kOhm cathode to ground). Neither section
+* has a static DC operating point. Both tap BY directly, which is a driven
+* node, so excluding V3 moves no downstream node voltage. Their printed pins
+* (+210 V plate / +2.1 V cathode on V3A) are recorded in voltages.yaml as
+* notes only; together the pair draws roughly 0.85 mA from BY.
+*
+* Output stage extrapolation. D-FA prints +400 V at the OT primary centre tap
+* and +398 V at both 6BQ5 plates and screens — about 33% above the
+* Philips/Mullard/RCA 300 V design-centre limiting value — with -22.5 V fixed
+* bias. With mu_g1g2 = 19, cutoff at Vg2 = 398 V is near -20.9 V, so the
+* single-anchor EL84 model (anchored at Va = Vg2 = 250 V, Vg1 = -7.3 V) puts
+* the idle pair deep in the soft tail (~7 mA per tube). The schematic prints
+* no output cathode current.
+*
+* DC-open capacitors (cathode bypasses, channel output couplers, PI plate-to-
+* plate and cold-grid caps, output couplers) are modelled wherever both leads
+* land on named DC nodes so drawing equivalence checks their placement.
+.include models/12ax7.inc
+.include models/el84.inc
+
+VBR BR 0 DC 400
+VBY BY 0 DC 398
+VBIAS NBIAS 0 DC -22.5
+
+* --- Dropper chain (two 10 kOhm · 1 W resistors) ---
+RD1 BY BC 10k
+RD2 BC BA 10k
+
+* --- V1: Bright channel (7025 = 12AX7) ---
+RL1A BA P1A 100k
+XV1A P1A G1A K1A 12AX7
+R1N G1A 0 68k
+R1H G1A 0 68k
+RK1A K1A 0 1500
+CK1A K1A 0 25u
+
+RL1B BA P1B 220k
+XV1B P1B G1B K2 12AX7
+RG1B G1B 0 1meg
+
+* --- V2: Normal channel (7025 = 12AX7) ---
+RL2A BA P2A 100k
+XV2A P2A G2A K2A 12AX7
+R2N G2A 0 68k
+R2H G2A 0 68k
+RK2A K2A 0 1500
+CK2A K2A 0 25u
+
+RL2B BA P2B 220k
+XV2B P2B G2B K2 12AX7
+RG2B G2B 0 1meg
+
+* --- Shared second-stage cathode pair (boxed [X]) ---
+RK2 K2 0 1500
+CK2 K2 0 25u
+
+* --- Channel couplers and 220 kOhm mixing resistors into PI hot grid ---
+CC1 P1B X1M 0.001u
+RM1 X1M GPIA 220k
+CC2 P2B X2M 0.001u
+RM2 X2M GPIA 220k
+
+* --- V4: long-tailed-pair phase inverter (12AX7), off BC ---
+RLA BC PPIA 82k
+XV4A PPIA GPIA KPI 12AX7
+RGA GPIA JPI 1meg
+RLB BC PPIB 100k
+XV4B PPIB GPIB KPI 12AX7
+RGB GPIB JPI 1meg
+CPP PPIA PPIB 47p
+RTAIL KPI JPI 820
+RT2 JPI NFT 6800
+RNF NFT 0 1500
+RNFB NFT 0 27k
+CGB GPIB NFT 0.1u
+
+* --- PI-plate -> output-grid couplers (0.1 uF, DC-open) ---
+C1 PPIA G5 0.1u
+C2 PPIB G6 0.1u
+
+* --- Output stage: two 6BQ5 (EL84), fixed bias, grounded cathodes, no screen stoppers ---
+RGL1 NBIAS G5 220k
+XV5 BR BY G5 0 EL84
+RGL2 NBIAS G6 220k
+XV6 BR BY G6 0 EL84

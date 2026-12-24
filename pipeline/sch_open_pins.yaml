@@ -128,6 +128,14 @@ amps:
       reason: "The mains side is deliberately outside this drawing (the PT primary, ground switch, fuse and standby switch are omitted per meta.yaml and the sheet's own notes), and netlist.cir models no transformer, so the primary pins carry no lead."
       added: 2026-09-02
 
+  6g9:
+    - pin: VRB1.1
+      reason: "The Bright-channel Bass control is a rheostat: the D-FA layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its clockwise lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VRB2.1
+      reason: "The Normal-channel Bass control is a rheostat: the D-FA layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its clockwise lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+
   5f10:
     - pin: JI1.2
       reason: "The F-EF sheet draws each input jack as its tip and its normalling contact only, with no sleeve, so the sheet leaves the sleeve pin unwired rather than assert a connection the source does not show."

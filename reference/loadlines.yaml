@@ -995,6 +995,33 @@ stages:
   ot_primary_note: 45268 — Push-pull-parallel output transformer
   sim_ip_ma: 13.0411
   sim_ig2_ma: 0.0
+- amp: '6g9'
+  name_style: Blonde Tremolux-style
+  tube: 'EL84'
+  tube_lettered: '6BQ5'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BR
+  plate_v: 400.0
+  screen_node: BY
+  screen_v: 398.0
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -22.5
+  grid_supply_node: NBIAS
+  grid_supply_v: -22.5
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 45217 — Push-pull output to main and extension speaker jacks (impedance not
+    printed)
+  sim_ip_ma: 7.2233
+  sim_ig2_ma: 0.0
 - amp: '6g9b'
   name_style: Blonde Tremolux-style
   tube: '6L6GC'
