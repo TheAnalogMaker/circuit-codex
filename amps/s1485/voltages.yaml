@@ -1,0 +1,85 @@
+# Printed voltages read from the Silvertone Model 1485 schematic scan archived
+# at Silvertone World. Like s1484, the scan letters DC voltages directly on the
+# nodes rather than in a tabulated chart, and carries no notes panel or
+# tolerance statement (the 1484's factory scan measured with a 20,000 Ω/V meter;
+# this cropped 1485 scan omits that note). Era tolerance conventions apply:
+# ±20% at tube pins.
+#
+# As in s1484, the preamp plates and the output stage's supply/bias nodes are
+# driven inputs taken from the drawing; the five preamp/inverter cathodes and
+# tap nodes are derived and checked against the printed figures.
+source: "Silvertone Model 1485 schematic scan (cropped without title block or notes panel), voltages lettered on the nodes. Printed: output-transformer centre-tap rail 500 V (no separate 6L6GC plate voltage printed); 6L6GC screen bus 370 V; fixed bias −40 V; V1 plates 100 V and shared cathode 1.1 V; V2 plates 93 V and cathodes 1.1 V; V3A plate 100 V and cathode 4 V; V3B plate 225 V and cathode-side tap 125 V; V4A plate 160 V and cathode 1.5 V, V4B cathode 0.8 V; V5 plates 215 V and shared cathode 8.2 V; V6A plate 205 V, V6B plate 120 V and cathode 1.5 V; bias-divider tap −1.5 V; and an unplaceable 55 V beside R43."
+nodes:
+  # --- gated: derived by the netlist, compared against the printed figure -------
+  K1:
+    chart: 1.1
+    tol_pct: 20
+    note: "V1's shared cathode over R6 1.5 kΩ, bypassed by C1 25 µF · 25 V"
+  K2A:
+    chart: 1.1
+    tol_pct: 20
+    note: "V2A cathode over R22 4.7 kΩ, unbypassed"
+  K2B:
+    chart: 1.1
+    tol_pct: 20
+    note: "V2B cathode over R23 4.7 kΩ, unbypassed"
+  K3A:
+    chart: 4
+    tol_pct: 20
+    note: "V3A cathode over R29 1.5 kΩ, unbypassed (same 6CG7 low-voltage model residual as s1484)"
+  NA:
+    chart: 125
+    tol_pct: 20
+    note: "cathodyne cathode-side output tap — junction of R30 68 kΩ, R32 2.2 kΩ and R31 1 MΩ; R34 crosses this line without a junction dot"
+
+  # --- informational: driven inputs, printed on the drawing ---------------------
+  PLATE:
+    chart: null
+    note: "informational — driven input at the printed 500 V output-transformer centre-tap rail. Unlike the 1484, this scan prints no separate 6L6GC plate voltage; the 85 Ω primary halves are not modelled, so idle plate voltage sits a few volts below 500 V"
+  BSCR:
+    chart: null
+    note: "informational — driven input at the printed 370 V screen bus, feeding all four 6L6GC screen grids through their 68 Ω stoppers (R62 through R65), plus V3, V5 and V6A plate loads"
+  NBIAS:
+    chart: null
+    note: "informational — driven input at the printed −40 V bias node (R35/R36 junction)"
+  P1A:
+    chart: null
+    note: "informational — driven input at the printed 100 V, V1A plate"
+  P1B:
+    chart: null
+    note: "informational — driven input at the printed 100 V, V1B plate"
+  P2A:
+    chart: null
+    note: "informational — driven input at the printed 93 V, V2A plate"
+  P2B:
+    chart: null
+    note: "informational — driven input at the printed 93 V, V2B plate"
+  P3A:
+    chart: null
+    note: "informational — driven input at the printed 100 V, V3A plate"
+  P3B:
+    chart: null
+    note: "informational — driven input at the printed 225 V, V3B plate"
+
+  # --- informational: derived, no printed figure to compare against -------------
+  K3B:
+    chart: null
+    note: "informational — V3B cathode above R32 2.2 kΩ"
+  G7:
+    chart: null
+    note: "informational — V7 and V9 grids, held at −40 V through R36 330 kΩ"
+  G8:
+    chart: null
+    note: "informational — V8 and V10 grids, held at −40 V through R35 330 kΩ"
+  SG7:
+    chart: null
+    note: "informational — V7 screen grid behind R64 68 Ω"
+  SG8:
+    chart: null
+    note: "informational — V8 screen grid behind R62 68 Ω"
+  SG9:
+    chart: null
+    note: "informational — V9 screen grid behind R65 68 Ω"
+  SG10:
+    chart: null
+    note: "informational — V10 screen grid behind R63 68 Ω"

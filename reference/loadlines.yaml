@@ -1207,3 +1207,31 @@ stages:
     each primary half and takes the centre tap to the 480 V rail. Secondary drives two 8 Ω speakers
   sim_ip_ma: 26.746
   sim_ig2_ma: 1.1565
+- amp: 's1485'
+  name_style: Silvertone 1485-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: PLATE
+  plate_v: 500.0
+  screen_node: SG8
+  screen_v: 369.926
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G8
+  grid_v: -40.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -40.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 85 Ω + 85 Ω pri — First output transformer, centre-tapped primary (85 Ω each half),
+    centre tap to the 500 V rail; driven by V8 (upper primary) and V7 (lower primary). Secondary drives
+    three 10-inch 8 Ω speakers in parallel
+  sim_ip_ma: 27.648
+  sim_ig2_ma: 1.088

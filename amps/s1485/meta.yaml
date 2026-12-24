@@ -1,0 +1,58 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+#
+# ID NOTE. The scanned 1485 drawing carries no title block and no chassis
+# number. The id therefore follows s1484's convention: the Sears model number
+# ("1485") prefixed with "s" to keep it a designation token rather than a bare
+# number. See history/families/silvertone.yaml.
+id: "s1485"
+name_style: "Silvertone 1485-style"
+family: other
+era:
+  # The drawing carries no date and no revision box. 1963 and 1966 are the
+  # catalogue years published for Model 1485 by the Silvertone archive cited
+  # below.
+  start: 1963
+  end: 1966
+wattage: 120
+tubes: [12AX7, 12AX7, 6CG7, 12AX7, 6CG7, 12AX7, 6L6GC, 6L6GC, 6L6GC, 6L6GC]
+topology:
+  rectifier: { kind: solid-state, type: "1N3194 ×4 (two stacked voltage doublers) + 1N3754 (bias)" }
+  bias: fixed
+  phase_inverter: cathodyne
+  tone_stack: per-channel-tb   # each channel carries its own Bass + Treble + Volume network between V1 and V2; there is no shared tone stack and no middle control
+lineage:
+  derived_from: []   # no documented derivation edge yet
+  influenced: []
+conventions:
+  designators: sequential   # the sheet letters R1…R65, C1…C31 and D1…D5; R0a/R0b, TANK1 and OPTO1 are unlettered on the sheet (see bom.yaml)
+  notation: us
+sources:
+  - desc: "Silvertone, Model 1485 schematic scan, cropped without a title block, notes panel, tube-layout diagram or chassis number. Supplies the circuit topology, every printed component value and reference designator (R1 through R65, C1 through C31, D1 through D5, T1 through T3, CH1, SW1 through SW4, J2), the transformer winding resistances, the mains rating (\"117 VAC 60 CYCLES 175 WATT 1.75 AMP.\"), the speaker note (\"EACH SPEAKER 10\\\" EACH SPEAKER VC = 8Ω\"), and the node voltages lettered on the drawing: 500 V on the output-transformer centre taps, 370 V on the screen bus, −40 V bias, and the preamp, reverb and tremolo voltages recorded in the operating-point table on this page. The copy carries an added overlay arrow labelled \"R37 Reverb Depth\"; the circuit documented here follows the original printed drafting beneath it. It prints no resistor wattage or tolerance, no film-capacitor voltage ratings, no socket numbers, and no output-power rating. Not reproduced here; archived at Silvertone World."
+    url: "https://www.silvertoneworld.net/schematics/silvertone_1485.pdf"
+  - desc: "Silvertone World (collector archive), \"Model 1485\" page. Supplies the model's 120 W catalogue rating, the six 10-inch Jensen speakers, the standby switch and combined footswitch features, the price of just under 240 dollars, and the production years, 1963 to 1966."
+    url: "https://www.silvertoneworld.net/amplifiers/1485/1485.html"
+  - desc: "RCA, 6CG7 data sheet (DATA 1, dated 8-59), \"Medium-Mu Twin Triode\", 9-pin miniature. The anchor for the site's open (CC0) 6CG7 tube model, and the ratings that bound both 6CG7 sockets here: Va = 250 V and Vg = −8 V give Ia = 9 mA, gm = 2600 µmho, rp = 7700 Ω and µ = 20; a second column, Va = 90 V and Vg = 0 V, gives 10 mA and 3000 µmho. Design maximums are 330 V plate, 4 W per plate and 22 mA cathode, with a 1 MΩ grid-circuit limit for fixed-bias operation that the inverter's own grid return sits exactly on. Basing 9AJ, with pin 9 an internal shield. See the 6CG7 reference page for the model and its method."
+    url: "http://www.tubebooks.org/tubedata/hb-3/receiving_tubes_part_1/6CG7.PDF"
+verification:
+  status: draft   # Four reasons, all stated rather than tuned away.
+                  # (1) The netlist does NOT derive this amplifier from its rail.
+                  # The supply is two stacked voltage doublers whose intermediate
+                  # nodes the sheet never labels, and the two nodes feeding V1
+                  # and the mixer (V2) carry no printed figure. Preamp plates are
+                  # driven at their printed values and only the cathodes are
+                  # derived — a narrower claim than a rail-down check makes.
+                  # (2) V3A's cathode simulates below the printed 4 V (same 6CG7
+                  # low-voltage residual seen in s1484).
+                  # (3) The drawing prints an unplaceable 55 V beside R43 (same
+                  # as s1484), and prints no plate voltage on the four 6L6GCs
+                  # (only 500 V on the output-transformer centre taps).
+                  # (4) The reverb pair (V4, V5) and tremolo bottle (V6) are
+                  # drawn on the schematic and listed in bom.yaml, but left out
+                  # of netlist.cir.
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V4: "excluded — the reverb send and recovery bottle: the drawing prints no plate voltage this entry can place on its recovery half (the unplaced 55 V beside R43)"
+  V5: "excluded — the 6CG7 reverb driver, left out with the send and recovery bottle for the same reason (see V4)"
+  V6: "excluded — the tremolo's phase-shift oscillator and its neon/photocell modulator (306-2H): a running oscillator has no static operating point"

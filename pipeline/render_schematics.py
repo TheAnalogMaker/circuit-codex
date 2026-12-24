@@ -313,24 +313,48 @@ class Sheet:
         for a, b in (("1", "2"), ("2", "1")):
             if r[b] == gnd and r[a] != gnd:
                 # A parts-list row that says so outranks the sign read off the net.
-                if re.search(r"(?<!\w)\+ to ground", str((self.bom.get(ref) or {}).get("role", ""))):
+                role = str((self.bom.get(ref) or {}).get("role", ""))
+                if re.search(r"(?<!\w)\+ to ground", role):
                     return b
-                s = self.can_sign(r[a]) or (1 if self.pair_top(r[a], ref) else None)
+                if re.search(r"(?<!\w)negative to ground", role):
+                    return a
+                s = self.can_sign(r[a]) or (1 if self.stack_reaches_pos(r[a], ref, gnd) else None)
                 return a if s == 1 else b if s == -1 else None
-        # The upper can of a series pair: a positive rail to the pair's joint.
+        # Any can in a series stack between a positive rail and ground: + toward the rail,
+        # provided removing this can separates the positive side from ground.
         for a, b in (("1", "2"), ("2", "1")):
-            if self.can_sign(r[a]) == 1 and self.can_sign(r[b]) is None and any(
-                    gnd in (self.G.term(f"{o}.1"), self.G.term(f"{o}.2")) for o in self.cans(r[b])):
+            if (self.stack_reaches_pos(r[a], ref, gnd) and not self.stack_reaches_pos(r[b], ref, gnd)
+                    and self.stack_reaches_gnd(r[b], ref, gnd) and not self.stack_reaches_gnd(r[a], ref, gnd)):
                 return a
         return None
 
     def cans(self, root) -> set:
         return {m.rpartition(".")[0] for m in self.members.get(root, ()) if self.polar(m.rpartition(".")[0])}
 
-    def pair_top(self, root, ref) -> bool:
-        """Is this net the joint of a series pair whose other can is on a positive rail?"""
-        return any(self.can_sign(self.G.term(f"{o}.{k}")) == 1
-                   for o in self.cans(root) - {ref} for k in "12" if self.G.term(f"{o}.{k}") != root)
+    def _stack_walk(self, start, skip, gnd, target_fn):
+        seen, q = {start}, [start]
+        while q:
+            u = q.pop()
+            if u == gnd:
+                if target_fn(u):
+                    return True
+                continue
+            if target_fn(u):
+                return True
+            if self.can_sign(u) == -1:
+                continue
+            for o in self.cans(u) - {skip}:
+                for k in "12":
+                    v = self.G.term(f"{o}.{k}")
+                    if v != u and v not in seen:
+                        seen.add(v); q.append(v)
+        return False
+
+    def stack_reaches_pos(self, start, skip, gnd) -> bool:
+        return self._stack_walk(start, skip, gnd, lambda u: u != gnd and self.can_sign(u) == 1)
+
+    def stack_reaches_gnd(self, start, skip, gnd) -> bool:
+        return self._stack_walk(start, skip, gnd, lambda u: u == gnd)
 
     # ---- wires, joints, labels -----------------------------------------
     def wires(self):

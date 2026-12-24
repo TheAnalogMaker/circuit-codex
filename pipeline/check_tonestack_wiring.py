@@ -225,6 +225,10 @@ UNCHECKED_NETWORKS = {
              "input, whose foot goes to ground through 0.01 uF and whose wiper is that same "
              "Volume-top node (all three Treble terminals used; factory sheet 185.11040). "
              "No lab model.",
+    "s1485": "Same per-channel Bass + Treble network as s1484, drawn twice between V1 and "
+             "V2 (100 kOhm into 1 MOhm Bass bridged by 0.0015 uF and 0.02 uF with a 68 kOhm "
+             "foot, 100 kOhm from Bass wiper to Volume top, and 1 MOhm Treble fed by 680 pF "
+             "with 0.01 uF to ground and wiper to Volume top). No lab model.",
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
