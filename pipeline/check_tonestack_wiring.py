@@ -495,17 +495,31 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: treble bleed cap {r['trebleBleedCap']} does not run from "
                        f"{tp}'s cold end lug to ground")
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
-        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
-        bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
+        # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to an
+        # end lug (6G6-B) or wiper and one end lug live with the third lug bare
+        # (6G6-A, 6G9, 6G16, waived in sch_open_pins.yaml).
+        bp = r["bassPot"]
+        bwiper = nets.pin(bp, POT_WIPER)
+        bends = [nets.pin(bp, p) for p in POT_ENDS]
         if bwiper == out:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output")
+            raise Fail(f"{amp}: bass pot {bp} wiper reaches the output")
+        if n4 in bends:
+            other = next(x for x in bends if x != n4)
+            if bwiper in (n4, other):
+                n5 = other
+            elif len(nets.nets().get(other, ())) == 1 and len(nets.nets().get(bwiper, ())) > 1:
+                n5 = bwiper
+            else:
+                raise Fail(f"{amp}: bass pot {bp} wiper is not strapped — the "
+                           "sheet draws a rheostat, so the wiper ties to one end of its track")
+        elif bwiper == n4:
+            live_ends = [e for e in bends if len(nets.nets().get(e, ())) > 1]
+            if len(live_ends) != 1:
+                raise Fail(f"{amp}: bass pot {bp} with wiper on the bass-cap node must have "
+                           "one end lug on the foot and the other left bare")
+            n5 = live_ends[0]
+        else:
+            raise Fail(f"{amp}: bass pot {bp} does not sit on the bass-cap node")
 
         mc = [nets.pin(r["midCap"], "1"), nets.pin(r["midCap"], "2")]
         if {n2, n5} != set(mc):

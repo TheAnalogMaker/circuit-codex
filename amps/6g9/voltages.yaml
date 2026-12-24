@@ -9,9 +9,13 @@
 # stage pin below is solved through resistors printed on the drawing.
 #
 # Note: V3 (tremolo 12AX7) is excluded from the DC operating point; its printed
-# readings (+210 V plate, +2.1 V cathode on V3A) are recorded in notes.md.
-source: "Fender 'Tremolux' Model 6G9 schematic (D-FA, page 1). Printed figures: +400 (reservoir and OT primary centre tap), +398 (post-choke node [Y], 6BQ5 plates and screens, tremolo supply), +300 (preamp rail after both 10 kΩ droppers), +210 / +1.6 (both first-stage plates and cathodes), +180 (both second-stage plates), +1.6 (shared second-stage cathode [X]), +240 / +230 (phase-inverter plates, 82 kΩ / 100 kΩ), +20.9 / +19 (phase-inverter joined cathodes and tail junction), −22.5 (fixed bias)."
+# readings (+210 V plate, +2.1 V cathode on V3A; +398 V supply on V3B plate)
+# are recorded in notes.md.
+source: "Fender 'Tremolux' Model 6G9 schematic (D-FA, page 1; https://schematicheaven.net/fenderamps/tremolux_6g9_d-fa.pdf). Printed figures: +400 (reservoir and OT primary centre tap), +398 (post-choke node [Y], both 6BQ5 plates and screens, tremolo supply), +300 (preamp rail after both 10 kΩ droppers), +210 / +1.6 (both first-stage plates and cathodes), +180 (both second-stage plates), +1.6 (shared second-stage cathode [X]), +240 / +230 (phase-inverter plates, 82 kΩ / 100 kΩ), +20.9 / +19 (phase-inverter joined cathodes and tail junction), −22.5 (bias line ahead of the Intensity pot and feeding the two 220 kΩ output grid leaks; not printed at the 6BQ5 grid pins). Page 2 carries no voltage chart."
+output_plate_chart: 398   # printed at both 6BQ5 plates on D-FA p. 1; see docs/schema.md
 nodes:
+  BR:   { chart: 400, tol_pct: 8, note: "reservoir and OT primary centre tap, ahead of the TR2 choke — driven directly; D-FA prints +400 V at the reservoir and OT centre tap and +398 V at both 6BQ5 plates (primary DCR omitted)" }
+  BY:   { chart: 398, tol_pct: 8, note: "post-choke node [Y] — driven directly (TR2 125C1A DCR is not printed); feeds both 6BQ5 screens directly with no screen stoppers, the tremolo bottle, and the dropper chain" }
   BC:   { chart: null, note: "phase-inverter supply between the two 10 kΩ · 1 W droppers — not printed on D-FA" }
   BA:   { chart: 300, tol_pct: 8, note: "preamp supply after both 10 kΩ · 1 W droppers; feeds all four 7025 plate loads" }
   P1A:  { chart: 210, tol_pct: 20, note: "Bright-channel first stage plate (V1A, 100 kΩ off BA)" }
@@ -26,5 +30,4 @@ nodes:
   KPI:  { chart: 20.9, tol_pct: 20, note: "phase-inverter joined cathodes, above the 820 Ω resistor" }
   JPI:  { chart: 19, tol_pct: 20, note: "phase-inverter tail junction (820 Ω / 6.8 kΩ), grid-leak return for both halves" }
   NFT:  { chart: null, note: "phase-inverter tail foot (6.8 kΩ / 1.5 kΩ / 27 kΩ NFB) — not printed on D-FA" }
-  G5:   { chart: -22.5, tol_pct: 8, note: "6BQ5 (V5) grid, fixed bias via 220 kΩ · 5% from the −22.5 V supply" }
-  G6:   { chart: -22.5, tol_pct: 8, note: "6BQ5 (V6) grid, fixed bias via 220 kΩ · 5% from the −22.5 V supply" }
+  NBIAS: { chart: -22.5, tol_pct: 8, note: "bias line ahead of the Intensity pot and feeding the two 220 kΩ · 5% output grid leaks, lettered −22.5 V on D-FA page 1; the netlist drives this node, so it is not a test. D-FA does not print a figure at the 6BQ5 grid pins (pin 2)" }
