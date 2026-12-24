@@ -1,0 +1,29 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "6g9b"
+name_style: "Blonde Tremolux-style"
+family: other
+era:
+  start: 1961
+  end: 1963
+wattage: 35
+tubes: [7025, 7025, 12AX7, 12AX7, 6L6GC, 6L6GC, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: per-channel-tb
+conventions:
+  designators: functional   # role codes: RD1 dropper, RL1A plate load, CK1A cathode bypass
+  notation: us
+sources:
+  - desc: "Fender, \"Tremolux\" Model 6G9-B schematic and layout (drawing code C-FB). Supplies every component value, every printed voltage, the tube socket basing and the transformer part numbers (TR1-68409 power, TR2-125C3A choke, TR3-125A6A output). Both pages carry the notice \"Voltages read to ground with electronic voltmeter. Values shown + or - 20%\", \"All resistors 1/2 watt, 10% tolerance if not specified\" and \"All capacitors at least 400 volt rating if not specified\". The two pages disagree on the negative-feedback resistor: the schematic prints 100 kΩ and the layout prints 56 kΩ. The layout page alone prints the high-voltage winding (330 V AC each side of centre tap) and the output screen pin voltage (+363 V). Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/tremolux_6g9b_schem.pdf"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Fender Blonde Tremolux\". Supplies the blonde piggyback line's production window (1961–1963) and power rating (30–35 W; 35 W is used here for the 6L6GC 6G9-B revision)."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V3: "excluded — the tremolo bottle: a running phase-shift oscillator (V3A) direct-coupled to a cathode follower (V3B); neither has a static operating point, and the netlist header states the small draw omitted from node A"

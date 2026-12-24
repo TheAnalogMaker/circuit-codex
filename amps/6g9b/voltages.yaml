@@ -1,0 +1,51 @@
+# Printed voltage chart read from the published Fender "Tremolux" Model 6G9-B
+# drawing (C-FB), both pages. Notice on page 1: "Voltages read to ground with
+# electronic voltmeter. Values shown + or - 20%." Tube pins therefore carry
+# 20%; supply rails carry tighter internal targets.
+#
+# TWO nodes are driven at printed values: BP = +365 V (reservoir / OT centre
+# tap) and NBIAS = -36 V (bias supply rail). All other nodes below are solved.
+#
+# TREMOLO CONDITION. V3 (12AX7) is excluded from netlist.cir: neither its
+# running phase-shift oscillator (V3A) nor the cathode follower direct-coupled
+# to it (V3B) has a static operating point. Their printed voltages (+190 V /
+# +1.7 V on V3A, +364 V / +200 V on V3B) are reported in notes.md, not gated.
+source: "Fender \"Tremolux\" Model 6G9-B drawing (C-FB). Both pages print:
+  +365 V (reservoir / OT centre tap, 6L6GC plates), +364 V (node A after choke,
+  tremolo follower plate), +310 V (phase-inverter supply), +275 V (preamp
+  supply), +180 V (all four 7025 plates), +1.3 V (V1A and V2A cathodes),
+  +1.5 V (shared V1B/V2B cathode, node B), +225 V and +215 V (phase-inverter
+  plates), +19 V (joined inverter cathodes), +17.5 V (inverter tail junction),
+  -36 V (bias supply), and in the excluded tremolo bottle +190 V / +1.7 V /
+  +364 V / +200 V. Layout page only: +363 V at both 6L6GC screen pins (pin 4)
+  and +364 V at both pin 6 tie points; 330 V AC on both GZ34 plates."
+nodes:
+  BA:    { chart: 364, tol_pct: 8,  note: "node A, post-choke (TR2-125C3A) — solved through an estimated 75 Ω winding DCR (stated in netlist.cir); internal target" }
+  BB:    { chart: 310, tol_pct: 8,  note: "phase-inverter supply, one 10 kΩ · 1 W dropper below node A — internal target" }
+  BC:    { chart: 275, tol_pct: 8,  note: "Normal and Bright preamp supply, a second 10 kΩ · 1 W dropper below +310 V — internal target" }
+  P1A:   { chart: 180, tol_pct: 20, note: "Normal channel input stage plate (V1A, 100 kΩ load off +275 V)" }
+  K1A:   { chart: 1.3, tol_pct: 20, note: "Normal channel input stage cathode (V1A, 1.5 kΩ ‖ 25 µF)" }
+  P1B:   { chart: 180, tol_pct: 20, note: "Normal channel recovery stage plate (V1B, 100 kΩ ‖ 0.001 µF off +275 V)" }
+  P2A:   { chart: 180, tol_pct: 20, note: "Bright channel input stage plate (V2A, 100 kΩ load off +275 V)" }
+  K2A:   { chart: 1.3, tol_pct: 20, note: "Bright channel input stage cathode (V2A, 1.5 kΩ ‖ 25 µF)" }
+  P2B:   { chart: 180, tol_pct: 20, note: "Bright channel recovery stage plate (V2B, 100 kΩ load off +275 V)" }
+  KB:    { chart: 1.5, tol_pct: 20, note: "shared V1B/V2B cathode (node B, 820 Ω ‖ 25 µF)" }
+  PPIA:  { chart: 225, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5 % (hot) side" }
+  PPIB:  { chart: 215, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5 % (cold) side" }
+  KPI:
+    chart: 19
+    tol_pct: 20
+    disputed: true
+    dispute_note: "The printed plate voltages (+225 V on 82 kΩ, +215 V on 100 kΩ off +310 V) imply (310 − 225)/82 kΩ = 1.04 mA and (310 − 215)/100 kΩ = 0.95 mA, for 1.99 mA total tail current. Across the printed 820 Ω + 6.8 kΩ + (4.7 kΩ ‖ 100 kΩ) tail chain (12.11 kΩ; 11.96 kΩ with the layout's 56 kΩ feedback resistor), 1.99 mA requires +24.1 V at the joined cathodes (+23.8 V with 56 kΩ), not +19 V. This simulation finds 1.95 mA and +23.6 V (+24.4 %). See JPI."
+  JPI:
+    chart: 17.5
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Half of the same self-contradiction as KPI. The printed +17.5 V at the 6.8 kΩ / 4.7 kΩ junction implies only 1.55 mA (17.5 / 11.29 kΩ), which would leave the inverter plates near +248 V and +234 V rather than +225 V and +215 V. The printed 1.99 mA implied by the plates requires +22.5 V here (+22.2 V with the layout's 56 kΩ feedback resistor). This simulation lands at +22.0 V (+25.9 %)."
+  NFB:   { chart: null, note: "negative-feedback junction (6.8 kΩ / 4.7 kΩ / RNFB) — printed on neither page" }
+  GPIA:  { chart: null, note: "phase-inverter hot grid — printed on neither page" }
+  GPIB:  { chart: null, note: "phase-inverter cold grid — printed on neither page" }
+  SG5:   { chart: 363, tol_pct: 10, note: "V5 (6L6GC) screen pin 4, after its 470 Ω · 1 W resistor — printed on the layout page only" }
+  SG6:   { chart: 363, tol_pct: 10, note: "V6 (6L6GC) screen pin 4, after its 470 Ω · 1 W resistor — printed on the layout page only" }
+  G5:    { chart: -36, tol_pct: 20, note: "V5 (6L6GC) grid, via 220 kΩ · 5 % from the −36 V bias rail" }
+  G6:    { chart: -36, tol_pct: 20, note: "V6 (6L6GC) grid, via 220 kΩ · 5 % from the −36 V bias rail" }

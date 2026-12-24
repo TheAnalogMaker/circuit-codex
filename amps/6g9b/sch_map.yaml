@@ -1,0 +1,26 @@
+# amps/6g9b/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP                 # OT primary, V5 plate end — primary DCR omitted
+  T2.2: BP                 # OT primary centre tap (the +365 V reservoir node)
+  T2.3: BP                 # OT primary, V6 plate end
+  T2.4: "0"                # OT secondary hot — secondary DCR folded into ground
+                           # (the RNFB return at DC).
+
+symbols:
+  # netlist RCHOKE BP BA 75 Ω is the filter choke's estimated winding DCR,
+  # not a discrete resistor: the sheet draws TR2 (125C3A) as L1.
+  RCHOKE: L1
+
+series_bridge:
+  R2n: "68 kΩ Normal jack-1 grid stopper — the netlist's G1A runs through it to RG1 at jack-1 tip"
+  R4n: "68 kΩ Bright jack-1 grid stopper — the netlist's G2A runs through it to RG2 at jack-1 tip"
+  VR8: "250 kΩ-L Intensity pot in the −36 V bias line — the output grids draw no DC current, so pin 1 (−36 V) and pin 2 (wiper feeding RG5/RG6) are one DC node (NBIAS)"
+
+# Grounded-end Volume pots stand in as V1B/V2B's DC grid returns (1 MΩ to ground);
+# their top lugs receive the tone stack's treble wiper (control island).
+element_pins:
+  RVR3: [VR3.2, VR3.3]
+  RVR6: [VR6.2, VR6.3]
