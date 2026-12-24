@@ -1,0 +1,21 @@
+# amps/6g10/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT primary, V2 plate end — primary DCR omitted
+  T2.2: BP1                # OT primary, B+ end (the <B+1> rail)
+  T2.3: "0"                # OT secondary hot — secondary DCR folded into ground
+                           # (R12's feedback return)
+
+series_bridge:
+  # Input 68 k stoppers carry no DC grid current, so netlist.cir omits them
+  # and runs G1A directly to R3 (1 M leak).
+  R1: "68 k input-1 grid stopper — netlist node G1A runs through it"
+  R2: "68 k input-2 grid stopper — netlist node G1A runs through it"
+
+netlist_undrawn:
+  RVOL: "V1B's DC grid return through the 1 MΩ Volume pot (VR1) track; the sheet draws VR1, not a discrete leak."
+
+# Draft landing: leave unclaimed until maintainer review.
+# schematic_claim: verified

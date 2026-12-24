@@ -1,0 +1,15 @@
+# Printed voltage chart from the published Harvard 6G10 (D-FB) schematic.
+# D-FB notice: "ALL VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER.
+# VALUES SHOWN + OR - 20%". Rails use 10% (derived through modeled screen and
+# preamp currents); tube pins use the printed 20% convention.
+# The printed +350 V 6V6GT plate sits ~10 V below the +360 V B+1 rail due to
+# 125A2A output-transformer primary DCR, which the DC netlist omits.
+source: "Fender Harvard 6G10 (D-FB) schematic, printed voltages (±20% electronic voltmeter): rails +360 (B+1) / +320 (6V6GT screen) / +280 (preamp); 6V6GT plate +350 (primary DCR omitted in model), cathode +20; 12AX7 V1A plate +190, cathode +1.4; V1B plate +190, cathode +1.4"
+nodes:
+  BP2:  { chart: 320, tol_pct: 10, note: "6V6GT screen node, after the 10 kΩ 1 W dropper" }
+  BP3:  { chart: 280, tol_pct: 10, note: "preamp node, after the 22 kΩ dropper" }
+  P1A:  { chart: 190, tol_pct: 20, note: "V1A 12AX7 plate, printed pin value" }
+  K1A:  { chart: 1.4, tol_pct: 20, note: "V1A 12AX7 cathode above the 1.5 kΩ (25 µF bypass)" }
+  P1B:  { chart: 190, tol_pct: 20, note: "V1B 12AX7 plate, printed pin value" }
+  K1B:  { chart: 1.4, tol_pct: 20, note: "V1B 12AX7 cathode (unbypassed 1.5 kΩ, paralleled at DC by the 22 kΩ feedback resistor)" }
+  K2:   { chart: 20,  tol_pct: 20, note: "6V6GT cathode across 470 Ω 1 W (25 µF bypass)" }

@@ -1,0 +1,41 @@
+# Parts list — reference designators match schematic.kicad_sch exactly.
+# The D-FB drawing assigns no designators; numbering is Circuit Codex's own,
+# following the schematic left-to-right (mirroring amps/5f2a/bom.yaml).
+notes: "The 6G10 has one channel across two switched input jacks (1 and 2), each with its own 68 kΩ stopper sharing a 1 MΩ leak from jack 1's tip to ground. V1B's cathode is deliberately unbypassed — the 22 kΩ negative-feedback resistor from the speaker works against it. The D-FB schematic prints no pin numbers for the 12AX7 halves; assigning V1A to pins 1-2-3 and V1B to pins 6-7-8 follows the 5F2-A layout convention. The pilot lamp and switched speaker jack are drawn only as annotations on the sheet and listed at the end without designators."
+items:
+  - { ref: R1,  part: "Carbon comp resistor",   value: "68 kΩ · ½ W",     role: "Input grid stopper, jack 1" }
+  - { ref: R2,  part: "Carbon comp resistor",   value: "68 kΩ · ½ W",     role: "Input grid stopper, jack 2" }
+  - { ref: R3,  part: "Carbon comp resistor",   value: "1 MΩ · ½ W",      role: "Input grid leak, jack 1 tip to ground" }
+  - { ref: R4,  part: "Carbon comp resistor",   value: "100 kΩ · ½ W",    role: "V1A plate load" }
+  - { ref: R5,  part: "Carbon comp resistor",   value: "1.5 kΩ · ½ W",    role: "V1A cathode bias" }
+  - { ref: R6,  part: "Carbon comp resistor",   value: "100 kΩ · ½ W",    role: "V1B plate load" }
+  - { ref: R7,  part: "Carbon comp resistor",   value: "1.5 kΩ · ½ W",    role: "V1B cathode bias (unbypassed)" }
+  - { ref: R8,  part: "Carbon comp resistor",   value: "220 kΩ · ½ W",    role: "6V6GT grid leak" }
+  - { ref: R9,  part: "Power resistor",         value: "470 Ω · 1 W",     role: "6V6GT cathode bias" }
+  - { ref: R10, part: "Power resistor",         value: "10 kΩ · 1 W",     role: "Rail dropper B+1→B+2" }
+  - { ref: R11, part: "Carbon comp resistor",   value: "22 kΩ · ½ W",     role: "Rail dropper B+2→B+3" }
+  - { ref: R12, part: "Carbon comp resistor",   value: "22 kΩ · ½ W",     role: "Negative feedback, speaker→V1B cathode" }
+  - { ref: VR1, part: "Potentiometer",          value: "1 MΩ",            role: "Volume (taper not printed on D-FB)" }
+  - { ref: VR2, part: "Potentiometer",          value: "1 MΩ",            role: "Tone — blend: coupler node feeds wiper, one end runs through C3 to ground, the other through C4 to Volume wiper (taper not printed on D-FB)" }
+  - { ref: C1,  part: "Electrolytic capacitor", value: "25 µF · 25 V",    role: "V1A cathode bypass" }
+  - { ref: C2,  part: "Coupling capacitor",     value: "0.02 µF · 400 V", role: "V1A plate → volume/tone network" }
+  - { ref: C3,  part: "Film capacitor",         value: "0.005 µF",        role: "Tone cut path, tone pot end → ground (voltage rating not printed on D-FB)" }
+  - { ref: C4,  part: "Mica capacitor",         value: "500 pF",          role: "Tone treble path, tone pot other end → volume wiper and V1B grid (voltage rating not printed on D-FB)" }
+  - { ref: C5,  part: "Coupling capacitor",     value: "0.02 µF · 400 V", role: "V1B plate → 6V6GT grid" }
+  - { ref: C6,  part: "Electrolytic capacitor", value: "25 µF · 25 V",    role: "6V6GT cathode bypass" }
+  - { ref: C7,  part: "Electrolytic capacitor", value: "16 µF · 450 V",   role: "Filter, B+1" }
+  - { ref: C8,  part: "Electrolytic capacitor", value: "16 µF · 450 V",   role: "Filter, B+1 (paralleled)" }
+  - { ref: C9,  part: "Electrolytic capacitor", value: "8 µF · 450 V",    role: "Filter, B+2" }
+  - { ref: C10, part: "Electrolytic capacitor", value: "8 µF · 450 V",    role: "Filter, B+3" }
+  - { ref: C11, part: "Film capacitor",         value: "0.05 µF · 600 V", role: "Mains line cap, transformer side of fuse → ground" }
+  - { ref: V1,  part: "Preamp tube",            value: "12AX7",           role: "Both gain stages (V1A/V1B)" }
+  - { ref: V2,  part: "Power tube",             value: "6V6GT",           role: "Single-ended output" }
+  - { ref: V3,  part: "Rectifier tube",         value: "5Y3GT",           role: "Full-wave rectifier (V3A/V3B)" }
+  - { ref: T1,  part: "Power transformer",      value: "Fender 125P1A (HT c.t. · 6.3 V · 5 V)", role: "HT winding + heaters + rectifier filament (HT voltage not printed on D-FB)" }
+  - { ref: T2,  part: "Output transformer",     value: "Fender 125A2A",   role: "Single-ended output (impedance ratio not printed on D-FB)" }
+  - { ref: S1,  part: "Switch",                 value: "SPST",            role: "AC power switch" }
+  - { ref: F1,  part: "Fuse",                   value: "¾ A",             role: "AC mains fuse" }
+  - { ref: "—", part: "Pilot lamp",             value: "6.3 V (bulb type not printed)", role: "Pilot light (annotation only)" }
+  - { ref: "—", part: "Jack socket, switched",  value: "1/4 in",          role: "Input 1 — normalling contact grounds tip when unplugged (annotation only)" }
+  - { ref: "—", part: "Jack socket, switched",  value: "1/4 in",          role: "Input 2 — normalling contact ties tip to input 1 when unplugged (annotation only)" }
+  - { ref: "—", part: "Jack socket, switched",  value: "1/4 in",          role: "Speaker output jack (annotation only)" }
