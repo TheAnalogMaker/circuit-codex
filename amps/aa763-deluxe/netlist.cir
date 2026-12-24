@@ -4,18 +4,24 @@
 * drawing reproduced. Preamp tubes V1 and V2 are lettered 7025 on the drawing
 * (low-noise 12AX7 equivalent); V4 is a 12AT7 phase inverter.
 *
+* INPUTS are modelled with nothing plugged in: jack 1's shunt contact grounds
+* its tip (shorting the 1 MOhm leak at jack 1) and jack 2's shunt contact ties
+* its tip to jack 1's tip, so each first grid returns to ground through its
+* two 68 kOhm stoppers in parallel. With no DC grid current this moves nothing.
+*
 * SHARED CATHODE NETWORK. Boxed [C] ties the Normal channel 2nd stage (V1b)
 * and the Vibrato channel 2nd stage (V2b) to ONE 820 Ohm / 25 uF network (KC).
 * The schematic draws that network beneath V1b; the layout places it beside
 * V2b's pin 8 with a jumper from V1b's pin 8. Both ends print +1.6 V.
 *
 * DC conventions. BP1 (+410 V) represents both the 6V6GT plate node (OT
-* primary DCR omitted; CT feed prints +420 V) and post-choke screen rail [A]
-* (+410 V). The phase-inverter rail BC (+340 V) and preamp rail BB (+230 V,
-* drawing node [B]) are derived through the factory 10 kOhm and 27 kOhm
-* droppers (RD1, RD2), so both rail voltages are checks on the printed chart
-* rather than inputs to it. Fixed-bias supply (-35 V) is driven at its
-* charted wiper setting.
+* primary DCR omitted; OT CT after the standby switch prints +420 V, while
+* both 6V6GT plates print +410 V) and post-choke screen rail [A] (+410 V;
+* choke TR2 125C3A DCR is not printed). The phase-inverter rail BC (+340 V)
+* and preamp rail BB (+230 V, drawing node [B]) are derived through the
+* factory 10 kOhm and 27 kOhm droppers (RD1, RD2), so both rail voltages are
+* checks on the printed chart rather than inputs to it. Fixed-bias supply
+* (-35 V) is driven at its charted wiper setting on NBIAS.
 *
 * EXCLUDED — tremolo bottle V3 (12AX7): running phase-shift oscillator and
 * optocoupler lamp driver; no static operating point. Its plate loads return
@@ -31,26 +37,28 @@ VBIAS NBIAS 0 DC -35
 RD1 BP1 BC 10k
 RD2 BC BB 27k
 
-* --- Normal channel input V1a (12AX7)
+* --- Normal channel input V1a (7025 = 12AX7)
 RLN1 BB PN1 100k
 XV1A PN1 GN1 KN1 12AX7
-RGN1 GN1 0 1meg
+R1n GN1 0 68k
+R2n GN1 0 68k
 RKN1 KN1 0 1500
 CKN1 KN1 0 25u
 
-* --- Normal channel 2nd stage V1b (12AX7); cathode on shared node KC ([C])
+* --- Normal channel 2nd stage V1b (7025 = 12AX7); cathode on shared node KC ([C])
 RLN2 BB PN2 100k
 XV1B PN2 GN2 KC 12AX7
 RGN2 GN2 0 1meg
 
-* --- Vibrato channel input V2a (12AX7)
+* --- Vibrato channel input V2a (7025 = 12AX7)
 RLV1 BB PV1 100k
 XV2A PV1 GV1 KV1 12AX7
-RGV1 GV1 0 1meg
+R1v GV1 0 68k
+R2v GV1 0 68k
 RKV1 KV1 0 1500
 CKV1 KV1 0 25u
 
-* --- Vibrato channel 2nd stage V2b (12AX7); cathode on shared node KC ([C])
+* --- Vibrato channel 2nd stage V2b (7025 = 12AX7); cathode on shared node KC ([C])
 RLV2 BB PV2 100k
 XV2B PV2 GV2 KC 12AX7
 RGV2 GV2 0 1meg

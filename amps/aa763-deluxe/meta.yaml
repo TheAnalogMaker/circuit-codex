@@ -6,7 +6,7 @@ era:
   start: 1963
   end: 1964
 wattage: 22
-tubes: [12AX7, 12AX7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+tubes: [7025, 7025, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
 topology:
   rectifier: { kind: tube, type: "GZ34" }
   bias: fixed
@@ -19,9 +19,9 @@ conventions:
   designators: functional
   notation: us
 sources:
-  - desc: "Fender, \"Deluxe-Amp AA763\" schematic and layout (drawing code I-FC). Supplies every component value, the printed voltage chart, the board wiring, and the transformer and choke part numbers (power transformer 125P23B, export 125P33A; choke 125C3A; output transformer 125A1A). The sheet's notice reads: voltages read to ground with an electronic voltmeter, values shown ±20%; all resistors ½ W 10% and all capacitors at least 400 V unless specified. The two channel preamp tubes are labelled 7025 (a low-noise equivalent of the 12AX7). Boxed node [C] joins the Normal and Vibrato second-stage cathodes onto one 820 Ω resistor and 25 µF capacitor. The schematic prints +88.5 V at the phase-inverter tail junction; the layout omits that figure. The layout prints 2-35 beneath the 50 kΩ Intensity pot; the schematic omits it. Not reproduced here; archived at EL34World."
-    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_aa763.pdf"
-  - desc: "Mojotone/Ampwares, Fender field guide, \"Blackface Deluxe\" (non-reverb). Supplies the 1963–1966 blackface non-reverb Deluxe era context and the 22 W nominal rating."
+  - desc: "Fender, \"Deluxe-Amp AA763\" schematic and layout (drawing code I-FC). Supplies every component value, the printed voltage chart, the socket pinouts and pot wiring, and the transformer and choke part numbers (power transformer 125P23B, export 125P33A; choke 125C3A; output transformer 125A1A). Neither page prints a date or an output power. The sheet's notice reads: voltages read to ground with an electronic voltmeter, values shown ±20%; all resistors ½ W 10% and all capacitors at least 400 V unless specified. Both channel tubes are labelled 7025 (a low-noise equivalent of the 12AX7). Boxed node [C] joins the Normal and Vibrato second-stage cathodes onto one 820 Ω resistor and 25 µF capacitor. Differences between the two pages: the schematic prints +88.5 V at the phase-inverter tail junction while the layout omits it; the schematic draws both Bass pots with wiper strapped to CCW while the layout leaves the CW lug bare; the layout adds part code 2-35 on the 50 kΩ-RA Intensity pot, labels Speed 3.0M RA with CCW and wiper strapped, omits the chassis-top filter capacitors and transformer numbers, and adds wire colours and 117 V AC on the mains cord. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/fender_deluxe_aa763.pdf"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Blackface Deluxe\" (non-reverb). Supplies the 1963–1966 blackface non-reverb Deluxe era context and the 22 W nominal rating (the AA763 revision covers the opening 1963–1964 portion ahead of AB763)."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-blackface-deluxe"
   - desc: "RCA, 12AT7 data sheet (March 1, 1954). Supplies the tabulated Class A1 characteristics for the site's open (CC0) 12AT7 tube model used for the phase inverter."
     url: "https://frank.pocnet.net/sheets/049/1/12AT7.pdf"
