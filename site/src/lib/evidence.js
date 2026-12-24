@@ -12,16 +12,19 @@ import { ampCorrections } from './revisions.js';
 // are never folded into one word.
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 let reports;
+// An unquoted date reaches us as a Date object, so both spellings are accepted.
+export function parseBuildReports(text) {
+  return (yaml.load(text)?.reports || []).map((r) => {
+    const date = r.date instanceof Date ? r.date.toISOString().slice(0, 10) : r.date;
+    if (typeof r.amp !== 'string') throw new Error(`Invalid build report #${r.issue}: put the amp id in quotes`);
+    if (!/^[a-z0-9-]+$/.test(r.amp) || !fs.existsSync(path.resolve(process.cwd(), '..', 'amps', r.amp, 'meta.yaml'))
+      || !/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !['built', 'measured', 'both'].includes(r.kind)
+      || !Number.isInteger(r.issue) || !r.by || !r.note) throw new Error(`Invalid build report: ${r.amp || 'missing amp'} #${r.issue}`);
+    return { ...r, date };
+  });
+}
 export function buildReports() {
-  if (!reports) {
-    const file = path.resolve(process.cwd(), '..', 'reference/build-reports.yaml');
-    reports = yaml.load(fs.readFileSync(file, 'utf8')).reports || [];
-    for (const r of reports) {
-      if (!/^[a-z0-9-]+$/.test(r.amp || '') || !fs.existsSync(path.resolve(process.cwd(), '..', 'amps', r.amp, 'meta.yaml'))
-        || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '') || !['built', 'measured', 'both'].includes(r.kind)
-        || !Number.isInteger(r.issue) || !r.by || !r.note) throw new Error(`Invalid build report: ${r.amp || 'missing amp'} #${r.issue}`);
-    }
-  }
+  reports ||= parseBuildReports(fs.readFileSync(path.resolve(process.cwd(), '..', 'reference/build-reports.yaml'), 'utf8'));
   return reports;
 }
 
@@ -59,7 +62,7 @@ export function comparedFact(id) {
     note: 'The facts were read from the cited sources, but no line-by-line comparison with the factory drawing is on record.' };
   return { id: 'compared', ok: !c.changed, href: '#verification', date: c.date, url: c.url,
     label: `Compared with the factory drawing ${c.date}${c.changed ? ' · changed since' : ''}`,
-    note: `${c.by === 'person' ? 'A person' : 'An AI-assisted review'} read the factory pages separately, compared them with this circuit, and fixed or listed the differences.`
+    note: `${c.by === 'person' ? 'A person' : 'An AI-assisted review'} read the factory pages separately, compared them with this circuit, and fixed the errors found. Points the drawings leave open are listed.`
       + (c.changed ? ' The circuit has changed since and has not been compared again.' : '') };
 }
 

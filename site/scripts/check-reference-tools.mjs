@@ -5,7 +5,7 @@ import { loadCorpus, ampOpPoints, schematicNetsVerified } from '../src/lib/corpu
 import { comparisonSelection, comparisonUrl, difference, fieldDifference } from '../src/lib/comparison-state.js';
 import { comparisonCircuits } from '../src/lib/comparison.js';
 import { circuitDownload, bomCsv, csvCell } from '../src/lib/downloads.js';
-import { ampEvidence, builtFact, voltagesFact, comparedFact } from '../src/lib/evidence.js';
+import { ampEvidence, builtFact, parseBuildReports, voltagesFact, comparedFact } from '../src/lib/evidence.js';
 import { loadCorrections } from '../src/lib/revisions.js';
 
 const amps = loadCorpus();
@@ -74,6 +74,13 @@ test('one person counts once in build reports, and none claims nothing', () => {
   const r = (by) => ({ amp:'5e3', by, issue:1, kind:'built' });
   assert.equal(builtFact('5e3', [r('A'), r('a'), r('b')]).label, 'Built or measured by 2 people');
   assert.equal(builtFact('5e3', []).ok, false);
+});
+test('a build report written as its file documents is accepted, and a broken one stops the build', () => {
+  const line = '- { amp: "5e3", date: 2027-01-15, kind: built, issue: 123, by: somebody, note: "Within 5 %." }';
+  assert.equal(parseBuildReports(`reports:\n  ${line}`)[0].date, '2027-01-15');
+  assert.equal(parseBuildReports('reports: []').length, 0);
+  for (const bad of [line.replace('5e3', 'nope'), line.replace('"5e3"', '5e3'), line.replace('issue: 123', 'issue: x'), line.replace('built', 'liked')])
+    assert.throws(() => parseBuildReports(`reports:\n  ${bad}`), /Invalid build report/);
 });
 test('no page data carries the retired verified or draft grade', () => {
   for (const a of amps) {

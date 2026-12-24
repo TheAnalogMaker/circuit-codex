@@ -229,7 +229,7 @@ const breadcrumbs = [
           <div class="tubes">{a.meta.tubes.join(' · ')}</div>
           <div class="chips">
             <span class="chip">{a.meta.era.start}–{a.meta.era.end}</span>
-            {factoryComparison(a.id) && <span class="chip ok">✓ factory drawing{factoryComparison(a.id).changed && ' · changed since'}</span>}
+            {factoryComparison(a.id) && <span class:list={['chip', { ok: !factoryComparison(a.id).changed }]}>{factoryComparison(a.id).changed ? 'factory drawing · changed since' : '✓ factory drawing'}</span>}
           </div>
         </a>
       ))}

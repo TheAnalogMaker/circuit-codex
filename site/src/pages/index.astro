@@ -110,7 +110,7 @@ const itemList = {
       <button type="button" class="chip" data-filter="uncompared" aria-pressed="false">Not yet compared</button>
     </div>
     <p class="status-note"><span class="chip ok">✓ factory drawing</span> means somebody compared the
-      circuit line by line with its factory drawing and the differences found were fixed or listed.
+      circuit line by line with its factory drawing and the errors found were fixed.
       <a href="/about/#checked">What each check covers</a>.</p>
     <label class="fam-jump" hidden>Jump to line
       <select>
@@ -134,7 +134,7 @@ const itemList = {
               <div class="chips">
                 <span class="chip">{a.meta.era.start}–{a.meta.era.end}</span>
                 <span class="chip">{a.meta.topology.phase_inverter === 'none' ? outputStageLabel(a.meta) : a.meta.topology.phase_inverter}</span>
-                {compared(a) && <span class="chip ok status">✓ factory drawing{factoryComparison(a.id).changed && ' · changed since'}</span>}
+                {compared(a) && <span class:list={['chip', 'status', { ok: !factoryComparison(a.id).changed }]}>{factoryComparison(a.id).changed ? 'factory drawing · changed since' : '✓ factory drawing'}</span>}
               </div>
             </a>
           ))}
