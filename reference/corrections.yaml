@@ -3,7 +3,7 @@
 corrections:
   - id: safety-lists-2026-12-24
     date: '2026-12-24'
-    amps: []
+    amps: ['g12', 'jtm100', 's1484']
     title: 'Safety page: capacitor lists and voltage range'
     description: 'The lists were missing 27 high-voltage supply capacitors, including the main ones on the S1484 and all of those on the G-12, and many of the mains-to-chassis capacitors. Both lists now cover them. The page also gave 300 to 450 V as the normal supply range; it now says up to 560 V.'
     commit: 873cae08fb9255a3702017224c2ec8b7540417b0

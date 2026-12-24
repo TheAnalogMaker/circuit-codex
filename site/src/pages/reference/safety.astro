@@ -50,7 +50,7 @@ const STEPS = [
     readout: 'Meter on DC volts, ranged above B+ — the instrument that tells you whether a cap is safe.' },
   { parts: 'part-meter cap1',
     short: 'Measure the first cap',
-    detail: 'Probe across the reservoir (first filter) capacitor. Expect a reading near full B+ — 300 to 480 V is typical, even long after power-off, and some designs read more: the JTM100 runs at 560 V, a 360-0-360 supply (as in the JTM45) can idle near 500 V unloaded, and any amp read cold and unloaded sits above its rated operating B+. Whatever the first reading, the node is not safe until the verify step confirms it near zero.',
+    detail: 'Probe across the reservoir (first filter) capacitor. Expect a reading near full B+ — 300 to 500 V is typical, even long after power-off, and some designs read more: the JTM100 runs at 560 V, a 360-0-360 supply (as in the JTM45) can idle near 500 V unloaded, and any amp read cold and unloaded sits above its rated operating B+. Whatever the first reading, the node is not safe until the verify step confirms it near zero.',
     readout: 'Reservoir cap, still near B+ — a filter capacitor holds its charge for minutes to hours.' },
   { parts: 'part-resistor cap1',
     short: 'Discharge through a resistor',
@@ -110,7 +110,7 @@ const RULES = [
       <p><strong>B+ is a lethal voltage.</strong> A guitar amp rectifies the power
         transformer's high-voltage winding up to its plate supply — its <em>B+</em> — and
         runs the output tubes from it. In the circuits documented here that rail sits
-        roughly between 300 V and 480 V in normal operation, and up to 560 V in the JTM100. A 360-0-360 transformer (the JTM45's) can push its reservoir near 500 V idling
+        roughly between 300 V and 500 V in normal operation, and up to 560 V in the JTM100. A 360-0-360 transformer (the JTM45's) can push its reservoir near 500 V idling
         unloaded, and any supply reads highest when the amp is cold and drawing no
         current. B+ is direct current, not the alternating current at the wall, but at
         these potentials either can drive a lethal current through the body; it is the

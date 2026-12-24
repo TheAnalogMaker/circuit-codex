@@ -86,7 +86,7 @@ const names = (ts) => ts.map((t) => t.name).join(ts.length === 2 ? ' and ' : ', 
     <h2>Noval 9-pin (B9A)</h2>
     <p class="sub">The small-button nine-pin base, doing every job in the amplifier.
       {names(novalTwins)} are twin triodes — two independent gain stages in one glass, their
-      pins interleaved around the ring{novalPentPre.length > 0 && <> — while the {names(novalPentPre)} {novalPentPre.length === 1 ? 'is' : 'are'} {novalPentPre.length === 1 ? 'a single preamp pentode' : 'single preamp pentodes'}</>}{novalTriPent.length > 0 && <>, the {names(novalTriPent)} pairs a triode with a pentode</>}{novalPower.length > 0 && <>, the {names(novalPower)} are output
+      pins interleaved around the ring{novalPentPre.length > 0 && <> — while the {names(novalPentPre)}{' '}{novalPentPre.length === 1 ? 'is a single preamp pentode' : 'are single preamp pentodes'}</>}{novalTriPent.length > 0 && <>, the {names(novalTriPent)} pairs a triode with a pentode</>}{novalPower.length > 0 && <>, the {names(novalPower)} are output
       tubes</>}{novalRect.length > 0 && <>, and the {names(novalRect)}{novalRect.length === 1 ? ' is a rectifier' : ' are rectifiers'}</>}.
       Same base, different sockets: check the code before assuming a shared wiring.</p>
     <div class="pin-grid">
