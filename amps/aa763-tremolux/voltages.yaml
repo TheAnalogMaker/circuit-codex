@@ -1,0 +1,36 @@
+# Printed voltage chart read from the published Fender "TREMOLUX-AMP AA763"
+# (drawing code I-FC) schematic (page 1) and layout (page 2).
+# Notice: "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%."
+#
+# One rail is DRIVEN at its printed value (BP1 = +410 V, post-choke node [A]
+# and 6L6GC plates; OT primary DCR omitted). Both lower rails are DERIVED
+# through the drawing's printed 10 kOhm droppers: BC (+340 V, phase-inverter
+# supply) and BD (+300 V, node [B] feeding all four 100 kOhm 7025 plate loads).
+#
+# Page-1 vs page-2 chart differences:
+#   - Vibrato V2B plate (pin 6): p.1 prints +200 V; p.2 prints +210 V.
+#   - +415 V: p.1 letters it after the standby switch (OT centre tap); p.2 letters
+#     it ahead of the switch, on the terminal wired to the GZ34. One node when the
+#     switch is closed.
+#   - BC (+340 V) is printed on p.1 only; p.2 omits that label.
+#   - Output-tube fixed bias (−45 V) is printed on the bias feed line to the two
+#     220 kOhm · 5% grid resistors (NBIAS), not at the 6L6GC grid pins (pin 5).
+source: "Fender 'TREMOLUX-AMP AA763' drawing (I-FC), two pages: schematic and layout (https://schematicheaven.net/fenderamps/tremolux_aa763_schem.pdf), printed voltages: +415 (after the standby switch at the OT centre tap on p.1, ahead of the switch on p.2), +410 (node [A] and both 6L6GC plates), +405 (both 6L6GC screens), +340 (phase-inverter rail, p.1 only), +300 (preamp rail [B]), +200 (Normal plates and Vibrato V2A; V2B prints +200 on p.1 and +210 on p.2), +1.5 (all four 7025 cathodes, both pages), +180 (both 12AT7 PI plates), +90 (PI cathodes), −45 (bias feed line to the two 220 kΩ · 5% grid resistors, not printed at pin 5), −55 (raw bias cap); tremolo 12AX7 (excluded) prints +270/+1.9 and +350/+5.0"
+output_plate_chart: 410   # printed +410 V at both 6L6GC plates on both pages; see docs/schema.md
+nodes:
+  BP1:   { chart: 410, tol_pct: 8,  note: "Post-choke node [A] (+410 V on both pages) — driven directly; feeds both 470 Ω · 1 W screen stoppers, tremolo node [A], and the dropper chain. OT centre tap, ahead of choke TR2 (125C3A), prints +415 V and is not simulated" }
+  S51:   { chart: 405, tol_pct: 8,  note: "6L6GC (V5) screen, pin 4, after its 470 Ω · 1 W resistor off node [A] (+410 V)" }
+  S61:   { chart: 405, tol_pct: 8,  note: "6L6GC (V6) screen, pin 4, after its 470 Ω · 1 W resistor off node [A] (+410 V)" }
+  NBIAS: { chart: -45, tol_pct: 8,  note: "Bias line from the 10 kΩ-L pot wiper to the two 220 kΩ · 5% output grid resistors, lettered −45 V on both pages; driven directly so not a test. Neither page prints a figure at the 6L6GC grid pins (pin 5)" }
+  BC:    { chart: 340, tol_pct: 8,  note: "Phase-inverter rail, derived from +410 V [A] through 10 kΩ dropper (printed on p.1 only)" }
+  BD:    { chart: 300, tol_pct: 8,  note: "Preamp rail [B], derived from BC through the second 10 kΩ dropper" }
+  PN1:   { chart: 200, tol_pct: 20, note: "Normal input V1A plate, 100 kΩ from [B] (pin 1)" }
+  KN1:   { chart: 1.5, tol_pct: 20, note: "Normal input V1A cathode over 1.5 kΩ (pin 3)" }
+  PN2:   { chart: 200, tol_pct: 20, note: "Normal 2nd-stage V1B plate, 100 kΩ from [B] (pin 6)" }
+  PV1:   { chart: 200, tol_pct: 20, note: "Vibrato input V2A plate, 100 kΩ from [B] (pin 1)" }
+  KV1:   { chart: 1.5, tol_pct: 20, note: "Vibrato input V2A cathode over 1.5 kΩ (pin 3)" }
+  PV2:   { chart: 200, tol_pct: 20, note: "Vibrato 2nd-stage V2B plate, 100 kΩ from [B] (pin 6; p.1 prints +200 V, p.2 prints +210 V)" }
+  KA:    { chart: 1.5, tol_pct: 20, note: "Shared box [C] cathode (V1B + V2B pins 8) over one 820 Ω; p.1 prints +1.5 V at both cathodes, p.2 once on V2 pin 8's lead, with a jumper from V1 pin 8" }
+  PPIA:  { chart: 180, tol_pct: 20, note: "PI hot plate (V4A, pin 1), 100 kΩ · 5%" }
+  PPIB:  { chart: 180, tol_pct: 20, note: "PI cold plate (V4B, pin 6), 100 kΩ · 5%" }
+  KPI:   { chart: 90,  tol_pct: 20, note: "PI joined cathodes (pins 3 and 8), above the 470 Ω" }

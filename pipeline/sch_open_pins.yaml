@@ -24,8 +24,15 @@
 #         reason: <one sentence>
 #         added: YYYY-MM-DD
 
-updated: 2026-12-19
+updated: 2026-12-24
 amps:
+  aa763-deluxe:
+    - pin: VRBN.1
+      reason: "The Normal-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.033 uF / 6.8k foot), leaving the CW lug bare."
+      added: 2026-12-24
+    - pin: VRBV.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.033 uF / 6.8k foot), leaving the CW lug bare."
+      added: 2026-12-24
   ga40:
     - pin: V2.1
       reason: "Channel 2's 5879 is declared in layout.yaml net_map.excluded_tubes: its screen is fed through the tremolo's Depth network, which does not resolve on the only published drawing, so no signal pin of this socket is modelled in netlist.cir and the sheet draws the bottle without asserting wiring."
@@ -96,6 +103,20 @@ amps:
       reason: "The Normal-channel Bass control is a rheostat: the A-FB layout page wires only its wiper (to the Treble pot's tap) and one end lug (to the 6.8k foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
       added: 2026-12-24
 
+  6g9b:
+    - pin: VR2.1
+      reason: "The Normal-channel Bass control is a rheostat: the C-FB layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VR5.1
+      reason: "The Bright-channel Bass control is a rheostat: the C-FB layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+  6g8a:
+    - pin: VRB1.1
+      reason: "The Normal-channel Bass control is a rheostat: the K-FJ layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VRB2.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the K-FJ layout page wires only its wiper (to the Treble pot's 70 kΩ tap) and one end lug (to the 6.8 kΩ foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+
   6g6b:
     - pin: VR1.3
       reason: "The Bass-channel Bass control is a rheostat: the E-FB layout page wires only its wiper (to the 10k's foot) and one end lug (the 820 foot), and its third lug is bare, so that end is free in the amplifier as well as on the sheet."
@@ -118,10 +139,20 @@ amps:
       reason: "The F-EF sheet draws each input jack as its tip and its normalling contact only, with no sleeve, so the sheet leaves the sleeve pin unwired rather than assert a connection the source does not show."
       added: 2026-10-02
 
+  5d8:
+    - pin: VR5.3
+      reason: "Presence is wired as a rheostat (hot lug on V4A's cathode, wiper to C10 and ground); both pages of Fender drawing F-ED leave its cold lug open."
+      added: 2026-12-24
+
   s1484:
     - pin: R51.1
       reason: "Tremolo Speed is a rheostat on the factory drawing: the wiper goes to the junction of C21 and C22, one end goes on through R52 to the ground bus, and the other end is drawn with no lead at all, so that lug is free in the amplifier as well as on the sheet."
       added: 2026-12-09
+
+  s1485:
+    - pin: R51.1
+      reason: "Tremolo Speed is a rheostat on the source scan: the wiper goes to the junction of C21 and C22, one end goes on through R52 to the ground bus, and the other end is drawn with no lead at all, so that lug is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
 
   g12:
     - pin: T1.4
@@ -135,3 +166,17 @@ amps:
     - pin: VR3.1
       reason: "Tremolo Speed is drawn as a rheostat on the May 1961 sheet: the wiper feeds the junction of C6 and C7, the foot lug is grounded, and the top lug is left unconnected."
       added: 2026-12-22
+
+  aa763-tremolux:
+    - pin: VRBN.1
+      reason: "The Normal-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 µF cap and Treble cold lug) and its CCW lug (to the 0.047 µF cap and 6.8 kΩ foot), leaving its CW lug bare in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VRBV.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 µF cap and Treble cold lug) and its CCW lug (to the 0.047 µF cap and 6.8 kΩ foot), leaving its CW lug bare in the amplifier as well as on the sheet."
+  aa763-dr:
+    - pin: VRBN.1
+      reason: "The Normal-channel Bass control is a rheostat: the J-FC layout page wires only its wiper (to Treble CCW and the 0.1 µF cap) and its counter-clockwise end lug (to 0.033 µF and 6.8 kΩ), leaving the clockwise end lug bare."
+      added: 2026-12-24
+    - pin: VRBV.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the J-FC layout page wires only its wiper (to Treble CCW and the 0.1 µF cap) and its counter-clockwise end lug (to 0.033 µF and 6.8 kΩ), leaving the clockwise end lug bare."
+      added: 2026-12-24

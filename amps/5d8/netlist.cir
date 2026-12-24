@@ -1,0 +1,101 @@
+* 5D8 (Wide-panel Tweed Twin-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from Fender "Twin-Amp"
+* Model 5D8 (drawing code F-ED), both pages; no drawing reproduced.
+*
+* DC conventions:
+*  - B+1 driven at the layout page's printed +390 V reservoir node. All
+*    downstream rails and tube-pin voltages are DERIVED by simulation.
+*  - The layout page prints +380 V on both 6L6G plates, 10 V below the
+*    reservoir, and no winding resistance. ROT (125 R) is an ESTIMATE sized to
+*    that drop: the two half-primaries are lumped into one resistor carrying
+*    both plate currents, so the plates share node PL and agree with the chart
+*    by construction.
+*  - Dual parallel 5Y3GT rectifiers and standby switch ahead of B+1 are omitted.
+*  - With nothing plugged into either channel, J2's and J4's shorting contacts
+*    ground V1B's and V2B's grids directly at DC (shorting RG2 and RG4 out, so
+*    those grids sit at node 0 here). J1's and J3's shorting contacts connect
+*    V1A's and V2A's grids (G1A, G2A) to the hot lugs of VR1 and VR2 behind C1
+*    and C2, so RG1 and RG3 are NOT shorted out at DC (each sits in parallel
+*    with its 1 MΩ volume-pot track to ground; with zero DC grid current, G1A
+*    and G2A still sit at 0 V).
+*  - Tone network and volume pots are AC-isolated at DC; V3A's and V4A's grid
+*    DC returns are modelled as single 1 MΩ leaks (RG3A, RG4A), declared in
+*    sch_map.yaml.
+*  - Negative feedback RNF (27 kΩ) returns from the OT secondary hot lead
+*    (DC ground = node 0) to V4A's cathode. The 5 kΩ presence pot connects to
+*    ground solely through C10 (0.1 µF), so it carries zero DC current.
+*  - DC-open caps are MODELLED where both leads land on named DC nodes so the
+*    schematic equivalence gate tracks them; open at DC, they move no bias.
+*
+* TUBE MODEL MAPPING: the drawing letters two 6L6G output tubes; per
+* reference/tubes/6l6g.yaml this corpus borrows models/5881.inc for 6L6G.
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 390
+
+* Rail droppers — three 10 kΩ resistors (wattages not printed on F-ED)
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+RD3 BP3 BP4 10k
+
+* V1 12AY7 — Channel 1 (bright volume), shared plate/mix 100 kΩ network
+RL1 BP4 PAY1A 100k
+XV1A PAY1A G1A KAY12 12AY7
+RG1 G1A 0 1meg
+RL2 BP4 PAY1B 100k
+XV1B PAY1B 0 KAY12 12AY7
+RM1 PAY1A SUM1 100k
+RM2 PAY1B SUM1 100k
+
+* V2 12AY7 — Channel 2 (normal volume), shared plate/mix 100 kΩ network
+RL3 BP4 PAY2A 100k
+XV2A PAY2A G2A KAY12 12AY7
+RG3 G2A 0 1meg
+RL4 BP4 PAY2B 100k
+XV2B PAY2B 0 KAY12 12AY7
+RM3 PAY2A SUM2 100k
+RM4 PAY2B SUM2 100k
+
+* Shared V1/V2 cathode (470 Ω bypassed by 250 µF · 6 V)
+RK1 KAY12 0 470
+CK1 KAY12 0 250u
+
+* V3 12AY7 — mixer/gain stage (V3A) + DC-coupled cathode follower (V3B)
+RL5 BP4 P3A 100k
+XV3A P3A G3A K3A 12AY7
+RG3A G3A 0 1meg
+RK2 K3A 0 1.5k
+CK2 K3A 0 25u
+XV3B BP4 P3A KCF 12AY7
+RKCF KCF 0 100k
+
+* V4 12AX7 — paraphase phase inverter (NFB on V4A cathode, RPT divider on V4B)
+RL6 BP3 P4A 100k
+XV4A P4A G4A K4A 12AX7
+RG4A G4A 0 1meg
+RK3 K4A 0 1.5k
+RNF K4A 0 27k
+
+RL7 BP3 P4B 100k
+XV4B P4B GPI K4B 12AX7
+RK4 K4B 0 1.5k
+
+RGL1 G5 GPI 220k
+RGL2 G6 GPI 270k
+RPT GPI 0 56k
+
+* V5, V6 6L6G (modeled with 5881.inc) — shared 250 Ω · 10 W cathode
+ROT BP1 PL 125
+XV5 PL BP2 G5 K56 5881
+XV6 PL BP2 G6 K56 5881
+RK5 K56 0 250
+CK5 K56 0 25u
+
+* DC-open capacitors (both leads on named DC nodes)
+C1  SUM1 G1A 0.02u
+C2  SUM2 G2A 0.02u
+C8  P4A G5 0.05u
+C9  P4B G6 0.05u
+C11 P4A P4B 100p

@@ -132,23 +132,38 @@ models:
         url: "https://mojotone.com/blogs/fender-field-guide/fender-brownface-deluxe"
       - desc: "Fender 'Deluxe' 6G3 schematic archived at EL34World (designation-indexed anchor; drawing not reproduced)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_6g3.pdf"
-  - designation: "AA763 / AB763"
-    name: "Blackface Deluxe (non-reverb) and the Deluxe Reverb split"
-    years: { start: 1963, end: 1966 }
+  - designation: "AA763"
+    name: "Blackface Deluxe AA763 (non-reverb)"
+    years: { start: 1963, end: 1964 }
     wattage: 22
     output: "push-pull 2x6V6"
-    tubes: [12AX7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+    tubes: [7025, 7025, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
     key_change: >-
-      The blackface generation both continues the plain Deluxe and forks the family.
-      The non-reverb blackface Deluxe (AA763, then AB763) rises to a 22 W rating on a
-      long-tailed-pair inverter, fixed bias with an adjustable trim, GZ34 rectifier,
-      and a Normal channel plus a vibrato channel with treble/bass. Alongside it Fender
-      launched a reverb-equipped sibling on the AB763 platform — the Deluxe Reverb —
-      which outlived and out-sold the bare Deluxe. The reverb branch is documented with
-      the Deluxe Reverb line, and the AB763 circuit entry belongs there, since that
-      drawing is specifically the Deluxe Reverb. The plain non-reverb blackface
-      Deluxe described here is not yet a documented circuit, so this is a timeline
-      entry only.
+      The first blackface non-reverb Deluxe (drawing I-FC) rises to 22 W on a
+      fixed-bias 6V6GT pair with an adjustable 10 kΩ bias pot, a GZ34 rectifier,
+      a 12AT7 long-tailed-pair phase inverter with matched 100 kΩ plate loads
+      and a 27 kΩ tail, and an optocoupler tremolo alongside the Normal channel.
+      Both tone stacks use a 0.033 µF middle-leg capacitor over a 6.8 kΩ bleed
+      resistor.
+    circuit_ref: "aa763-deluxe"
+    sources:
+      - desc: "Fender, \"Deluxe-Amp AA763\" schematic and layout (drawing code I-FC). Supplies every component value, the printed voltage chart, and the transformer part numbers (125P23B / export 125P33A, 125C3A, 125A1A). Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/fender_deluxe_aa763.pdf"
+      - desc: "Wikipedia, 'Fender Deluxe Amplifier' — blackface Deluxe (AA763) 22 W, 12AT7 phase inverter, adjustable fixed bias; and the 1963 Deluxe Reverb spin-off with integrated spring reverb"
+        url: "https://en.wikipedia.org/wiki/Fender_Deluxe_Amp"
+  - designation: "AB763"
+    name: "Blackface Deluxe AB763 (non-reverb) and the Deluxe Reverb split"
+    years: { start: 1964, end: 1966 }
+    wattage: 22
+    output: "push-pull 2x6V6"
+    tubes: [12AX7, 12AX7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+    key_change: >-
+      The AB763 revision continues the bare non-reverb blackface Deluxe alongside
+      the reverb-equipped Deluxe Reverb sibling, which outlived and out-sold it.
+      The reverb branch is documented with the Deluxe Reverb line, where the AB763
+      circuit entry belongs since that drawing is specifically the Deluxe Reverb.
+      The non-reverb AB763 revision is not yet a separate documented circuit, so
+      this row is a timeline entry only.
     circuit_ref: null
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Blackface Deluxe' (non-reverb) — AB763, 1963-1966, 22 W, two 6V6GT, GZ34, fixed bias with adjustable pot, Normal + vibrato channels"
@@ -160,6 +175,6 @@ notes: >-
   the wide-panel trio to 1953-1955 without firm per-circuit boundaries, so the ranges
   above are defensible spans. Early published power figures (~10-14 W) are loose
   factory-era ratings, not measured output; the wattage is left blank where only such
-  figures exist. The AA763/AB763 row deliberately covers only the non-reverb Deluxe
+  figures exist. The AA763 and AB763 rows deliberately cover only the non-reverb Deluxe
   and the moment of the reverb split — the Deluxe Reverb line's own page carries the
   reverb branch, and the AB763 circuit entry with it.

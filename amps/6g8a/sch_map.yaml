@@ -1,0 +1,21 @@
+# amps/6g8a/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  TR3.1: BR                # OT primary, V7/V8 plate end — primary DCR omitted
+  TR3.2: BR                # OT primary centre tap
+  TR3.3: BR                # OT primary, V9/V10 plate end
+  TR3.4: "0"               # OT secondary hot — secondary DCR folded into ground
+                           # (the RNFB return)
+
+# Input jacks J1N, J2N, J1V and J2V draw their normalling contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of each channel's two
+# 68 kΩ stoppers where netlist.cir has them (grid to ground) and shorts the
+# 1 MΩ leaks RG1A and RG2A, which netlist.cir therefore leaves out.
+
+element_pins:
+  # No discrete grid leak is drawn at V1B or V2B on either K-FJ page. Each
+  # grid's DC return is its 1 MΩ Volume pot:
+  RG1B: [VRV1.2, VRV1.3]
+  RG2B: [VRV2.2, VRV2.3]
