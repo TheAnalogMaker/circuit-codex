@@ -1,0 +1,54 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "or120"
+name_style: "120-watt Graphic OR120-style"
+family: british
+era:
+  start: 1974
+  end: 1974      # the only date on the source is 10 January 1974; production years not sourced
+wattage: 120
+tubes: [ECC83, ECC83, EL34, EL34, EL34, EL34]
+topology:
+  rectifier: { kind: solid-state, type: "8x 1N4005 bridge" }
+  bias: fixed
+  phase_inverter: cathodyne
+  tone_stack: tb
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional   # the sheet letters no designators on valves, resistors or capacitors
+  notation: uk    # this archive's UK idiom; the source letters 2K2, 1K5, .068, 2200pF and no nanofarads
+sources:
+  - desc: "Musonic Inc., \"ORANGE 120 WATT GRAPHIC Mk II\" distributor-service sheet (10 January 1974). Supplies the circuit topology, component values, tube complement (two ECC83 and four EL34), 6-position FAC selector, Bass/Treble tone network, Boost control, Echo send/return and Slave output jacks, adjustable fixed-bias supply, solid-state bridge rectifier with eight 1N4005 diodes, and boxed DC voltages at the rails and valve pins. Issued by Musonic Inc. (Des Plaines, Illinois); factory authorship is not proven. The scan is a low-resolution raster, so several values and boxed voltages are soft or illegible, and the sheet prints no reference designators, no Treble potentiometer value, no filter choke rating, no output-transformer primary impedance and no stated measurement convention. A printed note says the 80-watt unit is identical with only two EL34. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/newamps/orange_mkii1974.pdf"
+  - desc: "Philips/Mullard, EL34 data sheet, January 1969 (\"A.F. Output Pentode\"). Supplies the octal basing and the anchor behind the site's open (CC0) EL34 tube model: Va = 250 V, Vg2 = 250 V and Vg1 = −13.5 V give Ia = 100 mA, Ig2 = 14.9 mA, gm = 12,500 µmho and µ(g1-g2) = 11."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+  - desc: "General Electric, 12AX7 data sheet ET-T509B, June 1953. Supplies the noval basing and design-centre ratings for the dual triode equivalent to the ECC83."
+    url: "https://frank.pocnet.net/sheets/093/1/12AX7.pdf"
+verification:
+  status: draft   # Draft for five reasons, all stated rather than tuned away.
+                  # (1) The 10 January 1974 Musonic Inc. distributor-service
+                  # sheet carries boxed DC voltages at several nodes but no
+                  # tabulated voltage chart, no factory drawing code and no
+                  # stated measurement convention.
+                  # (2) The scan is a 1016x693 raster: the Treble pot value is
+                  # not printed, the HT winding voltage is soft
+                  # (130/150/180 V), the A-rail box is blobby (480 or 490 V),
+                  # the V2A plate box reads 57 or 87 V, the V2A cathode box
+                  # reads 0.4 V (probable), and the upper PI coupling cap is
+                  # soft (.068/400 or .065/400). The top edge is cropped, so the
+                  # rail-B filter capacitors and their ground are inferred.
+                  # (3) The V2B cathodyne cathode box reads 1?0 V, middle digit
+                  # unreadable. With 275 V at the plate, equal 100 kΩ loads and
+                  # a 370 V rail only about 100 V is consistent; 140 V or more
+                  # would contradict the circuit (275 + 140 = 415 V > 370 V).
+                  # (4) At the printed −37 V bias and 464 V screens, the
+                  # single-anchor EL34 model (fitted at Vg2 = 250 V) predicts
+                  # ~100 mA per valve (~48 W plate dissipation vs the 25 W
+                  # design-centre limit), the same high-screen extrapolation
+                  # documented on the DR103.
+                  # (5) No factory board-layout drawing was located, so this
+                  # page carries no layout drawing and no machine-checked
+                  # heater declaration.
+added: 2026-12-22
+contributors: [TheAnalogMaker]

@@ -1,0 +1,28 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5f2"
+name_style: "Tweed Princeton-style"
+family: tweed
+era:                 # not on A-EF, which prints no date; approximate
+  start: 1956
+  end: 1957
+wattage: 5           # not on A-EF; approximate
+tubes: [12AX7, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: none
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # 5E2 is the direct ancestor, not yet documented here
+  influenced: ["5f2a"]
+conventions:
+  designators: sequential   # numbering is this site's own; the source sheet prints no designators
+sources:
+  - desc: "Fender, \"Princeton\" Model 5F2 schematic (drawing code A-EF), page 1. Supplies every component value and the printed voltage chart. The drawing prints no transformer or choke part numbers and no resistor wattages or pot tapers. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5f2_schem.pdf"
+  - desc: "Fender, \"Princeton\" Model 5F2 layout (drawing code A-EF), page 2. Confirms the values except the 6V6GT grid leak, which appears to read 270 K here against 220K on page 1; also the printed voltage chart, the ±20% measurement notice, the socket pinouts, the tone and volume pot wiring, the AC switch mounted on the tone pot and the 600 V rating on the 0.005 µF tone capacitor. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5f2_schem.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

@@ -9,7 +9,7 @@ import Notice from '../../components/Notice.astro';
 import { ampEvidence } from '../../lib/evidence.js';
 import { ampCorrections, archiveRevision } from '../../lib/revisions.js';
 import { jsonForScript } from '../../lib/json-script.js';
-import { loadCorpus, displayId, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, outputStageLabel, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
+import { loadCorpus, displayId, eraText, ampMetaDescription, layoutAlt, layoutMinWidth, topologyHref, outputStageLabel, circuitFamilyMap, loadHistory, TOPOLOGY_DIMENSIONS, loadLoadlineStages, toneStackPresetIds, ampOpPoints, designatorScheme, schematicNetsVerified, listPhrase, correctionUrl, GITHUB } from '../../lib/corpus.js';
 
 export async function getStaticPaths() {
   const stages = new Map(loadLoadlineStages().map((s) => [s.amp, s]));
@@ -268,7 +268,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
 
 <div class="wrap wrap-wide">
   <header class="amp-head">
-    <h1>{displayId(amp.id)} <span class="style">{styleNoBreak}<span class="nb"> · {m.era.start}–{m.era.end} · {m.wattage} W</span></span></h1>
+    <h1>{displayId(amp.id)} <span class="style">{styleNoBreak}<span class="nb"> · {eraText(m.era)} · {m.wattage} W</span></span></h1>
     <EvidenceChips evidence={evidence} />
     <nav class="jump" aria-label="On this page">
       {amp.hasSchematic && <a href="#schematic">Schematic</a>}

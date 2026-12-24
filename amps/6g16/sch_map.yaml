@@ -1,0 +1,23 @@
+# amps/6g16/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T3.1: BR                 # OT primary, V7 plate end — primary DCR omitted
+  T3.2: BR                 # OT primary centre tap (+440 V ahead of choke)
+  T3.3: BR                 # OT primary, V8 plate end
+  T3.4: "0"                # OT secondary hot — secondary DCR folded into ground (RNFB return)
+  T2.1: BR                 # choke reservoir end (+440 V ahead of choke)
+  T2.2: BB                 # choke post-choke end (boxed [B], +440 V)
+
+series_bridge:
+  RMR: "470 k reverb mixing resistor — carries zero DC grid current so netlist node GM1 runs through it to the Reverb pot wiper"
+
+element_pins:
+  RTR4: [T4.2, T4.1]       # reverb-driver transformer TR4 primary DCR (modeled 200 Ohm)
+  RGN2: [VRVN.2, VRVN.3]   # Normal 2nd stage DC grid return via 1 M-A Volume pot track
+  RGB2: [VRVB.2, VRVB.3]   # Bright 2nd stage DC grid return via 1 M-A Volume pot track
+  RGM1: [VRREV.2, VRREV.3] # Mix stage DC grid return via 100 k-L Reverb pot track (modeled 470 k)
+
+# Draft landing: leave unclaimed until maintainer review.
+# schematic_claim: verified

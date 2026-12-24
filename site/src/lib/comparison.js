@@ -1,4 +1,4 @@
-import { loadCorpus, displayId, circuitFamilyMap, loadLoadlineStages, toneStackPresetIds, ampOpPoints, schematicNetsVerified, TOPOLOGY_DIMENSIONS } from './corpus.js';
+import { loadCorpus, displayId, eraText, circuitFamilyMap, loadLoadlineStages, toneStackPresetIds, ampOpPoints, schematicNetsVerified, TOPOLOGY_DIMENSIONS } from './corpus.js';
 import { loadVerificationReports, verificationRows } from './verification.js';
 import { ampEvidence } from './evidence.js';
 
@@ -22,7 +22,7 @@ export function comparisonCircuits() {
       unknown: checks.filter((r) => ['Not checked', 'Incomplete', 'Not established', 'Partial'].includes(r.status)).map((r) => `check-${r.id}`),
       values: {
         family: families.get(amp.id)?.title ?? null,
-        years: m.era?.start && m.era?.end ? `${m.era.start}–${m.era.end}` : null,
+        years: m.era?.start && m.era?.end ? eraText(m.era) : null,
         power: Number.isFinite(m.wattage) ? `${m.wattage} W` : null,
         output: stage ? `${stage.tube_lettered || stage.tube} ×${stage.output_tubes}` : null,
         tubes: m.tubes?.join(', ') ?? null,
