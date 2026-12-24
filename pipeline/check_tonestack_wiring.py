@@ -202,6 +202,10 @@ UNCHECKED_NETWORKS = {
                       "linear tone pot's wiper sits on the volume's top lug, one end bleeds "
                       "to ground through 0.0047 uF and the other reaches the volume wiper "
                       "through 500 pF (the Gibson drawing lettered GA-8). No lab model.",
+    "r12r": "Single-knob blend, the 5F10's network with a 500 kOhm tone pot, 0.002 uF "
+            "treble path and 0.01 uF cut: the tone wiper sits on the 1 MOhm volume top "
+            "lug, one end bleeds to ground through 0.01 uF and the other reaches the "
+            "volume wiper through 0.002 uF (Ampeg R-12-R, May 1961). No lab model.",
     "m1974": "Per-channel tone + volume on the Normal channel: 0.005 uF from the "
              "paralleled V1 anodes straight to the top of the 500 k volume pot, and 0.1 uF "
              "from the same anodes into one end of the 500 k tone pot, whose other end "

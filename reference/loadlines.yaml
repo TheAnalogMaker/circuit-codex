@@ -1287,6 +1287,33 @@ stages:
     or part number printed
   sim_ip_ma: 100.2003
   sim_ig2_ma: 6.2322
+- amp: 'r12r'
+  name_style: Reverberocket R-12-R-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: A
+  plate_v: 350.0
+  screen_node: B
+  screen_v: 332.316
+  cathode_node: KOUT
+  cathode_v: 21.406
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G5
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Unmarked — Push-pull output transformer, primary centre tap on rail A; no part number
+    or impedance printed
+  sim_ip_ma: 39.5255
+  sim_ig2_ma: 3.2859
 - amp: 's1484'
   name_style: Silvertone Twin Twelve-style
   tube: '6L6GC'
