@@ -1,62 +1,67 @@
-# Parts list — reference designators match netlist.cir element names.
-notes: "Designators are functional (this site's own; the factory sheets letter none). Resistor wattages follow page 1's note (\"all resistors 1/2 watt unless otherwise specified\") and its explicit 1 W and 10 W markings; page 2 marks only the 250 Ω 10 W cathode resistor. Capacitor voltage ratings combine page 1 and page 2: page 2 adds 600 V on CT2 and marks CT1 as mica and CB1 as \"100 MMF\". Neither page prints transformer part numbers, HT winding voltages or speaker impedances. Parts outside the drawn audio and HT schematic (jacks, switches, fuse, mains line capacitor, pilot lamp, speaker) are listed with ref \"—\" as annotation only."
+# Parts list — reference designators match schematic.kicad_sch and netlist.cir.
+notes: "Designators are functional (this site's own; the factory sheets letter none). Resistor wattages follow page 1's note (\"all resistors 1/2 watt unless otherwise specified\") and its explicit 1 W and 10 W markings; page 2 marks only the 250 Ω 10 W cathode resistor. Capacitor voltage ratings combine page 1 and page 2: page 2 adds 600 V on CT2, labels CT1 \"MICA\", and letters CB1 \"100 MMF\" (page 1 letters \".0001\"). Neither page prints resistor construction, capacitor dielectrics other than mica on CT1, potentiometer tapers, jack size, pilot-lamp bulb number, transformer part numbers or impedances, or speaker size and impedance."
 items:
   # --- bottles ---
-  - { ref: V1,   part: "Preamp tube",               value: "12AY7",             role: "Channel 1 input stage — both triodes strapped in parallel (V1A/V1B)" }
-  - { ref: V2,   part: "Preamp tube",               value: "12AY7",             role: "Channel 2 input stage — both triodes strapped in parallel (V2A/V2B)" }
+  - { ref: V1,   part: "Preamp tube",               value: "12AY7",             role: "Channel 1 input stage — plates (pins 1 and 6) and cathodes (pins 3 and 8) strapped; separate grids (V1A pin 7 from J1, V1B pin 2 from J2)" }
+  - { ref: V2,   part: "Preamp tube",               value: "12AY7",             role: "Channel 2 input stage — plates (pins 1 and 6) and cathodes (pins 3 and 8) strapped; separate grids (V2A pin 7 from J3, V2B pin 2 from J4)" }
   - { ref: V3,   part: "Preamp tube",               value: "12AX7",             role: "Driver (V3A, pins 1-2-3) and self-balancing paraphase inverter (V3B, pins 6-7-8)" }
-  - { ref: V4,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, upper (220 kΩ leak and 1 MΩ feedback return)" }
-  - { ref: V5,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, lower (270 kΩ leak)" }
-  - { ref: V6,   part: "Rectifier tube",            value: "5U4G",              role: "Full-wave rectifier (V6A/V6B); the supply leaves from its filament" }
+  - { ref: V4,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, upper (left socket on page 2; 220 kΩ leak and 1 MΩ feedback return; green OT primary lead)" }
+  - { ref: V5,   part: "Power tube",                value: "6L6G",              role: "Push-pull output, lower (right socket on page 2; 270 kΩ leak; brown OT primary lead)" }
+  - { ref: V6,   part: "Rectifier tube",            value: "5U4G",              role: "Full-wave rectifier (V6A/V6B, plates pins 4 and 6, 5 V filament pins 2 and 8); B+ and red OT centre tap leave from pin 8" }
   # --- iron ---
-  - { ref: T1,   part: "Power transformer",         value: "centre-tapped HT · 6.3 V · 5 V (voltages not marked)", role: "Mains transformer — HT winding with switched centre tap, 5 V rectifier filament and 6.3 V heater winding with one end grounded; no part number or voltage printed" }
-  - { ref: T2,   part: "Output transformer",        value: "push-pull (impedances not marked)", role: "Push-pull output transformer feeding the main and extension speaker jacks; no part number or impedance printed" }
+  - { ref: T1,   part: "Power transformer",         value: "centre-tapped HT · 6.3 V · 5 V (voltages not marked)", role: "Mains transformer — HT winding with switched centre tap (red-yellow), 5 V rectifier filament (yellow) and 6.3 V heater winding (green, other end grounded); no part number or HT voltage printed" }
+  - { ref: T2,   part: "Output transformer",        value: "push-pull (impedances not marked)", role: "Push-pull output transformer (primary leads red CT, green, brown on page 2) feeding the main and extension speaker jacks; no part number or impedance printed" }
   # --- inputs (no 68 kΩ grid stoppers on either page) ---
-  - { ref: RG1,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",        role: "Channel 1 input 1 grid leak to ground" }
-  - { ref: RG2,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",        role: "Channel 1 input 2 grid leak to ground" }
-  - { ref: RG3,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",        role: "Channel 2 input 1 grid leak to ground" }
-  - { ref: RG4,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",        role: "Channel 2 input 2 grid leak to ground" }
-  # --- V1 and V2 paralleled 12AY7 front end ---
-  - { ref: RL1,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",      role: "V1 paralleled plate load (pins 1 and 6)" }
-  - { ref: RL2,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",      role: "V2 paralleled plate load (pins 1 and 6)" }
-  - { ref: RK1,  part: "Carbon comp resistor",      value: "470 Ω · 1 W",       role: "Shared V1/V2 cathode bias (all four 12AY7 cathodes); page 1 marks 1 W, page 2 omits the wattage" }
+  - { ref: J1,   part: "Jack socket, switched",     value: "1/4 in",            role: "Channel 1 input 1 — tip to V1A grid (pin 7); shunt contact grounds tip when unplugged" }
+  - { ref: J2,   part: "Jack socket, switched",     value: "1/4 in",            role: "Channel 1 input 2 — tip to V1B grid (pin 2); shunt contact ties tip to J1 tip when unplugged" }
+  - { ref: J3,   part: "Jack socket, switched",     value: "1/4 in",            role: "Channel 2 input 1 — tip to V2A grid (pin 7); shunt contact grounds tip when unplugged" }
+  - { ref: J4,   part: "Jack socket, switched",     value: "1/4 in",            role: "Channel 2 input 2 — tip to V2B grid (pin 2); shunt contact ties tip to J3 tip when unplugged" }
+  - { ref: RG1,  part: "Resistor",                  value: "1 MΩ · ½ W",        role: "Channel 1 input 1 grid leak to ground (shorted by J1's contact when unplugged)" }
+  - { ref: RG2,  part: "Resistor",                  value: "1 MΩ · ½ W",        role: "Channel 1 input 2 grid leak to ground (shorted via J2 and J1 when unplugged)" }
+  - { ref: RG3,  part: "Resistor",                  value: "1 MΩ · ½ W",        role: "Channel 2 input 1 grid leak to ground (shorted by J3's contact when unplugged)" }
+  - { ref: RG4,  part: "Resistor",                  value: "1 MΩ · ½ W",        role: "Channel 2 input 2 grid leak to ground (shorted via J4 and J3 when unplugged)" }
+  # --- V1 and V2 12AY7 front end ---
+  - { ref: RL1,  part: "Resistor",                  value: "100 kΩ · ½ W",      role: "V1 paralleled plate load (pins 1 and 6)" }
+  - { ref: RL2,  part: "Resistor",                  value: "100 kΩ · ½ W",      role: "V2 paralleled plate load (pins 1 and 6)" }
+  - { ref: RK1,  part: "Power resistor",            value: "470 Ω · 1 W",       role: "Shared V1/V2 cathode bias (all four 12AY7 cathodes); page 1 marks 1 W, page 2 omits the wattage" }
   - { ref: CK1,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "Shared V1/V2 cathode bypass, positive to cathodes" }
-  - { ref: CC1,  part: "Coupling capacitor",        value: "0.05 µF · 600 V",   role: "V1 plates → channel 1 volume wiper" }
-  - { ref: CC2,  part: "Coupling capacitor",        value: "0.05 µF · 600 V",   role: "V2 plates → channel 2 volume wiper" }
+  - { ref: CC1,  part: "Capacitor",                 value: "0.05 µF · 600 V",   role: "V1 plates → channel 1 volume wiper" }
+  - { ref: CC2,  part: "Capacitor",                 value: "0.05 µF · 600 V",   role: "V2 plates → channel 2 volume wiper" }
   # --- volume and tone controls ---
-  - { ref: VR1,  part: "Potentiometer",             value: "1 MΩ",              role: "Channel 1 volume — wiper-fed from CC1, one end grounded, other end to the V3A grid bus" }
-  - { ref: VR2,  part: "Potentiometer",             value: "1 MΩ",              role: "Channel 2 volume — wiper-fed from CC2, one end grounded, other end to the V3A grid bus" }
-  - { ref: VR3,  part: "Potentiometer",             value: "1 MΩ",              role: "Tone blend — wiper on the V3A grid bus, one end to CT1, other end to CT2" }
-  - { ref: CT1,  part: "Mica capacitor",            value: "500 pF",            role: "Tone treble path — channel 1 coupler node to VR3 (page 1 letters \".0005\", page 2 letters \".0005 MICA\")" }
-  - { ref: CT2,  part: "Film capacitor",            value: "0.005 µF · 600 V",  role: "Tone cut path — VR3 to ground (page 2 adds the 600 V rating)" }
+  - { ref: VR1,  part: "Potentiometer (taper not marked)", value: "1 MΩ",       role: "Channel 1 volume — wiper-fed from CC1, CCW end grounded, CW end to the V3A grid bus" }
+  - { ref: VR2,  part: "Potentiometer (taper not marked)", value: "1 MΩ",       role: "Channel 2 volume — wiper-fed from CC2, CCW end grounded, CW end to the V3A grid bus" }
+  - { ref: VR3,  part: "Potentiometer (taper not marked)", value: "1 MΩ",       role: "Tone blend — wiper on the V3A grid bus, CW end via CT1 to the CC1/VR1 wiper node, CCW end via CT2 to ground" }
+  - { ref: CT1,  part: "Mica capacitor",            value: "500 pF",            role: "Tone treble path — channel 1 coupler node to VR3 CW lug (page 1 letters \".0005\", page 2 letters \".0005 MICA\")" }
+  - { ref: CT2,  part: "Capacitor",                 value: "0.005 µF · 600 V",  role: "Tone cut path — VR3 CCW lug to ground (page 2 adds the 600 V rating)" }
   # --- V3 12AX7 driver and paraphase inverter ---
-  - { ref: RL3,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",      role: "V3A driver plate load" }
-  - { ref: RK2,  part: "Carbon comp resistor",      value: "1.5 kΩ · ½ W",      role: "V3A driver cathode bias" }
+  - { ref: RL3,  part: "Resistor",                  value: "100 kΩ · ½ W",      role: "V3A driver plate load (pin 1)" }
+  - { ref: RK2,  part: "Resistor",                  value: "1.5 kΩ · ½ W",      role: "V3A driver cathode bias (pin 3)" }
   - { ref: CK2,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "V3A driver cathode bypass, positive to cathode" }
-  - { ref: RL4,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",      role: "V3B inverter plate load" }
-  - { ref: RK3,  part: "Carbon comp resistor",      value: "1.5 kΩ · ½ W",      role: "V3B inverter cathode bias (unbypassed)" }
-  - { ref: CB1,  part: "Ceramic or mica capacitor", value: "100 pF",            role: "Across V3A and V3B plates (page 1 letters \".0001\", page 2 letters \"100 MMF\")" }
-  - { ref: CC3,  part: "Coupling capacitor",        value: "0.05 µF · 600 V",   role: "V3A plate → V4 grid" }
-  - { ref: CC4,  part: "Coupling capacitor",        value: "0.05 µF · 600 V",   role: "V3B plate → V5 grid" }
-  - { ref: RPA,  part: "Carbon comp resistor",      value: "220 kΩ · ½ W",      role: "V4 grid leak to the paraphase junction" }
-  - { ref: RPB,  part: "Carbon comp resistor",      value: "270 kΩ · ½ W",      role: "V5 grid leak to the paraphase junction" }
-  - { ref: RPT,  part: "Carbon comp resistor",      value: "50 kΩ · ½ W",       role: "Paraphase junction to ground (note 50 kΩ, not 56 kΩ)" }
-  # --- negative feedback and output stage ---
-  - { ref: RFB,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",        role: "Negative feedback — output transformer secondary hot lead to V4 grid (the 220 kΩ side)" }
-  - { ref: RK66, part: "Wirewound resistor",        value: "250 Ω · 10 W",      role: "Shared V4/V5 cathode bias (page 2 letters \"250 OHMS 10 WATTS\")" }
+  - { ref: RL4,  part: "Resistor",                  value: "100 kΩ · ½ W",      role: "V3B inverter plate load (pin 6)" }
+  - { ref: RK3,  part: "Resistor",                  value: "1.5 kΩ · ½ W",      role: "V3B inverter cathode bias (pin 8, unbypassed)" }
+  - { ref: CB1,  part: "Capacitor",                 value: "100 pF",            role: "Across V3A and V3B plates (page 1 letters \".0001\", page 2 letters \"100 MMF\")" }
+  - { ref: CC3,  part: "Capacitor",                 value: "0.05 µF · 600 V",   role: "V3A plate → V4 grid" }
+  - { ref: CC4,  part: "Capacitor",                 value: "0.05 µF · 600 V",   role: "V3B plate → V5 grid" }
+  - { ref: RPA,  part: "Resistor",                  value: "220 kΩ · ½ W",      role: "V4 grid leak to the paraphase junction" }
+  - { ref: RPB,  part: "Resistor",                  value: "270 kΩ · ½ W",      role: "V5 grid leak to the paraphase junction" }
+  - { ref: RPT,  part: "Resistor",                  value: "50 kΩ · ½ W",       role: "Paraphase junction to ground (note 50 kΩ, not 56 kΩ)" }
+  # --- negative feedback, output stage and speaker jacks ---
+  - { ref: RFB,  part: "Resistor",                  value: "1 MΩ · ½ W",        role: "Negative feedback — output transformer secondary hot lead to V4 grid (the 220 kΩ side)" }
+  - { ref: RK66, part: "Power resistor",            value: "250 Ω · 10 W",      role: "Shared V4/V5 cathode bias (page 2 letters \"250 OHMS 10 WATTS\")" }
   - { ref: CK3,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "Shared V4/V5 cathode bypass, positive to cathodes" }
-  # --- power supply ---
-  - { ref: RD1,  part: "Carbon comp resistor",      value: "10 kΩ · 1 W",       role: "Rail dropper B+1 → B+2; page 1 marks 1 W, page 2 omits the wattage" }
-  - { ref: RD2,  part: "Carbon comp resistor",      value: "10 kΩ · 1 W",       role: "Rail dropper B+2 → B+3; page 1 marks 1 W, page 2 omits the wattage" }
+  - { ref: JSPK, part: "Jack socket, switched",     value: "1/4 in",            role: "Main speaker jack — shunt contact grounds the output secondary when unplugged" }
+  - { ref: JEXT, part: "Jack socket",               value: "1/4 in",            role: "Extension speaker jack, in parallel with JSPK (no switch contact)" }
+  # --- power supply, mains and pilot lamp ---
+  - { ref: SW1,  part: "Switch",                    value: "SPST",              role: "AC power switch in one mains primary lead" }
+  - { ref: F1,   part: "Fuse",                      value: "2 A",               role: "Mains fuse in the other primary lead" }
+  - { ref: CGND, part: "Capacitor",                 value: "0.05 µF · 600 V",   role: "Fixed mains line-to-chassis capacitor on the transformer side of F1 (no ground switch). Do not build this: it predates grounded three-wire practice" }
+  - { ref: SW2,  part: "Switch",                    value: "SPST",              role: "Standby switch in the HT centre tap to ground" }
+  - { ref: RD1,  part: "Power resistor",            value: "10 kΩ · 1 W",       role: "Rail dropper B+1 → B+2; page 1 marks 1 W, page 2 omits the wattage" }
+  - { ref: RD2,  part: "Power resistor",            value: "10 kΩ · 1 W",       role: "Rail dropper B+2 → B+3; page 1 marks 1 W, page 2 omits the wattage" }
   - { ref: CF1,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter reservoir, B+1 (first of parallel pair, 32 µF total), positive to B+1" }
   - { ref: CF2,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter reservoir, B+1 (second of parallel pair, 32 µF total), positive to B+1" }
   - { ref: CF3,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter, B+2 (6L6G screens), positive to B+2" }
   - { ref: CF4,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter, B+3 (all preamp and inverter plate loads), positive to B+3" }
+  - { ref: PL1,  part: "Pilot lamp",                value: "6.3 V (bulb type not marked)", role: "Pilot lamp on the 6.3 V heater line, grounded at chassis — drawn on page 2 only" }
   # --- annotation only ---
-  - { ref: "—",  part: "Jack socket",               value: "1/4 in (×4)",       role: "Four input jacks, two per channel, with tip-switching contacts (annotation only)" }
-  - { ref: "—",  part: "Jack socket",               value: "1/4 in (×2)",       role: "Main speaker jack (tip-grounding when unplugged) and extension speaker jack in parallel (annotation only)" }
-  - { ref: "—",  part: "Speaker",                   value: "15 in (impedance not marked)", role: "Single speaker on the output transformer secondary (annotation only); size from the Mojotone field guide" }
-  - { ref: "—",  part: "Film capacitor",            value: "0.05 µF · 600 V",   role: "Mains line-to-chassis capacitor after the fuse (annotation only). Do not build this: it predates grounded three-wire practice" }
-  - { ref: "—",  part: "Fuse",                      value: "2 A",               role: "Mains fuse in one primary leg (annotation only)" }
-  - { ref: "—",  part: "Toggle switch",             value: "SPST (×2)",         role: "AC power switch in one primary leg and standby switch in the HT centre tap to ground (annotation only)" }
-  - { ref: "—",  part: "Pilot lamp",                value: "not marked",        role: "Pilot lamp on the 6.3 V heater line, grounded at chassis — drawn on page 2 only (annotation only)" }
+  - { ref: "—",  part: "Speaker",                   value: "not marked (15 in per Mojotone field guide; impedance not marked)", role: "Single loudspeaker on the main speaker jack (drawn as a speaker symbol on page 1 only; annotation only)" }

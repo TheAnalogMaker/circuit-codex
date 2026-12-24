@@ -2,7 +2,7 @@
 # eleven voltages directly beside the board eyelets, under the notice
 # "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%":
 #
-#   370 V  reservoir (parallel 16 µF cans, 6L6G plates) — driven as BP1
+#   370 V  reservoir / OT primary centre tap (parallel 16 µF cans) — driven as BP1 (not printed at the 6L6G plates)
 #   280 V  screen rail (B+2, between the two 10 kΩ droppers)
 #   235 V  preamp rail (B+3, after the second 10 kΩ dropper)
 #    22 V  shared 6L6G cathode (250 Ω · 10 W, bypassed by 25 µF · 25 V)
@@ -14,8 +14,10 @@
 #    90 V  12AY7 V2 channel 2 plate (pins 1+6, 100 kΩ load)
 #   1.6 V  shared 12AY7 cathode (all four cathodes, 470 Ω · 1 W bypassed)
 #
+# output_plate_chart is deliberately omitted: 370 V is printed only beside the
+# reservoir / OT centre-tap eyelet on page 2, not at the 6L6G plates.
 # BP1 is the driven input source (370 V); the other ten printed figures are
-# derived by simulation and listed below.
+# derived by simulation.
 #
 # CLOSURE CHECK on the printed figures:
 #  * Each 12AX7 triode: (235 − 155) / 100 kΩ = 0.80 mA; 0.80 mA × 1.5 kΩ = 1.20 V
@@ -27,16 +29,17 @@
 #    280 V − 45 V = 235 V (exact).
 #  * Screen rail dropper RD1 (10 kΩ): (370 − 280) / 10 kΩ = 9.0 mA total
 #    (4.5 mA preamp + 4.5 mA screens).
-source: "Fender, \"Pro-Amp\" Model 5D5 layout (drawing code I-ED, page 2), eleven voltages printed beside the board eyelets under the ±20 % electronic-voltmeter notice. B+1 driven at 370 V; all ten downstream nodes derived."
+source: "Fender, \"Pro-Amp\" Model 5D5 layout (drawing code I-ED, page 2, https://schematicheaven.net/fenderamps/pro_5d5_schem.pdf), eleven voltages printed beside the board eyelets under the ±20 % electronic-voltmeter notice: 370 V at the parallel 16 µF reservoir / OT centre tap (not printed at the 6L6G plates), 280 V at the screen rail, 235 V at the preamp rail, 22 V at the shared 6L6G cathode, 155 V and 1.2 V at each 12AX7 half, 90 V at each 12AY7 plate pair, and 1.6 V at the shared 12AY7 cathode. B+1 is driven at 370 V; all ten downstream nodes are derived."
 nodes:
+  BP1:  { chart: 370, tol_pct: 8,  note: "reservoir and OT primary centre tap (two parallel 16 µF · 450 V cans) — printed 370 V beside the reservoir eyelet on page 2 (not printed at the 6L6G plates); driven directly in netlist.cir, so it is not a test" }
   BP2:  { chart: 280, tol_pct: 5,  note: "screen rail (B+2) after the first 10 kΩ dropper — feeds both 6L6G screens" }
   BP3:  { chart: 235, tol_pct: 5,  note: "preamp rail (B+3) after the second 10 kΩ dropper — feeds all four 100 kΩ plate loads" }
   K66:  { chart: 22,  tol_pct: 20, note: "shared 6L6G cathode across 250 Ω · 10 W (25 µF · 25 V bypass)" }
-  P3A:  { chart: 155, tol_pct: 20, note: "12AX7 V3A driver plate, 100 kΩ load" }
-  P3B:  { chart: 155, tol_pct: 20, note: "12AX7 V3B paraphase inverter plate, 100 kΩ load" }
-  K3A:  { chart: 1.2, tol_pct: 20, note: "12AX7 V3A driver cathode, 1.5 kΩ bypassed by 25 µF" }
-  K3B:  { chart: 1.2, tol_pct: 20, note: "12AX7 V3B inverter cathode, 1.5 kΩ unbypassed" }
-  PAY1: { chart: 90,  tol_pct: 20, note: "12AY7 V1 channel 1 paralleled plates, 100 kΩ load" }
-  PAY2: { chart: 90,  tol_pct: 20, note: "12AY7 V2 channel 2 paralleled plates, 100 kΩ load" }
+  P3A:  { chart: 155, tol_pct: 20, note: "12AX7 V3A driver plate (pin 1), 100 kΩ load" }
+  P3B:  { chart: 155, tol_pct: 20, note: "12AX7 V3B paraphase inverter plate (pin 6), 100 kΩ load" }
+  K3A:  { chart: 1.2, tol_pct: 20, note: "12AX7 V3A driver cathode (pin 3), 1.5 kΩ bypassed by 25 µF" }
+  K3B:  { chart: 1.2, tol_pct: 20, note: "12AX7 V3B inverter cathode (pin 8), 1.5 kΩ unbypassed" }
+  PAY1: { chart: 90,  tol_pct: 20, note: "12AY7 V1 channel 1 paralleled plates (pins 1+6), 100 kΩ load" }
+  PAY2: { chart: 90,  tol_pct: 20, note: "12AY7 V2 channel 2 paralleled plates (pins 1+6), 100 kΩ load" }
   KAY:  { chart: 1.6, tol_pct: 20, note: "shared V1/V2 cathode across 470 Ω · 1 W — resistor arithmetic from the printed plate currents gives 1.36 V (simulation gives 1.33 V), still inside ±20 %" }
   GPI:  { chart: null, note: "informational — paraphase junction (220 kΩ / 270 kΩ meeting the 50 kΩ return); idles at 0 V with no grid-current model" }
