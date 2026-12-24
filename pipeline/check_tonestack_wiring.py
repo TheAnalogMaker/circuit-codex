@@ -241,6 +241,10 @@ UNCHECKED_NETWORKS = {
             "treble path and 0.01 uF cut: the tone wiper sits on the 1 MOhm volume top "
             "lug, one end bleeds to ground through 0.01 uF and the other reaches the "
             "volume wiper through 0.002 uF (Ampeg R-12-R, May 1961). No lab model.",
+    "s6400": "Single-knob treble cut with a fixed midpoint shunt off V1A's plate: "
+             "0.01 uF (CT1) from V1A's plate into the junction of a 0.001 uF fixed "
+             "capacitor to ground (CT2) and a 500 kOhm rheostat to ground (VR2) "
+             "(Valco Model 6400). No lab model.",
     "m1974": "Per-channel tone + volume on the Normal channel: 0.005 uF from the "
              "paralleled V1 anodes straight to the top of the 500 k volume pot, and 0.1 uF "
              "from the same anodes into one end of the 500 k tone pot, whose other end "

@@ -76,20 +76,30 @@ models:
     years: { start: 1964, end: 1968 }
     wattage: 17
     output: "push-pull 2×6973"
-    tubes: [12AX7, 12AX7, 6973, 6973, 5Y3]
+    tubes: [12AX7, 12AX7, 6973, 6973, 5Y3GT]
     key_change: >-
-      The plainest of the 6973 amplifiers: one channel, three inputs, and just
-      a volume control and a tone control in front of a pair of 6973s and a
-      5Y3 rectifier, into one 10-inch Jensen. It shows how far down the range
+      The plainest of the 6973 amplifiers: one channel, three inputs (Treble
+      and two Bass), a grid-leak biased preamp using only one half of V1, a
+      volume control and a tone control in front of a paraphase inverter, a
+      pair of 6973s on an unbypassed 250 Ω · 7 W cathode resistor, and a 5Y3GT
+      rectifier into one 10-inch 8 Ω speaker. It shows how far down the range
       Valco took the 6973, the small nine-pin output valve that sets these
       amplifiers apart.
-    circuit_ref: null
+    circuit_ref: s6400
     sources:
       - desc: >-
+          Valco, "Valco Model 6400" schematic (undated). Supplies the circuit
+          complement (V1 and V2 12AX7 with only pins 1, 2 and 3 of V1 drawn,
+          V3 and V4 6973, V5 5Y3GT), every component value, power transformer
+          E-3693A, output transformer E-6487, and the single 10-inch 8 Ω
+          speaker (550-3). Prints no date, wattage, or voltages. Archived at
+          Schematic Heaven.
+        url: "https://schematicheaven.net/bargainbin/valco_6400.pdf"
+      - desc: >-
           Blue Book of Guitar Values, "Supro Electric Tube Amplifiers: Early
-          Models". Supplies the Supreme's 17 W rating, its valves (two 12AX7,
-          two 6973, a 5Y3), the single channel with volume and tone, the 10-inch
-          Jensen, and its production from 1964 to 1968.
+          Models". Supplies the Supreme's 17 W rating, the single channel with
+          volume and tone, the 10-inch Jensen, and its production from 1964 to
+          1968 (listing the rectifier as 5Y3).
         url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
 
   - designation: "S6450 Royal Reverb"

@@ -1,0 +1,45 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "s6400"
+name_style: "Supro S6400 Supreme-style"
+family: other
+era:
+  # The Valco Model 6400 schematic carries no date, no revision box, and no
+  # output wattage. Production years (1964–1968) and the 17 W rating come from
+  # the Blue Book of Guitar Values entry for the Supro S6400 Supreme; 1968 is
+  # also the year Valco folded after merging with Kay.
+  start: 1964
+  end: 1968
+wattage: 17
+tubes: [12AX7, 12AX7, 6973, 6973, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional   # designators carry a role code (RD1 dropper, RL1 plate load, RK2 cathode bias)
+sources:
+  - desc: 'Valco, "Valco Model 6400" schematic (undated). Supplies every component value, bottle and pin numbering (V1 and V2 12AX7, V3 and V4 6973, V5 5Y3GT), transformer part numbers (power transformer E-3693A, output transformer E-6487), and the speaker specification ("1-10 IN. 8 OHM SPKR. 550-3"). The drawing prints no date, no output wattage, no voltages of any kind, no control labels or tapers, and no second triode half on V1 (pins 6, 7 and 8 are not drawn). Not reproduced here; archived at Schematic Heaven.'
+    url: "https://schematicheaven.net/bargainbin/valco_6400.pdf"
+  - desc: 'Blue Book of Guitar Values, "Supro Electric Tube Amplifiers: Early Models". Supplies the Supro S6400 Supreme designation, the 17 W rating, the single-channel volume and tone layout with a 10-inch Jensen speaker, and the 1964–1968 production span. Lists the rectifier as 5Y3; the Valco Model 6400 schematic specifies 5Y3GT.'
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
+  - desc: 'The Amp Garage, measurements on a 1965 Supro 1624T posted by Stevem (17 August 2022). Used only as the input assumption for the 369 V reservoir rail in the DC simulation, because the Valco Model 6400 schematic prints no voltages. The 1624T is a Supro-badged sibling carrying the same power transformer (E-3693A), 5Y3GT rectifier, supply dropper chain (20 µF, 1 kΩ, 10 µF, 15 kΩ, 10 µF) and pair of 6973 output tubes on a shared 250 Ω cathode resistor, though it adds a second channel and tremolo (one extra 12AX7) and bypasses its output cathode resistor. Reported: 369 V at the 6973 plates, 350 V at the screens, and 24 V across the 250 Ω cathode resistor.'
+    url: "https://ampgarage.com/forum/viewtopic.php?t=35643"
+  - desc: 'Wikipedia, "Valco". Supplies the maker history behind the 1968 upper bound: founded in Chicago in 1940 by Victor Smith, Al Frost and Louis Dopyera, built instruments and amplifiers under Supro, National, Airline and Oahu and under contract for Gretsch, Harmony and Kay, merged with Kay in 1967, and folded in 1968.'
+    url: "https://en.wikipedia.org/wiki/Valco"
+  - desc: 'RCA, "6973" data sheet (10-60). Supplies the 9EU basing (grid No. 1 on pins 3 and 6, grid No. 2 on pins 1 and 8, cathode and beam plates on pin 7, plate on pin 9) and design-maximum ratings (12 W plate dissipation, 2 W screen input, 330 V screen voltage when not tapped on the output-transformer primary).'
+    url: "https://frank.pocnet.net/sheets/049/6/6973.pdf"
+verification:
+  status: draft   # The Valco Model 6400 drawing prints NO voltages of any kind,
+                  # so there is no factory chart to verify against. Every node in
+                  # voltages.yaml is informational (chart: null), simulated from
+                  # a 369 V reservoir assumption taken from a measured 1965 Supro
+                  # 1624T sibling.
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V1B: "not drawn — the Valco Model 6400 schematic draws only one triode half of V1 (pins 1, 2 and 3); the second half (pins 6, 7 and 8) does not appear anywhere on the sheet"
