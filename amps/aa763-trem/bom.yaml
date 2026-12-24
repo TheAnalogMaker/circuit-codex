@@ -2,7 +2,7 @@
 # (I-FC) schematic and layout. Values follow house units (docs/lettering-conventions.md);
 # the drawing's notice specifies 1/2 W, 10% resistors and 400 V minimum capacitors
 # unless otherwise noted.
-notes: "Both channels carry two switched input jacks (2 and 1), paired 68 kΩ grid stoppers, and a 1 MΩ leak from jack 1's tip to ground ahead of its 68 kΩ stopper. Box [C] ties both second-stage cathodes (V1B and V2B) to one shared 820 Ω / 25 µF network (RKA/CKA). On the layout page both 250 kΩ-A Bass pots are wired as rheostats with the clockwise lug bare, and the 3 MΩ-RA Speed pot straps its wiper to its counter-clockwise lug into the 100 kΩ resistor. Tremolo parts (V3) are listed here and drawn on the schematic, though V3's DC operating point is excluded from the netlist. The ground-switch capacitor reads \".047-600V.\" on the schematic and \".05-600\" on the layout; this list records the schematic value. Resistor and capacitor construction types (carbon comp, mica, film, wirewound, ceramic), the bias diode type, and jack sizes are this page's choice; the factory drawing does not print them."
+notes: "Both channels carry two switched input jacks (2 and 1), paired 68 kΩ grid stoppers, and a 1 MΩ leak from jack 1's tip to ground ahead of its 68 kΩ stopper. Box [C] ties both second-stage cathodes (V1B and V2B) to one shared 820 Ω / 25 µF network (RKA/CKA). On the layout page both 250 kΩ-A Bass pots are wired as rheostats with the clockwise lug bare, and the 3 MΩ-RA Speed pot straps its wiper to its counter-clockwise lug into the 100 kΩ resistor. Tremolo parts (V3) are listed here and drawn on the schematic, though V3's DC operating point is excluded from the netlist. The ground-switch capacitor reads \".047-600V.\" on the schematic and \".05-600\" on the layout; this list records the schematic value. Resistor and capacitor construction types (carbon comp, mica, film, wirewound, ceramic), the bias diode type, the jack types and sizes, and the 5 V figure for the rectifier winding are this page's reading; the factory drawing does not print them."
 items:
   # --- Normal channel (V1, 7025) ---
   - { ref: JN1, part: "Jack socket, switched", value: "1/4 in", role: "Normal input 1; its contact grounds the tip with nothing plugged in" }
@@ -92,8 +92,8 @@ items:
   - { ref: JSPK, part: "Jack socket, switched", value: "1/4 in", role: "Main speaker jack; its contact shorts the output winding with nothing plugged in" }
   - { ref: JEXT, part: "Jack socket", value: "1/4 in", role: "Extension speaker jack, in parallel with the main jack" }
   # --- Power supply ---
-  - { ref: T1, part: "Power transformer", value: "Fender 125P26A · 325-0-325 V", role: "Domestic HT with bias tap, 6.3 V heaters and 5 V rectifier filament; export model lists 125P31A" }
-  - { ref: T2, part: "Filter choke", value: "Fender 125C3A", role: "Post-standby B+1 (+415 V) to screen/output node [A] (+410 V)" }
+  - { ref: T1, part: "Power transformer", value: "Fender 125P26A · 325-0-325 V", role: "HT with bias tap, 6.3 V heaters and 5 V rectifier filament; the drawing gives 125P31A \"on export model\" and 125P26A with no label, read here as the domestic part" }
+  - { ref: T2, part: "Filter choke", value: "Fender 125C3A", role: "B+1 (+415 V, after the standby switch) to screen/output node [A] (+410 V)" }
   - { ref: C10, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter capacitor 1, ahead of standby switch SW2 (+ to B+)" }
   - { ref: C11, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter capacitor 2, in parallel with C10 ahead of SW2 (+ to B+)" }
   - { ref: C12, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter capacitor, node [A] (+410 V, + to B+)" }
@@ -112,7 +112,7 @@ items:
   - { ref: F1, part: "Fuse", value: "2 A slow-blow", role: "Mains fuse, in the other primary lead" }
   - { ref: SW2, part: "Switch", value: "SPST", role: "Standby switch, between the parallel reservoir capacitors (C10/C11) and B+1 (+415 V)" }
   - { ref: SW3, part: "Switch", value: "SPDT", role: "Ground switch: takes CDEATH to either mains lead on the cord side of SW1 and F1" }
-  - { ref: CDEATH, part: "Ceramic capacitor", value: "0.047 µF · 600 V", role: "Ground-switch capacitor (period; layout prints \".05-600\"; omitted in modern builds)" }
+  - { ref: CDEATH, part: "Ceramic capacitor", value: "0.047 µF · 600 V", role: "Ground-switch capacitor (layout prints \".05-600\")" }
   - { ref: "—", part: "Speakers", value: "two, in parallel", role: "Loudspeakers on the main speaker jack (not drawn here; size and impedance not printed)" }
   - { ref: "—", part: "Pilot lamp", value: "6.3 V (bulb type not printed)", role: "Pilot light across the 6.3 V heater winding (not drawn here)" }
   - { ref: "—", part: "AC convenience outlet", value: "117 V AC", role: "Unfused convenience receptacle across the incoming mains cord (not drawn here)" }

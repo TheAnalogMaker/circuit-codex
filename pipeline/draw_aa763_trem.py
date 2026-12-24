@@ -120,7 +120,7 @@ def input_pair(ch, y, j1, j2, r1, r2, rleak, gx):
 
 # ============================ NOTES ==================================
 s.note('Omitted: the 5 V rectifier filament winding, the 6.3 V heater winding (centre tap grounded), the pilot light, the AC convenience outlet across the mains cord, and the twin parallel speakers. Jacks are drawn with nothing plugged in.')
-s.note('Wires that cross without a dot are not joined. Rails: B+1 +415 at OT centre tap (post-standby) · B+2 +410 node [A] (screens, tremolo) · B+3 +340 (PI plates, schematic only) · B+4 +300 node [B] (7025 plates) · bias -45 V (raw -55 V).')
+s.note('Wires that cross without a dot are not joined. Rails: B+1 +415 at OT centre tap · B+2 +410 node [A] (screens, tremolo) · B+3 +340 (PI plates, schematic only) · B+4 +300 node [B] (7025 plates) · bias -45 V (raw -55 V).')
 s.note('V1B and V2B share one cathode network, RKA 820 / CKA 25u drawn at V2B (boxed [C]). Both 250k-A Bass pots leave their clockwise lug bare per the layout page. Tremolo bottle V3 is a running oscillator, excluded from the DC netlist.')
 
 # ============================ THE TWO CHANNELS =======================

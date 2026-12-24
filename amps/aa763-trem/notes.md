@@ -1,10 +1,11 @@
 # AA763 — Blackface Tremolux Trem-style
 
 The AA763 Tremolux is Fender's 1963–1966 blackface piggyback head: 35 W from a
-pair of 6L6GC power tubes, two identical blackface channels with bright switches,
-an optocoupler tremolo, and no reverb. Unlike the later AB763 circuits that split
-the phase-inverter plate loads to 82 kΩ and 100 kΩ, this drawing keeps matched
-100 kΩ · 5% plate loads on the 12AT7 phase inverter.
+pair of 6L6GC power tubes, two blackface channels with bright switches, an
+optocoupler tremolo, and no reverb. The two channels use the same parts up to
+their output coupling capacitors, which differ. The 12AT7 phase inverter has
+matched 100 kΩ · 5% plate loads, where this archive's three AB763 entries (Deluxe
+Reverb, Super Reverb and Twin Reverb styles) have 82 kΩ and 100 kΩ.
 
 ## Signal path
 
@@ -73,12 +74,13 @@ point, this tube is excluded from the DC simulation.
 ## Power supply and bias
 
 A GZ34 full-wave rectifier feeds a pair of parallel 16 µF · 450 V reservoir
-capacitors ahead of the standby switch, then +415 V (post-standby, feeding the
-output transformer centre tap) and a 125C3A choke to node `[A]` (+410 V). Two
+capacitors ahead of the standby switch, then +415 V (feeding the output
+transformer centre tap) and a 125C3A choke to node `[A]` (+410 V). Two
 10 kΩ droppers step down to +340 V (phase inverter) and +300 V (node `[B]`, all
 four 7025 plates), each bypassed by 16 µF · 450 V. The transformer table prints
-domestic power transformer `125P26A` (325-0-325 V AC), export power transformer
-`125P31A`, choke `125C3A`, and output transformer `125A6A`. Mains protection
+power transformer `125P31A` "on export model" and `125P26A` with no label, which
+this page takes as the domestic part, plus choke `125C3A` and output transformer
+`125A6A`. The high-voltage winding is marked 325 V AC each side. Mains protection
 uses a 2 A slow-blow fuse, an SPST AC switch, a two-position SPDT ground switch
 with a 0.047 µF · 600 V capacitor, and an unfused convenience outlet across the
 cord.
@@ -100,21 +102,22 @@ Fender's `I-FC` drawing:
    prints `".05-600"`. The parts list and schematic here record 0.047 µF · 600 V.
 2. **Vibrato second-stage plate voltage (pin 6):** the schematic prints +200 V;
    the layout prints +210 V.
-3. **Vibrato cathode voltages (pins 3 and 8):** the schematic prints +1.6 V at
-   both stages; the layout prints +1.5 V at both. (Normal prints +1.5 V on page
-   1; page 2 jumpers V1 pin 8 to V2 pin 8 and prints +1.5 V once on V2 pin 8's
-   lead to the shared 820 Ω / 25 µF network.)
+3. **Position of +415 V:** the schematic letters it after the standby switch, at
+   the output transformer centre tap; the layout letters it ahead of the switch,
+   on the terminal wired to the GZ34. With the switch closed the two are one node.
 4. **Phase-inverter supply label:** the schematic prints +340 V on the rail
    feeding the two 100 kΩ · 5% plate loads; the layout omits that label.
 5. **Bass and Speed potentiometer lugs:** the schematic draws both 250 kΩ-A
    Bass controls and the 3 MΩ-RA Speed control as two-terminal variable
    resistors; the layout wires both Bass pots with the clockwise lug bare
    (wiper + counter-clockwise lug) and wires the Speed pot (`"3.0M RA"`) with
-   its wiper strapped to its counter-clockwise lug.
+   its wiper strapped to its counter-clockwise lug. The layout does not mark
+   which way the pots turn; the lug names here follow from its Volume pots, whose
+   left-hand lug is grounded and whose right-hand lug takes the signal.
 6. **Off-chassis parts and notation:** the schematic draws the five 16 µF · 450 V
    filter capacitors, the choke, the transformer table, and two parallel
    speakers, and labels the phase-inverter input capacitor `"500"`. The layout
-   places the filter bank and choke off-chassis (shown only as coloured leads),
-   omits the transformer table and speakers, labels the phase-inverter input
+   does not draw the filter capacitors, the two 10 kΩ droppers or the choke, only
+   the leads that run to them; it omits the transformer table and speakers, labels the phase-inverter input
    capacitor `".0005"`, and adds `"117 VOLTS AC."`, wire colours, and tube
    socket pin numbers.

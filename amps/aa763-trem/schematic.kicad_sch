@@ -1543,7 +1543,7 @@
     (effects (font (size 1.1 1.1)) (justify left)) (uuid "020aecd1-9f3c-57c3-b22c-66d251c27b80"))
   (text "Omitted: the 5 V rectifier filament winding, the 6.3 V heater winding (centre tap grounded), the pilot light, the AC convenience outlet across the mains cord, and the twin parallel speakers. Jacks are drawn with nothing plugged in." (at 12.7 211.949 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "161391f6-3182-5a2f-9a16-67faf7867eb4"))
-  (text "Wires that cross without a dot are not joined. Rails: B+1 +415 at OT centre tap (post-standby) · B+2 +410 node [A] (screens, tremolo) · B+3 +340 (PI plates, schematic only) · B+4 +300 node [B] (7025 plates) · bias -45 V (raw -55 V)." (at 12.7 216.349 0)
+  (text "Wires that cross without a dot are not joined. Rails: B+1 +415 at OT centre tap · B+2 +410 node [A] (screens, tremolo) · B+3 +340 (PI plates, schematic only) · B+4 +300 node [B] (7025 plates) · bias -45 V (raw -55 V)." (at 12.7 216.349 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "3c693e05-92d0-5cb7-a891-15485aa49ab2"))
   (text "V1B and V2B share one cathode network, RKA 820 / CKA 25u drawn at V2B (boxed [C]). Both 250k-A Bass pots leave their clockwise lug bare per the layout page. Tremolo bottle V3 is a running oscillator, excluded from the DC netlist." (at 12.7 220.749 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "12d2c899-cc78-5643-8441-e22aae825028"))

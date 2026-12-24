@@ -17,7 +17,7 @@
 * lower rails are DERIVED through the drawing's printed 10 kOhm droppers, so
 * their simulated values check the chart rather than echo it:
 *   BP1 = +410 V — post-choke node [A] and 6L6GC plates (OT primary DCR omitted;
-*                  the +415 V post-standby / OT centre tap sits 5 V above [A]
+*                  the +415 V OT centre tap sits 5 V above [A]
 *                  across choke TR2, 125C3A). Also feeds the 6L6GC screens
 *                  through 470 Ohm · 1 W stoppers.
 *   BP1 -> 10k -> BC (printed +340 V on schematic) — phase-inverter plate rail.
@@ -90,7 +90,7 @@ RKA KA 0 820
 CKA KA 0 25u
 
 * --- Phase inverter V4 (12AT7 long-tailed pair): BOTH plate loads are 100k 5%
-*     (early AA763 value, before AB763 split them 82k/100k); cathodes joined at
+*     on both pages; cathodes joined at
 *     KPI, 470 Ohm to tail junction JPI, 27k tail from JPI to feedback node NFB,
 *     both 1M grid leaks to JPI. NFB sits at the junction of 100 Ohm to ground
 *     and 820 Ohm from the speaker hot (OT secondary DCR folded into ground).
