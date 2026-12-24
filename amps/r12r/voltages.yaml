@@ -12,7 +12,7 @@
 # OUTPUT PLATES. The sheet prints 345 V at the 6V6GT plates against 350 V on
 # rail A; primary DCR is omitted so both plates sit on rail A (5 V difference
 # is the winding drop).
-source: "Ampeg MODEL NO. R-12-R schematic (May 1961, page 2 only). Printed DC annotations beside the circuit; no meter-loading note. Rails A 350 V, B 335 V, C 280 V, D 250 V, E 220 V, F 160 V (F omits the V suffix); V1A plate 180 V, cathode 1.85 V; V1B (excluded tremolo oscillator) plate 110 V, cathode 0.8 V min Speed / 0.05 V max Speed; V2A plate 75 V, cathode 3 V; V2B plate 82 V, cathode 3 V; V3A plate 220 V, cathode 7.8 V; V3B plate 100 V, cathode 4.9 V; V4A plate 175 V, cathode 1.85 V; V4B plate 170 V, cathode 1.7 V; 6V6GT plates 345 V, shared cathode 22 V."
+source: "Ampeg MODEL NO. R-12-R schematic (May 1961, page 2 only). Printed DC annotations beside the circuit; no meter-loading note. Rails A 350 V, B 335 V, C 280 V, D 250 V, E 220 V, F 160 V (F omits the V suffix); V1A plate 180 V, cathode 1.85 V; V1B (excluded tremolo oscillator) plate 110 V, cathode printed .8 for minimum Speed, with the first digit of the maximum-Speed figure blotted and not quoted here; V2A plate 75 V, cathode 3 V; V2B plate 82 V, cathode 3 V; V3A plate 220 V, cathode 7.8 V; V3B plate 100 V, cathode 4.9 V (the second digit is partly filled in and could be a 3); V4A plate 175 V, cathode 1.85 V; V4B plate 170 V, cathode 1.7 V; 6V6GT plates 345 V, shared cathode 22 V."
 nodes:
   B:    { chart: 335, tol_pct: 20, note: "screen rail below the 1 kΩ · 10 W dropper from rail A; also feeds V1B tremolo oscillator" }
   C:    { chart: 280, tol_pct: 20, note: "rail below the 22 kΩ · 1 W dropper from rail B; feeds V1A and V4" }
@@ -28,7 +28,7 @@ nodes:
   P3A:  { chart: 220, tol_pct: 20, note: "V3A 6SN7 reverb-driver plate, 5.6 kΩ load off rail D" }
   K3A:  { chart: 7.8, tol_pct: 20, note: "V3A 6SN7 reverb-driver cathode, 1.5 kΩ · 2 W" }
   P3B:  { chart: 100, tol_pct: 20, note: "V3B 6SN7 reverb-recovery plate, 47 kΩ load off rail F" }
-  K3B:  { chart: 4.9, tol_pct: 20, note: "V3B 6SN7 reverb-recovery cathode, 3.3 kΩ bypassed by 10 µF" }
+  K3B:  { chart: 4.9, tol_pct: 20, note: "V3B 6SN7 reverb-recovery cathode, 3.3 kΩ bypassed by 10 µF. The second digit is partly filled in: 4.9 is the likelier reading, 4.3 is possible. The printed 60 V across the 47 kΩ load gives about 4.2 V here" }
   P4A:  { chart: 175, tol_pct: 20, note: "V4A 6SL7 paraphase inverter plate, 120 kΩ load off rail C" }
   K4A:  { chart: 1.85, tol_pct: 20, note: "V4A 6SL7 cathode above the 220 Ω NFB resistor (10 kΩ NFB from speaker secondary)" }
   P4B:  { chart: 170, tol_pct: 20, note: "V4B 6SL7 paraphase inverter plate, 120 kΩ load off rail C" }

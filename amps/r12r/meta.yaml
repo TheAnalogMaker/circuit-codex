@@ -28,7 +28,7 @@ conventions:
 sources:
   - desc: "Ampeg, \"MODEL NO. R-12-R\" schematic (May 1961, page 2 of a two-page PDF). Supplies every component value, pin number and printed DC voltage on this page. The title block reads \"MODEL NO. R-12-R / MAY 1961 / TUBE LOCATION / 6SL7 6SN7 6SN7 6SL7 6V6 6V6 5Y3 / the Ampeg Co. Inc. / 54-06 ROOSEVELT AVE. WOODSIDE 77, N.Y. TWining 9-3630\". Page 1 of the PDF is the later R-12-RM and is not used here. The sheet prints no reference designators, no wattage rating, no transformer part numbers, no capacitor voltage ratings, no pot tapers, no speaker impedance and no meter-loading note. It prints pin 9 for the second 6SL7 inverter grid (V4B), which is an 8-pin octal tube; pin 4 is drawn here. Not reproduced here."
     url: "https://ampeg.com/data/6/0a0005091f0466205e7b62cde/application/pdf/"
-  - desc: "Tung-Sol, \"6SN7GT\" data sheet (Plates 1584–1586, July 31, 1945). The anchor for the site's 6SN7GT tube model, built only from published data: Class A1, Va = 250 V and Vg = −8 V give Ia = 9 mA, gm = 2600 µmho, rp = 7700 Ω and µ = 20, with RMA maximum ratings of 300 V plate and 2.5 W dissipation per unit. Basing 8BD. See the 6SN7GT reference page for the model and its method."
+  - desc: "Tung-Sol, \"6SN7GT\" data sheet (Plates 1584–1586, July 31, 1945). The anchor for the site's 6SN7GT tube model, built only from published data: Class A1, Va = 250 V and Vg = −8 V give Ia = 9 mA, gm = 2600 µmho, rp = 7700 Ω and µ = 20, with RMA maximum ratings of 300 V plate and 2.5 W dissipation per unit. See the 6SN7GT reference page for the model and its method."
     url: "https://frank.pocnet.net/sheets/127/6/6SN7GT.pdf"
   - desc: "RCA, 6SL7-GT data sheet (November 5, 1954). The anchor for the site's 6SL7GT tube model, used here for the input/tremolo bottle (V1) and the floating-paraphase inverter (V4). Basing 8BD. See the 6SL7GT reference page."
     url: "https://frank.pocnet.net/sheets/049/6/6SL7GT.pdf"
@@ -36,7 +36,7 @@ sources:
     url: "https://frank.pocnet.net/sheets/093/6/6V6GT.pdf"
   - desc: "RCA Receiving Tube Manual RC-19 (1959) and GE \"5Y3-GT\" data sheet (ET-T965, October 1955). Anchor and basing for the site's 5Y3GT rectifier model. See the 5Y3GT reference page."
     url: "https://frank.pocnet.net/sheets/093/5/5Y3GT.pdf"
-  - desc: "Guitar Player, \"The Ampeg Reverberocket is a Reverb-o-File's Dream\" (Dave Hunter) and Blue Book of Guitar Values, \"Ampeg Electric Tube Amps: Universal Series\". Supply the 1961–1963 production dates and 15 W rating cited in the Ampeg timeline."
+  - desc: "Guitar Player, \"The Ampeg Reverberocket is a Reverb-o-File's Dream\" (Dave Hunter) and Blue Book of Guitar Values, \"Ampeg Electric Tube Amps: Universal Series\". Supply the Reverberocket name (the May 1961 sheet prints only the model number), the 1961–1963 production dates and the 15 W rating cited in the Ampeg timeline."
     url: "https://www.guitarplayer.com/gear/the-ampeg-reverberocket-is-a-reverb-o-files-dream"
 verification:
   status: draft
@@ -44,4 +44,4 @@ added: 2026-12-22
 contributors: [TheAnalogMaker]
 
 sections:
-  V1B: "excluded — the tremolo phase-shift oscillator half of V1. The sheet prints 110 V at the plate and two cathode figures (0.8 V at minimum Speed, 0.05 V at maximum Speed); running, it has no single static operating point, so this half is excluded from the DC simulation"
+  V1B: "excluded — the tremolo phase-shift oscillator half of V1. The sheet prints 110 V at the plate and .8 at the cathode for minimum Speed; the first digit of the maximum-Speed figure is a blot. As printed, the node between the first two 0.05 µF capacitors is tied to ground, so the stage could not oscillate, and a resistor is evidently missing. A running oscillator has no single static operating point, so this half is excluded from the DC simulation"

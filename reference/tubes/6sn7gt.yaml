@@ -1,10 +1,10 @@
 tube: 6sn7gt
 name: 6SN7GT
-also_known_as: ["6SN7", "6SN7-GT", "6SN7GTA", "6SN7GTB", "12SN7GT (12.6 V heater)"]
+also_known_as: ["6SN7", "6SN7-GT", "12SN7GT (12.6 V heater)"]
 role: >-
   Medium-mu (µ=20) twin triode on an octal base — the octal counterpart of the
   9-pin 6CG7, and the mixer and reverb-driver bottle of the May 1961 Ampeg
-  Reverberocket R-12-R. Two electrically independent triodes share one common
+  R-12-R. Two electrically independent triodes share one common
   6.3 V heater on pins 7 and 8, with each unit rated to 2.5 W of plate
   dissipation and 300 V on the plate.
 model:
@@ -25,13 +25,19 @@ model:
     sheet's other Class A1 values: at Va=90 V, Vg=0 V the model reads 8.42 mA
     against 10 mA printed (16% low) and gm 2749 µmho against 3000 µmho (8% low);
     plate resistance at the anchor reads 7.31 kΩ against 7700 Ω printed (5% low),
-    so effective µ there is 19.0 rather than 20. No grid-current model; heater
+    so effective µ there is 19.0 rather than 20. The model also reads low below
+    about 1 mA: read by eye, the sheet's plate curves reach 1 mA at about 49 V
+    with −2 V on the grid and 160 V with −8 V, where the model gives 0.46 mA and
+    0.75 mA. In the R-12-R both halves of V2 and the reverb-recovery stage V3B run
+    near there, at about 0.9 to 1.4 mA by the printed voltages. No grid-current model; heater
     not modelled.
 max_ratings:
   note: >-
     RMA standard M8-210 ratings, amplifier service, each unit. The sheet also
     notes that DC resistance in the grid circuit should not exceed 1.0 MΩ under
-    maximum rated conditions per unit.
+    maximum rated conditions per unit. These ratings are for the 6SN7GT only;
+    the later 6SN7GTA and 6SN7GTB are not on this sheet, and their ratings
+    should be taken from their own sheets.
   items:
     - { label: "Maximum plate voltage", value: "300 V" }
     - { label: "Minimum grid voltage", value: "0 V" }
@@ -40,7 +46,6 @@ max_ratings:
   limits:
     plate_dissipation_w: 2.5
     plate_voltage_v: 300
-  rating_system: design-centre
   source: "Tung-Sol 6SN7GT data sheet, Plate 1584, July 31, 1945 — Ratings (interpreted according to RMA standard M8-210), amplifier — each unit"
   source_url: https://frank.pocnet.net/sheets/127/6/6SN7GT.pdf
 basing:
@@ -49,8 +54,10 @@ basing:
   view: bottom
   source: >-
     Tung-Sol 6SN7GT data sheet, Plate 1584, July 31, 1945 — bottom-view diagram
-    on an intermediate-shell octal 8-pin base (glass bulb T-9). Matches the 8BD
-    pinout (1/2/3 = G/P/K, 4/5/6 = G/P/K, 7/8 = H/H). The diagram does not
+    on an intermediate-shell octal 8-pin base (glass bulb T-9). The sheet
+    prints no basing code. 8BD is the code RCA's 6SL7-GT data sheet (November 5,
+    1954) prints for the same terminals (1/2/3 = G/P/K, 4/5/6 = G/P/K,
+    7/8 = H/H). The diagram does not
     label which triode is T1 and which is T2, so unit numbering here follows the
     site's 6SL7GT 8BD convention (pins 4/5/6 unit 1, pins 1/2/3 unit 2).
   pins:

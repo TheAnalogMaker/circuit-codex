@@ -1,4 +1,4 @@
-* R-12-R (Reverberocket R-12-R-style, Ampeg sheet May 1961) — DC operating-point netlist
+* R-12-R (Ampeg sheet, May 1961) — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
 * values of page 2 of the Ampeg PDF ("MODEL NO. R-12-R  MAY 1961", see meta.yaml).
 * Page 1 (the later R-12-RM) is NOT used. No drawing reproduced.
@@ -14,8 +14,11 @@
 *
 * SIMPLIFICATIONS / EXCLUDED:
 *   - V1B (tremolo phase-shift oscillator) is excluded (meta.yaml sections:).
-*     A running oscillator has no single static DC operating point; the sheet
-*     prints its cathode at 0.8 V (min Speed) and 0.05 V (max Speed). Because
+*     A running oscillator has no single static DC operating point. As printed,
+*     the C5/C6 node is tied straight to ground, so the stage could not
+*     oscillate; a resistor is evidently missing from the sheet (notes.md).
+*     The sheet prints 0.8 at its cathode for minimum Speed; the first digit
+*     of the maximum-Speed figure is a blot and is not quoted. Because
 *     its 270 kΩ plate load (R8) hangs off rail B, ~0.8 mA of oscillator DC
 *     draw is absent from rail B (~0.8 V across R36 1 kΩ).
 *   - The ECHO reverb tank (TANK1) has no DC path between send and return
@@ -30,6 +33,9 @@
 *   - Tone/Volume/Intensity/Dimension pots are DC-grounded tracks; each grid
 *     they feed sits at 0 V DC through its track resistance (represented at
 *     mid-position where no discrete leak sits in parallel).
+*   - The two 270 kΩ output-grid leaks R32/R34 have no ground of their own:
+*     their junction (GT) returns to ground through the Intensity pot VR4,
+*     whose wiper applies the tremolo voltage there (output bias tremolo).
 .include models/6sl7gt.inc
 .include models/6sn7gt.inc
 .include models/6v6gt.inc
@@ -89,9 +95,7 @@ C16 P3B DIMTOP 0.01u
 RVR5 DIMTOP 0 15k
 
 * --- V4A/V4B 6SL7GT floating-paraphase phase inverter -----------------------
-* V4A grid sees R16 (470 kΩ) in parallel with the lower leg of Intensity (VR4).
 R16 G4A 0 470k
-RVR4W G4A 0 500k
 R23 C P4A 120k
 C17 P4A 0 500p
 XV4A P4A G4A K4A 6SL7GT
@@ -115,9 +119,12 @@ C21 P4A G5A 0.02u
 C22 P4B G6A 0.02u
 
 * --- V5 / V6 6V6GT push-pull, cathode bias ----------------------------------
-R32 G5A 0 270k
+* The grid leaks meet at GT, the Intensity (VR4) wiper; RVR4W is the pot's
+* lower leg at mid-position, the only DC return for both output grids.
+RVR4W GT 0 500k
+R32 G5A GT 270k
 R31 G5A G5 1k
-R34 G6A 0 270k
+R34 G6A GT 270k
 R33 G6A G6 1k
 XV5 A B G5 KOUT 6V6GT
 XV6 A B G6 KOUT 6V6GT

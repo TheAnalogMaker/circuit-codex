@@ -21,26 +21,23 @@ s = Sch()
 # ==================== ROW 1: INPUT, V1A, VOL/TONE, V2A, V2B ==========
 Y = 86
 s.caption(
-    "Signal path — three switched inputs, V1A (6SL7GT), Volume/Tone blend, "
+    "Signal path — three inputs, V1A (6SL7GT), Volume/Tone blend, "
     "V2 (6SN7GT) reverb send and cathode-coupled mixer.",
     8, 22, 1.5,
 )
 
-# Three switched input jacks into V1A grid (pin 4 = unit 1)
+# Three tip-and-sleeve input jacks into V1A grid (pin 4 = unit 1)
 jy = [Y - 18, Y, Y + 18]
 for idx, (yy, jr, rr) in enumerate(zip(jy, ["J1", "J2", "J3"], ["R1", "R2", "R3"])):
-    j = s.jack_sw(jr, "1/4 in", 10, yy + 2.54, mirror=True,
-                  lx=1.4, ly=-6.4 if idx == 0 else 5.0)
+    j = s.jack(jr, "1/4 in", 10, yy + 2.54, mirror=True,
+               lx=1.4, ly=-6.4 if idx == 0 else 5.0)
     s.wire(j["sleeve"][0], j["sleeve"][1], 20, j["sleeve"][1])
     s.gnd(20, j["sleeve"][1], 0)
-    s.wire(j["norm"][0], j["norm"][1], 17.5, j["norm"][1])
-    s.wire(17.5, j["norm"][1], 17.5, j["sleeve"][1])
-    s.junction(17.5, j["sleeve"][1])
     l, r = s.series_h("R", rr, "47k", 34, yy)
     s.wire(j["tip"][0], j["tip"][1], j["tip"][0], yy)
     s.wire(j["tip"][0], yy, l, yy)
     if idx == 2:
-        # J3 carries a 470 kOhm divider resistor from its tip to ground
+        # J3 carries 470 kOhm from its tip to ground, jack side of R3
         s.junction(24, yy)
         s.wire(24, yy, 24, yy + 7)
         s.sym("R", "R4", "470k", 24, yy + 10.81, lx=2.4, ly=-0.8)
@@ -84,14 +81,14 @@ s.gnd(108, p1a + 7.62)
 
 # Tone pot VR2 (mirror="y": wiper faces left at x=132.92)
 vr2_y = p1a + 22
-s.wire(108, p1a, 126, p1a)
-s.wire(126, p1a, 126, vr2_y)
+s.wire(108, p1a, 122, p1a)
+s.wire(122, p1a, 122, vr2_y)
 s.sym("POT", "VR2", "500k", 138, vr2_y, mirror="y", lx=2.6, ly=2.0)
-s.wire(126, vr2_y, 138 - 5.08, vr2_y)
+s.wire(122, vr2_y, 138 - 5.08, vr2_y)
 # VR2 top -> C3 (.002u) -> VR1 wiper (y = p1a + 3.81)
 wy = p1a + 3.81
 s.wire(138, vr2_y - 3.81, 138, wy)
-l, r = s.series_h("C", "C3", ".002u", 126, wy)
+l, r = s.series_h("C", "C3", ".002u", 131, wy)
 s.wire(138, wy, r, wy)
 s.wire(108 + 5.08, wy, l, wy)
 # Signal tap from VR1 wiper / C3 junction down-right to V2A grid (y = Y)
@@ -147,7 +144,7 @@ s.wire(236, p2b, 250, p2b)
 s.junction(250, p2b)
 s.sym("C", "C11", ".001u", 250, p2b + 3.81, lx=2.4, ly=-0.8)
 s.gnd(250, p2b + 7.62)
-# C12 (.01u) to V4A grid node (shared with R16 470k and Intensity wiper)
+# C12 (.01u) to V4A grid node (shared with R16 470k)
 l, r = s.series_h("C", "C12", ".01u", 268, p2b)
 s.wire(250, p2b, l, p2b)
 s.wire(r, p2b, 286, p2b)
@@ -250,24 +247,25 @@ s.gnd(334, 149.81)
 v5 = s.pentode("V5", "6V6GT", 486, 52)
 v6 = s.pentode("V6", "6V6GT", 486, 114)
 
-# V4A plate -> C21 (.02u) -> R32 (270k gnd) -> R31 (1k) -> V5.g1
+# Grid leaks R32/R34 meet at the Intensity (VR4) wiper, not at ground.
+# V4A plate -> C21 (.02u) -> R32 (270k to INT) -> R31 (1k) -> V5.g1
 l, r = s.series_h("C", "C21", ".02u", 424, p4a)
 s.wire(div_x, p4a, l, p4a)
 s.wire(r, p4a, 444, p4a)
 s.junction(444, p4a)
 s.sym("R", "R32", "270k", 444, p4a + 3.81, lx=-9.2, ly=-0.6)
-s.gnd(444, p4a + 7.62)
+s.glabel("INT", 444, p4a + 7.62, 270)
 l, r = s.series_h("R", "R31", "1k", 460, p4a)
 s.wire(444, p4a, l, p4a)
 s.wire(r, p4a, v5["g1"][0], p4a)
 
-# V4B plate -> C22 (.02u) -> R34 (270k gnd) -> R33 (1k) -> V6.g1
+# V4B plate -> C22 (.02u) -> R34 (270k to INT) -> R33 (1k) -> V6.g1
 l, r = s.series_h("C", "C22", ".02u", 424, p4b)
 s.wire(div_x, p4b, l, p4b)
 s.wire(r, p4b, 444, p4b)
 s.junction(444, p4b)
 s.sym("R", "R34", "270k", 444, p4b + 3.81, lx=-9.2, ly=-0.6)
-s.gnd(444, p4b + 7.62)
+s.glabel("INT", 444, p4b + 7.62, 270)
 l, r = s.series_h("R", "R33", "1k", 460, p4b)
 s.wire(444, p4b, l, p4b)
 s.wire(r, p4b, v6["g1"][0], p4b)
@@ -318,7 +316,7 @@ s.glabel("NFB", 552, 152, 180)
 # ==================== ROW 2A: V1B TREMOLO OSCILLATOR =================
 TY = 216
 s.caption(
-    "Tremolo oscillator — V1B (6SL7GT) three-stage RC phase-shift oscillator, "
+    "Tremolo — V1B (6SL7GT), drawn as printed; bias tremolo on V5/V6; "
     "excluded from DC simulation.",
     8, 174, 1.5,
 )
@@ -331,7 +329,12 @@ s.sym("R", "R8", "270k", 76, pt1b - 3.81, lx=2.4, ly=-0.8)
 s.wire(76, pt1b - 7.62, 76, pt1b - 12)
 s.glabel("B", 76, pt1b - 12, 90)
 
-# 3-stage RC phase-shift loop: C5 -> (gnd) -> C6 -> (VR3 Speed) -> C7 -> V1B.g
+# Phase-shift capacitors as printed: C5 -> (gnd) -> C6 -> (VR3 Speed) -> C7 -> V1B.g.
+# The sheet ties the C5/C6 node straight to ground, which stops oscillation. A
+# resistor is evidently missing; its May 1961 value is unknown, so none is drawn.
+s.text("Printed tied to ground: cannot oscillate.", 41, 203.4, 1.2)
+s.text("A resistor is evidently missing here; value", 41, 206.4, 1.2)
+s.text("unknown (later R-12-RM page: 120k).", 41, 209.4, 1.2)
 s.wire(76, pt1b, 60, pt1b)
 l1, r1 = s.series_h("C", "C5", ".05u", 52, pt1b)
 s.wire(60, pt1b, r1, pt1b)
@@ -368,14 +371,14 @@ s.wire(76, kt1b, 92, kt1b)
 s.sym("C", "C8", "25u", 92, kt1b + 3.81, lx=2.4, ly=-0.8)
 s.gnd(92, kt1b + 7.62)
 
-# C9 (.1u) -> VR4 (1M Intensity) -> wiper to TO_V4AG
+# C9 (.1u) -> VR4 (1M Intensity) -> wiper to the R32/R34 junction (INT)
 l, r = s.series_h("C", "C9", ".1u", 94, pt1b)
 s.wire(76, pt1b, l, pt1b)
 s.wire(r, pt1b, 112, pt1b)
 s.sym("POT", "VR4", "1M", 112, pt1b + 3.81, lx=-8.6, ly=-2.4)
 s.gnd(112, pt1b + 7.62)
 s.wire(112 + 5.08, pt1b + 3.81, 126, pt1b + 3.81)
-s.glabel("TO_V4AG", 126, pt1b + 3.81, 0)
+s.glabel("INT", 126, pt1b + 3.81, 0)
 
 # ==================== ROW 2B: V3 REVERB DRIVER & RECOVERY ==============
 RY = 216
@@ -468,7 +471,7 @@ fl, fr = s.fuse("F1", "2A", 392, pt["pri1"][1])
 s.wire(fr, pt["pri1"][1], pt["pri1"][0], pt["pri1"][1])
 s.wire(382, pt["pri1"][1], fl, pt["pri1"][1])
 s.glabel("AC_L", 382, pt["pri1"][1], 180)
-s.sym("SWITCH", "SW1", "SPDT", 392, pt["pri2"][1], lx=-4.0, ly=5.6)
+s.sym("SWITCH", "SW1", "SPST", 392, pt["pri2"][1], lx=-4.0, ly=5.6)
 s.wire(382, pt["pri2"][1], 386.92, pt["pri2"][1])
 s.wire(397.08, pt["pri2"][1], pt["pri2"][0], pt["pri2"][1])
 s.glabel("AC_N", 382, pt["pri2"][1], 180)
@@ -554,10 +557,15 @@ s.note(
 s.note(
     "Pin correction: the May 1961 sheet labels the lower inverter grid (V4B) "
     "pin 9 on an 8-pin octal 6SL7. Its plate and cathode are pins 5 and 6, "
-    "so the grid is pin 4 (basing 8BD). SW1 is simplified to a two-terminal "
-    "switch on the drawing; the original shows a power/ground switch with C24 "
-    "from the mains line to chassis. The 5 V and 6.3 V heater windings are "
+    "so the grid is pin 4 (basing 8BD). The "
+    " 5 V and 6.3 V heater windings are "
     "not wired here."
+)
+s.note(
+    "Tremolo: the May 1961 sheet ties the C5/C6 node straight to ground, so as "
+    "printed the stage cannot oscillate. A resistor is evidently missing. The "
+    "later R-12-RM page shows 120 kOhm there; the May 1961 value is unknown, "
+    "so none is drawn."
 )
 s.note(
     "Simulation notes: V1B (tremolo oscillator) is excluded from the DC "
