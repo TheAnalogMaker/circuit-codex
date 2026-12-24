@@ -1,0 +1,106 @@
+* b15nf (Ampeg B-15NF Portaflex-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Ampeg
+* factory schematic titled "MODEL NOS B-12-NF & B-15-NF" (U.S. Patent 3183305,
+* manual page -58-). No drawing is reproduced.
+*
+* Tube mapping: 5AR4 -> GZ34 (same 5DA basing; rectifier is not simulated).
+* Symmetric 6SL7GT 8BD pin-pair convention: pins 1/2/3 = unit 2 (B),
+* pins 4/5/6 = unit 1 (A).
+*
+* Driven DC sources:
+*   BP1   = +430 V — the figure printed at both 6L6GC plates. The sheet prints
+*                    none at the 5AR4 cathode / CF1 / OT-214 centre tap and no
+*                    winding resistance, so plates and supply share this node.
+*   NBIAS = -50 V  — fixed-bias line between the two 270 kOhm grid returns. The
+*                    first digit is unclear on the scan; -50 is the best reading.
+*
+* INPUT GRIDS AT REST (nothing plugged in): J3's switch contact grounds its tip,
+* so V2A's grid is node 0 and RG2A 2.2 M is shorted. J2's contact ties its tip
+* to RJ1 100 k. J1 has no contact, so RIN1 carries nothing.
+*
+* Speaker-plug interlock (F): the OT-214 black secondary lead connects to pin 2
+* (red) of the 4-pin speaker socket and to (F), while pin 3 (white) is chassis
+* ground. On the mating speaker plug, pins 2 and 3 are strapped together, so
+* with a speaker plugged in both OT secondary common and RK3A (1 kOhm from V3
+* pin 6) return to chassis ground (0 V).
+*
+* Excluded from DC simulation: T1/V6 rectifier and 10D6 negative-bias supply,
+* 6.3 V heater string with two #47 pilot lamps and VR7 100 Ohm hum control
+* (whose wiper ties to -50 V on the sheet), mains switching/fuse/CM1, input
+* and EXT. AMP. jacks, EXT. SPKR. jack, 4-pin speaker connector, and the
+* tone networks, except for the resistors that return V3B's grid to ground.
+.include models/6sl7gt.inc
+.include models/6l6gc.inc
+
+VBP1  BP1   0 DC 430
+VBIAS NBIAS 0 DC -50
+
+* --- HV supply chain: reservoir -> screen node -> preamp / driver rails -----
+CF1 BP1 0 30u
+RD1 BP1 BP2 1k
+CF2 BP2 0 40u
+RD2 BP2 BP3 22k
+CF3 BP3 0 40u
+RD3 BP2 BP4 22k
+CF4 BP4 0 40u
+
+* --- V1, Channel 1 (6SL7GT, 8BD: pins 4/5/6 then 1/2/3) ---------------------
+RL1A BP3 P1A 470k
+XV1A P1A G1A K1A 6SL7GT
+RG1A G1A 0 5.6meg
+RIN2 G1A NJ2 120k
+RJ1 NJ2 0 100k
+RK1A K1A 0 5.6k
+XV1B P1B G1B K1B 6SL7GT
+RVR1 G1B 0 1meg
+RL1B BP3 P1B 220k
+RK1B K1B 0 2.2k
+
+* --- V2, Channel 2 (6SL7GT, 8BD: pins 4/5/6 then 1/2/3) ---------------------
+RL2A BP3 P2A 470k
+XV2A P2A 0 K2A 6SL7GT
+RK2A K2A 0 5.6k
+XV2B P2B G2B K2B 6SL7GT
+RVR4 G2B 0 1meg
+RL2B BP3 P2B 220k
+RK2B K2B 0 2.2k
+
+* --- V3, Driver and self-balancing paraphase inverter (6SL7GT, 8BD) ---------
+* Cathode stacking (a difference from B-15N rev. C):
+*   V3B (pins 1/2/3) cathode -> RK3B 220 Ohm -> V3A (pins 4/5/6) cathode
+*   V3A cathode -> RK3A 1 kOhm (bypassed by CK3A 25 uF) -> (F) = 0 V ground.
+*   Global NFB RNFB 10 kOhm connects OT-214 16 Ohm green end (0 V DC) directly
+*   to V3B cathode (pin 3), hopping over V3B grid (pin 1).
+*   V3B's grid returns to ground through each channel's 270 kOhm mixer, 120 kOhm
+*   link and 270 kOhm shunt. The path through each Bass pot and its 22 kOhm foot
+*   depends on the pot setting and is left out; no grid current, so no effect.
+RL3B BP4 P3B 120k
+XV3B P3B G3B K3B 6SL7GT
+RM1 G3B TW1 270k
+RTA4 TW1 BW1 120k
+RTA3 BW1 0 270k
+RM2 G3B TW2 270k
+RTB4 TW2 BW2 120k
+RTB3 BW2 0 270k
+RK3B K3B K3A 220
+RNFB K3B 0 10k
+RL3A BP4 P3A 120k
+XV3A P3A G3A K3A 6SL7GT
+RG3A G3A 0 470k
+RK3A K3A 0 1k
+CK3A K3A 0 25u
+RP1 P3B NPP 470k
+RP2 NPP P3A 510k
+CP1 NPP G3A 0.022u
+
+* --- V4/V5, push-pull 6L6GC output stage (fixed bias, no screen stoppers) ---
+RG5 NBIAS G5N 270k
+RS5 G5N G5 1k
+XV5 BP1 BP2 G5 0 6L6GC
+RG4 NBIAS G4N 270k
+RS4 G4N G4 1k
+XV4 BP1 BP2 G4 0 6L6GC
+
+* Driver-plate -> output-grid couplers (DC-open, verify push-pull pairing)
+CC3 P3B G5N 0.022u
+CC4 P3A G4N 0.022u

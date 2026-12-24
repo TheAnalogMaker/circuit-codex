@@ -84,9 +84,7 @@ resistor to a tail junction, both 1 MΩ grid leaks returned to that
 junction, and a 22 kΩ tail from it to the feedback node, which a 100 Ω
 returns to ground) — exactly the tail values the [Deluxe
 Reverb](/amps/ab763/)'s own phase inverter uses. The pair splits the signal for the **6L6GC pair**, each output
-tube fixed-biased at **−52 V** through a 220 kΩ leak *and its own 1.5 kΩ grid
-stopper* — a resistor the Deluxe Reverb's 6V6GT stage does not carry — with
-470 Ω · 1 W screen resistors, and an 820 Ω negative-feedback resistor returning
+tube fixed-biased at **−52 V** through a 220 kΩ leak and its own 1.5 kΩ grid stopper, with 470 Ω · 1 W screen resistors, and an 820 Ω negative-feedback resistor returning
 from the speaker to that same feedback node.
 
 ## Power
@@ -98,15 +96,10 @@ filter choke (125C1A) → **+460 V** at the 6L6GC plates (the output
 transformer 125A9A's centre tap reads +465 V on the chart, 5 V above the
 plate reading — merged to one modelled rail, the primary DCR omitted, exactly
 as the Deluxe Reverb merges its own +415 V/+420 V pair) → **+460 V** screens (via
-470 Ω · 1 W stoppers) → a printed **1 kΩ** dropper → **+450 V** at the
-phase-inverter plates and the reverb-driver plate → a printed **4.7 kΩ**
+470 Ω · 1 W stoppers) → a printed **1 kΩ** dropper → **+450 V** at the phase-inverter plates → a printed **4.7 kΩ**
 dropper → **+410 V** at every 100 kΩ-loaded preamp stage. A separate PT tap
 feeds a silicon-rectified, 25 µF-filtered supply across an **adjustable
-10 kΩ-L pot** and a 27 kΩ leg to ground, whose wiper sets the **−52 V** fixed
-bias — unlike the Deluxe Reverb's fixed
-bias-balance arrangement, this platform lets the player (or the tech) trim
-the output-tube bias directly, the same feature the [Twin
-Reverb](/amps/ab763-twin/)'s own bias supply carries.
+10 kΩ-L pot** and a 27 kΩ leg to ground, whose wiper sets the **−52 V** fixed bias.
 
 ## Bias and lineage
 

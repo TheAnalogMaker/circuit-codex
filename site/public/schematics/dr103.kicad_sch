@@ -859,7 +859,7 @@
   (junction (at 321.336 180.278) (diameter 1.7) (color 0 0 0 0) (uuid "c7c61afc-f6c2-5b23-bfc8-d60c04ebfb46"))
   (text "Presence and negative feedback both land on the phase-inverter tail junction. Every branch of the presence network is DC-blocked, so the control moves no operating point," (at 21.336 190.278 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "2da45d85-7c6f-550a-9aab-0cf4668a0078"))
-  (text "and the inverter's tail returns to ground through the 2.2 k alone." (at 21.336 194.278 0)
+  (text "and the inverter's tail returns to ground through the 2.2 k, with the 10 k feedback resistor in parallel." (at 21.336 194.278 0)
     (effects (font (size 1.2 1.2)) (justify left)) (uuid "a1af8eec-100b-5875-9f8c-04065fe08787"))
   (wire (pts (xy 327.336 91.178) (xy 345.336 91.178))
     (stroke (width 0) (type default)) (uuid "40a417c5-a9b9-5bc0-b946-d7c031b33c93"))

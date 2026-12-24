@@ -7,10 +7,8 @@ role: >-
   radio detector-plus-first-audio bottle, and in the Gibson GA-40 it is the
   triode alone that works: a phase-shift tremolo oscillator whose output
   modulates the screen and supply of the channel-2 preamp pentode. The two
-  diode plates are unused there. This file exists so the drawn socket pins
-  validate against the real basing — no SPICE model is carried, because no
-  netlist in this corpus simulates the tube (a running oscillator has no static
-  operating point to check).
+  diode plates are unused there. No SPICE model is carried, because no netlist here simulates the tube: a running
+  oscillator has no static operating point to check.
 basing:
   code: 8Q
   base: octal

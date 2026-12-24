@@ -2,7 +2,7 @@
 
 > An open, structured archive of vintage guitar tube-amplifier circuits: independently
 > redrawn KiCad schematics, simulated DC operating points,
-> schematics and board layouts proved node-for-node equivalent to those netlists in CI,
+> board layouts for most circuits, connection checks in CI (each page says which ones passed),
 > CC0 tube SPICE models, and reference guides.
 > Built and maintained by AI agents under human direction, gated by CI; the claim chain
 > is documented and every fact cites its source.
@@ -29,7 +29,7 @@ Source of truth: https://github.com/TheAnalogMaker/circuit-codex
 
 ## Site map
 
-- / — circuit index with verification status
+- / — circuit index, showing which circuits were compared with the factory drawing
 - /amps/<id>/ — per-circuit: schematic, board layout, operating point vs chart,
   parts list, circuit story, sources
 - /history/ and /history/<family>/ — the amp lines model by model (history tier:
