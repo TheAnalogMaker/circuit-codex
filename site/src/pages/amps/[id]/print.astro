@@ -1,0 +1,151 @@
+---
+// The print pack: schematic, board, voltage chart with room for readings, and
+// the parts list, laid out for paper. Built only for circuits with a drawn
+// schematic sheet (pipeline/render_schematics.py). Everything on it is the amp
+// page's own data. A wide board is cut into overlapping pages rather than
+// shrunk past reading.
+import { loadCorpus, displayId, ampOpPoints } from '../../../lib/corpus.js';
+import { archiveRevision } from '../../../lib/revisions.js';
+
+export async function getStaticPaths() {
+  return loadCorpus().filter((a) => a.sheet).map((amp) => ({ params: { id: amp.id }, props: { amp } }));
+}
+const { amp } = Astro.props;
+const m = amp.meta;
+const id = displayId(amp.id);
+const revision = archiveRevision();
+const rows = ampOpPoints(amp);
+const items = amp.bom?.items ?? [];
+const url = new URL(`amps/${amp.id}/`, Astro.site).href;
+const V = (n) => (n === null ? '' : `${String(n).replace('-', '−')} V`);
+
+// Board pages. A drawing up to ONE units wide goes on one page; a wider one is
+// cut into pages of at most SPAN units that repeat LAP units of their neighbour.
+const ONE = 1700, SPAN = 1500, LAP = 120;
+const bw = amp.layoutWidth ?? 0, bh = amp.layoutHeight ?? 0;
+const n = bw <= ONE ? 1 : Math.ceil((bw - LAP) / (SPAN - LAP));
+const span = n === 1 ? bw : (bw + LAP * (n - 1)) / n;
+const tiles = amp.hasLayout ? Array.from({ length: n }, (_, i) => i * (span - LAP)) : [];
+const board = `/layouts/${amp.id}${amp.hasLayoutSheet ? '-sheet' : ''}.svg`;
+const drawn = new Set(amp.layoutPartRefs);
+const missing = amp.hasLayout ? items.filter((i) => i.ref && i.ref !== '—' && !drawn.has(i.ref)).map((i) => i.ref) : [];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={url} />
+  <title>{`${id} print pack | Circuit Codex`}</title>
+</head>
+<body>
+  <nav class="screen">
+    <a href={`/amps/${amp.id}/`}>← {id}</a>
+    <span>Prints on Letter or A4, landscape. In the print window you can also save it as a PDF.</span>
+    <button type="button" id="go" hidden>Print</button>
+  </nav>
+
+  <section class="page">
+    <header><h1>{id} schematic</h1><p>{m.name_style}</p></header>
+    <img class="fit" src={`/sheets/${amp.id}.svg`} alt={`${id} schematic with voltages at the tube pins`} />
+    <p class="warn"><strong>Lethal voltages.</strong> Filter capacitors stay charged after the amplifier is
+      unplugged. This drawing is redrawn from published sources and may contain errors: check every
+      connection, value and capacitor's polarity yourself before you apply power.</p>
+    <footer>{url}{revision && ` · revision ${revision.short}`} · CC BY-SA 4.0</footer>
+  </section>
+
+  {tiles.map((x, i) => (
+    <section class="page">
+      <header><h1>{id} board</h1><p>{n > 1 ? `Page ${i + 1} of ${n}. Dashed lines are the overlap: lay one page's strip over the next.` : 'Component side'}</p></header>
+      <div class="tile" style={`aspect-ratio:${span} / ${bh};--w:${(span / bh).toFixed(4)}`}>
+        <img src={board} alt={`${id} board layout${n > 1 ? `, part ${i + 1} of ${n}` : ''}`}
+             style={`width:${(bw / span) * 100}%;left:${(-x / span) * 100}%`} />
+        {i > 0 && <i style={`left:${(LAP / span) * 100}%`}></i>}
+        {i < n - 1 && <i style={`left:${(1 - LAP / span) * 100}%`}></i>}
+      </div>
+      {missing.length > 0 && (
+        <p class="note"><strong>In the parts list but not drawn on the board:</strong> {missing.join(', ')}.</p>
+      )}
+      <footer>{url}{revision && ` · revision ${revision.short}`} · CC BY-SA 4.0</footer>
+    </section>
+  ))}
+
+  {rows.length > 0 && (
+    <section class="page flow">
+      <header><h1>{id} voltages</h1><p>Meter black lead on chassis ground</p></header>
+      <table>
+        <thead><tr><th>Point</th><th>Reference</th><th>Simulated</th><th>Allowed</th><th class="write">Your reading</th></tr></thead>
+        <tbody>{rows.map((r) => (
+          <tr><td>{(amp.sheet.points[r.node] ?? []).join('; ') || r.note.replace(/^informational — /, '')}<small> {r.node}</small></td><td>{V(r.chart)}{r.disputed && ' (disputed)'}</td>
+            <td>{r.sim === null ? '' : V(r.sim.toFixed(1))}</td>
+            <td>{r.gated ? `±${r.tol_pct}%` : ''}</td><td class="write"></td></tr>
+        ))}</tbody>
+      </table>
+      <p class="note">Reference figures come from the source cited on the circuit's page. Simulated figures are
+        calculated, not measured on an amplifier. "Allowed" is the tolerance this project checks its
+        simulation against. Your mains voltage and tubes will move the real readings.</p>
+      <footer>{url}{revision && ` · revision ${revision.short}`}</footer>
+    </section>
+  )}
+
+  {items.length > 0 && (
+    <section class="page flow">
+      <header><h1>{id} parts list</h1><p>{items.length} rows</p></header>
+      <table class="parts">
+        <thead><tr><th></th><th>Ref</th><th>Value</th><th>Part</th><th>Job in the circuit</th></tr></thead>
+        <tbody>{items.map((i) => (
+          <tr><td class="tick"></td><td>{i.ref}</td><td>{i.value}</td><td>{i.part}</td><td>{i.role}</td></tr>
+        ))}</tbody>
+      </table>
+      {amp.bom.notes && <p class="note">{amp.bom.notes}</p>}
+      <footer>{url}{revision && ` · revision ${revision.short}`}</footer>
+    </section>
+  )}
+  <script is:inline>
+    (function () {
+      var b = document.getElementById('go');
+      b.hidden = false;
+      b.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</body>
+</html>
+<style>
+  :root{color-scheme:light}
+  body{margin:0;background:#6d675c;color:#1a1713;font:10pt/1.4 'Avenir Next Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif}
+  .screen{position:sticky;top:0;z-index:1;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#171310;color:#e8dfcf}
+  .screen a{color:#e89b3f}
+  .screen button{margin-left:auto;min-height:44px;padding:0 20px;font:inherit;cursor:pointer}
+  .page{box-sizing:border-box;width:min(100%,11in);margin:16px auto;padding:.4in;background:#fff}
+  header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1.5pt solid;margin-bottom:8pt}
+  h1{font-size:15pt;margin:0}
+  header p,footer,.note,.warn{margin:0}
+  footer{font-size:8pt;margin-top:6pt}
+  .note,.warn{font-size:9pt;line-height:1.3;margin-top:6pt}
+  small{color:#5f584c;font-size:8pt}
+  .warn{border:1pt solid;padding:4pt 8pt}
+  .fit{display:block;width:100%;height:auto}
+  .tile{position:relative;overflow:hidden;border:.5pt solid}
+  .tile img{position:absolute;top:0;max-width:none;height:auto}
+  .tile i{position:absolute;top:0;bottom:0;border-left:1pt dashed #1a1713}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;vertical-align:top;border-bottom:.5pt solid #8b8478;padding:3pt 8pt 3pt 0}
+  .write{width:30%;border-left:.5pt solid #8b8478}
+  .tick{width:9pt}
+  .tick::before{content:"";display:block;width:8pt;height:8pt;border:.75pt solid;margin-top:2pt}
+  @media (max-width:700px){.page{padding:12px}.page.flow{overflow-x:auto}}
+  @page{size:landscape;margin:9mm}
+  @media print{
+    body{background:none}
+    .screen{display:none}
+    /* Room for the page's heading, the list of undrawn parts and the footer. */
+    .tile{width:min(100%,calc(152mm * var(--w)));margin:0 auto}
+    .page{width:auto;margin:0;padding:0;break-after:page;overflow:visible}
+    .page:last-of-type{break-after:auto}
+    .fit{margin:0 auto;width:auto;max-width:100%;max-height:158mm}
+    tr{break-inside:avoid}
+    thead{display:table-header-group}
+    .fit,.tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  }
+</style>

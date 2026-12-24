@@ -7,7 +7,9 @@
 # phase inverter and reverb/tremolo tubes in the middle, the vibrato and normal
 # preamp stages at the right. The drawing's own tube row is GZ34 · 6V6 · 6V6 ·
 # 12AT7 PI · 12AX7 trem · 7025 recovery/mix · 12AT7 reverb driver · 7025 vibrato ·
-# 7025 normal; this board places the reverb driver to the left of the tremolo.
+# 7025 normal, and this board keeps that order. Parts stand, or lie, as the drawing has them; the
+# ones it slants are squared up, nearly all upright (the renderer has no slanted body). Grounded ends are
+# at the top, on one bare rail; the ends that go to a socket are at the bottom, above that socket.
 #
 # Machine-checked equivalence: the point-to-point wiring drawn below has been
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
@@ -19,7 +21,7 @@ wiring_claim: verified
 
 board:
   rows: 2
-  cols: 76
+  cols: 99
   title: "AB763 · eyelet board layout"
 
 # The heater circuits this drawing establishes against the amplifier's own
@@ -111,7 +113,7 @@ heaters:
       winding floats at B+ and neither leg is grounded.
     sockets:
       V9: { feed: [2], return: [8] }   # GZ34 — 5 V across the two heater pins, B+ out of 8
-caption: "Redrawn from the published Fender AB763 Deluxe Reverb-Amp layout drawing. It carries the board's components: both tone stacks beside their channels' plate loads, the reverb send and mix, the phase inverter's input and feedback networks, and the tremolo network beside the roach. The tube order is the drawing's with one change: the drawing puts the 12AT7 reverb driver between the 7025 reverb recovery and mix and the 7025 vibrato, and here it stands to the left of the 12AX7 tremolo. The layout page does not draw the filter capacitors or the two 10 kΩ droppers; they are placed here from the schematic page. The layout mounts the 6V6GT screen resistors on the sockets, pin 4 to pin 6, and prints no value; 470 Ω · 1 W is the schematic's. Both choke leads are black on the layout. The standby switch, between the rectifier and the output transformer's centre tap, is not drawn, and neither are the red, yellow and brown leads the layout runs from the board to the filter cans. The layout draws two speaker jacks, lettered SPKR. and EXT. SPKR.; they are drawn here as one, and the first jack's shorting contact is left out. The grounded end of the speaker winding follows the schematic page; the layout draws no ground there. The reverb transformer's green lead goes to the jack that feeds the tank, and its black lead to ground. The reverb pedal jack is not drawn. The roach itself, a four-lead part, is not drawn; the 68 kΩ input stoppers, the 6.8 kΩ tone-stack bleeds and the 47 pF bright cap sit at the jacks and on the pots, and the bias supply on its own small board, as the drawing mounts them. The GZ34's own 5 V filament winding is drawn as the sheet letters it — two yellow transformer leads to the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside them (the rectifier is indirectly heated, but its cathode is strapped to the heater inside the envelope). The 6.3 V heater winding is centre-tapped and it is the tap that is grounded, not either leg: the sheet ties the green-yellow lead to the red-yellow HT centre tap and takes both to chassis, runs the two greens to the pilot lamp, one to each terminal, and from both terminals arrows the supply \"to all 6.3 volt heaters\" rather than routing it. At the sockets the sheet draws only the strap tying pins 4 and 5 on each of the six novals, the 6.3 V parallel grouping; the two legs are drawn here as two green conductors from the lamp, one reaching each 6V6GT at pin 7 and each noval at its 4+5 strap, the other each 6V6GT at pin 2 and each noval's centre tap at pin 9 — landings that follow the valves' basing, in a route and socket order (the two 6V6GTs → the 12AT7 phase inverter → the 12AT7 reverb driver → the 12AX7 tremolo → the 7025 reverb recovery and mix → the 7025 vibrato → the 7025 normal) that are this archive's convention. The 12AX7-family preamp bottles are the 7025s the sheet letters. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender AB763 Deluxe Reverb-Amp layout drawing. It carries the board's components: both tone stacks beside their channels' plate loads, the reverb send and mix, the phase inverter's input and feedback networks, and the tremolo network beside the roach. The tubes and the board's parts follow the drawing's order from left to right, and its parts stand or lie as they do there, with the grounded ends at the top on one ground rail and the ends that go to a socket at the bottom. The many parts the drawing slants are squared up here, nearly all of them upright, and the tremolo network, which the drawing packs together with its three phase-shift capacitors one above another, is opened out over more columns, its 2.2 MΩ to the right of the two 1 MΩ resistors instead of above them. Where the drawing letters a link at both ends instead of drawing the wire, the wire is drawn here, along the top of the board or below the sockets. The layout page does not draw the filter capacitors or the two 10 kΩ droppers; they are placed here from the schematic page, where C10 is two 16 µF cans in parallel, drawn here as one. The layout mounts the 6V6GT screen resistors on the sockets, pin 4 to pin 6, and prints no value; 470 Ω · 1 W is the schematic's. Both choke leads are black on the layout. The standby switch, between the rectifier and the output transformer's centre tap, is not drawn, and neither are the red, yellow and brown leads the layout runs from the board to the filter cans. The layout draws two speaker jacks, lettered SPKR. and EXT. SPKR.; they are drawn here as one, and the first jack's shorting contact is left out. The grounded end of the speaker winding follows the schematic page; the layout draws no ground there. The reverb transformer's green lead goes to the jack that feeds the tank, and its black lead to ground. The reverb pedal jack is not drawn. The roach itself, a four-lead part, is not drawn; the 68 kΩ input stoppers, the 6.8 kΩ tone-stack bleeds and the 47 pF bright cap sit at the jacks and on the pots, and the bias supply on its own small board, as the drawing mounts them. The GZ34's own 5 V filament winding is drawn as the sheet letters it — two yellow transformer leads to the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside them (the rectifier is indirectly heated, but its cathode is strapped to the heater inside the envelope). The 6.3 V heater winding is centre-tapped and it is the tap that is grounded, not either leg: the sheet ties the green-yellow lead to the red-yellow HT centre tap and takes both to chassis, runs the two greens to the pilot lamp, one to each terminal, and from both terminals arrows the supply \"to all 6.3 volt heaters\" rather than routing it. At the sockets the sheet draws only the strap tying pins 4 and 5 on each of the six novals, the 6.3 V parallel grouping; the two legs are drawn here as two green conductors from the lamp, one reaching each 6V6GT at pin 7 and each noval at its 4+5 strap, the other each 6V6GT at pin 2 and each noval's centre tap at pin 9 — landings that follow the valves' basing, in a route and socket order (the two 6V6GTs → the 12AT7 phase inverter → the 12AX7 tremolo → the 7025 reverb recovery and mix → the 12AT7 reverb driver → the 7025 vibrato → the 7025 normal) that are this archive's convention. The 12AX7-family preamp bottles are the 7025s the sheet letters. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Deluxe Reverb-Amp AB763' layout drawing (C-FD), page 1"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_reverb_ab763.pdf"
@@ -119,145 +121,147 @@ source:
 # Electrolytic lead declarations: see docs/electrolytic-polarity.md for the
 # source crop register and the unresolved DC checks. a/b name actual terminals.
 parts:
-  # --- power supply (left end): filter cans + droppers ---
+  # --- power supply (left end; read from the schematic page, the layout page does not draw it):
+  # the cans stand with their grounded ends up, the droppers lie between the cans' lower eyelets ---
   # Polarity: the schematic prints + on the rail end of every 16-450; lead C10.a: BP1 = +415.0 V (ideal source VBP1); lead C10.b: 0 = +0.0 V (ground); more-positive lead is C10.a.
-  - { ref: C10, a: [0, 0], b: [1, 0] , plus: a }     # 16 µF reservoir (B+1, 6V6 plates)
+  - { ref: C10, a: [1, 0], b: [0, 0], plus: a }  # 16 µF reservoir (B+1, 6V6 plates)
   # Polarity: the schematic prints + on the rail end of every 16-450; lead C11.a: BP1 = +415.0 V (ideal source VBP1); lead C11.b: 0 = +0.0 V (ground); more-positive lead is C11.a.
-  - { ref: C11, a: [0, 1], b: [1, 1] , plus: a }     # 16 µF post-choke screen node (B+1 at DC)
+  - { ref: C11, a: [1, 1.9], b: [0, 1.9], plus: a }  # 16 µF post-choke screen node (B+1 at DC)
   # Polarity: the schematic prints + on the rail end of every 16-450; lead C12.a: BC = +325.0 V (ideal source VBC); lead C12.b: 0 = +0.0 V (ground); more-positive lead is C12.a.
-  - { ref: C12, a: [0, 2], b: [1, 2] , plus: a }     # 16 µF B+3 (+325, node [C]: the phase inverter and the next 10k)
+  - { ref: C12, a: [1, 3.8], b: [0, 3.8], plus: a }  # 16 µF B+3 (+325, node [C]: the phase inverter and the next 10k)
   # Polarity: the schematic prints + on the rail end of every 16-450; lead C13.a: BD = +270.2 V (op-points); lead C13.b: 0 = +0.0 V (ground); more-positive lead is C13.a.
-  - { ref: C13, a: [0, 3], b: [1, 3] , plus: a }     # 16 µF B+4 (node [D], all six preamp plate loads; no printed voltage)
-  - { ref: RD1, a: [0, 5], b: [0, 6] }     # 10k dropper B+1→B+3 (not modelled; BC is driven)
-  - { ref: RD2, a: [0, 7], b: [0, 8] }     # 10k dropper B+3→B+4 (BC→BD)
-  # --- output stage (6V6 pair V7/V8) ---
-  - { ref: RS1, a: [0, 10], b: [0, 11] }   # 470Ω-1W V7 screen stopper (B+1→S61)
-  - { ref: C1, a: [0, 12], b: [0, 13] }   # 0.1µF PI hot plate → V7 grid (PPIA→G61)
-  - { ref: RGL1, a: [0, 13], b: [1, 13] }  # 220k V7 grid leak (G61→ -35V), shares G61 eyelet
-  - { ref: RS2, a: [0, 14], b: [0, 15] }   # 470Ω-1W V8 screen stopper (B+1→S62)
-  - { ref: C2, a: [0, 16], b: [0, 17] }   # 0.1µF PI cold plate → V8 grid (PPIB→G62)
-  - { ref: RGL2, a: [0, 17], b: [1, 17] }  # 220k V8 grid leak (G62→ -35V), shares G62 eyelet
-  # --- long-tailed-pair phase inverter (V6 12AT7) ---
-  - { ref: RLPA, a: [0, 18], b: [0, 19] }  # 82k hot plate load (BC→PPIA)
-  - { ref: RLPB, a: [0, 20], b: [0, 21] }  # 100k cold plate load (BC→PPIB)
-  - { ref: RGPA, a: [0, 22], b: [1, 22] }  # 1M hot grid leak (GPIA→JPI)
-  - { ref: RGPB, a: [0, 23], b: [1, 23] }  # 1M cold grid leak (GPIB→JPI)
-  - { ref: RTAIL, a: [1, 19], b: [1, 20] } # 470Ω tail (KPI→JPI)
-  - { ref: RT2, a: [0, 24], b: [1, 24] }  # 22k tail: the junction (JPI) → the feedback node (NFB), as the layout page lands it on the 820/47 eyelet
-  # --- the phase inverter's input and feedback networks, beside it as the layout page draws them ---
-  - { ref: RMN2, a: [0, 25], b: [0, 26] }  # 220k Normal mixing resistor: a ← the .047 (link X), b = the mix node
-  - { ref: RMD1, a: [0, 27], b: [0, 26] }  # 220k Vibrato mixing resistor: a ← the .1 (link Y), b = the mix node
-  - { ref: CPIA, a: [0, 26], b: [1, 26] }  # .001: the mix node → the PI hot grid
-  - { ref: RNFB, a: [1, 27], b: [1, 28], nudge: [-40, 0] }  # 820 negative feedback: a ← the speaker hot, b = the feedback node
-  - { ref: CPIB, a: [0, 28], b: [1, 28] }  # .1-200: the PI cold grid → the feedback node
-  - { ref: RNF2, a: [1, 28], b: [1, 29] }  # 47: the feedback node → ground
-  # --- reverb driver (V4 12AT7, both sections paralleled) ---
-  - { ref: RGRD, a: [0, 31], b: [1, 31] }  # 1M grid leak (GRD→0)
-  # Polarity: printed '+' on the cited source; lead CKRD.a: 0 = +0.0 V (ground); lead CKRD.b: KRD = +8.2 V (op-points); more-positive lead is CKRD.b.
-  - { ref: CKRD, a: [0, 32], b: [0, 33] , plus: b }  # 25µF cathode bypass (shares KRD eyelet)
-  - { ref: RKRD, a: [0, 33], b: [1, 33] }  # 2.2k shared cathode (KRD→0)
-  # --- reverb recovery (V3b half) ---
-  - { ref: RLR1, a: [0, 47], b: [0, 48] }  # 100k plate load (BD→PR1)
-  # Polarity: printed '+' on the cited source; lead CKR1.a: 0 = +0.0 V (ground); lead CKR1.b: KE = +1.5 V (op-points); more-positive lead is CKR1.b.
-  - { ref: CKR1, a: [0, 49], b: [0, 50] , plus: b }  # 25µF cathode bypass (shares KR1)
-  - { ref: RKR1, a: [0, 50], b: [1, 50] }  # 820Ω cathode (KE→0) — box [E]: the one network, shared with the mix driver
-  # --- vibrato/reverb mix driver (V3a half) ---
-  - { ref: RGD2, a: [1, 51], b: [1, 52] }  # 220k mix-driver grid return (GD1→0): the fan's 220K to ground on the layout page
-  - { ref: RLD1, a: [0, 52], b: [0, 53] }  # 100k plate load (BD→PD1)
-  - { ref: CCD1, a: [0, 53], b: [1, 53] }  # .1 coupler: a on V3a's plate eyelet (with RLD1), b → link Y
-  # --- reverb level network: the layout page takes the recovery plate through the .003 to the
-  # Reverb pot's top, and its wiper through the 470K to the mix-driver grid node ---
-  - { ref: CCR1, a: [0, 54], b: [1, 54] }  # .003 coupler: b ← recovery plate (PR1), a → Reverb pot top (lug 3)
-  - { ref: RMR, a: [0, 55], b: [1, 55] }  # 470k reverb mix: a ← Reverb pot wiper (lug 2), b → mix-driver grid (GD1)
-  # --- the dry path: the vibrato channel's .02 out of V2b's plate eyelet, into the reverb
-  # send (500 pF) and, through 3.3M ‖ 10 pF, onto the mix-driver grid node ---
-  - { ref: RGD1, a: [0, 56], b: [1, 56] }  # 3.3M dry-path mixing resistor: a on the grid node, b on the .02's far side
-  - { ref: CBD1, a: [1, 56], b: [1, 57] }  # 10 pF across RGD1: a on the .02's far side, b tied back to RGD1.a
-  - { ref: CCV2, a: [0, 65], b: [1, 65] }  # .02 coupler, sharing RLV2's plate eyelet as the layout page draws it
-  - { ref: CRS, a: [0, 34], b: [1, 34] }  # 500 pF reverb send: a ← the .02's far side, b → the driver grid
+  - { ref: C13, a: [1, 5.7], b: [0, 5.7], plus: a }  # 16 µF B+4 (node [D], all six preamp plate loads; no printed voltage)
+  - { ref: RD1, a: [1, 1.9], b: [1, 3.8] }  # 10k dropper B+1→B+3 (not modelled; BC is driven)
+  - { ref: RD2, a: [1, 3.8], b: [1, 5.7] }  # 10k dropper B+3→B+4 (BC→BD)
+  # --- 6V6GT screen resistors, one +415 V eyelet between them (on the sockets on the layout page) ---
+  - { ref: RS2, a: [1, 9.65], b: [1, 7.8] }  # 470Ω-1W V8 screen stopper (B+1→S62)
+  - { ref: RS1, a: [1, 9.65], b: [1, 11.5] }  # 470Ω-1W V7 screen stopper (B+1→S61)
+  # --- phase-inverter outputs: each 220k hangs from a grid eyelet to the bias joint, each plate load
+  # from the +325 V joint to its coupler's lower eyelet ---
+  - { ref: C2, a: [1, 13.6], b: [0, 13.6] }  # 0.1µF PI cold plate → V8 grid (PPIB→G62)
+  - { ref: RGL2, a: [0, 15.2], b: [0.42, 15.2] }  # 220k V8 grid leak (G62→ -35V)
+  - { ref: RLPB, a: [0.58, 15.2], b: [1, 15.2] }  # 100k cold plate load (BC→PPIB)
+  - { ref: RGL1, a: [0, 16.8], b: [0.42, 16.8] }  # 220k V7 grid leak (G61→ -35V)
+  - { ref: RLPA, a: [0.58, 16.8], b: [1, 16.8] }  # 82k hot plate load (BC→PPIA)
+  - { ref: C1, a: [1, 18.4], b: [0, 18.4] }  # 0.1µF PI hot plate → V7 grid (PPIA→G61)
+  # --- the phase inverter's feedback, tail and input networks ---
+  - { ref: RNFB, a: [0.5, 20.1], b: [0, 20.1] }  # 820 negative feedback: a ← the speaker hot, b = the feedback node
+  - { ref: CPIB, a: [1, 21.7], b: [0, 21.7] }  # .1-200: the PI cold grid → the feedback node
+  - { ref: RT2, a: [0.5, 23.3], b: [0, 23.3] }  # 22k tail: the junction (JPI) → the feedback node (NFB), as the layout page lands it on the 820/47 eyelet
+  - { ref: RGPB, a: [1, 23.3], b: [0.5, 23.3] }  # 1M cold grid leak (GPIB→JPI)
+  - { ref: RNF2, a: [0, 23.3], b: [0, 24.9] }  # 47: the feedback node → ground
+  - { ref: RTAIL, a: [1, 24.9], b: [0.5, 24.9] }  # 470Ω tail (KPI→JPI)
+  - { ref: RMN2, a: [0, 26.5], b: [0.42, 26.5] }  # 220k Normal mixing resistor: a ← the .047 (link X), b = the mix node
+  - { ref: RGPA, a: [1, 26.5], b: [0.58, 26.5] }  # 1M hot grid leak (GPIA→JPI)
+  - { ref: RMD1, a: [0, 28.1], b: [0.5, 28.1] }  # 220k Vibrato mixing resistor: a ← the .1 (link Y), b = the mix node
+  - { ref: CPIA, a: [0.5, 28.1], b: [1, 28.1] }  # .001: the mix node → the PI hot grid
   # --- tremolo (V5 12AX7): oscillator ladder, lamp driver and their cathode networks, on the
   # board beside the roach as the layout page places them. V5 is excluded from the DC netlist,
-  # so this wiring is annotation: not DC-checked, but checked sheet-vs-board ---
+  # so this wiring is annotation: not DC-checked, but checked sheet-vs-board. The sheet stands the
+  # ladder's three caps in one column; here they take two ---
+  - { ref: RKTO2, a: [1, 29.7], b: [0, 29.7] }  # 100k lamp-driver cathode (+17 V on the chart)
   # Polarity: printed '+' on the cited source; source '+' at CKTO2.b; DC check remains undecided (CKTO2.b: reaches only ground, through RKTO2).
-  - { ref: CKTO2, a: [0, 35], b: [0, 36] , plus: b }  # 25 µF lamp-driver cathode bypass (shares the cathode eyelet)
-  - { ref: RKTO2, a: [0, 36], b: [1, 36] }  # 100k lamp-driver cathode (+17 V on the chart)
-  - { ref: RTOG,  a: [0, 37], b: [0, 38] }  # 2.2M: the vibrato-pedal node → the raw bias supply (its lead leaves the board for the bias box)
-  - { ref: RTOG3, a: [0, 38], b: [1, 38] }  # 1M: pedal node → the oscillator grid
-  - { ref: RTOG2, a: [0, 38], b: [0, 39] }  # 1M: pedal node → the ladder's outer node
-  - { ref: CTO1, a: [1, 39], b: [1, 38] }  # .01: outer node → oscillator grid
-  - { ref: CTO2, a: [1, 40], b: [1, 39] }  # .01: middle node → outer node
-  - { ref: CTO3, a: [1, 41], b: [1, 40] }  # .02: oscillator plate → middle node
-  - { ref: RTO2, a: [0, 41], b: [1, 41] }  # 220k oscillator plate load from +415 V
-  - { ref: RTO10, a: [0, 42], b: [1, 42] }  # 10M lamp-driver plate feed from +415 V
-  - { ref: RLAMP, a: [0, 42], b: [0, 43] }  # 100k from +415 V to the neon lamp's far lead
+  - { ref: CKTO2, a: [0, 31.3], b: [1, 31.3], plus: b }  # 25 µF lamp-driver cathode bypass (shares the cathode eyelet)
+  - { ref: RTO10, a: [1, 33.35], b: [0.5, 33.35] }  # 10M lamp-driver plate feed from +415 V
+  - { ref: RLAMP, a: [1, 34.95], b: [0.5, 34.95] }  # 100k from +415 V to the neon lamp's far lead
+  - { ref: RTO2, a: [1, 34.95], b: [1, 37.55] }  # 220k oscillator plate load from +415 V
+  - { ref: CTO3, a: [1, 37.55], b: [0.5, 37.55] }  # .02: oscillator plate → middle node
+  - { ref: CTO2, a: [0.5, 37.55], b: [0, 37.55] }  # .01: middle node → outer node
+  - { ref: CTO1, a: [0, 39.7], b: [0.42, 39.7] }  # .01: outer node → oscillator grid
+  - { ref: RTOG2, a: [0.42, 41.3], b: [0, 41.3] }  # 1M: pedal node → the ladder's outer node
+  - { ref: RTOG3, a: [0.76, 41.3], b: [0.76, 39.7] }  # 1M: pedal node → the oscillator grid
+  - { ref: RTOG, a: [0, 42.9], b: [0.42, 42.9] }  # 2.2M: the raw bias supply (its lead leaves the board for the bias box) → the vibrato-pedal node
+  # --- oscillator cathode, and the cathode network reverb recovery and mix share ---
+  - { ref: RKTO1, a: [1, 44.8], b: [0, 44.8] }  # 2.7k oscillator cathode (+2.1 V on the chart)
   # Polarity: printed '+' on the cited source; source '+' at CKTO1.b; DC check remains undecided (CKTO1.b: reaches only ground, through RKTO1).
-  - { ref: CKTO1, a: [0, 45], b: [0, 46] , plus: b }  # 25 µF oscillator cathode bypass (shares the cathode eyelet)
-  - { ref: RKTO1, a: [0, 46], b: [1, 46] }  # 2.7k oscillator cathode (+2.1 V on the chart)
-  # --- vibrato channel input (V2a half) ---
-  - { ref: RLV1, a: [0, 57], b: [0, 58] }  # 100k plate load (BD→PV1)
-  # --- Vibrato tone stack, beside the plate loads as the layout page groups it: the
-  # 250 pF and the 100k slope both leave the input plate's eyelet (RLV1.b) ---
-  - { ref: CTV, a: [0, 58], b: [0, 59] }  # 250 pF: plate → the Treble pot's top
-  - { ref: RSV, a: [0, 58], b: [1, 58] }  # 100k slope: plate → the slope foot
-  - { ref: CBV, a: [1, 58], b: [1, 59] }  # 0.1: slope foot → the Treble bottom / Bass node
-  - { ref: CBV2, a: [1, 60], b: [1, 61] }  # 0.047: slope foot → the Bass foot (the 6.8k on the pot)
-  # Polarity: printed '+' on the cited source; lead CKV1.a: 0 = +0.0 V (ground); lead CKV1.b: KV1 = +1.4 V (op-points); more-positive lead is CKV1.b.
-  - { ref: CKV1, a: [0, 62], b: [0, 63] , plus: b }  # 25µF cathode bypass (shares KV1)
-  - { ref: RKV1, a: [0, 63], b: [1, 63] }  # 1.5k cathode (KV1→0)
-  # --- vibrato channel 2nd stage (V2b half) ---
-  - { ref: RLV2, a: [0, 64], b: [0, 65] }  # 100k plate load (BD→PV2)
+  - { ref: CKTO1, a: [0, 46.4], b: [1, 46.4], plus: b }  # 25 µF oscillator cathode bypass (shares the cathode eyelet)
+  # Polarity: printed '+' on the cited source; lead CKR1.a: 0 = +0.0 V (ground); lead CKR1.b: KE = +1.5 V (op-points); more-positive lead is CKR1.b.
+  - { ref: CKR1, a: [0, 48], b: [1, 48], plus: b }  # 25µF cathode bypass (shares KR1)
+  - { ref: RKR1, a: [1, 49.6], b: [0, 49.6] }  # 820Ω cathode (KE→0) — box [E]: the one network, shared with the mix driver
+  # --- reverb mix (V3a) and recovery (V3b): four parts meet at the mix-driver grid joint, with the
+  # plate loads and their couplers below ---
+  - { ref: RGD2, a: [0.42, 52.4], b: [0, 52.4] }  # 220k mix-driver grid return (GD1→0): the fan's 220K to ground on the layout page
+  - { ref: CCD1, a: [1, 52.4], b: [0.58, 52.4] }  # .1 coupler: a on V3a's plate eyelet (with RLD1), b → link Y
+  - { ref: RMR, a: [0, 54], b: [0.42, 54] }  # 470k reverb mix: a ← Reverb pot wiper (lug 2), b → mix-driver grid (GD1)
+  - { ref: RLD1, a: [0.58, 54], b: [1, 54] }  # 100k plate load (BD→PD1)
+  - { ref: RGD1, a: [0.42, 56.4], b: [0, 56.4] }  # 3.3M dry-path mixing resistor: a on the grid node, b on the .02's far side
+  - { ref: RLR1, a: [0.58, 56.4], b: [1, 56.4] }  # 100k plate load (BD→PR1)
+  - { ref: CBD1, a: [0, 58], b: [0.42, 58] }  # 10 pF across RGD1: a on the .02's far side, b tied back to RGD1.a
+  - { ref: CCR1, a: [0.58, 58], b: [1, 58] }  # .003 coupler: b ← recovery plate (PR1), a → Reverb pot top (lug 3)
+  # --- reverb driver (V4 12AT7, both sections paralleled) cathode, then V2b's ---
+  - { ref: RKRD, a: [1, 60.75], b: [0, 60.75] }  # 2.2k shared cathode (KRD→0)
+  # Polarity: printed '+' on the cited source; lead CKRD.a: 0 = +0.0 V (ground); lead CKRD.b: KRD = +8.2 V (op-points); more-positive lead is CKRD.b.
+  - { ref: CKRD, a: [0, 62.35], b: [1, 62.35], plus: b }  # 25µF cathode bypass (shares KRD eyelet)
   # Polarity: printed '+' on the cited source; lead CKV2.a: 0 = +0.0 V (ground); lead CKV2.b: KA = +1.5 V (op-points); more-positive lead is CKV2.b.
-  - { ref: CKV2, a: [0, 66], b: [0, 67] , plus: b }  # 25µF cathode bypass (shares KV2)
-  - { ref: RKV2, a: [0, 67], b: [1, 67] }  # 820Ω cathode (KA→0) — box [A]: the one network, shared with V1b
-  # --- normal channel input (V1a half) + 2nd stage (V1b half) ---
-  - { ref: RLN1, a: [0, 69], b: [0, 70] }  # 100k plate load (BD→PN1)
-  # --- Normal tone stack, beside the plate loads as the layout page groups it: the
-  # 250 pF and the 100k slope both leave the input plate's eyelet (RLN1.b) ---
-  - { ref: CTN, a: [0, 70], b: [0, 71] }  # 250 pF: plate → the Treble pot's top
-  - { ref: RSN, a: [0, 70], b: [1, 70] }  # 100k slope: plate → the slope foot
-  - { ref: CBN, a: [1, 70], b: [1, 71] }  # 0.1: slope foot → the Treble bottom / Bass node
-  - { ref: CBN2, a: [1, 72], b: [1, 73] }  # 0.047: slope foot → the Bass foot (the 6.8k on the pot)
+  - { ref: CKV2, a: [0, 63.95], b: [1, 63.95], plus: b }  # 25µF cathode bypass (shares KV2)
+  - { ref: RKV2, a: [1, 65.55], b: [0, 65.55] }  # 820Ω cathode (KA→0) — box [A]: the one network, shared with V1b
+  # --- the driver's grid leak, then the 500 pF reverb send over V2b's .02 ---
+  - { ref: RGRD, a: [0.42, 67.15], b: [0, 67.15] }  # 1M grid leak (GRD→0)
+  - { ref: CRS, a: [0.5, 68.85], b: [0, 68.85] }  # 500 pF reverb send: a ← the .02's far side, b → the driver grid
+  - { ref: CCV2, a: [1, 68.85], b: [0.5, 68.85] }  # .02 coupler, sharing RLV2's plate eyelet as the layout page draws it
+  # --- vibrato channel: plate loads, tone stack, input cathode ---
+  - { ref: RLV2, a: [0.58, 71.05], b: [1, 71.05] }  # 100k plate load (BD→PV2)
+  - { ref: RLV1, a: [0.58, 73.45], b: [1, 73.45] }  # 100k plate load (BD→PV1)
+  - { ref: CTV, a: [0.42, 75.05], b: [0, 75.05] }  # 250 pF: plate → the Treble pot's top
+  - { ref: RSV, a: [1, 75.05], b: [1, 76.65] }  # 100k slope: plate → the slope foot
+  - { ref: CBV2, a: [1, 76.65], b: [0, 76.65] }  # 0.047: slope foot → the Bass foot (the 6.8k on the pot)
+  - { ref: CBV, a: [1, 78.25], b: [0, 78.25] }  # 0.1: slope foot → the Treble bottom / Bass node
+  - { ref: RKV1, a: [1, 80.75], b: [0, 80.75] }  # 1.5k cathode (KV1→0)
+  # Polarity: printed '+' on the cited source; lead CKV1.a: 0 = +0.0 V (ground); lead CKV1.b: KV1 = +1.4 V (op-points); more-positive lead is CKV1.b.
+  - { ref: CKV1, a: [0, 82.35], b: [1, 82.35], plus: b }  # 25µF cathode bypass (shares KV1)
+  # --- normal channel: input cathode, second-stage coupler, plate loads, tone stack ---
   # Polarity: printed '+' on the cited source; lead CKN1.a: 0 = +0.0 V (ground); lead CKN1.b: KN1 = +1.4 V (op-points); more-positive lead is CKN1.b.
-  - { ref: CKN1, a: [0, 74], b: [0, 75] , plus: b }  # 25µF cathode bypass (shares KN1)
-  - { ref: RKN1, a: [0, 75], b: [1, 75] }  # 1.5k cathode (KN1→0)
-  - { ref: RLN2, a: [0, 69], b: [1, 69] }  # 100k V1b plate load (BD→PN2), sharing RLN1.a's eyelet: the layout page fans both Normal plate loads from one eyelet lettered D
-  - { ref: CCN2, a: [1, 69], b: [1, 68] }  # .047 coupler: a on V1b's plate eyelet (with RLN2), b → link X
+  - { ref: CKN1, a: [0, 83.95], b: [1, 83.95], plus: b }  # 25µF cathode bypass (shares KN1)
+  - { ref: RKN1, a: [1, 85.55], b: [0, 85.55] }  # 1.5k cathode (KN1→0)
+  - { ref: CCN2, a: [1, 87.25], b: [0, 87.25] }  # .047 coupler: a on V1b's plate eyelet (with RLN2), b → link X
+  - { ref: RLN2, a: [0.58, 89.25], b: [1, 89.25] }  # 100k V1b plate load (BD→PN2), sharing RLN1.a's eyelet: the layout page fans both Normal plate loads from one eyelet lettered D
+  - { ref: RLN1, a: [0.58, 91.25], b: [1, 91.25] }  # 100k plate load (BD→PN1)
+  - { ref: CTN, a: [0.42, 92.85], b: [0, 92.85] }  # 250 pF: plate → the Treble pot's top
+  - { ref: RSN, a: [1, 92.85], b: [1, 94.45] }  # 100k slope: plate → the slope foot
+  - { ref: CBN2, a: [1, 94.45], b: [0, 94.45] }  # 0.047: slope foot → the Bass foot (the 6.8k on the pot)
+  - { ref: CBN, a: [1, 96.05], b: [0, 96.05] }  # 0.1: slope foot → the Treble bottom / Bass node
 
 offboard:
-  - { id: T1, ref: T1, kind: xfmr, edge: left, at: 0.5, label: Power trans }
-  - { id: PL1, kind: part, glyph: lamp, edge: left, at: 1.6, label: Pilot lamp }
-  - { id: T2, ref: T2, kind: choke, edge: top, at: 1.5, label: Choke }
-  - { id: V9, ref: V9, kind: tube, edge: bottom, at: 2, label: V9 · GZ34 }
-  - { id: V7, ref: V7, kind: tube, edge: bottom, at: 11, label: V7 · 6V6GT }
-  - { id: V8, ref: V8, kind: tube, edge: bottom, at: 15, label: V8 · 6V6GT }
-  - { id: T3, ref: T3, kind: xfmr, edge: top, at: 13.2, label: Output trans }
-  - { id: SPK, kind: jack, edge: bottom, at: 17, label: Spkr }
-  - { id: V6, ref: V6, kind: tube, edge: bottom, at: 20, label: V6 · 12AT7 PI }
-  - { id: JRI, kind: jack, edge: bottom, at: 30.2, label: Reverb in }  # the tank-drive RCA; the layout page runs the reverb transformer's GREEN lead to its centre
-  - { id: V4, ref: V4, kind: tube, edge: bottom, at: 33, label: V4 · 12AT7 rev drv }
-  - { id: T4, ref: T4, kind: xfmr, edge: top, at: 36, label: Reverb trans }
-  - { id: V5, ref: V5, kind: tube, edge: bottom, at: 39, label: V5 · 12AX7 trem }
-  - { id: JVP, kind: jack, edge: bottom, at: 36, label: Vibrato pedal }  # the footswitch RCA; the layout page runs its centre to the pedal node
-  - { id: VRSPD, ref: VRSPD, kind: pot, edge: top, at: 43, label: Speed }
-  - { id: VRINT, ref: VRINT, kind: pot, edge: top, at: 41, label: Intensity }
-  - { id: V3, ref: V3, kind: tube, edge: bottom, at: 51, label: V3 · 12AX7 rev/mix }
-  - { id: VRREV, ref: VRREV, kind: pot, edge: top, at: 49, label: Reverb }
-  - { id: VRBV, ref: VRBV, kind: pot, edge: top, at: 51.6, label: Vibrato bass }
-  - { id: VRTV, ref: VRTV, kind: pot, edge: top, at: 54.4, label: Vibrato treble }
-  - { id: VRBN, ref: VRBN, kind: pot, edge: top, at: 63.4, label: Normal bass }
-  - { id: VRTN, ref: VRTN, kind: pot, edge: top, at: 66.2, label: Normal treble }
-  - { id: JRO, kind: jack, edge: bottom, at: 55.5, label: Reverb out }  # the tank-return RCA; the layout page runs its centre to V3 pin 2
-  - { id: V2, ref: V2, kind: tube, edge: bottom, at: 63, label: V2 · 12AX7 vib }
-  - { id: VRVV, ref: VRVV, kind: pot, edge: top, at: 57.2, label: Vibrato vol }
-  - { id: JV, kind: jack, edge: top, at: 60.2, label: Vibrato in }
-  - { id: V1, ref: V1, kind: tube, edge: bottom, at: 74, label: V1 · 12AX7 norm }
-  - { id: VRVN, ref: VRVN, kind: pot, edge: top, at: 69.0, label: Normal vol }
-  - { id: JN, kind: jack, edge: top, at: 76.0, label: Normal in }
+  - { id: T1, ref: T1, kind: xfmr, edge: left, at: 0.35, label: Power trans }
+  - { id: PL1, kind: part, glyph: lamp, edge: left, at: 1.4, label: Pilot lamp }
+  - { id: V9, ref: V9, kind: tube, edge: bottom, at: -0.4, label: V9 · GZ34 }
+  - { id: T2, ref: T2, kind: choke, edge: bottom, at: 1.5, label: Choke }
+  - { id: V8, ref: V8, kind: tube, edge: bottom, at: 7.15, label: V8 · 6V6GT }
+  - { id: T3, ref: T3, kind: xfmr, edge: bottom, at: 9.62, label: Output trans }
+  - { id: V7, ref: V7, kind: tube, edge: bottom, at: 12.1, label: V7 · 6V6GT }
+  - { id: SPK, kind: jack, edge: bottom, at: 14.8, label: Spkr }
+  - { id: V6, ref: V6, kind: tube, edge: bottom, at: 20.85, label: V6 · 12AT7 PI, label_nudge: [0, 24] }
+  - { id: V5, ref: V5, kind: tube, edge: bottom, at: 35.65, label: V5 · 12AX7 trem, label_nudge: [0, 24] }
+  - { id: JVP, kind: jack, edge: bottom, at: 43.6, label: Vibrato pedal }  # the footswitch RCA; the layout page runs its centre to the pedal node
+  - { id: V3, ref: V3, kind: tube, edge: bottom, at: 51.98, label: V3 · 12AX7 rev/mix, label_nudge: [0, 24] }
+  - { id: JRO, kind: jack, edge: bottom, at: 57.55, label: Reverb out }  # the tank-return RCA; the layout page runs its centre to V3 pin 2
+  - { id: JRI, kind: jack, edge: bottom, at: 59.3, label: Reverb in }  # the tank-drive RCA; the layout page runs the reverb transformer's GREEN lead to its centre
+  - { id: T4, ref: T4, kind: xfmr, edge: bottom, at: 61.35, label: Reverb trans }
+  - { id: V4, ref: V4, kind: tube, edge: bottom, at: 64.3, label: V4 · 12AT7 rev drv, label_nudge: [0, 24] }
+  - { id: V2, ref: V2, kind: tube, edge: bottom, at: 74.7, label: V2 · 12AX7 vib, label_nudge: [0, 24] }
+  - { id: V1, ref: V1, kind: tube, edge: bottom, at: 87.8, label: V1 · 12AX7 norm, label_nudge: [0, 24] }
+  - { id: VRINT, ref: VRINT, kind: pot, edge: top, at: 33.15, label: Intensity }
+  - { id: VRSPD, ref: VRSPD, kind: pot, edge: top, at: 35.95, label: Speed }
+  - { id: VRREV, ref: VRREV, kind: pot, edge: top, at: 59.5, label: Reverb }
+  - { id: VRBV, ref: VRBV, kind: pot, edge: top, at: 72.26, label: Vibrato bass }
+  - { id: VRTV, ref: VRTV, kind: pot, edge: top, at: 75.36, label: Vibrato treble }
+  - { id: VRVV, ref: VRVV, kind: pot, edge: top, at: 79.55, label: Vibrato vol }
+  - { id: JV, kind: jack, edge: top, at: 81.85, label: Vibrato in }
+  - { id: VRBN, ref: VRBN, kind: pot, edge: top, at: 90.06, label: Normal bass }
+  - { id: VRTN, ref: VRTN, kind: pot, edge: top, at: 93.16, label: Normal treble }
+  - { id: VRVN, ref: VRVN, kind: pot, edge: top, at: 97.55, label: Normal vol }
+  - { id: JN, kind: jack, edge: top, at: 99.75, label: Normal in }
 
-# Ground bus — the bare rail just below the bottom eyelet row; cathode, filter,
-# grid-leak, and pot grounds tie to it.
+# Ground bus — the bare rail along the TOP eyelet row, where the C-FD layout grounds the board: the
+# cathode, filter, grid-leak and pot grounds and the power transformer's two centre taps tie to it.
+# The short rods below the board are the chassis grounds the sheet draws at the parts themselves:
+# each 6V6GT's pin 8 and the reverb transformer's black lead. The speaker return, which the
+# schematic page grounds, ties to V7's.
 bus:
-  - { from: [1.45, -0.5], to: [1.45, 75.5] }
+  - { from: [-0.3, -0.5], to: [-0.3, 98.05] }
+  - { from: [2.17, 8.35], to: [2.5, 8.35] }
+  - { from: [2.17, 13.3], to: [2.5, 13.3] }
+  - { from: [1.4, 61.24], to: [1.4, 61.84] }
 
 # Wiring — read lead-by-lead from the published AB763 layout drawing. Transformer
 # leads carry the drawing's colours. The 6.3 V heater winding is the green pair,
@@ -267,199 +271,212 @@ bus:
 # (REF.a/REF.b), tube socket pins (Vn.pinN, validated against the basing data —
 # heater pins on the heater runs), pot lugs, jacks, off-board 2-lead parts
 # (PL1.a/PL1.b), and transformer leads.
+#
+# Lanes: links X, Y and Z cross the top above the ground bus; the +415 V and node [D] rails run
+# below the sockets and rise only at the joints that take them; everything else drops straight to
+# its socket. A noval's pins 1-3 are on the LEFT of the ring in this view and the layout page puts
+# their parts to the right, so those leads pass under the socket, nested, instead of across it.
 runs:
   # === power transformer HT → GZ34 rectifier → reservoir (annotation layer) ====
   # The two YELLOW leads are the 5 V rectifier-filament winding. The GZ34 is
   # indirectly heated but its cathode is strapped to the heater at pin 8, so the
-  # winding lands on pins 2 and 8 and the B+ lead leaves pin 8 beside it. Until
-  # 2026-09-09 neither was drawn and this socket carried one run — a rectifier
-  # with no filament supply. See the `heaters:` block at the head of the file.
-  - { from: T1.red1, to: V9.pin4, via: [[1.5, 0.32]] }
-  - { from: T1.red2, to: V9.pin6, via: [[2.7, 0.58]] }
-  - { from: T1.red-yellow, to: [1.45, 1.4], via: [[-1.694, 0.451], [0.47, 1.25]] }   # HT centre tap → ground (clear of the C10.b drop)
-  - { from: T1.yellow1, to: V9.pin2, via: [[-0.806, 0.634], [0.55, 1.45], [1.1, 2.15]] }
-  - { from: T1.yellow2, to: V9.pin8, via: [[-0.806, 0.688], [-0.15, 1.85], [0.57, 2.68], [3.1, 2.68]] }
-  - { from: V9.pin8, to: C10.a, color: red, via: [[1.6, 1.2]] }    # B+ out → reservoir
+  # winding lands on pins 2 and 8 and the B+ lead leaves pin 8 beside it. See the
+  # `heaters:` block at the head of the file.
+  - { from: T1.red-yellow, to: [-0.3, -0.42], via: [[-1.6, 0.1], [-1.6, -0.3]] }  # HT centre tap → ground
+  - { from: T1.green-yellow, to: [-0.3, -0.15], via: [[-1.3, 0.19], [-1.3, -0.12], [-0.4, -0.12]] }  # heater winding centre tap → ground (with the red-yellow HT centre tap on the sheet)
+  - { from: T1.red2, to: V9.pin6, via: [[-0.42, 0.27], [-0.42, 1.5], [0.225, 1.62]] }
+  - { from: T1.red1, to: V9.pin4, via: [[-0.7, 0.35], [-0.7, 1.6]] }
+  - { from: T1.yellow1, to: V9.pin2, via: [[-1, 0.42], [-1, 1.42], [-1.42, 1.65], [-1.42, 2.04]] }
+  - { from: T1.yellow2, to: V9.pin8, via: [[-1.28, 0.5], [-1.28, 1.35], [-1.68, 1.6], [-1.68, 2.42], [0.064, 2.42]] }
+  - { from: V9.pin8, to: C10.a, color: red, via: [[0.6, 2.05], [0.6, 1.24], [0.4, 1.24]] }  # B+ out → reservoir
 
   # === B+1 (+420 V, reservoir C10.a) and B+2 (+415 V, node [B], C11.a): two
   # eyelets the C-FD layout letters separately, joined only through the off-board
-  # choke, whose two leads are both BLACK. The OT centre tap stays on
-  # B+1; the screens, the dropper and the reverb transformer's B+ (TR4 → box [B]
-  # on the C-FD schematic) are on B+2. The feeds to C11.a approach the eyelet from four
-  # fanned bearings (≥18° apart) — from the left (choke), flat from the right
-  # (screen node), and two risers in the clear corridor right of the GZ34 and the
-  # far-left lane — so no two read as one wire and none grazes a ground drop or a
-  # rectifier lead (choke DCR ~0 at DC). ========================================
-  - { from: C10.a, to: T2.black1 }                                  # B+1 → choke, one BLACK lead (after the standby switch on the sheet)
-  - { from: T2.black2, to: C11.a }                                  # choke, other BLACK lead → screen node (+415 V eyelet)
-  - { from: T3.red, to: C10.a, color: red, via: [[11.4, 0.4], [9.4, 2.55], [-0.51, 2.55]] } # OT centre tap → B+1 (peel left of the blue plate lead, drop left of V7)
-  - { from: RS2.a, to: RS1.a, color: red, via: [[14, 0.5], [10.4, 0.5]] }     # screen backbone (flat, above the 6V6 pins)
-  - { from: RS1.a, to: C11.a, color: red, via: [[10, 2.5], [4.7, 2.5], [4.7, 0.15], [2.3, 0.15]] } # screen node → B+1 (flat approach from the right)
-  - { from: T4.red, to: C11.a, color: red, via: [[35.6, 2.82], [3.6, 2.82], [3.6, 1]] } # reverb-trans primary → B+1 (rise col 3.6, clear corridor)
-  - { from: RD1.a, to: C11.a, color: red, via: [[5, 2.86], [0.4, 2.86], [0.4, 1]] }     # B+1 → dropper feed (rise col 0.4, from lower-left)
-  - { from: T3.blue, to: V7.pin3, via: [[12.7, -0.3], [12.67, 3], [10.5, 3]] }  # OT primary → V7 plate (straight down, then deep-left under the tube)
-  - { from: T3.brown, to: V8.pin3, via: [[13.4, 3.08], [15, 3.08]] } # OT primary → V8 plate
-  - { from: T3.green, to: SPK.tip, via: [[13.4, 1.05]] }             # OT secondary → speaker
-  - { from: T3.black, to: SPK.sleeve, via: [[13.9, -0.58], [17.45, -0.58], [17.45, 1.3], [17.55, 1.7]] }  # OT secondary, return → sleeve
-  - { from: SPK.sleeve, to: [1.45, 17.0] }                          # the schematic page grounds this end; the layout draws no ground at the jacks
+  # choke, whose two leads are both BLACK. The OT centre tap stays on B+1; the screens,
+  # the dropper and the reverb transformer's B+ (TR4 → box [B] on the C-FD schematic) are on B+2.
+  - { from: C10.a, to: T2.black1, via: [[1.31, 1]] }  # B+1 → choke, one BLACK lead (after the standby switch on the sheet)
+  - { from: T2.black2, to: C11.a, via: [[1.69, 1.18]] }  # choke, other BLACK lead → screen node (+415 V eyelet)
+  - { from: T3.brown, to: V8.pin3, via: [[9.009, 1.52], [6.05, 1.52], [6.05, 1.89]] }  # OT primary → V8 plate
+  - { from: T3.red, to: C10.a, color: red, via: [[9.314, 1.4], [0.82, 1.4], [0.82, 1.1]] }  # OT centre tap → B+1
+  - { from: C11.a, to: RS2.a, color: red, via: [[2.4, 1.14], [9.65, 1.14]] }  # +415 V → the screen resistors' shared eyelet
+  - { from: C11.a, to: RTO10.a, color: red, via: [[2.2, 1.3], [2.2, 2.8], [33.35, 2.8]] }  # +415 V rail → the tremolo plate feeds
+  - { from: RTO10.a, to: RLAMP.a }  # one +415 V eyelet on the sheet
+  - { from: RLAMP.a, to: T4.red, color: red, via: [[33.85, 1.1], [33.85, 2.8], [60.25, 2.8], [60.25, 1.62]] }  # +415 V rail → reverb-transformer primary
+  - { from: T3.black, to: SPK.sleeve, via: [[9.62, 1.4], [14.94, 1.4]] }  # OT secondary, return → sleeve
+  - { from: T3.green, to: SPK.tip, via: [[9.926, 1.52], [14.66, 1.52]] }  # OT secondary → speaker
+  - { from: T3.blue, to: V7.pin3, via: [[11.05, 1.62], [11.05, 1.89]] }  # OT primary → V7 plate
+  - { from: SPK.sleeve, to: [2.42, 13.3], via: [[14.94, 2.42]] }  # the schematic page grounds this end; the layout draws no ground at the jacks
 
-  # === B+3 net: backbone chain along the board. Each long span rides the deep
-  # cap-feed band; each short inter-tap hop rides a flat on-board lane (row ~0.4),
-  # so at every shared plate-load eyelet the deep (steep) arrival and the flat
-  # (near-horizontal) departure diverge well past 18° — no two read as one wire.
-  # Feeds the phase-inverter plates only; the preamp loads are all on B+4. =====
-  - { from: C12.a, to: RLPA.a, via: [[2.4, 0.4], [5.2, 0.4], [5.2, 2.4], [17.9, 2.4]] }  # B+3 filter → PI hot plate load (jog off C12.a, dive below the 6V6 pins)
-  - { from: RLPA.a, to: RLPB.a, via: [[18.5, 0.4], [19.5, 0.4]] }        # backbone hop (flat, on-board)
-  - { from: RLR1.a, to: RLD1.a, via: [[47.5, 0.4], [51.5, 0.4]] }        # B+4: recovery → mix-driver plate loads (flat, on-board)
-  - { from: RLD1.a, to: RLV2.a, via: [[52.485, 2.169], [64.3, 2.28]] }      # B+4: → vibrato 2nd-stage plate load
-  - { from: C12.a, to: RD2.a, via: [[1.7, 0.75], [6.6, 0.75]] }          # B+3 filter → dropper node (jog off C12.a, own lane)
-  - { from: RD1.b, to: RD2.a }                                       # B+1→B+3 dropper meets B+3 node (adjacent)
+  # === B+3 (node [C], +325 V): the phase inverter's two plate loads, at one joint ===
+  - { from: C12.a, to: RLPB.a, via: [[4.05, 0.77], [14.3, 0.77], [14.3, 0.58]] }
+  - { from: RLPB.a, to: RLPA.a }
+  # === B+4 (node [D]): one rail to the three pairs of 100k plate loads, each pair at one joint ===
+  - { from: C13.a, to: RLD1.a, via: [[5.7, 2.92], [55.45, 2.92], [55.45, 0.66]] }
+  - { from: RLD1.a, to: RLR1.a }
+  - { from: RLR1.a, to: RLV2.a, via: [[55.9, 0.66], [55.9, 2.92], [72.5, 2.92], [72.5, 0.66]] }
+  - { from: RLV2.a, to: RLV1.a }
+  - { from: RLV1.a, to: RLN2.a, via: [[72.95, 0.66], [72.95, 2.92], [90.7, 2.92], [90.7, 0.66]] }
+  - { from: RLN2.a, to: RLN1.a }
 
-  # === B+4 net (node [D]): dropper output → every 100k preamp plate load — both
-  # channel inputs, both 2nd stages (above), the recovery and the mix driver ======
-  - { from: C13.a, to: RLV1.a, via: [[3.495, 1.189], [6, 2.44], [56.445, 2.44]] }  # B+4 → vibrato input plate load (steep dive right of the drops)
-  - { from: RLV1.a, to: RLV2.a, via: [[57.799, 0.4], [63.5, 0.4]] }        # backbone hop (flat, on-board)
-  - { from: RLV2.a, to: RLN1.a, via: [[64.5, 0.4], [68.5, 0.4]] }        # backbone hop (flat, on-board)
-  - { from: C13.a, to: RD2.b, via: [[3.8, 0.35], [7.6, 0.7]] }           # B+4 filter → dropper output (flat right, clears the GZ34 lead)
+  # === -35V bias joint: the two 6V6 grid leaks =================================
+  - { from: RGL2.b, to: RGL1.b }
 
-  # === -35V bias rail: the two 6V6 grid leaks tie together (shallow bow) =========
-  - { from: RGL1.b, to: RGL2.b, via: [[13.4, 1.15], [16.6, 1.15]] }
-
-  # === filter-can negatives → ground bus =======================================
-  - { from: C10.b, to: [1.45, 0] }
-  - { from: C11.b, to: [1.45, 1] }
-  - { from: C12.b, to: [1.45, 2] }
-  - { from: C13.b, to: [1.45, 3] }
+  # === ground ties along the top rail ==========================================
+  - { from: C10.b, to: [-0.3, 0] }
+  - { from: C11.b, to: [-0.3, 1.9] }
+  - { from: C12.b, to: [-0.3, 3.8] }
+  - { from: C13.b, to: [-0.3, 5.7] }
+  - { from: RNF2.b, to: [-0.3, 24.9] }
+  - { from: RKTO2.b, to: [-0.3, 29.7] }
+  - { from: CKTO2.a, to: [-0.3, 31.3] }
+  - { from: RKTO1.b, to: [-0.3, 44.8] }
+  - { from: CKTO1.a, to: [-0.3, 46.4] }
+  - { from: CKR1.a, to: [-0.3, 48] }
+  - { from: RKR1.b, to: [-0.3, 49.6] }
+  - { from: RGD2.b, to: [-0.3, 52.4] }
+  - { from: RKRD.b, to: [-0.3, 60.75] }
+  - { from: CKRD.a, to: [-0.3, 62.35] }
+  - { from: CKV2.a, to: [-0.3, 63.95] }
+  - { from: RKV2.b, to: [-0.3, 65.55] }
+  - { from: RGRD.b, to: [-0.3, 67.15] }
+  - { from: RKV1.b, to: [-0.3, 80.75] }
+  - { from: CKV1.a, to: [-0.3, 82.35] }
+  - { from: CKN1.a, to: [-0.3, 83.95] }
+  - { from: RKN1.b, to: [-0.3, 85.55] }
+  - { from: VRINT.lug1, to: [-0.3, 33.46] }
+  - { from: VRREV.lug1, to: [-0.3, 59.81] }
+  - { from: VRVV.lug1, to: [-0.3, 79.86] }
+  - { from: VRVN.lug1, to: [-0.3, 97.86] }
 
   # === output stage: 6V6 screens, grids (G61/G62), cathodes ====================
-  - { from: RS1.b, to: V7.pin4, via: [[10.9, 1.62]] }               # screen stopper → V7 screen (approach pin4 from the left)
-  - { from: RS2.b, to: V8.pin4, via: [[15.3, 1.62]] }               # screen stopper → V8 screen
-  - { from: C1.b, to: V7.pin5, via: [[11.9, 1.5]] }                 # coupler → V7 grid (G61), approach pin5 from upper-right
-  - { from: C2.b, to: V8.pin5, via: [[16.668, 1.55]] }                # coupler → V8 grid (G62)
-  - { from: V7.pin8, to: [1.45, 11.5], via: [[11.468, 1.7]] }         # V7 cathode → ground (land clear of the screen lead)
-  - { from: V8.pin8, to: [1.45, 14.5], via: [[14.7, 1.5]] }         # V8 cathode → ground (land clear of the green SPK lead)
+  - { from: RS1.b, to: V7.pin4, via: [[11.5, 1.25], [11.853, 1.6]] }  # screen resistor → V7 screen
+  - { from: RS2.b, to: V8.pin4, via: [[7.8, 1.25], [6.903, 1.29]] }  # screen resistor → V8 screen
+  - { from: C2.b, to: RGL2.a }  # V8 grid eyelet
+  - { from: RGL1.a, to: C1.b }  # V7 grid eyelet
+  - { from: C2.b, to: V8.pin5, via: [[13.2, 0.12], [7.4, 0.12]] }  # coupler → V8 grid (G62)
+  - { from: RGL1.a, to: V7.pin5, via: [[16.4, -0.15], [12.35, -0.15]] }  # coupler → V7 grid (G61)
+  - { from: V7.pin8, to: [2.25, 13.3] }  # V7 cathode → ground
+  - { from: V8.pin8, to: [2.25, 8.35] }  # V8 cathode → ground
 
   # === phase inverter: plates→couplers, cathodes→tail, grid leaks→junction =====
-  - { from: RLPA.b, to: V6.pin1, via: [[19.7, 1.5]] }               # hot plate load → V6 plate (PPIA), jog off RTAIL.a
-  - { from: V6.pin1, to: C1.a, via: [[20, 2.55], [12.323, 2.55]] }    # PPIA → hot coupler (deep sub-lane below the SPK jack + 6V6 pins)
-  - { from: RLPB.b, to: V6.pin6, via: [[20.3, 1.7]] }              # cold plate load → V6 plate (PPIB), leave down-left off col21
-  - { from: V6.pin6, to: C2.a, via: [[19.088, 2.65], [16, 2.65]] }    # PPIB → cold coupler (deep sub-lane below the SPK jack + 6V6 pins)
-  - { from: RGPA.a, to: V6.pin2, via: [[21.13, 1.5]] }             # hot grid leak → V6 grid (GPIA), jog off RGPA.b
-  - { from: RGPB.a, to: V6.pin7, via: [[22.4, 1.57]] }             # cold grid leak → V6 grid (GPIB), jog off RGPB.b
-  - { from: V6.pin3, to: RTAIL.a, via: [[20.4, 2.35], [18.5, 2.35], [18.5, 1.5]] } # V6 cathode(u1) → tail (KPI), below the ring, up the left
-  - { from: V6.pin8, to: RTAIL.a, via: [[19.3, 1.85]] }           # V6 cathode(u2) → tail top (KPI), from below
-  - { from: RTAIL.b, to: RT2.a, via: [[20.4, 1.4], [21.5, 1.1]] }  # tail → junction (JPI), flat from the left (clear of RGPA.b)
-  - { from: RGPA.b, to: RT2.a, via: [[23, 1.55]] }               # hot grid leak → junction, from lower-left
-  - { from: RGPB.b, to: RT2.a, via: [[24.5, 2], [24.9, 1.5]] }    # cold grid leak → junction, from lower-right (clear of RGRD.b)
-  - { from: RT2.b, to: RNF2.a, via: [[26, 1.32]] }                # tail 22k → the feedback node (the RNFB/RNF2/CPIB eyelet), not ground; under CPIA.b, above the bus
-  - { from: CPIA.b, to: RGPA.a, via: [[22.95, 1.1], [20.895, 0.256]] }            # .001 → hot grid (GPIA)
-  - { from: CPIB.a, to: RGPB.a, via: [[27.5, 0.4], [23.5, 0.4]] }  # .1-200 → cold grid (GPIB)
-  - { from: RNF2.b, to: [1.45, 29.3] }                          # 47 → ground
-  - { from: SPK.tip, to: RNFB.a, via: [[18.2, 2.9], [26.8, 2.9]] }  # speaker hot → the 820
-  - { from: CCN2.b, to: RMN2.a, via: [[67.6, -0.2], [25.2, -0.2]] } # link X: .047 → the Normal 220k
-  - { from: CCD1.b, to: RMD1.a, via: [[52.6, -0.32], [27.2, -0.32]] } # link Y: .1 → the Vibrato 220k
+  - { from: C2.a, to: RLPB.b }  # plate load's foot in the coupler's eyelet
+  - { from: RLPA.b, to: C1.a }
+  - { from: RLPB.b, to: V6.pin6, via: [[15.2, 1.5], [21.275, 1.5]] }  # cold plate (PPIB)
+  - { from: C1.a, to: V6.pin1, via: [[18.4, 2.18]] }  # hot plate (PPIA)
+  - { from: CPIB.a, to: V6.pin7, via: [[21.7, 1.8]] }  # cold grid (GPIB)
+  - { from: RGPB.a, to: CPIB.a }
+  - { from: RTAIL.a, to: V6.pin3, via: [[24.4, 1.36], [19.55, 1.36], [19.55, 1.88]] }  # cathode, unit 1 → tail (KPI)
+  - { from: RTAIL.a, to: V6.pin8, via: [[24.9, 2.07]] }  # cathode, unit 2 → tail (KPI)
+  - { from: CPIA.b, to: V6.pin2, via: [[28.1, 2.44], [19.5, 2.44], [19.5, 2.07]] }  # hot grid (GPIA), under the socket
+  - { from: RGPA.a, to: CPIA.b }
+  - { from: RGPB.b, to: RTAIL.b }  # tail junction (JPI): the 22k, both 1M leaks and the 470
+  - { from: RTAIL.b, to: RGPA.b }
+  - { from: RNFB.b, to: CPIB.b }  # the feedback node: 820, .1-200, 22k and 47
+  - { from: CPIB.b, to: RT2.b }
+  - { from: RMN2.b, to: RMD1.b }  # the mix node
+  - { from: SPK.tip, to: RNFB.a, via: [[14.2, 1.75], [14.2, 1.25], [20.1, 1.25]] }  # speaker hot → the 820
+  - { from: CCN2.b, to: RMN2.a, via: [[87.25, -0.46], [26.5, -0.46]] }  # link X: .047 → the Normal 220k
+  - { from: CCD1.b, to: RMD1.a, via: [[51.4, 0.58], [51.4, -0.6], [28.1, -0.6]] }  # link Y: .1 → the Vibrato 220k
 
   # === reverb driver V4 (paralleled): plates, grids, cathodes ==================
-  - { from: V4.pin6, to: V4.pin1, via: [[32.3, 2.577]] }              # tie the two plates (PRD), shallow loop
-  - { from: V4.pin1, to: T4.blue, via: [[36, 2.195], [37.211, 0.937]] } # plates → reverb-trans primary (PRD)
-  - { from: V4.pin7, to: V4.pin2, via: [[32.8, 2.5], [32.5, 3.2]] }   # tie the two grids (GRD), deep loop clear of pin8
-  - { from: V4.pin7, to: RGRD.a, via: [[32.956, 2], [31.674, 1.44]] } # grids → 1M leak (leave pin7 below pin6, approach RGRD.a off col25)
-  - { from: RGRD.b, to: [1.45, 31.2] }                            # grid leak → ground (land between the junction + leak leads)
-  - { from: V4.pin8, to: RKRD.a, via: [[34.2, 2]] }              # cathode(u1) → 2.2k (KRD), leave pin8 rightward off pin7
-  - { from: V4.pin3, to: RKRD.a, via: [[32.2, 1.4]] }           # cathode(u2) → 2.2k (KRD), from lower-left
-  - { from: CKRD.a, to: [1.45, 32] }                             # bypass → ground
-  - { from: RKRD.b, to: [1.45, 33.4], via: [[33.2, 1.5]] }         # 2.2k → ground
-  - { from: T4.green, to: JRI.tip, via: [[36, -0.6], [30.4, -0.6], [30.4, 1.6]] }  # reverb-trans secondary, GREEN → the tank-drive jack
-  - { from: T4.black, to: [1.45, 36.5] }                        # reverb-trans secondary, BLACK → ground
+  - { from: T4.green, to: JRI.tip, via: [[61.156, 1.42], [59.16, 1.42]] }  # reverb-trans secondary, GREEN → the tank-drive jack
+  - { from: T4.black, to: [1.4, 61.544] }  # reverb-trans secondary, BLACK → ground
+  - { from: T4.blue, to: V4.pin1, via: [[62.8, 1.62], [62.8, 2.18]] }  # plates → reverb-trans primary (PRD)
+  - { from: V4.pin1, to: V4.pin6, via: [[63.9, 2.36], [65.55, 2.36], [65.55, 1.72], [64.725, 1.72]] }  # tie the two plates under the socket, as the sheet draws it
+  - { from: CKRD.b, to: V4.pin3, via: [[62.35, 1.5], [63.3, 1.6], [63.3, 1.85]] }  # cathode, unit 2 (KRD)
+  - { from: RKRD.a, to: CKRD.b }
+  - { from: CKRD.b, to: V4.pin8, via: [[62.75, 1.25], [65.95, 1.25], [65.95, 2.07]] }  # cathode, unit 1 (KRD)
+  - { from: RGRD.a, to: CRS.b, via: [[67.45, 0.5], [68.4, 0.5], [68.4, 0.07]] }  # driver grids (GRD): the leak and the 500 pF send
+  - { from: RGRD.a, to: V4.pin7, via: [[66.75, 0.75], [66.75, 1.93]] }
+  - { from: RGRD.a, to: V4.pin2, via: [[67.15, 2.47], [63.1, 2.47], [63.1, 2.07]] }  # the other grid, under the socket (GRD)
 
   # === reverb recovery V3b (unit 2 of V3, pins 1/2/3 — the layout page's +170 V plate
   # is pin 1): plate, grid, cathode ============================================
-  - { from: RLR1.b, to: V3.pin1, via: [[48, 1.62]] }             # plate load → V3 plate (PR1)
-  - { from: V3.pin1, to: CCR1.b }                                 # recovery plate → the .003
-  - { from: CCR1.a, to: VRREV.lug3, via: [[54, -0.4], [49.3, -0.4]] } # .003 → Reverb pot top
-  - { from: VRREV.lug2, to: RMR.a, via: [[49, -0.657], [55, -0.598]] } # Reverb pot wiper → 470k
-  - { from: V3.pin2, to: JRO.tip, via: [[51.607, 2.089]] }                                # recovery grid ← tank return (GR1)
-  - { from: V3.pin8, to: RKR1.a, via: [[50.55, 1.62], [50.551, 0.498]] }          # cathode → 820Ω (KR1)
-  - { from: CKR1.a, to: [1.45, 49] }                            # bypass → ground
-  - { from: RKR1.b, to: [1.45, 50], via: [[50.218, 1.5]] }        # 820Ω → ground
+  - { from: RLR1.b, to: CCR1.b }  # recovery plate (PR1): load and the .003
+  - { from: RLR1.b, to: V3.pin1, via: [[56.4, 1.45], [53.48, 1.45], [53.48, 2.36], [51.58, 2.36]] }
+  - { from: CCR1.a, to: VRREV.lug3, via: [[59.19, 0.45]] }  # .003 → Reverb pot top
+  - { from: VRREV.lug2, to: RMR.a, via: [[59.5, -0.76], [54, -0.76]] }  # Reverb pot wiper → 470k
+  - { from: JRO.tip, to: V3.pin2, via: [[56.9, 2], [56.9, 2.46], [50.73, 2.46], [50.73, 2.07]] }  # recovery grid ← tank return (GR1)
+  - { from: CKR1.b, to: RKR1.a }  # box [E]: the one cathode network (KE)
+  - { from: RKR1.a, to: V3.pin3, via: [[49.6, 1.89]] }  # cathode, unit 2
+  - { from: RKR1.a, to: V3.pin8, via: [[50, 1.34], [53.18, 1.34], [53.18, 2.07]] }  # cathode, unit 1
 
   # === mix driver V3a (unit 1 of V3, pins 6/7/8 — the layout page's +180 V plate is
   # pin 6): plate, grid, cathode =================================================
-  - { from: RLD1.b, to: V3.pin6, via: [[52.53, 1.8]] }             # plate load → V3 plate (PD1)
-  - { from: RGD2.a, to: V3.pin7, via: [[51.6, 1.62]] }         # 220k grid return → V3 grid (GD1)
-  - { from: RMR.b, to: V3.pin7 }                                # 470k reverb mix → V3 grid (GD1)
-  - { from: RGD1.a, to: RMR.b }                                 # 3.3M onto the grid node
-  - { from: CBD1.b, to: RGD1.a }                                # 10 pF across the 3.3M
-  - { from: CCV2.b, to: RGD1.b, via: [[64.5, 1.25], [56.5, 1.25]] } # the .02's far side → the dry path
-  - { from: RGD1.b, to: CRS.a, via: [[55.6, 2.36], [34.6, 2.36]] }  # the .02's far side → the reverb send
-  - { from: CRS.b, to: RGRD.a, via: [[33.342, 1.305]] }             # 500 pF → the paralleled driver grids (GRD)
+  - { from: CCD1.a, to: RLD1.b }  # mix plate (PD1): load and the .1
+  - { from: CCD1.a, to: V3.pin6 }
+  - { from: RGD2.a, to: V3.pin7, via: [[51.9, 0.42], [51.9, 1.5], [52.93, 1.5], [52.93, 1.86]] }  # the grid joint → V3 grid (GD1)
+  - { from: RGD2.a, to: RMR.b }
+  - { from: RMR.b, to: RGD1.a }
+  - { from: RGD1.a, to: CBD1.b }  # 10 pF across the 3.3M
+  - { from: RGD1.b, to: CBD1.a }
+  - { from: CCV2.b, to: CBD1.a, via: [[70.25, 0.5], [70.25, -0.6], [58, -0.6]] }  # link Z: the .02's far side → the dry path
+
   # === tremolo (V5): unit 2 (pins 1/2/3) is the oscillator, unit 1 (6/7/8) the lamp driver ===
-  - { from: T4.red, to: RTO2.a }                                 # +415 V to the tremolo plate feeds
-  - { from: RTO2.a, to: RTO10.a }                                # +415 V → the lamp-driver feeds
-  - { from: RTOG2.b, to: CTO1.a }                                # the ladder's outer node (P1)
-  - { from: CTO1.a, to: V5.pin7 }                                # outer node → lamp-driver grid
-  - { from: RTOG3.b, to: V5.pin2, via: [[39.056, 1.487]] }                               # → oscillator grid
-  - { from: RTO2.b, to: V5.pin1, via: [[40.386, 0.969]] }                                # oscillator plate
-  - { from: RTO10.b, to: V5.pin6 }                               # lamp-driver plate
-  - { from: RKTO2.a, to: V5.pin8 }                               # lamp-driver cathode
-  - { from: RKTO1.a, to: V5.pin3, via: [[39.637, 1.429]] }                               # oscillator cathode
-  - { from: CKTO2.a, to: [1.45, 35] }
-  - { from: RKTO2.b, to: [1.45, 36.15] }
-  - { from: CKTO1.a, to: [1.45, 45] }
-  - { from: RKTO1.b, to: [1.45, 46.3] }
-  - { from: RTOG.b, to: JVP.tip, via: [[36.695, 1.994]] }                                # pedal node → the vibrato footswitch
-  - { from: CTO2.a, to: VRSPD.lug3, via: [[41.45, 0.05]] }  # the ladder's middle node → Speed, clockwise end
-  - { from: VRSPD.lug2, to: VRSPD.lug1 }                         # Speed as a rheostat: wiper strapped to the counter-clockwise end, where its 100k (RTO1) hangs on the pot
-  - { from: VRINT.lug3, to: CCD1.b, via: [[50.031, -0.098]] }                             # Intensity top ← the mix output (TREM, link Y)
-  - { from: VRINT.lug1, to: [1.45, 43.6], via: [[41.6, -0.62], [43.02, -0.58]] }                       # Intensity bottom → ground
-  - { from: RGD2.b, to: [1.45, 52] }                           # grid leak → ground (straight down off RGD2.b, clear of the grid lead)
-  - { from: V3.pin3, to: RKR1.a, via: [[51.32, 2.35], [50.39, 1.88]] }  # cathode → the shared 820Ω (box [E], KE)
+  - { from: CKTO2.b, to: RKTO2.a }  # lamp-driver cathode network
+  - { from: CKTO2.b, to: V5.pin8, via: [[31.7, 1.25], [36.9, 1.25], [36.9, 2.07]] }  # lamp-driver cathode
+  - { from: RTO10.b, to: V5.pin6, via: [[32.85, 0.6], [32.85, 1.48], [36.075, 1.48]] }  # lamp-driver plate
+  - { from: CTO2.b, to: CTO1.a }  # the ladder's outer node (P1): two .01s and a 1M
+  - { from: CTO1.a, to: RTOG2.b }
+  - { from: CTO1.a, to: V5.pin7, via: [[39.15, 0.12], [39.15, 1.38], [36.6, 1.38], [36.6, 1.86]] }  # outer node → lamp-driver grid
+  - { from: CTO1.b, to: RTOG3.b }  # the oscillator grid: .01 and 1M
+  - { from: RTOG3.b, to: V5.pin2, via: [[39.7, 1.6], [37.65, 1.6], [37.65, 2.46], [34.45, 2.46], [34.45, 2.07]] }  # → oscillator grid
+  - { from: CTO3.a, to: V5.pin1, via: [[37.55, 1.48], [37.3, 1.48], [37.3, 2.36], [35.25, 2.36]] }  # oscillator plate
+  - { from: RKTO1.a, to: V5.pin3, via: [[44.8, 1.72], [38, 1.72], [38, 2.56], [34.15, 2.56], [34.15, 1.93]] }  # oscillator cathode
+  - { from: CKTO1.b, to: RKTO1.a }
+  - { from: RTOG2.a, to: RTOG.b }  # the pedal node: 2.2M and both 1M
+  - { from: RTOG2.a, to: RTOG3.a }
+  - { from: RTOG.b, to: JVP.tip, via: [[43.46, 0.65]] }  # pedal node → the vibrato footswitch
+  - { from: CTO2.a, to: VRSPD.lug3, via: [[35.64, 0.5]] }  # the ladder's middle node → Speed, clockwise end
+  - { from: VRSPD.lug2, to: VRSPD.lug1 }  # Speed as a rheostat: wiper strapped to the counter-clockwise end, where its 100k (RTO1) hangs on the pot
+  - { from: VRINT.lug3, to: RMD1.a, via: [[32.84, -0.74], [27.75, -0.74], [27.75, -0.2]] }  # Intensity top ← the mix output (TREM, link Y)
 
   # === vibrato input V2a (unit1 of V2): plate, grid, cathode ===================
-  - { from: RLV1.b, to: V2.pin1, via: [[58.4, 1.62], [58.9, 2.35]] }           # plate load → V2 plate (PV1)
-  - { from: JV.tip, to: V2.pin2, via: [[58.07, -0.4], [63.634, 1.275]] } # jack → V2a grid (GV1)
-  - { from: V2.pin3, to: RKV1.a } # cathode → 1.5k (KV1)
-  - { from: CKV1.a, to: [1.45, 62] }
-  - { from: RKV1.b, to: [1.45, 63] }                           # 1.5k → ground (straight down, between the cathode riser and the jack lead)
+  - { from: RLV1.b, to: RSV.a }  # plate eyelet (PV1): load, slope and treble cap
+  - { from: RLV1.b, to: V2.pin1, via: [[73.7, 1.4], [73.7, 2.18]] }
+  - { from: JV.tip, to: V2.pin2, via: [[81.71, -0.72], [80.25, -0.6], [80.25, 1.58], [76.6, 1.58], [76.6, 2.46], [73.5, 2.46], [73.5, 2.07]] }  # jack → V2a grid (GV1)
+  - { from: RKV1.a, to: V2.pin3, via: [[80.75, 1.68], [76.9, 1.68], [76.9, 2.56], [73.2, 2.56], [73.2, 1.93]] }  # cathode → 1.5k (KV1)
+  - { from: CKV1.b, to: RKV1.a }
 
   # === vibrato 2nd stage V2b (unit2 of V2): plate, grid, cathode ===============
-  - { from: RLV2.b, to: V2.pin6 }           # plate load → V2 plate (PV2)
-  - { from: VRVV.lug2, to: V2.pin7, via: [[57.47, -0.27], [63.5, -0.55], [63.5, 1.5], [64.3, 1.75]] } # vibrato-vol wiper → V2b grid (GV2)
-  - { from: V2.pin8, to: RKV2.a, via: [[64.4, 2.2], [66.6, 1.8]] }  # cathode → the shared 820Ω (box [A], KA)
-  - { from: CKV2.a, to: [1.45, 66] }
-  - { from: RKV2.b, to: [1.45, 67.5], via: [[67.3, 1.4]] }      # 820Ω → ground (drop right, clear of the cathode ascent)
+  - { from: CCV2.a, to: RLV2.b }  # plate eyelet (PV2): load and the .02
+  - { from: RLV2.b, to: V2.pin6, via: [[71.05, 1.5], [75.125, 1.5]] }
+  - { from: VRVV.lug2, to: V2.pin7, via: [[79.55, 1.48], [75.65, 1.48], [75.65, 1.86]] }  # vibrato-vol wiper → V2b grid (GV2)
+  - { from: CKV2.b, to: RKV2.a }  # box [A]: the one cathode network (KA)
+  - { from: RKV2.a, to: V2.pin8, via: [[65.9, 1.13], [75.92, 1.13], [75.92, 1.98]] }
 
   # === normal input V1a (unit1 of V1): plate, grid, cathode ====================
-  - { from: RLN1.b, to: V1.pin1, via: [[69.6, 1.3], [69.9, 2.35]] }         # plate load → V1 plate (PN1)
-  - { from: JN.tip, to: V1.pin2, via: [[70.09, 1.18], [69.9, 2.046]] } # jack → V1a grid (GN1)
-  - { from: V1.pin3, to: RKN1.a, via: [[70.437, 1.55], [75.5, 1.25]] }        # cathode → 1.5k (KN1)
-  - { from: RLN2.b, to: V1.pin6, via: [[74.203, 1.465]] }                             # V1b plate load → V1 plate (PN2)
-  - { from: VRVN.lug2, to: V1.pin7, via: [[69, -0.55], [70.5, -0.55], [70.5, 0.279], [75.2, 1.458]] }                          # normal-vol wiper → V1b grid (GN2)
-  - { from: V1.pin8, to: V2.pin8, via: [[75.3, 2.35], [74.4, 2.6], [64.3, 2.6]] }                            # V1b cathode → V2b cathode: box [A], one lead on to RKV2 (KA)
-  - { from: CKN1.a, to: [1.45, 70.5] }                       # bypass → ground (angle left, diverge from the jack lead)
-  - { from: RKN1.b, to: [1.45, 75.7], via: [[75.5, 1.4]] }    # 1.5k → ground (drop right, clear of the cathode ascent)
+  - { from: RLN1.b, to: RSN.a }  # plate eyelet (PN1): load, slope and treble cap
+  - { from: RLN1.b, to: V1.pin1, via: [[91.25, 1.36], [89.4, 1.36], [89.4, 2.36], [87.4, 2.36]] }
+  - { from: JN.tip, to: V1.pin2, via: [[99.61, -0.72], [98.45, -0.6], [98.45, 1.58], [89.75, 1.58], [89.75, 2.46], [86.6, 2.46], [86.6, 2.07]] }  # jack → V1a grid (GN1)
+  - { from: CKN1.b, to: RKN1.a }
+  - { from: RKN1.a, to: V1.pin3, via: [[85.55, 1.88]] }  # cathode → 1.5k (KN1)
+
+  # === normal 2nd stage V1b (unit2 of V1): plate, grid, cathode ================
+  - { from: CCN2.a, to: RLN2.b }  # plate eyelet (PN2): load and the .047
+  - { from: CCN2.a, to: V1.pin6 }
+  - { from: VRVN.lug2, to: V1.pin7, via: [[97.55, 1.45], [88.75, 1.45], [88.75, 1.86]] }  # normal-vol wiper → V1b grid (GN2)
+  - { from: V2.pin8, to: V1.pin8, via: [[76.3, 2.16], [76.3, 1.27], [89.05, 1.27], [89.05, 2.07]] }  # V1b cathode → V2b cathode: box [A] (KA)
 
   # === Vibrato tone stack: the Treble pot's clockwise end takes the 250 pF, its other end the
   # Bass wiper (with the 0.1), its wiper the Volume's top; the Bass counter-clockwise end carries the 0.047 ===
-  - { from: RSV.b, to: CBV2.a, via: [[58.5, 1.3]] }  # slope foot → the 0.047
-  - { from: CTV.b, to: VRTV.lug3 }                              # 250 pF → Treble, clockwise end
-  - { from: CBV.b, to: VRBV.lug2, via: [[54.978, -0.207]] }                              # 0.1 → Bass wiper (lug 3, the clockwise end, is bare)
-  - { from: VRBV.lug2, to: VRTV.lug1, via: [[51.75, -0.77], [54.55, -0.77]] }  # Bass wiper → Treble, counter-clockwise end, pot to pot
-  - { from: CBV2.b, to: VRBV.lug1, via: [[58.661, 1.342]] }                             # 0.047 → Bass, counter-clockwise end (its 6.8k is on the pot)
-  - { from: VRTV.lug2, to: VRVV.lug3, via: [[55.825, -1.384]] }                              # Treble wiper → Volume top
+  - { from: CTV.a, to: RSV.a }  # 250 pF ← the plate eyelet
+  - { from: CTV.b, to: VRTV.lug3 }  # 250 pF → Treble, clockwise end
+  - { from: RSV.b, to: CBV.a }  # slope foot: the .047 and the .1
+  - { from: CBV.b, to: VRTV.lug1, via: [[78.25, -0.58], [75.67, -0.72]] }  # 0.1 → Treble, counter-clockwise end
+  - { from: VRBV.lug2, to: VRTV.lug1, via: [[72.26, -0.76], [75.5, -0.76]] }  # Bass wiper → the same lug, pot to pot
+  - { from: CBV2.b, to: VRBV.lug1, via: [[76.65, -0.16], [72.57, -0.16]] }  # 0.047 → Bass, counter-clockwise end (its 6.8k is on the pot)
+  - { from: VRTV.lug2, to: VRVV.lug3, via: [[75.36, -0.84], [79.24, -0.84]] }  # Treble wiper → Volume top
+
   # === Normal tone stack: the Treble pot's clockwise end takes the 250 pF, its other end the
   # Bass wiper (with the 0.1), its wiper the Volume's top; the Bass counter-clockwise end carries the 0.047 ===
-  - { from: RSN.b, to: CBN2.a, via: [[70.5, 1.3]] }  # slope foot → the 0.047
-  - { from: CTN.b, to: VRTN.lug3, via: [[69.5, -0.27], [66.05, -0.48]] }                              # 250 pF → Treble, clockwise end
-  - { from: CBN.b, to: VRBN.lug2, via: [[66.981, -0.001]] }                              # 0.1 → Bass wiper (lug 3, the clockwise end, is bare)
-  - { from: VRBN.lug2, to: VRTN.lug1, via: [[63.55, -0.77], [66.35, -0.77]] }  # Bass wiper → Treble, counter-clockwise end, pot to pot
-  - { from: CBN2.b, to: VRBN.lug1 }                             # 0.047 → Bass, counter-clockwise end (its 6.8k is on the pot)
-  - { from: VRTN.lug2, to: VRVN.lug3, via: [[67.933, -0.556]] }                              # Treble wiper → Volume top
-
-  # === pot grounds (island controls) ==========================================
-  - { from: VRVN.lug1, to: [1.45, 68.5], via: [[66.424, 0.696]] }
-  - { from: VRVV.lug1, to: [1.45, 57.6] }
-  - { from: VRREV.lug1, to: [1.45, 48.6], via: [[51.489, -0.578]] }
+  - { from: CTN.a, to: RSN.a }  # 250 pF ← the plate eyelet
+  - { from: CTN.b, to: VRTN.lug3 }  # 250 pF → Treble, clockwise end
+  - { from: RSN.b, to: CBN.a }  # slope foot: the .047 and the .1
+  - { from: CBN.b, to: VRTN.lug1, via: [[96.05, -0.58], [93.47, -0.72]] }  # 0.1 → Treble, counter-clockwise end
+  - { from: VRBN.lug2, to: VRTN.lug1, via: [[90.06, -0.76], [93.3, -0.76]] }  # Bass wiper → the same lug, pot to pot
+  - { from: CBN2.b, to: VRBN.lug1, via: [[94.45, -0.16], [90.37, -0.16]] }  # 0.047 → Bass, counter-clockwise end (its 6.8k is on the pot)
+  - { from: VRTN.lug2, to: VRVN.lug3, via: [[93.16, -0.84], [97.24, -0.84]] }  # Treble wiper → Volume top
 
   # === 6.3 V heaters — floating pair, centre tap grounded (declared above) ===
   # The C-FD layout ties the GREEN-YELLOW centre tap to the RED-YELLOW HT
@@ -467,37 +484,36 @@ runs:
   # the pilot lamp, one to each of its two terminals, and from BOTH terminals
   # the supply is ARROWED "to all 6.3 volt heaters", not routed. So each leg is
   # drawn here as its own conductor (the 5F6-A / AB165 idiom for a floating
-  # pair), and the route, the socket order and which 6V6GT pin shares a leg
-  # with the novals' 4+5 straps are this archive's convention. Of the socket
-  # landings the sheet draws only the 4+5 strap on each of the six novals; the
+  # pair), and the route, the socket order (left to right along the chassis) and which
+  # 6V6GT pin shares a leg with the novals' 4+5 straps are this archive's convention. Of the
+  # socket landings the sheet draws only the 4+5 strap on each of the six novals; the
   # rest follow the valves' basing. Reads: docs/reviews/2026-12-18-ab763-delegate-reads.md.
-  - { from: T1.green-yellow, to: [1.45, 0.22], via: [[-0.806, 0.742]] }   # heater winding centre tap → ground (with the red-yellow HT centre tap on the sheet)
   - { from: T1.green1, to: PL1.a, style: heater }                      # one GREEN → the lamp's first terminal
-  - { from: T1.green2, to: PL1.b, style: heater, via: [[-1.75, 0.6], [-1.75, 1.45]] }   # the other GREEN → its second terminal
+  - { from: T1.green2, to: PL1.b, style: heater, via: [[-2.12, 0.75]] }   # the other GREEN → its second terminal
   # Leg A — the green that reaches each 6V6GT at pin 7 and each noval at its 4+5 strap.
-  - { from: PL1.a, to: V7.pin7, style: heater, via: [[-1.2, 3.62], [11, 3.62]] }
-  - { from: V7.pin7, to: V8.pin7, style: heater, via: [[11, 3.62], [15, 3.62]] }
-  - { from: V8.pin7, to: V6.pin4, style: heater, via: [[15, 3.62], [20, 3.62]] }
-  - { from: V6.pin4, to: V4.pin4, style: heater, via: [[20, 3.62], [33, 3.62]] }
-  - { from: V4.pin4, to: V5.pin4, style: heater, via: [[33, 3.62], [39, 3.62]] }
-  - { from: V5.pin4, to: V3.pin4, style: heater, via: [[39, 3.62], [51, 3.62]] }
-  - { from: V3.pin4, to: V2.pin4, style: heater, via: [[51, 3.62], [63, 3.62]] }
-  - { from: V2.pin4, to: V1.pin4, style: heater, via: [[63, 3.62], [74, 3.62]] }
+  - { from: PL1.a, to: V8.pin7, style: heater, via: [[-1.95, 2.5], [5.25, 2.5]] }
+  - { from: V8.pin7, to: V7.pin7, style: heater }
+  - { from: V7.pin7, to: V6.pin4, style: heater }
+  - { from: V6.pin4, to: V5.pin4, style: heater }
+  - { from: V5.pin4, to: V3.pin4, style: heater }
+  - { from: V3.pin4, to: V4.pin4, style: heater }
+  - { from: V4.pin4, to: V2.pin4, style: heater }
+  - { from: V2.pin4, to: V1.pin4, style: heater }
   - { from: V6.pin4, to: V6.pin5, style: heater }   # 12AT7 PI pins 4+5 strapped (drawn on the sheet)
-  - { from: V4.pin4, to: V4.pin5, style: heater }   # 12AT7 reverb driver, same
   - { from: V5.pin4, to: V5.pin5, style: heater }   # 12AX7 tremolo, same
   - { from: V3.pin4, to: V3.pin5, style: heater }   # 7025 reverb recovery + mix, same
+  - { from: V4.pin4, to: V4.pin5, style: heater }   # 12AT7 reverb driver, same
   - { from: V2.pin4, to: V2.pin5, style: heater }   # 7025 vibrato, same
   - { from: V1.pin4, to: V1.pin5, style: heater }   # 7025 normal, same
   # Leg B — the other green: each 6V6GT at pin 2 and each noval's centre tap at pin 9.
-  - { from: PL1.b, to: V7.pin2, style: heater, via: [[-1.5, 3.95], [11, 3.95]] }
-  - { from: V7.pin2, to: V8.pin2, style: heater, via: [[11, 3.95], [15, 3.95]] }
-  - { from: V8.pin2, to: V6.pin9, style: heater, via: [[15, 3.95], [20, 3.95]] }
-  - { from: V6.pin9, to: V4.pin9, style: heater, via: [[20, 3.95], [33, 3.95]] }
-  - { from: V4.pin9, to: V5.pin9, style: heater, via: [[33, 3.95], [39, 3.95]] }
-  - { from: V5.pin9, to: V3.pin9, style: heater, via: [[39, 3.95], [51, 3.95]] }
-  - { from: V3.pin9, to: V2.pin9, style: heater, via: [[51, 3.95], [63, 3.95]] }
-  - { from: V2.pin9, to: V1.pin9, style: heater, via: [[63, 3.95], [74, 3.95]] }
+  - { from: PL1.b, to: V8.pin2, style: heater, via: [[-2.2, 2.6], [5.55, 2.55]] }
+  - { from: V8.pin2, to: V7.pin2, style: heater }
+  - { from: V7.pin2, to: V6.pin9, style: heater }
+  - { from: V6.pin9, to: V5.pin9, style: heater }
+  - { from: V5.pin9, to: V3.pin9, style: heater }
+  - { from: V3.pin9, to: V4.pin9, style: heater }
+  - { from: V4.pin9, to: V2.pin9, style: heater }
+  - { from: V2.pin9, to: V1.pin9, style: heater }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.

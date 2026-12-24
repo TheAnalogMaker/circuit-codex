@@ -43,7 +43,7 @@ jobs:
       # sync or the copies drift from the corpus (caught here, not after the build).
       - run: node scripts/sync-assets.mjs
         working-directory: site
-      - run: git diff --exit-code -- site/public/schematics
+      - run: git diff --exit-code -- site/public/schematics site/public/sheets
       # The tone-stack lab plots a fixed network and fills its values from each
       # amp's BOM by reference designator. This rebuilds the nets the schematic
       # actually draws and fails if a drawing wires those designators into a
@@ -88,6 +88,11 @@ jobs:
       # committed card showing a board the corpus no longer draws. --check needs
       # no rasteriser: it rebuilds each card's SVG and compares digests.
       - run: python pipeline/render_og.py --check
+      # The drawn schematic sheets (amps/<id>/schematic.svg) match the KiCad file
+      # and volts they were rendered from, no lettering sits on a line or on other
+      # lettering, and no rail flag ends so close to another net's wire that it
+      # reads as joined to it.
+      - run: python pipeline/render_schematics.py --check
       # Layout <-> netlist electrical-equivalence gate. The self-test proves the
       # gate catches planted wiring faults (a gate that can't is decoration); the
       # main run hard-fails any amp whose layout.yaml claims wiring_claim: verified
@@ -203,4 +208,4 @@ jobs:
       # The build's first step is sync-assets.mjs, which copies every amps/<id>/
       # schematic.kicad_sch to the copy KiCanvas actually serves. Both copies are
       # committed, so this proves the published one is the corpus's one.
-      - run: git diff --exit-code -- site/public/schematics
+      - run: git diff --exit-code -- site/public/schematics site/public/sheets

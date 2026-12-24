@@ -77,6 +77,10 @@ function readCorpus() {
       // geometry and the same viewBox, only the drafting style differs. The amp
       // page shows it by default and offers the house drawing beside it.
       const hasLayoutSheet = fs.existsSync(path.join(dir, 'layout-sheet.svg'));
+      // The drawn schematic sheet (pipeline/render_schematics.py), where this
+      // circuit has one: the same KiCad file, set out for reading and print.
+      const schSvg = readIfExists(path.join(dir, 'schematic.svg'));
+      const svb = schSvg ? /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(schSvg) : null;
       return {
         id: meta.id,
         meta,
@@ -87,6 +91,13 @@ function readCorpus() {
         layoutBoard: boardType(layout),
         hasNetlist: fs.existsSync(path.join(dir, 'netlist.cir')),
         hasSchematic: fs.existsSync(path.join(dir, 'schematic.kicad_sch')),
+        sheet: svb ? {
+          width: Number(svb[1]),
+          height: Number(svb[2]),
+          // node -> where the drawing puts its volts ("V1A plate, pin 6")
+          points: [...schSvg.matchAll(/data-net="([^"]+)" data-at="([^"]+)"/g)]
+            .reduce((o, [, net, at]) => ({ ...o, [net]: [...(o[net] ?? []), at] }), {}),
+        } : null,
         hasLayout: !!layoutSvg,
         hasLayoutSheet,
         layoutWidth: vb ? Number(vb[1]) : null,
