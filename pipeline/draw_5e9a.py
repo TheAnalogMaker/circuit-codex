@@ -14,11 +14,11 @@ bottom right.
 
 Rails: B+1 = +395 V (reservoir, OT centre tap), B+2 = +370 V (post-2.5 kOhm:
 6V6GT screens and V3B plate), B+3 = +290 V (post-22 kOhm: 12AY7 plates,
-paraphase plates, and the 10 MOhm pull-up to V3A's grid).
+paraphase plates, and the 10 MOhm R10 into the middle of V3A's ladder).
 
-Note on the rectifier: page 1 (schematic, D-EE) letters 5Y3GT while page 2
-(layout, D-EE) letters 5U4GA with a footnote saying the 5E9 uses 5Y3GT instead
-of 5U4GA. This sheet letters 5Y3GT per page 1 and notes the discrepancy.
+Note on the rectifier: page 2 (layout, D-EE) letters 5U4GA and notes that the
+5E9 uses 5Y3GT instead; page 1 (schematic) letters 5Y3GT. This sheet letters
+5U4GA, the layout's tube for the 5E9-A.
 """
 from pathlib import Path
 
@@ -28,6 +28,7 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "5e9a" / "schematic.kica
 s = Sch()
 
 GB = 40          # input grid-bus x
+JX = -6          # input-jack centres (mirrored: contacts face right)
 VX = 52          # 12AY7 x
 XV = 92          # volume-pot column (and the mixing node)
 XT = 78          # tone-pot column
@@ -43,14 +44,27 @@ def cathode_rc(rref, rval, cref, cval, x, ytop, dx=7.62):
 
 
 def input_stage(y, j1, j2, r1, r2, rleak, vref, vval):
-    """Two-jack channel input: 68k stoppers, 1M leak at jack-1 tip, shared KAY."""
-    s.glabel(j1, 12, y - 4, 180)
-    s.glabel(j2, 12, y + 4, 180)
-    l, r = s.series_h("R", r1, "68k", 22, y - 4)
-    s.wire(12, y - 4, l, y - 4)
+    """Two-jack channel input: 68k stoppers, 1M leak at jack-1 tip, shared KAY.
+
+    Both D-EE pages draw both shunt contacts: jack 1's to ground, jack 2's to
+    jack 1's tip."""
+    a = s.jack_sw(j1, "input 1", JX, y - 1.46, mirror=True, lx=-17.0, ly=-0.8)
+    b = s.jack_sw(j2, "input 2", JX, y + 6.54, mirror=True, lx=-17.0, ly=-0.8)
+    cx = JX + 5.08
+    s.wire(cx, a["norm"][1], cx + 2.5, a["norm"][1])
+    s.wire(cx + 2.5, a["norm"][1], cx + 2.5, a["sleeve"][1])
+    s.wire(cx, a["sleeve"][1], cx + 2.5, a["sleeve"][1])
+    s.gnd(cx + 2.5, a["sleeve"][1], 0)
+    s.wire(cx, b["norm"][1], 12, b["norm"][1])
+    s.wire(12, b["norm"][1], 12, y - 4)
+    s.junction(12, y - 4)
+    s.wire(cx, b["sleeve"][1], cx + 2.5, b["sleeve"][1])
+    s.gnd(cx + 2.5, b["sleeve"][1], 0)
+    l, r = s.series_h("R", r1, "68k", 24, y - 4)
+    s.wire(cx, y - 4, l, y - 4)
     s.wire(r, y - 4, GB, y - 4)
-    l, r = s.series_h("R", r2, "68k", 22, y + 4)
-    s.wire(12, y + 4, l, y + 4)
+    l, r = s.series_h("R", r2, "68k", 24, y + 4)
+    s.wire(cx, y + 4, l, y + 4)
     s.wire(r, y + 4, GB, y + 4)
     s.wire(GB, y - 4, GB, y + 4)
     s.junction(GB, y)
@@ -76,28 +90,27 @@ s.note(
     "biased 6V6GT output, no choke, no screen resistors, no negative feedback."
 )
 s.note(
-    "Rectifier discrepancy on drawing D-EE: page 1 (schematic) letters 5Y3GT; "
-    "page 2 (layout) letters 5U4GA with footnote \"Model 5E9 uses 5Y3GT instead "
-    "of 5U4GA\". Drawn here as 5Y3GT per page 1 (see notes)."
+    "Rectifier: drawing D-EE's layout (page 2) letters 5U4GA and says the 5E9 uses "
+    "5Y3GT instead; its schematic (page 1) letters 5Y3GT. Drawn here as 5U4GA."
 )
 s.note(
-    "V3 tremolo modulates V2's shared cathode through the Depth control (250 kΩ "
-    "with 100 kΩ shunt). V3 is excluded from the DC netlist; heaters, fuse, "
-    "power switch, mains cap, pilot lamp and jacks are annotation only."
+    "V3 tremolo modulates V2's shared cathode through the Depth control (250 kΩ, "
+    "100 kΩ from its wiper to the V3B end). V3 is not simulated; heaters, fuse, power "
+    "switch, mains cap and pilot lamp are left off this sheet."
 )
 
 # ============================ CHANNEL 1 ==============================
 Y1 = 62
 tee1 = Y1 - 11.10
 s.text("Channel 1", 12, 44, 1.6)
-t1a = input_stage(Y1, "CH1 IN 1", "CH1 IN 2", "R1n", "R2n", "RG1", "V1A", "12AY7")
+t1a = input_stage(Y1, "JI1", "JI2", "R1n", "R2n", "RG1", "V1A", "12AY7")
 s.plate_load("RL1", "100k", t1a["p"], "B+3")
 
 # ============================ CHANNEL 2 ==============================
 Y2 = 104
 tee2 = Y2 - 11.10
 s.caption("Channel 2 — electrically identical to channel 1", 12, 122, 1.5)
-t1b = input_stage(Y2, "CH2 IN 1", "CH2 IN 2", "R3n", "R4n", "RG2", "V1B", "12AY7")
+t1b = input_stage(Y2, "JI3", "JI4", "R3n", "R4n", "RG2", "V1B", "12AY7")
 s.plate_load("RL2", "100k", t1b["p"], "B+3")
 
 # --- shared 820 Ω / 25 µF cathode for V1 -----------------------------
@@ -153,8 +166,10 @@ XPI = 148
 YPA = 62
 YPB = 104
 s.text("Floating-paraphase phase inverter — V2 (12AX7)", 114, 33, 1.5)
-t2a = s.triode("V2A", "12AX7", XPI, YPA)
-t2b = s.triode("V2B", "12AX7", XPI, YPB)
+# Layout (page 2): the signal half is pins 1/2/3 (unit 2), the inverted half
+# pins 6/7/8 (unit 1).
+t2a = s.triode("V2A", "12AX7", XPI, YPA, unit=2)
+t2b = s.triode("V2B", "12AX7", XPI, YPB, unit=1)
 s.wire(134, YPA, t2a["g"][0], YPA)
 s.plate_load("RLA", "220k", t2a["p"], "B+3")
 s.plate_load("RLB", "220k", t2b["p"], "B+3")
@@ -249,23 +264,28 @@ s.wire(243, 106, 243, ot["pri_b"][1])
 s.wire(243, ot["pri_b"][1], ot["pri_b"][0], ot["pri_b"][1])
 s.wire(ot["ct"][0], ot["ct"][1], 240, ot["ct"][1])
 s.glabel("B+1", 240, ot["ct"][1], 180)
-s.wire(ot["sec_h"][0], ot["sec_h"][1], 272, ot["sec_h"][1])
-s.glabel("SPKR", 272, ot["sec_h"][1], 0)
-s.wire(ot["sec_c"][0], ot["sec_c"][1], 272, ot["sec_c"][1])
-s.glabel("GND", 272, ot["sec_c"][1], 0)
+# speaker jack: the shunt contact grounds the tip side with nothing plugged in
+jsp = s.jack_sw("JSP", "speaker", 283, 77, lx=6.6, ly=-1.0)
+s.wire(ot["sec_h"][0], ot["sec_h"][1], jsp["tip"][0], jsp["tip"][1])
+s.wire(ot["sec_c"][0], ot["sec_c"][1], jsp["sleeve"][0], jsp["sleeve"][1])
+s.wire(jsp["norm"][0], jsp["norm"][1], 275, jsp["norm"][1])
+s.wire(275, jsp["norm"][1], 275, jsp["sleeve"][1])
+s.junction(275, jsp["sleeve"][1])
+s.wire(275, jsp["sleeve"][1], 275, jsp["sleeve"][1] + 4)
+s.gnd(275, jsp["sleeve"][1] + 4)
 
 # ============================ TREMOLO (V3) ===========================
-YT = 216
+YT = 226
 PT_ = YT - 11.10
-GRAIL = PT_ - 16
+GRAIL = PT_ - 27
 s.text(
     "Tremolo — V3A phase-shift oscillator direct-coupled to V3B cathode follower, "
     "driving V2's cathode via Depth",
     22, 174, 1.5,
 )
 s.text(
-    "V3 is excluded from the DC netlist (running oscillator); footswitch shorts "
-    "V3A's grid to ground",
+    "V3 is not simulated (running oscillator); the footswitch grounds the middle "
+    "of the ladder",
     22, 179, 1.3,
 )
 
@@ -289,41 +309,46 @@ cl, cr = s.series_h("C", "C9", ".01u", 70, PT_)
 s.wire(cr, PT_, 82, PT_)
 s.wire(60, PT_, cl, PT_)
 s.junction(60, PT_)
-cl, cr = s.series_h("C", "C10", ".01u", 48, PT_)
+cl, cr = s.series_h("C", "C10", ".01u", 36, PT_)
 s.wire(cr, PT_, 60, PT_)
-s.wire(38, PT_, cl, PT_)
-s.junction(38, PT_)
+s.wire(26, PT_, cl, PT_)
+s.junction(26, PT_)
 
-# Speed pot (2M) to ground with 220k from wiper to ground end
-s.sym("POT", "VR4", "2M", 82, PT_ - 3.81, lx=-9.6, ly=-3.4)
-s.wire(82, PT_ - 7.62, 82, GRAIL)
+# Speed pot (2M) to ground with 220k from wiper to ground end. The oscillator
+# switch on the control sits in series between the track and the ladder.
+s.sym("SWITCH", "SW1", "osc. switch", 82, PT_ - 5.08, rot=90, lx=3.6, ly=-1.6)
+PY = PT_ - 13.97
+s.sym("POT", "VR4", "2M", 82, PY, lx=-9.6, ly=-3.4)
+s.wire(82, PY - 3.81, 82, GRAIL)
 s.junction(82, GRAIL)
 l, r = s.series_h("R", "R7", "220k", 90, GRAIL)
 s.wire(82, GRAIL, l, GRAIL)
 s.wire(r, GRAIL, 97, GRAIL)
-s.wire(97, GRAIL, 97, PT_ - 3.81)
-s.wire(97, PT_ - 3.81, 87.08, PT_ - 3.81)
+s.wire(97, GRAIL, 97, PY)
+s.wire(97, PY, 87.08, PY)
 s.wire(82, GRAIL, 76, GRAIL)
 s.gnd(76, GRAIL, 180)
-s.text("Speed", 68, PT_ - 6.0, 1.3)
+s.text("Speed", 72.4, PY + 3.4, 1.3)
 
-# Mid-ladder 1M return to ground
+# Middle ladder node: 1M to ground, 10M to B+3, and the footswitch jack (both
+# D-EE pages; neither draws a shunt contact on that jack).
 s.sym("R", "R8", "1M", 60, PT_ - 3.81)
 s.wire(60, PT_ - 7.62, 60, PT_ - 10)
 s.gnd(60, PT_ - 10, 180)
+s.sym("R", "R10", "10M", 50, PT_ - 3.81, lx=-7.6, ly=-7.4)
+s.junction(50, PT_)
+s.wire(50, PT_ - 7.62, 50, PT_ - 10.5)
+s.glabel("B+3", 50, PT_ - 10.5, 90)
+s.junction(55, PT_)
+s.wire(55, PT_, 55, PT_ + 5.5)
+s.glabel("TREM JACK", 55, PT_ + 5.5, 180)
 
-# Grid node: 1M leak to ground + 10M pull-up to B+3 + straight to V3A grid
-s.sym("R", "R9", "1M", 38, PT_ - 3.81)
-s.wire(38, PT_ - 7.62, 38, PT_ - 10)
-s.gnd(38, PT_ - 10, 180)
-s.wire(38, PT_, 30, PT_)
-s.junction(30, PT_)
-s.wire(30, PT_, 30, YT)
-s.wire(30, YT, t3a["g"][0], YT)
-s.sym("R", "R10", "10M", 22, PT_ - 3.81, lx=-8.2)
-s.wire(22, PT_, 30, PT_)
-s.wire(22, PT_ - 7.62, 22, PT_ - 10.5)
-s.glabel("B+3", 22, PT_ - 10.5, 90)
+# Grid node: 1M leak to ground, straight to V3A grid
+s.sym("R", "R9", "1M", 26, PT_ - 3.81)
+s.wire(26, PT_ - 7.62, 26, PT_ - 10)
+s.gnd(26, PT_ - 10, 180)
+s.wire(26, PT_, 26, YT)
+s.wire(26, YT, t3a["g"][0], YT)
 
 # Oscillator cathode 3.3k || 25u
 s.wire(104, YT + 7.62, 104, YT + 11)
@@ -340,25 +365,25 @@ s.wire(144, PT_, 144, PT_ - 5)
 s.glabel("B+2", 144, PT_ - 5, 90)
 s.text("follower", 154, YT - 12.5, 1.3)
 
-# V3B cathode -> Depth pot (250k) with 100k shunt from wiper to KP end
+# V3B cathode -> Depth pot (250k) -> KP, with 100k from wiper to the V3B end
 s.wire(144, YT + 7.62, 144, YT + 18)
 s.wire(144, YT + 18, 174, YT + 18)
-s.sym("POT", "VR5", "250k", 174, YT + 14.19, lx=-11.6, ly=3.2)
+s.sym("POT", "VR5", "250k", 174, YT + 14.19, lx=-11.6, ly=-2.4)
 s.wire(174, YT + 10.38, 174, YT + 6)
-s.junction(174, YT + 6)
 s.glabel("KP", 174, YT + 6, 90)
-s.wire(179.08, YT + 14.19, 186, YT + 14.19)
-s.wire(186, YT + 14.19, 186, YT + 6)
-l11, r11 = s.series_h("R", "R11", "100k", 180, YT + 6)
-s.wire(174, YT + 6, l11, YT + 6)
-s.wire(r11, YT + 6, 186, YT + 6)
-s.text("Depth", 160, YT + 12.0, 1.3)
+s.junction(174, YT + 18)
+s.wire(179.08, YT + 14.19, 188, YT + 14.19)
+s.wire(188, YT + 14.19, 188, YT + 18)
+s.sym("R", "R11", "100k", 181, YT + 18, rot=90, lx=-3.2, ly=3.4)
+s.wire(174, YT + 18, 177.19, YT + 18)
+s.wire(184.81, YT + 18, 188, YT + 18)
+s.text("Depth", 162.4, YT + 8.0, 1.3)
 
 # ============================ POWER SUPPLY ===========================
 YPW = 204
 BY = YPW + 6
 s.text(
-    "Power supply — unnumbered PT, 5Y3GT (p. 1) / 5U4GA note (p. 2), "
+    "Power supply — unnumbered PT, 5U4GA (layout; the schematic letters 5Y3GT), "
     "3 × 16 µF · 450 V",
     218, 174, 1.5,
 )
@@ -376,10 +401,10 @@ s.gnd(pt["ht_ct"][0] + 8, pt["ht_ct"][1], 0)
 
 s.glabel("HT_A", 258, YPW - 14, 90)
 s.wire(258, YPW - 14, 258, YPW - 11.5)
-s.diode_tube("V6A", "5Y3GT", 258, YPW - 3.88, lx=-13.4)
+s.diode_tube("V6A", "5U4GA", 258, YPW - 3.88, lx=-13.4)
 s.glabel("HT_B", 270, YPW - 14, 90)
 s.wire(270, YPW - 14, 270, YPW - 11.5)
-s.diode_tube("V6B", "5Y3GT", 270, YPW - 3.88, lx=6.2)
+s.diode_tube("V6B", "5U4GA", 270, YPW - 3.88, lx=6.2)
 
 s.wire(258, YPW + 3.74, 258, BY)
 s.wire(270, YPW + 3.74, 270, BY)

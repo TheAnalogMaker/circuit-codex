@@ -6,9 +6,9 @@ era:
   start: 1955
   end: 1956
 wattage: 18
-tubes: [12AY7, 12AX7, 12AX7, 6V6GT, 6V6GT, 5Y3GT]
+tubes: [12AY7, 12AX7, 12AX7, 6V6GT, 6V6GT, 5U4GA]
 topology:
-  rectifier: { kind: tube, type: "5Y3GT" }
+  rectifier: { kind: tube, type: "5U4GA" }
   bias: cathode
   phase_inverter: paraphase
   tone_stack: single-knob
@@ -19,26 +19,22 @@ conventions:
   designators: functional   # role codes: RD0/RD1 droppers, RL plate loads, RK cathode resistors, CK bypass caps
   notation: us
 sources:
-  - desc: "Fender, \"Tremolux\" Model 5E9-A schematic and layout (drawing code D-EE), two pages: page 1 schematic and page 2 layout. Supplies every component value, the layout's printed voltages and the measurement notice (\"Voltages read to ground with electronic voltmeter. Values shown + or - 20%\"). The two pages disagree on the rectifier tube: page 1 letters \"5Y3GT\" while page 2 letters \"5U4GA\" with the note \"Model 5E9 uses 5Y3GT instead of 5U4GA\"; this page records 5Y3GT from the schematic and flags the layout note. Page 2 also carries the note \"Early models have switch on Depth control instead of Speed control. Circuit is same.\" No power rating is printed for the 2.5 kΩ and 22 kΩ rail droppers, no part numbers are printed for either transformer, and the output couplers print 400 V on page 1 (\".02-400\") and 600 V on page 2 (\".02 MFD. 600 VOLTS\"). Not reproduced here; archived at Schematic Heaven."
+  - desc: "Fender, \"Tremolux\" Model 5E9-A schematic and layout (drawing code D-EE), two pages: page 1 schematic and page 2 layout. Supplies every component value, the layout's printed voltages and the measurement notice (\"Voltages read to ground with electronic voltmeter. Values shown + or - 20%\"). The two pages letter different rectifier tubes: page 2 letters \"5U4GA\" with the note \"Model 5E9 uses 5Y3GT instead of 5U4GA\", and page 1 letters \"5Y3GT\"; this page records 5U4GA for the 5E9-A. Page 2 also carries the note \"Early models have switch on Depth control instead of Speed control. Circuit is same.\" No power rating is printed for the 2.5 kΩ and 22 kΩ rail droppers, no part numbers are printed for either transformer, and the output couplers print 400 V on page 1 (\".02-400\") and 600 V on page 2 (\".02 MFD. 600 VOLTS\"). Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/fenderamps/tremolux_5e9a_schem.pdf"
   - desc: "Mojotone/Ampwares, Fender field guide, \"Fender Narrow Panel Tweed Tremolux\". Supplies the 18 W rating and the approximate 1955–1956 production span for the 5E9-A within the 1955–1960 narrow-panel Tremolux run. Lists a 5U4GA rectifier for the 5E9-A (matching page 2 of drawing D-EE rather than page 1)."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-tremolux"
 verification:
   status: draft
-  # Draft reasons:
-  # (1) Page 1 (schematic) letters 5Y3GT while page 2 (layout) letters 5U4GA
-  #     with a footnote saying the 5E9 uses 5Y3GT instead of 5U4GA.
-  # (2) The tremolo bottle (V3) is excluded from the DC netlist because V3A is
-  #     a running phase-shift oscillator and V3B is direct-coupled to it. Because
-  #     V3B feeds DC into the phase inverter's shared cathode (KP) through the
-  #     250 kΩ Depth control, leaving V3 out leaves the unassisted inverter
-  #     cathode and plates below the layout's printed +2.4 V and +230 V.
-  # (3) The 6V6GT cathode voltage label on page 2 is slanted and slightly
-  #     smeared (+22.5 V vs +23.5 V).
-  # (4) No factory board-layout drawing is redrawn here yet; this entry lands
-  #     as a schematic-and-netlist draft.
+  # Open points:
+  # (1) Page 1 (schematic) letters 5Y3GT; page 2 (layout) letters 5U4GA and
+  #     gives the 5Y3GT to the 5E9. 5U4GA is recorded.
+  # (2) The tremolo bottle (V3) is not simulated. V3B's printed +205 V cathode
+  #     is a fixed source feeding the phase inverter's cathode through Depth.
+  # (3) Some printed digits are filled in: the 6V6GT cathode, V3A's plate, the
+  #     reservoir and the footswitch reading (see voltages.yaml).
+  # (4) No factory board-layout drawing is redrawn here yet.
 added: 2026-12-22
 contributors: [TheAnalogMaker]
 
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V3: "excluded — the tremolo bottle: a running phase-shift oscillator (V3A) and the cathode follower direct-coupled to its swinging plate (V3B); neither has a static operating point, and notes.md reports a sensitivity run showing V3B's DC bleed into the phase-inverter cathode"
+  V3: "excluded — the tremolo bottle: a running phase-shift oscillator (V3A) and the cathode follower direct-coupled to its swinging plate (V3B); neither has a static operating point. The netlist holds V3B's cathode at its printed +205 V as an input, to feed the phase-inverter cathode through Depth"

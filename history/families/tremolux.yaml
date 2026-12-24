@@ -36,15 +36,14 @@ models:
     years: { start: 1955, end: 1956 }
     wattage: 18
     output: "push-pull 2x6V6GT"
-    tubes: [12AY7, 12AX7, 12AX7, 6V6GT, 6V6GT, 5Y3GT]
+    tubes: [12AY7, 12AX7, 12AX7, 6V6GT, 6V6GT, 5U4GA]
     key_change: >-
       Still cathode-biased, with a floating-paraphase phase inverter and a
       phase-shift tremolo driving a cathode follower into the phase inverter's
-      cathode. The two pages of drawing D-EE disagree on the rectifier: page 1
-      (schematic) prints 5Y3GT while page 2 (layout) prints 5U4GA with the note
-      "Model 5E9 uses 5Y3GT instead of 5U4GA" (the Mojotone/Ampwares field guide
-      lists 5U4GA). The 5G9 drawing that follows carries a note reading "Late
-      5E9-A models are similar to this model", which makes this revision the one
+      cathode. The rectifier is 5U4GA on the layout page of drawing D-EE, whose
+      note gives the 5Y3GT to the 5E9; the schematic page still prints 5Y3GT
+      (the Mojotone/Ampwares field guide also lists 5U4GA). The 5G9 drawing
+      that follows carries a note reading "Late 5E9-A models are similar to this model", which makes this revision the one
       that shades into its successor; it is a resemblance the factory itself
       recorded, and not a merger of the two designations.
     circuit_ref: "5e9a"

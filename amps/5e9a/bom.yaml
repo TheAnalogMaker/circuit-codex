@@ -2,14 +2,18 @@
 # schematic, page 2 layout). Every reference designator matches
 # schematic.kicad_sch and is cross-checked by pipeline/validate.py in both
 # directions. House units follow docs/lettering-conventions.md.
-notes: "Both input channels take two jacks on two 68 kΩ stoppers over a single 1 MΩ grid leak attached to jack 1's tip. The rectifier is lettered 5Y3GT on page 1 (schematic) and 5U4GA on page 2 (layout, with a note saying the 5E9 uses 5Y3GT instead of 5U4GA); this parts list records 5Y3GT from the schematic and flags the layout note. Neither page prints a wattage for the two rail droppers (RD0, RD1), a taper for any potentiometer, or part numbers for the power and output transformers. The schematic prints 400 V for the output couplers (C6, C7) where the layout prints 600 V. The tremolo bottle's parts are listed in full, though neither half's DC operating point is in the netlist. Parts drawn only as annotations — mains capacitor, fuse, power switch, pilot lamp, speaker jack and tremolo footswitch jack — are listed without designators."
+notes: "Both input channels take two jacks on two 68 kΩ stoppers over a single 1 MΩ grid leak attached to jack 1's tip. The rectifier is lettered 5U4GA on page 2 (layout), whose note gives the 5Y3GT to the 5E9, and 5Y3GT on page 1 (schematic); this parts list records 5U4GA. Neither page prints a wattage for the two rail droppers (RD0, RD1), a taper for any potentiometer, or part numbers for the power and output transformers. The schematic prints 400 V for the output couplers (C6, C7) where the layout prints 600 V. The tremolo bottle's parts are listed in full, though neither half is simulated; V3B's printed cathode voltage is an input to the netlist. Parts drawn only as annotations — mains capacitor, fuse, power switch, pilot lamp and tremolo footswitch jack — are listed without designators."
 items:
   # --- Channel 1 input (V1A) ---
+  - { ref: JI1, part: "Jack socket, switched", value: "1/4 in", role: "Channel 1 input 1 — its shunt contact grounds the tip with nothing plugged in" }
+  - { ref: JI2, part: "Jack socket, switched", value: "1/4 in", role: "Channel 1 input 2 — its shunt contact returns to input 1's tip" }
   - { ref: R1n, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 1 input grid stopper (jack 1)" }
   - { ref: R2n, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 1 input grid stopper (jack 2)" }
   - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 1 input grid leak, from jack 1 tip to ground" }
   - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ", role: "V1A plate load (to +290 V)" }
   # --- Channel 2 input (V1B) ---
+  - { ref: JI3, part: "Jack socket, switched", value: "1/4 in", role: "Channel 2 input 1 — its shunt contact grounds the tip with nothing plugged in" }
+  - { ref: JI4, part: "Jack socket, switched", value: "1/4 in", role: "Channel 2 input 2 — its shunt contact returns to input 1's tip" }
   - { ref: R3n, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 2 input grid stopper (jack 1)" }
   - { ref: R4n, part: "Carbon comp resistor", value: "68 kΩ", role: "Channel 2 input grid stopper (jack 2)" }
   - { ref: RG2, part: "Carbon comp resistor", value: "1 MΩ", role: "Channel 2 input grid leak, from jack 1 tip to ground" }
@@ -46,14 +50,15 @@ items:
   - { ref: C8, part: "Film capacitor", value: "0.02 µF · 600 V", role: "Oscillator phase-shift cap, plate side (voltage rating printed on page 2)" }
   - { ref: C9, part: "Film capacitor", value: "0.01 µF · 600 V", role: "Oscillator phase-shift cap, middle (voltage rating printed on page 2)" }
   - { ref: C10, part: "Film capacitor", value: "0.01 µF · 600 V", role: "Oscillator phase-shift cap, grid side (voltage rating printed on page 2)" }
-  - { ref: VR4, part: "Potentiometer", value: "2 MΩ", role: "Speed control with oscillator switch (early models put the switch on Depth instead). No taper printed" }
+  - { ref: VR4, part: "Potentiometer", value: "2 MΩ", role: "Speed control. No taper printed" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Oscillator switch on the Speed control, in series between its track and the ladder (early models have it on Depth instead)" }
   - { ref: R7, part: "Carbon comp resistor", value: "220 kΩ", role: "Speed control shunt from wiper to ground end" }
-  - { ref: R8, part: "Carbon comp resistor", value: "1 MΩ", role: "Oscillator phase-shift mid-node return to ground" }
+  - { ref: R8, part: "Carbon comp resistor", value: "1 MΩ", role: "Middle ladder node (C9/C10) to ground" }
   - { ref: R9, part: "Carbon comp resistor", value: "1 MΩ", role: "Oscillator grid leak to ground" }
-  - { ref: R10, part: "Carbon comp resistor", value: "10 MΩ", role: "Oscillator grid pull-up to +290 V rail" }
+  - { ref: R10, part: "Carbon comp resistor", value: "10 MΩ", role: "+290 V rail to the middle ladder node (C9/C10/R8), where the footswitch jack also connects" }
   - { ref: VR5, part: "Potentiometer", value: "250 kΩ", role: "Depth control — bridges V3B's cathode directly to V2's shared cathode. No taper printed" }
-  - { ref: R11, part: "Carbon comp resistor", value: "100 kΩ", role: "Depth control shunt from wiper to the V2-cathode end" }
-  - { ref: "—", part: "Jack", value: "closed-circuit", role: "Tremolo footswitch jack — grounds V3A's grid to stop oscillation (annotation only)" }
+  - { ref: R11, part: "Carbon comp resistor", value: "100 kΩ", role: "Depth control shunt, from the wiper to the V3B-cathode end" }
+  - { ref: "—", part: "Jack", value: "open-circuit", role: "Tremolo footswitch jack — the footswitch grounds the middle ladder node (C9/C10/R8) to stop oscillation. Neither page draws a shunt contact on it (annotation only)" }
   # --- Power supply ---
   - { ref: RD0, part: "Power resistor", value: "2.5 kΩ", role: "Rail dropper +395 V → +370 V (6V6GT screens and V3B plate); wattage not printed" }
   - { ref: RD1, part: "Power resistor", value: "22 kΩ", role: "Rail dropper +370 V → +290 V (V1, V2 and R10); wattage not printed" }
@@ -66,12 +71,12 @@ items:
   - { ref: V3, part: "Preamp tube", value: "12AX7", role: "Tremolo phase-shift oscillator (V3A) and cathode follower (V3B)" }
   - { ref: V4, part: "Power tube", value: "6V6GT", role: "Push-pull output (upper/hot side)" }
   - { ref: V5, part: "Power tube", value: "6V6GT", role: "Push-pull output (lower/cold side)" }
-  - { ref: V6, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier (V6A/V6B) — printed 5Y3GT on page 1, 5U4GA on page 2 (see notes)" }
+  - { ref: V6, part: "Rectifier tube", value: "5U4GA", role: "Full-wave rectifier (V6A/V6B) — page 2 (layout) prints 5U4GA and gives the 5Y3GT to the 5E9; page 1 (schematic) prints 5Y3GT" }
   # --- Transformers and chassis hardware ---
   - { ref: T1, part: "Power transformer", value: "unnumbered", role: "HT + 5 V rectifier filament + 6.3 V heaters — no part number or winding voltage printed on either page" }
   - { ref: T2, part: "Output transformer", value: "unnumbered", role: "Push-pull output — no part number or impedance printed on either page" }
+  - { ref: JSP, part: "Jack socket, switched", value: "1/4 in", role: "Speaker jack across the output-transformer secondary — its shunt contact shorts the secondary to ground with nothing plugged in" }
   - { ref: "—", part: "Fuse", value: "2 A", role: "AC mains fuse (annotation only)" }
   - { ref: "—", part: "Switch", value: "SPST", role: "AC power switch (annotation only)" }
   - { ref: "—", part: "Film capacitor", value: "0.05 µF · 600 V", role: "Mains-to-chassis capacitor (annotation only)" }
   - { ref: "—", part: "Pilot lamp", value: "6.3 V", role: "Pilot light (annotation only)" }
-  - { ref: "—", part: "Jack", value: "closed-circuit", role: "Speaker jack across the output-transformer secondary (annotation only)" }

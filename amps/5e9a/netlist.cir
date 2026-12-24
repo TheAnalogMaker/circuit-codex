@@ -2,17 +2,19 @@
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5E9-A
 * (D-EE) drawing's component values (see meta.yaml); no drawing reproduced.
 *
-* RECTIFIER NOTE. Page 1 (schematic, D-EE) letters the rectifier 5Y3GT, while
-* page 2 (layout, D-EE) letters 5U4GA with the note "MODEL 5E9 USES 5Y3GT
-* INSTEAD OF 5U4GA". Nothing in this netlist instantiates a rectifier model:
+* RECTIFIER NOTE. Page 2 (layout, D-EE) letters the rectifier 5U4GA and notes
+* that the 5E9 uses 5Y3GT instead; page 1 (schematic, D-EE) letters 5Y3GT. This
+* circuit records 5U4GA. Nothing in this netlist instantiates a rectifier model:
 * like every rectifier in this corpus, the power-transformer secondary,
 * rectifier and reservoir capacitor are replaced by an ideal DC source at the
-* first rail (BP1 = +395 V, printed on page 2).
+* first rail (BP1 = +395 V, printed on page 2; its middle digit is partly filled
+* in and could be read as 8, +385 V).
 *
-* DC CONVENTIONS. One node is driven, BP1 = +395 V, printed at the reservoir
-* on the layout sheet (page 2). Every downstream rail and tube pin is DERIVED:
+* DC CONVENTIONS. Two printed figures are driven: BP1 = +395 V at the
+* reservoir, and K3B = +205 V at V3B's cathode (see V3 below). Both are INPUTS
+* read from the layout sheet (page 2), not results. The rest is DERIVED:
 *   BP1 -> RD0 2.5k -> BP2  (screens and V3B plate, printed +370 V)
-*   BP2 -> RD1 22k  -> BP3  (preamp, phase inverter and R10, printed +290 V)
+*   BP2 -> RD1 22k  -> BP3  (preamp and phase inverter, printed +290 V)
 * OT primary DCR is omitted, so both 6V6GT plates and the centre tap share BP1.
 * The two wiper-fed 1 MOhm volume controls put their two whole tracks in
 * parallel from the mixing node (V2A grid) to ground, whatever the knobs say,
@@ -23,19 +25,17 @@
 * across the phase-inverter plates). Caps into the abstracted volume/tone
 * network and the three 16 uF filter cans are omitted.
 *
-* EXCLUDED — the whole tremolo bottle, V3. V3A is a running phase-shift
-* oscillator whose printed pins (+235 V plate, +25 V grid with footswitch open,
-* and the "+2.1 V / +4.5 V" cathode note) reflect oscillating averages rather
-* than static bias; V3B is a cathode follower direct-coupled to V3A's swinging
-* plate (printed +205 V at its cathode). Unlike the 5G9, however, V3B DOES
-* couple DC straight into the audio path: it connects through the 250 kOhm
-* Depth control (shunted by 100 kOhm from wiper to the V2 end) to the phase
-* inverter's shared cathode node KP (1.5 kOhm to ground). Leaving V3 out
-* therefore drops KP from the printed +2.4 V to ~1.62 V and drops the V2
-* plates from +230 V to ~164 V. notes.md reports a sensitivity run with V3B
-* held at the printed +235 V grid voltage: at Rdepth = 250 kOhm (minimum
-* depth), KP lands at +2.39 V, P2A/P2B at +217 V, BP3 at +289.6 V and
-* PAY1/PAY2 at +148.8 V.
+* V3 IS NOT SIMULATED. V3A is a running phase-shift oscillator with no static
+* operating point, and V3B is a cathode follower direct-coupled to its plate.
+* But V3B's cathode feeds DC through the 250 kOhm Depth control into the phase
+* inverter's shared cathode KP, so leaving that path out would starve KP. VK3B
+* therefore holds V3B's cathode at the +205 V printed on page 2, and RDEP
+* carries the current to KP. +205 V is a printed figure, never a match.
+* DEPTH SETTING: minimum. R11 (100 kOhm) runs from the Depth wiper to the V3B
+* end, so with the wiper at that end R11 is shorted and the full 250 kOhm is in
+* circuit. With the wiper at the KP end R11 parallels the whole track: 71.4 kOhm,
+* maximum depth (notes.md gives that run). V3's own draw on BP2, and the 10 MOhm
+* R10 from BP3 to the middle of V3A's ladder, are not loaded here.
 .include models/12ay7.inc
 .include models/12ax7.inc
 .include models/6v6gt.inc
@@ -47,13 +47,17 @@ RD0 BP1 BP2 2500
 RD1 BP2 BP3 22k
 
 * --- V1 (12AY7): two identical channel input stages, shared 820 Ohm cathode.
-*     The 68k jack stoppers carry no DC grid current and are DC-transparent.
+*     Nothing plugged in: jack 1's shunt contact grounds its tip and jack 2's
+*     returns to jack 1's tip, so both 68k stoppers run from the grid to ground
+*     and the 1M leak on jack 1's tip is shorted. No grid current flows.
 RL1 BP3 PAY1 100k
 XV1A PAY1 GAY1 KAY 12AY7
-RG1 GAY1 0 1meg
+R1n GAY1 0 68k
+R2n GAY1 0 68k
 RL2 BP3 PAY2 100k
 XV1B PAY2 GAY2 KAY 12AY7
-RG2 GAY2 0 1meg
+R3n GAY2 0 68k
+R4n GAY2 0 68k
 RK1 KAY 0 820
 CK1 KAY 0 25u
 
@@ -69,6 +73,10 @@ XV2B P2B G2B KP 12AX7
 RK2 KP 0 1.5k
 CK2 KP 0 25u
 C5 P2A P2B 100p
+
+* --- V3B's printed cathode voltage feeding KP through Depth at minimum.
+VK3B K3B 0 DC 205
+RDEP K3B KP 250k
 
 * --- Output pair 6V6GT (cathode bias, no screen resistors, no NFB).
 *     V4 grid leak (RG4 220k) returns to V2B grid (G2B) over RPB (6.8k) to gnd;
