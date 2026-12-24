@@ -326,6 +326,10 @@ UNCHECKED_NETWORKS = {
              "Treble pot of unprinted value over 0.01 uF; 100 kOhm linking the two wipers "
              "to the top of the 1 MOhm log Volume pot) plus a 6-position FAC series-cap "
              "selector after V1B. No lab model.",
+    "6g13a": "Tapped-treble ladder on both channels (100 kOhm slope, 250 pF treble, "
+             "350 kOhm / 70 kOhm tap Treble pot, 0.003 uF cold-lug bleed, 0.1 uF to "
+             "tap, 0.02 uF to 6.8 kOhm Bass foot, 250 kOhm-A Bass rheostat; K-FJ). "
+             "Same topology as 6G6-B Normal; no corpus.js preset yet.",
 }
 
 

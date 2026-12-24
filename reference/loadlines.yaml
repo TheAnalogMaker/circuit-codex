@@ -814,6 +814,33 @@ stages:
   ot_primary_note: 45217 — Push-pull output (factory label TR3-45217; impedance ratio not printed)
   sim_ip_ma: 12.6715
   sim_ig2_ma: 0.0246
+- amp: '6g13a'
+  name_style: Brown Vibrasonic-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: B_RES
+  plate_v: 450.0
+  screen_node: S71
+  screen_v: 447.967
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G71
+  grid_v: -55.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -55.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 45550 (16 Ω) / 45548 (8 Ω) — Push-pull output transformer (two impedance variants listed
+    on K-FJ)
+  sim_ip_ma: 18.2769
+  sim_ig2_ma: 0.0694
 - amp: '6g16'
   name_style: Brown Vibroverb-style
   tube: '6L6GC'

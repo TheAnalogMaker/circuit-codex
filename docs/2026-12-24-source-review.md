@@ -389,3 +389,15 @@ Every part value, connection and tube pin matched. Fixed:
 
 Open: the .003 capacitor on the Normal channel is poorly formed on both pages, and neither
 page draws the ground side of the pedal jack.
+
+### 6G13-A (Fender drawing K-FJ, schematic and layout)
+
+Every connection and tube pin matched. Fixed:
+
+- One supply was entered as 447 V. Both pages print 448 V.
+- Two vibrato voltages were misread in the notes: 170 V and 175 V, not 190 V and 195 V.
+
+Open: the first digit of the resistor between the vibrato tube and the Intensity control is
+filled with ink. It looks like 8.2 MΩ on the schematic and 2.2 MΩ on the layout; the page
+draws 2.2 MΩ and says so. The vibrato tube is not simulated, so its supply simulates 12 %
+above the printed 350 V.
