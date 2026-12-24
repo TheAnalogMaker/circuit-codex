@@ -2,7 +2,12 @@
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
 * "DELUXE REVERB-AMP AA763" (drawing code J-FC) component values (see meta.yaml);
 * no drawing reproduced. Preamp bottles are labelled 7025 (12AX7 alias) except
-* the tremolo bottle (12AX7); reverb driver and phase inverter are 12AT7.
+* the tremolo bottle (12AX7); reverb driver (V3) and phase inverter (V6) are 12AT7.
+*
+* Tube numbering follows the physical J-FC layout page (right to left from the
+* Normal inputs): V1 Normal 7025, V2 Vibrato 7025, V3 Reverb driver 12AT7,
+* V4 Reverb recovery (1-2-3) & mix driver (6-7-8) 7025, V5 Tremolo 12AX7,
+* V6 Phase inverter 12AT7, V7/V8 6V6GT output pair, V9 GZ34 rectifier.
 *
 * Differences from AB763 (C-FD) that affect the DC netlist:
 *   - Phase inverter plate loads are BOTH 100k 5% (AB763 uses 82k / 100k 5%).
@@ -15,45 +20,60 @@
 *
 * SHARED CATHODE NETWORKS (boxed [A] and [E] on J-FC):
 *   [A] = node KA — Normal 2nd stage (V1b) + Vibrato 2nd stage (V2b) -> single 820 / 25 uF.
-*   [E] = node KE — Mix driver (V3a) + Reverb recovery (V3b) -> single 820 / 25 uF.
+*   [E] = node KE — Reverb recovery (V4a) + Mix driver (V4b) -> single 820 / 25 uF.
 *
-* DC conventions: BP1 = +415 V (6V6 plates / screens / post-choke [B], OT primary DCR
-* omitted) and BC = +325 V (node [C], PI plates). Preamp rail BD (node [D]) is derived
-* from BC through RD2 (10k) and carries all six 100k-loaded preamp triodes.
-* Reverb driver hangs from BP1 through TR4 (125A20B) primary DCR (modeled 200 Ohm).
+* INPUTS are modelled with nothing plugged in: jack 1's switch contact grounds
+* its tip (shorting out the 1M leak RGN1/RGV1) and jack 2's contact ties its
+* tip to jack 1's, so each first grid returns to ground through its two 68k
+* stoppers in parallel. With no DC grid current this moves nothing.
+*
+* DC conventions — RAILS. Choke TR2 (125C3A) and OT TR3 (125A1A) winding DCRs
+* are not printed on J-FC. Both ends of the choke are therefore driven at their
+* printed figures: BP1 = +420 V (post-standby OT primary centre tap and choke
+* input; output plates share BP1 with primary DCR omitted and voltages.yaml
+* sets output_plate_chart: 415 for the printed +415 V plate figure) and
+* BP2 = +415 V (post-choke node [B], feeding the 470 Ohm 1W screen stoppers,
+* TR4 primary, tremolo and the dropper chain). Both lower rails are derived
+* through the drawn 10k droppers:
+*   BP2 (+415 V) -> RD1 (10k) -> BC (node [C], printed +325 V, PI plates)
+*                -> RD2 (10k) -> BD (node [D], unprinted, all six preamp plates).
+* Reverb driver hangs from BP2 through TR4 (125A20B) primary DCR (modeled 200 Ohm).
 * Fixed-bias supply (470 1W + diode + 25 uF 50 V + 10k-L/10k) is modeled as -35 V.
-* Excluded: tremolo oscillator V5 (12AX7) — running phase-shift oscillator returning
-* to BP1 ([B]), so omitting it moves no gated node.
+* Excluded: tremolo bottle V5 (12AX7) — running phase-shift oscillator returning
+* to BP2 ([B]), so omitting it moves no gated node.
 .include models/12ax7.inc
 .include models/12at7.inc
 .include models/6v6gt.inc
 
-VBP1 BP1 0 DC 415
-VBC  BC  0 DC 325
+VBP1  BP1   0 DC 420
+VBP2  BP2   0 DC 415
 VBIAS NBIAS 0 DC -35
 
-RD2 BC BD 10k
+RD1 BP2 BC 10k
+RD2 BC  BD 10k
 
-* --- Normal channel input V1a (12AX7): 100k plate, 1.5k/25u cathode, 1M grid leak.
+* --- Normal channel input V1a (7025 = 12AX7): 100k plate, 1.5k/25u cathode.
 RLN1 BD PN1 100k
 XV1A PN1 GN1 KN1 12AX7
-RGN1 GN1 0 1meg
+R1n GN1 0 68k
+R2n GN1 0 68k
 RKN1 KN1 0 1500
 CKN1 KN1 0 25u
 
-* --- Normal channel 2nd stage V1b (12AX7): 100k plate, grid via 1M volume pot, cathode [A] = KA.
+* --- Normal channel 2nd stage V1b (7025): 100k plate, grid via 1M volume pot, cathode [A] = KA.
 RLN2 BD PN2 100k
 XV1B PN2 GN2 KA 12AX7
 RGN2 GN2 0 1meg
 
-* --- Vibrato channel input V2a (12AX7): 100k plate, 1.5k/25u cathode, 1M grid leak.
+* --- Vibrato channel input V2a (7025): 100k plate, 1.5k/25u cathode.
 RLV1 BD PV1 100k
 XV2A PV1 GV1 KV1 12AX7
-RGV1 GV1 0 1meg
+R1v GV1 0 68k
+R2v GV1 0 68k
 RKV1 KV1 0 1500
 CKV1 KV1 0 25u
 
-* --- Vibrato channel 2nd stage V2b (12AX7): 100k plate, grid via 1M volume pot, cathode [A] = KA.
+* --- Vibrato channel 2nd stage V2b (7025): 100k plate, grid via 1M volume pot, cathode [A] = KA.
 RLV2 BD PV2 100k
 XV2B PV2 GV2 KA 12AX7
 RGV2 GV2 0 1meg
@@ -62,27 +82,27 @@ RGV2 GV2 0 1meg
 RKV2 KA 0 820
 CKV2 KA 0 25u
 
-* --- Reverb recovery V3b (12AX7): 100k plate, 220k grid return, cathode [E] = KE.
-RLR1 BD PR1 100k
-XV3B PR1 GR1 KE 12AX7
-RGR1 GR1 0 220k
-
-* --- Vibrato/reverb mix driver V3a (12AX7): 100k plate, 220k grid return, cathode [E] = KE.
-RLD1 BD PD1 100k
-XV3A PD1 GD1 KE 12AX7
-RGD2 GD1 0 220k
-
-* --- Shared cathode network [E]: single 820 Ohm / 25 uF for V3a and V3b.
-RKR1 KE 0 820
-CKR1 KE 0 25u
-
-* --- Reverb driver V4 (12AT7, paralleled): 2.2k/25u cathode, 1M grid leak, TR4 DCR 200 Ohm.
-RTR4 BP1 PRD 200
-XV4A PRD GRD KRD 12AT7
-XV4B PRD GRD KRD 12AT7
+* --- Reverb driver V3 (12AT7, paralleled): 2.2k/25u cathode, 1M grid leak, TR4 DCR 200 Ohm.
+RTR4 BP2 PRD 200
+XV3A PRD GRD KRD 12AT7
+XV3B PRD GRD KRD 12AT7
 RGRD GRD 0 1meg
 RKRD KRD 0 2.2k
 CKRD KRD 0 25u
+
+* --- Reverb recovery V4a (7025, pins 1-2-3): 100k plate, 220k grid return, cathode [E] = KE.
+RLR1 BD PR1 100k
+XV4A PR1 GR1 KE 12AX7
+RGR1 GR1 0 220k
+
+* --- Vibrato/reverb mix driver V4b (7025, pins 6-7-8): 100k plate, 220k grid return, cathode [E] = KE.
+RLD1 BD PD1 100k
+XV4B PD1 GD1 KE 12AX7
+RGD2 GD1 0 220k
+
+* --- Shared cathode network [E]: single 820 Ohm / 25 uF for V4a and V4b.
+RKR1 KE 0 820
+CKR1 KE 0 25u
 
 * --- Phase inverter V6 (12AT7 LTP): BOTH plate loads 100k 5% on J-FC; 470 cathode
 *     to tail junction JPI, 27k tail from JPI to feedback node NFB (820 / 47 junction).
@@ -97,13 +117,13 @@ RT2 JPI NFB 27k
 RNF2 NFB 0 47
 RNFB NFB 0 820
 
-* --- Output pair 6V6GT (fixed bias -35 V): 220k 5% grid leaks, 470 1W screens, plates at BP1.
+* --- Output pair 6V6GT (fixed bias -35 V): 220k 5% grid leaks, 470 1W screens off BP2, plates on BP1.
 RGL1 NBIAS G61 220k
 XV7 BP1 S61 G61 0 6V6GT
-RS1 BP1 S61 470
+RS1 BP2 S61 470
 RGL2 NBIAS G62 220k
 XV8 BP1 S62 G62 0 6V6GT
-RS2 BP1 S62 470
+RS2 BP2 S62 470
 
 * PI-plate -> 6V6-grid coupling caps (0.1u, DC-open).
 C1 PPIA G61 0.1u

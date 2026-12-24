@@ -15,22 +15,24 @@ models:
     years: { start: 1963, end: 1964 }
     wattage: 22
     output: "push-pull 2x6V6"
-    tubes: [12AX7, 12AX7, 12AX7, 12AT7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+    tubes: [12AX7, 12AX7, 12AT7, 12AX7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
     key_change: >-
-      The first Deluxe Reverb (drawing code J-FC): a 22 W blackface platform with a
-      Normal channel and a Vibrato channel carrying integrated spring reverb and
-      optocoupler tremolo, fixed bias, a 12AT7 long-tailed-pair phase inverter and a
-      GZ34 rectifier. Compared with the later AB763 (C-FD), J-FC uses 0.033 µF
-      middle-leg tone-stack capacitors on both channels (rather than 0.047 µF), a
-      4.7 MΩ dry-path mixing resistor (rather than 3.3 MΩ), matched 100 kΩ · 5%
-      phase-inverter plate loads (rather than 82 kΩ / 100 kΩ · 5%) with a 27 kΩ tail
-      resistor (rather than 22 kΩ), a 56 kΩ tremolo lamp-driver cathode resistor with
-      +5.0 V printed (rather than 100 kΩ and +17.0 V), and no 1.5 kΩ output-tube grid
-      stoppers on either the schematic or the layout page.
+      The first Deluxe Reverb (drawing code J-FC): a blackface platform (rated 22 W in
+      secondary sources; J-FC prints no wattage or dates) with a Normal channel and a
+      Vibrato channel carrying integrated spring reverb and optocoupler tremolo, fixed
+      bias, a 12AT7 long-tailed-pair phase inverter and a GZ34 rectifier. Compared with
+      the later AB763 (C-FD), J-FC uses 0.033 µF middle-leg tone-stack capacitors on
+      both channels (rather than 0.047 µF), a 4.7 MΩ dry-path mixing resistor (rather
+      than 3.3 MΩ), matched 100 kΩ · 5% phase-inverter plate loads (rather than
+      82 kΩ / 100 kΩ · 5%) with a 27 kΩ tail resistor (rather than 22 kΩ), a 56 kΩ
+      tremolo lamp-driver cathode resistor with +5.0 V printed (rather than 100 kΩ and
+      +17.0 V), and no 1.5 kΩ output-tube grid stoppers on either the schematic or the
+      layout page.
     circuit_ref: "aa763-dr"
     sources:
       - desc: "Fender, \"DELUXE REVERB-AMP AA763\" schematic and layout (drawing code J-FC). Supplies every component value, the printed voltage chart and the transformer part numbers (125P23B, export 125P33A, 125C3A, 125A1A, 125A20B). Not reproduced here."
-      - desc: "Wikipedia, \"Fender Deluxe Amplifier\". Supplies the 1963 blackface transition and the Deluxe Reverb spin-off with integrated spring reverb (22 W, adjustable fixed bias, 12AT7 phase inverter)."
+        url: "https://schematicheaven.net/fenderamps/deluxe_reverb_aa763_schem.pdf"
+      - desc: "Wikipedia, \"Fender Deluxe Amplifier\". Supplies the 1963–1964 blackface transition and the Deluxe Reverb spin-off context (22 W nominal rating, adjustable fixed bias, 12AT7 phase inverter)."
         url: "https://en.wikipedia.org/wiki/Fender_Deluxe_Amp"
   - designation: "AB763"
     name: "Deluxe Reverb AB763 (blackface)"
