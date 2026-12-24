@@ -1,0 +1,26 @@
+# amps/6g13a/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/6g13a/schematic.kicad_sch and netlist.cir.
+
+anchors:
+  TR3.1: B_RES             # OT primary, V7 plate end — primary DCR omitted
+  TR3.2: B_RES             # OT primary centre tap
+  TR3.3: B_RES             # OT primary, V8 plate end
+  TR3.4: "0"               # OT secondary hot — secondary DCR folded into ground
+                           # (the RNFB return)
+
+symbols:
+  # Input 1 uses a shorting jack (cx:JACK_SW) whose normalling contact grounds
+  # the tip when unplugged, so at DC with nothing plugged in the grid returns
+  # through the 68 kΩ stopper (R1H / R2H) rather than the 1 MΩ leak (RG1A /
+  # RG1B) across the jack. Same idiom as amps/5f10/sch_map.yaml.
+  RG1A: R1H
+  RG1B: R2H
+
+element_pins:
+  # netlist RG2A / RG2B (1 MΩ to ground) stand for the DC grid return of V2A /
+  # V2B through each channel's 1 MΩ-A Volume pot (wiper -> grounded cold lug).
+  RG2A: [VRV1.2, VRV1.3]
+  RG2B: [VRV2.2, VRV2.3]
+
+# Do NOT set schematic_claim: verified until a maintainer reviews the sheet.

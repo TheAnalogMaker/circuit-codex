@@ -228,6 +228,10 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "6g13a": "Tapped-treble ladder on both channels (100 kOhm slope, 250 pF treble, "
+             "350 kOhm / 70 kOhm tap Treble pot, 0.003 uF cold-lug bleed, 0.1 uF to "
+             "tap, 0.02 uF to 6.8 kOhm Bass foot, 250 kOhm-A Bass rheostat; K-FJ). "
+             "Same topology as 6G6-B Normal; no corpus.js preset yet.",
 }
 
 

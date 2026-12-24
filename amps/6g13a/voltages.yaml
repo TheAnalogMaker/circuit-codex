@@ -1,0 +1,43 @@
+# Printed voltages read from the published Fender "Vibrasonic" Model 6G13-A
+# schematic (drawing code K-FJ, page 1) and cross-checked against the layout
+# (page 2). Both pages' notice reads: "Voltages read to ground with electronic
+# voltmeter. Values shown + or - 20%". Tube pins therefore get 20%; rails get
+# tighter internal targets.
+#
+# Only B_RES (+450 V ahead of choke TR2, where OT TR3's centre tap lands),
+# A (+448 V after choke TR2, feeding the 5881 screens and both dropper
+# branches) and NBIAS (-55 V fixed bias) are driven as ideal DC sources.
+# Every other node below is solved through resistors lettered on K-FJ.
+source: "Fender Vibrasonic Model 6G13-A schematic and layout (K-FJ). Page 1:
+  +450 (after standby, ahead of choke TR2), +448 (post-choke node [A] and
+  both 5881 plates), +415 (PI rail), +300 (channel rail [B]), +370 (vibrato
+  pair rail [C]), +350 (oscillator/CF rail), +190/+1.5 (V1A, V1B), +190/+1.5
+  (V2A, V2B shared [D]), +190/+1.6 (V3A oscillator, excluded), +195 (V3B CF
+  cathode, excluded), +295/+70 (V4B LFO cathodyne), +330/+3.5 (V5A, V5B
+  shared), +295/+290/+32 (V6 LTP PI), -55 (fixed bias). Page 2 confirms all
+  socket pin voltages and the +450/+448/+415/+370/+350/+300 rail labels."
+nodes:
+  B_PI:  { chart: 415, tol_pct: 8, note: "phase-inverter supply, after the 4.7 kΩ · 1 W dropper from post-choke node [A]" }
+  B:     { chart: 300, tol_pct: 10, note: "channel preamp rail [B], after the 27 kΩ · 1 W dropper from +415 V" }
+  C:     { chart: 370, tol_pct: 10, note: "vibrato-pair supply [C], after the 27 kΩ · 1 W dropper from [A]. On p. 1 V4B also draws from C; on p. 2 V4B jumps to the +350 V rail. Simulates slightly high because V3A/V3B (excluded) also draw through this dropper" }
+  B_OSC: { chart: 350, tol_pct: 10, note: "vibrato oscillator/CF rail, after the 27 kΩ · 1 W dropper from [C]. V3A and V3B are excluded from the DC model (no static point), so no DC load remains on B_OSC and it floats at C's simulated voltage" }
+  P1A:   { chart: 190, tol_pct: 20, note: "Vibrato first stage plate (V1A, 100 kΩ load off [B])" }
+  K1A:   { chart: 1.5, tol_pct: 20, note: "Vibrato first stage cathode (1.5 kΩ / 25 µF)" }
+  P1B:   { chart: 190, tol_pct: 20, note: "Normal first stage plate (V1B, 100 kΩ load off [B])" }
+  K1B:   { chart: 1.5, tol_pct: 20, note: "Normal first stage cathode (1.5 kΩ / 25 µF)" }
+  P2A:   { chart: 190, tol_pct: 20, note: "Vibrato second stage plate (V2A, 100 kΩ + 10 kΩ off [B])" }
+  P2B:   { chart: 190, tol_pct: 20, note: "Normal second stage plate (V2B, 100 kΩ load off [B])" }
+  K2:    { chart: 1.5, tol_pct: 20, note: "both second stages' joined cathodes ([D], 820 Ω / 25 µF)" }
+  P4B:   { chart: 295, tol_pct: 20, note: "LFO cathodyne phase splitter plate (V4B, 56 kΩ load to [C] on p. 1, +350 V on p. 2)" }
+  K4B:   { chart: 70,  tol_pct: 20, note: "LFO cathodyne phase splitter cathode (1.5 kΩ + 56 kΩ)" }
+  PV1:   { chart: 330, tol_pct: 20, note: "harmonic vibrato high-band plate (V5A, 100 kΩ · 5% load off [C])" }
+  PV2:   { chart: 330, tol_pct: 20, note: "harmonic vibrato low-band plate (V5B, 100 kΩ · 5% load off [C])" }
+  KV:    { chart: 3.5, tol_pct: 20, note: "harmonic vibrato pair's joined cathodes (4.7 kΩ / 4 µF)" }
+  PPIA:  { chart: 295, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% (hot) side (V6A)" }
+  PPIB:  { chart: 290, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% (cold) side (V6B)" }
+  KPI:   { chart: 32,  tol_pct: 20, note: "phase-inverter joined cathodes (above 820 Ω)" }
+  JPI:   { chart: null, note: "phase-inverter tail junction (820 Ω / 6.8 kΩ), grid-leak return — not printed" }
+  S71:   { chart: 448, tol_pct: 10, note: "5881 (V7) screen after 470 Ω · 1 W stopper off post-choke [A] (+448 V)" }
+  S72:   { chart: 448, tol_pct: 10, note: "5881 (V8) screen after 470 Ω · 1 W stopper off post-choke [A] (+448 V)" }
+  G71:   { chart: -55, tol_pct: 8, note: "5881 (V7) grid, fixed bias via 220 kΩ · 5% from -55 V" }
+  G72:   { chart: -55, tol_pct: 8, note: "5881 (V8) grid, fixed bias via 220 kΩ · 5% from -55 V" }
