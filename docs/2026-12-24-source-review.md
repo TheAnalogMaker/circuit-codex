@@ -262,3 +262,13 @@ Every part value matched. Fixed:
 
 Open: the printed 415 V does not fit the 4.7K resistor that feeds it. We show Fender's figure
 and say so.
+
+### AA763 Deluxe Reverb (Fender drawing J-FC, schematic and layout)
+
+Every part value, connection and tube pin on the schematic matched. Fixed:
+
+- The parts list gave the two output tubes each other's transformer leads. The left-hand 6V6GT
+  on the layout has the brown lead and the right-hand one the blue.
+- The simulation held the output plates at the supply's 420 V. Fender prints 415 V there.
+
+Open: Fender prints no voltage at the last supply point. The figure on the sheet is simulated.

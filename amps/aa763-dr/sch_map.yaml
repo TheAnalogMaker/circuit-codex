@@ -1,0 +1,27 @@
+# amps/aa763-dr/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T3.1: PL                 # OT primary, V7 plate end; both plate ends share one modelled node
+  T3.2: BP1                # OT primary centre tap (the <B+1> rail, +420 V)
+  T3.3: PL                 # OT primary, V8 plate end (equal currents, equal volts)
+  T3.4: "0"                # OT secondary hot — secondary DCR folded into ground
+
+# Input jacks JN1, JN2, JV1 and JV2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both 68 k resistors of each channel
+# from grid to ground (matching netlist.cir) and shorts the 1 M leaks RGN1 and
+# RGV1 across ground, which the netlist therefore leaves out.
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T3.
+  ROT: [T3.1, T3.2]
+  # netlist RTR4 BP2 PRD 200 is the reverb-transformer primary DCR, not a
+  # discrete resistor: it is the T4 primary winding, B+2 lead to plate lead.
+  RTR4: [T4.2, T4.1]
+  # netlist RGN2 GN2 0 1meg and RGV2 GV2 0 1meg are the second stages' DC grid
+  # returns: each 1M-A volume pot, wiper (V1B/V2B grid) -> track -> grounded end.
+  # No discrete grid leaks are drawn on the J-FC sheet.
+  RGN2: [VRVN.2, VRVN.3]
+  RGV2: [VRVV.2, VRVV.3]

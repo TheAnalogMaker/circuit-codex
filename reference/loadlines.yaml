@@ -941,6 +941,32 @@ stages:
   ot_primary_note: Fender 125A10B — Push-pull 6V6 output
   sim_ip_ma: 38.6912
   sim_ig2_ma: 2.217
+- amp: 'aa763-dr'
+  name_style: Blackface Deluxe Reverb (DR) AA763-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 415.034
+  screen_node: S61
+  screen_v: 414.017
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G61
+  grid_v: -35.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -35.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A1A — Push-pull 6V6GT output (TR3; impedance not printed)
+  sim_ip_ma: 38.2023
+  sim_ig2_ma: 2.0921
 - amp: 'aa764'
   name_style: Blackface Champ-style
   tube: '6V6GT'

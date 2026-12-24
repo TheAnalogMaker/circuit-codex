@@ -422,18 +422,29 @@ def check_ladder(amp: str, spec: dict, path=None) -> list:
         out = nets.pin(r["treblePot"], POT_WIPER)
         _pot(nets, r["treblePot"], (n3, n4), out, amp)
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
+        # Bass pot: a rheostat from N4 down to N5. On Fender schematic pages
+        # the wiper is strapped to an end lug; on the corresponding layout pages
+        # the unused third lug is left bare (waived in sch_open_pins.yaml) while
+        # the wiper sits on N4 and one end lug on N5. Both are the same rheostat.
         bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
         bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
         if bwiper == out:
             raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output — "
                        "that is the joined wiring, not the ladder the preset claims")
+        if n4 in bends:
+            n5 = next(x for x in bends if x != n4)
+            if bwiper not in (n4, n5):
+                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
+                           "sheet draws a rheostat, so the wiper ties to one end of its track")
+        elif bwiper == n4:
+            all_nets = nets.nets()
+            live = [e for e in bends if len(all_nets.get(e, ())) > 1]
+            if len(live) != 1 or live[0] == n4:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} is wired neither as a strapped "
+                           "rheostat nor with one live end lug and one bare end lug")
+            n5 = live[0]
+        else:
+            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
 
         if "midPot" in r:
             pins = {p: nets.pin(r["midPot"], p) for p in ("1", "2", "3")}
