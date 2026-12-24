@@ -495,17 +495,38 @@ def check_tapped_ladder(amp: str, spec: dict, path=None) -> list:
             raise Fail(f"{amp}: treble bleed cap {r['trebleBleedCap']} does not run from "
                        f"{tp}'s cold end lug to ground")
 
-        # Bass pot: a rheostat from N4 down to N5, wiper strapped to an end lug.
-        bends = {nets.pin(r["bassPot"], p) for p in POT_ENDS}
-        if n4 not in bends:
-            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
-        n5 = next(x for x in bends if x != n4)
+        # Bass pot: a rheostat from N4 down to N5 — either wiper strapped to an
+        # end lug (6G6-B schematic) or wiper on one terminal, one end lug on the
+        # other, and the third lug bare/isolated (layout idiom, waived in
+        # sch_open_pins.yaml).
+        bends_list = [nets.pin(r["bassPot"], p) for p in POT_ENDS]
+        bends = set(bends_list)
         bwiper = nets.pin(r["bassPot"], POT_WIPER)
-        if bwiper not in (n4, n5):
-            raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
-                       "sheet draws a rheostat, so the wiper ties to one end of its track")
         if bwiper == out:
             raise Fail(f"{amp}: bass pot {r['bassPot']} wiper reaches the output")
+        if n4 in bends and bwiper in bends:
+            # Strapped-wiper rheostat: end lugs on N4 and N5, wiper on either.
+            if len(bends) < 2:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} ends are shorted together")
+            n5 = next(x for x in bends if x != n4)
+        elif bwiper == n4:
+            # Bare-third-lug rheostat: wiper on N4, one end lug on N5, other bare.
+            live = [n for n in bends_list if len(nets.nets().get(n, ())) > 1]
+            bare = [n for n in bends_list if len(nets.nets().get(n, ())) <= 1]
+            if len(live) != 1 or len(bare) != 1 or live[0] == n4:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} is not wired as a rheostat "
+                           "between the bass-cap node and the mid-leg foot")
+            n5 = live[0]
+        elif n4 in bends:
+            # Bare-third-lug rheostat with N4 on an end lug and wiper on N5.
+            other = [n for n in bends_list if n != n4]
+            if len(other) != 1 or len(nets.nets().get(other[0], ())) > 1:
+                raise Fail(f"{amp}: bass pot {r['bassPot']} wiper is not strapped — the "
+                           "sheet draws a rheostat, so the wiper ties to one end of its "
+                           "track or the third lug is left bare")
+            n5 = bwiper
+        else:
+            raise Fail(f"{amp}: bass pot {r['bassPot']} does not sit on the bass-cap node")
 
         mc = [nets.pin(r["midCap"], "1"), nets.pin(r["midCap"], "2")]
         if {n2, n5} != set(mc):

@@ -8,17 +8,17 @@ anchors:
   T3.3: BP365              # OT primary, V6 plate end
   T3.4: "0"                # OT secondary hot — secondary DCR folded into ground
                            # (RNFB's return)
+  L1.1: BP365              # choke TR2-125C3A reservoir end (+365 V)
+  L1.2: BP364              # choke TR2-125C3A post-choke end (node A, +364 V)
+  VR8.2: NBIAS             # 250 kΩ-A Intensity pot wiper (BIAS GRID -> RG5/RG6)
+  VR8.3: NBIAS             # 250 kΩ-A Intensity pot cold lug (-45 V bias supply):
+                           # output grids draw no DC current, so cold lug and
+                           # wiper share DC node NBIAS
 
-symbols:
-  # L1 is drawn as the TR2-125C3A choke between BP365 and BP364 (both driven).
-  L1: L1
-
-series_bridge:
-  # On both H-FA pages, each channel's 1 M input leak hangs from jack 1's tip
-  # (the jack side of the jack-1 68 k stopper); the stopper carries no DC grid
-  # current, so netlist.cir runs RG1A/RG2A through it.
-  R2n: "68 k Normal ch. jack-1 grid stopper — netlist node G1A runs through it to RG1A at the jack-1 tip"
-  R4n: "68 k Bright ch. jack-1 grid stopper — netlist node G2A runs through it to RG2A at the jack-1 tip"
+# Input jacks JN1, JN2, JB1 and JB2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of the two 68 k resistors
+# of each channel where netlist.cir has them, grid to ground, and shorts the
+# 1 M leaks RG1A and RG2A, which the netlist therefore leaves out.
 
 element_pins:
   # Neither H-FA page draws a discrete grid leak at V1B or V2B. Each grid's DC

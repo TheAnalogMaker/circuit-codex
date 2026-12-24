@@ -1,36 +1,38 @@
-# Printed voltage chart read from the published Fender 6G9-A (H-FA) drawing.
-# Notice printed on both pages: "Voltages read to ground with electronic
-# voltmeter. Values shown + or - 20%." Tube pins carry 20%; supply rails carry
-# the tighter 8% internal target.
+# Printed voltage chart read from the published Fender "Tremolux" Model 6G9-A
+# (H-FA) drawing, both pages. Notice printed on both pages: "Voltages read to
+# ground with electronic voltmeter. Values shown + or - 20%." Tube pins carry
+# 20%; supply rails carry the tighter 8% internal target.
 #
 # Only BP365 (reservoir / OT centre tap), BP364 (node A, post-choke) and NBIAS
 # (-45 V fixed bias) are driven; BP310 and BP275 are derived through the drawn
 # 10 kOhm 1 W droppers.
 #
-# Discrepancy noted between pages: p.1 prints +364 V at the excluded tremolo
-# cathode follower's plate (V3B) while p.2 prints +365 V. Page 2 also prints
-# +363 V at both 6L6GC screens (pin 4), which p.1 omits.
-source: "Fender 'Tremolux' Model 6G9-A drawing (H-FA), schematic p.1 and layout p.2, printed voltages: +365 (reservoir / OT CT / 6L6GC plates, driven), +364 (post-choke node A, driven), +363 (both 6L6GC screens, p.2 only), +310 (PI rail), +275 (preamp rail), +180 (all four 7025 plates), +1.3 (V1A/V2A cathodes), +1.5 (shared V1B/V2B cathode node B), +225 (V4A plate, 82k), +215 (V4B plate, 100k), +19 (V4 joined cathodes), +17.3 (V4 tail junction), -45 (fixed bias, driven); excluded tremolo bottle: +190 (V3A plate), +1.7 (V3A cathode), +364 p.1 / +365 p.2 (V3B plate), +200 (V3B cathode)"
+# Page-to-page notes: p.1 prints +364 V at the excluded tremolo cathode
+# follower's plate (V3B), while p.2's figure on that lead has a slightly
+# blotted last digit (+365 V or +364 V). Page 2 also prints +363 V at both
+# 6L6GC screens (pin 4), which p.1 omits. Neither page prints a voltage at the
+# 6L6GC control-grid pins (pin 5); -45 V is printed on the bias line itself.
+source: "Fender 'Tremolux' Model 6G9-A drawing (H-FA), two pages: schematic p.1 and layout p.2 (https://schematicheaven.net/fenderamps/tremolux_6g9a_h-fa.pdf), printed voltages: +365 (reservoir / OT CT / both 6L6GC plates, driven), +364 (post-choke node A, driven), +363 (both 6L6GC screens pin 4, p.2 only), +310 (PI rail), +275 (preamp rail), +180 (all four 7025 plates), +1.3 (V1A/V2A cathodes), +1.5 (shared V1B/V2B cathode node B), +225 (V4A plate, 82k), +215 (V4B plate, 100k), +19 (V4 joined cathodes), +17.3 (V4 tail junction), -45 (fixed-bias line, driven; not printed at 6L6GC pin 5); excluded tremolo bottle: +190 (V3A plate), +1.7 (V3A cathode), +364 p.1 / slightly blotted +365 or +364 p.2 (V3B plate), +200 (V3B cathode)"
+output_plate_chart: 365   # printed at both 6L6GC plates on p.1 and p.2; see docs/schema.md
 nodes:
-  BP365: { chart: 365, tol_pct: 8,  note: "reservoir (2×16 µF · 450 V) and OT primary centre tap — driven directly; both 6L6GC plates read +365 V on p.1 and p.2 (OT primary DCR omitted)" }
+  BP365: { chart: 365, tol_pct: 8,  note: "reservoir (2×16 µF · 450 V) and OT primary centre tap — driven directly; both 6L6GC plates also print +365 V on p.1 and p.2 (OT primary DCR omitted)" }
   BP364: { chart: 364, tol_pct: 8,  note: "node A, post-choke (TR2-125C3A) — driven directly; feeds both 470 Ω · 1 W screen resistors, the 10 kΩ dropper chain and the tremolo bottle" }
   BP310: { chart: 310, tol_pct: 8,  note: "phase-inverter B+ rail — derived from BP364 through the drawn 10 kΩ · 1 W dropper (internal target)" }
   BP275: { chart: 275, tol_pct: 8,  note: "preamp B+ rail — derived from BP310 through the drawn 10 kΩ · 1 W dropper (internal target)" }
-  P1A:   { chart: 180, tol_pct: 20, note: "Normal input (V1A) plate, 100 kΩ off BP275" }
-  K1A:   { chart: 1.3, tol_pct: 20, note: "Normal input (V1A) cathode, 1.5 kΩ" }
-  P1B:   { chart: 180, tol_pct: 20, note: "Normal recovery (V1B) plate, 100 kΩ off BP275" }
-  P2A:   { chart: 180, tol_pct: 20, note: "Bright input (V2A) plate, 100 kΩ off BP275" }
-  K2A:   { chart: 1.3, tol_pct: 20, note: "Bright input (V2A) cathode, 1.5 kΩ" }
-  P2B:   { chart: 180, tol_pct: 20, note: "Bright recovery (V2B) plate, 100 kΩ off BP275" }
-  KB:    { chart: 1.5, tol_pct: 20, note: "shared V1B/V2B cathode (node B), 820 Ω" }
-  P4A:   { chart: 225, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% (hot side)" }
-  P4B:   { chart: 215, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% (cold side)" }
-  KPI:   { chart: 19,  tol_pct: 20, note: "phase-inverter joined cathodes, above the 820 Ω" }
+  P1A:   { chart: 180, tol_pct: 20, note: "Normal input (V1A, pin 1) plate, 100 kΩ off BP275" }
+  K1A:   { chart: 1.3, tol_pct: 20, note: "Normal input (V1A, pin 3) cathode, 1.5 kΩ" }
+  P1B:   { chart: 180, tol_pct: 20, note: "Normal recovery (V1B, pin 6) plate, 100 kΩ off BP275" }
+  P2A:   { chart: 180, tol_pct: 20, note: "Bright input (V2A, pin 1) plate, 100 kΩ off BP275" }
+  K2A:   { chart: 1.3, tol_pct: 20, note: "Bright input (V2A, pin 3) cathode, 1.5 kΩ" }
+  P2B:   { chart: 180, tol_pct: 20, note: "Bright recovery (V2B, pin 6) plate, 100 kΩ off BP275" }
+  KB:    { chart: 1.5, tol_pct: 20, note: "shared V1B/V2B cathode (node B, pin 8), 820 Ω" }
+  P4A:   { chart: 225, tol_pct: 20, note: "phase-inverter plate (V4A, pin 1), 82 kΩ · 5% (hot side)" }
+  P4B:   { chart: 215, tol_pct: 20, note: "phase-inverter plate (V4B, pin 6), 100 kΩ · 5% (cold side)" }
+  KPI:   { chart: 19,  tol_pct: 20, note: "phase-inverter joined cathodes (pins 3 and 8), above the 820 Ω" }
   JPI:   { chart: 17.3, tol_pct: 20, note: "phase-inverter tail junction, below the 820 Ω — grid-leak return for both halves" }
   S5:    { chart: 363, tol_pct: 20, note: "V5 (6L6GC) screen grid (pin 4), below node A through 470 Ω · 1 W; printed on layout p.2 only" }
   S6:    { chart: 363, tol_pct: 20, note: "V6 (6L6GC) screen grid (pin 4), below node A through 470 Ω · 1 W; printed on layout p.2 only" }
-  G5:    { chart: -45, tol_pct: 20, note: "V5 (6L6GC) grid, fixed bias through 220 kΩ · 5% from the −45 V line" }
-  G6:    { chart: -45, tol_pct: 20, note: "V6 (6L6GC) grid, fixed bias through 220 kΩ · 5% from the −45 V line" }
+  NBIAS: { chart: -45, tol_pct: 8,  note: "fixed-bias line feeding the two 220 kΩ · 5% grid leaks, lettered −45 V on both pages (at the bias supply and on the feed from Intensity wiper); driven directly in netlist.cir, so not a test. Neither page prints a figure at the 6L6GC grid pins (pin 5)" }
   NFB:   { chart: null, note: "phase-inverter feedback node (6.8 kΩ / 1.5 kΩ / 56 kΩ junction). Neither page prints a voltage here" }
-  G4A:   { chart: null, note: "phase-inverter hot grid — sits at JPI through 1 MΩ. Not printed" }
-  G4B:   { chart: null, note: "phase-inverter cold grid — sits at JPI through 1 MΩ. Not printed" }
+  G4A:   { chart: null, note: "phase-inverter hot grid (pin 2) — sits at JPI through 1 MΩ. Not printed" }
+  G4B:   { chart: null, note: "phase-inverter cold grid (pin 7) — sits at JPI through 1 MΩ. Not printed" }
