@@ -13,8 +13,8 @@ Two channels, each with two input jacks (a 68k stopper per jack, the
 channel's 1M leak at jack 1's tip) → **V1** 12AY7 (100k plates, shared 820 Ω
 bypassed cathode) → 0.1 µF couplers into the **wipers** of the two 1M volume
 pots, whose grounded ends and joined grid ends make the interactive pair →
-**V2A** 12AX7 (100k plate, 1.5k bypassed cathode) → coupling cap (value not
-legible on the drawing) → **V2B cathodyne phase inverter** → 0.1 µF couplers →
+**V2A** 12AX7 (100k plate, 1.5k bypassed cathode) → 0.02 µF coupler →
+**V2B cathodyne phase inverter** → 0.1 µF couplers →
 **V3/V4** 6V6GT pair (220k grid leaks, 1.5k stoppers, shared 250 Ω 5 W
 bypassed cathode) → output transformer (8 Ω secondary, as the schematic's "EXTRA 8-Ω SPKR."
 jack implies; the ≈8 kΩ primary is a typical 6V6 push-pull figure, not printed on either page).
@@ -36,13 +36,11 @@ the conventional wiring instead: couplers on the pot ends, the grid off the
 wipers, and the tone network between the V2A plate and the phase-inverter
 grid.
 
-The coupling cap from V2A's plate to the cathodyne grid is drawn on both pages
-but its value cannot be read. The schematic gives none, and the layout box
-reads ".02 .1FD. 600 VOLTS", an overwritten revision whose digit could be
-either .02 or .1 µF. The parts list leaves it as "value not legible" rather
-than guess. It is DC-open, so the simulation does not need it.
+The coupling cap from V2A's plate to the cathodyne grid is drawn on both pages,
+but only the layout gives its value: ".02 MFD. 600 VOLTS". The M of "MFD" is
+broken on the archived copy, which can make it look like a second figure.
 
-Power: 325-0-325 PT → 5Y3GT → three 16 µF/450 V nodes separated by **5,000 Ω**
+Power: PT (325-0-325 V, a figure neither page prints) → 5Y3GT → three 16 µF/450 V nodes separated by **5,000 Ω**
 and **22k** droppers: B+1 (output plates) → B+2 (screens) → B+3 (preamp).
 
 ## How the cathodyne biases itself
@@ -68,8 +66,9 @@ heater check proves every pilot lamp sits across the supply's two legs.
 
 ## Verification
 
-Every component value comes from the published Fender drawing. The F-EE sheet
-carries no factory voltage chart (only Fender's ±20 % measurement notice), so
-this circuit is verified against the best published DC measurements instead:
+The component values come from the published Fender drawing. It does not print
+the power transformer's high-tension voltage or the output transformer's primary
+impedance. The F-EE sheet carries no factory voltage chart (only Fender's ±20 %
+measurement notice), so this circuit is compared with the best published DC measurements instead:
 all seven reference nodes simulate within 13 % — rails within 8 %, stage
 plates within 13 %, and the 6V6 cathode within 8 %.

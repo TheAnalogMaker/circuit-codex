@@ -82,8 +82,7 @@ CC0 EL34 model is fitted to a single 250 V datasheet anchor, and this circuit ru
 its plates near 470 V. Two artefacts of that extrapolation are visible in the
 figures — a colder-than-real modelling bias is needed to land a physical idle
 current, and the model's screen current falls to zero at that bias, so the drawn
-1.5 kΩ screen resistors show no drop where a real amp would show a few volts. The
-circuit is therefore published as a **draft**: its topology and part values are
+1.5 kΩ screen resistors show no drop where a real amp would show a few volts. Its topology and part values are
 read directly from the factory drawing, but its voltages are not confirmed against
 a measured reference.
 

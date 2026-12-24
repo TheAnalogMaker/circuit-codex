@@ -25,4 +25,6 @@ items:
   - { ref: V2,  part: "Power tube",           value: "6V6GT",            role: "Single-ended output" }
   - { ref: V3,  part: "Rectifier tube",       value: "5Y3GT",            role: "Full-wave rectifier (V3A/V3B)" }
   - { ref: T2,  part: "Output transformer",   value: "≈5 kΩ : 8 Ω",     role: "Single-ended output (neither page prints a primary or secondary impedance, or the speaker's; ≈5 kΩ is a typical SE 6V6 load and 8 Ω an assumed speaker)" }
-  - { ref: "—", part: "Power transformer",    value: "325-0-325 V · 6.3 V · 5 V", role: "HT + heaters + rectifier filament" }
+  - { ref: "—", part: "Power transformer",    value: "325-0-325 V · 6.3 V · 5 V", role: "HT + heaters + rectifier filament. The drawing prints no HT voltage; 325-0-325 V is Rob Robinette's figure (see Sources)" }
+  - { ref: "—", part: "Line capacitor",       value: "0.05 µF · 600 V",  role: "AC line to chassis, on the transformer side of the fuse" }
+  - { ref: "—", part: "Fuse",                 value: "2 A",              role: "AC-line fuse" }

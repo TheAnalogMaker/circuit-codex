@@ -167,7 +167,7 @@ s.wire(r, TEE2, 128, TEE2)
 volume(128, TEE2, "VR2", "CB2", "RM2", 124)
 
 # ============================ MIXER + TONE ===========================
-s.caption("Volume · mixer · tone — the two wipers sum through 270 kΩ apiece into one node, and the amp's ONLY tone control hangs there, trimming both channels at once.", 150, 74, 1.5)
+s.caption("Volume · mixer · tone — the two wipers sum through 270 kΩ apiece into one node, and the amp's ONLY tone control hangs there, trimming both channels at once.", 77, 40, 1.5)
 s.junction(MIXX, MIXY)
 s.sym("C", "CT1", "500p", MIXX - 8, MIXY + 3.81, lx=-11.0, ly=2.4)
 s.wire(MIXX - 8, MIXY, MIXX, MIXY)
@@ -192,9 +192,9 @@ s.gnd(192, MIXY + 7.62)
 
 # ============================ PARAPHASE INVERTER =====================
 s.text("Paraphase phase inverter — no shared cathode, no tail, no feedback: the second half is fed by tapping the FIRST output grid through a 270 kΩ / 12 kΩ divider,",
-       196, 48, 1.5)
+       206, 44, 1.5)
 s.text("and its own 3.9 kΩ cathode is left unbypassed to hold its gain down to what that divider asks for. The 12 kΩ sets the balance of the whole output stage on its own.",
-       196, 52, 1.3)
+       206, 48, 1.3)
 # The Valco sheet prints 1/2/3 on the 1 MEG-grid / 2.2k-cathode half and
 # 6/7/8 on the paraphase (3.9k) half — V2A unit 2, V2B unit 1.
 t2a = s.triode("V2A", "12AX7", 210, 87, unit=2)
@@ -232,7 +232,7 @@ s.wire(196, 140, t2b["g"][0], 140)
 
 # ============================ OUTPUT COUPLERS + 6973 =================
 s.text("6973 output pair — ONE shared 250 Ω cathode resistor biases both bottles; there is no bias supply and no negative-feedback loop anywhere around the stage.",
-       262, 40, 1.5)
+       262, 37, 1.5)
 # V2A plate -> 0.01 -> V5 grid (the node the divider hangs on)
 s.wire(210, TEEA, 216, TEEA)
 s.wire(216, TEEA, 216, 70)
@@ -245,11 +245,11 @@ s.wire(268, 70, 268, 60)
 s.text("A", 266, 58, 2.4)
 # V2B plate -> 0.01 -> V4 grid
 s.wire(210, TEEB, 216, TEEB)
-s.wire(216, TEEB, 216, 186)
-l, r = s.series_h("C", "CC2", ".01u", 240, 186)
-s.wire(216, 186, l, 186)
-s.wire(r, 186, 272, 186)
-s.wire(272, 186, 272, 175)
+s.wire(216, TEEB, 216, 191)
+l, r = s.series_h("C", "CC2", ".01u", 236, 191)
+s.wire(216, 191, l, 191)
+s.wire(r, 191, 272, 191)
+s.wire(272, 191, 272, 175)
 s.wire(268, 175, 302.38, 175)
 s.junction(272, 175)
 s.junction(280, 175)
@@ -360,7 +360,7 @@ s.text("The tremolo is not a gate in the signal path: V3B's anode goes straight 
        24, 244, 1.5)
 s.text("so the two tubes share that one 1.5 kΩ resistor and the follower's current swings channel 2's bias at oscillator rate.",
        24, 248, 1.3)
-YF = 258
+YF = 268
 s.glabel("FT SW", 20, YF, 180)
 l, r = s.series_h("R", "RTI1", "1M", 30, YF)
 s.wire(20, YF, l, YF)
@@ -383,8 +383,8 @@ l, r = s.series_h("R", "RGS2", "2.2k", 82, YF)
 s.wire(72, YF, l, YF)
 t3b = s.triode("V3B", "12AX7", 100, YF)
 s.wire(r, YF, t3b["g"][0], YF)
-s.wire(100, t3b["p"][1], 100, YF - 16)
-s.glabel("B1", 100, YF - 16, 90)
+s.wire(100, t3b["p"][1], 100, YF - 11)
+s.glabel("B1", 100, YF - 11, 90)
 s.wire(100, t3b["k"][1], 100, YF + 12)
 s.glabel("C", 100, YF + 12, 270)
 

@@ -4,7 +4,7 @@
 # schematic (schematic.kicad_sch) by pipeline/validate.py, in both directions.
 # Values are the drawing's; the notice sets ½ W / 10% resistors and 400 V caps
 # unless noted.
-notes: "Both pages draw two input jacks per channel, each with its own 68 kΩ stopper, and hang the channel's 1 MΩ leak from jack 1's tip, jack side of its stopper; the mains fuse and the AC switch sit on opposite legs of the line. Three 7025 bottles supply six triode sections and the circuit uses five — the Bass channel takes three stages and the Normal channel two — so one section is unused; the sheet does not say which bottle carries it. The tone stacks differ between channels: the Normal channel draws the blackface two-knob ladder (100 kΩ slope + 250 pF off the plate, 0.1 µF to the treble-lug/bass node, bass rheostat over the 0.047 µF / 6.8 kΩ foot), while the Bass channel draws the same ladder with a 220 kΩ resistor above a 50 kΩ treble pot, a 10 kΩ bass pot, three 0.1 µF caps off the slope node instead of the Normal channel's 0.1 / 0.047 pair, and a Deep switch that parallels the third of them into the grounded foot."
+notes: "Both pages draw two input jacks per channel, each with its own 68 kΩ stopper, and hang the channel's 1 MΩ leak from jack 1's tip, jack side of its stopper; the mains fuse and the AC switch sit on opposite legs of the line. Three 7025 bottles supply six triode sections and the circuit uses five — the Bass channel takes three stages and the Normal channel two — so one section is unused: V3's pins 1, 2 and 3 are bare on the layout sheet. The tone stacks differ between channels: the Normal channel draws the blackface two-knob ladder (100 kΩ slope + 250 pF off the plate, 0.1 µF to the treble-lug/bass node, bass rheostat over the 0.047 µF / 6.8 kΩ foot), while the Bass channel draws the same ladder with a 220 kΩ resistor above a 50 kΩ treble pot, a 10 kΩ bass pot, three 0.1 µF caps off the slope node instead of the Normal channel's 0.1 / 0.047 pair, and a Deep switch that parallels the third of them into the grounded foot."
 items:
   # --- Bass channel input (V1a) ---
   - { ref: R1b, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Bass input grid stopper (jack 1)" }
@@ -72,15 +72,15 @@ items:
   - { ref: RNFB, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Negative feedback, OT secondary → feedback node (DC-neutral)" }
   - { ref: CPIB, part: "Coupling capacitor",  value: "0.1 µF · 200 V", role: "Feedback node → PI cold grid" }
   # --- Output stage (6L6GC pair) ---
-  - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI hot plate → V5 grid" }
-  - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI cold plate → V6 grid" }
+  - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI cold plate (100 kΩ side) → V5 grid" }
+  - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI hot plate (82 kΩ side) → V6 grid" }
   - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V5 grid leak, from the −44 V bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V6 grid leak, from the −44 V bias line" }
   - { ref: RGS1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V5 grid stopper" }
   - { ref: RGS2, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V6 grid stopper" }
   - { ref: RS1, part: "Wirewound resistor",   value: "470 Ω · 1 W",   role: "V5 screen resistor" }
   - { ref: RS2, part: "Wirewound resistor",   value: "470 Ω · 1 W",   role: "V6 screen resistor" }
-  - { ref: T3,  part: "Output transformer",   value: "Fender 125A13A", role: "Push-pull 6L6GC output, into the 2x12 cabinet + EXT SPKR jack" }
+  - { ref: T3,  part: "Output transformer",   value: "Fender 125A13A", role: "Push-pull 6L6GC output, into the SPKR and EXT SPKR jacks" }
   # --- Power supply ---
   - { ref: T1,  part: "Power transformer",    value: "Fender 125P7D · 305-0-305 V AC", role: "HT + heaters + pilot (export model: 125P7DX)" }
   - { ref: T2,  part: "Filter choke",         value: "Fender 125C1A", role: "Plate rail → screen rail" }
@@ -99,7 +99,7 @@ items:
   - { ref: RD1, part: "Wirewound resistor",   value: "1 kΩ · 1 W",    role: "Rail dropper, screens → phase-inverter rail" }
   - { ref: C13, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, phase-inverter rail (+410 V)" }
   - { ref: RD2, part: "Wirewound resistor",   value: "4.7 kΩ · 1 W",  role: "Rail dropper, phase-inverter rail → preamp rail" }
-  - { ref: C14, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, preamp rail (+380 V on the layout sheet — see the operating-point table)" }
+  - { ref: C14, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, preamp rail (+380 V)" }
   # --- Bias supply ---
   - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor, fed from a tap on the HT winding between one end and the centre tap — the schematic's fourth winding lead, lettered RED-BLUE on the layout; no tap voltage is printed (the 305 V AC legends belong to the end leads)" }
   - { ref: DBIAS, part: "Rectifier diode",    value: "silicon",       role: "Bias-supply rectifier" }
@@ -116,5 +116,5 @@ items:
   - { ref: V2,  part: "Preamp tube",          value: "7025",           role: "Normal channel input + 2nd stage (V2a/V2b)" }
   - { ref: V3,  part: "Preamp tube",          value: "7025",           role: "Bass channel driver (V3b); one triode section is unused" }
   - { ref: V4,  part: "Preamp/driver tube",   value: "12AT7",          role: "Long-tailed-pair phase inverter" }
-  - { ref: V5,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (hot side)" }
-  - { ref: V6,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (cold side)" }
+  - { ref: V5,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (cold side)" }
+  - { ref: V6,  part: "Power tube",           value: "6L6GC",          role: "Push-pull output (hot side)" }

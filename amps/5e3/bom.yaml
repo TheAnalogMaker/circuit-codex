@@ -1,5 +1,5 @@
 # Parts list — reference designators match schematic.kicad_sch exactly.
-notes: "Each channel has two input jacks, each through its own 68 kΩ into the grid, with the channel's 1 MΩ leak from jack 1's tip to ground, as F-EE draws it on both pages; the jacks themselves and their normalling contacts are not listed. Dropper wattages are not marked on the drawing."
+notes: "Each channel has two input jacks, each through its own 68 kΩ into the grid, with the channel's 1 MΩ leak from jack 1's tip to ground, as F-EE draws it on both pages; the jacks themselves and their normalling contacts are not listed. The drawing numbers each pair of jacks 1 and 2 and names neither channel; Instrument and Mic are this page's names for them. Dropper wattages are not marked on the drawing."
 items:
   - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Instrument grid stopper (jack 1)" }
   - { ref: R1s2, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Instrument grid stopper (jack 2)" }
@@ -18,7 +18,7 @@ items:
   - { ref: RL3, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V2A plate load" }
   - { ref: RK2, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V2A cathode bias" }
   - { ref: C4,  part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V2A cathode bypass" }
-  - { ref: C3,  part: "Capacitor",            value: "value not legible", role: "V2A plate → cathodyne grid coupler. The schematic draws it with no value; the layout letters it \".02 .1FD. 600 VOLTS\", an overwritten revision whose digit cannot be decided (.02 or .1 µF), so no value is given. 600 V on the layout. DC-open, so not in the DC model" }
+  - { ref: C3,  part: "Coupling capacitor",   value: "0.02 µF · 600 V", role: "V2A plate → cathodyne grid. The layout letters it \".02 MFD. 600 VOLTS\"; the schematic draws it with no value" }
   - { ref: C5,  part: "Mica capacitor",       value: "500 pF",        role: "Tone: instrument volume's wiper → tone pot end" }
   - { ref: VR3, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Tone: track between the 500 pF and the 0.005 µF, wiper on the V2A grid line" }
   - { ref: C6,  part: "Film capacitor",       value: "0.005 µF · 600 V", role: "Tone: tone pot's other end → ground" }
@@ -41,8 +41,8 @@ items:
   - { ref: C13, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+3" }
   - { ref: V1,  part: "Preamp tube",          value: "12AY7",          role: "Both input stages (V1A/V1B)" }
   - { ref: V2,  part: "Preamp tube",          value: "12AX7",          role: "Second stage + cathodyne (V2A/V2B)" }
-  - { ref: V3,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (upper)" }
-  - { ref: V4,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (lower)" }
+  - { ref: V3,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (upper on the schematic, right-hand socket on the layout)" }
+  - { ref: V4,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (lower on the schematic, left-hand socket on the layout)" }
   - { ref: V5,  part: "Rectifier tube",       value: "5Y3GT",          role: "Full-wave rectifier (V5A/V5B)" }
   - { ref: T2,  part: "Output transformer",   value: "≈8 kΩ : 8 Ω",    role: "Push-pull output (the schematic letters the extra-speaker jack \"8-Ω\"; neither page prints the primary impedance — ≈8 kΩ is a typical 6V6 push-pull load)" }
-  - { ref: "—", part: "Power transformer",    value: "325-0-325 V · 6.3 V · 5 V", role: "HT + heaters + rectifier filament" }
+  - { ref: "—", part: "Power transformer",    value: "325-0-325 V · 6.3 V · 5 V", role: "HT + heaters + rectifier filament (neither page prints the high-tension voltage; 325-0-325 V is not the drawing's figure)" }

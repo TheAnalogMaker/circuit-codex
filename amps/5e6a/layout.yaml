@@ -111,8 +111,8 @@ parts:
   - { ref: RK1,  a: [0, 72], b: [1, 72] }   # 820, shared cathode -> ground
 
 offboard:
-  - { id: T1,  kind: xfmr,  edge: left, at: 0.2, label: "Power trans" }  # no ref: the drawing prints no number to letter
-  - { id: L1,  kind: choke, edge: left, at: 1.4, label: "Choke" }        # no ref: the drawing prints no number to letter
+  - { id: T1, ref: T1, kind: xfmr,  edge: left, at: 0.2, label: "Power trans" }  # the drawing prints no number, so none is lettered
+  - { id: L1, ref: L1, kind: choke, edge: left, at: 1.4, label: "Choke" }        # the drawing prints no number, so none is lettered
   - { id: PL1, kind: part, glyph: lamp, edge: left, at: 2.6, label: "Pilot lamp" }
   # Bias rectifier, chassis-mounted beside the board on the drawing. Band at b:
   # schematic.kicad_sch puts the DIODE_SS cathode on RB1 and its anode on the
@@ -144,7 +144,7 @@ offboard:
   - { id: V2,  ref: V2,  kind: tube, edge: bottom, at: 47.0, label: "V2 · 12AY7" }
   - { id: RL3, ref: RL3, kind: part, edge: bottom, at: 50.3, label: "RL3" }
   - { id: V1,  ref: V1,  kind: tube, edge: bottom, at: 66.0, label: "V1 · 12AY7" }
-  - { id: T3,  kind: xfmr, edge: right, at: 0.5, label: "Output trans" }  # no ref: the drawing prints no number to letter
+  - { id: T3, ref: T3, kind: xfmr, edge: right, at: 0.5, label: "Output trans" }  # the drawing prints no number, so none is lettered
 
 bus:
   - { from: [1.45, -0.4], to: [1.45, 73.4] }

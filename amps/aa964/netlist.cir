@@ -11,8 +11,8 @@
 * chain — 1 k to the screen rail BA, then 18 k + 18 k to the preamp/inverter
 * rail BB — so the screen and preamp currents the model computes are what set
 * those two rails, and the printed +415 V / +290 V are a real check rather than
-* an input. BINT is the node between the two 18 k droppers; the drawing hangs
-* only a filter can there, so it carries no printed value.
+* an input. BINT is the node between the two 18 k droppers. The schematic
+* letters no voltage at the filter can there; the layout letters it +370 V.
 *
 * The fixed-bias supply (100 k feed, rectifier, 27 k, 25 uF-50 V can, and the
 * 250 k intensity control the tremolo injects through) is replaced by an ideal

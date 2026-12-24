@@ -11,11 +11,11 @@
 # (5Y3GT · 6V6GT · 6V6GT · 12AX7 inverter+oscillator · 7025 driver+input),
 # same convention amps/6g3 established.
 #
-# What the sheet resolves clearly and what it does not: the sheet's own
-# small sub-boxes for the rail-dropper chain (+315→+312→+280 V, matching
-# netlist.cir's RD1/RD2 exactly) and the bias supply (100k-5%/rectifier/
-# 25µF/30k-5%) are read off it directly and drawn as off-board stubs, the
-# same treatment amps/6g3 gives its own filter housing and bias sub-board.
+# Where the supply parts sit: the 1000-1W and 10K-1W droppers (+315→+312→+280 V,
+# netlist.cir's RD1/RD2) are on the sheet's MAIN eyelet board, at its left end
+# (layout crop 2700,1950,4500,3350 of 6510x4752). The filter can is separate, and
+# only the bias supply (100k-5%/rectifier/25µF/30k-5%) has a box of its own. All
+# of them are drawn here as stubs above the board; the caption says so.
 # The PT's lead fan IS resolved, at 800 ppi (the Internet Archive's capture of
 # the el34world PDF renders 6510 x 4752; the fan reads, left to right, YELLOW ·
 # RED · RED · YELLOW · BLACK · BLACK, with GREEN and RED-YELLOW leaving the
@@ -27,7 +27,7 @@
 # "TO ALL 6.3 VOLT HTRS." An earlier reading of this scan called the rectifier
 # filament winding "black" and left the second yellow pair unasserted; the
 # higher-resolution copy settles it, and the leads are lettered accordingly
-# below. `meta.yaml`'s source description still carries the older reading.
+# below.
 #
 # Machine-checked equivalence: the point-to-point wiring drawn below has been
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
@@ -98,7 +98,7 @@ heaters:
       never on the 6.3 V chain.
     sockets:
       V5: { feed: [2], return: [8] }        # 5Y3GT directly-heated filament
-caption: "Redrawn from the published Fender \"Princeton\" Model 6G2 layout drawing (H-FA) — principal board components and their hookup, in the order the drawing shows them. Off the board: the two 68 kΩ input grid stoppers and the 1 MΩ input grid leak mount at the jacks (the sheet's own \"Instruments\" jacks carry a resistor right at the lug); the Tone control's two caps, the Intensity wiper-to-ground cap and the Speed control's 100 kΩ mount at their own pots; the two 1.5 kΩ grid stoppers, which the drawing mounts at the 6V6GT sockets, are drawn on the board beside their 220 kΩ grid leaks; the rail-dropper chain (RD1/RD2 + the three filter caps) and the bias-supply group (R5/D1/C14/R6) each sit in the sheet's own small sub-boxes rather than on the eyelet strip, drawn here as off-board stubs so every rail stays traceable. The 6.3 V heater supply is single-ended: one green transformer lead is grounded alongside the red-yellow HT centre tap, and the other feeds the pilot light and every heater, so each socket carries a green feed and a grounded return (7025 and 12AX7 pins 4+5 strapped for 6.3 V parallel with the centre tap at pin 9 to ground; each 6V6GT fed at pin 2 and returned at pin 7, which the sheet takes to the cathode at pin 8, the shell at pin 1, and ground). Those landings are the drawing's own; the feed's daisy order (pilot light → the two 6V6 output tubes → the 12AX7 → the 7025) is the conventional reading of the sheet's \"to all 6.3 volt htrs\" arrow, which states the connection rather than routing it. The 5Y3GT rectifier is directly heated and keeps its own 5 V winding, the transformer's yellow pair, off this chain. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender \"Princeton\" Model 6G2 layout drawing (H-FA): the principal board components and their hookup, in the order the drawing shows them. Some parts sit off the board. The two 68 kΩ grid stoppers and the 1 MΩ input leak mount at the input jacks. The Tone control's two capacitors, the Intensity control's 0.05 µF and the Speed control's 100 kΩ mount at their own pots. The bias supply (R5, D1, C14 and R6) has a small box of its own on the sheet. Two groups are drawn away from where the sheet mounts them. The two rail droppers, RD1 and RD2, are on the main eyelet board, at its left end; here they are drawn above the board beside the three filter sections, which the sheet keeps in a separate can. The two 1.5 kΩ grid stoppers are on the 6V6GT sockets; here they are drawn on the board beside their 220 kΩ leaks. The sheet has two speaker jacks, \"SPKR.\" and \"EXT. SPKR.\", drawn here as one. The output transformer's green lead goes to the lug the two jacks share, which also feeds the 56 kΩ feedback resistor, and its black lead goes to the other lug of the extension jack. The layout page draws no ground at these jacks; the grounded sleeve follows the schematic page. The jacks' switching contacts are not drawn: input jack 2's onto jack 1's tip, input jack 1's to ground, and the speaker jack's, which shorts the winding when nothing is plugged in. Also left off are the power transformer's two black mains leads, the fuse, the AC switch, the ground switch and its 0.05 µF capacitor. The 6.3 V heater supply is single-ended: one green transformer lead is grounded alongside the red-yellow HT centre tap, and the other feeds the pilot light and every heater. Each socket therefore carries a green feed and a grounded return. The 7025 and 12AX7 have pins 4 and 5 strapped for 6.3 V parallel, with the centre tap at pin 9 to ground. Each 6V6GT is fed at pin 2 and returned at pin 7, which the sheet takes to the cathode at pin 8, the shell at pin 1, and ground. Those landings are the drawing's own. The order of the feed (pilot light, the two 6V6GTs, the 12AX7, the 7025) is the conventional reading of the sheet's \"to all 6.3 volt htrs\" arrow, which states the connection rather than routing it. The 5Y3GT rectifier is directly heated and keeps its own 5 V winding, the transformer's yellow pair. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender \"Princeton\" Model 6G2 layout drawing (H-FA) — title block reads \"FENDER 'PRINCETON' LAYOUT MODEL 6G2 H-FA\", matching the schematic's own H-FA drawing number"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_6g2.pdf"
@@ -157,9 +157,10 @@ offboard:
   - { id: T2, ref: T2, kind: xfmr, edge: bottom, at: 13.5, label: "Output trans" }
   - { id: SPK, kind: jack, edge: bottom, at: 16.5, label: "Spkr" }
   - { id: V2, ref: V2, kind: tube, edge: bottom, at: 20, label: "V2 · 12AX7 inverter+tremolo" }
-  - { id: JTR, kind: jack, edge: bottom, at: 42.2, label: "Tremolo pedal" }
+  - { id: JTR, ref: JTR, kind: jack, edge: bottom, at: 42.2, label: "Tremolo pedal" }
   - { id: V1, ref: V1, kind: tube, edge: bottom, at: 64, label: "V1 · 7025 driver+input" }
-  # --- rail-dropper chain: sits in the sheet's own small sub-box. Ordered to
+  # --- rail-dropper chain: RD1/RD2 are on the sheet's main eyelet board (left
+  #     end) and the filters in a separate can; drawn here as stubs. Ordered to
   #     match the rail topology itself (BP · C11 -> RD1 -> BS · C12 -> RD2 ->
   #     BD · C13) so each filter can sits right beside the node it filters —
   #     the wiring below needs almost no jogging to reach it. ------------------
@@ -177,7 +178,7 @@ offboard:
   # bar, its + end, beside the 100K-5% that comes off the HT winding, which a
   # negative supply needs, and schematic.kicad_sch now points it the same way.
   - { id: D1, ref: D1, kind: part, edge: top, at: 17.5, label: "D1", cathode: a }
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C14.a: NBIAS = -35.0 V (ideal source VBIAS) through VR4; lead C14.b: 0 = +0.0 V (ground); more-positive lead is C14.b.
+  # Polarity: DC sign (source read); + and - are printed on the 25-50 on both pages, + at the ground end; lead C14.a: NBIAS = -35.0 V (ideal source VBIAS) through VR4; lead C14.b: 0 = +0.0 V (ground); more-positive lead is C14.b.
   - { id: C14, ref: C14, kind: part, edge: top, at: 20, label: "C14" , plus: b }
   - { id: R6, ref: R6, kind: part, edge: top, at: 22.5, label: "R6" }
   # --- front-panel controls, left to right (Intensity · Speed · Tone ·
@@ -212,9 +213,11 @@ bus:
 # jacks, off-board 2-lead parts and transformer leads.
 #
 # Bottle-to-socket half assignment (V1, V2 each host two netlist instances):
-# V1A = unit 1 (pin6 plate / pin7 grid / pin8 cathode), V1B = unit 2 (pin1
-# plate / pin2 grid / pin3 cathode). V2A (cathodyne) = unit 1 (pin6/7/8),
-# V2B (oscillator, excluded from netlist.cir) = unit 2 (pin1/2/3).
+# V1A = unit 2 (pin1 plate / pin2 grid / pin3 cathode), V1B = unit 1 (pin6
+# plate / pin7 grid / pin8 cathode), as the layout page lands them (crop
+# 5000,1950,6400,3750 of 6510x4752): the 68Ks reach pin 2 and the Volume wiper
+# pin 7. V2A (cathodyne) = unit 1 (pin6/7/8), V2B (oscillator, excluded from
+# netlist.cir) = unit 2 (pin1/2/3).
 runs:
   # === power transformer -> 5Y3GT -> reservoir (annotation layer) =========
   - { from: T1.red1, to: V5.pin4, via: [[0.8, 0.35], [1.6, 1.3]] }
@@ -252,7 +255,8 @@ runs:
   - { from: T2.blue, to: V3.pin3, via: [[13.1, 2.74], [4.6, 2.74], [4.6, 1.9]] }
   - { from: T2.brown, to: V4.pin3, via: [[13.7, 2.96], [8.6, 2.96]] }
   - { from: T2.green, to: SPK.tip, via: [[14.4, 1.92]] }
-  - { from: SPK.sleeve, to: [1.45, 16.9], via: [[16.9, 2.24]] }
+  - { from: T2.black, to: SPK.sleeve, via: [[14, 1.8], [14.9, 1.74], [16.64, 1.74]] }   # EXT. SPKR. jack's other lug on the sheet
+  - { from: SPK.sleeve, to: [1.45, 17], via: [[17, 2.05]] }   # grounded on the schematic page
   - { from: RD2.b, to: RL3.a, color: red, via: [[9.7, 0.2], [5.4, 0.2]] }
 
   - { from: RD1.a, to: T2.red, color: red, via: [[4.3, -0.15], [13.9, -0.15], [13.9, 1.3]] }
@@ -316,29 +320,31 @@ runs:
   - { from: JTR.sleeve, to: [1.45, 42.8], via: [[42.8, 2.1]] }
 
   # === Speed control (VR3) with its own end resistor R3 ====================
-  - { from: VR3.lug1, to: CTO1.b, via: [[43.69, -0.42], [41, -0.42]] }   # Speed node -> rheostat
-  - { from: VR3.lug2, to: VR3.lug3 }
-  - { from: VR3.lug3, to: R3.a, via: [[43.773, -0.802]] }
+  # Layout crop 3000,600,3500,1100: the Speed node lands on the right (clockwise)
+  # lug; the wiper is strapped to the left lug, which carries the 100K.
+  - { from: VR3.lug3, to: CTO1.b, via: [[43.69, -0.42], [41, -0.42]] }   # Speed node -> rheostat
+  - { from: VR3.lug2, to: VR3.lug1 }
+  - { from: VR3.lug1, to: R3.a }
   - { from: R3.b, to: [1.45, 47.45], via: [[47.45, -0.55]] }
 
   # === driver ==================================================================
-  - { from: RL2.b, to: V1.pin1, via: [[48.6, 1.56], [60, 1.56], [60, 1.8]] }
+  - { from: RL2.b, to: V1.pin6, via: [[48.6, 1.6], [64.42, 1.6]] }
   - { from: RK2.a, to: RNFB.a, via: [[50.4, -0.3], [52.6, -0.3]] }
-  - { from: RK2.a, to: V1.pin3, via: [[50.432, 1.66], [63, 1.66]] }
+  - { from: RK2.a, to: V1.pin8, via: [[50.432, 1.52], [65.8, 1.52], [65.8, 2.07]] }
   - { from: RK2.b, to: [1.45, 50] }
   - { from: RNFB.b, to: SPK.tip, via: [[52.4, 3.3], [16.2, 3.3], [16.2, 2.2]] }   # speaker line back to V1B's cathode
 
   # === input stage ===============================================================
-  - { from: RL1.b, to: V1.pin6, via: [[61.752, 1.74], [63.958, 1.9]] }
+  - { from: RL1.b, to: V1.pin1, via: [[61.15, 1.75], [61.3, 2.25], [63.2, 2.25]] }
   - { from: RL1.b, to: C2.a, via: [[61.6, -0.35], [68.4, -0.35]] }
   - { from: RK1.a, to: C1.a, via: [[63.4, -0.14], [65.6, -0.14]] }
-  - { from: RK1.a, to: V1.pin8, via: [[63.4, 1.592], [64.112, 1.994]] }
+  - { from: RK1.a, to: V1.pin3, via: [[63.25, 1.7]] }
   - { from: RK1.b, to: [1.45, 63] }
   - { from: C1.b, to: [1.45, 65] }
 
   # === 68k stoppers + input leak mount at the jacks (not on the board) =====
-  - { from: JA.tip, to: V1.pin7, via: [[73, -0.2], [73.2, 0.55], [65.2, 2.28]] }
-  - { from: JB.tip, to: V1.pin7, via: [[70, -0.2], [63.6, 2.28]] }
+  - { from: JA.tip, to: V1.pin2, via: [[73, 2.7], [61.75, 2.7], [61.75, 2.05], [62.9, 2.05]] }
+  - { from: JB.tip, to: V1.pin2, via: [[70, 2.58], [62.2, 2.58], [62.2, 2.15], [62.95, 2.14]] }
 
   # === Tone/Volume network (mounted at the pots), as H-FA draws it ========
   # Layout crop 3900,500,5500,1200 of 6510x4752: Tone lug 1 -> .005 -> the pot
@@ -353,7 +359,7 @@ runs:
   - { from: VR1.lug3, to: C3.b }
   - { from: C3.a, to: VR2.lug2, via: [[56.41, -1.55], [61, -1.55]] }
   - { from: VR2.lug1, to: [1.45, 59.8], via: [[63.045, -0.662]] }
-  - { from: VR2.lug2, to: V1.pin2, via: [[61, -0.25], [63.86, -0.25], [63.9, 1.78]] }
+  - { from: VR2.lug2, to: V1.pin7, via: [[61, -0.25], [63.86, -0.25], [63.86, 1.12], [64.66, 1.2], [64.69, 1.75]] }
 
   # === 6.3 V heaters — single-ended, one green leg grounded ==================
   # Read pin by pin off the H-FA sheet at 800 ppi; the configuration is stated
@@ -381,7 +387,7 @@ runs:
   - { from: V3.pin7, to: [1.45, 6.9], style: heater }    # 6V6 heater return → ground
   - { from: V4.pin7, to: [1.45, 10.9], style: heater }   # 6V6 heater return → ground
   - { from: V2.pin9, to: [1.45, 20.9], style: heater, via: [[20.461, 1.828]] }   # 12AX7 centre tap → ground
-  - { from: V1.pin9, to: [1.45, 64.9], style: heater }   # 7025 centre tap → ground
+  - { from: V1.pin9, to: [1.45, 65.4], style: heater }   # 7025 centre tap → ground
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC
 # netlist (netlist.cir) for pipeline/verify_layout_nets.py. See

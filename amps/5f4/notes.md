@@ -6,8 +6,8 @@ fixed-bias pair of 6L6-family output tubes — but its back half is its own
 circuit: a split treble/bass tone network unlike the Bassman ladder, and a
 driver + split-load (cathodyne) phase inverter rather than a long-tailed pair.
 Produced across the late-tweed years (1957–1960), it shares the 5F6-A's power
-iron almost part-for-part (PT 8087, choke 14684, a 5881/6L6G pair biased near
-−40 V) while running a slightly lower rail set. Its direct ancestor is the
+transformer (8087) and choke (14684). It runs a slightly lower rail set and
+less bias: −40 V, where the 5F6-A prints −48 V. Its direct ancestor is the
 narrow-panel [5E4-A](/amps/5e4a/), which it follows stage for stage — the same
 two-channel 12AY7 front end, the same cathode-follower treble/bass network, the
 same driver + split-load cathodyne, the same selenium bias supply — changing the
@@ -82,7 +82,7 @@ The 6.3 V supply is single-ended. At the transformer one green lead meets the
 red-yellow high-tension centre tap at a solder point and goes to a ground hatch;
 the other green runs to the pilot light — which the sheet gives a single
 terminal, the feed passing through it — and on to the heaters. Each socket then
-returns to chassis on its own. At all three nine-pin bottles a short bow outside
+returns to chassis on its own. At all three nine-pin bottles a short bow inside
 the socket ties pins 4 and 5 together and pin 9 carries a lead up to a ground
 hatch: the 6.3 V parallel arrangement, in which the two heater ends are *one* leg
 and the centre tap is the other. At each 6L6G a bow ties heater pin 2 to the base
@@ -91,11 +91,9 @@ circuit takes fixed bias off its selenium rectifier, so that cathode is grounded
 — and pin 2 takes the lead out to a ground hatch, leaving heater pin 7 the fed
 leg.
 
-One detail there is worth naming, because it looks alarming and is not: at the
-noval sockets the grounded centre tap doubles as the tie point for the cathode at
-pin 8. A wire between a heater pin and a cathode is exactly the kind of thing
-that reads as a fault, and on a floating supply it would be one; here the centre
-tap is grounded at the socket, so it is simply the nearest ground lug.
+Keep pin 8 off that ground. It sits next to pin 9 on each nine-pin socket, but it
+is a cathode, and its lead goes to the board. The sheet prints +2.2 V there on
+the input tube, +140 V on the cathode follower and +55 V on the phase inverter.
 
 ## Verification — and what the chart gets wrong
 

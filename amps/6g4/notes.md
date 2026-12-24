@@ -138,14 +138,13 @@ oscillator supply excepted, for the reason above. A separate bias-tap
 rectifier, 8 µF, 10 kΩ, then 8 µF with a 56 kΩ bleeder deliver the fixed
 **−55 V**.
 
-## Why this circuit is a draft
+## What is still open
 
 The chain from the plate rail down to every stage is derived through
 resistors the drawing letters, and every printed stage voltage is compared
-with the model. Two things stand between that and `verified`: the excluded
+with the model. Two things stay open: the excluded
 oscillator leaves its own supply reading high, and four of the compared
-figures appear on the layout page only. `verified` is granted by the
-maintainer's review in any case, never by the checks alone.
+figures appear on the layout page only.
 
 **No sharper copy of the 6G4 sheet is publicly archived.** Every mirror of
 the two-page schematic-and-layout scan that could be found — el34world,

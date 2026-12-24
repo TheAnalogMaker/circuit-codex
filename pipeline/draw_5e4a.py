@@ -75,7 +75,9 @@ s.junction(56.13, 137)
 s.shunt_rc("RK1", "820", "C3", "25u", 56.13, 140)
 
 # ---- V2A gain + DC-coupled cathode follower ----------------------------
-t2a = s.triode("V2A", "12AY7", 101.6, 109)
+# The factory layout numbers this socket: the gain stage is on pins 1-2-3 and
+# the follower on 6-7-8. So V2A is the valve's unit 2 and V2B its unit 1.
+t2a = s.triode("V2A", "12AY7", 101.6, 109, unit=2)
 s.wire(91.44, 109, t2a["g"][0], 109)
 s.wire(101.6, 116.62, 101.6, 118)
 s.shunt_rc("RK2", "1.5k", "C4", "25u", 101.6, 118)
@@ -93,7 +95,7 @@ s.wire(137, 84, 137, 119.5)             # down to node B (crossing = no join)
 tee = 109 - 7.62 - 3.48
 s.wire(101.6, tee, 108.9, tee)
 s.junction(101.6, tee)
-tcf = s.triode("V2B", "12AY7 CF", 116.84, 109)
+tcf = s.triode("V2B", "12AY7 CF", 116.84, 109, unit=1)
 s.wire(108.9, tee, 108.9, 109)
 s.wire(108.9, 109, tcf["g"][0], 109)
 s.wire(116.84, 101.38, 116.84, 98.5)
@@ -199,7 +201,13 @@ s.sym("R", "RKA", "1.5k", 184.5, 105.81, lx=2.0)
 s.junction(184.5, 109.62)
 s.sym("R", "RKB", "56k", 184.5, 113.43, lx=2.0)
 s.gnd(184.5, 117.24)
-s.note("56k NFB from the speaker lands on V3A's cathode (annotation)")
+# 56k feedback from the speaker jacks' tips onto the driver's cathode (G-EE
+# schematic 6232x3528, crop 3500,500,5400,2000)
+s.sym("R", "RNF", "56k", 187.0, 133.62, rot=90, lx=-3.2, ly=4.6)
+nl, nr = 187.0 - 3.81, 187.0 + 3.81
+s.wire(176.53, 133.62, nl, 133.62)
+s.wire(nr, 133.62, nr + 1.0, 133.62)
+s.glabel("SPKR", nr + 1.0, 133.62, 0)
 
 # ---- 6V6GT pair, fixed bias ----------------------------------------------
 # V4 is driven from the cathodyne's PLATE (C9, 0.1-400), V5 from its
@@ -217,21 +225,22 @@ for y, pref, cref, glref in [(84, "V4", "C9", "RGL1"), (136, "V5", "C10", "RGL2"
         s.junction(184.5, 102)                # cathodyne cathode node
         cl, crr = s.series_h("C", cref, ".1u", 191, 102)
         s.wire(184.5, 102, cl, 102)
-        s.wire(crr, 102, 196, 102)
-        s.wire(196, 102, 196, 136)
-        s.wire(196, 136, 205.74, 136)
+        s.wire(crr, 102, 201, 102)
+        s.wire(201, 102, 201, 136)
+        s.wire(201, 136, 205.74, 136)
         gy = 136
         gstop = "R6s"
-    # Grid stopper 1.5k in series, then the 220k leak on the GRID side of it.
-    # netlist.cir MODELS the stopper (R5s NG51 G51) and returns the leak to
-    # G51; drawn on the coupler side the leak sat on the wrong node.
+    # The 220k bias feed joins on the COUPLER side of the 1.5k stopper, as both
+    # pages draw it: coupler, 220K, then 1500, then the grid (schematic crop
+    # 3500,500,5400,2000; layout crop 1300,1480,3450,2500).
     p = s.pentode(pref, "6V6GT", 221.6, gy)
     gl2, gr2 = s.series_h("R", gstop, "1.5k", p["g1"][0] - 3.81, gy)
     s.wire(205.74, gy, gl2, gy)
-    s.junction(gr2, gy)
-    s.sym("R", glref, "220k", gr2, gy + 3.81, lx=-9.4, ly=1.0)
-    s.wire(gr2, gy + 7.62, gr2, gy + 10.16)
-    s.glabel("-32V", gr2, gy + 10.16, 270)
+    s.wire(gr2, gy, p["g1"][0], gy)
+    s.junction(205.74, gy)
+    s.sym("R", glref, "220k", 205.74, gy + 3.81, lx=-9.4, ly=1.0)
+    s.wire(205.74, gy + 7.62, 205.74, gy + 10.16)
+    s.glabel("-32V", 205.74, gy + 10.16, 270)
     # screen straight to B+2 (no screen resistor on the G-EE drawing)
     s.wire(p["g2"][0], p["g2"][1], p["g2"][0] + 2.54, p["g2"][1])
     s.glabel("B+2", p["g2"][0] + 2.54, p["g2"][1], 0)

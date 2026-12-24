@@ -16,7 +16,7 @@ lineage:
   derived_from: ["aa764"]   # the non-tremolo Champ this drawing's audio path is identical to
   influenced: []
 conventions:
-  designators: sequential   # parts numbered straight through, as the source sheet does (matches amps/aa764)
+  designators: sequential   # numbering is this site's own; the source sheet prints no designators (matches amps/aa764)
 sources:
   - desc: "Fender, \"VIBRO-CHAMP AA764\" schematic and layout sheets (drawing code I-FD). Supplies every component value, the printed voltage chart, the 315-0-315 V AC power winding and the transformer part numbers (TR1 125P1B, TR2 125A35A, the same numbers the Champ AA764 prints). The audio path matches the Champ AA764 drawing component for component; what it adds is a second 12AX7, both halves, for the tremolo. The 6V6's plate, screen and cathode carry printed voltages (+342 V, +340 V, +21 V), but its grid carries none. The sheet's notice: values ±20%, read to ground with an electronic voltmeter, all resistors ½ W 10% and all capacitors at least 400 V unless marked. Not reproduced here; archived at EL34World."
     url: "https://el34world.com/charts/Schematics/Files/Fender/Fender_vibro_champ_aa764.pdf"

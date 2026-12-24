@@ -130,7 +130,7 @@ Two values on the sheet are not legible at all: the EL84 cathode bypass and
 the smoothing can at the 300 V node. No value is given for either. Both are
 open at DC, so neither enters the model.
 
-The circuit is therefore published as a **draft**. Its topology and the part
+Its topology and the part
 values the scan resolves are read from the archived sheet; its operating point
 is not yet confirmed end to end against a published pin chart, and no factory
 board-layout drawing was located for a machine-checked wiring claim.

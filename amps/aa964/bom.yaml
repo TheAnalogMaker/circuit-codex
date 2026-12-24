@@ -68,13 +68,13 @@ items:
   - { ref: RD3, part: "Wirewound resistor",   value: "18 kΩ · 1 W",   role: "Rail dropper, intermediate node → preamp rail" }
   - { ref: FUSE, part: "Fuse",                value: "1 A slo-blo",   role: "Mains" }
   - { ref: SW1, part: "Switch",               value: "SPST",          role: "AC switch" }
-  - { ref: SW2, part: "Switch",               value: "3-position",    role: "Ground switch (period part)" }
+  - { ref: SW2, part: "Switch",               value: "one pole, two contacts", role: "Ground switch (period part): joins its capacitor to either mains lead" }
   - { ref: CDEATH, part: "Ceramic capacitor", value: "0.047 µF · 600 V", role: "Ground-switch cap (period; not in modern builds)" }
   # --- Bias supply ---
   - { ref: RBF, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%",  role: "Bias-supply feed from the HT winding (the layout prints '100K 5%')" }
   - { ref: DBIAS, part: "Rectifier (bias)",   value: "silicon diode", role: "Bias-supply rectifier" }
   - { ref: RB,  part: "Carbon comp resistor", value: "27 kΩ · ½ W",   role: "Bias-supply bleeder" }
-  - { ref: CBIAS, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter" }
+  - { ref: CBIAS, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter, + to ground" }
   # --- Tubes ---
   - { ref: V1,  part: "Preamp tube",          value: "12AX7 (7025)",  role: "Both gain stages (V1A, V1B)" }
   - { ref: V2,  part: "Preamp tube",          value: "12AX7",         role: "Tremolo oscillator (V2A) + cathodyne phase inverter (V2B)" }

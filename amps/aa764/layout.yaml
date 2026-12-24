@@ -110,7 +110,7 @@ board:
 wire_legend:
   heater: "green — 6.3 V heaters (single-ended; one leg grounded at the transformer)"
 
-caption: "Redrawn from the published Fender 'Champ-Amp AA764' layout drawing (I-FD) — principal board components and point-to-point wiring, in the order and connections the drawing shows. The board's chassis-ground returns are drawn as one ground bus, and the three 20 µF filter sections — a chassis can on the sheet — are drawn in the board row beneath the droppers they filter. The 6.3 V heater supply is single-ended: the sheet grounds one green transformer lead with the red-yellow HT centre tap and takes the other to the pilot lamp, whose second terminal is grounded, and from the lamp it arrows the supply \"to all 6.3V. heaters\" rather than routing it. The sheet draws each socket's grounded return (6V6GT pin 7; 12AX7 centre tap, pin 9) and the strap tying the 12AX7's pins 4 and 5 for 6.3 V; the feed is drawn here as one green conductor from the lamp to 6V6GT pin 2 and on to the 12AX7's pins 4+5, landings that follow the valves' basing, in an order that is this archive's convention. The 5Y3GT is heated from the separate 5 V winding, its yellow pair on pins 2 and 8, and is off the 6.3 V chain. The 1 MΩ grid leak sits at the input jack and the 15 kΩ bass leg at the Bass control, as the sheet shows them. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 'Champ-Amp AA764' layout drawing (I-FD) — principal board components and point-to-point wiring, in the order and connections the drawing shows. The board's chassis-ground returns are drawn as one ground bus, and the three 20 µF filter sections — a chassis can on the sheet — are drawn in the board row beneath the droppers they filter. The 6.3 V heater supply is single-ended: the sheet grounds one green transformer lead with the red-yellow HT centre tap and takes the other to the pilot lamp, whose second terminal is grounded, and from the lamp it arrows the supply \"to all 6.3V. heaters\" rather than routing it. The sheet draws each socket's grounded return (6V6GT pin 7; 12AX7 centre tap, pin 9) and the strap tying the 12AX7's pins 4 and 5 for 6.3 V; the feed is drawn here as one green conductor from the lamp to 6V6GT pin 2 and on to the 12AX7's pins 4+5, landings that follow the valves' basing, in an order that is this archive's convention. The 5Y3GT is heated from the separate 5 V winding, its yellow pair on pins 2 and 8, and is off the 6.3 V chain. The 1 MΩ grid leak sits at the input jack and the 15 kΩ bass leg at the Bass control, as the sheet shows them. The Bass control's third lug is bare on the sheet and is left bare here. The input jacks' switching contacts (jack 1's to ground, jack 2's onto jack 1's tip) have no board terminal and are not drawn. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Champ-Amp AA764' layout drawing (I-FD)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_champ_AA764_layout.pdf"
@@ -123,21 +123,21 @@ parts:
   # --- supply droppers (row 0) over their filter sections (row 1) -----------
   - { ref: R15, a: [0, 1],  b: [0, 4] }    # 10 kΩ 1 W dropper, B+2 → B+3
   - { ref: R14, a: [0, 4],  b: [0, 7] }    # 1 kΩ 1 W dropper, B+1 → B+2
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C10.a: BP3 = +331.5 V (op-points); lead C10.b: 0 = +0.0 V (ground); more-positive lead is C10.a.
+  # Polarity: printed '+' on the schematic page; lead C10.a: BP3 = +331.5 V (op-points); lead C10.b: 0 = +0.0 V (ground); more-positive lead is C10.a.
   - { ref: C10, a: [1, 1],  b: [1, 2] , plus: a }    # 20 µF filter, B+3 (preamp rail)
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C9.a: BP2 = +354.0 V (op-points); lead C9.b: 0 = +0.0 V (ground); more-positive lead is C9.a.
+  # Polarity: printed '+' on the schematic page; lead C9.a: BP2 = +354.0 V (op-points); lead C9.b: 0 = +0.0 V (ground); more-positive lead is C9.a.
   - { ref: C9,  a: [1, 4],  b: [1, 5] , plus: a }    # 20 µF filter, B+2 (screen rail)
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C8.a: BP1 = +360.0 V (ideal source VBP1); lead C8.b: 0 = +0.0 V (ground); more-positive lead is C8.a.
+  # Polarity: printed '+' on the schematic page; lead C8.a: BP1 = +360.0 V (ideal source VBP1); lead C8.b: 0 = +0.0 V (ground); more-positive lead is C8.a.
   - { ref: C8,  a: [1, 7],  b: [1, 8] , plus: a }    # 20 µF filter, B+1 (reservoir)
   # --- 6V6GT output stage ---------------------------------------------------
   - { ref: R13, a: [0, 11], b: [1, 11] }   # 470 Ω 1 W cathode bias
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C7.a: K2 = +22.6 V (op-points); lead C7.b: 0 = +0.0 V (ground); more-positive lead is C7.a.
+  # Polarity: printed '+' on the layout page; lead C7.a: K2 = +22.6 V (op-points); lead C7.b: 0 = +0.0 V (ground); more-positive lead is C7.a.
   - { ref: C7,  a: [0, 13], b: [1, 13] , plus: a }   # 25 µF cathode bypass
   # --- negative-feedback divider + 12AX7 driver cathode ---------------------
   - { ref: R11, a: [0, 18], b: [1, 18] }   # 2.7 kΩ feedback, speaker → KFB
   - { ref: R9,  a: [0, 20], b: [1, 20] }   # 1.5 kΩ V1B cathode, down to KFB
   # Polarity: printed '+' on the cited source; source '+' at C5.b; DC check remains undecided (C5.a: on KFB, which has no simulated volts).
-  - { ref: C5,  a: [0, 22], b: [1, 22] , plus: b }   # 25 µF, bypasses the 1.5 kΩ only
+  - { ref: C5,  a: [0, 22], b: [1, 22] , plus: b }   # 2 µF, bypasses the 1.5 kΩ only
   - { ref: R10, a: [0, 24], b: [1, 24] }   # 47 Ω feedback-divider leg
   # --- coupling into the 6V6 grid, and the two 100 kΩ plate loads -----------
   - { ref: R12, a: [0, 27], b: [0, 29] }   # 220 kΩ 6V6 grid leak
@@ -153,7 +153,7 @@ parts:
   - { ref: R2,  a: [0, 40], b: [1, 40] }   # 68 kΩ stopper, jack 2 (low)
   - { ref: R1,  a: [0, 42], b: [1, 42] }   # 68 kΩ stopper, jack 1 (high)
   - { ref: R5,  a: [0, 45], b: [1, 45] }   # 1.5 kΩ V1A cathode bias
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C1.a: K1A = +1.7 V (op-points); lead C1.b: 0 = +0.0 V (ground); more-positive lead is C1.a.
+  # Polarity: printed '+' on the layout page; lead C1.a: K1A = +1.7 V (op-points); lead C1.b: 0 = +0.0 V (ground); more-positive lead is C1.a.
   - { ref: C1,  a: [0, 47], b: [1, 47] , plus: a }   # 25 µF cathode bypass
 
 # Off-board items drawn as labelled stubs around the board, in the drawing's
@@ -231,7 +231,7 @@ runs:
   # === negative-feedback divider and the 12AX7 driver cathode ==============
   - { from: R11.b, to: SPK, via: [[18, 2.52], [12.3, 2.52]] }   # 2.7 kΩ feedback → speaker jack
   - { from: R11.a, to: R9.a }                                       # KFB tie (the drawing's jumper)
-  - { from: C5.a, to: R9.a, via: [[21.6, -0.3]] }                 # 25 µF across the 1.5 kΩ
+  - { from: C5.a, to: R9.a, via: [[21.6, -0.3]] }                 # 2 µF across the 1.5 kΩ
   - { from: C5.b, to: R9.b, via: [[21.6, 1.2]] }
   - { from: R10.a, to: R9.a, via: [[23.6, -0.8], [20, -0.8]] }   # 47 Ω onto the KFB node, from above
   - { from: R10.b, to: [1.45, 24] }                                 # 47 Ω → ground bus
@@ -244,25 +244,25 @@ runs:
 
   # === tone stack: the control leads the sheet marks BROWN, BLUE, WHITE ====
   # Every pot lug is approached square-on so no lead reads as landing on its
-  # neighbour: the lugs sit only 11 px apart. The layout wires the Bass control
-  # as a rheostat: its wiper takes the 0.1 µF lead and the arc to the Treble
-  # control's lower lug, its lower lug the 0.047 µF lead and the 15 kΩ to
-  # ground, and its upper lug is left bare. This redraw straps that bare
-  # lug to the wiper, as the schematic draws the tie (no change to the circuit).
+  # neighbour: the lugs sit only 11 px apart. The layout draws each control's
+  # lugs along the top of the pot, seen from the wiring side, so its left lug is
+  # lug 1 and its right lug is lug 3. Volume: left to ground, right to the Treble
+  # wiper. Treble: left to the Bass wiper, right to the 250 pF. Bass, a rheostat:
+  # left to the 0.047 µF lead (BLUE) and the 15 kΩ to ground, middle to the
+  # 0.1 µF lead (BROWN) and the arc to the Treble control, right left bare.
   # The two lower tone-cap leads reach the slope-node eyelet as one solder point
   # — the sheet curves the 0.047 µF lead across to it, this redraw seats that
   # cap on the eyelet and runs the 0.1 µF lead across instead. Same node either way.
-  - { from: C2.a, to: VR2.lug1, color: white, via: [[33, -0.45], [33.79, -0.45]] }  # 250 pF → Treble
-  - { from: C3.a, to: VR3.lug2, color: blue, via: [[38.8, -0.42], [38.8, -1.5], [28, -1.5]] }   # 0.1 µF → Bass wiper
-  - { from: VR3.lug1, to: VR3.lug2 }                                                   # bass wiper strapped to its upper end (the factory leaves that lug bare)
+  - { from: C2.a, to: VR2.lug3, color: white, via: [[33, -0.54], [32.19, -0.54]] }   # 250 pF → Treble
+  - { from: C3.a, to: VR3.lug2, color: brown, via: [[37, -0.25], [28, -0.25]] }   # 0.1 µF → Bass wiper
   - { from: C3.b, to: R6.b }                                                           # 0.1 µF lower lead → slope node
-  - { from: C4.a, to: VR3.lug3, color: brown, via: [[34.8, -0.52], [28.31, -0.52]] }  # 0.047 µF → Bass, lower end
-  - { from: R7.a, to: VR3.lug3, via: [[29.25, -1.1], [28.21, -0.71]] }                # 15 kΩ bass leg, from above
+  - { from: C4.a, to: VR3.lug1, color: blue, via: [[35, -0.45], [28.31, -0.45]] }   # 0.047 µF → Bass, lower end
+  - { from: R7.a, to: VR3.lug1, via: [[29.25, -1.0], [28.6, -0.76]] }   # 15 kΩ bass leg, from above
   - { from: R7.b, to: [1.45, 26.2], via: [[30.79, -0.36], [26.2, -0.36]] }            # 15 kΩ → ground bus
-  - { from: VR3.lug2, to: VR2.lug3, via: [[28.705, -0.7], [32.47, -0.7]] }            # bass wiper → treble lower lug
-  - { from: VR2.lug2, to: VR1.lug1, via: [[32.5, -0.62], [35.112, -0.373]] }            # treble wiper → volume top
-  - { from: VR1.lug3, to: [1.45, 39.3], via: [[37.154, -0.78], [39.3, -0.78]] }        # volume ground
-  - { from: VR1.lug2, to: V1.pin7, via: [[37, -1.2], [46.6, -1.2], [46.6, 1.62]] }  # volume wiper → V1B grid
+  - { from: VR3.lug2, to: VR2.lug1, via: [[28.26, -0.63], [32.81, -0.63]] }   # bass wiper → treble left lug
+  - { from: VR2.lug2, to: VR1.lug3, via: [[32.5, -0.72], [36.6, -0.72]] }   # treble wiper → volume top
+  - { from: VR1.lug1, to: [1.45, 39.3], via: [[37.5, -0.78], [39.3, -0.78]] }   # volume ground
+  - { from: VR1.lug2, to: V1.pin7, via: [[37, -0.6], [46.6, -1.2], [46.6, 1.62]] }   # volume wiper → V1B grid
 
   # === input jacks, stoppers and the 1 MΩ grid leak ========================
   - { from: J2, to: R2.a, via: [[39.8, -1.02], [40, -0.42]] }

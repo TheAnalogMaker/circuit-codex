@@ -14,14 +14,10 @@
 * two rails below are then DERIVED through the drawn droppers: BPI (PI plates)
 * through the 1 kOhm-1W, and BPR (preamp) through the 4.7 kOhm-1W.
 *
-* THE PREAMP RAIL BPR — two sheets, two figures. The circuit sheet prints +410 V
-* above the 4.7 kOhm dropper and +340 V below it, which would demand 14.9 mA
-* through that resistor; the five 100 kOhm-loaded preamp triodes it feeds cannot
-* draw a third of that. The LAYOUT sheet marks the same eyelet +380 V, and that
-* figure closes: the plates' own printed voltages price the draw at 6.90 mA, a
-* 32 V drop from +410. The drawn resistor is kept and BPR solved (379 V) rather
-* than driven; voltages.yaml gates it against the layout sheet's +380 V and
-* records the circuit sheet's +340 V as the figure that does not close.
+* THE PREAMP RAIL BPR. Both sheets print +380 V below the 4.7 kOhm dropper. The
+* five preamp plates' own printed voltages price the draw at 6.90 mA, a 32 V drop
+* from +410, so the drawn resistor and the printed figure agree. BPR is solved
+* (379 V) rather than driven; voltages.yaml gates it against +380 V.
 *
 * Fixed-bias supply (HT-winding bias tap + 470 Ohm-1W + silicon diode + 25 uF/50 V can +
 * 10k-L / 15k divider) is replaced by an ideal -44 V source, exactly as its
@@ -121,14 +117,16 @@ CPIB NFB GPB 0.1u
 * --- Output pair 6L6GC (fixed bias): 0.1 uF couplers into 220k-5% grid leaks
 *     returned to the -44 V line, then 1.5k grid stoppers; screens off BSC
 *     through 470 Ohm-1W; cathodes grounded; plates at BPL (OT primary DCR
-*     omitted). Two distinct single-ended bottles V5 / V6 — naming them XV5A /
+*     omitted). C1 takes the 100k (pin 6) plate to V5, the BROWN-lead bottle, and
+*     C2 the 82k (pin 1) plate to V6, the BLUE-lead one, as the layout sheet wires
+*     them. Two distinct single-ended bottles V5 / V6 — naming them XV5A /
 *     XV5B would collapse them into one dual-section bottle.
-C1 PPA GG1 0.1u
+C1 PPB GG1 0.1u
 RGL1 NBIAS GG1 220k
 RGS1 GG1 G61 1500
 XV5 BPL S61 G61 0 6L6GC
 RS1 BSC S61 470
-C2 PPB GG2 0.1u
+C2 PPA GG2 0.1u
 RGL2 NBIAS GG2 220k
 RGS2 GG2 G62 1500
 XV6 BPL S62 G62 0 6L6GC

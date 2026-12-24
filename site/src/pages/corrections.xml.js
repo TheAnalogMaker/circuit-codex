@@ -3,7 +3,7 @@ import { loadCorrections } from '../lib/revisions.js';
 export function GET({ site }) {
   return rss({
     title: 'Circuit Codex — corrections',
-    description: 'Corrections to circuit facts, drawings and verification coverage.',
+    description: 'Corrections to circuit facts, drawings and check coverage.',
     site,
     // Each link is a fragment on /corrections/. @astrojs/rss appends a slash to
     // links by default, which lands after the fragment (#id/) and matches no

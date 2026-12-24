@@ -69,8 +69,8 @@ RK1 KA 0 1.5k
 C1 KA 0 25u
 
 * --- V1B (7025), second stage: the same 100k plate load and 1.5k cathode
-*     resistor, but the cathode is UNBYPASSED (the drawing's 25-25 belongs
-*     to V1A alone) because the global negative feedback lands on it: RNFB,
+*     resistor, but the cathode is UNBYPASSED (the drawing's two 25-25 cathode
+*     cans are V1A's and the oscillator's): the negative feedback lands on it, RNFB,
 *     56k from the speaker line (~0 V DC — see the header). Its grid sits on
 *     the abstracted Tone/Volume network — no grid current flows, so it is
 *     tied to ground through a nominal 1M rather than simulating the pot

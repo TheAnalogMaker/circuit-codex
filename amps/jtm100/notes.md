@@ -99,8 +99,7 @@ plates within 3.6%, and the cathodes within 8.1%. The presence junction is
 DC to ground through the output winding as well as AC feedback; omitting
 that return previously overstated this voltage.
 
-The entry is nonetheless published as a **draft**, for two reasons that have
-nothing to do with the chart.
+Two things stay open that have nothing to do with the chart.
 
 The first is the output stage. The KT66 model is an anchor-point fit taken at
 250 V, a stated limitation of this site's tube models; this circuit runs its
@@ -109,8 +108,8 @@ screens at 559 V, and at that operating point the model idles each valve near
 the KT66's published 25 W rating. Real amplifiers of this type are set far
 colder. Nothing in the gated node set depends on that current (the model draws
 no screen current here at all, so the 1 kΩ stoppers show no drop and the screen
-nodes read exactly the rail), but a circuit whose output valves simulate at 160%
-of their rating is not one to stamp verified.
+nodes read exactly the rail), but output valves that simulate at 160%
+of their rating show the model is out of its range here.
 
 The second is the chart's own two silent cells. The inverter grids are printed
 as "+" rather than a number, and the KT66 control-grid cell is a hand-lettered

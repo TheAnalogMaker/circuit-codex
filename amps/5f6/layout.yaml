@@ -13,7 +13,7 @@ board:
   rows: 2
   cols: 56
   title: "5F6 · eyelet board layout"
-caption: "Redrawn from the published Fender 5F6 layout drawing (F-EG) — the principal board components in the order the drawing shows them, with their hookup. Parts the sheet mounts on the tube sockets rather than the board are drawn where they sit: the 1.5 kΩ output grid stoppers and 100 Ω screen resistors at the 5881 sockets, and the 100 kΩ V2A plate load across the 12AX7 socket, between the plate pin and the cathode-follower plate pin that already carries +325 V. The 1 MΩ input grid leaks sit at their input jacks and the 0.1 µF presence capacitor at the presence pot, as the sheet draws them. Each of the four input jacks has its own 68 kΩ grid stopper on the board (R1s/R3s Bright, R2s/R4s Normal), the two of a channel joined at its grid; the jack-normalling contacts have no board terminal and are not drawn. The three 20 µF plate, screen and phase-inverter filter capacitors are in the chassis filter pan, not on the board — the sheet feeds the +432 V and +430 V eyelets from there through a chassis grommet — so only the 8 µF preamp filter appears here. The board's several chassis-ground returns are drawn as one bare ground bus in the house style. The 6.3 V heater supply floats about the winding's own centre tap, which is grounded. The schematic grounds the winding's middle lead and arrows both ends \"to all 6.3 volt heaters and pilot light\"; the layout letters that lead green-yellow and takes it to one ground lug with the red-yellow HT centre tap. The two green leads land one on each pilot-lamp terminal, and from each terminal the sheet arrows the supply to an x, the mark it puts beside every heater landing, rather than routing it. It is drawn here as two green conductors, one per leg: power transformer → pilot lamp → the two 5881s → the two 12AX7s → the 12AY7. That socket order, and which landing sits on which leg, are this archive's convention. The landings the sheet marks: pins 2 and 7 of each 5881, both bare terminals; and at each noval a strap tying pins 4 and 5, with the centre-tap pin 9 a bare terminal (the 6.3 V parallel grouping). The 83 is directly heated from the separate 5 V winding, its yellow pair on the two filament pins, and is off the 6.3 V chain. The power-transformer primary leads land on chassis switches, off the board. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5F6 layout drawing (F-EG) — the principal board components in the order the drawing shows them, with their hookup. Parts the sheet mounts on the tube sockets rather than the board are drawn where they sit: the 1.5 kΩ output grid stoppers and 100 Ω screen resistors at the 5881 sockets, and the 100 kΩ V2A plate load across the 12AX7 socket, between the plate pin and the cathode-follower plate pin that already carries +325 V. The 1 MΩ input grid leaks sit at their input jacks and the 0.1 µF presence capacitor at the presence pot, as the sheet draws them. Each of the four input jacks has its own 68 kΩ grid stopper on the board (R1s/R3s Bright, R2s/R4s Normal), the two of a channel joined at its grid; the jack-normalling contacts have no board terminal and are not drawn. The schematic shows four 20 µF filter capacitors that the layout page does not draw. Their leads leave through a hole above the board, so only the 8 µF preamp filter appears here. The bright volume's 100 pF bright cap is on the pot, and it is not drawn here either. The board's several chassis-ground returns are drawn as one bare ground bus in the house style. The 6.3 V heater supply floats about the winding's own centre tap, which is grounded. The schematic grounds the winding's middle lead and arrows both ends \"to all 6.3 volt heaters and pilot light\"; the layout letters that lead green-yellow and takes it to one ground lug with the red-yellow HT centre tap. The two green leads land one on each pilot-lamp terminal, and from each terminal the sheet arrows the supply to an x, the mark it puts beside every heater landing, rather than routing it. It is drawn here as two green conductors, one per leg: power transformer → pilot lamp → the two 5881s → the two 12AX7s → the 12AY7. That socket order, and which landing sits on which leg, are this archive's convention. The landings the sheet marks: pins 2 and 7 of each 5881, both bare terminals; and at each noval a strap tying pins 4 and 5, with the centre-tap pin 9 a bare terminal (the 6.3 V parallel grouping). The 83 is directly heated from the separate 5 V winding, its yellow pair on the two filament pins, and is off the 6.3 V chain. The power-transformer primary leads land on chassis switches, off the board. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Bassman' Model 5F6 layout drawing (F-EG), page 1"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_5f6.pdf"
@@ -172,7 +172,7 @@ offboard:
   - { id: PT,   kind: xfmr,  edge: left, at: 0.2, label: "Power trans" }
   - { id: L1,   ref: L1, kind: choke, edge: left, at: 1.4, label: "Choke" }
   - { id: PL1,  kind: part, glyph: lamp, edge: left, at: 2.5, label: "Pilot lamp" }
-  - { id: D1,   ref: D1, kind: part, edge: top, at: 2.0, label: "D1" }
+  - { id: D1,   ref: D1, kind: part, edge: top, at: 2.0, label: "D1", cathode: a }   # the layout letters "+" at the RED-BLUE lead
   # tube row, in the order the sheet draws it
   - { id: V6,   ref: V6, kind: tube, edge: bottom, at: 3.0,  label: "V6 · 83" }
   - { id: RS2,  ref: RS2, kind: part, edge: bottom, at: 6.6, label: "RS2" }
@@ -255,10 +255,14 @@ runs:
   - { from: RGL1.a, to: V4.pin6, via: [[16.9, 1.34], [18.35, 1.9]] }   # grid leak → V4 grid tie
   - { from: RGS1.a, to: V4.pin6, via: [[18.7, 1.98]] }                  # stopper from the tie pin…
   - { from: RGS1.b, to: V4.pin5, via: [[19.6, 1.6], [17.25, 1.6]] }   # …to the V4 grid
-  - { from: V5.pin3, to: T3.brown, via: [[8.3, 1.72], [8, 2.92], [54.1, 2.92], [56.3, 0.41]] }  # V5 plate → OT primary
-  - { from: V4.pin3, to: T3.blue, via: [[15.8, 1.74], [15.5, 3.08], [53.9, 3.08], [54.223, 0.31]] }  # V4 plate → OT primary
+  # The F-EG layout letters the left 5881's pin 3 lead BLUE and the right one's
+  # BROWN (6286x3564, crops 1500,1980,3500,3050 and 2550,1380,4100,2200).
+  - { from: V5.pin3, to: T3.blue, via: [[8.3, 1.72], [8, 3.08], [53.9, 3.08], [54.223, 0.31]] }  # V5 plate → OT primary
+  - { from: V4.pin3, to: T3.brown, via: [[15.8, 1.74], [15.5, 2.92], [54.1, 2.92], [56.3, 0.41]] }  # V4 plate → OT primary
   - { from: V5.pin8, to: [1.45, 12.5], via: [[12.5, 2.34]] }   # V5 cathode → ground (fixed bias)
+  - { from: V5.pin1, to: V5.pin8, via: [[9.2, 2.34], [9.8, 2.34]] }   # pin 1 strapped to pin 8 at the socket
   - { from: V4.pin8, to: [1.45, 20], via: [[20, 2.32]] }   # V4 cathode → ground
+  - { from: V4.pin1, to: V4.pin8, via: [[16.7, 2.34], [17.3, 2.34]] }   # pin 1 strapped to pin 8 at the socket
   - { from: T3.green, to: SPK, via: [[54.7, 0.59], [54.7, 3.24], [25, 3.24], [25, 2.1]] }  # OT secondary hot → speaker jacks
   - { from: T3.black, to: [1.45, 21.6], via: [[54.9, 1.002], [54.9, 3.44], [21.6, 3.44], [21.6, 2.55]] }  # OT secondary → ground
   - { from: RNF.a, to: SPK, via: [[19.3, 1.3], [21.8, 2.44], [22.6, 2.6]] }  # speaker node → 27k feedback
@@ -303,8 +307,9 @@ runs:
   - { from: RSL.b, to: C6.a, via: [[35.3, 0.66], [33.2, 0.44]] }     # slope node → 0.02 µF
   - { from: RSL.b, to: C7.a, via: [[35.8, 0.9], [36.3, 0.4]] }     # slope node → 0.02 µF
   - { from: C6.b, to: VR3.lug1, via: [[35, -0.44], [29.69, -0.44]] }  # → treble bottom / bass top
-  - { from: VR3.lug1, to: VR4.lug3, via: [[29.942, -0.768], [29.224, -0.144]] }  # treble bottom → bass top
-  - { from: VR4.lug2, to: VR4.lug3 }               # bass wired as a variable resistor
+  # The bass pot is a variable resistor: the treble pot's lead lands on its wiper
+  # and the far lug is bare (layout crop 2250,450,4300,1300).
+  - { from: VR3.lug1, to: VR4.lug2, via: [[29.942, -0.768], [29.224, -0.144], [26.2, -0.5]] }  # treble bottom → bass wiper
   - { from: C7.b, to: VR5.lug2, via: [[38, -0.62], [22, -0.62]] }  # slope → middle wiper
   - { from: VR4.lug1, to: VR5.lug3, via: [[26.397, -0.86], [21.962, -0.45]] }  # bass bottom → middle top
   - { from: VR5.lug1, to: VR6.lug3, via: [[22.318, -0.852], [18.006, -0.393]] }  # middle bottom → presence top
@@ -382,8 +387,8 @@ runs:
 # netlist for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
 net_map:
   anchors:
-    T3.blue:  BP1    # V4 5881 plate → OT primary (primary DCR omitted)
-    T3.brown: BP1    # V5 5881 plate → OT primary
+    T3.blue:  BP1    # V5 5881 plate → OT primary (primary DCR omitted)
+    T3.brown: BP1    # V4 5881 plate → OT primary
     T3.red:   BP1    # OT primary centre tap → B+1
   series_bridge:
     R1s: "68k bright-channel input grid stopper — no DC grid current, so the grid sits at the jack node"
@@ -404,4 +409,4 @@ net_map:
 # cited layout drawing mounts them (2026-09-10).
 scope:
   not_drawn:
-    - { match: "C1[4-7]", why: "the four 20 µF · 600 V filter cans (C14–C17) are not on the eyelet board: the 5F6 layout (F-EG) draws no filter can at all — the board carries only the two 8 µF · 150 V bias caps — and the +432 V, +430 V and 4700 Ω-node leads pass through the grommet at the board's left end to the cans mounted on the chassis" }
+    - { match: "C1[4-7]", why: "the four 20 µF · 600 V filter cans (C14–C17) are not on the eyelet board: the 5F6 layout (F-EG) draws no filter can at all — the board carries only the two 8 µF · 150 V bias caps — and the +432 V, +430 V and 4700 Ω-node leads leave through a hole above the board; the page does not show where the cans mount" }

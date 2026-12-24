@@ -36,8 +36,8 @@ what lets one blend control sit ahead of a single gain stage.
 
 **Phase inverter and output.** A 12AT7 **long-tailed pair** with two 100 kΩ 5 %
 plate loads, a 470 Ω cathode resistor to a tail junction, a 22 kΩ tail to
-ground bypassed by 0.1 µF, and both 1 MΩ grid leaks returned to that junction.
-Its cold grid is tied to ground for AC; the **47 kΩ negative-feedback resistor
+ground, and both 1 MΩ grid leaks returned to that junction. A 0.1 µF capacitor
+ties its cold grid to ground for AC; the **47 kΩ negative-feedback resistor
 comes back from the speaker line into the hot grid** through a 0.1 µF capacitor,
 mixing with the signal rather than entering at the tail.
 
@@ -71,7 +71,10 @@ centre tap and the 125C1A choke → **+425 V** at the screens
 second stages and the driver → 27 kΩ · 1 W → **+320 V** at the two channel
 inputs. The netlist drives only the first of those and solves the rest through
 the drawing's own droppers, so the printed ladder is a checked claim: +415 and
-+390 land within half a percent of print, +320 within five.
++390 land within half a percent of print, +320 within five. The schematic
+letters the second-stage supply +390 V on the rail and what reads as +380 V
+beside the driver's plate load, and the layout prints +380 V there; the +390 V
+is the figure compared.
 
 A separate negative supply — 470 Ω · 1 W off a tap on the HT winding (its own
 lead, lettered RED-BLUE on the layout; neither page prints its voltage), a silicon diode
@@ -90,32 +93,28 @@ simulate about 263 V against a printed +225 V and +220 V — inside the sheet's
 own ±20 %, but only just, and the two printed plate values differ by 5 V on
 plate loads the drawing gives as identical 100 kΩ 5 % parts.
 
-**Two printed plate voltages are reported rather than compared**, because each
-contradicts the drawing's own numbers rather than this simulation's:
+**Two printed plate voltages are reported rather than compared**, because the
+schematic's figure contradicts the drawing's own numbers and the layout page
+prints a different one:
 
-- **The normal channel's input plate, printed +280 V.** V2a is V1a's twin —
-  100 kΩ plate load, 1.5 kΩ cathode, both hung on the same +320 V rail — but
-  the chart prints +220 V / +1.6 V on one and +280 V / +1.9 V on the other. The
-  pair moves the wrong way against itself: the higher cathode voltage is more
-  current (1.9 V over 1.5 kΩ is 1.27 mA against 1.07 mA), and more current
-  through the same 100 kΩ has to leave a *lower* plate, near +193 V — never
-  +280 V.
+- **The normal channel's input plate.** The layout prints +260 V here. The
+  schematic's figure reads as +280 V, but its middle digit is blotted. V2a is
+  V1a's twin: 100 kΩ plate load, 1.5 kΩ cathode, both hung on the same +320 V
+  rail. Yet the schematic prints +220 V / +1.6 V on V1a and +280 V / +1.9 V on
+  V2a. The higher cathode voltage means more current (1.9 V over 1.5 kΩ is
+  1.27 mA against 1.07 mA), and more current through the same 100 kΩ has to
+  leave a *lower* plate, near +193 V. Neither +280 V nor the layout's +260 V
+  fits that.
 
-- **The bass channel's second-stage plate, printed +260 V.** Here the
-  contradiction is in the wiring. The sheet takes this stage's 100 kΩ load down
-  to the **+320 V** rail — its corner turns back along that rail, and the
-  +390 V line below it is a separate wire, the one the normal channel's
-  identical second stage branches from. On +320 V the printed +1.8 V cathode
-  gives 1.2 mA and a +200 V plate; the printed +260 V would need 0.6 mA, which
-  over 1.5 kΩ is +0.9 V, not +1.8 V. On **+390 V** the same parts give +268 V —
-  the value the chart prints, and the value it also prints for the normal
-  channel's second stage. The likeliest reading is a drafting slip in the rail
-  routing, but this site documents the drawing as drawn: the netlist keeps
-  the load on +320 V, and the printed +260 V is carried as a disputed node with
-  the arithmetic above rather than quietly rewired to make it fit.
+- **The bass channel's second-stage plate.** The schematic prints +260 V and
+  the layout prints +220 V. Both pages take this stage's 100 kΩ load to the
+  **+320 V** node, while the normal channel's identical second stage hangs on
+  +390 V. On +320 V the printed +1.8 V cathode gives 1.2 mA and a +200 V plate,
+  which is within 10 % of the layout's +220 V. The schematic's +260 V would
+  need 0.6 mA, which over 1.5 kΩ is +0.9 V, not +1.8 V. So the wiring is drawn
+  the same way twice and the +260 V is the figure that does not fit.
 
-Everything else in the chart is gated at the sheet's own ±20 % convention, and
-this circuit is published as **verified** on that basis — nineteen nodes
+Everything else in the chart is gated at the sheet's own ±20 % convention, with nineteen nodes
 compared, the worst of them the inverter plate pair above.
 
 ## Lineage

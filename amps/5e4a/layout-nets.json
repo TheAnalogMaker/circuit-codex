@@ -7,12 +7,12 @@
  "heaters_established": true,
  "heater_pairs": 0,
  "coverage": {
-  "nets": 48,
+  "nets": 49,
   "proved_dc": 29,
   "proved_heater": 1,
-  "not_proved": 18,
-  "runs": 130,
-  "runs_with_net": 130,
+  "not_proved": 19,
+  "runs": 132,
+  "runs_with_net": 132,
   "runs_proved": 106
  },
  "nets": {
@@ -385,6 +385,14 @@
    "omits_heater_wiring": false
   },
   "~RM2.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~RNF.b": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,
