@@ -2,7 +2,7 @@
 # schematic and layout (https://schematicheaven.net/fenderamps/fender_deluxe_aa763.pdf).
 # Every reference designator matches pipeline/draw_aa763_deluxe.py and netlist.cir.
 # Notice sets 1/2 W / 10% resistors and at least 400 V capacitors unless specified.
-notes: "Every value is read from both pages of Fender drawing I-FC. Each channel has two switched 1/4 in input jacks (jack 1's contact grounds its tip; jack 2's contact ties to jack 1's tip) with 68 kΩ stoppers and a 1 MΩ leak at jack 1's tip. Boxed node [C] joins the Normal and Vibrato second-stage cathodes onto one 820 Ω resistor and 25 µF capacitor (drawn under Normal on the schematic, placed beside the Vibrato bottle on the layout, and drawn at V2B here). Resistor composition and non-electrolytic capacitor dielectrics are not printed on I-FC and are not assumed here. The tremolo bottle (V3) is listed in full and drawn on the sheet, but excluded from the DC netlist."
+notes: "Values are read from Fender drawing I-FC, a schematic page and a layout page. The filter capacitors, the 10 kΩ and 27 kΩ supply droppers and the transformer numbers appear on the schematic page only. Jack sizes, the pedal connector and the bias diode type are not printed. Each channel has two switched 1/4 in input jacks (jack 1's contact grounds its tip; jack 2's contact ties to jack 1's tip) with 68 kΩ stoppers and a 1 MΩ leak at jack 1's tip. Boxed node [C] joins the Normal and Vibrato second-stage cathodes onto one 820 Ω resistor and 25 µF capacitor (drawn under Normal on the schematic, placed beside the Vibrato bottle on the layout, and drawn at V2B here). Resistor composition and non-electrolytic capacitor dielectrics are not printed on I-FC and are not assumed here. The tremolo bottle (V3) is listed in full and drawn on the sheet, but excluded from the DC netlist."
 items:
   # --- Normal channel input (V1a) ---
   - { ref: JN1,  part: "Jack socket, switched", value: "1/4 in",      role: "Normal input 1; shunt contact grounds tip with nothing plugged in" }
@@ -18,7 +18,7 @@ items:
   - { ref: VRTN, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Normal treble (factory code 2-35)" }
   - { ref: RSN,  part: "Resistor",              value: "100 kΩ · ½ W", role: "Normal tone-stack slope resistor" }
   - { ref: CBN,  part: "Capacitor",             value: "0.1 µF",      role: "Normal tone-stack bass cap, slope foot to Treble CCW and Bass wiper" }
-  - { ref: VRBN, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Normal bass rheostat (CW lug bare on layout; wiper tied to CCW on schematic)" }
+  - { ref: VRBN, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Normal bass rheostat (CW lug bare on the layout; the schematic draws a two-terminal variable resistor)" }
   - { ref: CBN2, part: "Capacitor",             value: "0.033 µF",    role: "Normal tone-stack middle-leg cap, slope foot to Bass CCW and bleed resistor" }
   - { ref: RSLN, part: "Resistor",              value: "6.8 kΩ · ½ W", role: "Normal tone-stack bleed resistor (6800)" }
   - { ref: VRVN, part: "Audio-taper potentiometer", value: "1 MΩ-A",  role: "Normal volume (factory code 2-35)" }
@@ -40,7 +40,7 @@ items:
   - { ref: VRTV, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Vibrato treble (factory code 2-35)" }
   - { ref: RSV,  part: "Resistor",              value: "100 kΩ · ½ W", role: "Vibrato tone-stack slope resistor" }
   - { ref: CBV,  part: "Capacitor",             value: "0.1 µF",      role: "Vibrato tone-stack bass cap, slope foot to Treble CCW and Bass wiper" }
-  - { ref: VRBV, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Vibrato bass rheostat (CW lug bare on layout; wiper tied to CCW on schematic)" }
+  - { ref: VRBV, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Vibrato bass rheostat (CW lug bare on the layout; the schematic draws a two-terminal variable resistor)" }
   - { ref: CBV2, part: "Capacitor",             value: "0.033 µF",    role: "Vibrato tone-stack middle-leg cap, slope foot to Bass CCW and bleed resistor" }
   - { ref: RSLV, part: "Resistor",              value: "6.8 kΩ · ½ W", role: "Vibrato tone-stack bleed resistor (6800)" }
   - { ref: VRVV, part: "Audio-taper potentiometer", value: "1 MΩ-A",  role: "Vibrato volume (factory code 2-35)" }
@@ -50,7 +50,7 @@ items:
   - { ref: CCV2, part: "Capacitor",             value: "0.1 µF",      role: "V2b output coupling into mixing resistor RMV2 and tremolo shunt" }
   - { ref: RMV2, part: "Resistor",              value: "220 kΩ · ½ W", role: "Vibrato-channel mixing resistor into the phase-inverter input node" }
   # --- Tremolo oscillator + lamp driver (V3 12AX7, excluded from DC netlist) ---
-  - { ref: JPED,  part: "Jack socket",          value: "RCA",         role: "Vibrato pedal footswitch jack (chassis-grounded shell); grounds the −55 V / 2.2 MΩ mute node to run tremolo" }
+  - { ref: JPED,  part: "Jack socket",          value: "type not printed", role: "Vibrato pedal footswitch jack (shell ground is our reading; neither page draws it); the pedal grounds the −55 V / 2.2 MΩ mute node to run tremolo" }
   - { ref: VRSPD, part: "Reverse-audio potentiometer", value: "3 MΩ-RA", role: "Tremolo speed rheostat (layout prints 3.0M RA with CCW and wiper strapped to RTO1)" }
   - { ref: VRINT, part: "Reverse-audio potentiometer", value: "50 kΩ-RA", role: "Tremolo intensity (layout adds code 2-35); shunts Vibrato output through the photocell" }
   - { ref: RTO1,  part: "Resistor",             value: "100 kΩ · ½ W", role: "Speed-control series resistor to ground" }
@@ -100,9 +100,9 @@ items:
   - { ref: RD2,   part: "Resistor",             value: "27 kΩ · ½ W", role: "Rail dropper, +340 V PI rail to node [B] (+230 V preamp rail)" }
   # --- Bias supply ---
   - { ref: RBIAS,  part: "Resistor",            value: "470 Ω · 1 W", role: "Bias series resistor from HT bias tap to diode cathode (marked + on I-FC)" }
-  - { ref: DBIAS,  part: "Rectifier diode",     value: "silicon diode", role: "Bias rectifier; cathode toward 470 Ω, anode feeds raw −55 V rail" }
+  - { ref: DBIAS,  part: "Rectifier diode",     value: "type not printed", role: "Bias rectifier (both pages show only the symbol); cathode toward 470 Ω, anode feeds raw −55 V rail" }
   - { ref: CB1,    part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias filter cap, + to ground" }
-  - { ref: VRBIAS, part: "Linear potentiometer", value: "10 kΩ-L",    role: "Bias adjust pot (marked with circled 1 on both pages); wiper supplies −35 V bias line" }
+  - { ref: VRBIAS, part: "Linear potentiometer", value: "10 kΩ-L",    role: "Bias adjust pot (marked on both pages with a slotted disc, apparently a screwdriver slot); wiper supplies −35 V bias line" }
   - { ref: RBIAS2, part: "Resistor",            value: "10 kΩ · ½ W", role: "Bias divider leg from 10 kΩ-L bias adjust pot to ground" }
   # --- Mains side, switches, pilot lamp ---
   - { ref: SW1,    part: "Switch",              value: "SPST",        role: "AC mains switch, in one mains lead" }

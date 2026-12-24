@@ -14,10 +14,14 @@
 * The schematic draws that network beneath V1b; the layout places it beside
 * V2b's pin 8 with a jumper from V1b's pin 8. Both ends print +1.6 V.
 *
-* DC conventions. BP1 (+410 V) represents both the 6V6GT plate node (OT
-* primary DCR omitted; OT CT after the standby switch prints +420 V, while
-* both 6V6GT plates print +410 V) and post-choke screen rail [A] (+410 V;
-* choke TR2 125C3A DCR is not printed). The phase-inverter rail BC (+340 V)
+* DC conventions. BP0 is the supply after the standby switch, driven at the
+* printed +420 V: it feeds the OT centre tap and the choke. BP1 is rail [A]
+* after the choke (screens, tremolo), driven at its own printed +410 V; choke
+* TR2 125C3A's resistance is not printed and is not modelled. Both pages print
+* +410 V at each 6V6GT plate, 10 V under the centre tap, and no winding
+* resistance. ROT is an ESTIMATE (138 R) sized to that drop: the two
+* half-primaries are lumped into one resistor carrying both plate currents, so
+* the plates share node PL and agree by construction. The phase-inverter rail BC (+340 V)
 * and preamp rail BB (+230 V, drawing node [B]) are derived through the
 * factory 10 kOhm and 27 kOhm droppers (RD1, RD2), so both rail voltages are
 * checks on the printed chart rather than inputs to it. Fixed-bias supply
@@ -30,6 +34,7 @@
 .include models/12at7.inc
 .include models/6v6gt.inc
 
+VBP0 BP0 0 DC 420
 VBP1 BP1 0 DC 410
 VBIAS NBIAS 0 DC -35
 
@@ -81,11 +86,12 @@ RNF2 NFB 0 47
 RNFB NFB 0 820
 
 * --- Output pair 6V6GT (fixed bias, no socket grid stoppers)
+ROT BP0 PL 138
 RGL1 NBIAS G51 220k
-XV5 BP1 S51 G51 0 6V6GT
+XV5 PL S51 G51 0 6V6GT
 RS1 BP1 S51 470
 RGL2 NBIAS G52 220k
-XV6 BP1 S52 G52 0 6V6GT
+XV6 PL S52 G52 0 6V6GT
 RS2 BP1 S52 470
 
 * PI -> 6V6 coupling caps (DC-open)

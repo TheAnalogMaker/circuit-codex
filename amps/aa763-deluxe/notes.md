@@ -61,7 +61,8 @@ the speaker hot lead, and the 47 Ω resistor to ground.
 
 Two 0.1 µF capacitors drive the fixed-biased 6V6GT pair through 220 kΩ · 5%
 grid leaks returned to the −35 V bias line, with **no socket grid stoppers**.
-Both pages print +410 V at both 6V6GT plates and +405 V at both screens (fed
+Both pages print +410 V at both 6V6GT plates, 10 V below the output
+transformer's centre tap, and +405 V at both screens (fed
 from node **A** at +410 V through individual 470 Ω · 1 W resistors, mounted
 across pins 4 and 6 on the layout). Output transformer 125A1A feeds the main
 speaker jack (whose shunt contact shorts the secondary to ground when
@@ -81,11 +82,11 @@ to chassis on the cord side of the controls, an AC switch in one leg, and a
 1 A slow-blow fuse in the other. The 6.3 V heater winding (centre tap grounded)
 also powers the panel pilot light.
 
-A separate bias tap feeds a 470 Ω · 1 W resistor and a silicon diode (cathode
-toward the 470 Ω resistor, anode toward the −55 V rail — the vintage drawing
+A separate bias tap feeds a 470 Ω · 1 W resistor and a diode of unprinted
+type (cathode toward the 470 Ω resistor, anode toward the −55 V rail — the drawing
 marks the rectifier's cathode "+" and anode "−") into a 25 µF · 50 V capacitor
-with its positive end grounded. A 10 kΩ-L bias-adjust pot (marked with a
-circled 1 on both pages) in series with a 10 kΩ resistor to ground sets the
+with its positive end grounded. A 10 kΩ-L bias-adjust pot (marked on
+both pages with a slotted disc, apparently a screwdriver slot) in series with a 10 kΩ resistor to ground sets the
 −35 V bias line at its wiper.
 
 ## Differences between the schematic and layout pages
@@ -93,12 +94,13 @@ circled 1 on both pages) in series with a 10 kΩ resistor to ground sets the
 Comparing page 1 (schematic) and page 2 (layout) of drawing I-FC shows the
 same electrical circuit with these documented differences:
 
-- **Bass pot unused lug (Normal and Vibrato):** the schematic draws each
-  250 kΩ-A Bass pot with its CW lug on the 0.1 µF / Treble CCW node and its
-  wiper strapped to the CCW lug (0.033 µF / 6.8 kΩ); the layout leaves the CW
-  lug bare, wires the wiper to the 0.1 µF / Treble CCW node, and wires the CCW
-  lug to the 0.033 µF / 6.8 kΩ foot (electrically identical rheostat; this
-  sheet follows the layout lug-for-lug).
+- **Bass pots (Normal and Vibrato):** the schematic draws each 250 kΩ-A Bass
+  pot as a two-terminal variable resistor and shows no lugs; the layout leaves
+  the CW lug bare, wires the wiper to the 0.1 µF / Treble CCW node, and wires
+  the CCW lug to the 0.033 µF / 6.8 kΩ foot. This sheet follows the layout.
+- **+420 V:** the schematic letters it after the standby switch, at the
+  output-transformer centre tap; the layout letters it at the rectifier's board
+  terminal, ahead of the switch.
 - **Speed pot wiring and label:** the schematic draws a two-terminal variable
   resistor labelled "3M-RA"; the layout prints "3.0M RA" and explicitly straps
   the CCW lug and wiper together onto the 100 kΩ resistor to ground.
@@ -109,24 +111,27 @@ same electrical circuit with these documented differences:
 - **Shared cathode [C] placement:** the schematic draws the 820 Ω / 25 µF
   network under the Normal second stage, while the layout places it beside the
   Vibrato bottle and jumpers pin 8 over from Normal.
-- **Filter pan, transformer numbers, and chassis details:** the schematic draws
+- **Filter capacitors, transformer numbers, and chassis details:** the schematic draws
   the four 16 µF · 450 V filter capacitors, choke 125C3A, the 10 kΩ and 27 kΩ
-  droppers, and the transformer part-number table; the layout omits the
-  chassis-top filter pan and transformer numbers, showing the four B+ feed
-  eyelets (+420 V, +410 V, +340 V, +230 V), wire colours, socket pin numbers
+  droppers, and the transformer part-number table; the layout omits
+  all of these and shows the four B+ leads (+420 V, +410 V, +340 V, +230 V)
+  running into chassis holes, wire colours, socket pin numbers
   (including 6V6GT pin 1 tied to pin 8 and pin 6 used as a screen-resistor tie
   point), and "117 VOLTS AC" at the mains cord.
 - **Jack grounds:** the layout explicitly shows the main speaker jack's
   shorting lug tied to sleeve, the output-transformer secondary ground wire on
-  the external speaker jack's sleeve, and the chassis-mounted Vibrato pedal RCA
-  jack; the schematic leaves chassis grounds on the pedal shell and external
-  speaker sleeve implied.
+  the external speaker jack's sleeve, and a round Vibrato pedal socket whose
+  type is not printed. Neither page draws a ground on the pedal socket's shell;
+  the schematic shows no sleeve on the external speaker jack.
 
 ## Reading against the printed chart
 
 The factory notice gives ±20% for voltages read to ground with an electronic
-voltmeter. The DC model drives node **A** (BP1, +410 V) and the fixed-bias
-wiper line (NBIAS, −35 V), and derives both lower rails through the drawn
+voltmeter. The DC model drives the supply after standby (+420 V), node **A**
+(+410 V) and the fixed-bias wiper line (−35 V). The plates' +410 V follows from
+138 Ω of output-transformer winding resistance, both halves taken together: the
+drawing prints no such figure, and ours is sized to the printed 10 V drop, so
+that agreement is by construction. The model derives both lower rails through the drawn
 10 kΩ and 27 kΩ droppers: the phase-inverter rail lands at +345.4 V against
 +340 V (1.6% off) and preamp rail [B] lands at +252.0 V against +230 V
 (9.6% off). Both 6V6GT screens sit at +409.1 V against +405 V (1.0% off), and

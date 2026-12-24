@@ -1,10 +1,11 @@
 # Printed voltage chart read from the Fender "Deluxe-Amp AA763" (I-FC) schematic and layout.
 # Notice: "Voltages read to ground with electronic voltmeter. Values shown + or - 20%."
 # +88.5 V at the PI tail junction is printed on the schematic only (omitted on the layout).
-source: "Fender 'Deluxe-Amp AA763' (I-FC) schematic and layout (https://schematicheaven.net/fenderamps/fender_deluxe_aa763.pdf): +420 (OT CT / post-standby), +410 (both 6V6GT plates, node [A] post-choke), +405 (both 6V6GT screens), +340 (PI rail), +230 (node [B] preamp rail), +170/+1.6 (V1a/V1b/V2a/V2b; box [C] printed at both ends), +180/+90 (PI plates/cathodes), +88.5 (PI tail junction, schematic only), +340/+250/+5.0/+2.2 (tremolo, excluded), −35 (bias line from 10 kΩ-L pot wiper to 220 kΩ grid-leak junction; neither page prints a figure at pin 5), −55 (raw negative bias rail to 2.2 MΩ)"
-output_plate_chart: 410   # printed +410 V at both 6V6GT plates on both pages; see docs/schema.md
+source: "Fender 'Deluxe-Amp AA763' (I-FC) schematic and layout (https://schematicheaven.net/fenderamps/fender_deluxe_aa763.pdf): +420 (schematic: OT CT, after the standby switch; layout: rectifier side, ahead of it), +410 (both 6V6GT plates, node [A] post-choke), +405 (both 6V6GT screens), +340 (PI rail), +230 (node [B] preamp rail), +170/+1.6 (V1a/V1b/V2a/V2b; box [C] printed at both ends), +180/+90 (PI plates/cathodes), +88.5 (PI tail junction, schematic only), +340/+250/+5.0/+2.2 (tremolo, excluded), −35 (bias line from 10 kΩ-L pot wiper to 220 kΩ grid-leak junction; neither page prints a figure at pin 5), −55 (raw negative bias rail to 2.2 MΩ)"
 nodes:
-  BP1:  { chart: 410,  tol_pct: 8,  note: "post-choke screen and tremolo rail [A], printed +410 V on both pages — driven directly (choke TR2 125C3A DCR omitted); both 6V6GT plates also print +410 V (OT CT after standby prints +420 V)" }
+  BP0:  { chart: 420,  tol_pct: 8,  note: "supply after the standby switch: OT centre tap and choke input, driven at the printed figure. The schematic letters +420 V here; the layout letters it at the rectifier's board terminal, ahead of the standby switch" }
+  PL:   { chart: 410,  tol_pct: 20, note: "both 6V6GT plates (pin 3), printed +410 V on both pages, 10 V under the centre tap. The output transformer's winding resistance is not printed; the model's 138 Ω, both halves lumped together, is estimated from this 10 V drop, so agreement here is by construction" }
+  BP1:  { chart: 410,  tol_pct: 8,  note: "post-choke screen and tremolo rail [A], printed +410 V on both pages — driven directly (choke TR2 125C3A's resistance is not printed)" }
   S51:  { chart: 405,  tol_pct: 8,  note: "6V6GT (V5) screen after its 470 Ω · 1 W stopper, off +410 V rail [A]" }
   S52:  { chart: 405,  tol_pct: 8,  note: "6V6GT (V6) screen after its 470 Ω · 1 W stopper, off +410 V rail [A]; both pages print +405 V at both screens" }
   NBIAS: { chart: -35, tol_pct: 8,  note: "bias line from the 10 kΩ-L bias-adjust pot wiper feeding both 220 kΩ · 5% grid leaks, lettered −35 V on both pages; driven directly. Neither page prints a figure at the 6V6GT grid pins (pin 5)" }
@@ -20,4 +21,4 @@ nodes:
   PPIA: { chart: 180,  tol_pct: 20, note: "PI plate (hot side), 100 kΩ · 5%" }
   PPIB: { chart: 180,  tol_pct: 20, note: "PI plate (cold side), 100 kΩ · 5%" }
   KPI:  { chart: 90,   tol_pct: 20, note: "PI joined cathodes above 470 Ω" }
-  JPI:  { chart: 88.5, tol_pct: 20, note: "PI tail junction (470 Ω / 27 kΩ), printed on schematic only" }
+  JPI:  { chart: 88.5, tol_pct: 20, note: "PI tail junction (470 Ω / 27 kΩ), printed on schematic only. The second digit is overwritten; 88.5 is the reading that fits the 27 kΩ tail and the printed plate voltages" }

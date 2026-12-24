@@ -75,7 +75,7 @@ def reversed_h(lib, ref, val, x, y):
 # ============================ NOTES ==================================
 s.note('Not drawn: the 5 V rectifier filament winding, the 6.3 V heater winding (centre tap grounded) and tube heaters, the unswitched rear AC outlet across MAINS A / MAINS B ahead of SW1 and F1, and the loudspeaker. Jacks are drawn with nothing plugged in.')
 s.note('Rails: B+1 +420 V after SW2 / OT centre tap (+410 V at both 6V6GT plates) · B+2 +410 V node [A] (screens, tremolo) · B+3 +340 V (PI) · B+4 +230 V node [B] (preamp) · bias -35 V at VRBIAS wiper (raw -55 V at CB1).')
-s.note('V1B and V2B share one 820 Ohm / 25 uF cathode network (boxed [C]), drawn under Normal on the schematic and beside Vibrato on the layout; drawn at V2B here. Bass pots VRBN and VRBV follow the layout page (CW lug bare, waived in sch_open_pins.yaml); the schematic straps wiper to CCW. Tremolo (V3) is excluded from the DC netlist.')
+s.note('V1B and V2B share one 820 Ohm / 25 uF cathode network (boxed [C]), drawn under Normal on the schematic and beside Vibrato on the layout; drawn at V2B here. Bass pots VRBN and VRBV follow the layout page (CW lug bare); the schematic draws a two-terminal variable resistor. Tremolo (V3) is excluded from the DC netlist.')
 
 # ============================ THE TWO CHANNELS =======================
 YN = 44           # Normal row
@@ -217,7 +217,7 @@ YB2 = TT - 14.5            # tremolo B+2 ([A], +410 V) line (clear of YLD and RL
 s.text("Tremolo (V3): running oscillator,", 4.5, YT + 18, 1.4)
 s.text("excluded from the DC netlist", 4.5, YT + 21, 1.4)
 
-# Vibrato pedal RCA jack (grounded sleeve, tip to pedal / 2.2M / 1M / 1M node)
+# Vibrato pedal jack (grounded sleeve, tip to pedal / 2.2M / 1M / 1M node)
 XPED, XO, XMID, X3A, X3B = 42, 66, 86, 108, 146
 jped = s.jack("JPED", "Vib pedal", 18, YLD + 2.54, mirror=True, lx=-6.0, ly=-7.5)
 run(jped["sleeve"], (28, jped["sleeve"][1]), (28, jped["sleeve"][1] + 2.5))
@@ -504,7 +504,7 @@ s.glabel("HT_TAP", XB0, YBI, 180)
 rbl, rbr = s.series_h("R", "RBIAS", "470 1W", XB0 + 10, YBI)
 run((XB0, YBI), (rbl, YBI))
 # rot=180: K (bar) on left toward RBIAS/HT_TAP, A (triangle) on right toward -55V
-s.sym("DIODE_SS", "DBIAS", "Si", XB0 + 25, YBI, rot=180, lx=-2.0, ly=-5.4, label_rot=0)
+s.sym("DIODE_SS", "DBIAS", "diode", XB0 + 25, YBI, rot=180, lx=-2.0, ly=-5.4, label_rot=0)
 run((rbr, YBI), (XB0 + 19.92, YBI))
 XCB = XB0 + 38
 XADJ = XB0 + 54
