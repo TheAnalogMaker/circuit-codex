@@ -527,11 +527,12 @@ class Sheet:
         """Nets that are an output-transformer supply and, because the model has
         no winding resistance, its plate ends too. The supply's figure is not a
         plate reading: the plate really sits below it."""
-        ends = {"cx:OT_SE": "12", "cx:OT_PP": "123"}
+        plates = {"cx:OT_SE": "1", "cx:OT_PP": "13"}            # pin 2 is the supply end
         out = set()
         for ref, lib in self.G.lib.items():
-            roots = [self.G.term(f"{ref}.{p}") for p in ends.get(lib, "")]
-            out |= {r for r in roots if roots.count(r) > 1}
+            supply = self.G.term(f"{ref}.2") if lib in plates else None
+            if supply is not None and supply in [self.G.term(f"{ref}.{p}") for p in plates[lib]]:
+                out.add(supply)
         return out
 
     def volt_labels(self):
