@@ -1398,6 +1398,19 @@ const TONE_STACK_GATE_EXTRAS = [
     midLeg: { kind: 'fixed', ref: 'RTN4' },
   },
   {
+    // The 6G9-A Normal channel: same tapped-ladder network (350 kΩ w/ 70 kΩ
+    // tap), with 0.1 µF in both the bass and mid capacitor positions.
+    id: '6g9a', kind: 'tb', wiring: 'tapped-ladder', channel: 'normal',
+    refs: { slope: 'RTN1', trebleCap: 'CTN1', treblePot: 'VR1', bassCap: 'CTN3', bassPot: 'VR2', midCap: 'CTN4', trebleBleedCap: 'CTN2' },
+    midLeg: { kind: 'fixed', ref: 'RTN2' },
+  },
+  {
+    // The 6G9-A Bright channel: identical tapped-ladder network to Normal.
+    id: '6g9a', kind: 'tb', wiring: 'tapped-ladder', channel: 'bright',
+    refs: { slope: 'RTB1', trebleCap: 'CTB1', treblePot: 'VR4', bassCap: 'CTB3', bassPot: 'VR5', midCap: 'CTB4', trebleBleedCap: 'CTB2' },
+    midLeg: { kind: 'fixed', ref: 'RTB2' },
+  },
+  {
     // The brown-Tolex 6G4/6G5 network: a 0.05 µF coupler from the plate into
     // the stack, the Treble pot across the treble-cap output and the slope
     // foot, and a Bass DIVIDER from the slope foot to ground — 0.01 µF across

@@ -1,0 +1,30 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "6g9a"
+name_style: "Blonde Tremolux-style"
+family: other
+era:
+  start: 1961
+  end: 1963
+wattage: 30
+tubes: [7025, 7025, 12AX7, 12AX7, 6L6GC, 6L6GC, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: per-channel-tb   # each channel carries a tapped-ladder Bass+Treble+Volume network (350 kΩ w/ 70 kΩ tap) between its two 7025 halves
+# Valve sections the tube complement supplies that the netlist does not
+# instantiate — declare, never infer.
+sections:
+  V3: "excluded — the tremolo bottle: a running phase-shift oscillator (V3A) and the cathode follower direct-coupled to its swinging plate (V3B); neither has a static operating point"
+conventions:
+  designators: functional   # role codes: RD1 dropper, RL1A plate load, CK1A cathode bypass
+  notation: us
+sources:
+  - desc: "Fender, \"Tremolux\" Model 6G9-A schematic and layout (drawing code H-FA), two pages. Supplies every component value, the printed voltage chart and the transformer and choke part numbers (power transformer 125P6A, choke 125C3A, output transformer 45217). Page 2 adds the power transformer secondary voltage (330 V AC each side of the centre tap), the 117 V AC mains label, the 200 V rating on the tremolo Intensity shunt capacitor and the +363 V readings at both 6L6GC screens. Page 1 labels the tremolo cathode follower plate +364 V while page 2 labels it +365 V. The sheet's notice: values ±20%, voltages read to ground with an electronic voltmeter, all resistors ½ W 10% and all capacitors at least 400 V unless marked. Not reproduced here."
+    url: "https://schematicheaven.net/fenderamps/tremolux_6g9a_schem.pdf"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Fender Blonde Tremolux\". Supplies the blonde piggyback Tremolux production span (1961–1963), the 30–35 W range (30 W used here) and the transition from 6BQ5 on the 6G9 to 6L6GC on the 6G9-A and 6G9-B with fixed non-adjustable bias and a GZ34 rectifier."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-blonde-tremolux"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

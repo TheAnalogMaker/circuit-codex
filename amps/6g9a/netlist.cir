@@ -1,0 +1,101 @@
+* 6G9-A (Blonde Tremolux-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 6G9-A
+* (H-FA) drawing's component values (see meta.yaml); no drawing reproduced.
+*
+* TUBE MODEL MAPPING. The drawing labels the two preamp bottles 7025 — an alias
+* for the 12AX7 (reference/tubes/12ax7.yaml also_known_as) — so every triode
+* stage uses the clean-room 12AX7 model.
+*
+* DC conventions — RAILS. Only the two ends of the TR2 (125C3A) filter choke
+* and the fixed-bias line are driven as ideal sources at their printed values,
+* because neither the choke DCR nor the rectifier/transformer source impedance
+* appears on the drawing:
+*   BP365 = +365 V (GZ34 reservoir, 2x16 uF/450 V, and OT primary centre tap;
+*           OT primary DCR omitted so both 6L6GC plates sit at BP365)
+*   BP364 = +364 V (node A, post-choke: feeds both 470 Ohm 1 W screen stoppers,
+*           the 10 kOhm dropper chain and the excluded tremolo bottle)
+*   NBIAS = -45 V  (fixed-bias line past the 100 kOhm 5%, diode and 43 kOhm 5%
+*           bleeder / 25 uF 50 V filter can; AC/rectifier hardware abstracted)
+* Everything below BP364 is DERIVED through the drawn 10 kOhm 1 W droppers:
+*   BP364 -> RD1 (10k 1W) -> BP310 (phase-inverter plate loads)
+*   BP310 -> RD2 (10k 1W) -> BP275 (all four 7025 plate loads)
+*
+* EXCLUDED — the whole tremolo bottle, V3 (12AX7). V3A is a running phase-
+* shift oscillator (470k plate load to node A, 4700 Ohm || 25 uF cathode)
+* direct-coupled to V3B, a cathode follower (plate to node A, 470k cathode
+* load). Neither has a static operating point. Its printed voltages are
+* +190 V (V3A plate), +1.7 V (V3A cathode), +364 V (p.1) / +365 V (p.2) (V3B
+* plate) and +200 V (V3B cathode). The pair draws well under 1 mA from node A
+* (~0.4 mA + ~0.4 mA), so omitting it moves nothing downstream of BP364.
+*
+* CONTROL ISLANDS. Each channel's tapped-ladder Bass/Treble/Volume network
+* is abstracted (not modelled in DC). RG1B and RG2B are NOT discrete parts:
+* the H-FA drawing shows no grid leak on V1B or V2B, so each grid returns to
+* ground through its 1 MOhm-A Volume pot (declared in sch_map element_pins).
+* RG1A and RG2A hang from each channel's jack-1 tip on the drawing, ahead of
+* the 68 kOhm stopper (declared in sch_map series_bridge); the stoppers carry
+* no DC grid current.
+*
+* DC-open caps are modelled where both leads land on named DC nodes (C1 mixer
+* coupler, CG4B cold-grid bypass to NFB node, C2/C3 PI-to-6L6GC couplers).
+.include models/12ax7.inc
+.include models/6l6gc.inc
+
+VBP365 BP365 0 DC 365
+VBP364 BP364 0 DC 364
+VBIAS  NBIAS 0 DC -45
+
+* Rail dropper chain (10k 1W each)
+RD1 BP364 BP310 10k
+RD2 BP310 BP275 10k
+
+* --- V1 (7025 = 12AX7) — NORMAL channel
+RL1A BP275 P1A 100k
+XV1A P1A G1A K1A 12AX7
+RG1A G1A 0 1meg
+RK1A K1A 0 1500
+
+RL1B BP275 P1B 100k
+XV1B P1B G1B KB 12AX7
+RG1B G1B 0 1meg
+
+* --- V2 (7025 = 12AX7) — BRIGHT channel
+RL2A BP275 P2A 100k
+XV2A P2A G2A K2A 12AX7
+RG2A G2A 0 1meg
+RK2A K2A 0 1500
+
+RL2B BP275 P2B 100k
+XV2B P2B G2B KB 12AX7
+RG2B G2B 0 1meg
+
+* Shared cathode for V1B and V2B (node B on schematic: 820 Ohm || 25 uF)
+RKB KB 0 820
+
+* Mixing resistors (220k each from V1B and V2B plates -> MIX -> 250 pF -> V4A)
+RM1 P1B MIX 220k
+RM2 P2B MIX 220k
+C1 MIX G4A 0.00025u
+
+* --- V4 (12AX7) — long-tailed-pair phase inverter
+RL4A BP310 P4A 82k
+XV4A P4A G4A KPI 12AX7
+RG4A G4A JPI 1meg
+RL4B BP310 P4B 100k
+XV4B P4B G4B KPI 12AX7
+RG4B G4B JPI 1meg
+RTAIL KPI JPI 820
+RTPI JPI NFB 6800
+RPF NFB 0 1500
+RNFB NFB 0 56k
+CG4B G4B NFB 0.1u
+
+* --- V5 / V6 (6L6GC) — push-pull fixed-bias output pair
+C2 P4A G5 0.1u
+C3 P4B G6 0.1u
+RG5 NBIAS G5 220k
+RG6 NBIAS G6 220k
+RS5 BP364 S5 470
+RS6 BP364 S6 470
+XV5 BP365 S5 G5 0 6L6GC
+XV6 BP365 S6 G6 0 6L6GC
