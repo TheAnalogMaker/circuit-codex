@@ -121,3 +121,14 @@ Every connection and part value matched. Fixed:
 
 Open: the drawing prints no pin numbers, so which half of the 12AX7 comes first follows
 the 5F2-A layout.
+
+### 5F2 (Fender drawing A-EF, schematic and layout)
+
+Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- 305 V was shown at the output plate. Fender prints it at the choke, not the plate.
+- The notes said that the layout confirms every value. The 6V6GT's grid resistor reads
+  220K on the schematic and probably 270K on the layout. We use 220K and state both.
+
+Open: both scans are small, so several digits rest on the other page agreeing.
