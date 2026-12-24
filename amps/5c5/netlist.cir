@@ -6,9 +6,9 @@
 * DC conventions and assumptions:
 *  - B+1 = 390 V INPUT ASSUMPTION. Neither page of the 5C5 PDF prints a voltage
 *    chart or a power-transformer high-tension voltage. 390 V is the reservoir
-*    voltage printed on the closest documented Pro circuit (5E5-A, same
-*    5U4-class rectifier and 2 x 6L6 output line). All downstream nodes are
-*    DERIVED by simulation, never asserted against a chart.
+*    voltage printed for a later Pro, the 5E5-A. That is a different circuit
+*    (fixed bias, filter choke), so a real 5C5 may differ. All downstream
+*    nodes are DERIVED by simulation, never asserted against a chart.
 *  - Output-transformer primary DCR is omitted (V4 and V5 plates sit on BP1).
 *  - Both 6SC7 (12AY7) preamp tubes are modeled as 12AY7 dual triodes with
 *    paralleled plates and grounded cathodes, matching the factory drawing.

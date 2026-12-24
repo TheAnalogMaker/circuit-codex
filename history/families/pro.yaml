@@ -67,16 +67,17 @@ models:
     tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
     key_change: >-
       The point where the octal preamp and phase-inverter tubes (6SC7) give way
-      to noval 12AY7 and 12AX7 miniatures — both factory pages print
-      "6SC7 (12AY7)" and "6SC7 (12AX7)" with a note calling the replacements
-      "12 VOLT GLASS MINIATURES" (referring to the 12-series tube prefix; the
-      heater supply stays 6.3 V). Two grid-leak-biased channels with paralleled
+      to noval 12AY7 and 12AX7 miniatures — both factory pages draw 6SC7s,
+      give the miniature types in parentheses and say the latest models use
+      them (the heater supply stays 6.3 V). The linked circuit entry draws
+      that latest version. Two grid-leak-biased channels with paralleled
       plates feed a wiper-fed 1 MΩ volume mixer, a single-knob tone blend, a
       voltage-divider paraphase inverter, and a cathode-biased 6L6G pair on a
       5U4G supply with two 16 µF reservoir sections in parallel and two 10 kΩ
       droppers — no filter choke. Neither factory page prints a voltage chart.
-      The layout notes that early units carry one speaker jack and later units
-      add a 1 MΩ feedback resistor from the voice coil to the second 6L6G grid.
+      The layout draws a second, extension speaker jack. It notes that early
+      units carry one speaker jack and later units add a 1 MΩ feedback
+      resistor from the voice coil to the second 6L6G grid.
     circuit_ref: "5c5"
     sources:
       - desc: "Telecaster Guitar Forum thread (search-indexed excerpt) — '5C5's can be exactly the same as a 5B5, or there is a 6SN7 variant of the 5C5. The 5C5 is the circuit that also moved to noval preamp and PI tube with 12A_7's'"

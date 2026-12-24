@@ -8,18 +8,15 @@ powered by a `5U4G` rectifier with no filter choke.
 
 ## What the factory sheets print
 
-- **Tube transition note.** Both pages letter the two preamp tubes
-  `"6SC7 (12AY7)"` and the phase inverter `"6SC7 (12AX7)"`. Schematic page 1
-  adds `"NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s, (SEE PARENTHESES)"`,
-  and layout page 2 repeats the same wording (`"SAME CIRCUIT"`). That
-  `"12 VOLT"` phrase refers to the `12` prefix of the `12AY7` and `12AX7` tube
-  numbers, not a 12 V heater supply: page 1 labels the filament winding
-  `"TO ALL 6.3 VOLT FILAMENTS"`, and page 2 chains every tube from the 6.3 V
-  winding with one side grounded to the chassis.
-- **No voltage chart.** Neither page prints a single voltage reading. Layout
-  page 2 carries the standard boilerplate notice
-  `"VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%."`
-  with no chart beside it.
+- **Two versions of one circuit.** Both pages draw octal `6SC7` tubes and give
+  `12AY7`, `12AY7` and `12AX7` in parentheses for the latest models. The layout
+  page adds that the circuit is the same. This page draws that latest version;
+  an earlier amp has a `6SC7` in each of the three positions. The heaters run at
+  6.3 V in both. The layout page chains every tube except the rectifier from
+  the 6.3 V winding, with one side grounded to the chassis; the `5U4G` has its
+  own 5 V winding.
+- **No voltages.** Neither page prints a voltage reading, although the layout
+  page carries Fender's usual ±20 % voltmeter notice.
 - **No filter choke and two 10 kΩ droppers.** Both pages place two separate
   16 µF · 450 V capacitors in parallel at the rectifier output (32 µF total
   reservoir), then drop B+ through a 10 kΩ resistor to the `6L6G` screens
@@ -35,64 +32,73 @@ powered by a `5U4G` rectifier with no filter choke.
   lugs of all three pots are connected.
 - **Unprinted details.** Neither factory page prints channel names (the panel
   controls are lettered `"TONE"`, `"VOLUME"`, `"VOLUME"` only), potentiometer
-  tapers, resistor wattages other than `250 Ω · 10 W`, resistor tolerances,
-  voltage ratings for `CT2` (500 pF) or `CFP` (100 pF), speaker size or
-  impedance, pilot-lamp bulb type, transformer ratings, amplifier wattage, or
-  production dates. The 1951–1953 span, 20 W nominal rating, and 15-inch
-  speaker note come from the Mojotone TV-front Pro field guide cited in the
-  sources.
+  tapers or direction of rotation, resistor wattages other than `250 Ω · 10 W`,
+  resistor tolerances, capacitor polarity, voltage ratings for `CT2` (500 pF) or
+  `CFP` (100 pF), speaker size or impedance, pilot-lamp bulb type, transformer
+  ratings, amplifier wattage, or production dates. Clockwise and
+  counter-clockwise above are inferred: turning a volume control down has to
+  bring its wiper to the grounded end. Channel 1 here is the one with the
+  500 pF capacitor.
+- **Dates and power.** The Mojotone field guide cited in the sources gives the
+  TV-front Pro 1947–1953, 18–25 W and a single 15-inch speaker. The 1951–1953
+  span and the 20 W figure on this page are our choices inside those ranges.
 
 ## Differences between schematic (page 1) and layout (page 2)
 
 - **Speaker jacks.** Page 1 draws only one speaker jack — a shorting jack on
   the output transformer secondary with a mated speaker plug leading to the
-  speaker. Page 2 draws two jacks in parallel: `"SPKR JACK"` (tip shorted to
-  ground when unplugged) and `"EXT. SPKR. JACK"` (open jack, no shorting
-  contact), and adds the note `"EARLY MODELS HAVE ONLY ONE SPEAKER JACK."`
-- **Pilot lamp.** Page 2 draws `"PILOT LITE"` connected to the ungrounded green
-  6.3 V heater lead (chaining to `6L6G` pin 7, with chassis ground return).
-  Page 1 omits the pilot lamp and prints only `"TO ALL 6.3 VOLT FILAMENTS"`.
-- **Feedback note (layout only).** Page 2 adds the note
-  `"LATER MODELS HAVE 1 MEG. FEEDBACK RESISTOR FROM VOICE COIL TO GRID OF 2ND 6L6G."`
-  Neither page draws that 1 MΩ feedback resistor.
+  speaker. Page 2 draws two jacks joined at the tip: the speaker jack (tip
+  shorted to ground when unplugged) and an extension speaker jack with no
+  shorting contact, and notes that early models have only one. It does not draw
+  the extension jack's ground side; we ground it.
+- **Pilot lamp.** Page 2 draws it with a single terminal, on the ungrounded
+  green 6.3 V heater lead that runs on to `6L6G` pin 7. The chassis return in
+  our schematic is ours. Page 1 omits the lamp.
+- **Feedback note (layout only).** Page 2 notes that later models have a 1 MΩ
+  feedback resistor from the voice coil to the grid of the second `6L6G`.
+  Neither page draws it or says which tube is the second, so our schematic
+  leaves it out.
 - **Transformer numbers vs. wire colors.** Page 1 labels the power transformer
   `6516` and the output transformer `1846`. Page 2 omits both part numbers and
-  labels the leads by color (black primary, red HT, red-yellow center tap,
-  yellow 5 V rectifier filament, green 6.3 V heater).
+  labels the power-transformer leads by color (black primary, red HT,
+  red-yellow center tap, yellow 5 V rectifier filament, green 6.3 V heater).
+  On the output transformer it marks only the center-tap lead, red.
 - **Capacitor details.** Page 2 specifies `"600 VOLTS"` on the 0.005 µF tone
   capacitor (`CT1`) and `"MICA"` on the 500 pF treble-pass capacitor (`CT2`);
   page 1 prints `".005"` and `".0005"` without voltage or dielectric markings.
-  On page 1, the `0` in `.05-600` on the mains line cap is slightly open at the
-  top, and on page 2 the `2` in `25 MFD. 25 VOLTS` beside `250 Ω · 10 W` is
-  lightly clipped; both values read clearly on the opposite page.
 - **Input jack ground contacts.** Page 1 joins each pair of input jacks with a
   shared vertical shorting bar to ground. Page 2 draws an individual
   ground-shorting arrow on each of the four jacks, with the rightmost jack
   ground bus feeding the `5 MΩ` leak ground junction and the grounded `6SC7`
   pin 6 cathodes. Both arrangements ground every input tip when unplugged.
-- **Octal socket pinouts and shell grounding.** Page 1 prints no tube pin
-  numbers. Page 2 draws eight-pin octal sockets for all six bottles, tying
-  metal-shell pin 1 to the grounded heater pin on all three `6SC7` sockets
-  (pin 8) and both `6L6G` sockets (pin 2). On the phase inverter (`V3`), page 2
-  wires Triode 1 (pin 4 grid, pin 5 plate) as the upper input half driving the
-  first `6L6G` and the 250 kΩ / 6.8 kΩ divider, Triode 2 (pin 3 grid, pin 2
-  plate) as the lower inverting half fed from the divider tap and driving the
-  second `6L6G`, common cathode on pin 6, and the 100 pF capacitor (`CFP`)
-  directly across pins 2 and 5. On both preamp `6SC7` sockets (`V1` and `V2`),
-  pins 2 and 5 (plates) are strapped across the socket, pin 6 (common cathode)
-  is grounded, and each pair of inputs feeds pins 3 and 4. Because the redrawn
-  schematic follows the parenthetical `12AY7`/`12AX7` miniature complement, it
-  displays noval pin numbers rather than octal `6SC7` numbers.
+- **Socket pins.** Page 1 prints no tube pin numbers. Page 2 numbers octal
+  sockets only, so its preamp and inverter pins belong to the `6SC7` version.
+  Neither page shows a socket for the miniature tubes. The pin numbers on `V1`,
+  `V2` and `V3` in our schematic are those of the `12AY7` and `12AX7`, and which
+  half of each tube does which job is our choice. Do not use the octal numbers
+  on a miniature socket.
+
+| Stage | Our schematic, `12AY7` or `12AX7` pins (plate, grid, cathode) | Fender layout, `6SC7` pins (plate, grid, cathode) |
+|---|---|---|
+| `V1` and `V2`, both halves in parallel | 6, 7, 8 and 1, 2, 3 | 2, 3, 6 and 5, 4, 6 |
+| `V3A`, driven half | 6, 7, 8 | 5, 4, 6 |
+| `V3B`, inverting half | 1, 2, 3 | 2, 3, 6 |
+
+On page 2, `V3A` drives the right-hand `6L6G` socket (`V4`) and the 250 kΩ /
+6.8 kΩ divider that feeds `V3B`; `V3B` drives the left-hand one (`V5`). The
+100 pF capacitor (`CFP`) sits directly across the two plates. Pins 1 and 8 of
+each `6SC7`, and pins 1 and 2 of each `6L6G`, are strapped together and
+grounded.
 
 ## Operating-point simulation and caveats
 
 Because neither factory page prints a high-tension voltage or voltage chart,
 the simulation drives the reservoir node (`B+1`) at **390 V** — the printed
-reservoir figure on the closest documented Pro circuit, the `5E5-A`. All
-downstream nodes are simulated rather than checked against a chart.
+reservoir figure of a later Pro, the `5E5-A`. That is a different circuit, with
+fixed bias and a filter choke, so a real 5C5 may well differ. All downstream
+nodes are simulated, and nothing has been compared with a published voltage.
 
-The `10 kΩ` screen dropper sits cleanly within the `6L6G` family's ratings in
-simulation: at `B+1` = 390 V, the screen rail (`B+2`) drops to about 306 V
+At `B+1` = 390 V, the screen rail (`B+2`) drops to about 306 V
 (about 0.7 W in the dropper) and the shared `250 Ω · 10 W` cathode resistor
 sits near 23.6 V (roughly 94 mA total cathode current, or about 16 W plate
 dissipation per tube before winding resistance).
@@ -108,7 +114,8 @@ Two modeling caveats apply:
   current through the second 10 kΩ dropper.
 - **Output-tube model.** The `6L6G` pair is simulated with the `5881` model
   from the same 6L6 family; the original coke-bottle `6L6G` carries lower
-  maximum voltage and dissipation ratings than later `5881` and `6L6GC` tubes.
+  maximum voltage and dissipation ratings than later `5881` and `6L6GC` tubes,
+  so these figures do not show that a `6L6G` is within its limits.
 
 ## Safety note
 

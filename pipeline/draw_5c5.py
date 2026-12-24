@@ -21,25 +21,24 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "5c5" / "schematic.kicad
 s = Sch()
 
 # ============================ NOTES BAND =============================
-s.note("Tube markings: both pages letter V1 and V2 \"6SC7 (12AY7)\" and V3 "
-       "\"6SC7 (12AX7)\", with the note \"LATEST MODELS USE 12 VOLT GLASS "
-       "MINIATURES IN PLACE OF 6SC7s\". \"12 VOLT\" refers to the 12-series "
-       "tube prefix; the filament winding is labelled 6.3 V with one side "
-       "grounded. Layout page 2 draws octal 6SC7 sockets (V3: pin 4/5 upper "
-       "input half, pin 3/2 lower paraphase half, pin 6 common cathode; V1/V2: "
-       "pins 2 & 5 strapped, pin 6 grounded, pin 1 shell grounded); this sheet "
-       "uses the parenthetical noval 12AY7/12AX7 basing.")
+s.note("Version drawn: the latest one, with miniature preamp tubes (V1, V2 "
+       "12AY7; V3 12AX7). Both Fender pages draw 6SC7 octals and give these "
+       "types in parentheses. The pins numbered here on V1–V3 are the "
+       "miniatures' own; Fender's layout numbers only the octal sockets. The "
+       "heaters run at 6.3 V with one side grounded.")
 s.note("No voltage chart: neither factory page prints any voltage readings. "
-       "Layout page 2 carries the boilerplate \"VALUES SHOWN + OR - 20%\" "
-       "notice with no chart. Transformer numbers 6516 (power) and 1846 "
-       "(output) appear on page 1 only; page 2 labels lead colors instead.")
+       "B+1 (390 V) is assumed, borrowed from the 5E5-A Pro, a different "
+       "circuit. Transformer numbers 6516 (power) and 1846 "
+       "(output) appear on page 1 only; page 2 labels power-transformer lead colors instead.")
 s.note("Page 1 vs page 2 differences: page 1 draws only one shorting speaker "
        "jack with a mated speaker plug and omits the pilot lamp; page 2 draws "
        "both JSPK (shorting) and parallel JEXT (open), draws PL1 (\"PILOT "
        "LITE\") on the ungrounded 6.3 V heater lead, specifies 600 V on CT1 "
        "and MICA on CT2, and adds two production notes: early models have only "
        "one speaker jack, and later models add a 1 MΩ feedback resistor from "
-       "the voice coil to the second 6L6G grid (not drawn on either page).")
+       "the voice coil to the second 6L6G grid (not drawn on either page, "
+       "which do not say which tube is the second). The grounds on JEXT and "
+       "PL1 are ours; page 2 does not draw them.")
 s.note("V1 and V2 tie both plates together and ground their shared cathodes; "
        "each input feeds its own grid via 0.1 µF · 200 V and a 5 MΩ leak "
        "(grid-leak bias, no cathode resistor). Each input jack shorts its tip "

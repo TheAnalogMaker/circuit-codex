@@ -5,7 +5,7 @@ family: tweed
 era:
   start: 1951
   end: 1953
-wattage: 20
+wattage: 20   # our nominal figure inside the field guide's 18-25 W; the drawing prints none
 tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
 topology:
   rectifier: { kind: tube, type: "5U4G" }
@@ -19,9 +19,9 @@ conventions:
   designators: functional   # designators carry a role code (RL plate load, RD dropper, RK cathode resistor, CF filter cap)
   notation: us
 sources:
-  - desc: "Fender, \"Pro-Amp\" Model 5C5 schematic (page 1). Supplies every component value, the parenthetical \"6SC7 (12AY7)\" and \"6SC7 (12AX7)\" tube markings, the \"NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s, (SEE PARENTHESES)\" note, and the transformer part numbers (power transformer 6516, output transformer 1846). Draws one shorting speaker jack with a mated speaker plug and omits the pilot lamp. Carries no voltage chart, no drawing date, and no speaker size or impedance. Not reproduced here; archived at Schematic Heaven."
+  - desc: "Fender, \"Pro-Amp\" Model 5C5 schematic (page 1). Supplies every component value, the parenthetical \"6SC7 (12AY7)\" and \"6SC7 (12AX7)\" tube markings, the note that the latest models use the miniature types in parentheses, and the transformer part numbers (power transformer 6516, output transformer 1846). Draws one shorting speaker jack with a mated speaker plug and omits the pilot lamp. Carries no voltage chart, no drawing date, and no speaker size or impedance. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/fenderamps/pro_5c5_schem.pdf"
-  - desc: "Fender, \"Pro-Amp\" Model 5C5 layout (page 2 of the same PDF). Confirms every component value, shows the octal 6SC7 socket pinouts and shell grounding, adds capacitor voltage and dielectric markings (0.005 µF · 600 V on the tone control and mica on the 500 pF treble-pass cap), draws the pilot light and both main and parallel external speaker jacks, gives transformer wire colors and the single-wire chassis-return 6.3 V heater chain, and adds two production notes absent from page 1: early models have only one speaker jack, and later models add a 1 MΩ feedback resistor from the voice coil to the grid of the second 6L6G. Prints the standard \"VALUES SHOWN + OR - 20%\" measurement notice without any voltage figures. Not reproduced here; archived at Schematic Heaven."
+  - desc: "Fender, \"Pro-Amp\" Model 5C5 layout (page 2 of the same PDF). Confirms every component value, shows the octal 6SC7 socket pinouts and shell grounding, adds capacitor voltage and dielectric markings (0.005 µF · 600 V on the tone control and mica on the 500 pF treble-pass cap), draws the pilot light and both main and parallel external speaker jacks, gives power-transformer wire colors and the single-wire chassis-return 6.3 V heater chain, and adds two production notes absent from page 1: early models have only one speaker jack, and later models add a 1 MΩ feedback resistor from the voice coil to the grid of the second 6L6G (without saying which tube is the second). Prints the usual ±20 % voltmeter notice without any voltage figures. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/fenderamps/pro_5c5_schem.pdf"
   - desc: "Mojotone, Fender Field Guide, \"Fender TV Front Pro\". Supplies the 1947–1953 TV-front Pro span (from which 1951–1953 is subdivided for the 5C5 revision), the 18–25 W output range (20 W nominal here), the single 15-inch Jensen speaker format, and the choke removal and under-chassis speaker-jack relocation during the 5C5 revision. None of those figures appear on the factory 5C5 sheets."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-tv-front-pro"

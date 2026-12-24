@@ -93,7 +93,7 @@ stages:
 - amp: '5c5'
   name_style: TV-front Tweed Pro-style
   tube: '5881'
-  tube_lettered: '5881'
+  tube_lettered: '6L6G'
   output_tubes: 2
   config: push-pull
   bias: cathode
@@ -114,8 +114,8 @@ stages:
   ot_primary_z: null
   ot_primary_approx: false
   ot_primary_note: 1846 — Push-pull output transformer — center-tapped primary to V4/V5 plates and B+1,
-    secondary to speaker jacks. Part number 1846 is printed on schematic page 1 only; no impedance ratio
-    or DCR is printed
+    secondary to speaker jacks. The layout marks only the center-tap lead (red); the plate leads carry
+    no color. Part number 1846 is printed on schematic page 1 only; no impedance ratio or DCR is printed
   sim_ip_ma: 44.4285
   sim_ig2_ma: 2.796
 - amp: '5d2'
