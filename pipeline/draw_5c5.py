@@ -39,6 +39,8 @@ s.note("Page 1 vs page 2 differences: page 1 draws only one shorting speaker "
        "the voice coil to the second 6L6G grid (not drawn on either page, "
        "which do not say which tube is the second). The grounds on JEXT and "
        "PL1 are ours; page 2 does not draw them.")
+s.note("The 26.8 V at the V1 and V2 plates is too low. The simulation has no grid current, "
+       "so it leaves out the small negative bias these grids develop; a real amp reads much higher.")
 s.note("V1 and V2 tie both plates together and ground their shared cathodes; "
        "each input feeds its own grid via 0.1 µF · 200 V and a 5 MΩ leak "
        "(grid-leak bias, no cathode resistor). Each input jack shorts its tip "
