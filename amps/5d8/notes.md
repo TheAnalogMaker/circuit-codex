@@ -1,10 +1,10 @@
 # 5D8 — Wide-panel Tweed Twin-style
 
-The wide-panel revision of Fender's original 25 W Twin-Amp (drawing code
-F-ED; the nominal 25 W rating and 1954–1955 wide-panel production window come
-from secondary guides, not the factory drawing). It replaces the 5C8's octal
-preamp with three 12AY7s and one 12AX7, adds a 5 kΩ presence control, and
-runs two parallel 5Y3GT rectifiers in place of a single 5U4G. The output
+The wide-panel Twin-Amp that followed the 5C8 (drawing code F-ED; the nominal
+25 W rating and 1954–1955 production window come from secondary guides, not
+the factory drawing). It replaces the 5C8's octal preamp with three 12AY7s and
+one 12AX7, adds a 5 kΩ presence control, and runs two parallel 5Y3GT
+rectifiers; the drawing notes that earlier units have one 5U4G instead. The output
 stage remains a cathode-biased pair of 6L6Gs sharing a 250 Ω · 10 W resistor
 bypassed by 25 µF · 25 V.
 
@@ -73,8 +73,12 @@ page chooses to print:
   grounded) without drawing the power transformer's 6.3 V leads; page 2 shows
   the 6.3 V secondary (one side grounded, the other labelled `"TO ALL 6.3 VOLT
   FILAMENTS"`) without drawing individual tube heaters.
-- **Rectifier note:** page 2 carries `"NOTE - EARLIER MODELS HAVE ONE 5U4G IN
-  PLACE OF 2 5Y3GTs"`; page 1 omits it.
+- **Transformer leads:** page 1 letters the colours. Output transformer: brown
+  to V5's plate, blue to V6's, red centre tap, green to the speaker jack tips,
+  black to ground. Power transformer: black primary, red high-voltage ends,
+  red-yellow centre tap, yellow 5 V filament leads. Page 2 letters none.
+- **Rectifier note:** page 2 says earlier units have one 5U4G instead of the
+  two 5Y3GTs; page 1 does not.
 - **Speaker jacks and speakers:** page 2 draws two parallel internal speakers
   plugged into the main shorting speaker jack and labels the extension jack
   `"EXTRA 8 Ω SPKR."`; page 1 labels `"SPKR. JACK"` and `"EXT. SPKR. JACK"`
@@ -91,6 +95,9 @@ page chooses to print:
   part number and primary impedance.
 - Internal speaker diameters and impedance (the 2 × 12-inch format and 25 W
   rating come from secondary sources).
+- A sleeve on the input jacks or the extension speaker jack. The sheet here
+  grounds them; that is our addition.
+- Which mains leg is which. The sheet's AC_L and AC_N are our names.
 - Potentiometer tapers and resistor or non-polar capacitor construction types.
 - Resistor wattages other than the 10 W rating on RK5 (250 Ω). At the printed
   voltages, RD1 drops about 105 V across 10 kΩ — roughly 1.1 W — so no ½ W
@@ -100,13 +107,16 @@ page chooses to print:
 
 ## Operating point
 
-With B+1 held at the layout page's printed +390 V reservoir voltage, all 16
-downstream printed figures fall within tolerance (rails within 2.7 %; tube
-pins within 17.1 % against Fender's printed ±20 % notice):
+With B+1 held at the layout page's printed +390 V reservoir voltage, the 16
+printed figures the simulation predicts fall within tolerance (rails within
+2.7 %; tube pins within 17.1 % against Fender's printed ±20 % notice). The
++380 V at the two output plates is not a prediction: it follows from an
+estimated winding resistance, explained below the table.
 
 | Node | Description | Printed | Simulated | Difference |
 |---|---|---:|---:|---:|
 | B+1 | Reservoir (two parallel 16 µF · 450 V cans, driven) | +390 V | +390.0 V | driven |
+| V5/V6 plates | Output plates (after the estimated 125 Ω winding) | +380 V | +380.1 V | estimated |
 | B+2 | Screens supply (after RD1, 10 kΩ) | +285 V | +277.3 V | −2.7 % |
 | B+3 | Phase-inverter supply (after RD2, 10 kΩ) | +220 V | +214.9 V | −2.3 % |
 | B+4 | Preamp supply (after RD3, 10 kΩ) | +170 V | +168.0 V | −1.2 % |
@@ -118,10 +128,11 @@ pins within 17.1 % against Fender's printed ±20 % notice):
 | V4A plate | Phase-inverter input-side plate | +125 V | +136.5 V | +9.2 % |
 | V4A cathode | Input-side cathode (1.5 kΩ ∥ 27 kΩ) | +1.1 V | +1.1 V | +1.3 % |
 | V4B plate | Phase-inverter inverting plate | +125 V | +138.3 V | +10.6 % |
-| V4B cathode | Inverting-side cathode (1.5 kΩ) | +1.1 V | +1.1 V | +4.5 % |
-| V5/V6 cathode | Shared 6L6G cathode (250 Ω · 10 W) | +22 V | +21.1 V | −4.0 % |
+| V4B cathode | Inverting-side cathode (1.5 kΩ) | +1.1 V | +1.1 V | +4.4 % |
+| V5/V6 cathode | Shared 6L6G cathode (250 Ω · 10 W) | +22 V | +21.1 V | −4.1 % |
 
 The paraphase divider junction (220 kΩ / 270 kΩ / 56 kΩ) prints no voltage and
-simulates at 0.0 V. The output-transformer primary winding resistance is
-omitted, so both 6L6G plates sit at B+1 (+390 V) in simulation against the
-layout page's printed +380 V (about 10 V drop across each half-primary).
+simulates at 0.0 V. The layout page prints +380 V at both 6L6G plates, 10 V
+below the reservoir, and no winding resistance. The 125 Ω in the simulation is
+our estimate, sized to that drop with both halves of the primary lumped into
+one resistor, so the agreement at the plates is by construction.

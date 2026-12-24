@@ -8,12 +8,15 @@
 # SUM2/G2A), and J2/J4 ground V1B/V2B grids directly (shorting RG2 and RG4).
 
 anchors:
-  # Primary DCR omitted: both 6L6G plates and centre tap collapse to BP1
-  # (layout prints +390 V reservoir and +380 V on both plates).
-  T2.1: BP1                # OT primary, V5 plate end
+  T2.1: PL                 # OT primary, V5 plate end; both plate ends share one modelled node
   T2.2: BP1                # OT primary centre tap (the B+1 rail)
-  T2.3: BP1                # OT primary, V6 plate end
+  T2.3: PL                 # OT primary, V6 plate end (equal currents, equal volts)
   T2.4: "0"                # OT secondary hot — DC ground for RNF 27 kΩ return
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
 
 netlist_undrawn:
   RG3A: "V3A's grid return. At DC it runs through the two 270 kΩ mixers (RM5, RM6) and the two 1 MΩ volume pots (VR1, VR2), all drawn on the sheet."

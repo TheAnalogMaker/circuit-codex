@@ -5,8 +5,11 @@
 * DC conventions:
 *  - B+1 driven at the layout page's printed +390 V reservoir node. All
 *    downstream rails and tube-pin voltages are DERIVED by simulation.
-*  - Output-transformer primary DCR is omitted, so both 6L6G plates share BP1
-*    (the layout page prints +380 V on both plates, ~10 V below the reservoir).
+*  - The layout page prints +380 V on both 6L6G plates, 10 V below the
+*    reservoir, and no winding resistance. ROT (125 R) is an ESTIMATE sized to
+*    that drop: the two half-primaries are lumped into one resistor carrying
+*    both plate currents, so the plates share node PL and agree with the chart
+*    by construction.
 *  - Dual parallel 5Y3GT rectifiers and standby switch ahead of B+1 are omitted.
 *  - With nothing plugged into either channel, J2's and J4's shorting contacts
 *    ground V1B's and V2B's grids directly at DC (shorting RG2 and RG4 out, so
@@ -84,8 +87,9 @@ RGL2 G6 GPI 270k
 RPT GPI 0 56k
 
 * V5, V6 6L6G (modeled with 5881.inc) — shared 250 Ω · 10 W cathode
-XV5 BP1 BP2 G5 K56 5881
-XV6 BP1 BP2 G6 K56 5881
+ROT BP1 PL 125
+XV5 PL BP2 G5 K56 5881
+XV6 PL BP2 G6 K56 5881
 RK5 K56 0 250
 CK5 K56 0 25u
 
