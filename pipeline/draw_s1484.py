@@ -170,7 +170,7 @@ s.note("FS REVERB and FS TREMOLO are the two contacts of the dual footswitch jac
 # 1480, 2260, 1900, 2760; reproduction page 4 turned 90 degrees clockwise
 # (6600 x 5100) crop 2330, 3620, 2800, 4300. Both print the chassis line and
 # the SW1 lead on the one terminal.
-s.note("Reverb unit: the factory drawing shows it as one coil between two terminals and prints two lines off the second, one to the chassis bus and one to SW1. Read literally, the recovery stage (V4B) would have no input. The two lines are drawn here as the unit's return and its output. Neither published copy letters this: it is a reading.")
+s.note("Reverb unit: the factory drawing shows it as one coil between two terminals. C18 and C19 both meet the first; two lines leave the second, one to the chassis bus and one to SW1. Read literally, V5's two plates would cancel and the recovery stage (V4B) would have no input. Each terminal is drawn here as two contacts: a push-pull input, and an output with its return. Neither published copy letters this: it is a reading.")
 
 # ============================ CHANNEL 1 ==============================
 s.caption("Channel 1 — a 1 M feedback resistor from the far side of the coupler back to the grid", 12, 22, 1.6)
@@ -325,7 +325,7 @@ s.wire(ot["sec_c"][0], ot["sec_c"][1], 436, ot["sec_c"][1])
 s.glabel("GND", 436, ot["sec_c"][1], 0)
 
 # ============================ REVERB =================================
-s.caption("Reverb — REV DEPTH sets the send into V4A; V5 drives the spring unit from both plates; V4B recovers it into the mixer through 560 k", 12, 230, 1.5)
+s.caption("Reverb — REV DEPTH sets the send into V4A; V5 drives the spring unit push-pull through C18 and C19; V4B recovers it into the mixer through 560 k", 12, 230, 1.5)
 YR = 278
 s.glabel("REV SEND", 12, YR - 3.81, 180)
 s.wire(12, YR - 3.81, 26, YR - 3.81)
@@ -363,7 +363,8 @@ s.glabel("K5", 88, TR + 10, 180)
 s.wire(96, TR + 10, 108, TR + 10)
 s.sym("R", "R44", "820", 108, TR + 13.81)
 s.gnd(108, TR + 17.62)
-# the drive node X1: both plates through 0.02 each, and the spring unit's input
+# V5A's plate through C18 to one side of the spring unit's input (X1), which also
+# feeds R47; V5B's plate through C19 to the other side (X2). The two never meet.
 X1 = 124
 l, r = h("C", "C18", ".02u", 110, T5)
 s.wire(96, T5, l, T5)
@@ -378,12 +379,11 @@ s.wire(96, T5B - 7.62, 96, T5B - 11)
 s.glabel("BP2", 96, T5B - 11, 90)
 l, r = h("C", "C19", ".02u", 110, T5B)
 s.wire(96, T5B, l, T5B)
-s.wire(r, T5B, X1, T5B)
+X2 = 118
 s.wire(X1, T5, X1, Y5B + 22)
-s.junction(X1, T5B)
 s.wire(96, t5b["k"][1], 96, Y5B + 10)
 s.glabel("K5", 96, Y5B + 10, 270)
-# V5B's grid: 1M from the drive node, 68k to ground
+# V5B's grid: 1M from V5A's side of the drive, 68k to ground
 XG5 = 72
 s.wire(X1, Y5B + 22, XG5, Y5B + 22)
 s.wire(XG5, Y5B + 22, XG5, Y5B + 13.81)
@@ -399,8 +399,11 @@ s.gnd(XG5, Y5B - 10, 90)
 tk = s.tank("TANK1", "CS55", 142, T5 + 2.54)
 s.junction(X1, T5)
 s.wire(X1, T5, tk["in_h"][0], tk["in_h"][1])
-s.wire(tk["in_c"][0], tk["in_c"][1], tk["in_c"][0], tk["in_c"][1] + 3)
-s.gnd(tk["in_c"][0], tk["in_c"][1] + 3)
+s.wire(r, T5B, X2, T5B)
+s.wire(X2, T5B, X2, T5B - 14)
+s.wire(X2, T5B - 14, 130, T5B - 14)
+s.wire(130, T5B - 14, 130, tk["in_c"][1])
+s.wire(130, tk["in_c"][1], tk["in_c"][0], tk["in_c"][1])
 s.wire(tk["out_c"][0], tk["out_c"][1], tk["out_c"][0], tk["out_c"][1] + 3)
 s.gnd(tk["out_c"][0], tk["out_c"][1] + 3)
 a, b = s.switch("SW1", "on R37", 166, T5)

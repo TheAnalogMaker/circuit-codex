@@ -213,8 +213,8 @@ oscillator is the half of the bottle on pins 6, 7 and 8.
 
 ## The reverb unit's two terminals
 
-The drawing shows the CS55 as one coil between two terminals. The drive node —
-the far side of both C18 and C19 — lands on the first. The second is printed
+The drawing shows the CS55 as one coil between two terminals. The far
+sides of C18 and C19 both land on the first. The second is printed
 with two lines leaving it: one to the chassis bus, and one to the switch on the
 back of the REVERB DEPTH control, whose far contact feeds the recovery stage
 through R40.
@@ -224,6 +224,13 @@ footswitch could then only ground R40, the recovery stage would have no input
 at all, and no reverb would reach the mixer. That cannot be the circuit. This
 page therefore reads the two lines as two connections of the unit: its output,
 which goes to the switch, and its common return, which goes to the chassis.
+
+The first terminal needs the same reading. R47 and R48 pass about a sixteenth of
+V5A's output to V5B's grid, and V5B amplifies it back to about the same size the
+other way up. If C18 and C19 met at one point, the two plates would cancel each
+other. This page therefore reads the first terminal as the two contacts of the
+unit's input, one for each capacitor, with neither on the chassis. The input
+socket has to be insulated from the chassis for the same reason.
 
 Neither published copy letters this. The reproduction's redrawn schematic keeps
 the same printed lines. It is a reading of the drawing, and the schematic, the
@@ -269,9 +276,9 @@ amplifier goes quiet with every voltage still up.
 
 **Reverb.** The send is taken from the top of channel 2's volume control,
 through the 1 MΩ REVERB DEPTH control, into the first half of V4 (12AX7). That
-stage drives V5, the second 6CG7. Both of V5's plates are coupled through
-0.02 µF to one drive node, which is the spring unit's input; the second half's
-grid takes about a sixteenth of that node back through R47 and R48. Both halves
+stage drives V5, the second 6CG7. V5's plates drive the two sides of
+the spring unit's input push-pull, each through 0.02 µF; the second half's grid
+takes about a sixteenth of the first half's output through R47 and R48. Both halves
 share one 820 Ω cathode resistor at a printed 8.2 V — about 10 mA between them,
 which a 12AX7 in the same socket could not pass. The spring unit's output goes
 through the switch on the back of the REVERB DEPTH control — the parts list
