@@ -245,7 +245,7 @@ s.gnd(334, 149.81)
 
 # ==================== V5 / V6: 6V6GT OUTPUT STAGE =====================
 v5 = s.pentode("V5", "6V6GT", 486, 52)
-v6 = s.pentode("V6", "6V6GT", 486, 114)
+v6 = s.pentode("V6", "6V6GT", 486, 114, ly=-4.6)
 
 # Grid leaks R32/R34 meet at the Intensity (VR4) wiper, not at ground.
 # V4A plate -> C21 (.02u) -> R32 (270k to INT) -> R31 (1k) -> V5.g1
@@ -471,7 +471,7 @@ fl, fr = s.fuse("F1", "2A", 392, pt["pri1"][1])
 s.wire(fr, pt["pri1"][1], pt["pri1"][0], pt["pri1"][1])
 s.wire(382, pt["pri1"][1], fl, pt["pri1"][1])
 s.glabel("AC_L", 382, pt["pri1"][1], 180)
-s.sym("SWITCH", "SW1", "SPST", 392, pt["pri2"][1], lx=-4.0, ly=5.6)
+s.sym("SWITCH", "SW1", "SPST", 392, pt["pri2"][1], lx=-4.0, ly=-6.5)
 s.wire(382, pt["pri2"][1], 386.92, pt["pri2"][1])
 s.wire(397.08, pt["pri2"][1], pt["pri2"][0], pt["pri2"][1])
 s.glabel("AC_N", 382, pt["pri2"][1], 180)
