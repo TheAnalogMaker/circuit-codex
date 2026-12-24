@@ -3,144 +3,20 @@
 # reference/sheet-board.yaml and reference/heaters.yaml are held to what a
 # fresh run produces.
 #
-# WHAT THIS IS. Every verified circuit whose facts have changed since the
-# maintainer last reviewed them, or that has never been stamped. The facts are
+# WHAT THIS IS. Every circuit compared with its factory drawing
+# (reference/source-reviews.yaml) whose facts have changed since. The facts are
 # netlist.cir, the voltages.yaml chart values, tolerances and disputed flags,
 # the bom.yaml refs, parts and values, the schematic's and the board's net
 # partitions, the board's declared electrolytic '+' leads and its heater
 # declarations - no comments, coordinates, routes or fonts (see the gate's
-# docstring). `verification.facts_sha256` in meta.yaml records the fingerprint
-# the maintainer reviewed; `current` is what the files hash to now.
+# docstring). `recorded` is the fingerprint that was compared; `current` is
+# what the files hash to now.
 #
-# HOW TO READ IT. An amp listed here is still verified, and its page says so,
-# with the date - followed by "changes since then are awaiting maintainer
-# re-review". `reason` is `never stamped` (no review on record) or `facts
-# changed since review` (`stamped` differs from `current`). Being listed never
-# fails CI: fact fixes keep landing, and this file is how they stay visible.
-#
-# CLEARING AN ENTRY. The maintainer re-reviews the amp and runs
-# `pipeline/stamp_verification.py <id>`, which stamps meta.yaml and re-exports
-# this file. Only the maintainer stamps; agents and contributors never do. A
-# contributor whose change moves a fingerprint re-exports this file with
-# `pipeline/verification_freshness.py --export`, which never stamps anything.
-amps:
-  5c1:
-    current: f330ce78ab89c4635c4957d9fbda7ae0397c136ee7b528d3f2e9c7d5a60c5593
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-08'
-  5e1:
-    current: 4303a32be1ccd5131e99ef69625d37e5c76b98303be66ab10cf8f34d674f21a6
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-07-18'
-  5e3:
-    current: 12d2beca25e10e216e663faa1d8bba42e8409a4a644826b22503a6faf6cd6739
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-07-18'
-  5e4a:
-    current: 997af1f5a2406b513d866a963671602648f939fe9173231584c5a6e72f4e368c
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-08'
-  5f1:
-    current: 7a24ad0af812d33ddb81c9193df5577b55f557d9c9d0bd8ab161ba1d9cfe6275
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-07-18'
-  5f10:
-    current: 2786733ced974834cd3424fd2b478a17079561cf286d15bec71b7163ed5852dd
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-07-18'
-  5f4:
-    current: e0d7c455ae89d5bfeb7dd54c3f0df310ea45f734f4cc6f4aca233d2ea326d26b
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-03'
-  5f6:
-    current: 9bab0c9ad2682b420c7f1b81a9687e2171a4bb0919c5a98e68975caa5d4cc9ce
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-02'
-  5f6a:
-    current: 066f9e686ae73be8e7be85e5c1c996186e07b868bdad5211176eaf807c57df7f
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-07-18'
-  6g2:
-    current: 2c45ad7ba28578c3d5996f4564e184275051130f2efdba6bb0cf8af04abe9087
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-08'
-  6g3:
-    current: 0cfdafe3d558625e7dfba0c94340c91b01b9b934cae6228ffae5ef31453cc155
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-02'
-  aa1164:
-    current: 6dfdf6f9226af2fc7bc251a5641031a18bb46ccc2d7061dd375ffcd2af4a7814
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-02'
-  aa764:
-    current: 6efdc2cf286f232efda619c2e02f04023bd202cb85236fc3fb959d968621d9e4
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-02'
-  aa864-bassman:
-    current: 45e90672188f03f5e359b0bf4cb6b3f3242bec206865565950d3ea6308452926
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-13'
-  aa964:
-    current: 597069a705c73c4f0aad73427d4889948c1e6068fb8db51956b2053742f878e9
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-02'
-  ab165:
-    current: 741190c749c03dc7bcf3f29962265b6dae9ad032ff6f9b4922f0e133935f8548
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-08'
-  ab763:
-    current: b11966cb95618c19964ca2095ff37214ef0d55bb3a993c60777ee522d7c91e93
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-07-19'
-  ab763-twin:
-    current: e1db0fe10bba996aac75ffc5f0e298cf6f43446f9a8db328ebe4181d29ef9b0d
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-08-08'
-  jtm45:
-    current: 330b8e1fc136348036dc0ca9eb00f933c2473a5aa30734a85ab749085c52f11f
-    reason: never stamped
-    reviewed: null
-    stamped: null
-    verified: '2026-07-18'
+# A listed amp's page says "changed since". Being listed never fails CI. To
+# clear an entry, compare the circuit with the factory drawing again and update
+# its record; re-exporting this file never does that.
+amps: {}
 summary:
-  changed_since_review: 0
+  changed_since: 0
+  compared: 18
   fingerprint_version: 1
-  never_stamped: 19
-  pending: 19
-  verified: 19

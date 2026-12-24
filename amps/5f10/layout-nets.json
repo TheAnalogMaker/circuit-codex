@@ -7,13 +7,13 @@
  "heaters_established": true,
  "heater_pairs": 0,
  "coverage": {
-  "nets": 33,
+  "nets": 32,
   "proved_dc": 20,
   "proved_heater": 1,
-  "not_proved": 12,
-  "runs": 83,
-  "runs_with_net": 83,
-  "runs_proved": 70
+  "not_proved": 11,
+  "runs": 84,
+  "runs_with_net": 84,
+  "runs_proved": 72
  },
  "nets": {
   "0": {
@@ -40,7 +40,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "BP1~T1.plateA": {
+  "BP1~T1.green": {
    "node": "BP1",
    "drawn_nets_for_node": 3,
    "proof": "dc",
@@ -48,7 +48,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "BP1~T1.plateB": {
+  "BP1~T1.yellow": {
    "node": "BP1",
    "drawn_nets_for_node": 3,
    "proof": "dc",
@@ -265,14 +265,6 @@
    "omits_heater_wiring": false
   },
   "~RB1.a": {
-   "node": null,
-   "drawn_nets_for_node": null,
-   "proof": null,
-   "why": "outside-dc",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "~SPK.sleeve": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,

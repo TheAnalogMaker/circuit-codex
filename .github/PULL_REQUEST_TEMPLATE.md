@@ -12,5 +12,5 @@
 - [ ] **Sources listed** in `meta.yaml` `sources:`.
 - [ ] **Commits signed off** (`git commit -s`, DCO) — I have the right to contribute
       this under the repo licenses (MIT code / CC-BY-SA data / CC0 models).
-- [ ] `verification.status` is `draft` (only a maintainer grants `verified`,
-      after the gates pass — not in this PR).
+- [ ] No check is claimed that did not happen: `verification.status` is left as it was,
+      and no factory comparison or build report is added without its public record.

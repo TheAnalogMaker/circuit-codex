@@ -8,8 +8,8 @@ nodes:
   BP2:  { chart: 440, tol_pct: 8, note: "node after the 20H choke (DCR estimated): the output-transformer centre tap, the shared 1 kΩ screen feed and the 8.2 kΩ dropper all land here, so the choke carries the KT66 plate current" }
   BP3:  { chart: 380, tol_pct: 8, note: "PI supply node after the 8.2 kΩ dropper" }
   BP4:  { chart: 310, tol_pct: 8, note: "preamp node after the 10 kΩ dropper" }
-  P1A:  { chart: 220, tol_pct: 20, note: "ECC83 input plate (bright)" }
-  P1B:  { chart: 220, tol_pct: 20, note: "ECC83 input plate (normal)" }
+  P1A:  { chart: 220, tol_pct: 20, note: "ECC83 input plate (normal)" }
+  P1B:  { chart: 220, tol_pct: 20, note: "ECC83 input plate (bright)" }
   KA:   { chart: 1.6, tol_pct: 20, note: "shared ECC83 input cathode, 820 Ω" }
   P3A:  { chart: 190, tol_pct: 20, note: "V3A plate = cathode-follower grid (direct-coupled)" }
   K3A:  { chart: 1.1, tol_pct: 20, note: "V3A cathode, 820 Ω" }

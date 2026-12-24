@@ -162,5 +162,7 @@ RSC4 BB S64 470
 * eventual layout's inter-stage routing and push-pull phase are machine-checked;
 * each grid pair still sits at -52 V through its 220k leak, so the operating
 * point is unmoved.
-C1 PPIA GB1 0.1u
-C2 PPIB GB2 0.1u
+* The 100k (pin 6) plate drives V7/V8, the brown-lead pair; the 82k (pin 1)
+* plate drives V9/V10, the blue-lead pair.
+C1 PPIB GB1 0.1u
+C2 PPIA GB2 0.1u

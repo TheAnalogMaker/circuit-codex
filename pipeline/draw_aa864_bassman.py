@@ -10,10 +10,8 @@ bias supplies along the bottom.
 Redrawn from circuit facts — never a trace of a factory drawing. Rails, as the sheet
 prints them: B+PL = +422 (reservoir past the standby switch, and the output
 transformer's centre tap), B+SCR = +420 (screen rail past the 125C1A choke),
-B+PI = +410 (inverter plates), B+PRE = +380 (the preamp rail, as the layout sheet
-letters it; the circuit sheet's +340 does not close — see voltages.yaml); -44 V is
-the fixed-bias line. Heaters, the
-pilot lamp and the PT's 6.3 V winding are omitted here (annotation layer) — see
+B+PI = +410 (inverter plates), B+PRE = +380 (the preamp rail); -44 V is the
+fixed-bias line. Heaters, the pilot lamp and the PT's 6.3 V winding are omitted here (annotation layer) — see
 netlist.cir, meta.yaml, and the board layout (layout.yaml).
 """
 from pathlib import Path
@@ -313,15 +311,19 @@ s.text("12AT7 long-tailed pair — the 22 kΩ tail returns into the 100 Ω the g
 s.text("feedback works across, not straight to ground", 60, 117, 1.4)
 
 # ============================ OUTPUT couplers + 6L6GC =================
+# H-FD's layout wires the inverter's pin 1 (82k) plate through the right-hand .1
+# to the 6L6GC with the BLUE lead (V6), and its pin 6 (100k) plate through the
+# left-hand .1 to the one with the BROWN lead (V5): 2115x1548, crops
+# 400,640,1000,1180 and 860,760,1260,1180. V6 is therefore the upper valve here.
 s.wire(XPI, TPA, 276, TPA)
 s.junction(XPI, TPA)
-al, ar = s.series_h("C", "C1", ".1u", 282, TPA)
+al, ar = s.series_h("C", "C2", ".1u", 282, TPA)
 s.wire(276, TPA, al, TPA)
 s.wire(ar, TPA, 296, TPA)
 s.wire(296, TPA, 296, 52)
 s.wire(XPI, TPB, 276, TPB)
 s.junction(XPI, TPB)
-kl, kr = s.series_h("C", "C2", ".1u", 282, TPB)
+kl, kr = s.series_h("C", "C1", ".1u", 282, TPB)
 s.wire(276, TPB, kl, TPB)
 s.wire(kr, TPB, 296, TPB)
 s.wire(296, TPB, 296, 152)
@@ -332,9 +334,9 @@ s.text("6L6GC (2) — fixed bias, 470 Ω · 1 W screen stoppers", 300, 32, 1.4)
 # The grid leak hangs AWAY from the coupler drop on each row — up for the top
 # valve, down for the bottom one. Hanging both downwards put the top valve's
 # leak inside the wire that brings its coupler up from the inverter, shorting
-# RGL1 out and dragging the -44 V line onto the grid.
-for y, vref, glref, gsref, sref, updn in [(52, "V5", "RGL1", "RGS1", "RS1", -1),
-                                          (152, "V6", "RGL2", "RGS2", "RS2", 1)]:
+# its leak out and dragging the -44 V line onto the grid.
+for y, vref, glref, gsref, sref, updn in [(52, "V6", "RGL2", "RGS2", "RS2", -1),
+                                          (152, "V5", "RGL1", "RGS1", "RS1", 1)]:
     s.junction(296, y)
     s.sym("R", glref, "220k 5%", 296, y + 3.81 * updn, lx=-11.0)
     s.wire(296, y + 7.62 * updn, 296, y + 10.16 * updn)
@@ -351,16 +353,16 @@ for y, vref, glref, gsref, sref, updn in [(52, "V5", "RGL1", "RGS1", "RS1", -1),
     s.gnd(XO, pp["k"][1])
 
 # output transformer TR3. Each anode lead leaves its valve at the TOP of the
-# bottle and goes over the top of it: the old V6 lead ran down the socket's own
+# bottle and goes over the top of it: the old lower lead ran down the socket's own
 # column and straight through its grounded cathode pin, shorting the plate rail
 # to chassis.
 t3 = s.ot_pp("T3", "125A13A", 372, 102)
-s.wire(*plate["V5"], plate["V5"][0], 38)
-s.wire(plate["V5"][0], 38, 356, 38)
+s.wire(*plate["V6"], plate["V6"][0], 38)
+s.wire(plate["V6"][0], 38, 356, 38)
 s.wire(356, 38, 356, t3["pri_a"][1])
 s.wire(356, t3["pri_a"][1], *t3["pri_a"])
-s.wire(*plate["V6"], plate["V6"][0], 138)
-s.wire(plate["V6"][0], 138, 352, 138)
+s.wire(*plate["V5"], plate["V5"][0], 138)
+s.wire(plate["V5"][0], 138, 352, 138)
 s.wire(352, 138, 352, t3["pri_b"][1])
 s.wire(352, t3["pri_b"][1], *t3["pri_b"])
 s.wire(*t3["ct"], 359, t3["ct"][1])
@@ -369,7 +371,7 @@ s.wire(*t3["sec_h"], 386, t3["sec_h"][1])
 s.glabel("SPKR", 386, t3["sec_h"][1], 0)
 s.wire(*t3["sec_c"], 386, t3["sec_c"][1])
 s.gnd(386, t3["sec_c"][1])
-s.text("2×12 cabinet + EXT SPKR jack", 352, 180, 1.3)
+s.text("SPKR and EXT SPKR jacks", 352, 180, 1.3)
 
 # ============================ POWER SUPPLY (bottom) ===================
 YPW = 235
@@ -500,10 +502,11 @@ s.wire(340, YBS - 5.08, 340, YBS - 12)
 s.glabel("-44V", 340, YBS - 12, 90)
 
 # ============================ GROUND SWITCH (period) =================
-s.text("Period ground switch + cap (not in modern builds)", 10, 262, 1.1)
+s.text("Period ground switch + cap (not in modern builds). The switch is a changeover: its arm", 10, 258, 1.1)
+s.text("takes the cap to either leg of the line. Drawn thrown to AC LINE; the other throw is AC LINE 2.", 10, 262, 1.1)
 s.glabel("AC LINE", 10, 272, 180)
 s.wire(10, 272, 15.92, 272)
-gsl, gsr = s.switch("SWGND", "Ground", 21, 272)
+gsl, gsr = s.switch("SWGND", "Ground SPDT", 21, 272)
 s.wire(gsr, 272, 30.19, 272)
 cdl, cdr = s.series_h("C", "CDEATH", ".047u 600V", 34, 272)
 s.wire(30.19, 272, cdl, 272)

@@ -40,7 +40,6 @@ const DATA = {
     otNote: s.ot_primary_note,
     simIp: s.sim_ip_ma,
     simIg2: s.sim_ig2_ma,
-    verified: s.verified,
   })),
 };
 
@@ -264,8 +263,7 @@ const description =
     <p class="footnote">Read those figures as what the model says, not as a measurement.
       The tube models here are fitted to a datasheet point at 250 V and extrapolated to
       whatever rail a circuit runs; on the highest-voltage circuits that extrapolation is
-      known to run rich, which is one reason some of them are published as drafts rather
-      than verified. Each circuit's own page records where its simulation and its
+      known to run rich, which is one reason some of their voltages land outside tolerance. Each circuit's own page records where its simulation and its
       published chart part company.</p>
 
     <h3>The things a load line will not tell you</h3>
@@ -284,7 +282,7 @@ const description =
       browser, from the Koren plate-current equations using the parameters in this
       archive's own tube models — the same CC0 files
       <a href={`${GITHUB}/blob/main/models/METHODOLOGY.md`}>fitted to published datasheet
-      anchor points</a> and handed to ngspice when a circuit's operating point is verified.
+      anchor points</a> and handed to ngspice when a circuit's operating point is simulated.
       Each model's anchor is listed below. The equations take Koren's form without the
       factor of two his own SPICE files carry on the plate-current term; each fit absorbs
       it into K<sub>G1</sub>, so these parameters are not interchangeable with published

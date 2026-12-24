@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
-"""The facts fingerprint: is a verified circuit still the circuit the
-maintainer reviewed?
+"""The facts fingerprint: is a circuit still the one that was compared with
+the factory drawing?
 
 ------------------------------------------------------------------------------
 WHY
 ------------------------------------------------------------------------------
-`verification.status: verified` is granted once, by the maintainer, on a given
-day. The fact files go on changing after that — a V1 audit redraws a tone
-network, a BOM value is corrected, a disputed chart figure is settled — and
-until this gate nothing on the badge said so: a verified badge read the same
-the day it was granted and after a dozen fact fixes nobody re-reviewed.
+`reference/source-reviews.yaml` records that a circuit was compared, line by
+line, with its factory drawing on a given day. The fact files go on changing
+after that, and until this gate nothing on the page would have said so.
 
-Git history cannot answer "what changed since the review": CI and Workers
-Builds clone shallowly. So the review is pinned to CONTENT instead. When the
-maintainer grants or re-confirms the badge, `pipeline/stamp_verification.py`
-writes this fingerprint into meta.yaml as `verification.facts_sha256`, with
-`verification.reviewed: <date>`. Any later change to the facts changes the
-fingerprint, and the amp goes on the worklist below until it is re-stamped.
+Git history cannot answer "what changed since the comparison": CI and Workers
+Builds clone shallowly. So the record is pinned to CONTENT instead: each entry
+carries this fingerprint. Any later change to the facts changes the
+fingerprint, and the amp goes on the worklist below until it is compared again.
 
 ------------------------------------------------------------------------------
 WHAT IS HASHED (the facts) AND WHAT IS NOT (the cosmetics)
@@ -68,22 +64,17 @@ layout is folded in (verify_sheet_vs_board does that for its comparison).
 Declarations are about how two drawings are compared, not what either draws.
 
 FINGERPRINT_VERSION is folded into the hash. Changing the canonical form
-above means bumping it, which re-pends every stamped amp — by design: a stamp
-records what the maintainer reviewed under one definition of "the facts".
+above means bumping it, which marks every compared amp as changed: a record
+covers the facts under one definition of "the facts".
 
 ------------------------------------------------------------------------------
 THE WORKLIST, AND WHAT CI DOES WITH IT
 ------------------------------------------------------------------------------
-`reference/verification-freshness.yaml` lists every verified amp whose current
-fingerprint differs from its stamp, or that carries no stamp: its current
-fingerprint, the stamped one (or null) and the review date (or null). A normal
-run fails ONLY if that committed file is not what a fresh run produces — the
-same drift gate as reference/sheet-board.yaml and reference/heaters.yaml. An
-amp being pending never fails CI: fact fixes must keep landing, and the site
-says "re-review pending" for exactly the amps this file lists.
-
-Only the maintainer stamps (pipeline/stamp_verification.py). Agents and
-contributors never run it — the same rule as for `verification.status`.
+`reference/verification-freshness.yaml` lists every compared amp whose current
+fingerprint differs from the recorded one. A normal run fails if that file is
+not what a fresh run produces, or if a record in source-reviews.yaml is
+malformed. An amp being listed never fails CI: fact fixes must keep landing,
+and the site says "changed since" for exactly the amps this file lists.
 
     python3 pipeline/verification_freshness.py            # worklist drift gate (alias --check)
     python3 pipeline/verification_freshness.py 5f6a       # one amp's fingerprint and state
@@ -92,7 +83,6 @@ contributors never run it — the same rule as for `verification.status`.
 """
 from __future__ import annotations
 
-import datetime
 import hashlib
 import json
 import re
@@ -111,6 +101,7 @@ from verify_sheet_vs_board import Board, Sheet, _swap_refs               # noqa:
 
 AMPS = ROOT / "amps"
 WORKLIST = ROOT / "reference" / "verification-freshness.yaml"
+REVIEWS = ROOT / "reference" / "source-reviews.yaml"
 FINGERPRINT_VERSION = 1
 
 
@@ -250,7 +241,7 @@ def heater_facts(layout: dict) -> dict:
 
 def facts(amp_id: str, amp_dir: "Path | None" = None) -> dict:
     """Every hashed fact of one amp, canonical. A missing file is recorded as
-    None (a verified amp carries all of them; validate.py enforces that)."""
+    None."""
     d = amp_dir or AMPS / amp_id
 
     def load(name):
@@ -279,55 +270,40 @@ def fingerprint(amp_id: str, amp_dir: "Path | None" = None) -> str:
 # ===========================================================================
 # per-amp state and the worklist
 # ===========================================================================
-def _date(x):
-    if isinstance(x, (datetime.date, datetime.datetime)):
-        return x.isoformat()[:10]
-    return None if x is None else str(x)
+def load_reviews(path: Path = REVIEWS) -> dict:
+    return (yaml.safe_load(path.read_text()) or {}).get("reviews") or {}
 
 
-def verification_of(amp_dir: Path) -> dict:
-    meta = yaml.safe_load((amp_dir / "meta.yaml").read_text()) or {}
-    return meta.get("verification") or {}
+def check_reviews(reviews: dict, amps_dir: Path = AMPS) -> list:
+    """Every record says who compared, when, where the findings are and what
+    facts it covered - or it is not a record."""
+    out = []
+    for amp_id, e in reviews.items():
+        e = e if isinstance(e, dict) else {}
+        if not (amps_dir / str(amp_id) / "meta.yaml").exists():
+            out.append(f"{amp_id}: no such circuit")
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(e.get("date"))):
+            out.append(f"{amp_id}: date must be YYYY-MM-DD")
+        if e.get("by") not in ("ai-assisted", "person"):
+            out.append(f"{amp_id}: by must be ai-assisted or person")
+        if not str(e.get("url", "")).startswith("https://"):
+            out.append(f"{amp_id}: url must link the public record")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(e.get("facts_sha256"))):
+            out.append(f"{amp_id}: facts_sha256 must be a full fingerprint")
+    return out
 
 
-def state(amp_id: str, amp_dir: "Path | None" = None) -> dict:
-    d = amp_dir or AMPS / amp_id
-    v = verification_of(d)
-    current = fingerprint(amp_id, d)
-    stamped = v.get("facts_sha256")
-    stamped = None if stamped is None else str(stamped)
-    return {"current": current, "stamped": stamped, "reviewed": _date(v.get("reviewed")),
-            "verified": _date(v.get("date")), "pending": stamped != current}
-
-
-def verified_ids(amps_dir: Path = AMPS) -> list:
-    return sorted(d.name for d in amps_dir.iterdir()
-                  if d.is_dir() and (d / "meta.yaml").exists()
-                  and verification_of(d).get("status") == "verified")
-
-
-def worklist(amps_dir: Path = AMPS) -> dict:
+def worklist(amps_dir: Path = AMPS, reviews: "dict | None" = None) -> dict:
+    reviews = load_reviews() if reviews is None else reviews
     amps: dict = {}
-    ids = verified_ids(amps_dir)
-    for amp_id in ids:
-        s = state(amp_id, amps_dir / amp_id)
-        if not s["pending"]:
-            continue
-        amps[amp_id] = {
-            "current": s["current"],
-            "stamped": s["stamped"],
-            "reviewed": s["reviewed"],
-            "verified": s["verified"],
-            "reason": "never stamped" if s["stamped"] is None else "facts changed since review",
-        }
-    summary = {
-        "fingerprint_version": FINGERPRINT_VERSION,
-        "verified": len(ids),
-        "pending": len(amps),
-        "never_stamped": sum(1 for a in amps.values() if a["stamped"] is None),
-        "changed_since_review": sum(1 for a in amps.values() if a["stamped"] is not None),
-    }
-    return {"summary": summary, "amps": amps}
+    for amp_id, e in sorted(reviews.items()):
+        current = fingerprint(amp_id, amps_dir / amp_id)
+        if current != str(e["facts_sha256"]):
+            amps[amp_id] = {"compared": str(e["date"]), "current": current,
+                            "recorded": str(e["facts_sha256"])}
+    return {"summary": {"fingerprint_version": FINGERPRINT_VERSION,
+                        "compared": len(reviews), "changed_since": len(amps)},
+            "amps": amps}
 
 
 WORKLIST_HEADER = """\
@@ -336,26 +312,18 @@ WORKLIST_HEADER = """\
 # reference/sheet-board.yaml and reference/heaters.yaml are held to what a
 # fresh run produces.
 #
-# WHAT THIS IS. Every verified circuit whose facts have changed since the
-# maintainer last reviewed them, or that has never been stamped. The facts are
+# WHAT THIS IS. Every circuit compared with its factory drawing
+# (reference/source-reviews.yaml) whose facts have changed since. The facts are
 # netlist.cir, the voltages.yaml chart values, tolerances and disputed flags,
 # the bom.yaml refs, parts and values, the schematic's and the board's net
 # partitions, the board's declared electrolytic '+' leads and its heater
 # declarations - no comments, coordinates, routes or fonts (see the gate's
-# docstring). `verification.facts_sha256` in meta.yaml records the fingerprint
-# the maintainer reviewed; `current` is what the files hash to now.
+# docstring). `recorded` is the fingerprint that was compared; `current` is
+# what the files hash to now.
 #
-# HOW TO READ IT. An amp listed here is still verified, and its page says so,
-# with the date - followed by "changes since then are awaiting maintainer
-# re-review". `reason` is `never stamped` (no review on record) or `facts
-# changed since review` (`stamped` differs from `current`). Being listed never
-# fails CI: fact fixes keep landing, and this file is how they stay visible.
-#
-# CLEARING AN ENTRY. The maintainer re-reviews the amp and runs
-# `pipeline/stamp_verification.py <id>`, which stamps meta.yaml and re-exports
-# this file. Only the maintainer stamps; agents and contributors never do. A
-# contributor whose change moves a fingerprint re-exports this file with
-# `pipeline/verification_freshness.py --export`, which never stamps anything.
+# A listed amp's page says "changed since". Being listed never fails CI. To
+# clear an entry, compare the circuit with the factory drawing again and update
+# its record; re-exporting this file never does that.
 """
 
 
@@ -496,8 +464,6 @@ def _yaml_numbers(amp_dir: Path):
 
 
 def selftest() -> int:
-    from stamp_verification import StampRefused, stamp   # the tool under test
-
     tmp = Path(tempfile.mkdtemp(prefix="cx-freshness-"))
     fails: list = []
     n = 0
@@ -573,49 +539,29 @@ def selftest() -> int:
              lambda d: (_re_sub(d / "layout.yaml", r'^(\s+winding: ")', r"\1Reworded: "),
                         _re_sub(d / "layout.yaml", r"^(\s+source: >-\n\s+)", r"\1Reworded. ")), False)
 
-        # stamp -> drops off the worklist; a fact change -> back on it
+        # recorded -> off the worklist; a fact change -> on it; bad records fail
         n += 1
-        d = fresh_copy("stamp")
+        d = fresh_copy("record")
         amps_dir = d.parent
-        before = (d / "meta.yaml").read_text()
-        wl0 = worklist(amps_dir)
-        steps = [("listed before any stamp, as never stamped",
-                  wl0["amps"].get(SELFTEST_AMP, {}).get("reason") == "never stamped")]
-        stamp(SELFTEST_AMP, amps_dir, today="2026-10-03", export=False)
-        after = (d / "meta.yaml").read_text()
-        added = [ln for ln in after.splitlines() if ln not in before.splitlines()]
-        steps.append(("the stamp adds exactly two lines and rewrites none",
-                      len(added) == 2 and all(ln in after.splitlines() for ln in before.splitlines())
-                      and any(ln.strip().startswith("facts_sha256: ") for ln in added)
-                      and "  reviewed: 2026-10-03" in added))
-        steps.append(("stamp == fingerprint", state(SELFTEST_AMP, d)["stamped"] == base))
-        steps.append(("off the worklist once stamped", SELFTEST_AMP not in worklist(amps_dir)["amps"]))
-        stamp(SELFTEST_AMP, amps_dir, today="2026-10-04", export=False)
-        again = (d / "meta.yaml").read_text()
-        steps.append(("a re-stamp replaces its two lines in place",
-                      len(again.splitlines()) == len(after.splitlines())
-                      and "  reviewed: 2026-10-04" in again.splitlines()))
+        good = {"date": "2026-10-03", "by": "person", "url": "https://example.org/", "facts_sha256": base}
+        rec = {SELFTEST_AMP: good}
+        steps = [("a compared, unchanged amp is not listed", not worklist(amps_dir, rec)["amps"]),
+                 ("an amp with no record is not listed", not worklist(amps_dir, {})["amps"]),
+                 ("a complete record passes", not check_reviews(rec, amps_dir))]
+        for key, bad in (("date", "last week"), ("by", "someone"), ("url", ""),
+                         ("facts_sha256", base[:12])):
+            steps.append((f"a record with a bad {key} is refused",
+                          len(check_reviews({SELFTEST_AMP: {**good, key: bad}}, amps_dir)) == 1))
+        steps.append(("a record for an unknown circuit is refused",
+                      len(check_reviews({"nope": good}, amps_dir)) == 1))
         _bom_value(d)
-        e = worklist(amps_dir)["amps"].get(SELFTEST_AMP) or {}
-        steps.append(("a fact change puts it back, as changed since review",
-                      e.get("reason") == "facts changed since review"
-                      and e.get("stamped") == base and e.get("current") != base))
-        # a draft amp is refused, and its meta.yaml is left as it was
-        meta = d / "meta.yaml"
-        meta.write_text(re.sub(r"^(\s+status:) verified", r"\1 draft", meta.read_text(),
-                               count=1, flags=re.M))
-        draft = meta.read_text()
-        try:
-            stamp(SELFTEST_AMP, amps_dir, today="2026-10-05", export=False)
-            refused = False
-        except StampRefused:
-            refused = True
-        steps.append(("a draft amp is refused, untouched", refused and meta.read_text() == draft))
-        steps.append(("a draft amp is not on the worklist", SELFTEST_AMP not in worklist(amps_dir)["amps"]))
+        e = worklist(amps_dir, rec)["amps"].get(SELFTEST_AMP) or {}
+        steps.append(("a fact change lists it", e.get("recorded") == base
+                      and e.get("current") not in (None, base)))
         for label, ok in steps:
-            print(f"  {'ok  ' if ok else 'FAIL'}  stamp: {label}")
+            print(f"  {'ok  ' if ok else 'FAIL'}  record: {label}")
             if not ok:
-                fails.append(f"stamp: {label}")
+                fails.append(f"record: {label}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -624,8 +570,8 @@ def selftest() -> int:
         print(f"SELFTEST FAIL - {len(fails)} case(s): {', '.join(fails)}")
         return 1
     print("SELFTEST PASS - values, nets, disputes, '+' leads and heater declarations flip "
-          "the fingerprint; routes, fonts, positions and comments do not; a stamp clears "
-          "the amp until its facts change")
+          "the fingerprint; routes, fonts, positions and comments do not; a compared amp "
+          "is listed once its facts change")
     return 0
 
 
@@ -635,29 +581,28 @@ def main(argv: list) -> int:
         return selftest()
     ids = [a for a in argv if not a.startswith("-")]
     if ids:
+        reviews = load_reviews()
         for amp_id in ids:
             d = AMPS / amp_id
-            v = verification_of(d)
-            s = state(amp_id, d)
-            print(f"{amp_id}: status {v.get('status')}, fingerprint {s['current']}")
-            print(f"  stamped  {s['stamped'] or '(none)'}"
-                  + (f", reviewed {s['reviewed']}" if s["reviewed"] else ""))
-            if v.get("status") != "verified":
-                print("  not verified - no review is tracked")
-            else:
-                print("  re-review pending" if s["pending"] else "  current - matches the stamp")
+            now = fingerprint(amp_id, d)
+            status = ((yaml.safe_load((d / "meta.yaml").read_text()) or {}).get("verification") or {}).get("status")
+            print(f"{amp_id}: status {status}, fingerprint {now}")
+            e = reviews.get(amp_id)
+            print("  not compared with the factory drawing" if not e else
+                  f"  compared {e['date']}, " + ("unchanged since" if now == e["facts_sha256"]
+                                                 else "changed since"))
         return 0
-    print("verification freshness: has a verified circuit's facts changed since the "
-          "maintainer's review?")
-    if "--export" in argv:
-        data = export_worklist()
-    else:
-        data = worklist()
-    for amp_id, e in sorted(data["amps"].items()):
-        print(f"  {amp_id:<14} re-review pending ({e['reason']})")
+    bad = check_reviews(load_reviews())
+    if bad:
+        for line in bad:
+            print(f"FAIL {REVIEWS.relative_to(ROOT)}: {line}")
+        return 1
+    print("has a circuit changed since it was compared with the factory drawing?")
+    data = export_worklist() if "--export" in argv else worklist()
+    for amp_id in sorted(data["amps"]):
+        print(f"  {amp_id:<14} changed since {data['amps'][amp_id]['compared']}")
     sm = data["summary"]
-    print(f"{sm['verified']} verified; {sm['pending']} pending re-review "
-          f"({sm['never_stamped']} never stamped, {sm['changed_since_review']} changed since review)")
+    print(f"{sm['compared']} compared; {sm['changed_since']} changed since")
     if "--export" in argv:
         print(f"exported {WORKLIST.relative_to(ROOT)}")
         return 0
@@ -665,7 +610,7 @@ def main(argv: list) -> int:
     for line in errs:
         print(line if line.startswith("    ") else f"FAIL {line}")
     if not errs:
-        print("worklist current - a pending amp never fails this gate; a stale worklist does")
+        print("worklist current - a listed amp never fails this gate; a stale worklist does")
     return 1 if errs else 0
 
 

@@ -32,7 +32,7 @@
 * six triodes on one 10k: the drawing runs all six plate loads to [D], and the
 * factory layout fans each pair of 100k loads from an eyelet lettered D.
 *
-* Fixed-bias supply (470 Ohm-1W + rectifier + 25/50 uF cans + 10k/10k-L divider)
+* Fixed-bias supply (470 Ohm-1W + rectifier + 25 uF 50 V can + 10k/10k-L divider)
 * is replaced by an ideal -35 V source, exactly as its AC/ripple-filtering role
 * warrants. DC-open caps are MODELLED where BOTH leads land on a named DC node
 * (the PI->6V6 coupling caps and every cathode-bypass can) so an eventual layout

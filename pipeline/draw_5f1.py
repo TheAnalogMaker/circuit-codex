@@ -39,7 +39,9 @@ s.sym("R", "R2", "68k", 45.72, 92, 90, lx=-3.2, ly=-6.0)
 s.wire(49.53, 92, 51.5, 92)
 s.wire(51.5, 92, 51.5, 100)
 s.junction(51.5, 100)
-s.sym("TRIODE", "V1A", "12AX7", 60.96, 100, lx=6.0, ly=-6.4)
+# The factory layout wires the input stage to this socket's pins 1-2-3 and the
+# driver to 6-7-8. So V1A is the valve's unit 2 and V1B its unit 1.
+s.sym("TRIODE", "V1A", "12AX7", 60.96, 100, lx=6.0, ly=-6.4, unit=2)
 # 1M grid leak R1 hangs from the INPUT jack's tip node, jack side of the 68k
 # stopper, as the factory sheet draws it (jack 1 tip -> 1 MEG -> ground).
 s.junction(37.5, 100)
@@ -76,7 +78,7 @@ s.gnd(81.28, 110.16)
 # V1B driver stage ----------------------------------------------------
 s.wire(86.36, 103.81, 99.06, 103.81)      # wiper -> grid
 s.wire(99.06, 103.81, 99.06, 100)
-s.sym("TRIODE", "V1B", "12AX7", 106.68, 100, lx=6.0, ly=-6.4)
+s.sym("TRIODE", "V1B", "12AX7", 106.68, 100, lx=6.0, ly=-6.4, unit=1)
 s.wire(106.68, 107.62, 106.68, 111.76)
 s.junction(106.68, 111.76)
 s.sym("R", "R6", "1.5k", 106.68, 115.57)

@@ -535,15 +535,16 @@ terms:
       - { label: "5F6-A — Tweed Bassman-style", href: "/amps/5f6a/" }
       - { label: "Amp builder calculators", href: "/reference/guides/calculators/" }
 
-  - term: Verified / draft
+  - term: What has been checked
     slug: verified-draft
-    sort_key: verified draft
+    sort_key: what has been checked
     definition: >-
-      The two status values this archive assigns a circuit's metadata. Every new
-      circuit lands as draft; verified is set only once its simulated DC operating
-      point falls within the published chart's own tolerance and a maintainer signs
-      off — automated tests can check the numbers, but only a maintainer can promote the badge.
+      The separate labels on each circuit page: whether the drawings agree, whether
+      the simulated voltages match published ones, whether the circuit was compared
+      line by line with its factory drawing, and how many people have built or
+      measured one. They replaced a single verified or draft grade in December 2026,
+      because one word could not say which of these had been done.
     related: [operating-point, tolerance, anchor]
     appears:
-      - { label: "5F6-A — Tweed Bassman-style (verified)", href: "/amps/5f6a/" }
-      - { label: "5F2-A — Tweed Princeton-style (draft)", href: "/amps/5f2a/" }
+      - { label: "What has been checked, and what hasn't", href: "/about/#checked" }
+      - { label: "5F6-A — Tweed Bassman-style", href: "/amps/5f6a/" }

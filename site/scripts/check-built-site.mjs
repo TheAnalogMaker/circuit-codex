@@ -49,3 +49,28 @@ test('every JSON script block in dist parses and holds no raw "<"', () => {
   }
   assert.ok(blocks > 100, `expected the site's JSON blocks, found ${blocks}`);
 });
+
+// Every local <img> names a file in dist, and no _headers rule retypes it. The
+// site sends nosniff, so an SVG under a text/plain rule is served with a 200 and
+// never drawn; a local server ignores _headers and shows it perfectly.
+test('every local image exists and keeps an image content type', () => {
+  const rules = [];
+  let at = null;
+  for (const line of read('_headers').split('\n')) {
+    if (/^\//.test(line)) at = line.trim();
+    else if (/^\s+content-type:/i.test(line)) rules.push([at, line.split(':')[1].trim()]);
+  }
+  assert.ok(rules.length > 0, 'the _headers type rule was read');
+  const seen = new Set();
+  for (const page of fs.readdirSync(dist, { recursive: true }).filter((f) => String(f).endsWith('.html'))) {
+    for (const m of read(String(page)).matchAll(/<img\b[^>]*?\ssrc="(\/[^"?#]+)/g)) seen.add(m[1]);
+  }
+  assert.ok(seen.size > 50, `expected the site's images, found ${seen.size}`);
+  for (const src of seen) {
+    assert.ok(fs.existsSync(new URL(`.${src}`, dist)), `${src} is not in dist`);
+    for (const [path, type] of rules) {
+      const hit = path.endsWith('*') ? src.startsWith(path.slice(0, -1)) : src === path;
+      assert.ok(!hit || type.startsWith('image/'), `${src} would be served as ${type} (rule ${path})`);
+    }
+  }
+});

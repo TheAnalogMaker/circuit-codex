@@ -55,7 +55,7 @@ items:
   - { ref: C19, part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "Oscillator output coupling to the Intensity control" }
   - { ref: VR6, part: "Linear potentiometer", value: "250 kΩ-L",      role: "Intensity — sits in the −26 V bias line, carries no DC" }
   - { ref: C20, part: "Film capacitor",       value: "0.05 µF · 200 V", role: "Intensity wiper to ground" }
-  - { ref: "—", part: "Jack",                 value: "closed-circuit", role: "Tremolo footswitch pedal jack (shorts the oscillator)" }
+  - { ref: "—", part: "Jack",                 value: "two-contact, no switch contact", role: "Tremolo pedal jack — the closed pedal grounds the oscillator's phase-shift network and stops it" }
   # --- V3 long-tailed-pair phase inverter ---
   - { ref: RLA, part: "Carbon comp resistor", value: "82 kΩ · 5 % · ½ W",  role: "V3A plate load (hot side)" }
   - { ref: RLB, part: "Carbon comp resistor", value: "100 kΩ · 5 % · ½ W", role: "V3B plate load (cold side)" }
@@ -93,7 +93,7 @@ items:
   - { ref: V5,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output (cold side)" }
   - { ref: V6,  part: "Rectifier tube",       value: "GZ34",          role: "Full-wave rectifier (V6A/V6B)" }
   # --- Transformers and chassis hardware ---
-  - { ref: T1,  part: "Power transformer",    value: "125P2A · 333-0-333 V · 6.3 V · 5 V", role: "HT + heaters + rectifier filament" }
+  - { ref: T1,  part: "Power transformer",    value: "125P2A · 333-0-333 V · 6.3 V", role: "HT + heaters + rectifier filament (no filament voltage is printed)" }
   - { ref: T2,  part: "Output transformer",   value: "125A1A",        role: "Push-pull output" }
   - { ref: "—", part: "Fuse",                 value: "2 A",           role: "AC mains fuse (annotation only)" }
   - { ref: "—", part: "Switch",               value: "SPST",          role: "AC power switch (annotation only)" }

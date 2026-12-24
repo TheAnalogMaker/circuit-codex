@@ -106,18 +106,18 @@ items:
   - { ref: RS2, part: "Wirewound resistor",   value: "470 Ω · 1 W",   role: "V8 screen resistor" }
   - { ref: T3,  part: "Output transformer",   value: "Fender 125A1A", role: "Push-pull 6V6 output" }
   # --- Power supply ---
-  - { ref: T1,  part: "Power transformer",    value: "Fender 125P33A · 330-0-330 V", role: "HT + heaters + rectifier filament" }
+  - { ref: T1,  part: "Power transformer",    value: "Fender 125P23B · 330-0-330 V", role: "HT with a separate bias tap, heaters and rectifier filament; the drawing lists 125P33A for the export model" }
   - { ref: T2,  part: "Filter choke",         value: "Fender 125C3A", role: "Reservoir → screen rail" }
-  - { ref: C10, part: "Electrolytic capacitor", value: "16 µF · 450 V (×2)", role: "Reservoir filter (post-standby)" }
+  - { ref: C10, part: "Electrolytic capacitor", value: "16 µF · 450 V (×2)", role: "Reservoir filter, on the rectifier side of the standby switch" }
   - { ref: C11, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node B (screens/+415)" }
-  - { ref: C12, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node C (+325 PI/preamp)" }
-  - { ref: C13, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node D (input-stage rail)" }
+  - { ref: C12, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node C (+325, phase inverter plates and the next dropper)" }
+  - { ref: C13, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node D (all six preamp plate loads)" }
   - { ref: RD1, part: "Carbon comp resistor", value: "10 kΩ · ½ W",   role: "Rail dropper B → C" }
   - { ref: RD2, part: "Carbon comp resistor", value: "10 kΩ · ½ W",   role: "Rail dropper C → D" }
   # --- Bias supply ---
-  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor" }
+  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor, from the transformer's bias tap to the rectifier" }
   - { ref: DBIAS, part: "Rectifier (bias)",   value: "silicon diode", role: "Bias-supply rectifier" }
-  - { ref: CB1, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter — the one can the C-FD drawing shows, lettered '25 / 50' (µF / V)" }
+  - { ref: CB1, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter, + to ground: the one can the C-FD drawing shows, lettered '25 / 50' (µF / V)" }
   - { ref: VRBAL, part: "Linear potentiometer", value: "10 kΩ-L",     role: "Bias control: across the raw negative supply with RBAL; the −35 V line is its wiper" }
   - { ref: RBAL, part: "Carbon comp resistor", value: "10 kΩ · ½ W",  role: "Bias divider leg, from the 10K-L control to ground" }
   # --- Death cap / mains (period part) ---

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { GITHUB } from '../lib/corpus.js';
+---
+<Base title="Using this archive: notice · Circuit Codex" description="Circuit Codex is a reference for education. It may contain errors, comes without warranty, and tube amplifiers hold lethal voltages.">
+  <div class="wrap">
+    <h1>Using this archive</h1>
+    <p class="lead">Circuit Codex is a reference for study. It is not a set of build instructions, and it
+      may contain errors.</p>
+
+    <h2>Lethal voltages</h2>
+    <p>Tube amplifiers carry several hundred volts. Filter capacitors can hold a lethal charge long after the
+      amplifier is switched off and unplugged. If you are not trained to work on high-voltage equipment, do not
+      open one: take it to a qualified technician. Start with <a href="/reference/safety/">high-voltage safety</a>.</p>
+
+    <h2>It may contain errors</h2>
+    <p>The circuits are redrawn from published sources, with AI help and automatic checks. Those checks have
+      missed mistakes before, and <a href="/corrections/">the corrections log</a> lists what was found. Each circuit
+      page says <a href="/about/#checked">what has been checked</a> and what has not.</p>
+    <p>Check every connection, value and capacitor's polarity against the original drawing before you rely on it.</p>
+
+    <h2>No warranty</h2>
+    <p>Everything here is for educational use, provided as is, without warranty of any kind. You use it at your
+      own risk. To the extent the law allows, The Analog Maker and the contributors are not liable for injury,
+      damage or loss that comes from using it.</p>
+
+    <h2>Found a mistake?</h2>
+    <p><a href={`${GITHUB}/issues/new?template=correction.yml`}>Report a correction</a>, or tell us if you
+      <a href={`${GITHUB}/issues/new?template=build-report.yml`}>built or measured one</a>.</p>
+  </div>
+</Base>
+<style>
+  .wrap{max-width:760px}h1{margin-top:48px;font-size:clamp(28px,5vw,42px)}h2{font-size:18px;margin-top:32px}
+  .lead{font-size:18px}p{color:var(--muted)}.lead{color:var(--ink)}
+</style>

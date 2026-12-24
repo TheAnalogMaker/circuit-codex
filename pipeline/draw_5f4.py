@@ -67,7 +67,9 @@ s.junction(56.13, 137)
 s.shunt_rc("RK1", "820", "C3", "25u", 56.13, 140)
 
 # ---- V2A gain + DC-coupled cathode follower ----------------------------
-t2a = s.triode("V2A", "12AX7", 101.6, 109)
+# The C-EG layout puts the gain stage on pins 1/2/3 and the follower on 6/7/8
+# (6330x3228, crop 4350,2050,5450,3000): V2A is datasheet unit 2, V2B unit 1.
+t2a = s.triode("V2A", "12AX7", 101.6, 109, unit=2)
 s.wire(91.44, 109, t2a["g"][0], 109)
 s.wire(101.6, 116.62, 101.6, 118)
 s.shunt_rc("RK2", "1.5k", "C4", "25u", 101.6, 118)
@@ -85,7 +87,7 @@ s.wire(137, 84, 137, 119.5)             # down to node B (crossing = no join)
 tee = 109 - 7.62 - 3.48
 s.wire(101.6, tee, 108.9, tee)
 s.junction(101.6, tee)
-tcf = s.triode("V2B", "12AX7 CF", 116.84, 109)
+tcf = s.triode("V2B", "12AX7 CF", 116.84, 109, unit=1)
 s.wire(108.9, tee, 108.9, 109)
 s.wire(108.9, 109, tcf["g"][0], 109)
 s.wire(116.84, 101.38, 116.84, 98.5)
@@ -226,16 +228,17 @@ for y, pref, cref, glref in [(84, "V4", "C9", "RGL1"), (136, "V5", "C10", "RGL2"
         s.wire(196, 136, 205.74, 136)
         gy = 136
         gstop = "R6s"
-    # Grid stopper 1.5k in series, then the 220k leak on the GRID side of it.
-    # netlist.cir MODELS the stopper (R5s NG51 G51) and returns the leak to
-    # G51; drawn on the coupler side the leak sat on the wrong node.
+    # The 220k leak meets the coupler AHEAD of the 1.5k stopper, on both C-EG
+    # pages (schematic 6352x3744, crop 4600,1100,5600,2000; on the layout the
+    # leak's eyelet feeds socket pin 6 and the 1500 runs from 6 to pin 5).
+    # netlist.cir returns the leak to NG51/NG52 to match.
     p = s.pentode(pref, "6L6G", 221.6, gy)
     gl2, gr2 = s.series_h("R", gstop, "1.5k", p["g1"][0] - 3.81, gy)
     s.wire(205.74, gy, gl2, gy)
-    s.junction(gr2, gy)
-    s.sym("R", glref, "220k", gr2, gy + 3.81, lx=-9.4, ly=1.0)
-    s.wire(gr2, gy + 7.62, gr2, gy + 10.16)
-    s.glabel("-40V", gr2, gy + 10.16, 270)
+    s.junction(205.74, gy)
+    s.sym("R", glref, "220k", 205.74, gy + 3.81, lx=-9.4, ly=1.0)
+    s.wire(205.74, gy + 7.62, 205.74, gy + 10.16)
+    s.glabel("-40V", 205.74, gy + 10.16, 270)
     # screen straight to B+2 (no screen resistor on the C-EG drawing)
     s.wire(p["g2"][0], p["g2"][1], p["g2"][0] + 2.54, p["g2"][1])
     s.glabel("B+2", p["g2"][0] + 2.54, p["g2"][1], 0)

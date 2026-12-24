@@ -10,9 +10,7 @@
 * network stay omitted.
 * Cathodyne PI per the drawing: cathode -> 1.5k -> junction -> 56k -> gnd,
 * with the 1M grid leak returned to the junction; the grid is AC-coupled from
-* the V2A plate by C3, which F-EE draws with an illegible value (".02 .1FD." on
-* the layout, no value on the schematic). C3 is not modelled (DC-open; no value
-* is invented for it).
+* the V2A plate by C3, whose value F-EE prints on the layout only (".02 MFD.").
 .include models/12ay7.inc
 .include models/12ax7.inc
 .include models/6v6gt.inc
@@ -60,7 +58,8 @@ RG6B G6B 0 220k
 RK66 K66 0 250
 
 * DC-open caps (both leads on a named DC node — placement layout-checked):
-* cathode-bypass caps + the cathodyne's two output couplers. The cathode-side
+* cathode-bypass caps, the V2A -> cathodyne coupler C3 and the cathodyne's two
+* output couplers. The cathode-side
 * coupler C8 is taken off the cathode itself (KPI), the top of the 1.5k — the
 * F-EE schematic runs the .1-200 from the dot above the 1500, and the layout
 * puts the cap's eyelet on the 1500's cathode end. The 1.5k/56k junction (JPI)
@@ -68,5 +67,6 @@ RK66 K66 0 250
 C10 KAY 0 25u
 C4  K2A 0 25u
 C9  K66 0 25u
+C3  P2A GPI 0.02u
 C7  PPI G6A 0.1u
 C8  KPI G6B 0.1u

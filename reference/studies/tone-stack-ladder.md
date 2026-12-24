@@ -314,15 +314,15 @@ rehosted.
 their own sheets draw; the board diagrams and their captions follow the same
 sheets; each amp's notes state the wiring in words; and every lab preset
 declares which wiring it is solved with. The wiring gate reports 13 of 13, the
-layout-to-netlist equivalence gate is green, and the 5F4 is
-[verified](/amps/5f4/) against its printed chart with its phase-inverter
+layout-to-netlist equivalence gate is green, and the [5F4](/amps/5f4/)
+agrees with its printed chart, with its phase-inverter
 dispute withdrawn.
 
 Five multi-knob circuits in the archive have not had this reading yet — the
 brown Super 6G4 and Pro 6G5, the blackface Bassman AA864, the tweed Pro 5E5-A
 and the tweed Bassman 5E6-A. Their schematics draw a tone network, but none is
-declared to the wiring gate, so none is held to what this study found. Each is
-a draft circuit and says so on its own page; a reading pass moves it into the
+declared to the wiring gate, so none is held to what this study found. A
+reading pass moves it into the
 count above, and any that turns out to draw something else gets written up here
 the way the 5F4 was.
 

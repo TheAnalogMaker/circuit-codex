@@ -5,7 +5,7 @@ A link to an amp page posted on a forum or in a chat is unrolled into a preview
 card, and until now every one of them showed the same generic brand image. This
 generates one card per circuit instead: the house brand card (dark ground, amber
 wordmark) carrying the circuit designation, the descriptive style name, the era,
-the power and tube complement, the verification chip — and, across the bottom
+the power and tube complement — and, across the bottom
 third, a full-bleed crop of that amp's own era layout-sheet drawing.
 
 The visual is not decoration: it is a real region of amps/<id>/layout-sheet.svg,
@@ -67,9 +67,6 @@ ROOT = Path(__file__).resolve().parent.parent
 AMPS = ROOT / "amps"
 OUT_DIR = ROOT / "site" / "public" / "og"
 MANIFEST = Path(__file__).resolve().parent / "og_manifest.json"
-# Same worklist site/src/lib/verification.js reads: verified circuits whose
-# facts no longer match the maintainer's stamp, or that were never stamped.
-FRESHNESS = ROOT / "reference" / "verification-freshness.yaml"
 
 # ---- card geometry ---------------------------------------------------------
 CARD_W, CARD_H = 1200, 630
@@ -115,34 +112,6 @@ def amp_ids() -> list[str]:
     return sorted(d.name for d in AMPS.iterdir()
                   if d.is_dir() and not d.name.startswith("_")
                   and (d / "meta.yaml").exists())
-
-
-def pending_verified_ids() -> set[str]:
-    """Ids listed in reference/verification-freshness.yaml. Presence alone is
-    the contract (mirrors reviewPending() in site/src/lib/verification.js)."""
-    if not FRESHNESS.exists():
-        return set()
-    data = yaml.safe_load(FRESHNESS.read_text()) or {}
-    return set((data.get("amps") or {}).keys())
-
-
-def verification_chip(meta: dict, amp_id: str, pending: set[str]) -> tuple[str, str, str]:
-    """(label, fill, stroke) for the card's verification chip.
-
-    A circuit whose facts have moved since the maintainer's stamp — or that was
-    never stamped — must not show an unqualified '✓ VERIFIED' on a social
-    preview. The site cards say 'verified · re-review pending'; the OG chip
-    uses the same wording, without the check mark that would read as a clean
-    pass in a 40-pixel badge.
-    """
-    v = meta.get("verification") or {}
-    if v.get("status") != "verified":
-        return "DRAFT", MUTED, LINE
-    if amp_id in pending:
-        return "VERIFIED · RE-REVIEW PENDING", MUTED, LINE
-    date = v.get("date")
-    label = f"✓  VERIFIED  {date}" if date else "✓  VERIFIED"
-    return label, OK, OK
 
 
 def _notes_lede(amp_dir: Path) -> str | None:
@@ -192,7 +161,7 @@ def layoutless_band_lines(amp_dir: Path, meta: dict) -> list[str]:
     The header above the band already carries the designation, name, years,
     wattage, valve line and spec bits, so the band does not repeat them. Line 0
     is a headline — the output stage (the one topology fact the header's spec
-    line leaves out), the circuit's status and what the page offers — then a
+    line leaves out) and what the page offers — then a
     blank, then the circuit's own notes lede. Without notes the band falls back
     to a compact metadata summary. Never the SPICE netlist.
     """
@@ -203,11 +172,8 @@ def layoutless_band_lines(amp_dir: Path, meta: dict) -> list[str]:
         stage = "Parallel single-ended output"
     elif out:
         stage = str(out).replace("-", " ").capitalize() + " output"
-    status = "Draft" if (meta.get("verification") or {}).get("status") != "verified" \
-        else "Verified"
     headline = " · ".join(p for p in (
-        stage, f"{status.lower()} circuit",
-        "redrawn schematic, simulated operating point") if p)
+        stage, "redrawn schematic, simulated operating point") if p)
     headline = headline[0].upper() + headline[1:]
 
     lede = _notes_lede(amp_dir)
@@ -437,9 +403,6 @@ def card_svg(amp_id: str) -> str:
         qual = None
     era = meta.get("era") or {}
     tubes = tube_line(meta)
-    pending = pending_verified_ids()
-    chip, chip_col, chip_edge = verification_chip(meta, amp_id, pending)
-
     e: list[str] = []
     e.append(f'<rect width="{CARD_W}" height="{CARD_H}" fill="{GROUND}"/>')
 
@@ -453,7 +416,7 @@ def card_svg(amp_id: str) -> str:
     e.append(txt(PAD_R, 76, f"circuitcodex.com/amps/{amp_id}/", FAINT, 22,
                  weight=600, spacing=1.4, anchor="end"))
 
-    # --- circuit designation, and the verification chip on its baseline ----
+    # --- circuit designation -------------------------------------------
     # A reused designation is only half a name: "AB763" alone heads two different
     # amplifiers, so a qualified id carries its parenthetical here exactly as every
     # other surface renders it — set smaller, on the designation's own baseline, so
@@ -462,34 +425,22 @@ def card_svg(amp_id: str) -> str:
     id_w = adv(did, id_size, 2)
     e.append(txt(PAD_L - 4, 212, did, AMBER, id_size, weight=700, spacing=2))
 
-    # Pending chips are longer ("VERIFIED · RE-REVIEW PENDING"); shrink tracking
-    # slightly so the badge still fits beside a long qualified designation.
-    chip_size, chip_sp = (19, 1.8) if len(chip) > 18 else (21, 2.6)
-    cwid = adv(chip, chip_size, chip_sp) + 44
-    chip_x = PAD_R - cwid
-
     if qual:
-        # Set to fit the room left between the designation and the verification
-        # chip, so the parenthetical can never run under the chip on a longer
-        # style name or a verified card's dated badge.
+        # Set to fit the room right of the designation. The card carries no check
+        # status: a shared image is cached for months and would go stale.
         q_txt, q_gap = f"({qual})", 18
         q_x = PAD_L - 4 + id_w + q_gap
         q_size = 40
-        while q_size > 24 and q_x + adv(q_txt, q_size, 1.6) > chip_x - 26:
+        while q_size > 24 and q_x + adv(q_txt, q_size, 1.6) > PAD_R - 26:
             q_size -= 2
         e.append(txt(q_x, 212, q_txt, AMBER_DIM, q_size, weight=600, spacing=1.6))
         id_w += q_gap + adv(q_txt, q_size, 1.6)
     e.append(f'<rect x="{PAD_L}" y="236" width="104" height="5" rx="2.5" fill="{AMBER_DIM}"/>')
 
-    e.append(f'<rect x="{fmt(chip_x)}" y="171" width="{fmt(cwid)}" height="40" '
-             f'rx="20" fill="none" stroke="{chip_edge}" stroke-width="1.5"/>')
-    e.append(txt(PAD_R - 22, 198, chip, chip_col, chip_size, spacing=chip_sp,
-                 anchor="end"))
-
-    # A signal rail runs from the designation to the chip — the brand card's
+    # A signal rail runs from the designation to the right margin — the brand card's
     # motif, and it keeps the space between them from reading as a hole. Drawn
     # only where there is room for the whole run.
-    rail0, rail1 = PAD_L - 4 + id_w + 44, chip_x - 30
+    rail0, rail1 = PAD_L - 4 + id_w + 44, PAD_R
     if rail1 - rail0 >= 230:
         mid = (rail0 + rail1) / 2
         e.append(f'<g stroke="{LINE}" stroke-width="2.4" fill="none" '

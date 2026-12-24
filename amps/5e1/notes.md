@@ -71,7 +71,7 @@ electronic voltmeter, ±20%"), and the simulation matches every node on it: the
 rather than printed, so the archive holds itself to a stricter bar there),
 while the two 12AX7 plates and cathodes are checked against Fender's printed
 ±20 % convention. The preamp stages simulate a little lean —
-plates near +178 V against the chart's +150 V — because the tube models are
+plates near +170 V against the chart's +150 V — because the tube models are
 datasheet-typical while Fender measured production tubes of the day; the same
 gap shows up on every tweed circuit here. Planned refinements: the output
 transformer's primary resistance in the DC deck, and full curve-traced tube

@@ -43,7 +43,7 @@ jobs:
       # sync or the copies drift from the corpus (caught here, not after the build).
       - run: node scripts/sync-assets.mjs
         working-directory: site
-      - run: git diff --exit-code -- site/public/schematics
+      - run: git diff --exit-code -- site/public/schematics site/public/sheets
       # The tone-stack lab plots a fixed network and fills its values from each
       # amp's BOM by reference designator. This rebuilds the nets the schematic
       # actually draws and fails if a drawing wires those designators into a
@@ -88,6 +88,11 @@ jobs:
       # committed card showing a board the corpus no longer draws. --check needs
       # no rasteriser: it rebuilds each card's SVG and compares digests.
       - run: python pipeline/render_og.py --check
+      # The drawn schematic sheets (amps/<id>/schematic.svg) match the KiCad file
+      # and volts they were rendered from, no lettering sits on a line or on other
+      # lettering, and no rail flag ends so close to another net's wire that it
+      # reads as joined to it.
+      - run: python pipeline/render_schematics.py --check
       # Layout <-> netlist electrical-equivalence gate. The self-test proves the
       # gate catches planted wiring faults (a gate that can't is decoration); the
       # main run hard-fails any amp whose layout.yaml claims wiring_claim: verified
@@ -128,15 +133,12 @@ jobs:
       # fresh run. Findings are report-only until --strict enters CI.
       - run: python pipeline/verify_sheet_vs_board.py --selftest
       - run: python pipeline/verify_sheet_vs_board.py
-      # A verified badge is a review of the facts as they stood that day. Each
-      # verified amp's facts (netlist, chart values/tolerances/disputes, BOM,
-      # the sheet's and board's net partitions, the board's electrolytic '+'
-      # leads and heater declarations - no comments, routes or fonts) hash to a fingerprint the maintainer stamps into meta.yaml with
-      # pipeline/stamp_verification.py. reference/verification-freshness.yaml
-      # lists every verified amp whose facts no longer match its stamp, and the
-      # site marks those "re-review pending". Pending never fails CI; a stale
-      # worklist does. The self-test proves a value, net, dispute, '+' or heater change flips
-      # the fingerprint and a re-route, font or comment change does not.
+      # reference/source-reviews.yaml records which circuits were compared line by
+      # line with their factory drawing, each with a fingerprint of its facts
+      # (netlist, chart values, BOM, both net partitions, '+' leads, heaters; no
+      # comments, routes or fonts). verification-freshness.yaml lists those whose
+      # facts changed since, and the site says so. A listed amp never fails CI; a
+      # malformed record or a stale list does.
       - run: python pipeline/verification_freshness.py --selftest
       - run: python pipeline/verification_freshness.py --check
       # A netlist can leave a valve stage out, and when the sheet is drawn from the
@@ -195,6 +197,9 @@ jobs:
       # hold no raw "<" (which could end their <script> early).
       - run: node --test scripts/check-built-site.mjs
         working-directory: site
+      # The print pack's board pages: no cut goes through a part, nothing is lost.
+      - run: node --test scripts/check-board-pages.mjs
+        working-directory: site
       # The bench calculators and the resistor color-code tool share one reader
       # for 4k7 / 1M / 0.02mfd. A second copy is how "MFD" (the units guide's
       # own word for µF) was refused as a negative.
@@ -203,4 +208,4 @@ jobs:
       # The build's first step is sync-assets.mjs, which copies every amps/<id>/
       # schematic.kicad_sch to the copy KiCanvas actually serves. Both copies are
       # committed, so this proves the published one is the corpus's one.
-      - run: git diff --exit-code -- site/public/schematics
+      - run: git diff --exit-code -- site/public/schematics site/public/sheets
