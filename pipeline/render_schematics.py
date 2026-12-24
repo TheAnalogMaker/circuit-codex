@@ -17,8 +17,8 @@ A capacitor gets a '+' only where the DC sign is known: one end on ground, the
 other on a node or rail whose volts are known, or on a cathode pin; or the parts
 list says "+ to ground". One with no known sign is reported, and fails --check.
 
-    python3 render_schematics.py            # every amp in SHEETS
-    python3 render_schematics.py 5e3        # one amp
+    python3 render_schematics.py            # every amp that has a sheet
+    python3 render_schematics.py 5e3        # one amp, or a new sheet
     python3 render_schematics.py --check    # committed SVGs match, lettering clear
 """
 from __future__ import annotations
@@ -31,13 +31,18 @@ from pathlib import Path
 import yaml
 
 import verify_schematic_nets as vsn
+import verify_sheet_vs_board as vsb
 from sch_nets import _transform
 from verify_layout_nets import node_volts
 
 ROOT = Path(__file__).resolve().parent.parent
 AMPS = ROOT / "amps"
-# The pilot. A sheet joins when someone has looked at its render.
-SHEETS = ("5e3", "ab763")
+
+
+def drawn() -> list:
+    """The amps with a sheet: committing schematic.svg is what adds one, after
+    someone has looked at it (CONTRIBUTING.md, "The drawn sheet")."""
+    return sorted(p.parent.name for p in AMPS.glob("*/schematic.svg"))
 
 U = 8.0                       # drawing units per mm of the KiCad sheet
 INK, PAPER, MUTED = "#1c1812", "#f3ead2", "#6b5d47"
@@ -70,6 +75,10 @@ def overlap(a, b) -> float:
     w = min(a[2], b[2]) - max(a[0], b[0])
     h = min(a[3], b[3]) - max(a[1], b[1])
     return w * h if w > 0 and h > 0 else 0.0
+
+
+def apart(a, b) -> float:
+    return math.hypot(max(a[0] - b[2], b[0] - a[2], 0), max(a[1] - b[3], b[1] - a[3], 0))
 
 
 # ---- values ---------------------------------------------------------------
@@ -110,6 +119,8 @@ class Sheet:
         self.placed: list = []     # (box, what) of placed lettering
         self.clash: list = []
         self.unsigned: list = []   # electrolytics whose + nothing states
+        self.crossed: list = []    # electrolytics the board and the sheet sign differently
+        self.board = None          # (sheet, board, nets) once polarity needs it
         self.wire_out, self.sym_out, self.text_out = [], [], []
 
     # ---- volts --------------------------------------------------------
@@ -139,7 +150,7 @@ class Sheet:
         if v is not None and abs(float(v)) > 0.2:
             return 1 if float(v) > 0 else -1
         for m in self.members.get(root, ()):
-            if re.fullmatch(r"<B\+\d?>", m):
+            if re.fullmatch(r"<B\+[\dV]?>", m):
                 return 1
             if re.fullmatch(r"<[-−]\d+V>", m):
                 return -1
@@ -149,6 +160,16 @@ class Sheet:
             if self.G.lib.get(ref) == "cx:PENTODE" and num == "4":
                 return 1
         return None
+
+    def can_sign(self, root):
+        """sign(), or that of the rectifier whose DC side this net is: positive
+        at a cathode, negative at an anode. A net a resistor away from a rail is
+        NOT taken to share its sign: that got the AA1164's bias filter wrong."""
+        if self.sign(root):
+            return self.sign(root)
+        far = {{"2": 1, "1": -1}[m.rpartition(".")[2]] for m in self.members.get(root, ())
+               if self.G.lib.get(m.rpartition(".")[0]) in ("cx:DIODE_TUBE", "cx:DIODE_SS")}
+        return far.pop() if len(far) == 1 else None
 
     # ---- output helpers ------------------------------------------------
     def line(self, pts, w=W_SYM, extra=""):
@@ -254,7 +275,39 @@ class Sheet:
     def polar(self, ref):
         return "lectrolytic" in str((self.bom.get(ref) or {}).get("part", ""))
 
+    def board_plus(self, ref):
+        """The pin that carries the + the board layout declares. Every drawn can's
+        `plus:` cites a printed + or a DC sign beside it in layout.yaml
+        (docs/electrolytic-polarity.md); the nets the two drawings share say
+        which pin of this sheet that lead is."""
+        if self.board is None:
+            self.board = False
+            if (AMPS / self.amp / "layout.yaml").exists():
+                sh, bd = vsb.load_amp(self.amp)
+                self.board = sh, bd, vsb.check_pair(sh, bd, AMPS / self.amp).net_of
+        if not self.board:
+            return None
+        sh, bd, net_of = self.board
+        lead = (bd.R.part_by_ref.get(ref) or next((o for o in bd.R.offboard if ref in (o.get("ref"), o.get("id"))), {})).get("plus")
+        terms = bd.part_terms(ref)
+        if lead not in ("a", "b") or terms is None:
+            return None
+        plus, minus = (bd.bnet(terms["ab".index(q)]) for q in (lead, "b" if lead == "a" else "a"))
+        on = {k: net_of.get(sh.term(f"{ref}.{k}")) for k in ("1", "2")}
+        # Either lead settles it; both must agree.
+        says = {k for k, o in (("1", "2"), ("2", "1"))
+                if plus != minus and ((plus is not None and on[k] == plus) or (minus is not None and on[o] == minus))}
+        return says.pop() if len(says) == 1 else None
+
     def plus_pin(self, ref):
+        """The + pin: the board's declaration, else the sign of the net. Where
+        both speak they must agree."""
+        board, sheet = self.board_plus(ref), self.sheet_plus(ref)
+        if board and sheet and board != sheet:
+            self.crossed.append(ref)
+        return board or sheet
+
+    def sheet_plus(self, ref):
         r = {k: self.G.term(f"{ref}.{k}") for k in ("1", "2")}
         gnd = self.G.term("<GND>")
         for a, b in (("1", "2"), ("2", "1")):
@@ -262,9 +315,22 @@ class Sheet:
                 # A parts-list row that says so outranks the sign read off the net.
                 if re.search(r"(?<!\w)\+ to ground", str((self.bom.get(ref) or {}).get("role", ""))):
                     return b
-                s = self.sign(r[a])
+                s = self.can_sign(r[a]) or (1 if self.pair_top(r[a], ref) else None)
                 return a if s == 1 else b if s == -1 else None
+        # The upper can of a series pair: a positive rail to the pair's joint.
+        for a, b in (("1", "2"), ("2", "1")):
+            if self.can_sign(r[a]) == 1 and self.can_sign(r[b]) is None and any(
+                    gnd in (self.G.term(f"{o}.1"), self.G.term(f"{o}.2")) for o in self.cans(r[b])):
+                return a
         return None
+
+    def cans(self, root) -> set:
+        return {m.rpartition(".")[0] for m in self.members.get(root, ()) if self.polar(m.rpartition(".")[0])}
+
+    def pair_top(self, root, ref) -> bool:
+        """Is this net the joint of a series pair whose other can is on a positive rail?"""
+        return any(self.can_sign(self.G.term(f"{o}.{k}")) == 1
+                   for o in self.cans(root) - {ref} for k in "12" if self.G.term(f"{o}.{k}") != root)
 
     # ---- wires, joints, labels -----------------------------------------
     def wires(self):
@@ -319,24 +385,48 @@ class Sheet:
                     break
         return out
 
+    def collisions(self):
+        """Symbols drawn over each other, or over a flag or wire that is not theirs."""
+        out = []
+        wires = [(self.G.nets.at(*q[0]), q) for w in self.sch.graphicalItems if getattr(w, "type", None) == "wire"
+                 for q in [[(p.X, p.Y) for p in w.points]]]
+        flags = [(t, self.G.nets.at(x, y), self.hot(x, y, rot, pad=.1)) for t, x, y, rot in self.flags]
+        its = [i for i in self.items if i["kind"] != "DIODE_TUBE"]
+        for k, i in enumerate(its):
+            b = i["box"][0] + .4, i["box"][1] + .4, i["box"][2] - .4, i["box"][3] - .4
+            mine = {self.G.nets.at(*p) for p in self.G.nets.pins.get(i["ref"], {}).values()}
+            out += [f'{i["ref"]} is drawn over {o["ref"]}' for o in its[k + 1:] if overlap(b, o["box"]) > .15]
+            out += [f'{i["ref"]} is drawn over a {t} flag' for t, root, h in flags if root not in mine and overlap(b, h) > .02]
+            if any(root not in mine and overlap(b, seg_box(*q, .05)) > .02 for root, q in wires):
+                out.append(f'{i["ref"]} is drawn over a wire of another net')
+        return out
+
     # ---- lettering: a small search -------------------------------------
     def cost(self, box):
         c = sum(overlap(box, b) for b in self.solid)
         return c + 3 * sum(overlap(box, b) for b, _ in self.placed)
 
-    def place(self, what, cands):
+    def astray(self, box, own, others) -> bool:
+        """Would a reader take this lettering for something else's? True when it
+        sits far from its own symbol, or nearer one of `others`."""
+        d = apart(box, own)
+        return d > 4.5 or any(o != own and apart(box, o) < d - 1.5 for o in others)
+
+    def place(self, what, cands, own=None, others=()):
         """cands: [(box, payload)] in order of preference."""
         best = None
         for i, (box, pay) in enumerate(cands):
-            k = self.cost(box) * 40 + i * 0.12
+            c, lost = self.cost(box), own is not None and self.astray(box, own, others)
+            k = c * 40 + 20 * lost + i * 0.12
             if best is None or k < best[0]:
-                best = (k, box, pay)
-            if self.cost(box) == 0:
+                best = (k, box, pay, c, lost)
+            if c == 0 and not lost:
                 break
-        _, box, pay = best
-        c = self.cost(box)
-        if c > 0.12:
-            self.clash.append((what, round(c, 2)))
+        _, box, pay, c, lost = best
+        if c > 0.25:
+            self.clash.append(f"{what} overlaps other ink by {c:.2g} mm²")
+        if lost:
+            self.clash.append(f"{what} reads as belonging to something nearer it")
         self.placed.append((box, what))
         return pay
 
@@ -354,11 +444,31 @@ class Sheet:
                 x = cx - w / 2 + dx
                 out.append(("middle", (x, box[1] - gap - k - h, x + w, box[1] - gap - k)))
                 out.append(("middle", (x, box[3] + gap + k, x + w, box[3] + gap + k + h)))
-        return out
+        # Crowded: anywhere close by, still nearest first.
+        far = []
+        for k in (0, 1, 2, 3, 4, 5, 6.5, 8):
+            for d in (-9, -7.5, -6, -4.5, -3, 0, 3, 4.5, 6, 7.5, 9):
+                y, x = cy - h / 2 + d, cx - w / 2 + d
+                far += [(k + abs(d), "start", (box[2] + gap + k, y, box[2] + gap + k + w, y + h)),
+                        (k + abs(d), "end", (box[0] - gap - k - w, y, box[0] - gap - k, y + h)),
+                        (k + abs(d), "middle", (x, box[1] - gap - k - h, x + w, box[1] - gap - k)),
+                        (k + abs(d), "middle", (x, box[3] + gap + k, x + w, box[3] + gap + k + h))]
+        return out + [(a, b) for _, a, b in sorted(far, key=lambda q: q[0])]
+
+    def with_ground(self, it):
+        """A part's box, taken out to the ground symbol hanging from it."""
+        b = it["box"]
+        for g in self.sch.globalLabels:
+            x, y = g.position.X, g.position.Y
+            if g.text == "GND" and any(abs(x - p[0]) < .01 and abs(y - p[1]) < 3
+                                       for p in self.G.nets.pins.get(it["ref"], {}).values()):
+                b = b[0], min(b[1], y - 2.6), b[2], max(b[3], y + 2.6)
+        return b
 
     def part_labels(self):
         order = sorted(self.items, key=lambda i: (i["kind"] not in ("TRIODE", "PENTODE"), i["c"]))
         done = set()
+        bodies = [i["box"] for i in self.items]
         for it in order:
             if it["kind"] == "DIODE_TUBE":
                 base = re.sub(r"[A-D]$", "", it["ref"])
@@ -373,12 +483,17 @@ class Sheet:
             one = it["val"], it["ref"]
             if not it["upright"] or tube:
                 c = sorted(c, key=lambda q: q[0] != "middle") if not tube else c
-            anchor, b = self.place(f'{it["ref"]} label', [(b, (a, b)) for a, b in c])
+            anchor, b = self.place(f'{it["ref"]} label', [(b, (a, b)) for a, b in c], self.with_ground(it), bodies)
             x = {"start": b[0], "end": b[2], "middle": (b[0] + b[2]) / 2}[anchor]
             self.letter(x, b[1] + sv * .82, one[0], sv, anchor=anchor, weight=700)
             self.letter(x, b[1] + sv + .35 + sr * .8, one[1], sr, fill=MUTED, anchor=anchor)
 
+    def hot(self, x, y, rot, reach=1.5, pad=.3):
+        up = {90: (0, -1), 270: (0, 1), 0: (1, 0), 180: (-1, 0)}[rot]
+        return seg_box((x, y), (x + up[0] * reach, y + up[1] * reach), pad)
+
     def flag_labels(self):
+        hots = [self.hot(x, y, rot) for _, x, y, rot in self.flags]
         for t, x, y, rot in self.flags:
             rail = bool(re.match(r"(B\+|HT|[-−]\d)", t))
             root = self.G.nets.at(x, y)
@@ -393,8 +508,7 @@ class Sheet:
                 s = [f'<circle cx="{n(x + up[0] * .55)}" cy="{n(y + up[1] * .55)}" r="{n(.55)}" fill="{PAPER}" '
                      f'stroke="{INK}" stroke-width="{n(.26)}"/>']
             self.wire_out.append(f'<g data-layer="flag" data-net="{esc(self.net_id(root))}">{"".join(s)}</g>')
-            hot = seg_box((x, y), tip, .3)
-            self.solid.append(hot)
+            hot = self.hot(x, y, rot)
             w, h = tw(t, SZ_RAIL), SZ_RAIL * .95
             c = self.around(hot, w, h, gap=.45, reach=(0, 1, 2.2))
             want = {90: "above", 270: "below", 0: "right", 180: "left"}[rot]
@@ -403,7 +517,7 @@ class Sheet:
                 return ("right" if b[0] >= hot[2] else "left" if b[2] <= hot[0]
                         else "above" if b[3] <= hot[1] else "below")
             c = sorted(c, key=lambda q: side(q[1]) != want)
-            anchor, b = self.place(f"{t} flag", [(b, (a, b)) for a, b in c])
+            anchor, b = self.place(f"{t} flag", [(b, (a, b)) for a, b in c], hot, hots)
             xx = {"start": b[0], "end": b[2], "middle": (b[0] + b[2]) / 2}[anchor]
             self.letter(xx, b[1] + SZ_RAIL * .8, t.replace("-", "−"), SZ_RAIL, anchor=anchor, weight=700)
 
@@ -432,6 +546,9 @@ class Sheet:
                             want.append((f'{it["ref"]} supply', self.G.nets.pins[it["ref"]][num], root, r))
         lettered = [(t.text.strip(), t.position.X, t.position.Y) for t in self.sch.texts
                     if re.fullmatch(r"[\d,]+", t.text.strip())]
+        def dot(p):
+            return p[0] - .2, p[1] - .2, p[0] + .2, p[1] + .2
+        dots = [dot(p) for _, p, root, _ in want]
         for what, p, root, (s, isref) in want:
             self.used.add(isref)
             # Where to put the meter, for the print pack's voltage page: the
@@ -443,7 +560,7 @@ class Sheet:
                 at += f", pin {near[0]}"
             w, h = tw(s, SZ_VOLT), SZ_VOLT * .95
             c = self.around((p[0] - .2, p[1] - .2, p[0] + .2, p[1] + .2), w, h, gap=.55, reach=(0, .8, 1.6, 2.6, 4))
-            anchor, b = self.place(f"{what} volts", [(b, (a, b)) for a, b in c])
+            anchor, b = self.place(f"{what} volts", [(b, (a, b)) for a, b in c], dot(p), dots)
             x = {"start": b[0], "end": b[2], "middle": (b[0] + b[2]) / 2}[anchor]
             self.letter(x, b[1] + SZ_VOLT * .8, s, SZ_VOLT, fill=REFV if isref else SIMV if isref is False else MUTED, anchor=anchor,
                         weight=700, style="italic" if isref is False else "",
@@ -460,10 +577,10 @@ class Sheet:
                 b = (x, y - SZ_PIN * .5, x + w, y + SZ_PIN * .5)
                 self.solid.append(b)
                 self.letter(x, y + SZ_PIN * .38, s, SZ_PIN, fill=MUTED)
-            elif size <= 1.25:
+            elif size <= 1.25 and len(s) > 26:                     # a remark about the sheet
                 self.notes.append((y, s))
             else:
-                heads.append((s, x, y))
+                heads.append((s, x, y))                       # a title, or a note on the spot it is about
         self.notes = [s for _, s in sorted(self.notes)]
         return heads
 
@@ -472,11 +589,15 @@ class Sheet:
         self.members = self.G.members()
         self.symbols(); self.wires(); self.labels()
         heads = self.texts()
+        self.solid += [self.hot(x, y, rot) for _, x, y, rot in self.flags]
         self.part_labels(); self.flag_labels(); self.volt_labels()
         for s, x, y in heads:
             w, h = tw(s, 2.2), 2.2
             c = [((x + dx, y - h / 2 + dy, x + dx + w, y + h / 2 + dy),) * 2
                  for dy in (0, -2, 2, -4, 4, -6, 6) for dx in (0, 6, -6, 12)]
+            c += [((x + dx, y - h / 2 + dy, x + dx + w, y + h / 2 + dy),) * 2
+                  for dy, dx in sorted(((a, b) for a in range(-12, 13) for b in range(-30, 31, 3)),
+                                       key=lambda q: abs(q[0]) * 2 + abs(q[1]))]
             b = self.place(f"heading {s[:24]}", c)
             self.letter(b[0], b[1] + h * .8, s, 2.2, fill=MUTED, weight=600)
         boxes = self.solid + [b for b, _ in self.placed]
@@ -511,6 +632,8 @@ class Sheet:
         foot.append(self.line([(x, fy - .6), (x + 3, fy - .6)], W_WIRE) + self.line([(x + 1.5, fy - 2), (x + 1.5, fy + .8)], W_WIRE))
         T(x + 4, fy, "crossing, not joined", 1.9); x += 4 + tw("crossing, not joined", 1.9) + 4
         for a, col, st, b in key:
+            if x + tw(a, 1.95) + 1.2 + tw(b, 1.9) > x1 - 6:
+                x, fy = x0 + 9, fy + 2.9
             T(x, fy, a, 1.95, col, 700, st); x += tw(a, 1.95) + 1.2
             T(x, fy, b, 1.9); x += tw(b, 1.9) + 4
         for k, s in enumerate(lines):
@@ -551,7 +674,7 @@ def arc_pts(a, b, c, k=10):
 
 def main(argv) -> int:
     check = "--check" in argv
-    ids = [a for a in argv if not a.startswith("-")] or list(SHEETS)
+    ids = [a for a in argv if not a.startswith("-")] or drawn()
     bad = 0
     for amp in ids:
         sh = Sheet(amp)
@@ -564,11 +687,11 @@ def main(argv) -> int:
             out.write_text(svg)
         for ref in sh.unsigned:
             print(f"{amp}: {ref} is an electrolytic with no + known"); bad += check
-        for what in sh.near_misses():
+        for ref in sh.crossed:
+            print(f"{amp}: {ref} has its + at one end on the board and the other by the sheet's volts"); bad += 1
+        for what in sh.near_misses() + sh.collisions() + sh.clash:
             print(f"{amp}: {what}"); bad += check
-        for what, c in sh.clash:
-            print(f"{amp}: {what} overlaps other ink by {c} mm²"); bad += check
-        print(f"{amp}: {len(sh.items)} symbols, {len(sh.placed)} letterings, {len(sh.clash)} overlaps")
+        print(f"{amp}: {len(sh.items)} symbols, {len(sh.placed)} letterings, {len(sh.clash)} clashes")
     return 1 if bad else 0
 
 
