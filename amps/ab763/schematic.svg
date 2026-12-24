@@ -869,9 +869,9 @@
 <text x="2235.6" y="649.2" font-size="16.4" font-weight="700" text-anchor="end" fill="#9b2d1f" data-layer="volts" data-net="KPI" data-at="V6B cathode, pin 8">77 V</text>
 <text x="2574.6" y="357.2" font-size="16.4" font-weight="700" text-anchor="end" fill="#9b2d1f" data-layer="volts" data-net="G61" data-at="V7 grid, pin 5">−35 V</text>
 <text x="2708.6" y="347.1" font-size="16.4" font-weight="700" text-anchor="start" fill="#9b2d1f" data-layer="volts" data-net="S61" data-at="V7 screen, pin 4">415 V</text>
-<text x="2519.6" y="1763.2" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BP1" data-at="C10 supply">(415 V)</text>
-<text x="2719.6" y="1763.2" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BP1" data-at="C11 supply">(415 V)</text>
-<text x="2887.6" y="1763.2" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BC" data-at="C12 supply">(325 V)</text>
+<text x="2519.6" y="1763.2" font-size="16.4" font-weight="700" text-anchor="start" fill="#6b5d47" data-layer="volts" data-net="BP1" data-at="C10 supply">[415 V]</text>
+<text x="2719.6" y="1763.2" font-size="16.4" font-weight="700" text-anchor="start" fill="#6b5d47" data-layer="volts" data-net="BP1" data-at="C11 supply">[415 V]</text>
+<text x="2887.6" y="1763.2" font-size="16.4" font-weight="700" text-anchor="start" fill="#6b5d47" data-layer="volts" data-net="BC" data-at="C12 supply">[325 V]</text>
 <text x="3055.6" y="1775.2" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BD" data-at="C13 supply">(270 V)</text>
 <text x="101.6" y="182.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Normal channel</text>
 <text x="101.6" y="590.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Vibrato channel</text>
@@ -890,7 +890,9 @@
 <text x="374" y="1930.2" font-size="15.6" font-weight="700" fill="#9b2d1f" text-anchor="start">140 V</text>
 <text x="420.5" y="1930.2" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">reference reading, from the source cited on the amp page</text>
 <text x="803.8" y="1930.2" font-size="15.6" font-weight="700" fill="#285a86" text-anchor="start" font-style="italic">(1.8 V)</text>
-<text x="854.7" y="1930.2" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">from the simulation, where the source gives no figure or a disputed one</text>
+<text x="854.7" y="1930.2" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">worked out by the simulation, where the source gives no figure or a disputed one</text>
+<text x="1385" y="1930.2" font-size="15.6" font-weight="700" fill="#6b5d47" text-anchor="start">[370 V]</text>
+<text x="1440" y="1930.2" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">supply voltage the simulation is given</text>
 <text x="101.6" y="1957.4" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Not drawn: the heaters and the rectifier filament winding, the pilot light, the AC switch, the ground switch, the fuse, the AC outlet, the standby switch, and the input, reverb, pedal and speaker jacks. Named flags mark where they connect. The first speaker jack has a shorting contact on the drawing.</text>
 <text x="101.6" y="1979" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Wires that cross without a dot are not joined. Flags carry only the supply rails, the -35 V line, ground and the terminals of parts not drawn. Rails: B+1 +420 at the output transformer centre tap, +415 at the 6V6 plates · B+2 +415 screens · B+3 +325, node [C] · B+4 node [D], no printed voltage · bias -35 V</text>
 <text x="101.6" y="2000.6" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">V1B and V2B share one cathode network, the 820 / 25u drawn at V2B (the drawing's boxed [A]). V3A and V3B share the one drawn at V3B (boxed [E]).</text>

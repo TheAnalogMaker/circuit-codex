@@ -342,7 +342,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
             </div>
             <p class="layout-scroll-note">Pinch or use + and − to zoom, and drag to move. Tap a part to
               name it, or a wire to light everything joined to it. Red figures are the reference
-              readings; blue figures in brackets come from the simulation.</p>
+              readings; blue figures in round brackets are worked out by the simulation, and square brackets mark a supply voltage it is given.</p>
           </div>
         )}
         {amp.sheet ? (
@@ -2041,7 +2041,7 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
         var h = hit(x, y), detail = { ref: null };
         if (!h) clear();
         else if (h.ref) { lightPart(h.ref); detail.ref = h.ref; }
-        else { detail.net = h.net; detail.volts = (lightNet(h.net) || '').replace(/^\((.*)\)$/, '$1, simulated'); }
+        else { detail.net = h.net; detail.volts = (lightNet(h.net) || '').replace(/^\((.*)\)$/, '$1, simulated').replace(/^\[(.*)\]$/, '$1, a supply voltage the simulation is given'); }
         sch.dispatchEvent(new CustomEvent('cc-sheet-pick', { detail: detail }));
       });
     });

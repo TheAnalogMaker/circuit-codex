@@ -10,7 +10,7 @@ its own search, and volts lettered where a meter goes.
 
 Volts come from voltages.yaml (the cited reference figure) and, where that has
 none or the figure is disputed, from reference/op-points.yaml (the simulated
-one, in brackets; a supply the model is given counts as simulated). A pin gets a figure only if verify_schematic_nets solves its
+one, in round brackets; a supply the netlist is given, in square ones). A pin gets a figure only if verify_schematic_nets solves its
 net to a netlist node. Nothing is guessed: an unsolved net carries no figure.
 
 A capacitor gets a '+' only where the DC sign is known: one end on ground, the
@@ -117,14 +117,18 @@ class Sheet:
         return self.M.get(root)
 
     def reading(self, node):
-        """(text, is_reference) or None."""
+        """(text, kind) or None; kind is True for a reference figure, False for
+        a simulated one, None for a supply the netlist is given."""
         if node in (None, "0"):
             return None
         row = self.volt.get(node) or {}
         if row.get("chart") is not None and not row.get("disputed"):
             return fmt_volts(float(row["chart"])), True
         if node in self.sim:
-            return f"({fmt_volts(self.sim[node])})", False
+            # A supply the netlist is given is an input, not a result: it gets
+            # square brackets and its own line in the key.
+            v = fmt_volts(self.sim[node])
+            return (f"[{v}]", None) if node in self.driven else (f"({v})", False)
         return None
 
     def sign(self, root):
@@ -441,8 +445,8 @@ class Sheet:
             c = self.around((p[0] - .2, p[1] - .2, p[0] + .2, p[1] + .2), w, h, gap=.55, reach=(0, .8, 1.6, 2.6, 4))
             anchor, b = self.place(f"{what} volts", [(b, (a, b)) for a, b in c])
             x = {"start": b[0], "end": b[2], "middle": (b[0] + b[2]) / 2}[anchor]
-            self.letter(x, b[1] + SZ_VOLT * .8, s, SZ_VOLT, fill=REFV if isref else SIMV, anchor=anchor,
-                        weight=700, style="" if isref else "italic",
+            self.letter(x, b[1] + SZ_VOLT * .8, s, SZ_VOLT, fill=REFV if isref else SIMV if isref is False else MUTED, anchor=anchor,
+                        weight=700, style="italic" if isref is False else "",
                         attrs=f' data-layer="volts" data-net="{esc(self.net_id(root))}" data-at="{esc(at)}"')
 
     def texts(self):
@@ -485,7 +489,9 @@ class Sheet:
         if True in self.used:
             key.append(("140 V", REFV, "", "reference reading, from the source cited on the amp page"))
         if False in self.used:
-            key.append(("(1.8 V)", SIMV, "italic", "from the simulation, where the source gives no figure or a disputed one"))
+            key.append(("(1.8 V)", SIMV, "italic", "worked out by the simulation, where the source gives no figure or a disputed one"))
+        if None in self.used:
+            key.append(("[370 V]", MUTED, "", "supply voltage the simulation is given"))
         lines = []
         for s in self.notes + ["Redrawn from circuit facts — not a reproduction of any factory drawing."]:
             cur = ""

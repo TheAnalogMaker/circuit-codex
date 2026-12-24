@@ -358,7 +358,7 @@
 <text x="1345" y="335.4" font-size="16.4" font-weight="700" text-anchor="end" fill="#9b2d1f" data-layer="volts" data-net="K66" data-at="V3 cathode, pin 8">19 V</text>
 <text x="1427.9" y="575.6" font-size="16.4" font-weight="700" text-anchor="middle" fill="#9b2d1f" data-layer="volts" data-net="BP2" data-at="V4 screen, pin 4">295 V</text>
 <text x="1345" y="655.4" font-size="16.4" font-weight="700" text-anchor="end" fill="#9b2d1f" data-layer="volts" data-net="K66" data-at="V4 cathode, pin 8">19 V</text>
-<text x="523.8" y="1050" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="BP1" data-at="C11 supply">(370 V)</text>
+<text x="523.8" y="1050" font-size="16.4" font-weight="700" text-anchor="start" fill="#6b5d47" data-layer="volts" data-net="BP1" data-at="C11 supply">[370 V]</text>
 <text x="775.5" y="1086" font-size="16.4" font-weight="700" text-anchor="end" fill="#9b2d1f" data-layer="volts" data-net="BP2" data-at="C12 supply">295 V</text>
 <text x="950.6" y="1062" font-size="16.4" font-weight="700" text-anchor="start" fill="#9b2d1f" data-layer="volts" data-net="BP3" data-at="C13 supply">250 V</text>
 <text x="628.9" y="919.5" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Power supply — 325-0-325 PT secondary, 5Y3GT full-wave</text>
@@ -370,7 +370,9 @@
 <text x="365.5" y="1202.4" font-size="15.6" font-weight="700" fill="#9b2d1f" text-anchor="start">140 V</text>
 <text x="412.1" y="1202.4" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">reference reading, from the source cited on the amp page</text>
 <text x="795.4" y="1202.4" font-size="15.6" font-weight="700" fill="#285a86" text-anchor="start" font-style="italic">(1.8 V)</text>
-<text x="846.3" y="1202.4" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">from the simulation, where the source gives no figure or a disputed one</text>
+<text x="846.3" y="1202.4" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">worked out by the simulation, where the source gives no figure or a disputed one</text>
+<text x="1376.6" y="1202.4" font-size="15.6" font-weight="700" fill="#6b5d47" text-anchor="start">[370 V]</text>
+<text x="1431.6" y="1202.4" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">supply voltage the simulation is given</text>
 <text x="93.2" y="1229.6" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Heaters and PT primary omitted — see the netlist and the sources list</text>
 <text x="93.2" y="1251.2" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Redrawn from circuit facts — not a reproduction of any factory drawing.</text>
 </g>
