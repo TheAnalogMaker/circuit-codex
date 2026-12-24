@@ -1,0 +1,133 @@
+# Parts list — read from the published Fender "DELUXE REVERB-AMP AA763"
+# schematic and layout (drawing code J-FC).
+# Reference designators follow the DC netlist where a part is modeled and are
+# descriptive otherwise; every one of them is cross-checked against the redrawn
+# schematic (schematic.kicad_sch) by pipeline/validate.py, in both directions.
+# Values are the drawing's; the notice sets 1/2 W / 10% resistors and 400 V caps
+# unless noted.
+notes: "The drawing shows both instrument jacks (1 and 2) of each channel with their normalling contacts; this sheet draws them as the two input labels, with the 1 MΩ leak at jack 1's tip, jack side of its 68 kΩ stopper, where J-FC puts it. Tremolo-oscillator and reverb-tank interconnect parts are listed, though the oscillator's DC point is excluded from the netlist (see the circuit story). Two cathode networks are shared, and each is listed once, under the stage where the schematic draws it: RKV2/CKV2 carry both second stages (boxed [A]), and RKR1/CKR1 carry both the reverb recovery and the mix driver (boxed [E]). Neither the Normal second stage nor the mix driver has a cathode resistor of its own. Unlike the later AB763 (C-FD) drawing, neither page of J-FC includes output-tube grid stoppers."
+items:
+  # --- Normal channel input (V1a) ---
+  - { ref: R1n, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Normal input grid stopper (jack 1)" }
+  - { ref: R2n, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Normal input grid stopper (jack 2)" }
+  - { ref: RGN1, part: "Carbon comp resistor", value: "1 MΩ · ½ W",  role: "Normal input leak, jack 1's tip to ground (jack side of R1n); the grid's DC return through R1n" }
+  - { ref: RLN1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1a plate load" }
+  - { ref: RKN1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V1a cathode bias" }
+  - { ref: CKN1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1a cathode bypass" }
+  # --- Normal tone stack ---
+  - { ref: CTN, part: "Mica capacitor",       value: "250 pF",         role: "Normal treble cap" }
+  - { ref: VRTN, part: "Potentiometer",       value: "250 kΩ-A",       role: "Normal treble" }
+  - { ref: RSN, part: "Carbon comp resistor", value: "100 kΩ · ½ W",   role: "Normal tone-stack slope resistor" }
+  - { ref: CBN, part: "Coupling capacitor",   value: "0.1 µF",         role: "Normal tone-stack bass cap, slope node to the bass pot" }
+  - { ref: VRBN, part: "Potentiometer",       value: "250 kΩ-A",       role: "Normal bass" }
+  - { ref: CBN2, part: "Coupling capacitor",  value: "0.033 µF",       role: "Normal tone-stack middle-leg cap, slope node to the bleed resistor" }
+  - { ref: RSLN, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W",  role: "Normal tone-stack bleed resistor" }
+  - { ref: VRVN, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Normal volume" }
+  # --- Normal channel 2nd stage (V1b) — its cathode is the shared [A] network below ---
+  - { ref: RLN2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1b (normal 2nd stage) plate load" }
+  - { ref: CCN2, part: "Coupling capacitor",  value: "0.047 µF",       role: "V1b output coupling, into the mixing resistor RMN2" }
+  - { ref: RMN2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Normal-channel mixing resistor, into the phase-inverter input node" }
+  # --- Vibrato channel input (V2a) + 2nd stage (V2b) ---
+  - { ref: R1v, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Vibrato input grid stopper (jack 1)" }
+  - { ref: R2v, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Vibrato input grid stopper (jack 2)" }
+  - { ref: RGV1, part: "Carbon comp resistor", value: "1 MΩ · ½ W",  role: "Vibrato input leak, jack 1's tip to ground (jack side of R1v); the grid's DC return through R1v" }
+  - { ref: RLV1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V2a plate load" }
+  - { ref: RKV1, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V2a cathode bias" }
+  - { ref: CKV1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V2a cathode bypass" }
+  - { ref: CTV, part: "Mica capacitor",       value: "250 pF",         role: "Vibrato treble cap" }
+  - { ref: CBRV, part: "Mica capacitor",      value: "47 pF",          role: "Vibrato bright cap, across the volume pot (top lug to wiper)" }
+  - { ref: VRTV, part: "Potentiometer",       value: "250 kΩ-A",       role: "Vibrato treble" }
+  - { ref: RSV, part: "Carbon comp resistor", value: "100 kΩ · ½ W",   role: "Vibrato tone-stack slope resistor" }
+  - { ref: CBV, part: "Coupling capacitor",   value: "0.1 µF",         role: "Vibrato tone-stack bass cap, slope node to the bass pot" }
+  - { ref: VRBV, part: "Potentiometer",       value: "250 kΩ-A",       role: "Vibrato bass" }
+  - { ref: CBV2, part: "Coupling capacitor",  value: "0.033 µF",       role: "Vibrato tone-stack middle-leg cap, slope node to the bleed resistor" }
+  - { ref: RSLV, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W",  role: "Vibrato tone-stack bleed resistor" }
+  - { ref: VRVV, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Vibrato volume" }
+  - { ref: RLV2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V2b (vibrato 2nd stage) plate load" }
+  - { ref: RKV2, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Cathode bias at the drawing's boxed [A] — one resistor for both second stages, Normal (V1b) and Vibrato (V2b)" }
+  - { ref: CKV2, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Cathode bypass across RKV2 (the shared [A] network)" }
+  - { ref: CCV2, part: "Coupling capacitor",  value: "0.02 µF",        role: "V2b output coupling — into the reverb send (CRS) and the dry path (RGD1)" }
+  # --- Reverb send/driver (V4 12AT7) + tank + recovery (V3b) ---
+  - { ref: CRS, part: "Coupling capacitor",   value: "500 pF",         role: "Reverb send coupling, from the 0.02 µF coupler's far side to the driver grid" }
+  - { ref: RGRD, part: "Carbon comp resistor", value: "1 MΩ · ½ W",   role: "Reverb-driver 12AT7 grid leak" }
+  - { ref: RKRD, part: "Carbon comp resistor", value: "2.2 kΩ · ½ W", role: "Reverb-driver shared cathode bias" }
+  - { ref: CKRD, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Reverb-driver cathode bypass" }
+  - { ref: T4,  part: "Reverb transformer",   value: "Fender 125A20B", role: "Reverb driver to tank input" }
+  - { ref: RGR1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Reverb-recovery grid return to ground, mounted at the reverb-pedal jack on the layout" }
+  - { ref: RLR1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3b (reverb recovery) plate load" }
+  - { ref: RKR1, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Cathode bias at the drawing's boxed [E] — one resistor for both the reverb recovery (V3b) and the mix driver (V3a)" }
+  - { ref: CKR1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Cathode bypass across RKR1 (the shared [E] network)" }
+  - { ref: CCR1, part: "Coupling capacitor",  value: "0.003 µF",       role: "Reverb-recovery output coupling" }
+  - { ref: VRREV, part: "Linear potentiometer", value: "100 kΩ-L",     role: "Reverb level" }
+  - { ref: RMR, part: "Carbon comp resistor", value: "470 kΩ · ½ W",  role: "Reverb mix resistor" }
+  # --- Vibrato/reverb mix driver (V3a) ---
+  - { ref: RLD1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3a (mix driver) plate load" }
+  - { ref: RGD1, part: "Carbon comp resistor", value: "4.7 MΩ · ½ W", role: "Dry-path mixing resistor: the vibrato channel's 0.02 µF coupler to the mix-driver grid (CBD1 across it)" }
+  - { ref: RGD2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Mix-driver grid return to ground" }
+  - { ref: CBD1, part: "Mica capacitor",      value: "10 pF",          role: "Bright cap across RGD1" }
+  - { ref: RMD1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Vibrato-channel mixing resistor, from the mix driver's coupler into the phase-inverter input node" }
+  - { ref: CCD1, part: "Coupling capacitor",  value: "0.1 µF",         role: "Mix-driver output coupling, into the mixing resistor RMD1" }
+  # --- Tremolo oscillator (V5 12AX7) — DC point excluded (see notes.md) ---
+  - { ref: VRSPD, part: "Reverse-audio potentiometer", value: "3 MΩ-RA", role: "Tremolo speed: a rheostat from the ladder's middle node, with RTO1 to ground" }
+  - { ref: VRINT, part: "Reverse-audio potentiometer", value: "50 kΩ-RA", role: "Tremolo intensity: the photocell's path from the mix output to ground" }
+  - { ref: RTO1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Speed-control series resistor, from the rheostat to ground" }
+  - { ref: RTO2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Oscillator (V5a) plate load, from the +415 V node" }
+  - { ref: RTOG, part: "Carbon comp resistor", value: "2.2 MΩ · ½ W", role: "Return from the vibrato-pedal node to the raw negative bias supply, ahead of the 10 kΩ-L control" }
+  - { ref: RTOG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W",  role: "Vibrato-pedal node to the ladder's outer node (V5b's grid)" }
+  - { ref: RTOG3, part: "Carbon comp resistor", value: "1 MΩ · ½ W",  role: "Vibrato-pedal node to the oscillator grid" }
+  - { ref: RTO10, part: "Carbon comp resistor", value: "10 MΩ · ½ W", role: "Lamp-driver (V5b) plate feed from +415 V" }
+  - { ref: RKTO1, part: "Carbon comp resistor", value: "2.7 kΩ · ½ W", role: "Oscillator cathode bias" }
+  - { ref: RKTO2, part: "Carbon comp resistor", value: "56 kΩ · ½ W", role: "Lamp-driver cathode bias (56 kΩ on both pages of J-FC, with +5.0 V printed)" }
+  - { ref: CTO1, part: "Film capacitor",      value: "0.01 µF",        role: "Phase-shift ladder: outer node to oscillator grid" }
+  - { ref: CTO2, part: "Film capacitor",      value: "0.01 µF",        role: "Phase-shift ladder: middle node to outer node" }
+  - { ref: CTO3, part: "Film capacitor",      value: "0.02 µF",        role: "Phase-shift ladder: oscillator plate to middle node" }
+  - { ref: CKTO1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Oscillator cathode bypass" }
+  - { ref: CKTO2, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Lamp-driver cathode bypass" }
+  - { ref: RLAMP, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Neon-lamp series resistor, from +415 V" }
+  - { ref: OPTO, part: "Optocoupler",         value: "neon lamp + photoresistor", role: "Neon lamp in the lamp driver's plate feed; its photocell shunts the mix output through Intensity" }
+  # --- Phase inverter (V6 12AT7 LTP) ---
+  - { ref: RLPA, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "PI plate load (hot side; matched 100 kΩ · 5% on both sides on J-FC)" }
+  - { ref: RLPB, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "PI plate load (cold side)" }
+  - { ref: RGPA, part: "Carbon comp resistor", value: "1 MΩ · ½ W",   role: "PI grid leak (hot), returned to tail junction" }
+  - { ref: RGPB, part: "Carbon comp resistor", value: "1 MΩ · ½ W",   role: "PI grid leak (cold), returned to tail junction" }
+  - { ref: RTAIL, part: "Carbon comp resistor", value: "470 Ω · ½ W", role: "PI cathode resistor" }
+  - { ref: RT2, part: "Carbon comp resistor", value: "27 kΩ · ½ W",   role: "PI tail, from the junction to the feedback node (the 820 Ω / 47 Ω junction)" }
+  - { ref: CPIA, part: "Coupling capacitor",  value: "0.001 µF",       role: "PI hot-grid input coupling, from the node where the two channels' 220 kΩ mixing resistors meet" }
+  - { ref: CPIB, part: "Coupling capacitor",  value: "0.1 µF · 200 V", role: "PI cold-grid AC ground" }
+  - { ref: RNFB, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Negative feedback, speaker hot to the feedback node at the PI tail's foot" }
+  - { ref: RNF2, part: "Carbon comp resistor", value: "47 Ω · ½ W",   role: "Feedback node to ground: where the 820 Ω, the PI tail and the cold-grid 0.1 µF meet" }
+  - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI hot plate to V7 grid" }
+  - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI cold plate to V8 grid" }
+  # --- Output stage (6V6GT pair) ---
+  - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V7 grid leak, from the −35 V bias line" }
+  - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V8 grid leak, from the −35 V bias line" }
+  - { ref: RS1, part: "Wirewound resistor",   value: "470 Ω · 1 W",   role: "V7 screen resistor" }
+  - { ref: RS2, part: "Wirewound resistor",   value: "470 Ω · 1 W",   role: "V8 screen resistor" }
+  - { ref: T3,  part: "Output transformer",   value: "Fender 125A1A", role: "Push-pull 6V6 output" }
+  # --- Power supply ---
+  - { ref: T1,  part: "Power transformer",    value: "Fender 125P23B · 330-0-330 V", role: "HT with a separate bias tap, heaters and rectifier filament; the drawing lists 125P33A for the export model" }
+  - { ref: T2,  part: "Filter choke",         value: "Fender 125C3A", role: "Reservoir to screen rail" }
+  - { ref: C10, part: "Electrolytic capacitor", value: "16 µF · 450 V (×2)", role: "Reservoir filter, on the rectifier side of the standby switch" }
+  - { ref: C11, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node B (screens and +415 V)" }
+  - { ref: C12, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node C (+325 V, phase inverter plates and the next dropper)" }
+  - { ref: C13, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, node D (all six preamp plate loads)" }
+  - { ref: RD1, part: "Carbon comp resistor", value: "10 kΩ · ½ W",   role: "Rail dropper B to C" }
+  - { ref: RD2, part: "Carbon comp resistor", value: "10 kΩ · ½ W",   role: "Rail dropper C to D" }
+  # --- Bias supply ---
+  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor, from the transformer's bias tap to the rectifier" }
+  - { ref: DBIAS, part: "Rectifier (bias)",   value: "silicon diode", role: "Bias-supply rectifier" }
+  - { ref: CB1, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter, + to ground: the single can J-FC shows, lettered '-25 / +50' (µF / V)" }
+  - { ref: VRBAL, part: "Linear potentiometer", value: "10 kΩ-L",     role: "Bias control: across the raw negative supply with RBAL; the −35 V line is its wiper" }
+  - { ref: RBAL, part: "Carbon comp resistor", value: "10 kΩ · ½ W",  role: "Bias divider leg, from the 10 kΩ-L control to ground" }
+  # --- Death cap / mains (period part) ---
+  - { ref: CDEATH, part: "Ceramic capacitor", value: "0.047 µF · 600 V", role: "Ground-switch cap (period; not in modern builds)" }
+  # --- Tubes ---
+  - { ref: V1,  part: "Preamp tube",          value: "12AX7 (7025)",   role: "Normal channel input + 2nd stage (V1a/V1b)" }
+  - { ref: V2,  part: "Preamp tube",          value: "12AX7 (7025)",   role: "Vibrato channel input + 2nd stage (V2a/V2b)" }
+  - { ref: V3,  part: "Preamp tube",          value: "12AX7 (7025)",   role: "Reverb recovery + mix driver (V3a/V3b)" }
+  - { ref: V4,  part: "Preamp/driver tube",   value: "12AT7",          role: "Reverb driver (both sections paralleled)" }
+  - { ref: V5,  part: "Preamp tube",          value: "12AX7",          role: "Tremolo oscillator + lamp driver (DC point excluded)" }
+  - { ref: V6,  part: "Preamp/driver tube",   value: "12AT7",          role: "Long-tailed-pair phase inverter" }
+  - { ref: V7,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (hot side)" }
+  - { ref: V8,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (cold side)" }
+  - { ref: V9,  part: "Rectifier tube",       value: "GZ34",           role: "Full-wave rectifier (V9A/V9B)" }

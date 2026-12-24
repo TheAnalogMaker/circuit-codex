@@ -1222,6 +1222,14 @@ const TONE_STACK_SPECS = [
     note: 'The board leaves through the 270 kΩ mixing resistor R18 into the driver grid, which the 10 kΩ feedback resistor R40 ties to the output transformer\'s speaker winding. That node is entered as ground, so the board is loaded by R18 alone; the feedback signal and the other channel\'s board, which also arrive there, are outside this plot. Channel 2 carries an identical board.',
   },
   {
+    id: 'aa763-dr', kind: 'tb', wiring: 'ladder',
+    blurb: 'The blackface AA763 two-knob stack, fed from a plate rather than a follower — the normal channel, plotted as the J-FC sheet wires it: treble-wiper output, a bass rheostat above the fixed 6.8 kΩ leg, and a 0.033 µF middle-leg capacitor (AB763 later changed it to 0.047 µF). The vibrato channel draws the identical network.',
+    drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
+    load: 'VRVN',
+    refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
+    midLeg: { kind: 'fixed', ref: 'RSLN' },
+  },
+  {
     id: 'ab763', kind: 'tb', wiring: 'ladder',
     blurb: 'The blackface two-knob stack, fed from a plate rather than a follower — the normal channel, plotted as the AB763 sheet wires it: treble-wiper output and a bass rheostat above the fixed 6.8 kΩ leg. The vibrato channel draws the identical network.',
     drive: { kind: 'plate', tube: '12ax7', plateLoad: 'RLN1' },
@@ -1314,6 +1322,11 @@ const TONE_STACK_SPECS = [
 //     identical part for part and stays gated so the two cannot drift apart.
 // eslint-disable-next-line no-unused-vars -- read by pipeline/check_tonestack_wiring.py
 const TONE_STACK_GATE_EXTRAS = [
+  {
+    id: 'aa763-dr', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
+    midLeg: { kind: 'fixed', ref: 'RSLV' },
+  },
   {
     id: 'ab763', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
     refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },

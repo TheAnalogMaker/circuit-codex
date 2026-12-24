@@ -1,0 +1,110 @@
+* AA763 (Blackface Deluxe Reverb DR-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "DELUXE REVERB-AMP AA763" (drawing code J-FC) component values (see meta.yaml);
+* no drawing reproduced. Preamp bottles are labelled 7025 (12AX7 alias) except
+* the tremolo bottle (12AX7); reverb driver and phase inverter are 12AT7.
+*
+* Differences from AB763 (C-FD) that affect the DC netlist:
+*   - Phase inverter plate loads are BOTH 100k 5% (AB763 uses 82k / 100k 5%).
+*   - Phase inverter tail resistor RT2 is 27k (AB763 uses 22k).
+* Differences from AB763 outside the DC point:
+*   - Tone-stack middle-leg caps CBN2/CBV2 are 0.033 uF (AB763 uses 0.047 uF).
+*   - Dry-path mix resistor RGD1 is 4.7M (AB763 uses 3.3M).
+*   - Tremolo lamp-driver cathode RKTO2 is 56k, printed +5.0 V (AB763: 100k / +17.0 V).
+*   - Output-tube grid stoppers are absent on both J-FC pages (AB763 adds 1.5k).
+*
+* SHARED CATHODE NETWORKS (boxed [A] and [E] on J-FC):
+*   [A] = node KA — Normal 2nd stage (V1b) + Vibrato 2nd stage (V2b) -> single 820 / 25 uF.
+*   [E] = node KE — Mix driver (V3a) + Reverb recovery (V3b) -> single 820 / 25 uF.
+*
+* DC conventions: BP1 = +415 V (6V6 plates / screens / post-choke [B], OT primary DCR
+* omitted) and BC = +325 V (node [C], PI plates). Preamp rail BD (node [D]) is derived
+* from BC through RD2 (10k) and carries all six 100k-loaded preamp triodes.
+* Reverb driver hangs from BP1 through TR4 (125A20B) primary DCR (modeled 200 Ohm).
+* Fixed-bias supply (470 1W + diode + 25 uF 50 V + 10k-L/10k) is modeled as -35 V.
+* Excluded: tremolo oscillator V5 (12AX7) — running phase-shift oscillator returning
+* to BP1 ([B]), so omitting it moves no gated node.
+.include models/12ax7.inc
+.include models/12at7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 415
+VBC  BC  0 DC 325
+VBIAS NBIAS 0 DC -35
+
+RD2 BC BD 10k
+
+* --- Normal channel input V1a (12AX7): 100k plate, 1.5k/25u cathode, 1M grid leak.
+RLN1 BD PN1 100k
+XV1A PN1 GN1 KN1 12AX7
+RGN1 GN1 0 1meg
+RKN1 KN1 0 1500
+CKN1 KN1 0 25u
+
+* --- Normal channel 2nd stage V1b (12AX7): 100k plate, grid via 1M volume pot, cathode [A] = KA.
+RLN2 BD PN2 100k
+XV1B PN2 GN2 KA 12AX7
+RGN2 GN2 0 1meg
+
+* --- Vibrato channel input V2a (12AX7): 100k plate, 1.5k/25u cathode, 1M grid leak.
+RLV1 BD PV1 100k
+XV2A PV1 GV1 KV1 12AX7
+RGV1 GV1 0 1meg
+RKV1 KV1 0 1500
+CKV1 KV1 0 25u
+
+* --- Vibrato channel 2nd stage V2b (12AX7): 100k plate, grid via 1M volume pot, cathode [A] = KA.
+RLV2 BD PV2 100k
+XV2B PV2 GV2 KA 12AX7
+RGV2 GV2 0 1meg
+
+* --- Shared cathode network [A]: single 820 Ohm / 25 uF for V1b and V2b.
+RKV2 KA 0 820
+CKV2 KA 0 25u
+
+* --- Reverb recovery V3b (12AX7): 100k plate, 220k grid return, cathode [E] = KE.
+RLR1 BD PR1 100k
+XV3B PR1 GR1 KE 12AX7
+RGR1 GR1 0 220k
+
+* --- Vibrato/reverb mix driver V3a (12AX7): 100k plate, 220k grid return, cathode [E] = KE.
+RLD1 BD PD1 100k
+XV3A PD1 GD1 KE 12AX7
+RGD2 GD1 0 220k
+
+* --- Shared cathode network [E]: single 820 Ohm / 25 uF for V3a and V3b.
+RKR1 KE 0 820
+CKR1 KE 0 25u
+
+* --- Reverb driver V4 (12AT7, paralleled): 2.2k/25u cathode, 1M grid leak, TR4 DCR 200 Ohm.
+RTR4 BP1 PRD 200
+XV4A PRD GRD KRD 12AT7
+XV4B PRD GRD KRD 12AT7
+RGRD GRD 0 1meg
+RKRD KRD 0 2.2k
+CKRD KRD 0 25u
+
+* --- Phase inverter V6 (12AT7 LTP): BOTH plate loads 100k 5% on J-FC; 470 cathode
+*     to tail junction JPI, 27k tail from JPI to feedback node NFB (820 / 47 junction).
+RLPA BC PPIA 100k
+XV6A PPIA GPIA KPI 12AT7
+RGPA GPIA JPI 1meg
+RLPB BC PPIB 100k
+XV6B PPIB GPIB KPI 12AT7
+RGPB GPIB JPI 1meg
+RTAIL KPI JPI 470
+RT2 JPI NFB 27k
+RNF2 NFB 0 47
+RNFB NFB 0 820
+
+* --- Output pair 6V6GT (fixed bias -35 V): 220k 5% grid leaks, 470 1W screens, plates at BP1.
+RGL1 NBIAS G61 220k
+XV7 BP1 S61 G61 0 6V6GT
+RS1 BP1 S61 470
+RGL2 NBIAS G62 220k
+XV8 BP1 S62 G62 0 6V6GT
+RS2 BP1 S62 470
+
+* PI-plate -> 6V6-grid coupling caps (0.1u, DC-open).
+C1 PPIA G61 0.1u
+C2 PPIB G62 0.1u

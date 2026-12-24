@@ -1,0 +1,31 @@
+# amps/aa763-dr/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T3.1: BP1                # OT primary, V7 plate end — primary DCR omitted
+  T3.2: BP1                # OT primary centre tap (the <B+1> rail)
+  T3.3: BP1                # OT primary, V8 plate end
+  T3.4: "0"                # OT secondary hot — secondary DCR folded into ground
+  # netlist.cir models no element for the reservoir->screen choke T2 and hangs
+  # the 6V6 screen stoppers RS1/RS2 straight off BP1, so <B+1> and <B+2> are
+  # one netlist node.
+  T2.1: BP1                # choke, reservoir end (the <B+1> rail)
+  T2.2: BP1                # choke, screen-rail end (the <B+2> rail)
+
+series_bridge:
+  # The 1 M input leak hangs from jack 1's tip, jack side of the jack-1 68 k,
+  # as J-FC draws it on both channels; the 68 k carries no DC grid current, so
+  # the netlist's RGN1 GN1 0 / RGV1 GV1 0 run the grid node through it.
+  R1n: "68 k Normal jack-1 grid stopper — netlist node GN1 runs through it to the 1 M leak at the jack-1 tip"
+  R1v: "68 k Vibrato jack-1 grid stopper — netlist node GV1 runs through it to the 1 M leak at the jack-1 tip"
+
+element_pins:
+  # netlist RTR4 BP1 PRD 200 is the reverb-transformer primary DCR, not a
+  # discrete resistor: it is the T4 primary winding, B+ lead to plate lead.
+  RTR4: [T4.2, T4.1]
+  # netlist RGN2 GN2 0 1meg and RGV2 GV2 0 1meg are the second stages' DC grid
+  # returns: each 1M-A volume pot, wiper (V1B/V2B grid) -> track -> grounded end.
+  # No discrete grid leaks are drawn on the J-FC sheet.
+  RGN2: [VRVN.2, VRVN.3]
+  RGV2: [VRVV.2, VRVV.3]
