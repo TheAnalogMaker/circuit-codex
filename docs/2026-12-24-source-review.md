@@ -173,3 +173,43 @@ Fixed:
 
 Open: the output transformer's winding resistance is our estimate, chosen to give the
 printed plate voltage. The speaker jack is described, not drawn.
+
+### 5D2 (Fender drawing J-ED, schematic and layout)
+
+Every part value and tube pin matched. Fixed:
+
+- The input jacks and the speaker jack were drawn without their shorting contacts. Here
+  each input jack grounds its own tip, unlike most later Fenders.
+- The mains switch, fuse and power transformer were not drawn.
+- 325 V was shown at the output plate. Fender prints it at the second filter capacitor.
+
+Open: the layout appears to print 1.5 V at the 6V6GT's cathode, which the drawn parts do not
+allow; they give about 15 V. The first stage's plate simulates at 65 V against 100 V printed,
+because the tube model has no grid current. Some printed digits are blotted.
+
+### 5D4 (Fender drawing I-ED, layout and schematic)
+
+Every part value matched. Fixed:
+
+- Pins 2 and 7 of both input tubes were joined. Fender keeps them apart: jack 1 goes to
+  pin 7 and jack 2 to pin 2.
+- One of the two reservoir capacitors was on the 235 V supply. Both pages put it on the
+  370 V supply, and our note that the pages disagree was wrong.
+- A jack wire crossed the grid resistors as if joined to them.
+
+Open: neither page prints a voltage at the output plates, an output power or a date. The
+26 W shown is our estimate.
+
+### 5C4 (Fender drawing without a code, schematic and layout)
+
+Every part value matched. Fixed:
+
+- Both volume controls were wired the wrong way round. Fender feeds each one at the wiper
+  and joins the ends at the next tube's grid.
+- The load-line file named the output tubes 5881. Fender prints 6L6G.
+- Our notes said the two pages wire the tone control differently. They agree.
+
+Open: neither page prints a voltage, so the supply on this page is assumed and the other
+figures are simulated. Fender draws octal 6SC7 tubes and names 12AY7 and 12AX7 for the latest
+models; we draw the later version, with pin numbers from data sheets. Fender mentions a later
+feedback resistor but does not draw it.
