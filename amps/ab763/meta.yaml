@@ -4,8 +4,8 @@ name_style: "Blackface Deluxe Reverb-style"
 family: blackface
 era:
   start: 1964   # the AB763 revision's own window. The blackface Deluxe Reverb
-  end: 1967     # arrives in 1963 under the AA763 designation (a history-tier row
-                # in history/families/deluxe-reverb.yaml); field guides that date
+  end: 1967     # arrives in 1963 under the AA763 designation (amps/aa763-dr);
+                # field guides that date
                 # 'the AB763 schematic' 1963-1967 are dating the whole blackface era.
 wattage: 22
 tubes: [12AX7, 12AX7, 12AX7, 12AT7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
@@ -15,7 +15,7 @@ topology:
   phase_inverter: long-tailed-pair
   tone_stack: tb
 lineage:
-  derived_from: ["6g3"]   # the brown 6G3 Deluxe: fixed bias, GZ34, long-tailed pair, negative feedback
+  derived_from: ["aa763-dr", "6g3"]   # the AA763 drawing it revises, and behind that the brown 6G3 Deluxe: fixed bias, GZ34, long-tailed pair, negative feedback
   influenced: []
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)

@@ -1,0 +1,44 @@
+# Printed voltage chart read directly from Fender "DELUXE REVERB-AMP AA763"
+# (drawing code J-FC, schematic and layout pages). The notice reads:
+# "Voltages read to ground with electronic voltmeter. Values shown + or - 20%."
+# Tube pins therefore get 20%; supply / bias rails use the tighter 8% target.
+#
+# Both ends of choke TR2 (125C3A) are driven at their printed figures
+# (BP1 = +420 V post-standby OT centre tap; BP2 = +415 V post-choke node [B])
+# because choke DCR is not printed. Both lower rails are derived through the
+# drawn 10 kOhm droppers: BC (node [C], printed +325 V) via RD1 and BD
+# (node [D], unprinted) via RD2.
+#
+# Printed locations: +415 V is printed at both 6V6GT plates (node PL) and on the post-choke screen supply bus [B] ahead of the
+# 470 Ohm 1W screen stoppers — neither page prints a voltage at screen pin 4.
+# Likewise, -35 V is printed on the bias feed line / bias-pot wiper ahead of
+# the two 220 kOhm 5% grid leaks (NBIAS), not at pin 5.
+#
+# Note on V6 (phase inverter): J-FC prints matched 100 kOhm 5% plate loads on
+# BOTH sides of the 12AT7, yet prints +170 V on the hot plate (pin 1) and +180 V
+# on the cold plate (pin 6). +75.5 V at the tail junction is printed on page 1
+# (schematic) only; all other figures appear on both pages.
+source: "Fender 'DELUXE REVERB-AMP AA763' drawing (J-FC), two pages: schematic and layout (https://schematicheaven.net/fenderamps/deluxe_reverb_aa763_schem.pdf), printed voltages: +420 (OT centre tap / choke input after standby), +415 (both 6V6GT plates and post-choke node [B] feeding screens ahead of the 470 Ω · 1 W resistors), +410 (V3 reverb-driver plates), +345/+270/+5.0/+2.1 (V5 tremolo oscillator and lamp driver, excluded), +325 (phase-inverter plate node [C]), +180/+170 (preamp plates), PI +170/+180 plates with +77 cathodes and +75.5 tail junction (schematic page only), +8.7 (reverb-driver cathodes), +1.3 (preamp cathodes; boxes [A] and [E] each printed at both ends), −35 (bias line from the 10 kΩ-L wiper to the 220 kΩ · 5% grid leaks; not printed at pin 5)"
+nodes:
+  BP1:  { chart: 420,  tol_pct: 8,  note: "OT primary centre tap and choke input, after the standby switch — driven directly. The schematic page letters +420 V here, the layout page on the rectifier side of the standby switch" }
+  PL:   { chart: 415,  tol_pct: 20, note: "both 6V6GT plates (pin 3), printed +415 V on both pages, 5 V under the centre tap. The output transformer's winding resistance is not printed; the model's 65 Ω, both halves lumped together, is estimated from this 5 V drop, so agreement here is by construction" }
+  BP2:  { chart: 415,  tol_pct: 8,  note: "post-choke node [B] — driven directly (choke DCR not printed); feeds the two 470 Ω · 1 W screen stoppers (neither page prints a voltage at pin 4), TR4 primary, tremolo and RD1" }
+  BC:   { chart: 325,  tol_pct: 8,  note: "phase-inverter plate rail, drawing node [C] — derived from BP2 (+415 V) through RD1 (10 kΩ)" }
+  BD:   { chart: null, note: "preamp rail, drawing node [D] — prints no voltage on either page; derived from BC through RD2 (10 kΩ)" }
+  PRD:  { chart: 410,  tol_pct: 20, note: "V3 reverb-driver 12AT7 plates (paralleled sections), off BP2 through TR4 primary DCR" }
+  KRD:  { chart: 8.7,  tol_pct: 20, note: "V3 reverb-driver 12AT7 shared cathodes over 2.2 kΩ" }
+  PN1:  { chart: 180,  tol_pct: 20, note: "V1A Normal-channel input plate (pin 1), 100 kΩ from preamp rail [D]" }
+  KN1:  { chart: 1.3,  tol_pct: 20, note: "V1A Normal-channel input cathode (pin 3) over 1.5 kΩ" }
+  PN2:  { chart: 180,  tol_pct: 20, note: "V1B Normal-channel 2nd-stage plate (pin 6), 100 kΩ from preamp rail [D]" }
+  PV1:  { chart: 170,  tol_pct: 20, note: "V2A Vibrato-channel input plate (pin 1), 100 kΩ from preamp rail [D]" }
+  KV1:  { chart: 1.3,  tol_pct: 20, note: "V2A Vibrato-channel input cathode (pin 3) over 1.5 kΩ" }
+  PV2:  { chart: 170,  tol_pct: 20, note: "V2B Vibrato-channel 2nd-stage plate (pin 6), 100 kΩ from preamp rail [D]" }
+  KA:   { chart: 1.3,  tol_pct: 20, note: "boxed [A] — single 820 Ω carrying both second stages, Normal (V1B pin 8) and Vibrato (V2B pin 8); +1.3 V printed at both ends" }
+  PR1:  { chart: 170,  tol_pct: 20, note: "V4A reverb-recovery plate (pin 1), 100 kΩ from preamp rail [D]" }
+  PD1:  { chart: 180,  tol_pct: 20, note: "V4B vibrato/reverb mix-driver plate (pin 6), 100 kΩ from preamp rail [D]" }
+  KE:   { chart: 1.3,  tol_pct: 20, note: "boxed [E] — single 820 Ω carrying both reverb recovery (V4A pin 3) and mix driver (V4B pin 8); +1.3 V printed at both ends" }
+  PPIA: { chart: 170,  tol_pct: 20, note: "V6A PI plate (hot side, pin 1), 100 kΩ · 5% on J-FC" }
+  PPIB: { chart: 180,  tol_pct: 20, note: "V6B PI plate (cold side, pin 6), 100 kΩ · 5% on J-FC" }
+  KPI:  { chart: 77,   tol_pct: 20, note: "V6 PI joined cathodes (pins 3 and 8), above the 470 Ω" }
+  JPI:  { chart: 75.5, tol_pct: 20, note: "V6 PI tail junction (470 Ω / 27 kΩ), grid-leak return — printed on page 1 (schematic) only" }
+  NBIAS: { chart: -35, tol_pct: 8,  note: "bias feed line from the 10 kΩ-L wiper to the two 220 kΩ · 5% grid leaks, printed −35 V on both pages (neither page prints a voltage at pin 5); driven directly" }

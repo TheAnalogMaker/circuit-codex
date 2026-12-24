@@ -13,7 +13,7 @@ topology:
   phase_inverter: cathodyne
   tone_stack: cathode-follower-tb   # the 5E6-A/5F4 split treble/bass network off a cathode follower, with a separate presence control on the driver's cathode
 lineage:
-  derived_from: []   # 5C8, 5D8 and plain 5E8 are not yet documented circuits here
+  derived_from: []   # plain 5E8 comes between the 5D8 and this one, and is not yet a documented circuit here
   influenced: []
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL3 plate load, RK2 cathode, CC3 coupler)
