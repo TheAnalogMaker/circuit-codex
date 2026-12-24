@@ -92,13 +92,17 @@ Two sources, in this order:
                          (ht_a / ht_b / tap / bias), on a sheet that letters a
                          lead instead of drawing its transformer pin; read by
                          UNFED RECTIFIER, never inferred from a name.
+     `open_switches`     switch -> why it rests open: one the source draws open
+                         in normal playing (a foot switch that mutes a reverb
+                         tank by shorting it), so SHORTED WINDING does not run a
+                         loop through it. A wire or label short still counts.
      `schematic_claim`   `verified` opts the sheet into HARD gating.
 
 A declaration never widens to bury a failure, and it never rots unnoticed
 either. An UNdeclared undrawn element is a hard finding. A declaration in the
 sheet's own sch_map.yaml that names nothing on the sheet — a `symbols` target,
 an `anchors` terminal, an `element_pins` pair, a `series_bridge` designator, a
-`winding_labels` name — is a STALE DECLARATION finding, named as the stale line it is rather than left to
+`winding_labels` name, an `open_switches` switch — is a STALE DECLARATION finding, named as the stale line it is rather than left to
 surface as some downstream element's MISSING SYMBOL. A declaration REUSED from
 layout.yaml that does not apply here is a scope line instead, because it was
 written about a board and may legitimately have no counterpart on a sheet.
@@ -400,7 +404,8 @@ def check_amp(amp_id: str, sch_path: "Path | None" = None,
     # ends on BP1 JOINS them, which is how the 5F1's shorted primary passed.
     sym_map = {str(k): str(v) for k, v in (sm.get("symbols") or {}).items()}
     _check_windings(res, G, {sym_map.get(c.ref, c.ref) for c in comps
-                             if c.kind in ("R", "C", "L")})
+                             if c.kind in ("R", "C", "L")},
+                    {str(k): v for k, v in (sm.get("open_switches") or {}).items()})
 
     # -- 1. declared contractions ------------------------------------------
     # DC-transparent series parts: the netlist node runs THROUGH them.
@@ -942,9 +947,10 @@ def _pin_numbers(G: "SchGraph") -> dict:
     return out
 
 
-def _closer_path(G: "SchGraph", mem: dict, start, goal) -> "list | None":
+def _closer_path(G: "SchGraph", mem: dict, start, goal, resting_open=()) -> "list | None":
     """The WINDING_CLOSERS parts (fuses, switches) whose chain joins net `start`
-    to net `goal`, nearest first; None when no such chain exists."""
+    to net `goal`, nearest first; None when no such chain exists. A switch in
+    `resting_open` joins nothing."""
     seen, frontier = {start}, [(start, [])]
     while frontier:
         net, path = frontier.pop(0)
@@ -952,7 +958,7 @@ def _closer_path(G: "SchGraph", mem: dict, start, goal) -> "list | None":
             if m.startswith("<"):
                 continue
             ref, _, num = m.rpartition(".")
-            if G.lib.get(ref) not in WINDING_CLOSERS:
+            if G.lib.get(ref) not in WINDING_CLOSERS or ref in resting_open:
                 continue
             for other in G.nets.pins.get(ref, {}):
                 nxt = G.term(f"{ref}.{other}")
@@ -1003,12 +1009,22 @@ def _wire_only(G: "SchGraph"):
     return find
 
 
-def _check_windings(res: Result, G: "SchGraph", bound: set):
+def _check_windings(res: Result, G: "SchGraph", bound: set, open_switches: dict):
     """SHORTED WINDING: a winding whose two ends the drawing puts on one net, by
     a wire, by two global labels of one name, or through a fuse or a switch in
     its drawn position. Must run on the nets AS DRAWN, before any sch_map
     contraction. `bound` holds the symbols a netlist element is drawn as: a
-    modelled choke's short is SHORTED's to report, not this class's."""
+    modelled choke's short is SHORTED's to report, not this class's.
+    `open_switches` is the sheet's own declaration of switches that rest open."""
+    resting_open = set()
+    for ref, why in open_switches.items():
+        if G.lib.get(ref) != "cx:SWITCH":
+            _bump(res, "STALE DECLARATION",
+                  f"sch_map.open_switches[{ref}] names no switch on this sheet. "
+                  f"Delete it, or correct the designator.")
+            continue
+        resting_open.add(ref)
+        res.info.append(f"{ref} rests open (sch_map.open_switches): {why}")
     names = _pin_numbers(G)
     mem = G.members()
     wires = None                      # built only when a winding is shorted
@@ -1048,7 +1064,7 @@ def _check_windings(res: Result, G: "SchGraph", bound: set):
                            f"{' and '.join(repr(n) for n in via)}, one name "
                            f"lettered on both sides: give each lead its own name")
             else:
-                path = _closer_path(G, mem, ra, rb)
+                path = _closer_path(G, mem, ra, rb, resting_open)
                 if path is None:
                     continue
                 how = (f"one net through {', '.join(path)}: the loop runs from one "
@@ -1413,6 +1429,8 @@ def selftest() -> int:
          "sch_map.symbols[R9] -> NOSUCH"),
         ("winding_labels", {"winding_labels": {"NOSUCH": "ht_a"}},
          "sch_map.winding_labels[NOSUCH]"),
+        ("open_switches", {"open_switches": {"NOSUCH": "not a real switch"}},
+         "sch_map.open_switches[NOSUCH]"),
         # The reported bug, exactly: the target was renamed away, and the netlist
         # element IS on the sheet under its own designator.
         ("symbols -> renamed away", {"symbols": {"V1A": "V1"}},
@@ -1428,6 +1446,15 @@ def selftest() -> int:
             print(f"      -> {hit[0][:150]}")
         else:
             fails.append(f"a stale sch_map {label} declaration was not reported")
+    # A mute switch across a tank coil passes only because the sheet declares that
+    # it rests open; without the declaration the same drawing must be a finding.
+    sm = {k: v for k, v in load_sch_map("r12r").items() if k != "open_switches"}
+    hit = [e for e in check_amp("r12r", sch_map=sm).errors
+           if e.startswith("SHORTED WINDING") and "SW3" in e]
+    n_cases += 1
+    print(f"  r12r mute switch undeclared {'REPORTED' if hit else 'MISSED'}")
+    if not hit:
+        fails.append("a closed switch across a tank coil passes with no open_switches line")
     # The renamed-away case must ALSO say the element is on the sheet under its
     # own name, and must NOT mis-report it as an undrawn tube.
     r = check_amp("5f1", sch_map={"symbols": {"V1A": "V1"}})

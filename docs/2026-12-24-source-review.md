@@ -1,0 +1,175 @@
+# Factory drawing comparison, 2026-12-24
+
+What stands behind "Compared with the factory drawing 2026-12-24" on the circuits
+below. All were new to the archive and were compared before they were published.
+
+## How it was done
+
+1. An AI reader transcribed each amp's drawing without opening our files.
+2. The same reader then compared that transcript with our schematic, parts list,
+   netlist, voltages and text.
+3. The serious findings were checked again on the drawing, separately.
+4. The findings that held were fixed, and every automatic check was run.
+
+## Limits
+
+- The readers and the reviewer are the same AI model, so they can share a blind spot.
+- None of these amps has a board layout drawing on the site yet, so none was compared.
+- Facts that are not on the drawings, such as production years and output power, come
+  from the other sources each page lists. They were not part of this comparison.
+
+## What was wrong and fixed, and what the drawing leaves open
+
+### 5E9-A (Fender drawing D-EE, schematic and layout)
+
+Fixed:
+
+- The 10M resistor and the tremolo jack were on the oscillator's grid. They join the
+  middle of the capacitor ladder.
+- The 100K on the Depth control was on the wrong end of the pot.
+- The two halves of the phase inverter had each other's pin numbers.
+- The rectifier was listed as 5Y3GT. The layout gives the 5E9-A a 5U4GA.
+- The simulation left out the current that the tremolo tube feeds into the phase
+  inverter, which put its plates near 164 V against 230 V printed. They now come out
+  near 212 V.
+- The oscillator switch and the jacks' shorting contacts were missing.
+
+Open: the schematic page letters 5Y3GT. Several printed voltages have a filled-in digit.
+The depth readings printed at the oscillator's cathode probably belong to the phase
+inverter's.
+
+### OR120 (Musonic Inc. sheet, 10 January 1974, schematic only)
+
+This sheet carries a sales company's name and is not proven to be a factory drawing. The
+OR120 page therefore does not say it was compared with one. The work was the same.
+
+Fixed:
+
+- The input jacks' switching contacts and the 1M were wired to the wrong points.
+- The speaker jacks sat on the feedback take-off. They go through an impedance selector,
+  and only the feedback stays on the 15 ohm end.
+- The mains side showed one switch pole, no earth and no voltage selector.
+- The phase inverter's cathode voltage was quoted as 140 V. Its middle digit cannot be
+  read, so no figure is given; about 100 V is what the drawn resistors allow.
+- The years were given as 1974 to 1979. Only 1974 has a source.
+
+Open: the top of the scan is cut off, so two filter capacitors and their ground are
+inferred. The driver's plate resistor prints 390K or 340K, with 390K written beside it.
+The treble pot's value is not printed.
+
+### DR504 (three hand-drawn pages, two of them dated July 1979, schematic only)
+
+Fixed:
+
+- The phase inverter's first grid was on the wrong side of the 100K. The grid is the
+  junction of the 47 nF and the 100K.
+- The phase inverter tube was listed as ECC81. The page boxes ECC83.
+- The mains switch broke only one conductor, and the neon was in the wrong place.
+- The two drive lines to the output valves were paired the other way round from their
+  position on the page.
+
+Open: the feedback resistor's value is cut off at the page edge, and 10K is an
+assumption. The drive-line labels are cut off too, so the feedback phase is not proven.
+No pin numbers and no valve voltages are printed.
+
+### 6G16 (Fender drawing D-FC, schematic and layout)
+
+Fixed:
+
+- Both Bass controls used the wrong half of the pot, so they worked backwards.
+- The ground switch was on the wrong side of the power switch and had one position
+  instead of two.
+- The resistor at the foot of the phase inverter was 4700 with no word of a conflict. The
+  schematic letters 4700 and the layout 470. We use 470, which gives 18.6 V where
+  19.0 V is printed; 4700 gives 24.5 V.
+- The bias was taken as -62 V. The layout prints -52 V, and the schematic's first digit
+  is smudged, so we use -52 V.
+- The jacks' shorting contacts were missing.
+- A misplaced wire joined the tremolo oscillator's plate to the Speed control.
+
+Open: which resistor went into production. The preamp supply also has a second printed
+figure (+420 V beside +440 V). Two simulated voltages stay outside the drawing's 20 %:
+the Normal channel's second plate and the cathode it shares with the Bright channel.
+
+### R-12-R (Ampeg sheet dated May 1961, schematic only)
+
+Fixed:
+
+- The tremolo Intensity control fed the phase inverter. It feeds the junction of the
+  output tubes' grid resistors, and is their only path to ground.
+- The input jacks were drawn with shorting contacts. The sheet shows none.
+- The reverb foot switch had no ground lead, so it could not mute the reverb. The G-12
+  page had the same fault and is corrected too.
+- The power switch was described as a two-way ground switch. It is a plain on/off switch.
+- A cathode voltage was quoted whose first digit is a blot.
+- The 6SN7GT page listed the later GTA and GTB types under the GT's ratings. It now also
+  says that the tube model reads low below about 1 mA.
+
+Open: as printed, the tremolo oscillator cannot work, because one junction is tied
+straight to ground. A resistor is evidently missing from the sheet. The later R-12-RM page
+shows 120K there, but the May 1961 value is unknown. We draw the sheet as printed and
+say so.
+
+### 6G10 (Fender drawing D-FB, schematic only)
+
+Every connection and part value matched. Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- The 350 V printed at the output plate was missing from the sheet.
+- The notes called the speaker jack switched, and gave dates and a wattage as if the
+  drawing printed them.
+
+Open: the drawing prints no pin numbers, so which half of the 12AX7 comes first follows
+the 5F2-A layout.
+
+### 5F2 (Fender drawing A-EF, schematic and layout)
+
+Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- 305 V was shown at the output plate. Fender prints it at the choke, not the plate.
+- The notes said that the layout confirms every value. The 6V6GT's grid resistor reads
+  220K on the schematic and probably 270K on the layout. We use 220K and state both.
+
+Open: both scans are small, so several digits rest on the other page agreeing.
+
+### 6G6-A (Fender drawing A-FB, schematic and layout)
+
+Fixed:
+
+- The halves of the Normal channel's tube were swapped. The input goes to pin 2.
+- The Normal channel's Bass pot had its wiper and one end lug on the wrong wires.
+- One of the two 20 µF reservoir capacitors was missing.
+- The input jacks and speaker jacks were not drawn, so neither were their shorting contacts.
+- -58 V was shown at an output grid. Fender prints it on the bias line.
+- The mains switch, fuse and ground switch were left out.
+
+Open: which end the Treble pot's 70K tap is measured from is not printed.
+
+### B-15NC (Ampeg drawing 1164, schematic only)
+
+Fixed:
+
+- The external speaker jack, its contact and the 8 Ω tap were missing.
+- The tube halves were swapped in both channels and in the phase inverter. The first stage
+  is on pins 1, 2 and 3.
+- The anti-hum switch had one position. Ampeg draws two.
+- Channel 2's input jack was drawn without its shorting contact.
+- 440 V was shown at the output plates. Ampeg prints 430 V there.
+
+Open: the 8 Ω tap, the speaker and the safety link through the speaker plug are labelled or
+described, not drawn. The scan is unclear at the fuse, one 5.6M resistor and one 270K
+resistor. The output transformer's winding resistance is our estimate.
+
+### 5E8-A (Fender drawing A-EE, schematic and layout)
+
+Fixed:
+
+- The halves of both input tubes were swapped. Input 1 goes to pin 7 and input 2 to pin 2.
+- 405 V was shown at the output plates. Both pages print 400 V there.
+- -42 V was shown at the output grids. The schematic prints it at the bias supply, and the
+  layout prints -32 V at the sockets.
+- The input jacks were drawn without their shorting contacts.
+
+Open: the output transformer's winding resistance is our estimate, chosen to give the
+printed plate voltage. The speaker jack is described, not drawn.
