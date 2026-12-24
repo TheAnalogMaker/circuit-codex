@@ -2,8 +2,8 @@
 """Generate amps/dr504/schematic.kicad_sch from the stage-template library.
 
 The Hiwatt DR504 "Custom 50" — redrawn from the circuit facts on the three
-hand-drawn Hiwatt sheets signed "HIWATT JULY 79" (Hiwatt_50w_dr504.pdf,
-archived at EL34World):
+hand-drawn Hiwatt pages (Hiwatt_50w_dr504.pdf, archived at EL34World; the
+last two are signed "HIWATT JULY 79"):
   - "HIWATT / PREAMP AND DRIVE" ("PAGE. 2", DR504 / DR405 / DR103 / DR201)
   - "OUTPUT STAGE" (DR504 / SA112 / SA115 / SA212)
   - "POWER SUPPLY" (DR504 / SA212 / SA112 / SA115)
@@ -20,33 +20,35 @@ s = Sch()
 
 # ============================== NOTES ======================================
 s.note(
-    "Drawn from the three Hiwatt factory-lineage sheets signed HIWATT JULY 79. "
-    "Values use British drafting shorthand (2k2, 1k5, 47n, 22n). "
+    "Drawn from three hand-drawn Hiwatt pages; the output-stage and power-supply pages are signed "
+    "HIWATT JULY 79, the preamp page shows no date. British drafting shorthand (2k2, 1k5, 47n). "
     "Rails: B+1 (+460 V printed), B+2 (screens), B+3 (PI), B+4 (V2), B+5 (rail A: V1, V3). "
     "Bias: −36 V printed, non-adjustable."
 )
 s.note(
-    "The July 1979 preamp sheet boxes ECC83 above all four preamp valves including V4. "
-    "V4 is listed and simulated here as ECC81 (12AT7) per canonical Hiwatt DR504/DR103 specs "
-    "and the sibling DR103 entry; see notes.md for both operating points."
+    "ASSUMED: RNFB 10k, from the DR103 S/N 903 drawing. Only a '1' and part of a round digit survive "
+    "at the page edge. The drive-line subscripts are cut off too: 91k = D1 and 82k = D2 follow their "
+    "position on the page, so the feedback phase is not proven."
 )
 s.note(
-    "Scan caveats: C21/C22 print a range (16-32u 450V); only '10...' is legible on RNFB "
-    "(drawn 10k matching DR103); C11's '160V' clips the trailing V; a faint '47K?' sits "
-    "beside the Master Volume label; the top-right HT label clips after 'HT'. "
-    "Preamp resistor wattages are unprinted except the two 10k 1W droppers."
+    "The pages print no valve pin numbers: the pin assignment, and which triode half does which job, is ours. "
+    "V4 is ECC83 as boxed on the sheet; the DR103 documents give ECC81 (see the notes)."
 )
 s.note(
-    "Combo-only extras marked SA212 on the output and supply sheets (slave output, "
-    "polarity switch with 47n cap, standby neon with 220k) are omitted here and noted "
-    "in the parts list. Heaters and the 6.3 V winding are not drawn. No board layout."
+    "C21 and C22 share one label (16-32u 450V: a range, or a 16 + 32 pair). A '47K?' query stands beside "
+    "the Master Volume label. One open terminal per channel is drawn; the input jacks are ours. "
+    "Preamp wattages are unprinted except the two 10k 1W droppers. C23's positive lead goes to ground."
+)
+s.note(
+    "Not drawn here: the voltage selector (fused L goes to one of the 245 / 225 / 117 / 105 V taps), the 8 / 16 Ω "
+    "selector and output jacks, heaters, and the extras marked for the SA212 combo only."
 )
 
 # ====================== V1 INPUT VALVE — TWO CHANNELS ======================
 s.caption("V1 — Brilliant & Normal channels (shared 1k5 / 100u 6.3V cathode)", 16, 26, 1.55)
 
-v1a = s.triode("V1A", "ECC83", 60, 56, unit=2)
-v1b = s.triode("V1B", "ECC83", 60, 108, unit=1)
+v1a = s.triode("V1A", "ECC83", 60, 56)
+v1b = s.triode("V1B", "ECC83", 60, 108)
 
 # Brilliant channel (top): J1 -> 1M leak -> V1A grid; 1000p -> 470k log vol
 j1 = s.jack("J1", "1/4 in", 20, 56 + 2.54, mirror=True)
@@ -103,8 +105,8 @@ s.shunt_rc("RK1", "1k5", "C1", "100u 6.3V", 67, 120, dx=10.16)
 s.caption("V2 — common-plate mixer (no tone-stack CF)", 112, 26, 1.55)
 
 V2_Y = 76.0
-v2a = s.triode("V2A", "ECC83", 122, V2_Y, unit=2)
-v2b = s.triode("V2B", "ECC83", 142, V2_Y, unit=1)
+v2a = s.triode("V2A", "ECC83", 122, V2_Y)
+v2b = s.triode("V2B", "ECC83", 142, V2_Y)
 
 # Brilliant wiper -> V2A grid; Normal wiper -> V2B grid
 s.wire(99.08, ty1 + 3.81, 108, ty1 + 3.81)
@@ -214,8 +216,8 @@ s.gnd(206, 98)
 s.caption("V3 — driver & DC-ref CF", 220, 26, 1.55)
 
 V3_Y = 90.0
-v3a = s.triode("V3A", "ECC83", 228, V3_Y, unit=2)
-v3b = s.triode("V3B", "ECC83 CF", 248, V3_Y, unit=1)
+v3a = s.triode("V3A", "ECC83", 228, V3_Y)
+v3b = s.triode("V3B", "ECC83 CF", 248, V3_Y)
 
 # Master volume wiper -> V3A grid
 s.wire(211.08, 90.0, v3a["g"][0], V3_Y)
@@ -240,14 +242,15 @@ s.sym("R", "R1", "220k", 238, 107.81, lx=-10.0)
 s.gnd(238, 111.62)
 s.text("R1: 180k on DR405", 216, 118, 1.05)
 
-# V3B cathode -> RKCF 220k to GND, and straight right to V4A grid
+# V3B cathode -> RKCF 220k to GND, and right to RS4 and RGB (V4 grid leaks)
 CF_Y = 104.0
 s.wire(248, v3b["k"][1], 248, CF_Y)
 s.junction(248, CF_Y)
 s.sym("R", "RKCF", "220k", 248, CF_Y + 3.81, lx=2.6)
 s.gnd(248, CF_Y + 7.62)
 
-# V3A plate tee -> C10 47n -> RS4 100k -> V4A grid (and C12 1000p to presence)
+# V3A plate tee -> C10 47n -> V4A grid; RS4 100k from that grid to V3B cathode
+# (and C12 1000p to presence)
 P3A_TEE = v3a["p"][1] - 3.48
 s.junction(228, P3A_TEE)
 s.wire(228, P3A_TEE, 260, P3A_TEE)
@@ -255,42 +258,43 @@ s.junction(260, P3A_TEE)
 c10l, c10r = s.series_h("C", "C10", "47n", 268, P3A_TEE)
 s.wire(260, P3A_TEE, c10l, P3A_TEE)
 s.wire(c10r, P3A_TEE, 276, P3A_TEE)
-s.wire(276, P3A_TEE, 276, 86.19)
+s.wire(276, P3A_TEE, 276, 82.0)
+s.junction(276, 82.0)
+s.wire(276, 82.0, 276, 86.19)
 s.sym("R", "RS4", "100k", 276, 90.0, lx=-10.2)
 s.wire(276, 93.81, 276, CF_Y)
 s.junction(276, CF_Y)
 
 # ================= V4 LONG-TAILED-PAIR PHASE INVERTER ======================
-s.caption("V4 — LTP phase inverter (sheet boxes ECC83)", 280, 26, 1.55)
+s.caption("V4 — LTP phase inverter", 280, 26, 1.55)
 
 V4A_Y, V4B_Y = 82.0, 128.0
-v4a = s.triode("V4A", "ECC81", 296, V4A_Y, unit=2)
-v4b = s.triode("V4B", "ECC81", 296, V4B_Y, unit=1)
+v4a = s.triode("V4A", "ECC83", 296, V4A_Y)
+v4b = s.triode("V4B", "ECC83", 296, V4B_Y)
 
-# V3B cathode / RS4 junction -> V4A grid
+# C10 / RS4 junction -> V4A grid; V3B cathode line -> RS4 foot and RGB
+s.wire(276, V4A_Y, v4a["g"][0], V4A_Y)
 s.wire(248, CF_Y, 282, CF_Y)
-s.wire(282, CF_Y, 282, V4A_Y)
-s.wire(282, V4A_Y, v4a["g"][0], V4A_Y)
-s.junction(282, CF_Y)
 
-# RGB 1M between V4A grid and V4B grid
+# RGB 1M between V3B cathode and V4B grid
 s.wire(282, CF_Y, 282, 110.19)
 s.sym("R", "RGB", "1M", 282, 114.0, lx=-8.2)
 s.wire(282, 117.81, 282, V4B_Y)
 s.junction(282, V4B_Y)
 s.wire(282, V4B_Y, v4b["g"][0], V4B_Y)
 
-# Unequal plate loads 82k / 91k off B+3
+# Unequal plate loads 82k / 91k off B+3. The page runs the 91k plate to the
+# upper output line and the 82k plate to the lower; subscripts are cut off.
 s.plate_load("RLA", "82k", v4a["p"], "B+3")
 s.plate_load("RLB", "91k", v4b["p"], "B+3")
-D1_Y = v4a["p"][1] - 3.48
-D2_Y = v4b["p"][1] - 3.48
-s.junction(296, D1_Y)
-s.wire(296, D1_Y, 316, D1_Y)
-s.glabel("D1", 316, D1_Y, 0)
-s.junction(296, D2_Y)
-s.wire(296, D2_Y, 316, D2_Y)
-s.glabel("D2", 316, D2_Y, 0)
+PA_Y = v4a["p"][1] - 3.48
+PB_Y = v4b["p"][1] - 3.48
+s.junction(296, PA_Y)
+s.wire(296, PA_Y, 316, PA_Y)
+s.glabel("LINE D2", 316, PA_Y, 0)
+s.junction(296, PB_Y)
+s.wire(296, PB_Y, 316, PB_Y)
+s.glabel("LINE D1", 316, PB_Y, 0)
 
 # Tail: cathodes -> RTAIL 22k -> JPI (y=154) -> RT2 2k2 -> GND
 JY = 154.0
@@ -336,7 +340,7 @@ s.wire(296, 166.81, 296, 170.19)
 s.sym("C", "C14", "10n", 296, 174.0, lx=-8.2)
 s.gnd(296, 177.81)
 
-# RNFB 10k (soft reading: "10..." on faded scan) -> SPKR (16 ohm tap)
+# RNFB 10k (assumed; the printed value is cut off) -> SPKR (16 ohm tap)
 nl, nr = s.series_h("R", "RNFB", "10k", 316, JY)
 s.wire(304, JY, nl, JY)
 s.wire(nr, JY, 326, JY)
@@ -346,8 +350,8 @@ s.glabel("SPKR", 326, JY, 0)
 s.caption("Output — 2 × EL34, Partridge TG 6556 / TH 7551", 336, 26, 1.55)
 
 for g1_y, dlab, cref, glref, stref, scref, vref in [
-    (60.0, "D1", "C15", "RGL1", "RS5", "RSC5", "V5"),
-    (112.0, "D2", "C16", "RGL2", "RS6", "RSC6", "V6"),
+    (60.0, "LINE D1", "C15", "RGL1", "RS5", "RSC5", "V5"),
+    (112.0, "LINE D2", "C16", "RGL2", "RS6", "RSC6", "V6"),
 ]:
     s.glabel(dlab, 336, g1_y, 180)
     cl3, cr3 = s.series_h("C", cref, "47n", 344, g1_y)
@@ -393,23 +397,29 @@ s.text("8 / 16 Ω taps via selector; feedback from 16 Ω", 398, 108, 1.05)
 s.caption("Power — Partridge TH 7550, 2 × BYX94, HT1 +460 V, bias −36 V", 16, 206, 1.55)
 
 PY = 230.0
-# Mains input: L -> SW1 (DPST represented as SPST on sheet) -> F1 3A -> T1 pri1; N -> T1 pri2
+# Mains input: both lines through the ganged switch SW1; fused L then goes to
+# the voltage selector, which picks one primary tap. The library has no tapped
+# primary, so the selector is lettered, not drawn; T1's upper lead is the 245 V end.
 s.glabel("MAINS L", 18, PY - 5.08, 180)
-l1, r1 = s.switch("SW1", "DPST", 30, PY - 5.08)
+l1, r1 = s.switch("SW1A", "DPST", 30, PY - 5.08)
 s.wire(18, PY - 5.08, l1, PY - 5.08)
-f1l, f1r = s.fuse("F1", "3A", 46, PY - 5.08)
+f1l, f1r = s.fuse("F1", "3A", 42, PY - 5.08)
 s.wire(r1, PY - 5.08, f1l, PY - 5.08)
+s.wire(f1r, PY - 5.08, 49, PY - 5.08)
+s.glabel("TO SELECTOR", 49, PY - 5.08, 0)
 t1 = s.pt("T1", "TH 7550", 78, PY, lx=-6.0, ly=-12.0)
-s.wire(f1r, PY - 5.08, t1["pri1"][0], PY - 5.08)
 s.glabel("MAINS N", 18, PY + 5.08, 180)
-s.wire(18, PY + 5.08, t1["pri2"][0], PY + 5.08)
-# Neon pilot LP1 across primary
-s.junction(60, PY - 5.08)
-s.junction(60, PY + 5.08)
-lp = s.lamp("LP1", "mains neon", 60, PY, lx=2.6, ly=-3.0)
-s.wire(60, PY - 5.08, lp["hi"][0], lp["hi"][1])
-s.wire(lp["lo"][0], lp["lo"][1], 60, PY + 5.08)
-s.text("Primary taps: 105 / 117 / 225 / 245 V (3 A slo-blo at 105–117 V)", 18, PY + 14, 1.05)
+l1b, r1b = s.switch("SW1B", "DPST", 30, PY + 5.08)
+s.wire(18, PY + 5.08, l1b, PY + 5.08)
+s.wire(r1b, PY + 5.08, t1["pri2"][0], PY + 5.08)
+# Neon pilot LP1 from the 245 V end to neutral
+s.junction(63, PY + 5.08)
+lp = s.lamp("LP1", "neon", 63, PY, lx=-9.0, ly=-1.0)
+s.junction(63, PY - 5.08)
+s.wire(63, PY - 5.08, t1["pri1"][0], PY - 5.08)
+s.wire(63, PY - 5.08, 63, PY - 8)
+s.glabel("TAP 245V", 63, PY - 8, 90)
+s.text("Selector takes L to the 245, 225, 117 or 105 V tap (3 A slo-blo at 105–117 V)", 18, PY + 14, 1.05)
 
 # Secondary: 350-0-350 V -> D1, D2 (BYX94) -> reservoir; CT -> F2 1A -> GND
 ht_a = t1["ht_a"]
@@ -527,6 +537,6 @@ s.gnd(310, PY + 7.62)
 
 s.write(OUT, [
     "Hiwatt DR504 Custom 50-style — two inputs, shared-cathode ECC83, common-plate mixer, passive plate-driven tone stack, master volume, driver + DC-ref CF, LTP PI and two EL34s.",
-    "Drawn from the three HIWATT JULY 79 sheets (DR504 head; SA212 combo-only extras omitted). Heaters and board layout not drawn.",
+    "DR504 head only. Board layout not drawn.",
 ])
 print(f"wrote {OUT}")

@@ -1,41 +1,37 @@
 * Hiwatt DR504 "Custom 50" — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
-* printed on the three hand-drawn Hiwatt sheets signed "HIWATT JULY 79"
-* (Hiwatt_50w_dr504.pdf, archived at EL34World): "HIWATT / PREAMP AND DRIVE"
-* ("PAGE. 2"), "OUTPUT STAGE / DR504 SA112 SA115 SA212", and "POWER SUPPLY /
-* DR504 SA212 SA112 SA115". No drawing reproduced.
+* printed on three hand-drawn Hiwatt pages (Hiwatt_50w_dr504.pdf, archived at
+* EL34World): "HIWATT / PREAMP AND DRIVE" ("PAGE. 2", no date visible), and
+* "OUTPUT STAGE / DR504 SA112 SA115 SA212" and "POWER SUPPLY / DR504 SA212
+* SA112 SA115", both signed "HIWATT JULY 79". No drawing reproduced.
 *
-* SOURCE BASIS AND WHY THIS IS A DRAFT. The July 1979 sheets print 460 V at HT1
-* (after the standby switch) and -36 V on the fixed-bias rail, but NO tabulated
-* valve-pin voltage chart. The preamp page prints "ECC83" in the box above all
-* four preamp valves including the phase inverter V4; this deck models V4 as
-* ECC81 (12AT7) per canonical Hiwatt DR504/DR103 practice (the DR103 spec sheet,
-* S/N 903 drawing and early-1970s layout all specify ECC81). The ECC83 variant
-* is noted in notes.md.
+* SOURCE BASIS. The pages print 460 V at HT1 (after the standby switch) and
+* -36 V on the fixed-bias rail, but NO tabulated valve-pin voltage chart. The
+* preamp page boxes "ECC83" above all four preamp valves including the phase
+* inverter V4, and this deck models V4 so. The DR103 documents specify ECC81
+* there; notes.md gives the simulated figures with it.
 *
-* DIFFERENCES FROM amps/dr103 (S/N 903 redraw). This July 1979 sheet is a
-* later revision: one input per channel (no 68 k stoppers drawn), 22 nF Normal
-* coupler, V2 as a common-plate dual-triode mixer (100 k shared plate, separate
-* 1 k cathodes) with NO cathode follower before the tone stack, a plate-driven
-* Hiwatt passive tone stack, 22 k -> 220 k log master volume, 10 k + 10 k
-* preamp droppers (rather than 47 k + 22 k), V3B biased by a 1 M / 220 k divider
-* off rail A with AC coupled from V3A's plate through 47 nF + 100 k into V4A's
-* grid, two EL34s with 1 k 5 W screen stoppers straight off HT2, a 2x BYX94
-* centre-tapped HT rectifier, and a -36 V bias supply tapped off the lower
-* 350 V AC leg through 110 k 1 W + BYX94 + 27 k || 100 uF.
+* DIFFERENCES FROM amps/dr103 (S/N 903 redraw): one input terminal drawn per
+* channel (no 68 k stoppers), 22 nF Normal coupler, V2 as a common-plate
+* dual-triode mixer (100 k shared plate, separate 1 k cathodes) with NO cathode
+* follower before the tone stack, a plate-driven Hiwatt passive tone stack,
+* 22 k -> 220 k log master volume, 10 k + 10 k preamp droppers (rather than
+* 47 k + 22 k), two EL34s with 1 k 5 W screen stoppers straight off HT2, a
+* 2x BYX94 centre-tapped HT rectifier, and a -36 V bias supply tapped off the
+* lower 350 V AC leg through 110 k 1 W + BYX94 + 27 k || 100 uF.
 *
 * DC conventions: HT1 is driven at the printed 460 V and NBIAS at the printed
 * -36 V. Output-transformer primary DCR is omitted, so both EL34 plates sit at
 * BP1. The OT secondary's 16 ohm feedback tap is taken as DC ground, so RNFB
-* (10 k, soft reading — only "10..." legible on the faded scan) returns to 0.
+* returns to 0. RNFB = 10 k is an ASSUMPTION taken from the DR103 S/N 903
+* drawing: only a "1" and part of a round digit survive at the page edge.
 * DC-open caps whose both leads land on named DC nodes are modelled (C1, C4,
-* C11, C15, C16, C19A, C19B, C20). The tone stack, volume couplers, C10/RS4
-* AC branch (DC-blocked by C10), presence network (C12/C13/VR7/RPG) and NFB
-* shunt leg (RPD/C14) carry no DC and stay out of this deck. C21 and C22 carry a
-* printed range ("16-32u 450V") on the sheet and are left out of the DC deck
-* rather than inventing a single value.
+* C10, C11, C15, C16, C19A, C19B, C20). The tone stack, volume couplers,
+* presence network (C12/C13/VR7/RPG) and NFB shunt leg (RPD/C14) carry no DC
+* and stay out of this deck. C21 and C22 share one printed label ("16-32u
+* 450V", a range or a 16 + 32 pair) and are left out of the DC deck rather than
+* inventing a single value.
 .include models/12ax7.inc
-.include models/12at7.inc
 .include models/el34.inc
 
 VBP1 BP1 0 DC 460
@@ -87,21 +83,24 @@ XV3A P3A G3A K3A 12AX7
 RK3 K3A 0 1.5k
 * V3B grid is biased by the 1 M / 220 k divider straight from rail A (BP5).
 * R1 (220 k) carries a note "R1 180K DR405" on the sheet. V3B's cathode (220 k
-* to ground) is wired directly to the V4A phase-inverter grid. AC from V3A's
-* plate reaches that same node via C10 (47 nF) + RS4 (100 k), omitted here
-* because C10 is DC-open.
+* to ground) is a DC reference for the phase inverter: RS4 (100 k) carries it to
+* V4A's grid (node GV4) and RGB (1 M) to V4B's grid. C10 (47 nF) brings the
+* audio from V3A's plate to GV4, the junction of C10, RS4 and V4A's grid.
 R18 BP5 G3B 1meg
 R1 G3B 0 220k
 XV3B BP5 G3B KCF 12AX7
 RKCF KCF 0 220k
+C10 P3A GV4 47n
+RS4 GV4 KCF 100k
 
-* --- V4 (ECC81) long-tailed-pair phase inverter ---
-* Unequal plate loads 82 k / 91 k off HT3. RNFB (10 k, soft reading "10..."
-* on the faded scan) returns from the 16 ohm OT tap (DC ground) to JPI.
+* --- V4 (ECC83, as boxed on the sheet) long-tailed-pair phase inverter ---
+* Unequal plate loads 82 k / 91 k off HT3. RNFB returns from the 16 ohm OT tap
+* (DC ground) to JPI; its 10 k is an assumption (see the header). RGB, V4B's
+* grid leak, starts at V3B's cathode, not at V4A's grid.
 RLA BP3 PPIA 82k
-XV4A PPIA KCF KPI 12AT7
+XV4A PPIA GV4 KPI 12AX7
 RLB BP3 PPIB 91k
-XV4B PPIB GPIB KPI 12AT7
+XV4B PPIB GPIB KPI 12AX7
 RGB KCF GPIB 1meg
 C11 GPIB JPI 0.1u
 RTAIL KPI JPI 22k
@@ -110,15 +109,19 @@ RNFB JPI 0 10k
 
 * --- V5, V6 (EL34) push-pull output, fixed bias ---
 * Each screen feeds straight from HT2 through its own 1 k 5 W stopper.
+* On the preamp page the 91 k plate runs to the upper output line and the 82 k
+* plate to the lower one; the output page puts D1 above D2. The subscripts on
+* the preamp page are cut off, so 91 k = D1 = V5 and 82 k = D2 = V6 is read from
+* position only, and the feedback phase is not proven by the sheets.
 * As on dr103, the single-anchor EL34 model predicts ~97 mA per valve at the
 * printed -36 V bias / ~452 V screen (far above its 250 V anchor).
-C15 PPIA NGA 0.047u
+C15 PPIB NGA 0.047u
 RGL1 NGA NBIAS 100k
 RS5 NGA G5 22k
 RSC5 BP2 SG5 1k
 XV5 BP1 SG5 G5 0 EL34
 
-C16 PPIB NGB 0.047u
+C16 PPIA NGB 0.047u
 RGL2 NGB NBIAS 100k
 RS6 NGB G6 22k
 RSC6 BP2 SG6 1k

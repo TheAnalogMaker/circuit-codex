@@ -1,15 +1,15 @@
-# Parts list for the Hiwatt DR504 "Custom 50" — 50 W head, two inputs across
-# two channels, 3x ECC83 + 1x ECC81 preamp (with the ECC83 sheet-box discrepancy
-# documented below), 2x EL34 output, full-wave centre-tapped silicon rectifier.
-# Every value is read directly from the three hand-drawn sheets signed
-# "HIWATT JULY 79" (el34world.com archive, Hiwatt_50w_dr504.pdf). Designators
-# are functional (role-coded), except R1 and C1 which mirror the preamp sheet's
-# own callouts.
-notes: "Values are read from the three Hiwatt factory-lineage sheets signed \"HIWATT JULY 79\" (cited under Sources). Several honest caveats apply. (1) The preamp sheet literally boxes \"ECC83\" above all four preamp valves, including the phase inverter V4; this list records ECC81 (12AT7) for V4 to match canonical Hiwatt DR504/DR103 specifications and the sibling DR103 entry, and notes the sheet lettering. (2) The preamp sheet leaves resistor wattages unprinted except on the two 10 kΩ · 1 W rail droppers, prints a range (\"16-32u 450V\") for the two preamp filter capacitors C21 and C22, clips the \"V\" of C11's \"160V\" rating, fades the negative-feedback resistor to \"10…\" (listed as 10 kΩ, matching the DR103 drawings), and carries a faint \"47K?\" margin note beside the Master Volume label. (3) The output-stage and supply sheets cover the DR504 head together with the SA112, SA115 and SA212 combos; three extras labelled \"SA212\" only (a slave output with 3.9 kΩ and 100 Ω resistors, a mains polarity switch with 0.047 µF to earth, and a standby neon with a 220 kΩ dropper) are omitted from the head schematic and listed here only as notes. (4) No board-layout drawing is included on this page."
+# Parts list for the Hiwatt DR504 "Custom 50" — 50 W head, two channels,
+# 4x ECC83 preamp as boxed on the sheet, 2x EL34 output, full-wave
+# centre-tapped silicon rectifier. Values are read from three hand-drawn Hiwatt
+# pages (el34world.com archive, Hiwatt_50w_dr504.pdf), except RNFB, which is
+# assumed. Designators are functional (role-coded); only R1 is lettered on the
+# sheet. The sheet's "C1" names the link between the two V1 cathodes, not a
+# capacitor; the C1 below is this list's own designator.
+notes: "Values are read from three hand-drawn Hiwatt pages (cited under Sources). The output-stage and power-supply pages are signed \"HIWATT JULY 79\"; the preamp page shows no date. What the pages leave open: (1) The negative-feedback resistor is cut off at the page edge. Only a \"1\" and part of a round digit survive, so 10 kΩ is an assumption taken from the DR103 S/N 903 drawing. (2) The preamp page boxes \"ECC83\" above all four preamp valves, and this list follows it; the DR103 documents give ECC81 for V4. (3) The two preamp filter capacitors C21 and C22 share one label, \"16-32u 450V\". It may be a range or a 16 µF and 32 µF pair, and it does not say which is which. (4) The two phase-inverter output lines lose their subscripts at the page edge. The pairing with D1 and D2 follows their position, so the feedback phase is not proven. (5) A \"47K?\" query stands beside the Master Volume label, while the pot itself is lettered 220K LOG. (6) The preamp page prints wattages only for the two 10 kΩ · 1 W droppers. (7) No valve pin numbers are printed. (8) Extras labelled for the SA212 combo only are left off the head schematic and listed at the end. Electrolytic polarity is drawn on the pages: every positive lead faces its supply or cathode, except C23, whose positive lead goes to ground."
 items:
   # --- inputs (V1) ---
-  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Brilliant input (\"B\") — one jack per channel on the July 1979 preamp sheet, with no 68 kΩ grid stopper drawn" }
-  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Normal input (\"N\") — one jack per channel, with no 68 kΩ grid stopper drawn" }
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Brilliant input — the sheet draws one open terminal per channel (this one lettered \"B\", partly cut off), no jack and no 68 kΩ grid stopper" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Normal input — one open terminal (\"N\"); the jack itself is not drawn" }
   - { ref: RG1, part: "Resistor", value: "1 MΩ", role: "Brilliant input grid leak" }
   - { ref: RG2, part: "Resistor", value: "1 MΩ", role: "Normal input grid leak" }
   # --- V1 ECC83 input valve, shared cathode linked via "C1" ---
@@ -23,7 +23,7 @@ items:
   - { ref: C3, part: "Coupling capacitor", value: "0.022 µF", role: "V1B plate → Normal volume (\"22n\")" }
   - { ref: VR2, part: "Log potentiometer", value: "470 kΩ", role: "Normal volume (\"470K LOG\")" }
   # --- V2 ECC83 common-plate dual mixer ---
-  - { ref: RL3, part: "Resistor", value: "100 kΩ", role: "Shared plate load for both halves of V2 — no cathode follower drives the tone stack on the July 1979 sheet" }
+  - { ref: RL3, part: "Resistor", value: "100 kΩ", role: "Shared plate load for both halves of V2 — no cathode follower drives the tone stack on this sheet" }
   - { ref: RK2A, part: "Resistor", value: "1 kΩ", role: "V2A cathode bias (Brilliant mixer half)" }
   - { ref: C4, part: "Film capacitor", value: "0.047 µF · 160 V", role: "V2A cathode bypass (\"47n 160V\")" }
   - { ref: RK2B, part: "Resistor", value: "1 kΩ", role: "V2B cathode bias (Normal mixer half), unbypassed" }
@@ -46,13 +46,13 @@ items:
   - { ref: RK3, part: "Resistor", value: "1.5 kΩ", role: "V3A cathode bias, unbypassed" }
   - { ref: R18, part: "Resistor", value: "1 MΩ", role: "Rail A → V3B grid (upper leg of the DC divider biasing the V3B cathode follower)" }
   - { ref: R1, part: "Resistor", value: "220 kΩ", role: "V3B grid → ground (lower leg of the DC divider; lettered \"R1\" on the sheet with a note \"R1 180K DR405\")" }
-  - { ref: RKCF, part: "Resistor", value: "220 kΩ", role: "V3B cathode-follower load to ground, tied directly to the V4A grid" }
-  - { ref: C10, part: "Coupling capacitor", value: "0.047 µF", role: "V3A plate → RS4 → V4A grid (\"47n\")" }
-  - { ref: RS4, part: "Resistor", value: "100 kΩ", role: "Series resistor from C10 into the V4A grid / V3B cathode junction" }
-  # --- V4 ECC81 long-tailed-pair phase inverter ---
-  - { ref: RLA, part: "Resistor", value: "82 kΩ", role: "PI plate load, V4A (driven side, feeds D1)" }
-  - { ref: RLB, part: "Resistor", value: "91 kΩ", role: "PI plate load, V4B (unequal load, feeds D2)" }
-  - { ref: RGB, part: "Resistor", value: "1 MΩ", role: "DC reference resistor between V4A grid and V4B grid" }
+  - { ref: RKCF, part: "Resistor", value: "220 kΩ", role: "V3B cathode-follower load to ground; the cathode is the DC reference for both V4 grids" }
+  - { ref: C10, part: "Coupling capacitor", value: "0.047 µF", role: "V3A plate → V4A grid (\"47n\")" }
+  - { ref: RS4, part: "Resistor", value: "100 kΩ", role: "V4A grid leak, from the C10 / V4A grid junction to V3B's cathode" }
+  # --- V4 ECC83 long-tailed-pair phase inverter ---
+  - { ref: RLA, part: "Resistor", value: "82 kΩ", role: "PI plate load, V4A (driven side); its plate runs to the lower output line, D2 by position (subscript cut off)" }
+  - { ref: RLB, part: "Resistor", value: "91 kΩ", role: "PI plate load, V4B (unequal load); its plate runs to the upper output line, D1 by position (subscript cut off)" }
+  - { ref: RGB, part: "Resistor", value: "1 MΩ", role: "V4B grid leak, to V3B's cathode" }
   - { ref: C11, part: "Film capacitor", value: "0.1 µF · 160 V", role: "V4B grid → feedback junction (\"100n 160…\"; the trailing \"V\" is clipped on the scan)" }
   - { ref: RTAIL, part: "Resistor", value: "22 kΩ", role: "PI shared cathode → feedback junction" }
   - { ref: RT2, part: "Resistor", value: "2.2 kΩ", role: "Feedback junction → ground" }
@@ -61,12 +61,12 @@ items:
   - { ref: VR7, part: "Linear potentiometer", value: "100 kΩ", role: "Presence (\"100K LIN\")" }
   - { ref: RPG, part: "Resistor", value: "470 Ω", role: "Presence wiper → ground" }
   - { ref: C13, part: "Film capacitor", value: "0.1 µF", role: "Presence pot right lug → feedback junction (\"100n\")" }
-  - { ref: RNFB, part: "Resistor", value: "10 kΩ", role: "Negative feedback, 16 Ω OT tap → feedback junction. Soft reading: only \"10…\" is legible on the faded July 1979 scan; 10 kΩ matches the DR103 drawings" }
+  - { ref: RNFB, part: "Resistor", value: "10 kΩ", role: "Negative feedback, 16 Ω OT tap → feedback junction. ASSUMED value: only a \"1\" and part of a round digit survive at the page edge; 10 kΩ is taken from the DR103 S/N 903 drawing" }
   - { ref: RPD, part: "Resistor", value: "470 Ω", role: "Feedback-junction shunt leg, in series with C14" }
   - { ref: C14, part: "Film capacitor", value: "0.01 µF", role: "Feedback-junction shunt leg to ground (\"10n\")" }
   # --- output stage (V5, V6 EL34) ---
-  - { ref: C15, part: "Coupling capacitor", value: "0.047 µF", role: "D1 (V4A 82 kΩ plate) → V5 grid line" }
-  - { ref: C16, part: "Coupling capacitor", value: "0.047 µF", role: "D2 (V4B 91 kΩ plate) → V6 grid line" }
+  - { ref: C15, part: "Coupling capacitor", value: "0.047 µF", role: "Drive line D1 (V4B 91 kΩ plate, by position on the page) → V5 grid line" }
+  - { ref: C16, part: "Coupling capacitor", value: "0.047 µF", role: "Drive line D2 (V4A 82 kΩ plate, by position on the page) → V6 grid line" }
   - { ref: RGL1, part: "Resistor", value: "100 kΩ", role: "V5 grid leak to bias rail (−36 V)" }
   - { ref: RGL2, part: "Resistor", value: "100 kΩ", role: "V6 grid leak to bias rail (−36 V)" }
   - { ref: RS5, part: "Resistor", value: "22 kΩ", role: "V5 grid stopper" }
@@ -88,29 +88,33 @@ items:
   - { ref: C20, part: "Electrolytic capacitor", value: "220 µF · 350 V", role: "Lower can of the HT2/HT3 stack, common negative to ground" }
   - { ref: RB6, part: "Resistor", value: "220 kΩ", role: "Balancing resistor across C20 (common negative to ground)" }
   - { ref: RD3, part: "Power resistor", value: "10 kΩ · 1 W", role: "Preamp dropper HT3 → V2 common-plate rail (BP4)" }
-  - { ref: C21, part: "Electrolytic capacitor", value: "16–32 µF · 450 V", role: "V2 rail filter — the July 1979 preamp sheet prints a range (\"16-32u 450V\") rather than a single value" }
+  - { ref: C21, part: "Electrolytic capacitor", value: "16–32 µF · 450 V", role: "V2 rail filter — one label, \"16-32u 450V\", serves both preamp filters: a range, or a 16 µF and 32 µF pair" }
   - { ref: RD4, part: "Power resistor", value: "10 kΩ · 1 W", role: "Preamp dropper BP4 → rail A (BP5, feeding V1 and V3)" }
-  - { ref: C22, part: "Electrolytic capacitor", value: "16–32 µF · 450 V", role: "Rail A filter — same \"16-32u 450V\" printed range as C21" }
+  - { ref: C22, part: "Electrolytic capacitor", value: "16–32 µF · 450 V", role: "Rail A filter — shares C21's \"16-32u 450V\" label" }
   # --- fixed-bias supply (tapped off lower 350 V AC leg) ---
   - { ref: RB1, part: "Power resistor", value: "110 kΩ · 1 W", role: "Bias-supply series dropper off the lower 350 V AC winding end" }
   - { ref: D3, part: "Silicon rectifier diode", value: "BYX94", role: "Bias-supply half-wave rectifier (reversed to produce −36 V)" }
   - { ref: RB2, part: "Resistor", value: "27 kΩ", role: "Bias-supply bleeder to ground — non-adjustable fixed bias" }
-  - { ref: C23, part: "Electrolytic capacitor", value: "100 µF · 63 V", role: "Bias-supply filter" }
+  - { ref: C23, part: "Electrolytic capacitor", value: "100 µF · 63 V", role: "Bias-supply filter — positive lead to ground, negative lead to the −36 V line" }
   # --- valves ---
   - { ref: V1, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Input valve — V1A Brilliant, V1B Normal, shared cathode via C1" }
   - { ref: V2, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Common-plate dual-triode mixer (V2A Brilliant, V2B Normal)" }
   - { ref: V3, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Driver (V3A) and DC-reference cathode follower (V3B)" }
-  - { ref: V4, part: "Preamp tube", value: "ECC81 (12AT7)", role: "Long-tailed-pair phase inverter — sheet box literally prints \"ECC83\" (see notes)" }
-  - { ref: V5, part: "Power tube", value: "EL34", role: "Push-pull output — phase A (from D1 / 82 kΩ plate)" }
-  - { ref: V6, part: "Power tube", value: "EL34", role: "Push-pull output — phase B (from D2 / 91 kΩ plate)" }
+  - { ref: V4, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Long-tailed-pair phase inverter — ECC83 as boxed on the sheet; the DR103 documents give ECC81 (see notes)" }
+  - { ref: V5, part: "Power tube", value: "EL34", role: "Push-pull output, upper valve — driven from line D1; suppressor tied to cathode" }
+  - { ref: V6, part: "Power tube", value: "EL34", role: "Push-pull output, lower valve — driven from line D2; suppressor tied to cathode" }
   # --- transformers and chassis hardware ---
   - { ref: T1, part: "Power transformer", value: "Partridge TH 7550", role: "Mains/HT transformer, 105 / 117 / 225 / 245 V primary taps, 350 V–0–350 V secondary" }
-  - { ref: T2, part: "Output transformer", value: "Partridge TG 6556 / TH 7551", role: "Output transformer, 8 Ω and 16 Ω secondary taps, feedback off 16 Ω" }
+  - { ref: T2, part: "Output transformer", value: "Partridge TG 6556 / TH 7551", role: "Output transformer, 8 Ω and 16 Ω secondary taps, feedback off 16 Ω. The output page covers four models and does not say which of the two numbers the DR504 uses" }
   - { ref: F1, part: "Fuse", value: "3 A slow-blow", role: "Mains fuse (\"SLO-BLO 3A 105-117V\" note on supply sheet)" }
   - { ref: F2, part: "Fuse", value: "1 A", role: "HT fuse, transformer centre tap to chassis" }
-  - { ref: SW1, part: "Toggle switch", value: "DPST", role: "Mains power switch" }
+  - { ref: SW1A, part: "Toggle switch", value: "DPST", role: "Mains power switch, L pole (one switch, two ganged poles)" }
+  - { ref: SW1B, part: "Toggle switch", value: "DPST", role: "Mains power switch, N pole — the other half of SW1A, not a second switch" }
   - { ref: SW2, part: "Toggle switch", value: "SPST", role: "HT standby switch, between reservoir and HT1" }
-  - { ref: LP1, part: "Neon indicator", value: "mains neon", role: "Mains pilot indicator across the primary" }
+  - { ref: LP1, part: "Neon indicator", value: "mains neon", role: "Mains pilot indicator, between the 245 V end of the primary and neutral whichever tap is selected" }
+  - { ref: "—", part: "Voltage selector", value: "245 / 225 / 117 / 105 V", role: "Takes fused L to one of four primary taps; drawn as an arrow, its type not given. The 105 V tap is drawn on the neutral end of the winding, which looks like a drafting slip" }
+  - { ref: "—", part: "Impedance selector", value: "8 / 16 Ω", role: "Speaker impedance selector — named on the output page, its wiring not drawn" }
+  - { ref: "—", part: "Output jacks", value: "shorting type", role: "Speaker outputs — named on the output page, their number and wiring not drawn" }
   # --- SA212 combo-only annotations (not drawn on the DR504 head schematic) ---
   - { ref: "—", part: "Slave output network", value: "3.9 kΩ / 100 Ω", role: "SA212 combo only — 0 dBm slave output off the 16 Ω tap (annotation on output sheet)" }
   - { ref: "—", part: "Polarity switch & cap", value: "0.047 µF", role: "SA212 combo only — mains polarity switch capacitor to earth (annotation on supply sheet)" }

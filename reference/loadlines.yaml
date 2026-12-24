@@ -949,7 +949,7 @@ stages:
   plate_node: BP1
   plate_v: 460.0
   screen_node: SG5
-  screen_v: 451.761
+  screen_v: 451.77
   cathode_node: '0'
   cathode_v: 0.0
   rk_total: null
@@ -963,9 +963,9 @@ stages:
   ot_primary_z: null
   ot_primary_approx: false
   ot_primary_note: Partridge TG 6556 / TH 7551 — Output transformer, 8 Ω and 16 Ω secondary taps, feedback
-    off 16 Ω
-  sim_ip_ma: 96.5557
-  sim_ig2_ma: 6.0671
+    off 16 Ω. The output page covers four models and does not say which of the two numbers the DR504 uses
+  sim_ip_ma: 96.565
+  sim_ig2_ma: 6.0686
 - amp: 'g12'
   name_style: Gemini I G-12-style
   tube: '7591'

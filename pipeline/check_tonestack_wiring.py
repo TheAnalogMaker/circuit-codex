@@ -205,7 +205,7 @@ UNCHECKED_NETWORKS = {
              "returns to the volume top through 100 k and whose wiper goes to chassis. The "
              "Tremolo channel carries its own tone + volume as annotation only. No shared "
              "FMV stack and no lab model.",
-    "dr504": "Plate-driven Hiwatt passive tone stack from the July 1979 preamp sheet: "
+    "dr504": "Plate-driven Hiwatt passive tone stack from the DR504 preamp page: "
              "100 kOhm slope resistor into two 0.047 uF caps (one to the middle/bass "
              "junction, one to ground), 1000 pF and 220 pF treble branch with 220 kOhm "
              "across the 220 kOhm linear treble pot, 22 kOhm down to a 100 kOhm linear "
