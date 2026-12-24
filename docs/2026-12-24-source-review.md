@@ -85,6 +85,7 @@ Fixed:
 - The bias was taken as -62 V. The layout prints -52 V, and the schematic's first digit
   is smudged, so we use -52 V.
 - The jacks' shorting contacts were missing.
+- A misplaced wire joined the tremolo oscillator's plate to the Speed control.
 
 Open: which resistor went into production. The preamp supply also has a second printed
 figure (+420 V beside +440 V). Two simulated voltages stay outside the drawing's 20 %:
@@ -97,6 +98,8 @@ Fixed:
 - The tremolo Intensity control fed the phase inverter. It feeds the junction of the
   output tubes' grid resistors, and is their only path to ground.
 - The input jacks were drawn with shorting contacts. The sheet shows none.
+- The reverb foot switch had no ground lead, so it could not mute the reverb. The G-12
+  page had the same fault and is corrected too.
 - The power switch was described as a two-way ground switch. It is a plain on/off switch.
 - A cathode voltage was quoted whose first digit is a blot.
 - The 6SN7GT page listed the later GTA and GTB types under the GT's ratings. It now also
