@@ -1,0 +1,43 @@
+# Operating-point report for the Hiwatt DR504 "Custom 50".
+#
+# There is NO tabulated valve-pin voltage chart on the three Hiwatt pages
+# (Hiwatt_50w_dr504.pdf). Only two supply figures are printed: 460 V at HT1
+# (after the standby switch) and −36 V on the fixed-bias rail. Both are driven
+# directly as sources in netlist.cir, so every node below carries chart: null
+# and is reported informationally.
+#
+# Output-stage caveat (same EL34 model limitation as amps/dr103): at the
+# printed −36 V bias and ~452 V screen, the single-anchor EL34 model (fitted at
+# Vg2 = 250 V) predicts ~96.6 mA per valve (~44.4 W plate dissipation against
+# the 25 W design-centre limit) and ~6.1 mA screen current (dropping ~6.1 V
+# across each 1 kOhm 5 W screen stopper). The preamp figures are unaffected by
+# the output plate current because both plates sit directly on the driven 460 V
+# rail.
+source: "No tabulated valve-pin voltage chart appears on the three hand-drawn Hiwatt pages (output stage and power supply signed July 1979). Only HT1 (460 V) and fixed bias (−36 V) are printed; both are driven directly in the netlist."
+nodes:
+  BP1:  { chart: null, note: "HT1 — printed 460 V after the standby switch; driven directly. Output-transformer primary DCR is omitted, so both EL34 plates sit here" }
+  BP2:  { chart: null, note: "HT2, after the 100 Ω · 5 W dropper — feeds both EL34 1 kΩ · 5 W screen stoppers and the preamp dropper chain" }
+  BMID: { chart: null, note: "Common negative terminal of the dual 50+50 µF · 450 V HT2/HT3 filter can stacked on the 220 µF · 350 V can, held near half of HT2 by two 220 kΩ balancing resistors" }
+  BP3:  { chart: null, note: "HT3, after the 1 kΩ · 1 W dropper — feeds the phase-inverter plate loads (82 kΩ and 91 kΩ)" }
+  BP4:  { chart: null, note: "V2 common-plate rail, after the first 10 kΩ · 1 W preamp dropper" }
+  BP5:  { chart: null, note: "Rail A, after the second 10 kΩ · 1 W preamp dropper — feeds V1A, V1B, V3A, V3B plate and the top of R18 (1 MΩ)" }
+  P1A:  { chart: null, note: "V1A plate (Brilliant), 220 kΩ load off rail A" }
+  P1B:  { chart: null, note: "V1B plate (Normal), 220 kΩ load off rail A — identical DC idle to V1A" }
+  K1:   { chart: null, note: "Shared V1 cathode over 1.5 kΩ bypassed by 100 µF · 6.3 V (linked by the sheet's C1 arrow)" }
+  P2:   { chart: null, note: "V2 common plate (both halves tied together on one 100 kΩ load) — drives the passive tone stack directly" }
+  K2A:  { chart: null, note: "V2A cathode (Brilliant mixer half) over 1 kΩ bypassed by 0.047 µF · 160 V" }
+  K2B:  { chart: null, note: "V2B cathode (Normal mixer half) over 1 kΩ, unbypassed" }
+  P3A:  { chart: null, note: "V3A plate (driver), 100 kΩ load off rail A" }
+  K3A:  { chart: null, note: "V3A cathode over 1.5 kΩ, unbypassed" }
+  G3B:  { chart: null, note: "V3B grid, biased by the 1 MΩ (to rail A) / 220 kΩ (R1, to ground) divider" }
+  KCF:  { chart: null, note: "V3B cathode over 220 kΩ — the DC reference for both phase-inverter grids, through 100 kΩ (V4A) and 1 MΩ (V4B)" }
+  GV4:  { chart: null, note: "V4A grid — the junction of the 0.047 µF coupler from V3A's plate and the 100 kΩ from V3B's cathode" }
+  PPIA: { chart: null, note: "Phase-inverter plate, 82 kΩ load (V4A, lower output line: D2 / V6 by position on the page; its subscript is cut off)" }
+  PPIB: { chart: null, note: "Phase-inverter plate, 91 kΩ load (V4B, upper output line: D1 / V5 by position on the page; its subscript is cut off)" }
+  KPI:  { chart: null, note: "Phase-inverter shared cathode, above the lifted grid voltage set by V3B" }
+  JPI:  { chart: null, note: "Tail junction between the 22 kΩ tail, 2.2 kΩ to ground and the NFB resistor from the 16 Ω OT tap (DC ground). The NFB resistor's 10 kΩ is an assumption: its printed value is cut off" }
+  GPIB: { chart: null, note: "V4B grid, referred to V3B's cathode through 1 MΩ and AC-tied to JPI through 0.1 µF" }
+  NGA:  { chart: null, note: "V5 grid line, after the 0.047 µF coupler from D1, held at −36 V by the 100 kΩ leak" }
+  NGB:  { chart: null, note: "V6 grid line, after the 0.047 µF coupler from D2, held at −36 V by the 100 kΩ leak" }
+  G5:   { chart: null, note: "V5 control grid after the 22 kΩ stopper (no DC grid current)" }
+  SG5:  { chart: null, note: "V5 screen after the 1 kΩ · 5 W stopper from HT2 (EL34 model predicts ~6.1 mA screen current; see header note)" }
