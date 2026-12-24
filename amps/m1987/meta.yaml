@@ -14,7 +14,7 @@ topology:
   tone_stack: cathode-follower-fmv
 lineage:
   derived_from: ["jtm45"]   # the EL34 evolution of the KT66 JTM45
-  influenced: []
+  influenced: ["m2204"]   # the 2204 is this amplifier with its input stages in series
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)
 sources:

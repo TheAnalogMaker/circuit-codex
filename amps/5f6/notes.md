@@ -1,11 +1,10 @@
 # 5F6 — Tweed Bassman-style
 
 The circuit that made the tweed Bassman famous, and the one revision short of
-the amp everybody copied. Introduced in July 1957, the 5F6 brought in the
-three-knob treble/middle/bass tone stack, the direct-coupled cathode follower
-that drives it, the long-tailed-pair phase inverter and the fixed-bias 5881
-pair — the whole architecture of the 5F6-A, arriving a year early behind a
-mercury-vapour rectifier. Produced 1957–1958.
+the amp everybody copied. Introduced in July 1957, the 5F6 brought in the three-knob treble/middle/bass tone stack and the long-tailed-pair
+phase inverter, and kept the direct-coupled cathode follower and fixed bias of the
+[5E6-A](/amps/5e6a/). That is the whole architecture of the 5F6-A, arriving a year early
+behind a mercury-vapour rectifier. Produced 1957–1958.
 
 ## Circuit walkthrough (short form)
 

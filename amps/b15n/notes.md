@@ -253,5 +253,5 @@ printings of one revision, and it is recorded rather than averaged.
 Both sheets are Ampeg's own published schematics, and neither is reproduced
 here. The title-block transcriptions, the links and the full value reading are
 listed under Sources on this page; the line's chronology and its other
-revisions — B-15NB, B-15NC, B-15NF, B-15S and the 1997 reissue — are on the
-Portaflex family page.
+revisions — B-15NB, [B-15NC](/amps/b15nc/), [B-15NF](/amps/b15nf/), B-15S and the 1997 reissue — are
+on the Portaflex family page.

@@ -14,7 +14,7 @@ topology:
   tone_stack: top-cut
 lineage:
   derived_from: []   # no documented derivation from another circuit in this corpus
-  influenced: []
+  influenced: ["ac30"]   # the AC15 scaled up
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)
 sources:
