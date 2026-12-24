@@ -89,9 +89,7 @@ slow-blow fuse and an AC switch sit ahead of the primary.
 
 ## The heater circuit, read off the Vibro-Champ's own sheet
 
-The Champ AA764 layout sheet exists only as a 2171 px copy that does not
-resolve the socket pins, so the Champ's heater layer stays marked as unread.
-The Vibro-Champ's page of the same drawing family was found at 6480 × 4058
+The Champ AA764 layout sheet exists only as a 2171 px copy that is hard to read at the socket pins. The Vibro-Champ's page of the same drawing family was found at 6480 × 4058
 (708 ppi), and its heater circuit is read from that: one green transformer lead
 meets the red-yellow HT centre tap at a solder point and goes to a ground
 arrow; the other green runs up to the pilot light, whose far terminal goes to a

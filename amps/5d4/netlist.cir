@@ -1,0 +1,74 @@
+* 5D4 (Tweed Super-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5D4
+* (I-ED) layout and schematic facts (see meta.yaml sources); no drawing reproduced.
+*
+* DC conventions:
+*  - B+1 driven at +370 V, printed on I-ED page 1 (layout); downstream nodes DERIVED.
+*  - Output-transformer primary DCR omitted (6L6G plate nodes = B+1).
+*  - Output tubes are lettered 6L6G on both pages; the 6L6-family 5881 model stands in.
+*  - Each 12AY7 has its plates (pins 1-6) and cathodes (pins 3-8) strapped; the
+*    two grids are separate, jack 1 on pin 7 (section A), jack 2 on pin 2 (B).
+*  - Nothing plugged in: jack 1's contact grounds its tip and jack 2's ties its
+*    tip to jack 1's, so all four input grids are at node 0 and the 1 MΩ leaks
+*    RG1-RG4 are shorted. The sheet draws the leaks and the contacts.
+*  - Feedback resistor RNFB (1 MΩ) runs from the OT secondary live lead (DC
+*    ground through the winding) to V4's grid (G6A). Its polarity is not printed.
+*  - Filter caps (four 16 µF/450 V cans: C10 and C11 on B+1, C12 on B+2, C13 on
+*    B+3, on both pages) are open at DC and omitted from the solver.
+*  - DC-open caps with both leads on named DC nodes are modelled (C1, C4, C9, C7, C8, C14).
+*  - No grid-current model (models/METHODOLOGY.md), so G3A/GPI/G6A/G6B sit at 0 V.
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 370
+
+* rail droppers — two 10 kΩ 1 W resistors (page 2 wattage; unprinted on page 1)
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+
+* V1 12AY7 — Channel 1, plates and cathodes tied (no grid stoppers)
+RL1 BP3 PAY1 100k
+XV1A PAY1 0 KAY 12AY7
+XV1B PAY1 0 KAY 12AY7
+
+* V2 12AY7 — Channel 2, plates and cathodes tied (no grid stoppers)
+RL2 BP3 PAY2 100k
+XV2A PAY2 0 KAY 12AY7
+XV2B PAY2 0 KAY 12AY7
+
+* Shared cathode for all four 12AY7 triodes: 470 Ω 1 W bypassed by 25 µF 25 V
+RK1 KAY 0 470
+
+* V3A 12AX7 driver — grid returns to ground through both 1 MΩ volume pots
+RL3 BP3 P3A 100k
+XV3A P3A G3A K3A 12AX7
+RV1 G3A 0 1meg
+RV2 G3A 0 1meg
+RK2 K3A 0 1.5k
+
+* V3B 12AX7 self-balancing paraphase inverter — unbypassed 1.5 kΩ cathode
+* Grid sits at the junction of 220 kΩ (V4 grid leak) and 270 kΩ (V5 grid leak),
+* returning to ground through 50 kΩ (both pages print 50 K).
+RL4 BP3 P3B 100k
+XV3B P3B GPI K3B 12AX7
+RK3 K3B 0 1.5k
+RPA G6A GPI 220k
+RPB G6B GPI 270k
+RPT GPI 0 50k
+
+* Feedback: 1 MΩ from OT secondary live lead (DC ground) to V4 grid
+RNFB G6A 0 1meg
+
+* 6L6G pair — plates at B+1, screens at B+2, shared 250 Ω 10 W cathode
+XV4 BP1 BP2 G6A K66 5881
+XV5 BP1 BP2 G6B K66 5881
+RK66 K66 0 250
+
+* DC-open caps (both leads on named DC nodes)
+C1  KAY 0 25u
+C4  K3A 0 25u
+C9  K66 0 25u
+C7  P3A G6A 0.05u
+C8  P3B G6B 0.05u
+C14 P3A P3B 100p

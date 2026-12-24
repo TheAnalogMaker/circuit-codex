@@ -40,8 +40,7 @@ pair of stages onto **one** 820 Ω resistor and **one** 25 µF bypass can:
 
 Both ends of each pair are printed at the same +2.0 V, which is what a shared
 node means. The consequence is worth stating plainly: the two stages on a shared
-resistor are not independent. Each one's current sets the other's bias, so the
-two are half as deeply biased as a private 820 Ω would make them, and anything
+resistor are not independent. Each one's current sets the other's bias, so the two sit at a deeper bias than a private 820 Ω would give either one, and anything
 that changes one — a swapped tube, a hotter section — moves the other with it.
 
 ## Reverb and tremolo
@@ -103,10 +102,8 @@ Fender put "AB763" on more than one drawing. The blackface
 [Deluxe Reverb](/amps/ab763/) carries it too, and the two amps share the
 generation's recipe — fixed bias, a long-tailed-pair inverter, tube reverb and
 tremolo, the same tone-stack ladder — but they are not the same circuit and
-neither is descended from the other. The Deluxe Reverb is a cathode-cool
-22-watt amp on two 6V6GTs, a GZ34 rectifier and two-knob tone stacks; this is an
-85-watt amp on four 6L6GCs, silicon rectification, three-knob stacks, and a
-preamp with two extra gain stages to feed them. The archive keeps the bare
+neither is descended from the other. The Deluxe Reverb is a 22-watt amp on two 6V6GTs, a GZ34 rectifier and two-knob tone stacks; this is an
+85-watt amp on four 6L6GCs, silicon rectification and three-knob stacks. The archive keeps the bare
 `ab763` for the Deluxe Reverb, which reached it first, and qualifies this one by
 its model.
 

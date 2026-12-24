@@ -130,9 +130,7 @@ netlist both say it belongs.
 
 The drawing prints a comprehensive per-pin voltage chart, values ±20 %, read
 to ground with an electronic voltmeter — the notice Fender printed on its
-charts throughout this period — and considerably more complete than the
-5F2-A's undocumented single-ended predecessor or the AC15's five scattered
-annotations. The simulation reproduces every gated node, nine in all, inside the
+charts throughout this period — and considerably more complete than the AC15's five scattered annotations. The simulation reproduces every gated node, nine in all, inside the
 sheet's ±20 % (worst nodes: the cathodyne's tail junction, 12.1 %, and its
 cathode pin, 11.0 %, both simulated high; then the cathodyne plate, 4.5 %, and
 V1B's cathode, 3.9 %, where the feedback resistor is a second path to ground;
@@ -174,6 +172,5 @@ the schematic and on the board.
 No ancestor appears on this site: the 5F2-A is the Princeton this circuit
 replaces, but it is explicitly not a derivation of it (see above). Forward,
 the AA964 blackface Princeton keeps this circuit's fixed-bias 6V6 pair and its
-cathodyne almost unchanged, refining only the rectifier (5Y3GT → GZ34) and the
-exact cathode-network values; the AA964's 1 kΩ cathodyne cathode resistor is
+cathodyne almost unchanged, changing the rectifier (5Y3GT → GZ34); the AA964's 1 kΩ cathodyne cathode resistor is
 the same value the 6G2's own layout page prints.

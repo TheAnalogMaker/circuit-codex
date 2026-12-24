@@ -15,10 +15,10 @@ roadmap once the amp corpus is established.
 stat block is generated from this repository at deploy time (circuit count,
 comparison count, CC0 tube models, history-tier rows). Do not restate those
 numbers here — they rot the first time a circuit lands. Every documented amp
-carries a redrawn KiCad schematic, an ngspice netlist, a redrawn board-layout
-diagram, structured metadata, and a circuit walkthrough. Each page
+carries a redrawn KiCad schematic, an ngspice netlist, structured metadata, and a
+circuit walkthrough, and most carry a redrawn board-layout diagram. Each page
 states separately whether the drawings agree, whether the voltages match published
-figures, whether anybody compared it line by line with the factory drawing, and
+figures, whether it was compared line by line with the factory drawing (an AI-assisted review), and
 who has built or measured one. It is a reference and may contain errors. Browse the live corpus at
 [circuitcodex.com](https://circuitcodex.com).
 

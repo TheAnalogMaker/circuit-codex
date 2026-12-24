@@ -13,8 +13,7 @@ topology:
   phase_inverter: cathodyne
   tone_stack: cathode-follower-tb
 lineage:
-  derived_from: []   # within-family predecessors (the wide-panel 5B4/5C4/5D4) are
-                     # history-tier rows with no landed circuit to point at
+  derived_from: ["5d4"]   # the last wide-panel Super; its paraphase inverter gives way to a cathodyne here
   influenced: ["5f4"]  # the 5F4 is this circuit's direct successor: same two-channel
                        # 12AY7 front end, same cathode-follower treble/bass network,
                        # same driver + split-load cathodyne, same selenium bias
