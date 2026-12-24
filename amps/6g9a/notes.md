@@ -95,8 +95,8 @@ does not meaningfully shift any voltage downstream.
 ## Power supply and bias
 
 The power transformer (`125P6A`, 330–0–330 V AC high-voltage secondary printed
-on the layout page) feeds a **GZ34** full-wave rectifier. Its 5 V heater winding floats
-at B+ on pins 2 and 8; the 6.3 V heater winding is centre-tapped to ground and
+on the layout page) feeds a **GZ34** full-wave rectifier. Its heater winding floats
+at B+ on pins 2 and 8 (5 V, the GZ34's rating; the drawing prints no figure); the 6.3 V heater winding is centre-tapped to ground and
 feeds the 6.3 V pilot light and every heater except the GZ34's. The mains side carries a 2 A
 fuse in one lead, an SPST AC power switch in the other, and a two-position SPDT
 ground switch connecting a 0.05 µF · 600 V capacitor from chassis ground to

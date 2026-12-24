@@ -5,7 +5,7 @@ family: other
 era:
   start: 1961
   end: 1963
-wattage: 30
+wattage: 30   # low end of the field guide's 30-35 W range; neither H-FA page prints a power rating
 tubes: [7025, 7025, 12AX7, 12AX7, 6L6GC, 6L6GC, GZ34]
 topology:
   rectifier: { kind: tube, type: "GZ34" }
