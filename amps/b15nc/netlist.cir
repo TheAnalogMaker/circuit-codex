@@ -1,0 +1,110 @@
+* b15nc (Ampeg B-15NC Portaflex-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from facts read off the
+* published Ampeg factory drawing marked "1164", headed "MODEL B-12NC - B-15NC"
+* (see meta.yaml). No drawing is reproduced.
+*
+* Component designators are sequential (R1..R40, C1..C24, VR1..VR7, J1..J5,
+* SW1..SW3, V1..V6, T1..T2): sheet 1164 letters only valves (V1..V6),
+* transformers (PT-108, OT208) and the #1847 pilot lamp.
+*
+* DC conventions: ONE node is driven at the value printed on sheet 1164:
+*   BP1 = +440 V — the 5AR4 cathode / C20 40 uF reservoir, which is also the
+*         OT208 primary centre tap and (omitting OT primary DCR) both 6L6GC
+*         anodes. Sheet 1164 prints 440 V on this rail and 430 V at both
+*         6L6GC anodes; the 10 V difference is the OT208 half-primary DCR drop
+*         (about 160 Ohm at ~63 mA).
+*
+* SUPPLY CHAIN, as drawn:
+*   BP1 (+440 V) -> R38 1 kOhm 10 W -> BP2 (screen supply rail, C21 40 uF)
+*   BP2 -> R36 1.5 kOhm -> G2OUT (both 6L6GC screens, printed 425 V)
+*   BP2 -> R39 22 kOhm 1 W -> BP4 (driver rail, C22 20 uF, both 47 kOhm loads)
+*   BP2 -> R40 22 kOhm 1 W -> BP3 (preamp rail, C23 20 uF, four 470 kOhm loads)
+*
+* MODELLED CAPS: DC-open caps where both leads land on named DC nodes (filter
+* cans C20-C23, paraphase coupler C15, driver cathode bypass C16, driver-to-
+* output couplers C17/C18, output cathode bypass C19).
+*
+* NOT MODELLED: heaters (6.3 V winding, #1847 pilot, VR7 100 Ohm hum balance
+* elevated to KOUT), mains switching/fuse/anti-hum cap (SW2, SW3, C24), 5AR4
+* rectifier (V6) and PT-108 (T1), speaker/EXT. SPKR. jack/4-pin plug interlock,
+* EXT. AMP. jack (J4), input jacks (J1-J3) and stoppers/shunts (R1-R3), and the
+* passive tone/volume networks (lumped grid returns RG1B, RG2B, RG3A stand in
+* for the DC paths through those pots and resistors; with no grid-current model
+* their exact resistances do not move the operating point).
+.include models/6sl7gt.inc
+.include models/6l6gc.inc
+
+VBP1 BP1 0 DC 440
+
+* --- supply chain -------------------------------------------------------------
+C20 BP1 0 40u
+R38 BP1 BP2 1k
+C21 BP2 0 40u
+R36 BP2 G2OUT 1.5k
+R39 BP2 BP4 22k
+C22 BP4 0 20u
+R40 BP2 BP3 22k
+C23 BP3 0 20u
+
+* --- V1, channel 1 (6SL7: pins 1/2/3 first stage, pins 4/5/6 second stage) ---
+R5 BP3 P1A 470k
+XV1A P1A G1A K1A 6SL7GT
+R4 G1A 0 5.6meg
+R6 K1A 0 2.2k
+
+R11 BP3 P1B 470k
+XV1B P1B G1B K1B 6SL7GT
+RG1B G1B 0 390k
+R12 K1B 0 5.6k
+
+* --- V2, channel 2 (6SL7: pins 1/2/3 first stage, pins 4/5/6 second stage) ---
+R15 BP3 P2A 470k
+XV2A P2A G2A K2A 6SL7GT
+R14 G2A 0 2.2meg
+R16 K2A 0 2.2k
+
+R21 BP3 P2B 470k
+XV2B P2B G2B K2B 6SL7GT
+RG2B G2B 0 390k
+R22 K2B 0 5.6k
+
+* --- V3, driver and self-balancing paraphase inverter (6SL7GT) ----------------
+* V3A (pins 1/2/3): driver half. Grid receives the channel mixing bus (both
+* 270 kOhm mixing resistors to 1 MOhm volume pots, lumped at 135 kOhm).
+* Cathode sits on R24 220 Ohm stacked above V3B's cathode node K3B, and
+* receives global NFB resistor R37 10 kOhm from OT208 16 Ohm tap (DC 0 V).
+* V3B (pins 4/5/6): inverted half, 470 kOhm grid leak, shared 1 kOhm // 25 uF.
+R25 BP4 P3A 47k
+XV3A P3A G3A K3A 6SL7GT
+RG3A G3A 0 135k
+R24 K3A K3B 220
+R37 K3A 0 10k
+
+R26 BP4 P3B 47k
+XV3B P3B G3B K3B 6SL7GT
+R27 G3B 0 470k
+R28 K3B 0 1k
+C16 K3B 0 25u
+
+* Self-balancing paraphase divider across the two driver anodes
+R29 P3A NPP 470k
+R30 NPP P3B 510k
+C15 NPP G3B 0.022u
+
+* --- V4, V5 push-pull 6L6GC output stage, CATHODE-BIASED ----------------------
+* Shared 250 Ohm 10 W cathode resistor bypassed by 50 uF 50 V. Both screens
+* fed together through R36 1.5 kOhm from BP2.
+R32 G4N 0 270k
+R31 G4N G4 1k
+XV4 BP1 G2OUT G4 KOUT 6L6GC
+
+R34 G5N 0 270k
+R33 G5N G5 1k
+XV5 BP1 G2OUT G5 KOUT 6L6GC
+
+R35 KOUT 0 250
+C19 KOUT 0 50u
+
+* Driver-plate -> output-grid couplers
+C17 P3A G4N 0.022u
+C18 P3B G5N 0.022u

@@ -1,0 +1,50 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: b15nc
+name_style: "Ampeg B-15NC Portaflex-style"
+family: other
+era:
+  start: 1964
+  end: 1965
+wattage: 25
+tubes: [6SL7, 6SL7, 6SL7, 6L6GC, 6L6GC, 5AR4]
+topology:
+  rectifier: { kind: tube, type: "5AR4" }
+  bias: cathode              # shared 250 Ω · 10 W resistor bypassed by 50 µF · 50 V
+  phase_inverter: paraphase  # self-balancing (floating) paraphase: 470 kΩ / 510 kΩ
+                             # divider strung across the two V3 anodes feeds V3B
+                             # grid through a 0.022 µF coupling capacitor
+  tone_stack: per-channel-tb # each channel carries its own passive Bass + Treble
+                             # network between its first and second 6SL7 stages,
+                             # with the 1 MΩ Volume pot after the second stage
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: us
+  designators: sequential    # sheet 1164 letters only valves (V1..V6), iron
+                             # (PT-108, OT208) and the #1847 pilot lamp, so all
+                             # passive refs are sequential (R1..R40, C1..C24,
+                             # VR1..VR7, J1..J5, SW1..SW3)
+sources:
+  - desc: "Ampeg, \"MODEL B-12NC — B-15NC\" factory schematic (sheet 1164). Carries the Ampeg Co., Inc., Industrial Park, Linden, N.J. block and the note \"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED\". Supplies every component value, the annotated DC pin and rail voltages, the transformer part numbers (power transformer PT-108, output transformer OT-208) and the shared cathode-biased 6L6GC output stage. The sheet covers both the 12-inch B-12NC and the 15-inch B-15NC with one circuit diagram and prints no component designators (only V1–V6, PT-108, OT208 and #1847), no resistor wattages other than those noted on the parts list, no capacitor voltage ratings except the electrolytics, no pot tapers and no meter-sensitivity note. Not reproduced here."
+    url: "https://ampeg.com/data/6/0a0005091412661ff6c6cb01e/application/pdf/"
+  - desc: "Wikipedia, \"Ampeg Portaflex\". Supplies the 1964 model chronology and 25 W rating: the line returned to a tube rectifier and moved to a printed circuit board in 1964."
+    url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
+  - desc: "RCA, 6SL7-GT data sheet (November 5, 1954). Supplies the published Class A1 anchor for the site's 6SL7GT tube model (Va = 250 V, Vg = −2 V, Ia = 2.3 mA, rp = 44 kΩ, gm = 1600 µmho, µ = 70) and the 8BD basing used to assign pins 1–3 and 4–6."
+    url: "https://frank.pocnet.net/sheets/049/6/6SL7GT.pdf"
+  - desc: "RCA, 6L6-GC data sheet (DATA 1, 8-60). Supplies the published Class A1 anchor for the site's 6L6GC output-tube model (Va = 250 V, Vg2 = 250 V, Vg1 = −14 V, Ia = 72 mA, Ig2 = 5 mA, gm = 6000 µmho) and maximum ratings."
+    url: "https://frank.pocnet.net/sheets/049/6/6L6GC.pdf"
+  - desc: "General Electric, 5AR4 data sheet. Confirms the 5AR4 shares the EIA 5DA octal basing and 5.0 V, 1.9 A ratings of the GZ34, so this page maps the sheet's 5AR4 to the site's GZ34 reference entry."
+    url: "https://frank.pocnet.net/sheets/093/5/5AR4.pdf"
+verification:
+  status: draft   # Every annotated voltage on sheet 1164 simulates inside ±20 %
+                  # (worst preamp plate +12.3 %, screen node −2.2 %, driver
+                  # nodes −4.7 % to +4.6 %, output cathode −7.4 %), with no
+                  # disputed nodes. Kept draft until human maintainer review:
+                  # sheet 1164 omits most wattages, film-capacitor voltage
+                  # ratings, pot tapers and meter sensitivity; the middle digit
+                  # of channel 2's tone-network shunt resistor (R19) is smudged
+                  # on the scan; and no factory board-layout drawing is
+                  # included here.
+added: 2026-12-24
+contributors: [TheAnalogMaker]

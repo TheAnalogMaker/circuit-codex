@@ -228,6 +228,13 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "b15nc": "Per-channel James/Baxandall bass+treble network between V1A/V2A and "
+             "V1B/V2B (sheet 1164): 220 kOhm into a 1 MOhm Bass pot bridged by "
+             "0.001 uF and 0.01 uF with a 22 kOhm foot, 470 pF into a 1 MOhm "
+             "Treble pot with a 0.0047 uF foot, and a 120 kOhm wiper link — plus "
+             "an extra 270 kOhm shunt resistor from the Bass wiper node to ground "
+             "(middle digit smudged on channel 2). The site's James lab model "
+             "does not include that shunt resistor.",
 }
 
 

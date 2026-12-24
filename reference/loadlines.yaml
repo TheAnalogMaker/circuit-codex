@@ -911,6 +911,32 @@ stages:
     scan
   sim_ip_ma: 28.8742
   sim_ig2_ma: 0.8467
+- amp: 'b15nc'
+  name_style: Ampeg B-15NC Portaflex-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 440.0
+  screen_node: G2OUT
+  screen_v: 415.66
+  cathode_node: KOUT
+  cathode_v: 33.333
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Ampeg OT208 — Push-pull output transformer, centre-tapped primary, 0 / 8 Ω / 16 Ω secondary
+  sim_ip_ma: 62.8304
+  sim_ig2_ma: 3.8364
 - amp: 'dr103'
   name_style: Hiwatt Custom 100-style
   tube: 'EL34'
