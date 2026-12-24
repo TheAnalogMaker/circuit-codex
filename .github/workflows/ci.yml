@@ -43,7 +43,7 @@ jobs:
       # sync or the copies drift from the corpus (caught here, not after the build).
       - run: node scripts/sync-assets.mjs
         working-directory: site
-      - run: git diff --exit-code -- site/public/schematics
+      - run: git diff --exit-code -- site/public/schematics site/public/sheets
       # The tone-stack lab plots a fixed network and fills its values from each
       # amp's BOM by reference designator. This rebuilds the nets the schematic
       # actually draws and fails if a drawing wires those designators into a
@@ -208,4 +208,4 @@ jobs:
       # The build's first step is sync-assets.mjs, which copies every amps/<id>/
       # schematic.kicad_sch to the copy KiCanvas actually serves. Both copies are
       # committed, so this proves the published one is the corpus's one.
-      - run: git diff --exit-code -- site/public/schematics
+      - run: git diff --exit-code -- site/public/schematics site/public/sheets

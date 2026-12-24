@@ -48,7 +48,7 @@ const missing = amp.hasLayout ? items.filter((i) => i.ref && i.ref !== '—' && 
 
   <section class="page">
     <header><h1>{id} schematic</h1><p>{m.name_style}</p></header>
-    <img class="fit" src={`/schematics/${amp.id}.svg`} alt={`${id} schematic with voltages at the tube pins`} />
+    <img class="fit" src={`/sheets/${amp.id}.svg`} alt={`${id} schematic with voltages at the tube pins`} />
     <p class="warn"><strong>Lethal voltages.</strong> Filter capacitors stay charged after the amplifier is
       unplugged. This drawing is redrawn from published sources and may contain errors: check every
       connection, value and capacitor's polarity yourself before you apply power.</p>

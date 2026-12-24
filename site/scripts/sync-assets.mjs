@@ -1,6 +1,6 @@
 // Copy corpus assets into public/ so the site can serve them:
 //   amps/<id>/schematic.kicad_sch -> public/schematics/<id>.kicad_sch  (KiCanvas)
-//   amps/<id>/schematic.svg       -> public/schematics/<id>.svg        (drawn sheet, where there is one)
+//   amps/<id>/schematic.svg       -> public/sheets/<id>.svg            (drawn sheet, where there is one)
 //   amps/<id>/layout.svg          -> public/layouts/<id>.svg           (board diagram)
 //   amps/<id>/layout-sheet.svg    -> public/layouts/<id>-sheet.svg     (same board,
 //                                                       era layout-sheet style)
@@ -12,8 +12,11 @@ import path from 'node:path';
 
 const ampsDir = path.resolve(process.cwd(), '..', 'amps');
 const schemaOut = path.resolve(process.cwd(), 'public', 'schematics');
+// Not beside the KiCad files: _headers types everything under /schematics/ as text.
+const sheetOut = path.resolve(process.cwd(), 'public', 'sheets');
 const layoutOut = path.resolve(process.cwd(), 'public', 'layouts');
 fs.mkdirSync(schemaOut, { recursive: true });
+fs.mkdirSync(sheetOut, { recursive: true });
 fs.mkdirSync(layoutOut, { recursive: true });
 
 let nSch = 0;
@@ -26,7 +29,7 @@ for (const d of fs.readdirSync(ampsDir, { withFileTypes: true })) {
     nSch += 1;
   }
   const sheet = path.join(ampsDir, d.name, 'schematic.svg');
-  if (fs.existsSync(sheet)) fs.copyFileSync(sheet, path.join(schemaOut, `${d.name}.svg`));
+  if (fs.existsSync(sheet)) fs.copyFileSync(sheet, path.join(sheetOut, `${d.name}.svg`));
   for (const [src, out] of [['layout.svg', `${d.name}.svg`],
                             ['layout-sheet.svg', `${d.name}-sheet.svg`]]) {
     const lay = path.join(ampsDir, d.name, src);
