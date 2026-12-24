@@ -1,0 +1,32 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "6g11"
+name_style: "Brown Vibrolux-style"
+family: other
+era:
+  start: 1961
+  end: 1963
+wattage: 30
+tubes: [7025, 7025, 12AX7, 12AX7, 6L6GC, 6L6GC, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: per-channel-tb
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: us
+  designators: functional
+sections:
+  V3A: "excluded — tremolo phase-shift oscillator: a running oscillator has no static DC operating point; its 470 kΩ plate load taps the driven screen node BS"
+  V3B: "excluded — tremolo cathode follower: its grid is direct-coupled to V3A's running plate and its plate sits on the driven screen node BS, so it has no static DC operating point and excluding it moves no modelled node"
+sources:
+  - desc: "Fender, \"Vibrolux\" Model 6G11 schematic and layout (drawing code I-FA, marked \"P/B\"). Supplies every component value, the printed voltage chart, the socket pin numbering and the transformer and choke part numbers (\"TR1-125P6A\" power transformer, \"TR2-125C3A\" choke, \"TR3-45217\" output transformer). The power transformer's high-voltage secondary (\"330 V. AC\" per leg), the mains cord label (\"AC CORD-117 VOLTS AC\") and the speaker jack labels (\"SPKR.\" and \"EXT. SPKR.\") appear on the layout page only; the part-number box and the patent line (\"CIRCUIT PATENT #2817708\") appear on the schematic page only. The layout page prints +365 V on the left 6L6GC plate and +363 V on the right; the schematic prints +365 V on both. On the Intensity control's shunt capacitor, the layout prints \".05-200\" clearly while the schematic's last digit is slightly blotted (\".05\" or \".06\"). The sheet's notice: voltages read to ground with an electronic voltmeter, values ±20%, all resistors ½ W 10% and all capacitors at least 400 V unless marked."
+    url: "https://shop.vintagefenderamprepair.com/pages/schematics-and-layout-diagrams"
+  - desc: "Mojotone, Fender Field Guide, \"Brownface Vibrolux\". Supplies the 6G11 production window (1961–1963), the 1×12-inch combo format, the brownface two-channel panel layout (Normal, Bright, Speed, Intensity) and the nominal 30 W rating."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-brownface-vibrolux"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

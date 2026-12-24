@@ -1,0 +1,21 @@
+# amps/6g11/sch_map.yaml — schematic <-> netlist reconciliation.
+# See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP                 # OT primary, V5 plate end — primary DCR omitted
+  T2.2: BP                 # OT primary centre tap (+365 V)
+  T2.3: BP                 # OT primary, V6 plate end
+  T2.4: "0"                # OT secondary hot — secondary DCR folded into ground
+                           # (RNFB's DC return)
+
+series_bridge:
+  # The 1 M input leaks hang from jack 1's tip, jack side of the jack-1 68 k,
+  # as both I-FA pages draw them; the stopper carries no DC grid current.
+  R1: "68 k Normal jack-1 grid stopper — netlist node GN1 runs through it to the 1 M leak at jack 1's tip"
+  R3: "68 k Bright jack-1 grid stopper — netlist node GB1 runs through it to the 1 M leak at jack 1's tip"
+
+element_pins:
+  # V1B and V2B have no fixed grid leak resistor on the drawing; each grid
+  # returns to ground through its 1 M-A Volume pot (wiper -> track -> grounded lug).
+  RGN2: [VR3.2, VR3.3]
+  RGB2: [VR6.2, VR6.3]

@@ -1,0 +1,86 @@
+* 6G11 (Brown Vibrolux-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "Vibrolux" Model 6G11 (I-FA) schematic and layout values; no drawing reproduced.
+*
+* Tubes: V1 and V2 are labelled 7025 (equivalent to 12AX7; clean-room 12AX7
+* model used). V4 is a 12AX7 long-tailed-pair phase inverter. V5 and V6 are
+* 6L6GC power tubes. V7 is a GZ34 rectifier (not modelled in DC).
+*
+* Supply rails: BP (+365 V, reservoir and OT centre tap) and BS (+364 V, after
+* filter choke TR2-125C3A, whose DCR is not printed) are driven. BC (+310 V) and
+* BD (+275 V) are solved through the printed 10 kOhm / 1 W droppers RD1 and RD2.
+* The -45 V fixed-bias supply (100 kOhm 5%, diode, 25 uF / 50 V with + to
+* ground, 43 kOhm 5% bleeder) is replaced by an ideal -45 V source.
+*
+* EXCLUDED — V3 (12AX7 tremolo oscillator V3A and direct-coupled cathode
+* follower V3B). V3A is a running phase-shift oscillator with no static DC
+* point, and V3B's grid connects directly to V3A's plate. Both plate loads tap
+* the driven screen node BS (+364 V), so excluding V3 moves no modelled node.
+*
+* Tone stacks, volume pots and the tremolo Intensity control are omitted from
+* the DC netlist (DC-isolated by coupling/tone caps or zero grid current);
+* V1B and V2B grids return to ground through their 1M-A volume pots, modelled
+* here as ideal 0 V grid returns (RG1B/RG2B in the schematic map).
+.include models/12ax7.inc
+.include models/6l6gc.inc
+
+VBP BP 0 DC 365
+VBS BS 0 DC 364
+VBIAS NBIAS 0 DC -45
+
+* Rail dropper chain: BS (+364 V) -> 10k-1W -> BC (+310 V) -> 10k-1W -> BD (+275 V)
+RD1 BS BC 10k
+RD2 BC BD 10k
+
+* --- V1 (7025 = 12AX7), Normal channel ---
+RL1 BD PN1 100k
+CS1 BD PN1 0.003u
+XV1A PN1 GN1 KN1 12AX7
+RG1 GN1 0 1meg
+RK1 KN1 0 1500
+CK1 KN1 0 25u
+
+RL2 BD PN2 100k
+XV1B PN2 GN2 KR 12AX7
+RGN2 GN2 0 1meg
+
+* --- V2 (7025 = 12AX7), Bright channel ---
+RL3 BD PB1 100k
+XV2A PB1 GB1 KB1 12AX7
+RG2 GB1 0 1meg
+RK2 KB1 0 1500
+CK2 KB1 0 25u
+
+RL4 BD PB2 100k
+XV2B PB2 GB2 KR 12AX7
+RGB2 GB2 0 1meg
+
+* Shared V1B/V2B recovery cathode (boxed B on schematic)
+RK3 KR 0 820
+CK3 KR 0 25u
+
+* --- V4 (12AX7), long-tailed-pair phase inverter ---
+RLA BC PPIA 82k
+XV4A PPIA GPIA KPI 12AX7
+RGA GPIA JPI 1meg
+RLB BC PPIB 100k
+XV4B PPIB GPIB KPI 12AX7
+RGB GPIB JPI 1meg
+RTAIL KPI JPI 820
+RT2 JPI NFB 6.8k
+RNF1 NFB 0 1500
+RNFB NFB 0 56k
+CPP PPIA PPIB 100p
+CNFB NFB GPIB 0.1u
+
+* --- V5 / V6 (6L6GC), push-pull fixed-bias output stage ---
+RG5 NBIAS G51 220k
+RSC1 BS S51 470
+XV5 BP S51 G51 0 6L6GC
+
+RG6 NBIAS G61 220k
+RSC2 BS S61 470
+XV6 BP S61 G61 0 6L6GC
+
+C1 PPIA G51 0.1u
+C2 PPIB G61 0.1u

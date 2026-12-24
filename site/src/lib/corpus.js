@@ -1398,6 +1398,21 @@ const TONE_STACK_GATE_EXTRAS = [
     midLeg: { kind: 'fixed', ref: 'RTN4' },
   },
   {
+    // The 6G11 Normal channel: the same tapped-ladder network on a 350 kΩ
+    // Treble pot with a 70 kΩ tap, 0.1 µF from slope foot to tap, 0.05 µF to
+    // the 6.8 kΩ Bass foot, and 0.005 µF from the cold lug to ground.
+    id: '6g11', kind: 'tb', wiring: 'tapped-ladder', channel: 'normal',
+    refs: { slope: 'RSN', trebleCap: 'CTN1', treblePot: 'VR2', bassCap: 'CTN2', bassPot: 'VR1', midCap: 'CTN3', trebleBleedCap: 'CTN4' },
+    midLeg: { kind: 'fixed', ref: 'RBN' },
+  },
+  {
+    // The 6G11 Bright channel: identical tapped-ladder topology (its 47 pF
+    // bright cap sits across the Volume pot downstream, not in the stack).
+    id: '6g11', kind: 'tb', wiring: 'tapped-ladder', channel: 'bright',
+    refs: { slope: 'RSB', trebleCap: 'CTB1', treblePot: 'VR5', bassCap: 'CTB2', bassPot: 'VR4', midCap: 'CTB3', trebleBleedCap: 'CTB4' },
+    midLeg: { kind: 'fixed', ref: 'RBB' },
+  },
+  {
     // The brown-Tolex 6G4/6G5 network: a 0.05 µF coupler from the plate into
     // the stack, the Treble pot across the treble-cap output and the slope
     // foot, and a Bass DIVIDER from the slope foot to ground — 0.01 µF across

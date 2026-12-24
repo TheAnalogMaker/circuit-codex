@@ -465,6 +465,32 @@ stages:
     node
   sim_ip_ma: 47.3151
   sim_ig2_ma: 2.9591
+- amp: '6g11'
+  name_style: Brown Vibrolux-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP
+  plate_v: 365.0
+  screen_node: S51
+  screen_v: 363.988
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G51
+  grid_v: -45.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -45.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 45217 — Push-pull output (factory label TR3-45217)
+  sim_ip_ma: 12.6715
+  sim_ig2_ma: 0.0246
 - amp: '6g2'
   name_style: Brown Princeton-style
   tube: '6V6GT'
