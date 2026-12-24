@@ -203,6 +203,10 @@ UNCHECKED_NETWORKS = {
            "reaches the volume wiper through 500 pF (H-FA, both pages). Walked as a "
            "treble-cut until the 2026-10-03 V1 audit found both drawings had it wrong. "
            "No lab model.",
+    "6g10": "Single-knob blend, the 5F2-A and 5F10 network: the 1 M tone pot's wiper sits "
+            "on the volume's top lug with the 0.02 uF coupler, one end bleeds to ground "
+            "through 0.005 uF and the other reaches the volume wiper through 500 pF "
+            "(D-FB schematic). No lab model.",
     "ga8-gibsonette": "Single-knob blend, the 5F10's network with a 0.0047 uF cut: the 1 M "
                       "linear tone pot's wiper sits on the volume's top lug, one end bleeds "
                       "to ground through 0.0047 uF and the other reaches the volume wiper "

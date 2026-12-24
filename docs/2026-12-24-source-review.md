@@ -109,3 +109,26 @@ Open: as printed, the tremolo oscillator cannot work, because one junction is ti
 straight to ground. A resistor is evidently missing from the sheet. The later R-12-RM page
 shows 120K there, but the May 1961 value is unknown. We draw the sheet as printed and
 say so.
+
+### 6G10 (Fender drawing D-FB, schematic only)
+
+Every connection and part value matched. Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- The 350 V printed at the output plate was missing from the sheet.
+- The notes called the speaker jack switched, and gave dates and a wattage as if the
+  drawing printed them.
+
+Open: the drawing prints no pin numbers, so which half of the 12AX7 comes first follows
+the 5F2-A layout.
+
+### 5F2 (Fender drawing A-EF, schematic and layout)
+
+Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- 305 V was shown at the output plate. Fender prints it at the choke, not the plate.
+- The notes said that the layout confirms every value. The 6V6GT's grid resistor reads
+  220K on the schematic and probably 270K on the layout. We use 220K and state both.
+
+Open: both scans are small, so several digits rest on the other page agreeing.

@@ -7,6 +7,7 @@
 # neither of which the sheet prints), and the 6SJ7's screen and grid figures,
 # which it had not carried, are recorded below.
 source: "Fender Champ 5C1 (F-DH) layout sheet, printed chart: +340 V at the rectifier, +320 V at the 500 Ω/25 kΩ junction, +280 V on the far side of the 25 kΩ (printed at the 6V6 screen, pin 4); 6V6 plate +300 V and cathode +16 V; 6SJ7 plate +130 V, screen +21 V and grid −0.5 V."
+output_plate_chart: 300   # printed at the output plates; see docs/schema.md
 nodes:
   BP2: { chart: 320, tol_pct: 20, note: "the 500 Ω/25 kΩ junction, which feeds the output transformer's primary — a single 500 Ω dropper off the reservoir, no choke on this pre-5E1 circuit. The 6V6 plate pin itself prints +300 V, 20 V lower across the primary, whose resistance the model omits, so the plate simulates at this node's voltage" }
   BP3: { chart: 280, tol_pct: 20, note: "shared rail after the 25 kΩ dropper off BP2, printed at the 6V6 screen (pin 4) — feeds the 6V6 screen (drawn off the far side of the 25 kΩ from its own plate, not off BP2) and the whole 6SJ7 plate/screen circuit" }

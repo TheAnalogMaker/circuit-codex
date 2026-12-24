@@ -518,6 +518,32 @@ stages:
     node
   sim_ip_ma: 47.3151
   sim_ig2_ma: 2.9591
+- amp: '6g10'
+  name_style: Brown Harvard-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: PL
+  plate_v: 349.987
+  screen_node: BP2
+  screen_v: 308.748
+  cathode_node: K2
+  cathode_v: 19.281
+  rk_total: 470.0
+  rk_per_tube: 470.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Fender 125A2A — Single-ended output (impedance ratio not printed on D-FB)
+  sim_ip_ma: 37.7861
+  sim_ig2_ma: 3.2371
 - amp: '6g16'
   name_style: Brown Vibroverb-style
   tube: '6L6GC'
