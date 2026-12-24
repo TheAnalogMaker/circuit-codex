@@ -1,5 +1,6 @@
-# Neither page of the published Fender "Pro-Amp" Model 5C5 PDF prints any
-# voltage chart. The layout sheet carries the boilerplate notice
+# Neither page of the published Fender "Pro-Amp" Model 5C5 PDF
+# (https://schematicheaven.net/fenderamps/pro_5c5_schem.pdf) prints any voltage
+# chart. The layout sheet carries the boilerplate notice
 # "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%."
 # with zero voltage figures anywhere on either page.
 #
@@ -7,7 +8,7 @@
 # B+1 is driven at 390 V as an input assumption taken from the closest
 # documented Pro circuit (5E5-A, which prints +390 V at the reservoir).
 # All figures below are derived by simulation from the printed resistors.
-source: "No voltage chart is printed on either page of the Fender 5C5 PDF. B+1 is driven at 390 V as an input assumption (borrowed from the 5E5-A Pro reservoir); all downstream nodes are derived by simulation and recorded for reference only."
+source: "Fender 'Pro-Amp' Model 5C5 schematic and layout (https://schematicheaven.net/fenderamps/pro_5c5_schem.pdf): neither page prints any voltage figures. B+1 is driven at 390 V as an input assumption (borrowed from the 5E5-A Pro reservoir); all downstream nodes are derived by simulation and recorded for reference only."
 reference_circuit: "5E5-A"
 nodes:
   BP2: { chart: null, note: "informational — 6L6G screen rail after the first 10 kΩ dropper (RD1); no chart voltage printed" }
