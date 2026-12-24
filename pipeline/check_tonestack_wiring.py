@@ -174,6 +174,9 @@ UNCHECKED_NETWORKS = {
            "together to feed V1B's grid. No lab model.",
     "5d3": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "and a 0.005 uF cut path, with its wiper feeding the next grid. No lab model.",
+    "5d4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
+           "from the Channel 1 volume wiper and a 0.005 uF cut path to ground, with its "
+           "wiper on the V3A grid mixing node. No lab model.",
     "5e3": "Single-knob blend inside the interactive volume pair: the 1 M tone pot "
            "runs from the instrument volume's wiper (the C1 coupler node) through 500 pF "
            "to one end and through 0.005 uF to ground from the other, with its wiper on "

@@ -186,3 +186,16 @@ Every part value and tube pin matched. Fixed:
 Open: the layout appears to print 1.5 V at the 6V6GT's cathode, which the drawn parts do not
 allow; they give about 15 V. The first stage's plate simulates at 65 V against 100 V printed,
 because the tube model has no grid current. Some printed digits are blotted.
+
+### 5D4 (Fender drawing I-ED, layout and schematic)
+
+Every part value matched. Fixed:
+
+- Pins 2 and 7 of both input tubes were joined. Fender keeps them apart: jack 1 goes to
+  pin 7 and jack 2 to pin 2.
+- One of the two reservoir capacitors was on the 235 V supply. Both pages put it on the
+  370 V supply, and our note that the pages disagree was wrong.
+- A jack wire crossed the grid resistors as if joined to them.
+
+Open: neither page prints a voltage at the output plates, an output power or a date. The
+26 W shown is our estimate.

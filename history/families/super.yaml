@@ -65,12 +65,17 @@ models:
     years: { start: 1954, end: 1955 }
     wattage: null
     output: "push-pull 2x6L6"
-    tubes: [12AY7, 6L6G, 6L6G, 5U4G]
+    tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
     key_change: >-
-      The last wide-panel Super, adding a standby switch (seen on 1954-1955 examples).
-      Still cathode-biased 6L6G into two 10-inch speakers on a 5U4G rectifier, just
-      ahead of the narrow-panel redesign.
-    circuit_ref: null
+      The last wide-panel Super, adding a standby switch lifting the HT centre
+      tap from ground. Fender drawing I-ED uses two 12AY7 input tubes,
+      each with its plates tied and one grid per jack, sharing one 470 Ω 1 W
+      cathode resistor, wiper-fed 1 MΩ volume pots with a
+      1 MΩ blend tone control, a 12AX7 driver and self-balancing paraphase
+      inverter (220 kΩ / 270 kΩ / 50 kΩ), a 1 MΩ feedback resistor from
+      the speaker lead to one 6L6G grid, cathode-biased 6L6G output tubes on 250 Ω 10 W
+      and a 5U4G rectifier.
+    circuit_ref: "5d4"
     sources:
       - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Super' — standby switch on 1954-55 examples; two 6L6G, 5U4G, cathode bias; schematic references the Super 5D4"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-super"

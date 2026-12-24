@@ -1,0 +1,37 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5d4"
+name_style: "Tweed Super-style"
+family: tweed
+era:
+  start: 1954
+  end: 1955
+wattage: 26   # nominal estimate; neither I-ED page prints a power rating
+tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
+topology:
+  rectifier: { kind: tube, type: "5U4G" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # 5B4 and 5C4 are history-tier rows with no landed circuit yet
+  influenced: ["5e4a"]
+conventions:
+  designators: functional   # role-coded designators (RD1 dropper, RL1 plate load, RK1 cathode bias)
+  notation: us
+sources:
+  - desc: "Fender, \"Super-Amp\" Model 5D4 layout and schematic sheets (drawing code I-ED). Page 1 (layout) supplies the tube complement (two 12AY7, one 12AX7, two 6L6G, one 5U4G), the socket wiring (plates and cathodes strapped on both 12AY7s, one grid per jack), the pilot lamp, the printed voltages and Fender's notice \"VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%\". Page 2 (schematic) supplies the circuit topology, the resistor-wattage note \"NOTE - ALL RESISTORS 1/2 WATT UNLESS OTHERWISE SPECIFIED\" and the rated exceptions (470 Ω 1 W, 10 kΩ 1 W, 250 Ω 10 W). Neither page prints transformer part numbers or impedances, a power rating or a production date. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_super_5d4.pdf"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Wide Panel Tweed Super\". Supplies the 1954–1955 dating of the 5D4 (standby-switch examples)."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-super"
+  - desc: "RCA, 12AY7 data sheet (1 April 1953). The data-sheet anchor for the site's open (CC0) 12AY7 tube model and noval 9A basing, used for both front-end tubes."
+    url: "https://frank.pocnet.net/sheets/049/1/12AY7.pdf"
+  - desc: "RCA, 12AX7A / GE, 12AX7 data sheet ET-T509B (June 1953). The data-sheet anchor for the site's open (CC0) 12AX7 tube model and noval 9A basing, used for the driver and paraphase inverter."
+    url: "https://frank.pocnet.net/sheets/093/1/12AX7.pdf"
+  - desc: "RCA, 6L6 / 6L6-G and 6L6GC data sheets, and Tung-Sol, 5881 data sheet. The 6L6-family octal 7AC basing and the 5881/6L6GC model that stands in for the drawing's 6L6G output pair during DC simulation."
+    url: "https://frank.pocnet.net/sheets/127/5/5881.pdf"
+  - desc: "RCA, 5U4-GB data sheet (5 November 1954). Supplies the octal 5T basing for the 5U4G full-wave rectifier."
+    url: "https://frank.pocnet.net/sheets/049/5/5U4GB.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]
