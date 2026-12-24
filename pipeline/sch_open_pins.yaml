@@ -123,6 +123,11 @@ amps:
       reason: "Tremolo Speed is a rheostat on the factory drawing: the wiper goes to the junction of C21 and C22, one end goes on through R52 to the ground bus, and the other end is drawn with no lead at all, so that lug is free in the amplifier as well as on the sheet."
       added: 2026-12-09
 
+  s1485:
+    - pin: R51.1
+      reason: "Tremolo Speed is a rheostat on the source scan: the wiper goes to the junction of C21 and C22, one end goes on through R52 to the ground bus, and the other end is drawn with no lead at all, so that lug is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+
   g12:
     - pin: T1.4
       reason: "The factory HT winding is two red leads into the bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."

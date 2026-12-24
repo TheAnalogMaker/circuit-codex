@@ -272,3 +272,15 @@ Every part value, connection and tube pin on the schematic matched. Fixed:
 - The simulation held the output plates at the supply's 420 V. Fender prints 415 V there.
 
 Open: Fender prints no voltage at the last supply point. The figure on the sheet is simulated.
+
+### Silvertone 1485 (factory schematic, title block missing)
+
+Every part value we could read and every connection matched. Fixed:
+
+- The page said the reverb send was the same as the 1484's. The 1485 takes it after the
+  volume control, the 1484 before it.
+- An unlettered symbol across the mains was called an outlet as a fact. It is now given as
+  our reading.
+
+Open: only the last digit of C23 is legible. The sheet draws each end of the reverb unit as
+one square, and we read each as two contacts.
