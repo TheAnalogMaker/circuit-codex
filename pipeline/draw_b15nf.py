@@ -10,22 +10,24 @@ Key topology notes (and differences from B-15N rev. C):
 - No ULTRA HI / ULTRA LO switches and no input/volume bright caps.
 - Channel 1 has two input jacks (J1 unswitched, J2 switching with 100 kOhm shunt
   RJ1 to ground), each feeding V1 pin 4 via 120 kOhm over a 5.6 MOhm leak.
-- Channel 2 has one switching jack (J3, NC to ground) straight to V2 pin 4 over
+- Channel 2 has one switching jack (J3, contact to ground) straight to V2 pin 4 over
   a 2.2 MOhm leak.
 - Both stage couplers are .022u (vs .1u/.01u on B-15N rev. C).
 - Both passive tone boards add a 270 kOhm shunt from the Bass wiper node to
-  ground, and strap the Treble wiper straight to the Treble top lug where the
-  270 kOhm mixing resistor leaves.
+  ground. The 120 kOhm link meets the Treble wiper, and the 270 kOhm mixing
+  resistor leaves from that same node; the Treble top lug takes only the 470 pF.
 - V3 cathodes are stacked: pin 3 (2.4 V) -> RK3B 220 -> pin 6 (2.2 V) -> RK3A
   1k (bypassed by CK3A 25u 25V) -> interlock (F) = ground via speaker plug.
 - Global NFB RNFB 10k returns from OT-214 16 Ohm green tap to V3 pin 3 cathode
   (NOT pin 1 grid).
-- Output plates annotated 430 V, screens 425 V, bias line -50 V. No 250 Ohm
-  secondary load resistor.
+- Output plates annotated 430 V, screens 425 V (middle digit clogged), bias
+  line -50 V (first digit unclear). No secondary load resistor.
 - Negative-bias supply: 10D6 silicon diode, 100k 2W, 56k, 47k, single 100u 100V
   capacitor (+ to ground). VR7 100 Ohm hum control wiper connects to -50V.
-- Mains side: 117 V AC, 3 A fuse (note), ON-OFF SW2, SPDT GROUND SW. SW3 with
-  CM1 .05u 1000V to chassis ground.
+- EXT. SPKR. jack J5: barrel on the 16 Ohm end, tip to the internal speaker,
+  contact to the 8 Ohm tap; nothing on it is grounded.
+- Mains side: plug -> ON-OFF SW2 -> 3 A fuse F1 -> primary; GROUND SW. SW3
+  takes CM1 .05u 1000V to the switch/fuse node or to the other plug lead.
 """
 from pathlib import Path
 
@@ -38,7 +40,7 @@ MIX = 266          # channel mixing bus / V3B grid column
 
 
 def tone_board_and_mix(Y, R):
-    """Passive Bass/Treble P.E.C. board + 270k mixing resistor."""
+    """Passive Bass/Treble network + 270k mixing resistor."""
     TEE2 = Y - 24
     TL = Y - 8
     W = Y - 4.19
@@ -75,28 +77,24 @@ def tone_board_and_mix(Y, R):
     s.sym("R", R["Rt2"], "22k", 190, Y + 5.81, lx=-9.0, ly=-0.8)
     s.gnd(190, Y + 9.62)
 
-    # Treble leg — wiper strapped straight to top lug
+    # Treble leg
     s.sym("C", R["Ct3"], "470p", 238, TEE2 + 3.81, lx=2.4, ly=-0.8)
     s.wire(238, TEE2 + 7.62, 238, TL)
-    s.junction(238, TL)
     s.sym("POT", R["Tre"], "1M", 238, W, mirror="y", lx=4.2, ly=6.2)
     l, r = s.series_h("R", R["Rlk"], "120k", 224, W)
     s.wire(214, W, l, W)
     s.wire(r, W, 232.92, W)
-    # Strap Treble wiper straight up to Treble top lug
-    s.wire(232.92, W, 230, W)
-    s.wire(230, W, 230, TL)
-    s.wire(230, TL, 238, TL)
     # Foot capacitor to ground
     s.wire(238, BL, 238, Y + 2.0)
     s.sym("C", R["Ct4"], ".0047u", 238, Y + 5.81, lx=2.4, ly=-0.8)
     s.gnd(238, Y + 9.62)
 
-    # Mixing resistor leaves from Treble top/wiper node
-    s.wire(238, TL, 248, TL)
-    s.wire(248, TL, 248, OUTL)
+    # Mixing resistor leaves from the Treble wiper / 120k node, passing under
+    # the pot's foot
+    s.junction(230, W)
+    s.wire(230, W, 230, OUTL)
     l, r = s.series_h("R", R["Rmx"], "270k", 257, OUTL)
-    s.wire(248, OUTL, l, OUTL)
+    s.wire(230, OUTL, l, OUTL)
     s.wire(r, OUTL, MIX, OUTL)
 
 
@@ -144,27 +142,29 @@ Y1, Y2 = 66, 148
 
 # ============================ NOTES ==================================
 s.note(
-    "Rails: BP1 = 5AR4 cathode / CF1 30 µF reservoir / OT-214 centre tap / 6L6GC plates (430 V) · "
-    "BP2 = screen node after RD1 1 kΩ 10 W (425 V) · BP3 = preamp rail (RD2 22 kΩ 1 W) · "
-    "BP4 = driver rail (RD3 22 kΩ 1 W). Bias line: −50 V."
+    "One factory drawing covers the B-12NF and B-15NF. It letters only V1–V6, PT-108 and OT-214; "
+    "the other designators are ours. Readings were taken with a 20,000 Ω/volt meter and no signal."
 )
 s.note(
-    "Model mapping: 5AR4 rectifier is mapped to the site's GZ34 model (same 5DA basing). "
-    "6SL7GT 8BD pin convention: unit A = pins 4/5/6, unit B = pins 1/2/3. "
-    "Sheet notes: \"Voltage reading with 20,000 Ω/volt meter.\" and "
-    "\"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED.\""
+    "Rails: BP1 = 5AR4 cathode, CF1, OT-214 centre tap (no figure printed there; 430 V is printed at the plates) · "
+    "BP2 = screen node after RD1 · BP3 = preamp rail (RD2) · BP4 = driver rail (RD3)."
 )
 s.note(
-    "Speaker-plug interlock (F): OT-214 black common and RK3A (1 kΩ from V3 pin 6) both meet "
-    "at the circled (F) node, wired to pin 2 (red) of the 4-pin speaker socket. The mating plug "
-    "jumpers pin 2 to pin 3 (white, chassis ground). EXT. SPKR. jack J5 puts the 16 Ω green tap "
-    "on its tip and breaks the 8 Ω yellow feed to the internal 8 Ω speaker."
+    "Unclear on the scan: the first digit of the bias voltage (read as −50 V), the middle digit of the "
+    "screen voltage (read as 425 V) and the middle digit of RP2 (read as 510k)."
 )
 s.note(
-    "Mains & heater annotations: 117 V AC plug and 3 A fuse feed ON-OFF switch SW2 and PT-108 "
-    "primary; SPDT GROUND SW. SW3 feeds CM1 (.05 µF 1000 V) to chassis ground. The 6.3 V winding "
-    "powers V1–V5 heaters and two #47 pilot lamps (P.L.) in parallel, referenced to −50 V via "
-    "the VR7 100 Ω HUM CONTROL wiper."
+    "EXT. SPKR.: with nothing plugged in, the contact feeds the internal 8 Ω speaker (socket pin 1 to pin 4) "
+    "from the 8 Ω tap. A plug opens it and puts the external speaker in series with the internal one across "
+    "the 16 Ω winding."
+)
+s.note(
+    "Speaker-plug interlock (F): the secondary's black lead and RK3A reach ground only through a link between "
+    "pins 2 and 3 inside the 4-pin speaker plug. It is drawn here with the plug in."
+)
+s.note(
+    "SW3 is a changeover, printed with its arm between the two contacts; it is drawn here on the upper one. "
+    "Not drawn: the 5 V and 6.3 V windings and the heaters of V1–V6 (V1–V5 in parallel on HTR A / HTR B)."
 )
 
 # ============================ CHANNEL 1 ==============================
@@ -207,14 +207,15 @@ channel_common(Y1, CH1)
 
 # ============================ CHANNEL 2 ==============================
 s.caption(
-    "Channel 2 — single jack direct to grid, 2.2 MΩ leak; otherwise identical to Channel 1",
+    "Channel 2 — single jack direct to grid, its contact to ground, 2.2 MΩ leak; otherwise identical to Channel 1",
     10, Y2 - 44, 1.5,
 )
-j3 = s.jack("J3", "1/4 in", 14, Y2 + 2.54, mirror=True, lx=1.4, ly=-10.0)
+j3 = s.jack_sw("J3", "1/4 in", 14, Y2 + 2.54, mirror=True, lx=1.4, ly=-10.0)
 s.text("CH2 IN", -2, Y2 + 3.2, 1.25)
-s.text("(shunts to GND when unplugged)", -2, Y2 + 12.6, 1.05)
 s.wire(j3["sleeve"][0], j3["sleeve"][1], 24, j3["sleeve"][1])
-s.gnd(24, j3["sleeve"][1], 0)
+s.wire(j3["norm"][0], j3["norm"][1], 24, j3["norm"][1])
+s.wire(24, j3["norm"][1], 24, j3["sleeve"][1])
+s.gnd(24, j3["sleeve"][1])
 s.wire(j3["tip"][0], Y2, 54, Y2)
 s.junction(54, Y2)
 s.sym("R", "RG2A", "2.2M", 54, Y2 + 3.81, lx=2.4, ly=-0.8)
@@ -245,7 +246,7 @@ s.gnd(282, 129)
 
 # ============================ DRIVER + PARAPHASE =====================
 s.caption(
-    "Driver & floating paraphase (V3) — stacked cathodes: pin 3 (2.4 V) → 220 Ω → pin 6 (2.2 V) → 1 kΩ to (F)/GND",
+    "Driver & floating paraphase (V3) — stacked cathodes: pin 3 (2.4 V) → 220 Ω → pin 6 (2.2 V) → 1 kΩ to F",
     274, 42, 1.45,
 )
 
@@ -264,11 +265,11 @@ s.glabel("BP4", 332, 70, 90)
 s.wire(332, v3a["k"][1], 332, 118)
 s.junction(332, 118)
 s.sym("R", "RK3A", "1k", 332, 121.81, lx=-7.4, ly=-0.8)
-s.gnd(332, 125.62)
+s.wire(332, 125.62, 332, 127)
+s.glabel("F", 332, 127, 270)
 s.wire(332, 118, 344, 118)
 s.sym("C", "CK3A", "25u 25V", 344, 121.81, lx=2.4, ly=-0.8)
 s.gnd(344, 125.62)
-s.text("(F)", 324, 125.6, 1.3)
 
 # V3B — driver half (pins 1/2/3), grid on mixing bus
 v3b = s.triode("V3B", "6SL7", 332, 184)
@@ -308,7 +309,7 @@ s.wire(286, 60, 286, 96)
 
 # ============================ OUTPUT STAGE ===========================
 s.caption(
-    "Fixed-bias 6L6GC push-pull output — 430 V plates, 425 V screens, −50 V bias",
+    "Fixed-bias 6L6GC push-pull output — plates printed 430 V",
     392, 42, 1.45,
 )
 
@@ -367,30 +368,42 @@ s.text("BLU.", 460, 164, 1.2)
 s.wire(501.11, 140, 490, 140)
 s.glabel("BP1", 490, 140, 180)
 
-# Secondary: green 16 Ohm tap -> J5 tip + RNFB 10k; black common -> (F) / ground
-s.wire(518.89, 137.46, 560.92, 137.46)
-j5 = s.jack_sw("J5", "1/4 in", 566, 140, lx=3.2, ly=-10.0)
+# Secondary. The EXT. SPKR. jack is drawn as printed: barrel on the 16 Ohm end,
+# tip to the internal speaker, contact to the 8 Ohm tap; nothing on it is
+# grounded. The library's transformer has no secondary tap and there is no
+# speaker symbol, so the tap and the speaker's hot lead are named nets.
+s.sym("JACK_SW", "J5", "1/4 in", 568, 140, lx=3.2, ly=-10.2, mirror="x")
+JP = 562.92
+s.wire(518.89, 137.46, JP, 137.46)             # 16 Ohm end -> barrel
+s.wire(JP, 140, 551, 140)                      # contact -> 8 Ohm tap
+s.glabel("T2 8Ω TAP", 551, 140, 180)
+s.wire(JP, 142.54, 558, 142.54)                # tip -> speaker (socket pin 1)
+s.wire(558, 142.54, 558, 152)
+s.glabel("SPEAKER", 558, 152, 270)
 s.text("EXT. SPKR.", 560, 127.5, 1.25)
-s.wire(j5["norm"][0], j5["norm"][1], 550, j5["norm"][1])
-s.glabel("SPKR 8", 550, j5["norm"][1], 180)
-s.wire(j5["sleeve"][0], j5["sleeve"][1], 556, j5["sleeve"][1])
-s.gnd(556, j5["sleeve"][1], 0)
+s.text("GRN. 16 Ω", 520, 134.4, 1.2)
+
+# Black common -> F, and F -> ground through the speaker plug's 2-3 link
 s.wire(518.89, 142.54, 518.89, 156)
 s.wire(518.89, 156, 526, 156)
-s.gnd(526, 156, 0)
-s.text("GRN. 16 Ω", 522, 134.4, 1.2)
-s.text("BLK. (F)", 518, 162, 1.2)
+s.wire(518.89, 156, 510, 156)
+s.junction(518.89, 156)
+s.glabel("F", 510, 156, 180)
+s.wire(526, 156, 526, 160)
+s.gnd(526, 160)
+s.text("BLK.", 512, 148, 1.2)
+s.text("plug link 2–3", 498, 162, 1.1)
 
 # Global NFB: 10k from OT green 16 Ohm tap -> V3B cathode (pin 3, K3B)
-# Tapped at x=540, clear of T2.5's ground wire ending at x=526.
-s.junction(540, 137.46)
-s.wire(540, 137.46, 540, 214)
+# Tapped at x=532, clear of T2.5's ground wire ending at x=526.
+s.junction(532, 137.46)
+s.wire(532, 137.46, 532, 214)
 l, r = s.series_h("R", "RNFB", "10k", 442, 214)
-s.wire(540, 214, r, 214)
+s.wire(532, 214, r, 214)
 s.wire(l, 214, 332, 214)
 s.wire(332, 214, 332, 198)
 s.caption(
-    "Global NFB: 10 kΩ from OT-214 green 16 Ω tap to V3B cathode (pin 3, stacked over 220 Ω)",
+    "Global NFB: 10 kΩ from OT-214 green 16 Ω end to V3B cathode (pin 3, stacked over 220 Ω)",
     368, 222, 1.35,
 )
 
@@ -485,7 +498,7 @@ s.glabel("-50V", 468, 272, 180)
 
 # ============================ HEATER HUM BALANCE =====================
 s.caption(
-    "6.3 V HUM CONTROL — wiper tied to −50 V bias line (two #47 P.L. lamps on 6.3 V)",
+    "6.3 V heater supply: HUM CONTROL, its wiper on the bias line, and the two #47 pilot lamps",
     450, 290, 1.25,
 )
 s.glabel("HTR A", 470, 298, 180)
@@ -496,20 +509,37 @@ s.glabel("HTR B", 506, 298, 0)
 s.wire(488, 303.08, 488, 306)
 s.glabel("-50V", 488, 306, 270)
 
+for i, x in enumerate((530, 546), 1):
+    s.glabel("HTR A", x, 298, 90)
+    s.wire(x, 298, x, 299.92)
+    s.lamp(f"PL{i}", "#47", x, 305)
+    s.wire(x, 310.08, x, 312)
+    s.glabel("HTR B", x, 312, 270)
+
 # ============================ MAINS SIDE =============================
-s.glabel("AC L", 282, 260.92, 180)
-s.wire(282, 260.92, 320.92, 260.92)
-s.junction(302, 260.92)
-s.switch("SW2", "SPST", 326, 260.92, lx=-3.6, ly=-6.4)
-s.wire(331.08, 260.92, pt["pri1"][0], 260.92)
-s.glabel("AC N", 282, 271.08, 180)
-s.wire(282, 271.08, pt["pri2"][0], 271.08)
-s.sym("SWITCH", "SW3", "SPDT", 302, 277, rot=90, label_rot=0, lx=2.8, ly=-1.4)
-s.wire(302, 260.92, 302, 271.92)
-s.wire(302, 282.08, 302, 286)
-s.sym("C", "CM1", ".05u 1000V", 302, 289.81, lx=2.4, ly=-0.8)
-s.gnd(302, 293.62)
-s.text("(SPDT: AC L or AC N; 3 A fuse in AC L)", 272, 284, 1.05)
+# As printed: plug -> on-off switch -> node -> fuse -> primary; the other plug
+# lead goes straight to the primary. The ground switch is a changeover between
+# the switch/fuse node and that straight lead; the page prints its arm between.
+YA, YB, YG, XN = 271.08, 260.92, 290.0, 301.08
+s.glabel("MAINS A", 260, YA, 180)
+sw2l, sw2r = s.switch("SW2", "SPST", 284, YA, lx=-3.4, ly=-6.4)
+s.wire(260, YA, sw2l, YA)
+f1l, f1r = s.fuse("F1", "3A", 320, YA)
+s.wire(sw2r, YA, f1l, YA)
+s.wire(f1r, YA, pt["pri2"][0], YA)
+s.glabel("MAINS B", 260, YB, 180)
+s.wire(260, YB, pt["pri1"][0], YB)
+s.gnd(274, YG)
+cl, cr = s.series_h("C", "CM1", ".05u 1000V", 281, YG)
+s.wire(274, YG, cl, YG)
+s.sym("SWITCH", "SW3", "SPDT", 296, YG, lx=-3.2, ly=-6.0)
+s.wire(cr, YG, 290.92, YG)
+s.junction(XN, YA)
+s.wire(XN, YA, XN, YG)                         # upper contact, drawn made
+s.junction(268, YB)
+s.wire(268, YB, 268, YG + 8)
+s.wire(268, YG + 8, XN, YG + 8)
+s.wire(XN, YG + 8, XN, YG + 4)                 # lower contact: an open end
 
 s.write(OUT)
 print(f"wrote {OUT}")

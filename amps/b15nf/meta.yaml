@@ -11,9 +11,9 @@ wattage: 25
 tubes: [6SL7, 6SL7, 6SL7, 6L6GC, 6L6GC, 5AR4]
 topology:
   rectifier: { kind: tube, type: "5AR4" }
-  bias: fixed              # −50 V line from 10D6 half-wave supply, 270 kΩ grid returns, cathodes grounded
+  bias: fixed              # negative line (read as −50 V) from a 10D6 half-wave supply, 270 kΩ grid returns, cathodes grounded
   phase_inverter: paraphase  # self-balancing (floating) paraphase: 470 kΩ / 510 kΩ divider across V3 plates
-  tone_stack: per-channel-tb # each channel has its own passive Bass + Treble P.E.C. board with 270 kΩ wiper shunt and rheostat Treble
+  tone_stack: per-channel-tb # each channel has its own passive Bass + Treble network with a 270 kΩ shunt at the Bass wiper
 lineage:
   derived_from: []
   influenced: []
@@ -21,7 +21,7 @@ conventions:
   notation: us
   designators: functional  # the B-12-NF / B-15-NF sheet prints no passive designators; only V1–V6, PT-108 and OT-214
 sources:
-  - desc: "Ampeg, \"MODEL NOS B-12-NF & B-15-NF\" factory schematic (U.S. Patent 3183305, manual page -58-). Supplies every component value, the circuit topology, the transformer part numbers (PT-108 and OT-214), the tube strip (6SL7, 6SL7, 6SL7, 6L6GC, 6L6GC, 5AR4), and all printed DC voltages, with the notes \"Voltage reading with 20,000 Ω/volt meter\" and \"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED\". The sheet carries no issue date, no passive reference designators and no printed layout drawing. Not reproduced here."
+  - desc: "Ampeg, \"MODEL NOS B-12-NF & B-15-NF\" factory schematic (U.S. Patent 3183305, manual page -58-). Supplies every component value, the circuit topology, the transformer part numbers (PT-108 and OT-214), the tube strip (6SL7, 6SL7, 6SL7, 6L6GC, 6L6GC, 5AR4), and all printed DC voltages, with the notes \"Voltage reading with 20,000 Ω/volt meter\" and \"D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED\". The sheet carries no issue date, no output power, no passive reference designators, no pot tapers and no layout drawing. The first digit of the bias voltage and the middle digits of the screen voltage and of the 510 kΩ resistor are unclear on the scan. Not reproduced here."
     url: "https://ampeg.com/data/6/0a000509142f661ff7d9e701b/application/pdf/"
   - desc: "Wikipedia, \"Ampeg Portaflex\". Supplies the mid-1965 introduction of the fixed-bias, single-baffle revision and the 25 W model lineage."
     url: "https://en.wikipedia.org/wiki/Ampeg_Portaflex"
