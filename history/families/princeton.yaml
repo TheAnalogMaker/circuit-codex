@@ -91,9 +91,11 @@ models:
     output: "single-ended 6V6"
     tubes: [12AX7, 6V6GT, 5Y3GT]
     key_change: >
-      Refinement of the narrow-panel single-ended Princeton with a single tone/
-      volume network, directly preceding the widely reproduced 5F2-A.
-    circuit_ref: null
+      Refinement of the narrow-panel single-ended Princeton with a choke-filtered
+      8 µF rail supply, unbypassed 12AX7 cathodes, 22 kΩ speaker negative
+      feedback and a 250 kΩ blend tone network ahead of the volume pot,
+      directly preceding the 5F2-A.
+    circuit_ref: "5f2"
     sources:
       - desc: "EL34World schematic archive, Fender Princeton 5F2 sheet (indexed by designation)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5f2_schem.pdf"

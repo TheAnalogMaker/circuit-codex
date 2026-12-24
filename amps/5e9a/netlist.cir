@@ -1,0 +1,92 @@
+* 5E9-A (Tweed Tremolux-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5E9-A
+* (D-EE) drawing's component values (see meta.yaml); no drawing reproduced.
+*
+* RECTIFIER NOTE. Page 2 (layout, D-EE) letters the rectifier 5U4GA and notes
+* that the 5E9 uses 5Y3GT instead; page 1 (schematic, D-EE) letters 5Y3GT. This
+* circuit records 5U4GA. Nothing in this netlist instantiates a rectifier model:
+* like every rectifier in this corpus, the power-transformer secondary,
+* rectifier and reservoir capacitor are replaced by an ideal DC source at the
+* first rail (BP1 = +395 V, printed on page 2; its middle digit is partly filled
+* in and could be read as 8, +385 V).
+*
+* DC CONVENTIONS. Two printed figures are driven: BP1 = +395 V at the
+* reservoir, and K3B = +205 V at V3B's cathode (see V3 below). Both are INPUTS
+* read from the layout sheet (page 2), not results. The rest is DERIVED:
+*   BP1 -> RD0 2.5k -> BP2  (screens and V3B plate, printed +370 V)
+*   BP2 -> RD1 22k  -> BP3  (preamp and phase inverter, printed +290 V)
+* OT primary DCR is omitted, so both 6V6GT plates and the centre tap share BP1.
+* The two wiper-fed 1 MOhm volume controls put their two whole tracks in
+* parallel from the mixing node (V2A grid) to ground, whatever the knobs say,
+* so RG3 = 500 kOhm represents their exact DC return (no grid current flows).
+*
+* DC-OPEN CAPS are modelled where both leads land on a named DC node (the
+* cathode bypass caps, the two 0.02 uF output couplers, and the 100 pF cap
+* across the phase-inverter plates). Caps into the abstracted volume/tone
+* network and the three 16 uF filter cans are omitted.
+*
+* V3 IS NOT SIMULATED. V3A is a running phase-shift oscillator with no static
+* operating point, and V3B is a cathode follower direct-coupled to its plate.
+* But V3B's cathode feeds DC through the 250 kOhm Depth control into the phase
+* inverter's shared cathode KP, so leaving that path out would starve KP. VK3B
+* therefore holds V3B's cathode at the +205 V printed on page 2, and RDEP
+* carries the current to KP. +205 V is a printed figure, never a match.
+* DEPTH SETTING: minimum. R11 (100 kOhm) runs from the Depth wiper to the V3B
+* end, so with the wiper at that end R11 is shorted and the full 250 kOhm is in
+* circuit. With the wiper at the KP end R11 parallels the whole track: 71.4 kOhm,
+* maximum depth (notes.md gives that run). V3's own draw on BP2, and the 10 MOhm
+* R10 from BP3 to the middle of V3A's ladder, are not loaded here.
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 395
+
+* rail droppers: reservoir -> 2.5k -> screens/tremolo -> 22k -> preamp/PI
+RD0 BP1 BP2 2500
+RD1 BP2 BP3 22k
+
+* --- V1 (12AY7): two identical channel input stages, shared 820 Ohm cathode.
+*     Nothing plugged in: jack 1's shunt contact grounds its tip and jack 2's
+*     returns to jack 1's tip, so both 68k stoppers run from the grid to ground
+*     and the 1M leak on jack 1's tip is shorted. No grid current flows.
+RL1 BP3 PAY1 100k
+XV1A PAY1 GAY1 KAY 12AY7
+R1n GAY1 0 68k
+R2n GAY1 0 68k
+RL2 BP3 PAY2 100k
+XV1B PAY2 GAY2 KAY 12AY7
+R3n GAY2 0 68k
+R4n GAY2 0 68k
+RK1 KAY 0 820
+CK1 KAY 0 25u
+
+* --- V2 (12AX7) floating-paraphase phase inverter: 220k plate loads off BP3,
+*     100 pF across the plates, shared 1.5k cathode bypassed by 25 uF.
+*     V2A grid returns to ground through the two 1M volume pots in parallel.
+*     V2B grid sits on the 220k / 6.8k paraphase divider fed from V4's grid.
+RLA BP3 P2A 220k
+XV2A P2A G2A KP 12AX7
+RG3 G2A 0 500k
+RLB BP3 P2B 220k
+XV2B P2B G2B KP 12AX7
+RK2 KP 0 1.5k
+CK2 KP 0 25u
+C5 P2A P2B 100p
+
+* --- V3B's printed cathode voltage feeding KP through Depth at minimum.
+VK3B K3B 0 DC 205
+RDEP K3B KP 250k
+
+* --- Output pair 6V6GT (cathode bias, no screen resistors, no NFB).
+*     V4 grid leak (RG4 220k) returns to V2B grid (G2B) over RPB (6.8k) to gnd;
+*     V5 grid leak (RG5 220k) returns directly to ground.
+C6 P2A G6A 0.02u
+C7 P2B G6B 0.02u
+RG4 G6A G2B 220k
+RPB G2B 0 6.8k
+RG5 G6B 0 220k
+XV4 BP1 BP2 G6A K66 6V6GT
+XV5 BP1 BP2 G6B K66 6V6GT
+RK3 K66 0 250
+CK3 K66 0 25u

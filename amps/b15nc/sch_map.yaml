@@ -1,0 +1,29 @@
+# amps/b15nc/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: PL                 # OT208 primary, V4 plate end; both plate ends share one modelled node
+  T2.2: BP1                # OT208 primary centre tap (the <B+1> rail)
+  T2.3: PL                 # OT208 primary, V5 plate end
+  T2.4: "0"                # OT208 secondary 16 Ω end — secondary DCR folded
+                           # into ground (R37 global NFB return to K3A)
+  T2.5: "0"                # OT208 secondary 0 Ω end — ground
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+
+# Input jacks J2 and J3 draw their switch contacts (cx:JACK_SW), closed with
+# nothing plugged in. J3's puts V2A's grid on ground, as netlist.cir has it, and
+# shorts R14. J2's ties its tip to the sleeve node above R3.
+
+netlist_undrawn:
+  RG1B: "V1B's DC grid return through the channel-1 tone network (R10 120 kΩ link, R9 270 kΩ shunt and Bass leg); the sheet draws those parts, not a discrete leak."
+  RG2B: "V2B's DC grid return through the channel-2 tone network (R20 120 kΩ link, R19 270 kΩ shunt and Bass leg); the sheet draws those parts, not a discrete leak."
+  RG3A: "V3A's DC grid return through the two 270 kΩ mixing resistors (R13, R23) and 1 MΩ volume pots (VR3, VR6); the sheet draws those parts, not a discrete leak."
+
+# Draft landing: leave unclaimed until the sheet is clean against netlist.cir
+# under maintainer review. verify_schematic_nets.py is report-only without this.
+# schematic_claim: verified

@@ -203,7 +203,7 @@ CH2 = dict(Jb="J3", Jn="J4", Rb="R11", Cb="C8", Rn="R12", Rg="R13",
 
 s.note("Rails: A bridge + and OT centre tap 365 V; B screens 355 V; C 345 V; D 280 V; E 260 V. Factory DC readings: no signal, 20 000 Ohm/V meter.")
 s.note("Channel-1 Intensity VR7 is a rheostat: the wiper is strapped to the I/Y end, and the CL1110-M LDR sits across X–Y. The lamp returns to ground. Channel-1 Ultra High capacitor C5: the factory designator is washed out. PEC internals carry sequential numbers; the factory sheet letters values and pins only. Sheet 267 is a different revision and is not used.")
-s.note("The HT winding is two red leads into the bridge, with no centre tap. T1 pin 4 is the library centre-tap and is left unwired. Echo foot switch SW3: the factory sheet wires its second terminal to ground; that lead is left off here only because the winding check treats a switch as closed, and closed it would short the tank input coil. Speed VR8 is a rheostat; its unused lug is left open.")
+s.note("The HT winding is two red leads into the bridge, with no centre tap. T1 pin 4 is the library centre-tap and is left unwired. Echo foot switch SW3 is drawn open, as on the factory sheet; closed, it grounds the tank send. Speed VR8 is a rheostat; its unused lug is left open.")
 
 Y1, Y2 = 72, 188
 s.caption("Channel 1 — V5 12AX7, Intensity, CL1110-M, PEC-UNIT 6470000.", 8, 28, 1.4)
@@ -388,10 +388,10 @@ s.wire(100, RY - 16, l, RY - 16)
 s.wire(r, RY - 16, 136, RY - 16)
 s.junction(136, RY - 16)
 # SW3: the sheet draws it open, one terminal on the send and the other wired to
-# ground. That ground lead is left off here only because the winding check
-# treats every switch as closed, and closed it shorts the tank input coil.
+# ground (sch_map.yaml open_switches).
 s.sym("SWITCH", "SW3", "SPST", 136, RY - 6, rot=90, lx=3.2, ly=-1)
 s.wire(136, RY - 16, 136, RY - 11.08)
+s.gnd(136, RY - 0.92)
 
 tk = s.tank("TANK1", "'C' UNIT", 164, RY - 12)
 s.wire(136, RY - 16, tk["in_h"][0], RY - 16)

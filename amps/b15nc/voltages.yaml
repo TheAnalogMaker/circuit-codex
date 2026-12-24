@@ -1,0 +1,33 @@
+# Voltages annotated beside the circuit on the published Ampeg factory drawing
+# marked "1164", headed "MODEL B-12NC — B-15NC". The sheet states no tolerance
+# and no meter sensitivity, only: "D.C. VOLTAGE READINGS WITH NO SIGNAL
+# INSERTED". Tube pins get the era's ±20 %; the screen node (derived through
+# two printed droppers from the driven 440 V reservoir) gets a tighter ±8 %.
+#
+# ONE node is driven: BP1 = +440 V (the 5AR4 cathode / C20 40 µF reservoir /
+# OT208 primary centre tap). The plates (PL) sit below it across ROT, a winding
+# resistance estimated from the printed 10 V drop, so they agree by construction.
+#
+# Every other annotated figure agrees with the drawn circuit inside ±20 %.
+source: "Ampeg factory schematic, sheet 1164, \"MODEL B-12NC — B-15NC\": 110 V / 1.2 V and 175 V / 2.2 V at each channel's two 6SL7 stages; 300 V / 3 V and 280 V / 2.8 V at the 6SL7-GT driver/paraphase; 430 V at both 6L6GC anodes, 425 V at their shared screens, 36 V at their shared cathodes; 440 V at the reservoir / OT-208 centre tap. Sheet note: 'D.C. VOLTAGE READINGS WITH NO SIGNAL INSERTED'."
+nodes:
+  BP1:   { chart: 440, tol_pct: 8,  note: "Reservoir at the 5AR4 cathode and the OT208 primary centre tap; the netlist drives this node, so it is not a test" }
+  PL:    { chart: 430, tol_pct: 20, note: "Both 6L6GC anodes (V4 and V5 pin 3), printed 430 V at each, 10 V under the centre tap. The winding resistance is not printed; the model's 80 Ω, both halves lumped together, is estimated from this 10 V drop, so agreement here is by construction" }
+  G2OUT: { chart: 425, tol_pct: 8,  note: "Shared 6L6GC screen node (V4 and V5 pin 4), fed from BP2 through the single 1.5 kΩ resistor R36" }
+  KOUT:  { chart: 36,  tol_pct: 20, note: "Shared 6L6GC cathode node (V4 and V5 pin 8) over R35 250 Ω · 10 W bypassed by C19 50 µF · 50 V; also elevates the 6.3 V heater winding via VR7 wiper (circled K)" }
+  P1A:   { chart: 110, tol_pct: 20, note: "Channel 1, first 6SL7 stage anode (pin 2) — 470 kΩ load off BP3" }
+  K1A:   { chart: 1.2, tol_pct: 20, note: "Channel 1, first stage cathode (pin 3) over unbypassed 2.2 kΩ" }
+  P1B:   { chart: 175, tol_pct: 20, note: "Channel 1, second 6SL7 stage anode (pin 5) — 470 kΩ load off BP3" }
+  K1B:   { chart: 2.2, tol_pct: 20, note: "Channel 1, second stage cathode (pin 6) over unbypassed 5.6 kΩ" }
+  P2A:   { chart: 110, tol_pct: 20, note: "Channel 2, first 6SL7 stage anode (pin 2) — 470 kΩ load off BP3" }
+  K2A:   { chart: 1.2, tol_pct: 20, note: "Channel 2, first stage cathode (pin 3) over unbypassed 2.2 kΩ" }
+  P2B:   { chart: 175, tol_pct: 20, note: "Channel 2, second 6SL7 stage anode (pin 5) — 470 kΩ load off BP3" }
+  K2B:   { chart: 2.2, tol_pct: 20, note: "Channel 2, second stage cathode (pin 6) over unbypassed 5.6 kΩ" }
+  P3A:   { chart: 300, tol_pct: 20, note: "Driver V3A anode (pin 2) — 47 kΩ load off BP4" }
+  K3A:   { chart: 3,   tol_pct: 20, note: "Driver V3A cathode (pin 3) — R24 220 Ω stacked on top of K3B, also receives R37 10 kΩ global NFB from OT-208 16 Ω tap" }
+  P3B:   { chart: 280, tol_pct: 20, note: "Paraphase-inverted half V3B anode (pin 5) — 47 kΩ load off BP4" }
+  K3B:   { chart: 2.8, tol_pct: 20, note: "Shared driver cathode node (V3B pin 6) over R28 1 kΩ bypassed by C16 25 µF · 25 V" }
+  BP2:   { chart: null, note: "informational — screen supply filter node (C21 40 µF) after R38 1 kΩ · 10 W dropper off the 440 V reservoir" }
+  BP3:   { chart: null, note: "informational — preamp rail feeding both channels (C23 20 µF) after R40 22 kΩ · 1 W dropper off BP2" }
+  BP4:   { chart: null, note: "informational — driver rail feeding R25 and R26 (C22 20 µF) after R39 22 kΩ · 1 W dropper off BP2" }
+  NPP:   { chart: null, note: "informational — midpoint of the R29 470 kΩ / R30 510 kΩ paraphase divider across the V3 anodes" }
