@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { corpusByFamily, corpusStats, displayId, datasetJsonLd, outputStageLabel, GITHUB } from '../lib/corpus.js';
+import { corpusByFamily, corpusStats, displayId, eraText, datasetJsonLd, outputStageLabel, GITHUB } from '../lib/corpus.js';
 import { factoryComparison } from '../lib/verification.js';
 // The corpus grid is grouped by amp line — the family that documents each circuit
 // in the history tier, oldest cosmetic era first. Grouping and order both come from
@@ -132,7 +132,7 @@ const itemList = {
               <div class="style">{a.meta.name_style} · {a.meta.wattage} W</div>
               <div class="tubes">{a.meta.tubes.join(' · ')}</div>
               <div class="chips">
-                <span class="chip">{a.meta.era.start}–{a.meta.era.end}</span>
+                <span class="chip">{eraText(a.meta.era)}</span>
                 <span class="chip">{a.meta.topology.phase_inverter === 'none' ? outputStageLabel(a.meta) : a.meta.topology.phase_inverter}</span>
                 {compared(a) && <span class:list={['chip', 'status', { ok: !factoryComparison(a.id).changed }]}>{factoryComparison(a.id).changed ? 'factory drawing · changed since' : '✓ factory drawing'}</span>}
               </div>
