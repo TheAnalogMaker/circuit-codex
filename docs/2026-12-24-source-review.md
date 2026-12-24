@@ -173,3 +173,16 @@ Fixed:
 
 Open: the output transformer's winding resistance is our estimate, chosen to give the
 printed plate voltage. The speaker jack is described, not drawn.
+
+### 5D2 (Fender drawing J-ED, schematic and layout)
+
+Every part value and tube pin matched. Fixed:
+
+- The input jacks and the speaker jack were drawn without their shorting contacts. Here
+  each input jack grounds its own tip, unlike most later Fenders.
+- The mains switch, fuse and power transformer were not drawn.
+- 325 V was shown at the output plate. Fender prints it at the second filter capacitor.
+
+Open: the layout appears to print 1.5 V at the 6V6GT's cathode, which the drawn parts do not
+allow; they give about 15 V. The first stage's plate simulates at 65 V against 100 V printed,
+because the tube model has no grid current. Some printed digits are blotted.
