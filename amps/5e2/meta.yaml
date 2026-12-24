@@ -13,7 +13,7 @@ topology:
   phase_inverter: none
   tone_stack: single-knob
 lineage:
-  derived_from: []   # 5D2 is the direct ancestor — edge added when amps/5d2 lands
+  derived_from: ["5d2"]   # the wide-panel Princeton before it
   influenced: ["5f2"]   # the 5F2 sits between this and the 5F2-A
 conventions:
   designators: sequential   # numbering is this site's own; the source sheet prints no designators
