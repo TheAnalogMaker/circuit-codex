@@ -80,6 +80,14 @@ amps:
       reason: "Tremolo Speed is the same rheostat idiom (RSPD into lug 1, wiper to the ground bus, layout.yaml wiring lug 1 and lug 2 only), so its far lug is free."
       added: 2026-09-02
 
+  6g6a:
+    - pin: VR1.3
+      reason: "The Bass-channel Bass control is a rheostat: the A-FB layout page wires only its wiper and one end lug (the 820 foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VR4.1
+      reason: "The Normal-channel Bass control is a rheostat: the A-FB layout page wires only its wiper (to the Treble pot's tap) and one end lug (to the 6.8k foot), leaving its third lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+
   6g6b:
     - pin: VR1.3
       reason: "The Bass-channel Bass control is a rheostat: the E-FB layout page wires only its wiper (to the 10k's foot) and one end lug (the 820 foot), and its third lug is bare, so that end is free in the amplifier as well as on the sheet."

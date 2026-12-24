@@ -109,3 +109,67 @@ Open: as printed, the tremolo oscillator cannot work, because one junction is ti
 straight to ground. A resistor is evidently missing from the sheet. The later R-12-RM page
 shows 120K there, but the May 1961 value is unknown. We draw the sheet as printed and
 say so.
+
+### 6G10 (Fender drawing D-FB, schematic only)
+
+Every connection and part value matched. Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- The 350 V printed at the output plate was missing from the sheet.
+- The notes called the speaker jack switched, and gave dates and a wattage as if the
+  drawing printed them.
+
+Open: the drawing prints no pin numbers, so which half of the 12AX7 comes first follows
+the 5F2-A layout.
+
+### 5F2 (Fender drawing A-EF, schematic and layout)
+
+Fixed:
+
+- The input jacks were drawn without their shorting contacts.
+- 305 V was shown at the output plate. Fender prints it at the choke, not the plate.
+- The notes said that the layout confirms every value. The 6V6GT's grid resistor reads
+  220K on the schematic and probably 270K on the layout. We use 220K and state both.
+
+Open: both scans are small, so several digits rest on the other page agreeing.
+
+### 6G6-A (Fender drawing A-FB, schematic and layout)
+
+Fixed:
+
+- The halves of the Normal channel's tube were swapped. The input goes to pin 2.
+- The Normal channel's Bass pot had its wiper and one end lug on the wrong wires.
+- One of the two 20 µF reservoir capacitors was missing.
+- The input jacks and speaker jacks were not drawn, so neither were their shorting contacts.
+- -58 V was shown at an output grid. Fender prints it on the bias line.
+- The mains switch, fuse and ground switch were left out.
+
+Open: which end the Treble pot's 70K tap is measured from is not printed.
+
+### B-15NC (Ampeg drawing 1164, schematic only)
+
+Fixed:
+
+- The external speaker jack, its contact and the 8 Ω tap were missing.
+- The tube halves were swapped in both channels and in the phase inverter. The first stage
+  is on pins 1, 2 and 3.
+- The anti-hum switch had one position. Ampeg draws two.
+- Channel 2's input jack was drawn without its shorting contact.
+- 440 V was shown at the output plates. Ampeg prints 430 V there.
+
+Open: the 8 Ω tap, the speaker and the safety link through the speaker plug are labelled or
+described, not drawn. The scan is unclear at the fuse, one 5.6M resistor and one 270K
+resistor. The output transformer's winding resistance is our estimate.
+
+### 5E8-A (Fender drawing A-EE, schematic and layout)
+
+Fixed:
+
+- The halves of both input tubes were swapped. Input 1 goes to pin 7 and input 2 to pin 2.
+- 405 V was shown at the output plates. Both pages print 400 V there.
+- -42 V was shown at the output grids. The schematic prints it at the bias supply, and the
+  layout prints -32 V at the sockets.
+- The input jacks were drawn without their shorting contacts.
+
+Open: the output transformer's winding resistance is our estimate, chosen to give the
+printed plate voltage. The speaker jack is described, not drawn.
