@@ -169,6 +169,9 @@ winding_labels:          # label -> the transformer terminal it stands for, on a
   HT_B: ht_b             #   sheet that letters a lead instead of drawing its pin
                          #   (ht_a / ht_b / tap / bias; read by UNFED RECTIFIER)
 
+open_switches:           # switch -> why it rests open: the source draws it open in
+  SW3: "mutes the reverb"  #   normal playing, so SHORTED WINDING runs no loop through it
+
 schematic_claim: verified   # opt in to HARD gating (see below)
 ```
 
@@ -183,7 +186,7 @@ echoes every reconciliation that was applied.
 A declaration in the sheet's own `sch_map.yaml` that names nothing on the sheet
 is a **`STALE DECLARATION`** finding, whichever key it sits under: a `symbols`
 target, an `anchors` terminal, an `element_pins` pair, a `series_bridge`
-designator, a `winding_labels` name. A `winding_labels` line for a terminal the
+designator, a `winding_labels` name, an `open_switches` switch. A `winding_labels` line for a terminal the
 sheet's transformer draws as a pin is stale too, because the label must reach
 the pin. It is named as the stale line it is, with the key and the value that
 no longer resolve, and the declaration is not applied.
