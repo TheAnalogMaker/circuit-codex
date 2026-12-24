@@ -523,16 +523,17 @@ class Sheet:
             xx = {"start": b[0], "end": b[2], "middle": (b[0] + b[2]) / 2}[anchor]
             self.letter(xx, b[1] + SZ_RAIL * .8, t.replace("-", "−"), SZ_RAIL, anchor=anchor, weight=700)
 
-    def through_ot(self):
-        """Nets that are an output-transformer supply and, because the model has
-        no winding resistance, its plate ends too. The supply's figure is not a
-        plate reading: the plate really sits below it."""
+    def ot_plates(self):
+        """{net: shares its node with the supply} for every output-transformer
+        plate end. With no winding resistance in the model the supply's figure
+        lands on the plate, which really sits below it."""
         plates = {"cx:OT_SE": "1", "cx:OT_PP": "13"}            # pin 2 is the supply end
-        out = set()
+        out = {}
         for ref, lib in self.G.lib.items():
-            supply = self.G.term(f"{ref}.2") if lib in plates else None
-            if supply is not None and supply in [self.G.term(f"{ref}.{p}") for p in plates[lib]]:
-                out.add(supply)
+            for p in plates.get(lib, ""):
+                net = self.G.term(f"{ref}.{p}")
+                if net is not None:
+                    out[net] = net == self.G.term(f"{ref}.2")
         return out
 
     def volt_labels(self):
@@ -540,14 +541,16 @@ class Sheet:
         want = []
         pinrole = {"TRIODE": {"1": "plate", "3": "cathode"},
                    "PENTODE": {"1": "plate", "2": "grid", "3": "screen", "4": "cathode"}}
-        shared = self.through_ot()
+        ot = self.ot_plates()
         for it in self.items:
             for num, role in pinrole.get(it["kind"], {}).items():
                 root = self.G.term(f'{it["ref"]}.{num}')
                 r = self.reading(self.node(root))
-                if role == "plate" and it["kind"] == "PENTODE" and root in shared:
-                    # Only a figure the source letters at the plates goes here.
-                    r = (fmt_volts(float(self.plate_chart)), True) if self.plate_chart is not None else None
+                if role == "plate" and it["kind"] == "PENTODE" and root in ot:
+                    if self.plate_chart is not None:
+                        r = (fmt_volts(float(self.plate_chart)), True)
+                    elif ot[root]:
+                        r = None                 # the supply's figure, not the plate's
                 # A driven supply says nothing about the plate behind it.
                 if self.node(root) in self.driven and not (r and r[1]):
                     continue
