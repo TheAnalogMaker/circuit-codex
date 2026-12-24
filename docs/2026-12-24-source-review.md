@@ -1,0 +1,91 @@
+# Factory drawing comparison, 2026-12-24
+
+What stands behind "Compared with the factory drawing 2026-12-24" on the circuits
+below. All were new to the archive and were compared before they were published.
+
+## How it was done
+
+1. An AI reader transcribed each amp's drawing without opening our files.
+2. The same reader then compared that transcript with our schematic, parts list,
+   netlist, voltages and text.
+3. The serious findings were checked again on the drawing, separately.
+4. The findings that held were fixed, and every automatic check was run.
+
+## Limits
+
+- The readers and the reviewer are the same AI model, so they can share a blind spot.
+- None of these amps has a board layout drawing on the site yet, so none was compared.
+- Facts that are not on the drawings, such as production years and output power, come
+  from the other sources each page lists. They were not part of this comparison.
+
+## What was wrong and fixed, and what the drawing leaves open
+
+### 5E9-A (Fender drawing D-EE, schematic and layout)
+
+Fixed:
+
+- The 10M resistor and the tremolo jack were on the oscillator's grid. They join the
+  middle of the capacitor ladder.
+- The 100K on the Depth control was on the wrong end of the pot.
+- The two halves of the phase inverter had each other's pin numbers.
+- The rectifier was listed as 5Y3GT. The layout gives the 5E9-A a 5U4GA.
+- The simulation left out the current that the tremolo tube feeds into the phase
+  inverter, which put its plates near 164 V against 230 V printed. They now come out
+  near 212 V.
+- The oscillator switch and the jacks' shorting contacts were missing.
+
+Open: the schematic page letters 5Y3GT. Several printed voltages have a filled-in digit.
+The depth readings printed at the oscillator's cathode probably belong to the phase
+inverter's.
+
+### OR120 (Musonic Inc. sheet, 10 January 1974, schematic only)
+
+This sheet carries a sales company's name and is not proven to be a factory drawing. The
+OR120 page therefore does not say it was compared with one. The work was the same.
+
+Fixed:
+
+- The input jacks' switching contacts and the 1M were wired to the wrong points.
+- The speaker jacks sat on the feedback take-off. They go through an impedance selector,
+  and only the feedback stays on the 15 ohm end.
+- The mains side showed one switch pole, no earth and no voltage selector.
+- The phase inverter's cathode voltage was quoted as 140 V. Its middle digit cannot be
+  read, so no figure is given; about 100 V is what the drawn resistors allow.
+- The years were given as 1974 to 1979. Only 1974 has a source.
+
+Open: the top of the scan is cut off, so two filter capacitors and their ground are
+inferred. The driver's plate resistor prints 390K or 340K, with 390K written beside it.
+The treble pot's value is not printed.
+
+### DR504 (three hand-drawn pages, two of them dated July 1979, schematic only)
+
+Fixed:
+
+- The phase inverter's first grid was on the wrong side of the 100K. The grid is the
+  junction of the 47 nF and the 100K.
+- The phase inverter tube was listed as ECC81. The page boxes ECC83.
+- The mains switch broke only one conductor, and the neon was in the wrong place.
+- The two drive lines to the output valves were paired the other way round from their
+  position on the page.
+
+Open: the feedback resistor's value is cut off at the page edge, and 10K is an
+assumption. The drive-line labels are cut off too, so the feedback phase is not proven.
+No pin numbers and no valve voltages are printed.
+
+### 6G16 (Fender drawing D-FC, schematic and layout)
+
+Fixed:
+
+- Both Bass controls used the wrong half of the pot, so they worked backwards.
+- The ground switch was on the wrong side of the power switch and had one position
+  instead of two.
+- The resistor at the foot of the phase inverter was 4700 with no word of a conflict. The
+  schematic letters 4700 and the layout 470. We use 470, which gives 18.6 V where
+  19.0 V is printed; 4700 gives 24.5 V.
+- The bias was taken as -62 V. The layout prints -52 V, and the schematic's first digit
+  is smudged, so we use -52 V.
+- The jacks' shorting contacts were missing.
+
+Open: which resistor went into production. The preamp supply also has a second printed
+figure (+420 V beside +440 V). Two simulated voltages stay outside the drawing's 20 %:
+the Normal channel's second plate and the cathode it shares with the Bright channel.

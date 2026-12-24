@@ -1,0 +1,26 @@
+# amps/5e9a/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT primary, V4 plate end — primary DCR omitted
+  T2.2: BP1                # OT primary centre tap (the B+1 rail)
+  T2.3: BP1                # OT primary, V5 plate end
+  T2.4: "0"                # OT secondary — secondary DCR folded into ground;
+  T2.5: "0"                # no negative-feedback loop off the secondary.
+
+element_pins:
+  # Depth at minimum: the wiper at the V3B end shorts R11, so the netlist's RDEP
+  # is the whole track, end to end.
+  RDEP: [VR5.1, VR5.3]
+
+# Input jacks JI1-JI4 draw their shunt contacts (cx:JACK_SW), closed with
+# nothing plugged in. So R1n-R4n return each grid to ground through the
+# contacts, as netlist.cir has them, and RG1/RG2 are shorted at jack 1's tip.
+
+netlist_undrawn:
+  RG3: "V2A's DC grid return. The sheet draws the two wiper-fed 1 MΩ volume pots (VR1, VR2) whose parallel tracks return G2A to ground regardless of knob position; RG3 = 500 kΩ is their lumped DC equivalent in netlist.cir."
+
+# Draft landing: leave unclaimed until the sheet is reviewed by a maintainer.
+# verify_schematic_nets.py is report-only without schematic_claim.
+# schematic_claim: verified

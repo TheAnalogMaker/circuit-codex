@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { topologyPages, displayId, topologyValueDisplay } from '../../lib/corpus.js';
+import { topologyPages, displayId, eraText, topologyValueDisplay } from '../../lib/corpus.js';
 import { factoryComparison } from '../../lib/verification.js';
 
 export async function getStaticPaths() {
@@ -209,7 +209,7 @@ const breadcrumbs = [
         {amps.map((a) => (
           <tr>
             <td><a href={`/amps/${a.id}/`}>{displayId(a.id)}</a></td>
-            <td>{a.meta.era.start}–{a.meta.era.end}</td>
+            <td>{eraText(a.meta.era)}</td>
             <td>{a.meta.wattage} W</td>
             <td style="font-family:var(--body);color:var(--muted)">{a.meta.tubes.join(', ')}</td>
             {siblings.map((s) => <td>{topologyValueDisplay(s.key, a.meta)}</td>)}
@@ -228,7 +228,7 @@ const breadcrumbs = [
           <div class="style">{a.meta.name_style} · {a.meta.wattage} W</div>
           <div class="tubes">{a.meta.tubes.join(' · ')}</div>
           <div class="chips">
-            <span class="chip">{a.meta.era.start}–{a.meta.era.end}</span>
+            <span class="chip">{eraText(a.meta.era)}</span>
             {factoryComparison(a.id) && <span class:list={['chip', { ok: !factoryComparison(a.id).changed }]}>{factoryComparison(a.id).changed ? 'factory drawing · changed since' : '✓ factory drawing'}</span>}
           </div>
         </a>
