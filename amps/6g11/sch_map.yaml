@@ -8,11 +8,10 @@ anchors:
   T2.4: "0"                # OT secondary hot — secondary DCR folded into ground
                            # (RNFB's DC return)
 
-series_bridge:
-  # The 1 M input leaks hang from jack 1's tip, jack side of the jack-1 68 k,
-  # as both I-FA pages draw them; the stopper carries no DC grid current.
-  R1: "68 k Normal jack-1 grid stopper — netlist node GN1 runs through it to the 1 M leak at jack 1's tip"
-  R3: "68 k Bright jack-1 grid stopper — netlist node GB1 runs through it to the 1 M leak at jack 1's tip"
+# Input jacks JN1, JN2, JB1 and JB2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both ends of the two 68 k resistors
+# of each channel where netlist.cir has them (grid to ground) and shorts the
+# 1 M leaks RG1 and RG2, which the netlist therefore leaves out.
 
 element_pins:
   # V1B and V2B have no fixed grid leak resistor on the drawing; each grid

@@ -51,6 +51,13 @@ amps:
     - pin: VR3.3
       reason: "The Tone control is a rheostat — bom.yaml and layout.yaml both wire only its top lug and its wiper, so its far lug is free in the amplifier as well as on the sheet."
       added: 2026-09-02
+  6g11:
+    - pin: VR1.1
+      reason: "The Normal-channel Bass control is a rheostat: the I-FA layout page wires only its wiper (to the 70 kΩ tap / 0.1 µF node) and CCW lug (to the 6.8 kΩ / 0.05 µF foot), leaving its CW lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
+    - pin: VR4.1
+      reason: "The Bright-channel Bass control is a rheostat: the I-FA layout page wires only its wiper (to the 70 kΩ tap / 0.1 µF node) and CCW lug (to the 6.8 kΩ / 0.05 µF foot), leaving its CW lug bare, so that end is free in the amplifier as well as on the sheet."
+      added: 2026-12-24
   6g16:
     - pin: VRBN.1
       reason: "The Bass control is a rheostat: the factory layout wires only its wiper and the lug at the 6.8k foot, so the far lug is free in the amplifier as well as on the sheet."

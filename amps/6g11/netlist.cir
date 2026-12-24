@@ -17,10 +17,15 @@
 * point, and V3B's grid connects directly to V3A's plate. Both plate loads tap
 * the driven screen node BS (+364 V), so excluding V3 moves no modelled node.
 *
+* INPUTS are modelled with nothing plugged in: jack 1's contact grounds its tip
+* and jack 2's contact ties its tip to jack 1's, so each first grid returns to
+* ground through its two 68k stoppers, and the 1M at jack 1 (RG1, RG2) is
+* shorted out. With no DC grid current this moves nothing.
+*
 * Tone stacks, volume pots and the tremolo Intensity control are omitted from
 * the DC netlist (DC-isolated by coupling/tone caps or zero grid current);
 * V1B and V2B grids return to ground through their 1M-A volume pots, modelled
-* here as ideal 0 V grid returns (RG1B/RG2B in the schematic map).
+* here as ideal 0 V grid returns (RGN2/RGB2 in sch_map.yaml element_pins).
 .include models/12ax7.inc
 .include models/6l6gc.inc
 
@@ -36,7 +41,8 @@ RD2 BC BD 10k
 RL1 BD PN1 100k
 CS1 BD PN1 0.003u
 XV1A PN1 GN1 KN1 12AX7
-RG1 GN1 0 1meg
+R1 GN1 0 68k
+R2 GN1 0 68k
 RK1 KN1 0 1500
 CK1 KN1 0 25u
 
@@ -47,7 +53,8 @@ RGN2 GN2 0 1meg
 * --- V2 (7025 = 12AX7), Bright channel ---
 RL3 BD PB1 100k
 XV2A PB1 GB1 KB1 12AX7
-RG2 GB1 0 1meg
+R3 GB1 0 68k
+R4 GB1 0 68k
 RK2 KB1 0 1500
 CK2 KB1 0 25u
 
