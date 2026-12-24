@@ -1,0 +1,26 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5e2"
+name_style: "Tweed Princeton-style"
+family: tweed
+era:                 # not on E-EE, which prints no date; approximate
+  start: 1955
+  end: 1956
+wattage: 5           # not on E-EE; approximate
+tubes: [12AX7, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: none
+  tone_stack: single-knob
+lineage:
+  derived_from: ["5d2"]   # the wide-panel Princeton before it
+  influenced: ["5f2"]   # the 5F2 sits between this and the 5F2-A
+conventions:
+  designators: sequential   # numbering is this site's own; the source sheet prints no designators
+sources:
+  - desc: "Fender, \"Princeton\" Model 5E2 schematic and layout sheets (drawing code E-EE). Supplies every component value, the printed node voltages and the tube-socket pin wiring. The schematic prints the 6V6GT grid leak as \"220K\" while the layout prints \"270 K\"; neither page prints transformer or choke part numbers, choke inductance or resistance, potentiometer tapers, resistor wattages, a date, a power rating, or the voltage rating of the 500 pF tone capacitor. The voltage tolerance notice (\"+ OR - 20%\") appears on the layout sheet only. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5e2_schem.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+contributors: [TheAnalogMaker]

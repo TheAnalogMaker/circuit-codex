@@ -55,8 +55,7 @@ const dataset = datasetJsonLd(Astro.site);
       extend classic schematics, not merely to browse them. Every circuit here is
       <strong>redrawn</strong>: its component values, connections and voltage chart are read
       off the published factory drawings and drawn again from scratch — no drawing is
-      scanned, traced or reproduced — and republished as structured data: an interactive
-      schematic, a board-layout diagram, a simulation-checked operating point, a parts list,
+      scanned, traced or reproduced — and republished as structured data: an interactive schematic, a board-layout diagram for most circuits, a simulation-checked operating point, a parts list,
       and a sourced circuit story.</p>
     <p>The archive currently documents <strong>{nCircuits} circuits</strong>
       ({nCompared} of them compared line by line with the factory drawing) with an open-licensed tube SPICE model set.
@@ -71,9 +70,7 @@ const dataset = datasetJsonLd(Astro.site);
     <h2>What's on the site</h2>
     <dl class="map">
       <dt><a href="/#circuits">Circuit pages</a></dt>
-      <dd>One page per circuit: a pan-and-zoom schematic redrawn in KiCad and checked
-        against the netlist, a board-layout
-        diagram with machine-checked wiring, the simulated operating point compared
+      <dd>One page per circuit: a pan-and-zoom schematic redrawn in KiCad, with a drawn sheet and a print pack for most circuits, a board-layout diagram where one has been made, the simulated operating point compared
         against the published voltage chart with explicit tolerances, a parts list keyed
         to the schematic's reference designators, a circuit story, and the sources every
         fact was read from. Lineage links connect derived circuits to their ancestors.</dd>
@@ -238,8 +235,7 @@ const dataset = datasetJsonLd(Astro.site);
         <a href="https://developercertificate.org/">DCO sign-off</a>.</li>
       <li><strong>Add a whole circuit.</strong> Copy the template directory, fill in the
         data files (metadata, netlist, chart voltages, parts list, schematic, layout),
-        and open a PR — CI runs every gate described above and a maintainer reviews. New
-        a new circuit's page says what has not been checked yet. Full
+        and open a PR — CI runs every gate described above and a maintainer reviews. A new circuit's page says what has not been checked yet. Full
         instructions: <a href={`${GITHUB}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a>.
         Not sure where to start? Check the
         <a href={`${GITHUB}/issues?q=is%3Aissue+is%3Aopen+label%3A%22wanted+circuits%22`}>wanted-circuits list</a>.</li>
