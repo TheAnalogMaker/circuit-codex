@@ -2,8 +2,8 @@
 
 **An open, machine-readable archive of the circuits that made electric guitar.**
 
-Every classic amplifier circuit — redrawn as a clean KiCad schematic, verified as an
-ngspice netlist against published voltage charts, tagged with structured metadata, and
+Every classic amplifier circuit — redrawn as a clean KiCad schematic, simulated in
+ngspice and compared with published voltage charts, tagged with structured metadata, and
 connected to its ancestors and descendants in a navigable lineage graph
 (5F6-A → JTM45 → 1959 → 2204 …).
 
@@ -13,13 +13,13 @@ roadmap once the amp corpus is established.
 
 **Status: live — [circuitcodex.com](https://circuitcodex.com).** The homepage
 stat block is generated from this repository at deploy time (circuit count,
-verified count, CC0 tube models, history-tier rows). Do not restate those
+comparison count, CC0 tube models, history-tier rows). Do not restate those
 numbers here — they rot the first time a circuit lands. Every documented amp
 carries a redrawn KiCad schematic, an ngspice netlist, a redrawn board-layout
-diagram, structured metadata, and a circuit walkthrough. A `verified` badge
-means the netlist landed inside the published voltage chart in CI **and** a
-maintainer signed off; everything else is `draft`, with the blocker named on
-the page. Browse the live corpus at
+diagram, structured metadata, and a circuit walkthrough. Each page
+states separately whether the drawings agree, whether the voltages match published
+figures, whether anybody compared it line by line with the factory drawing, and
+who has built or measured one. It is a reference and may contain errors. Browse the live corpus at
 [circuitcodex.com](https://circuitcodex.com).
 
 ## Principles
@@ -31,9 +31,8 @@ the page. Browse the live corpus at
    (`5e3`, `jtm45`, `ab763`); maker names appear only descriptively ("Tweed
    Deluxe-style"). This project is not affiliated with or endorsed by any amplifier
    manufacturer.
-3. **Verification is earned, not assumed.** A circuit is `verified` only when its
-   netlist simulates within tolerance of the published voltage chart in CI **and** a
-   maintainer signs off. Everything else is `draft`.
+3. **Say what was checked, and what was not.** Each check is shown on its own; there is
+   no single grade, because drawings that all agree can still share a mistake.
 4. **Open forever.** The archive is free. The data stays free. See Licensing.
 
 ## Repository layout
@@ -61,8 +60,8 @@ docs/               schema and process documentation
 
 Contributions are welcome from day one — see [CONTRIBUTING.md](CONTRIBUTING.md).
 The short version: redraw from facts (attested in your PR), follow the naming rules,
-sign off your commits (DCO). A maintainer grants the `verified` badge, and only
-after the gates pass. CI can block a claim; it can never grant one.
+sign off your commits (DCO). Never claim a
+check that did not happen.
 
 ## Safety
 

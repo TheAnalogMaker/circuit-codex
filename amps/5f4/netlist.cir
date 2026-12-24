@@ -77,16 +77,17 @@ RKB JPI 0 56k
 * straight to the +410 V node (no screen resistors on the C-EG drawing), and
 * the plates reach the same node through the output-transformer primary (DCR
 * omitted).
-RGL1 NBIAS G51 220k
+RGL1 NBIAS NG51 220k
 XV4 BP2 BP2 G51 0 5881
-RGL2 NBIAS G52 220k
+RGL2 NBIAS NG52 220k
 XV5 BP2 BP2 G52 0 5881
 * Cathodyne -> output-grid drive: 0.1u coupling caps (C9/C10, DC-open) + 1.5k
 * grid stoppers (R5s/R6s). Modelled so the layout-equivalence gate checks the
 * inter-stage routing and push-pull phase natively (C9 carries the cathodyne's
 * 56k PLATE to the V4 grid, C10 carries its CATHODE to the V5 grid — the
-* split-load pair of outputs the sheet draws). Grid current is ~0, so each
-* grid still sits at the -40 V bias node through its 220k leak; op point unmoved.
+* split-load pair of outputs the sheet draws). Each 220k leak
+* meets its coupler ahead of the stopper, as both C-EG pages draw it. Grid
+* current is ~0, so each grid sits at the -40 V bias node; op point unmoved.
 C9 PPIB NG51 0.1u
 R5s NG51 G51 1.5k
 C10 KPI NG52 0.1u

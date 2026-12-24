@@ -5,6 +5,11 @@
 # only ONE of them is driven here (BP1 = +425 V) and the rest are DERIVED
 # through the drawing's own droppers — so the rail ladder is a checked claim.
 #
+# The chart figures here are the schematic page's. The layout page prints its own
+# figures and differs from the schematic at three nodes: V1b's plate (+220 V
+# against +260 V), V2a's plate (+260 V against a blotted +280 V) and the
+# second-stage supply (+380 V against +390 V).
+#
 # Two printed plate voltages are carried as `disputed`. Neither is a modelling
 # disagreement: each contradicts the drawing's OWN printed part values and its
 # OWN printed cathode voltage, so it is reported with the arithmetic rather
@@ -13,11 +18,11 @@
 # VERIFIED 2026-08-08 against this printed chart: 19 nodes gated, worst 19.7%
 # (PPIB, the inverter's cold plate) against the sheet's own +/-20% convention;
 # the 2 disputed nodes excluded with the arithmetic shown below.
-source: "Fender Bassman-Amp AB165 drawing (D-FE), printed voltages: +425 (6L6GC plates pin 3 and screens pin 4, both bottles), +415 (phase-inverter supply), +390 (second-stage supply), +320 (input-stage supply), -45 (bias line at the 10 kOhm-L balance control); bass channel +220/+1.6 (V1a plate/cathode) and +260/+1.8 (V1b); normal channel +280/+1.9 (V2a) and +260/+1.9 (V2b); mixer-driver +250/+2.0 (V3b); phase inverter +225 and +220 plates over +102 joined cathodes and +100 tail junction"
+source: "Fender Bassman-Amp AB165 drawing (D-FE), printed voltages: +425 (6L6GC plates pin 3 and screens pin 4, both bottles), +415 (phase-inverter supply), +390 (second-stage supply; the layout page prints +380), +320 (input-stage supply), -45 (bias line at the 10 kOhm-L balance control); bass channel +220/+1.6 (V1a plate/cathode) and +260/+1.8 (V1b; the layout page prints +220 at this plate); normal channel +280/+1.9 (V2a; the middle digit of 280 is blotted, and the layout page prints +260) and +260/+1.9 (V2b); mixer-driver +250/+2.0 (V3b); phase inverter +225 and +220 plates over +102 joined cathodes and +100 tail junction"
 nodes:
   # --- supply rails: derived from the driven +425 V node through 1k / 4.7k / 27k
   BPI:  { chart: 415, tol_pct: 5, note: "phase-inverter supply, +425 through the 1 kOhm-1W dropper" }
-  BD:   { chart: 390, tol_pct: 5, note: "second-stage supply, +415 through the 4.7 kOhm-1W dropper" }
+  BD:   { chart: 390, tol_pct: 5, note: "second-stage supply, +415 through the 4.7 kOhm-1W dropper; +390 V is the schematic's figure, the layout page prints +380 V" }
   BC:   { chart: 320, tol_pct: 8, note: "input-stage supply, +390 through the 27 kOhm-1W dropper — the end of the ladder and the node most sensitive to preamp current" }
 
   # --- output stage
@@ -50,10 +55,11 @@ nodes:
       1.2 mA, which drops 120 V in the printed 100 kOhm and leaves +200 V at
       the plate, not the printed +260 V; run backwards, +260 V through the same
       100 kOhm is 0.6 mA, which over 1.5 kOhm is +0.9 V at the cathode, not the
-      printed +1.8 V. The printed +260 V is the value this stage would carry if
-      it hung on +390 V like the normal channel's identical second stage, which
-      the chart also prints at +260 V. Reported, not gated.
-    note: "V1b plate — printed +260 V; see dispute_note"
+      printed +1.8 V. The layout page hangs the same resistor on the same
+      +320 V node and prints +220 V at this pin, which is within 10 % of that
+      +200 V. So the two pages agree on the wiring and differ on the figure.
+      The +260 V here is the schematic's. Reported, not gated.
+    note: "V1b plate: +260 V on the schematic, +220 V on the layout; see dispute_note"
   KB2:  { chart: 1.8, tol_pct: 20, note: "V1b cathode over 1.5k" }
 
   # --- normal channel
@@ -67,9 +73,12 @@ nodes:
       way against itself: the higher printed cathode voltage means MORE plate
       current (1.9 V over 1.5 kOhm = 1.27 mA against 1.6 V = 1.07 mA), and more
       current through the same 100 kOhm must give a LOWER plate, +193 V rather
-      than the +220 V of its twin — never the +280 V printed. Reported, not
-      gated; the cathode pin beside it (KN1) is gated normally.
-    note: "V2a plate — printed +280 V; see dispute_note"
+      than the +220 V of its twin — never the +280 V printed. The middle digit
+      of that 280 is blotted on the schematic; the layout page prints a clear
+      +260 V at the same pin, which fails the same arithmetic. The +280 V here
+      is the schematic's. Reported, not gated; the cathode pin beside it (KN1)
+      is gated normally.
+    note: "V2a plate: +280 V on the schematic (middle digit blotted), +260 V on the layout; see dispute_note"
   KN1:  { chart: 1.9, tol_pct: 20, note: "V2a cathode over 1.5k" }
   PN2:  { chart: 260, tol_pct: 20, note: "V2b plate, 100k from +390" }
   KN2:  { chart: 1.9, tol_pct: 20, note: "V2b cathode over 1.5k" }

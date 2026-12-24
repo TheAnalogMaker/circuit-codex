@@ -4695,6 +4695,12 @@ def body_value(value: str) -> str:
 _RE_DCR = re.compile(r"^[≈~]?\s*[\d.,]+\s*(?:k|M)?\s*(?:Ω|ohms?)\s*DCR\b", re.I)
 
 
+# A parts-list value that says only that the drawing gives none ("no number
+# printed"). It is a statement about the source, not a value, so it stays in the
+# parts list: lettered under a transformer it reads as that part's number.
+_RE_UNPRINTED = re.compile(r"^(?:no number|not) printed$", re.I)
+
+
 def iron_value(value: str, extra: str | None = None) -> tuple[str | None, str | None]:
     """A transformer's or choke's label -> (drawn beside the glyph, footnote).
 
@@ -4705,9 +4711,9 @@ def iron_value(value: str, extra: str | None = None) -> tuple[str | None, str | 
     is lettered with the number. Where it has not, nothing is invented: the
     number stands alone and the gap is visible."""
     raw = str(value).strip()
-    if not raw:
-        return (None, None)
     rating = str(extra).strip() if extra and str(extra).strip() else None
+    if not raw or _RE_UNPRINTED.match(raw):
+        return (rating, None)           # nothing printed: letter only a read rating
     ident = body_value(raw.split("·")[0].strip())
     if _RE_DCR.match(ident):
         ident = None                    # a measurement note is not an identity

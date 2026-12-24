@@ -20,8 +20,8 @@ the 12AX7; the second small bottle is a plain 12AX7.
 **Input.** Each of the two jacks has its own 68 kΩ stopper into V1A's grid;
 the 1 MΩ leak hangs at jack 1's tip, on the jack side of its stopper, and jack
 2's switch contact normals onto that tip — both pages of the drawing put it
-there. V1A has a 100 kΩ plate load and a 1.5 kΩ cathode with its own 25 µF
-bypass.
+there. V1A is the half of the 7025 on pins 1, 2 and 3. It has a 100 kΩ plate
+load and a 1.5 kΩ cathode with its own 25 µF bypass.
 
 **Tone and Volume.** A 0.02 µF coupler carries V1A's plate to the top of
 the 1 MΩ-A Volume pot, and to the wiper of the 1 MΩ-A Tone pot. One end of the
@@ -30,8 +30,9 @@ through 500 pF. It is a single-knob blend, the network the 5F10 Harvard draws,
 not a simple treble cut. The Volume wiper is V1B's grid, with no second
 coupler. This network is not in the DC netlist — the grid draws no current, so
 the pots' resistance never sets an operating point, exactly as this site
-treats every other volume/tone network. V1B, the second stage, has a 100 kΩ
-plate load and a 1.5 kΩ cathode resistor left unbypassed, because the global
+treats every other volume/tone network. V1B, the second stage, is the half on
+pins 6, 7 and 8. It has a 100 kΩ plate load and a 1.5 kΩ cathode resistor
+left unbypassed, because the global
 feedback lands there (see Output below).
 
 **Cathodyne phase inverter.** V1B's plate couples through 0.02 µF into the
@@ -57,7 +58,10 @@ A 56 kΩ resistor carries the speaker line back to V1B's unbypassed cathode —
 global negative feedback. The schematic runs that lead along the top of the
 sheet from the output transformer's secondary and drops it onto V1B's cathode
 node; the layout page puts the 56 kΩ on V1B's cathode eyelet beside its
-1.5 kΩ, with its wire running to the speaker jacks. The 5F10 Harvard's own
+1.5 kΩ, with its wire running to the speaker jacks. There are two, one for the
+speaker and one for an extension speaker. The layout page draws no ground at
+them; the schematic grounds the other end of the secondary. The 5F10
+Harvard's own
 driver carries the same pairing, a 56 kΩ from the speaker into an unbypassed
 1.5 kΩ cathode.
 
@@ -67,7 +71,8 @@ The other half of the cathodyne's bottle is a phase-shift oscillator. Its
 220 kΩ plate load comes straight off the +315 V reservoir, and a three-section
 ladder runs from plate back to grid: 0.02 µF to a Speed node, which the
 3 MΩ reverse-audio Speed control (a rheostat, with 100 kΩ in series) returns
-to ground; 0.01 µF to a second node, which a 1 MΩ returns to the oscillator's
+to ground, so turning the control clockwise speeds the tremolo up; 0.01 µF to
+a second node, which a 1 MΩ returns to the oscillator's
 cathode; and 0.01 µF to the grid, which a 1 MΩ returns to ground. The cathode
 sits on 3.3 kΩ bypassed by 25 µF, printed +2 V. The tremolo-pedal jack hangs
 on the ladder's middle node, so closing the pedal's switch grounds that node
@@ -142,22 +147,14 @@ on the cathode. No reading of the sheet makes both figures true, so the plates
 are recorded as printed and set aside. The simulation puts them at 184 V
 and 183 V.
 
-The cathodyne's cathode resistor is read as printed: **1000 Ω**. The 800 ppi
-layout page settles it: its "1000" matches the 1000 Ω dropper's lettering on
-the same page and not V1A's "1500". The 72 ppi schematic is too coarse to
-decide on its own. An earlier version of this page carried
-1.5 kΩ: an early read of the coarse schematic gave "700", which simulated over 20 % high,
-and 1.5 kΩ was then chosen because it reproduced the printed +56.5 V / +55 V
-pair within 4 %. That was a fit to the chart, not a reading of the ink, and
-the printed 1000 Ω replaces it. At 1000 Ω the cathode and tail junction
-simulate 11–12 % above the chart — inside the sheet's own ±20 %. The
+The cathodyne's cathode resistor is **1000 Ω**, printed on both pages of the
+drawing. At that value the cathode and tail junction simulate 11–12 % above
+the chart, inside the sheet's own ±20 %. The
 tail-to-ground resistor (56 kΩ) is read on both pages, in agreement with the
 identical cathodyne recipe the 5F10 and AA964 factory drawings independently
-carry. The rail chain, both preamp stages, the cathodyne's plate load, the
-output stage and the bias supply carry no such ambiguity.
+carry.
 
-This circuit is published as **verified**: every node the chart prints is
-compared — nine gated, the two 7025 plates disputed as above — and the worst
+Every node the chart prints is compared — nine gated, the two 7025 plates disputed as above — and the worst
 gated node sits 12.1 % out against a sheet that states its own readings to
 ±20 %.
 

@@ -44,7 +44,10 @@ const map = schematicLinkMap(amp);
     var data = sch && sch.querySelector('script.sx-map');
     // The inline viewer only: the full-screen dialog makes a second embed.
     var embed = sch && sch.querySelector('.viewer-canvas > kicanvas-embed');
-    if (!bar || !data || !embed) return;
+    // Where the circuit has a drawn sheet, that is the view on screen and the
+    // KiCad viewer arrives only when the reader switches to it.
+    var sheet = sch && sch.ccSheet;
+    if (!bar || !data || !(embed || sheet)) return;
     var map;
     try { map = JSON.parse(data.textContent); } catch (e) { return; }
     var back = {};                       // schematic ref -> board ref
@@ -161,6 +164,7 @@ const map = schematicLinkMap(amp);
     // Select one schematic symbol for a board part and zoom to it.
     function show(boardRef, i) {
       var s = map[boardRef][i];
+      if (sheet && sheet.active()) { sheet.show(s); mark(i); return true; }
       try {
         var v = viewer();
         if (!pick(v, s)) throw new Error('not found');
@@ -170,9 +174,12 @@ const map = schematicLinkMap(amp);
         say('The schematic could not show ' + s + '.');
         return false;
       }
+      mark(i);
+      return true;
+    }
+    function mark(i) {
       var b = secs.querySelectorAll('.sx-sec');
       for (var n = 0; n < b.length; n++) b[n].setAttribute('aria-pressed', n === i ? 'true' : 'false');
-      return true;
     }
 
     toBoard.addEventListener('click', function () {
@@ -246,11 +253,37 @@ const map = schematicLinkMap(amp);
           fromSheet(item && typeof item.reference === 'string' ? item.reference : null);
         });
         ok = true;
+        embed.ccOk = true;
         if (btn) syncBtn();
       } catch (e) { off(); }
     }
-    embed.addEventListener(KC.events[0], probe);
-    probe();                              // in case the sheet is already in
+    function attach() {
+      embed.addEventListener(KC.events[0], probe);
+      probe();                            // in case the sheet is already in
+    }
+    if (!sheet) { attach(); return; }
+    // The drawn sheet needs no probe: its names are the KiCad file's own.
+    function views() {
+      bar.hidden = true;
+      ok = sheet.active();
+      if (!ok) {
+        embed = sch.querySelector('.viewer-canvas > kicanvas-embed');
+        if (embed && !embed.ccOn) { embed.ccOn = true; attach(); }
+        else if (embed) ok = !!embed.ccOk;
+      }
+      if (btn) syncBtn();
+    }
+    sch.addEventListener('cc-view', views);
+    sch.addEventListener('cc-sheet-pick', function (e) {
+      var d = e.detail;
+      if (d.net === undefined) { fromSheet(d.ref); return; }
+      secs.hidden = true; toBoard.hidden = true; boardFor = null;
+      write(d.volts ? ['Everything joined to this wire is lit: ', ref(d.volts), '.']
+                    : ['Everything joined to this wire is lit. It carries no voltage figure.']);
+      bar.hidden = false;
+      say(msg.textContent);
+    });
+    views();
   });
   </script>
 )}

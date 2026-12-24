@@ -1,12 +1,15 @@
 import { ampOpPoints, schematicNetsVerified, DATA_LICENSE } from './corpus.js';
 import { loadVerificationReports, verificationRows } from './verification.js';
+import { ampEvidence } from './evidence.js';
 import { archiveRevision, ampCorrections } from './revisions.js';
 
 // Version 2 (2026-11): dates are YYYY-MM-DD strings throughout, as the corpus
 // writes them, and metadata.tubes is a list of strings. Version 1 serialised
 // js-yaml's Date objects as midnight-UTC timestamps (2026-08-08T00:00:00.000Z)
 // beside plain-date corrections, and lettered tubes like 5881 as numbers.
-export const DOWNLOAD_VERSION = 2;
+// Version 3 (2026-12): `evidence` lists what was checked, one fact at a time;
+// metadata.verification, a single verified/draft grade, is gone.
+export const DOWNLOAD_VERSION = 3;
 
 // A copy of build-time YAML data with every Date as its calendar day. The corpus
 // writes dates bare (2026-08-08), which js-yaml reads as a Date at midnight UTC;
@@ -22,11 +25,13 @@ export function plainData(value) {
 
 function downloadMetadata(meta) {
   const out = plainData(meta);
+  // An internal gate setting, not a grade: see `evidence` for what was checked.
+  delete out.verification;
   if (Array.isArray(out.tubes)) out.tubes = out.tubes.map((t) => String(t));
   return out;
 }
 
-export const DOWNLOAD_SCOPE = 'DC and drawing checks have separate coverage. See included check results and the circuit page; not a dimensioned build template or a physical-build certification.';
+export const DOWNLOAD_SCOPE = 'Reference only; may contain errors. DC and drawing checks have separate coverage. See included check results and the circuit page; not a dimensioned build template or a physical-build certification.';
 export function circuitDownload(amp) {
   const revision = archiveRevision();
   return {
@@ -38,6 +43,7 @@ export function circuitDownload(amp) {
     publishedVoltages: plainData(amp.voltages ?? null),
     operatingPoint: ampOpPoints(amp),
     checks: verificationRows(amp, { schematicChecked: schematicNetsVerified(amp), opRows: ampOpPoints(amp), reports: loadVerificationReports() }),
+    evidence: ampEvidence(amp).facts.map(({ id, ok, label, note }) => ({ id, ok, label, note })),
     corrections: ampCorrections(amp.id),
     sourceDirectory: revision ? `https://github.com/TheAnalogMaker/circuit-codex/tree/${revision.sha}/amps/${amp.id}` : null,
   };

@@ -104,4 +104,5 @@ published facts, never traced."
 > chart. Not reproduced here; archived at EL34World.
 
 The second example keeps its caveat (the illegible coupler) and drops the
-audit dates.
+audit dates. (The coupler has since been read as .02 MFD 600 V; the example shows
+how to keep a caveat while it holds.)

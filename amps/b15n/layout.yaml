@@ -160,10 +160,10 @@ offboard:
   - { id: T2, ref: T2, kind: xfmr, edge: bottom, at: 47.5, label: "Output trans" }
   - { id: SPK, kind: jack, edge: bottom, at: 54, label: "Speaker" }
   - { id: V3, ref: V3, kind: tube, edge: bottom, at: 63, label: "V3 · 6SL7 driver" }
-  - { id: J5, kind: jack, edge: top, at: 70, label: "Ext amp" }
+  - { id: J5, ref: J5, kind: jack, edge: top, at: 70, label: "Ext amp" }
   # channel 2 controls, jacks and valve
-  - { id: J3, kind: jack, edge: top, at: 84, label: "Ch 2 bright" }
-  - { id: J4, kind: jack, edge: top, at: 89, label: "Ch 2 normal" }
+  - { id: J3, ref: J3, kind: jack, edge: top, at: 84, label: "Ch 2 bright" }
+  - { id: J4, ref: J4, kind: jack, edge: top, at: 89, label: "Ch 2 normal" }
   - { id: SW4, ref: SW4, kind: part, edge: bottom, at: 100, label: "Ultra Lo · ch 2" }
   - { id: V2, ref: V2, kind: tube, edge: bottom, at: 103, label: "V2 · 6SL7 ch 2" }
   - { id: SW3, ref: SW3, kind: part, edge: top, at: 108, label: "Ultra Hi · ch 2" }
@@ -171,8 +171,8 @@ offboard:
   - { id: VR5, ref: VR5, kind: pot, edge: top, at: 121, label: "Bass · ch 2" }
   - { id: VR6, ref: VR6, kind: pot, edge: top, at: 128, label: "Treble · ch 2" }
   # channel 1 controls, jacks and valve
-  - { id: J1, kind: jack, edge: top, at: 136, label: "Ch 1 bright" }
-  - { id: J2, kind: jack, edge: top, at: 141, label: "Ch 1 normal" }
+  - { id: J1, ref: J1, kind: jack, edge: top, at: 136, label: "Ch 1 bright" }
+  - { id: J2, ref: J2, kind: jack, edge: top, at: 141, label: "Ch 1 normal" }
   - { id: SW2, ref: SW2, kind: part, edge: bottom, at: 152, label: "Ultra Lo · ch 1" }
   - { id: V1, ref: V1, kind: tube, edge: bottom, at: 155, label: "V1 · 6SL7 ch 1" }
   - { id: SW1, ref: SW1, kind: part, edge: top, at: 160, label: "Ultra Hi · ch 1" }

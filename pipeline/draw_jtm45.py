@@ -19,6 +19,12 @@ from schematic_lib import Sch
 OUT = Path(__file__).resolve().parent.parent / "amps" / "jtm45" / "schematic.kicad_sch"
 s = Sch()
 
+
+def slide(since: int, dx: float, dy: float = 0.0) -> None:
+    """Move a finished block, everything drawn since item `since`, as one piece."""
+    s.items[since:] = [(k, [(x + dx, y + dy) for x, y in p], e) for k, p, e in s.items[since:]]
+
+
 # ---- V1 ECC83, normal + bright channels, shared 820R/250u cathode ---------
 # The drawing letters the sections: V1A's plate feeds the plain volume and
 # V1B's plate feeds the volume carrying the 100 pF, so V1B is the bright
@@ -26,7 +32,7 @@ s = Sch()
 # only the channel names, not the jack -> grid wiring.)
 for ch, (y, jack, gref, pref, plref, cref, vref, mref) in enumerate([
         (92, "NORMAL", "RG1", "V1A", "RL1", "C1", "VR1", "RM1"),
-        (126, "BRIGHT", "RG2", "V1B", "RL2", "C2", "VR2", "RM2")]):
+        (132, "BRIGHT", "RG2", "V1B", "RL2", "C2", "VR2", "RM2")]):
     s.glabel(jack, 26, y, 180)
     s.wire(26, y, 30.48, y)
     l, r = s.series_h("R", f"R{ch + 1}s", "68k", 34.29, y)
@@ -86,11 +92,13 @@ s.text("100 pF bright cap across VR2 omitted (AC only)", 58, 104, 1.1)
 # shared cathode
 s.wire(49.53, 99.62, 49.53, 103)
 s.wire(49.53, 103, 56.13, 103)
-s.wire(49.53, 133.62, 49.53, 137)
-s.wire(49.53, 137, 56.13, 137)
-s.wire(56.13, 103, 56.13, 140)
-s.junction(56.13, 137)
-s.shunt_rc("RK1", "820", "C3", "250u", 56.13, 140)
+s.wire(49.53, 139.62, 49.53, 143)
+s.wire(49.53, 143, 56.13, 143)
+s.wire(56.13, 103, 56.13, 146)
+s.junction(56.13, 143)
+s.shunt_rc("RK1", "820", "C3", "250u", 56.13, 146)
+s.junction(56.13, 146)
+s.junction(56.13, 153.62)
 
 # ---- V3A + DC-coupled cathode follower ---------------------------------
 t3a = s.triode("V3A", "ECC83", 101.6, 109)
@@ -101,8 +109,10 @@ s.gnd(101.6, 126.62)
 s.plate_load("RL3", "100k", t3a["p"], "B+4")
 # direct-coupled CF: grid from the plate stub tee
 tee = 109 - 7.62 - 3.48
-s.wire(101.6, tee, 108.9, tee)
+CF_DX = 8.0                             # room for V3A's lettering before the follower
+s.wire(101.6, tee, 108.9 + CF_DX, tee)
 s.junction(101.6, tee)
+cf = len(s.items)
 tcf = s.triode("V3B", "ECC83 CF", 116.84, 109)
 s.wire(108.9, tee, 108.9, 109)
 s.wire(108.9, 109, tcf["g"][0], 109)
@@ -121,7 +131,9 @@ s.gnd(116.84, 127.12)
 #            to the MIDDLE POT'S WIPER;
 #   the bass pot is a rheostat (wiper strapped) in series down the ladder, and
 #   the stack's output is the TREBLE WIPER ALONE.
-s.wire(116.84, 119.5, 124.46, 119.5)
+ST_DX = 11.0                            # and for the follower's, before the stack
+s.wire(116.84, 119.5, 124.46 + ST_DX, 119.5)
+stack = len(s.items)
 s.junction(124.46, 119.5)
 s.wire(124.46, 119.5, 124.46, 96)       # node A up to the 270 pF branch
 s.wire(124.46, 96, 135.89, 96)
@@ -157,62 +169,77 @@ s.gnd(147.32, 125.62)
 # treble wiper = stack output
 s.wire(152.4, 99.81, 156.21, 99.81)
 s.wire(156.21, 99.81, 156.21, 92)
+slide(stack, ST_DX)
+slide(cf, CF_DX)
 
 # ---- V4 long-tailed-pair phase inverter ---------------------------------
-ol, orr = s.series_h("C", "C7", ".02u", 160.02, 92)
-s.wire(orr, 92, 168.91, 92)
+# Laid out like a printed long-tailed pair: the two halves stacked, the shared
+# cathode lead dropping past the lower one into the 470 and the 10k in one
+# column, and both grid leaks returned along a lane below both bottles, so no
+# tail part stands on a plate lead.
+PI_DX = 33.0                            # this block and the output stage, as one piece
+pi = len(s.items)
+RC, CC = 162.5, 156.5                   # upper grid-leak column, lower grid's cap column
+s.wire(156.21 + CF_DX + ST_DX - PI_DX, 92, 147.5, 92)
+ol, orr = s.series_h("C", "C7", ".02u", 151.31, 92)
+s.wire(orr, 92, RC, 92)
+s.wire(RC, 92, 168.91, 92)
 tp = s.triode("V4A", "ECC83", 176.53, 92)
 s.wire(168.91, 92, tp["g"][0], 92)
-bt = s.triode("V4B", "ECC83", 176.53, 126)
+bt = s.triode("V4B", "ECC83", 176.53, 130)
 s.plate_load("RLA", "82k", tp["p"], "B+3")
 s.plate_load("RLB", "100k", bt["p"], "B+3")
 # shared tail: cathodes -> 470 -> J -> 10k -> presence/feedback node
 s.wire(176.53, 99.62, 176.53, 102)
 s.wire(176.53, 102, 182.88, 102)
-s.wire(176.53, 133.62, 176.53, 136)
-s.wire(176.53, 136, 182.88, 136)
-s.wire(182.88, 102, 182.88, 136)
-s.junction(182.88, 109)
-s.sym("R", "RTAIL", "470", 187.96, 109 + 3.81, lx=2.0)
-s.wire(182.88, 109, 187.96, 109)
-s.junction(187.96, 116.62)
-s.sym("R", "RT2", "10k", 187.96, 120.43)
-s.wire(187.96, 124.24, 187.96, 127)
-s.glabel("PRES", 187.96, 127, 270)
-# both grid leaks to the junction
+s.wire(176.53, 137.62, 176.53, 140)
+s.wire(176.53, 140, 182.88, 140)
+s.wire(182.88, 102, 182.88, 141)
+s.junction(182.88, 140)
+s.sym("R", "RTAIL", "470", 182.88, 144.81)
+JY = 148.62                             # the tail junction's lane
+s.junction(182.88, JY)
+s.sym("R", "RT2", "10k", 182.88, JY + 3.81)
+s.wire(182.88, JY + 7.62, 182.88, JY + 10)
+s.glabel("PRES", 182.88, JY + 10, 270)
 # PI plate-to-plate capacitor: drawn between the V4A and V4B plate lines on the
 # factory sheet; its value marks are not legible, so no value is lettered.
 s.wire(191.77, 80.9, 191.77, 94.09)
 s.junction(191.77, 80.9)
 s.sym("C", "C20", "C", 191.77, 97.9, lx=1.6, ly=-1.2)
-s.wire(191.77, 101.71, 191.77, 114.9)
-s.junction(191.77, 114.9)
-s.wire(168.91, 92, 168.91, 99)
-s.junction(168.91, 92)
-s.sym("R", "RGA", "1M", 168.91, 102.81, lx=-9.4)
-s.wire(168.91, 106.62, 168.91, 116.62)
-s.wire(168.91, 116.62, 187.96, 116.62)
-s.wire(168.91, 126, 168.91, 122)        # bottom grid
-s.wire(168.91, 126, bt["g"][0], 126)
-s.junction(168.91, 126)
-s.sym("R", "RGB", "1M", 168.91, 118.19, lx=-9.4)
-bl2, br2 = s.series_h("C", "C8", ".1u", 162.56, 126)
-s.wire(br2, 126, 168.91, 126)
-s.wire(bl2, 126, 158.75, 126)
-s.wire(158.75, 126, 158.75, 133)
-s.glabel("PRES", 158.75, 133, 270)
+s.wire(191.77, 101.71, 191.77, 118.9)
+s.junction(191.77, 118.9)
+# both grid leaks to the junction
+s.junction(RC, 92)
+s.wire(RC, 92, RC, 99)
+s.sym("R", "RGA", "1M", RC, 102.81)
+s.wire(RC, 106.62, RC, JY)
+s.wire(RC, JY, 182.88, JY)
+s.wire(168.91, 130, bt["g"][0], 130)
+s.junction(168.91, 130)
+s.wire(168.91, 130, 168.91, 137)
+s.sym("R", "RGB", "1M", 168.91, 140.81, rot=180, label_rot=0)
+s.wire(168.91, 144.62, 168.91, JY)
+s.junction(168.91, JY)
+s.wire(CC, 130, 168.91, 130)
+s.wire(CC, 130, CC, 143)
+s.sym("C", "C8", ".1u", CC, 146.81, rot=180, label_rot=0)
+s.wire(CC, 150.62, CC, 153)
+s.glabel("PRES", CC, 153, 270)
 # Feedback and presence: separate tail foot, 5k track to ground, wiper cap.
-s.glabel("SPKR", 142, 140, 180)
-s.wire(142, 140, 148.19, 140)
-s.series_h("R", "RNFB", "27k", 152, 140)
-s.wire(155.81, 140, 175, 140)
-s.junction(166, 140)
-s.glabel("PRES", 166, 140, 90)
-s.sym("POT", "VR6", "5k pres", 175, 143.81, lx=-13, ly=6.4)
-s.gnd(175, 147.62)
-s.wire(180.08, 143.81, 193, 143.81)
-s.sym("C", "C17", ".1u", 193, 147.62)
-s.gnd(193, 151.43)
+# (drawn under the tone stack, in the clear)
+s.glabel("SPKR", 99, 147, 180)
+s.wire(99, 147, 105.19, 147)
+s.series_h("R", "RNFB", "27k", 109, 147)
+s.wire(112.81, 147, 128, 147)
+s.junction(121, 147)
+s.wire(121, 147, 121, 144)
+s.glabel("PRES", 121, 144, 90)
+s.sym("POT", "VR6", "5k pres", 128, 150.81)
+s.gnd(128, 154.62)
+s.wire(133.08, 150.81, 138, 150.81)
+s.sym("C", "C17", ".1u", 138, 154.62, lx=2.2)
+s.gnd(138, 158.43)
 
 # ---- KT66 pair, fixed bias ----------------------------------------------
 # Each 0.1 coupler lands straight on its grid node, as the factory drawing draws
@@ -229,11 +256,11 @@ for y, pref, cref, sref, glref in [
         s.wire(210.62, 80.9, 210.62, 84)
         gy = 84
     else:
-        s.wire(176.53, 114.9, 191.77, 114.9)   # lower PI plate tee
-        s.junction(176.53, 114.9)
-        cl, crr = s.series_h("C", cref, ".1u", 195.58, 114.9)
-        s.wire(crr, 114.9, 210.62, 114.9)
-        s.wire(210.62, 114.9, 210.62, 136)
+        s.wire(176.53, 118.9, 194.31, 118.9)   # lower PI plate tee
+        s.junction(176.53, 118.9)
+        cl, crr = s.series_h("C", cref, ".1u", 198.12, 118.9)
+        s.wire(crr, 118.9, 210.62, 118.9)
+        s.wire(210.62, 118.9, 210.62, 136)
         gy = 136
     p = s.pentode(pref, "KT66", 220.98, gy)
     s.wire(210.62, gy, p["g1"][0], gy)
@@ -249,21 +276,22 @@ for y, pref, cref, sref, glref in [
     s.gnd(220.98, p["k"][1] + 0)
 
 # ---- output transformer -------------------------------------------------
-s.sym("OT_PP", "T3", "OT", 248.92, 110)
+OX = 252.0                              # primary lead column, clear of the SCR flags
+s.sym("OT_PP", "T3", "OT", OX + 8.89, 110)
 s.wire(220.98, 84 - 0.635 - 7.62, 220.98, 73.5)
-s.wire(220.98, 73.5, 240.03, 73.5)
-s.wire(240.03, 73.5, 240.03, 104.92)
-s.wire(220.98, 136 - 0.635 - 7.62, 220.98, 126.5)
-s.wire(220.98, 126.5, 235.08, 126.5)
-s.wire(235.08, 126.5, 235.08, 115.08)
-s.wire(235.08, 115.08, 240.03, 115.08)
-s.wire(240.03, 110, 237.49, 110)
-s.wire(237.49, 110, 237.49, 107)
-s.glabel("B+2", 237.49, 107, 90)     # the drawing's CT sits after the choke
-s.wire(257.81, 107.46, 260.35, 107.46)
-s.glabel("SPKR", 260.35, 107.46, 0)
-s.wire(257.81, 112.54, 260.35, 112.54)
-s.glabel("GND", 260.35, 112.54, 0)
+s.wire(220.98, 73.5, OX, 73.5)
+s.wire(OX, 73.5, OX, 104.92)
+s.wire(220.98, 136 - 0.635 - 7.62, 220.98, 124)
+s.wire(220.98, 124, OX - 4, 124)
+s.wire(OX - 4, 124, OX - 4, 115.08)
+s.wire(OX - 4, 115.08, OX, 115.08)
+s.wire(OX, 110, OX - 6, 110)
+s.wire(OX - 6, 110, OX - 6, 107)
+s.glabel("B+2", OX - 6, 107, 90)     # the drawing's CT sits after the choke
+s.wire(OX + 17.78, 107.46, OX + 20.32, 107.46)
+s.glabel("SPKR", OX + 20.32, 107.46, 0)
+s.wire(OX + 17.78, 112.54, OX + 20.32, 112.54)
+s.glabel("GND", OX + 20.32, 112.54, 0)
 
 # ---- shared screen feed: ONE 1k 2W from B+2 to the screen junction --------
 s.glabel("B+2", 236, 150, 180)
@@ -271,9 +299,11 @@ s.wire(236, 150, 241.19, 150)
 s.series_h("R", "RS3", "1k 2W", 245, 150)
 s.wire(248.81, 150, 254, 150)
 s.glabel("SCR", 254, 150, 0)
+slide(pi, PI_DX)
 
 # ---- power supply + bias ------------------------------------------------
-s.text("Power — 360-0-360 HT, GZ34, 20H choke (OT centre tap after it)", 25, 158, 1.4)
+s.text("Power — 360-0-360 HT, GZ34, 20H choke (OT centre tap after it)", 25, 160.5, 1.4)
+psu = len(s.items)
 for x, ref, ht in [(41.91, "V7A", "HT_A"), (54.61, "V7B", "HT_B")]:
     s.glabel(ht, x, 157.5, 90)
     s.wire(x, 157.5, x, 160.16)
@@ -287,56 +317,53 @@ s.gnd(48.26, 185.42)
 s.junction(66.04, 177.8)
 s.sym("C", "C11", "32u", 66.04, 181.61)
 s.gnd(66.04, 185.42)
-s.glabel("B+1", 82.55, 177.8, 0)
-s.wire(82.55, 177.8, 85.09, 177.8)
-s.sym("CHOKE", "L1", "20H", 92.71, 177.8, lx=-4.0, ly=-6.4)
-s.wire(100.33, 177.8, 111.76, 177.8)
-s.junction(105.41, 177.8)
-s.glabel("B+2", 105.41, 175.26, 90)
-s.wire(105.41, 175.26, 105.41, 177.8)
-s.junction(108.86, 177.8)
-s.sym("C", "C12", "32u", 108.86, 181.61)
-s.gnd(108.86, 185.42)
-l, r = s.series_h("R", "RD1", "8.2k", 115.57, 177.8)
-s.wire(r, 177.8, 127, 177.8)
-s.junction(121.92, 177.8)
-s.glabel("B+3", 121.92, 175.26, 90)
-s.wire(121.92, 175.26, 121.92, 177.8)
-s.junction(124.46, 177.8)
-s.sym("C", "C13", "16u", 124.46, 181.61)
-s.gnd(124.46, 185.42)
-l, r = s.series_h("R", "RD2", "10k", 130.81, 177.8)
-s.wire(r, 177.8, 142.24, 177.8)
-s.junction(137.16, 177.8)
-s.glabel("B+4", 137.16, 175.26, 90)
-s.wire(137.16, 175.26, 137.16, 177.8)
-s.sym("C", "C14", "16u", 142.24, 181.61)
-s.gnd(142.24, 185.42)
+s.junction(82.55, 177.8)
+s.glabel("B+1", 82.55, 175.26, 90)
+s.wire(82.55, 175.26, 82.55, 177.8)
+s.wire(82.55, 177.8, 88.9, 177.8)
+s.sym("CHOKE", "L1", "20H", 96.52, 177.8, lx=-4.0, ly=-6.4)
+s.wire(104.14, 177.8, 124, 177.8)
+# choke and dropper chain: each rail's flag, then its can, one pitch apart
+for x, rail, can, val in [(112, "B+2", "C12", "32u"), (139, "B+3", "C13", "16u"), (166, "B+4", "C14", "16u")]:
+    s.glabel(rail, x, 175.26, 90)
+    s.wire(x, 175.26, x, 177.8)
+    s.junction(x, 177.8)
+    s.sym("C", can, val, x + 5, 181.61)
+    s.gnd(x + 5, 185.42)
+    if rail != "B+4":
+        s.junction(x + 5, 177.8)
+l, r = s.series_h("R", "RD1", "8.2k", 129, 177.8)
+s.wire(124, 177.8, l, 177.8)
+s.wire(r, 177.8, 151, 177.8)
+l, r = s.series_h("R", "RD2", "10k", 156, 177.8)
+s.wire(151, 177.8, l, 177.8)
+s.wire(r, 177.8, 171, 177.8)
 # bias supply, as the drawing chains it: the HT winding end (shared with a
 # GZ34 anode) -> series R (printed 1?0K, not legible) -> diode, cathode toward
 # the R -> node A ("8" can) -> 16k -> node B (shunt "5?K", not legible, and an
 # unvalued electrolytic) -> -BIAS, the 220k leaks. Node B is the netlist's
 # NBIAS, an ASSUMED ideal source: the drawing's only figure there, "10 5V", is
 # disputed (voltages.yaml).
-s.glabel("HT_B", 138.43, 160.72, 180)
-l, r = s.series_h("R", "RB1", "R", 146.05, 160.72)
-s.wire(138.43, 160.72, l, 160.72)
-s.wire(r, 160.72, 153.91, 160.72)
-s.sym("DIODE_SS", "D1", "diode", 158.99, 160.72, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
-s.wire(164.07, 160.72, 167.64, 160.72)
-s.junction(167.64, 160.72)
-s.sym("C", "C18", "8u", 167.64, 164.53, lx=2.2)
-s.gnd(167.64, 168.34)
-l, r = s.series_h("R", "RB3", "16k", 173.99, 160.72)
-s.wire(167.64, 160.72, l, 160.72)
-s.wire(r, 160.72, 189.23, 160.72)
-s.junction(180.34, 160.72)
-s.sym("R", "RB2", "R", 180.34, 164.53, lx=2.2)
-s.gnd(180.34, 168.34)
-s.junction(185.42, 160.72)
-s.sym("C", "C16", "elec", 185.42, 164.53, lx=2.2)
-s.gnd(185.42, 168.34)
-s.glabel("-BIAS", 189.23, 160.72, 0)
+s.glabel("HT_B", 196, 177.8, 180)
+l, r = s.series_h("R", "RB1", "R", 203, 177.8)
+s.wire(196, 177.8, l, 177.8)
+s.wire(r, 177.8, 212.92, 177.8)
+s.sym("DIODE_SS", "D1", "diode", 218, 177.8, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
+s.wire(223.08, 177.8, 228, 177.8)
+s.junction(228, 177.8)
+s.sym("C", "C18", "8u", 228, 181.61, lx=2.2)
+s.gnd(228, 185.42)
+l, r = s.series_h("R", "RB3", "16k", 236, 177.8)
+s.wire(228, 177.8, l, 177.8)
+s.wire(r, 177.8, 262, 177.8)
+s.junction(245, 177.8)
+s.sym("R", "RB2", "R", 245, 181.61, lx=2.2)
+s.gnd(245, 185.42)
+s.junction(254, 177.8)
+s.sym("C", "C16", "elec", 254, 181.61, lx=2.2)
+s.gnd(254, 185.42)
+s.glabel("-BIAS", 262, 177.8, 0)
+slide(psu, 0, 10.0)                     # the whole row, clear of the preamp above it
 s.note('standby switch between the GZ34 cathode (C15 side) and the +450 V reservoir B+1 (omitted)')
 
 s.write(OUT, [

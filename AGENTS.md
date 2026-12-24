@@ -26,17 +26,22 @@ deploys, and each build stamps `/version.json` with its revision so
 3. **Clean-room tube models only.** Never copy parameters from Duncan/Koren or any
    existing collection. Fit from published datasheet tabulated anchors; document the
    method in the file header. See `models/METHODOLOGY.md`.
-4. **Verified is earned, never granted by an agent.** CI gates block; only the human
-   maintainer's sign-off grants. Never set `verification.status: verified` or
-   `wiring_claim: verified` unless the corresponding gates actually pass locally.
-   Never run `pipeline/stamp_verification.py` on a real amp, and never write
-   `verification.facts_sha256` or `verification.reviewed` by hand: the stamp is
-   the maintainer's review, and only the maintainer makes it. If your change moves
-   a verified amp's facts, re-export `reference/verification-freshness.yaml`
-   (`python3 pipeline/verification_freshness.py --export`) — that never stamps.
+4. **Never claim a check that did not happen.** The site shows separate labels, not one
+   grade: *drawings agree* and *voltages match* come from CI; *compared with the factory
+   drawing* comes from `reference/source-reviews.yaml`; *built or measured* comes from
+   accepted reports in `reference/build-reports.yaml`. Add a comparison record only after
+   reading the factory pages without our files open, comparing them line by line, and
+   publishing the findings at its `url`. Never copy a new fingerprint into an old record.
+   Only the maintainer accepts a build report. `verification.status: verified` in
+   `meta.yaml` is a CI setting (an out-of-tolerance voltage then fails the build), not a
+   public grade; leave it `draft` unless the maintainer asks. Never set
+   `wiring_claim: verified` unless its gate passes locally. If your change moves a
+   compared amp's facts, re-export `reference/verification-freshness.yaml`
+   (`python3 pipeline/verification_freshness.py --export`); its page then says
+   "changed since".
 5. **Honesty over completeness.** A chart that contradicts itself becomes a
    `disputed: true` node with `dispute_note` arithmetic — never force-fitted. A layout
-   without a factory source says "derived". Draft badges are published, not hidden.
+   without a factory source says "derived". A missing check is stated on the page, not hidden.
 
 ## Gates (all must pass before any push)
 
@@ -93,6 +98,15 @@ python3 pipeline/check_pot_orientation.py   # every pot is drawn from the side t
                                   #   proves which NET a lug sits on and never
                                   #   where the lug is drawn.
 python3 pipeline/render_og.py --check        # per-amp social cards match their layouts
+python3 pipeline/render_schematics.py --check # drawn schematic sheets match their KiCad
+                                  #   file; no lettering clash or label nearer
+                                  #   another part; no symbol drawn over another;
+                                  #   no flag that reads as joined to another
+                                  #   net; every electrolytic's + known, and the
+                                  #   same on the board. Run it without --check
+                                  #   after changing a drawing, a value or a
+                                  #   voltage on an amp that has a sheet. To add
+                                  #   a sheet: CONTRIBUTING.md, "The drawn sheet".
 python3 pipeline/verify_layout_nets.py       # layout↔netlist equivalence (+--selftest)
                                   #   + rectifier polarity: every board diode's
                                   #   `cathode:` against the simulated sign of
@@ -139,17 +153,15 @@ python3 pipeline/verify_sheet_vs_board.py    # sheet<->board net equivalence ove
                                   #   and the pilot lamp (check_heaters owns
                                   #   them) and lists what it could not anchor.
 python3 pipeline/verification_freshness.py --selftest && \
-python3 pipeline/verification_freshness.py   # has a verified circuit's facts moved
-                                  #   since the maintainer's review? Hashes the
-                                  #   netlist, chart values/tolerances/disputes,
-                                  #   BOM, both drawings' net partitions, the
-                                  #   board's electrolytic '+' leads and heater
-                                  #   declarations (no comments, routes or fonts) and gates the
-                                  #   worklist reference/verification-freshness.yaml
+python3 pipeline/verification_freshness.py   # has a circuit changed since it was
+                                  #   compared with the factory drawing? Checks
+                                  #   reference/source-reviews.yaml, hashes each
+                                  #   compared amp's netlist, chart values, BOM,
+                                  #   both net partitions, '+' leads and heater
+                                  #   declarations (no comments, routes or fonts),
+                                  #   and gates reference/verification-freshness.yaml
                                   #   for drift (regenerate with --export). A
-                                  #   pending amp never fails it. The stamp,
-                                  #   pipeline/stamp_verification.py, is the
-                                  #   MAINTAINER's alone - agents never run it.
+                                  #   listed amp never fails it.
 python3 pipeline/check_sections.py --selftest && \
 python3 pipeline/check_sections.py           # every valve section the tube complement
                                   #   supplies (counted from the tube's own

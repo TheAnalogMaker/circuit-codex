@@ -132,15 +132,14 @@ off a small rotated label beside the two output grid leaks, from a
 bias-tap rectifier, 8 µF, 10 kΩ, then 8 µF with a 56 kΩ bleeder; that one
 figure is read with a wider margin than the horizontal prints.
 
-## Why this circuit is a draft
+## What is still open
 
 The chain from the plate rail down to every stage is derived through
 resistors the drawing letters, and every printed stage voltage is compared
-with the model. Three things stand between that and `verified`: the excluded
+with the model. Three things stay open: the excluded
 oscillator leaves its own supply reading high; four of the compared figures
 appear on the layout page only; and the −55 V bias label is read with less
-confidence than the rest. `verified` is granted by the maintainer's review in
-any case, never by the checks alone.
+confidence than the rest.
 
 ## Seven bottles, five noval sockets
 

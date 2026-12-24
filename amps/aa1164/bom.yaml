@@ -82,7 +82,7 @@ items:
   - { ref: JEXT, part: "Jack", value: "external speaker", role: "Parallel speaker output" }
   # --- Bias supply ---
   - { ref: RB1, part: "Carbon comp resistor", value: "100 kΩ · ½ W · 5%", role: "Bias-supply feed from the HT winding" }
-  - { ref: DB1, part: "Rectifier (bias)", value: "silicon diode", role: "Bias-supply rectifier" }
+  - { ref: DB1, part: "Rectifier (bias)", value: "rectifier diode (type not printed) · silicon diode in modern builds", role: "Bias-supply rectifier" }
   - { ref: CB3, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter" }
   - { ref: RB2, part: "Carbon comp resistor", value: "22 kΩ · ½ W", role: "Bias-supply bleeder" }
   # --- Power supply ---

@@ -40,8 +40,8 @@ items:
   - { ref: C11, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Bias supply filter, −27 V line to ground (one can; the layout page prints \"25MF. 25V.\")" }
   - { ref: V1,  part: "Preamp tube",          value: "6AT6",           role: "First gain stage (triode section; twin diodes unused)" }
   - { ref: V2,  part: "Preamp tube",          value: "12AX7",          role: "Driver + cathodyne phase inverter (V2A/V2B)" }
-  - { ref: V3,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (upper)" }
-  - { ref: V4,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (lower)" }
+  - { ref: V3,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (upper on the schematic, right-hand socket on the layout)" }
+  - { ref: V4,  part: "Power tube",           value: "6V6GT",          role: "Push-pull output (lower on the schematic, left-hand socket on the layout)" }
   - { ref: V5,  part: "Rectifier tube",       value: "5Y3GT",          role: "Full-wave rectifier (V5A/V5B)" }
   - { ref: T1,  part: "Output transformer",   value: "Push-pull (impedance ratio not printed on the drawing)", role: "Push-pull output into the speaker" }
   - { ref: T2,  part: "Power transformer",    value: "HT (center-tapped, bias tap) · 6.3 V · 5 V", role: "HT winding with a centre tap and a bias tap between one end and the centre tap (the white lead) + heaters + rectifier filament (no part number on the drawing)" }

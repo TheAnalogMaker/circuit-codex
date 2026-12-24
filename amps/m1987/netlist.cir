@@ -64,14 +64,14 @@ XV2B BP4 P2A KCF 12AX7
 RKCF KCF 0 100k
 
 * --- V3 (ECC83) long-tailed-pair phase inverter ---
-* 100k (V3A) / 82k (V3B) plate loads from the PI rail; 470R shared cathode over a
+* 82k (V3A, driven side) / 100k (V3B) plate loads from the PI rail; 470R shared cathode over a
 * 10k tail; V3A grid from the tone stack (0.022 coupler, DC-open) with a 1M leak;
 * V3B grid AC-coupled to the presence node, DC-referred to the grid-leak
 * junction through its own 1M leak.
-RLA BP3 PPIA 100k
+RLA BP3 PPIA 82k
 XV3A PPIA GPIA KPI 12AX7
 RGA GPIA JPI 1meg
-RLB BP3 PPIB 82k
+RLB BP3 PPIB 100k
 XV3B PPIB GPIB KPI 12AX7
 RGB GPIB JPI 1meg
 RTAIL KPI JPI 470

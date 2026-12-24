@@ -121,7 +121,7 @@ items:
   # --- Bias supply ---
   - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω",         role: "Bias-supply series resistor (wattage marking not fully legible on the scan; role and value read directly, matching the Deluxe Reverb's identical 470 Ω bias-feed resistor)" }
   - { ref: DBIAS, part: "Rectifier (bias)",   value: "silicon diode", role: "Bias-supply rectifier" }
-  - { ref: CBIAS, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter" }
+  - { ref: CBIAS, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter on the negative bias line, + to ground" }
   - { ref: VRBIAS, part: "Linear potentiometer", value: "10 kΩ-L",    role: "Bias adjustment — its track runs from the filter node to the 27 kΩ leg, and its wiper sets the −52 V grid line" }
   - { ref: RBIAS2, part: "Carbon comp resistor", value: "27 kΩ · ½ W", role: "Bias-pot ground leg: the 10 kΩ-L track runs from the filter node to this 27 kΩ" }
   # --- Tubes ---

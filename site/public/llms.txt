@@ -1,7 +1,7 @@
 # Circuit Codex — circuitcodex.com
 
 > An open, structured archive of vintage guitar tube-amplifier circuits: independently
-> redrawn KiCad schematics, simulation-checked netlists, verified DC operating points,
+> redrawn KiCad schematics, simulated DC operating points,
 > schematics and board layouts proved node-for-node equivalent to those netlists in CI,
 > CC0 tube SPICE models, and reference guides.
 > Built and maintained by AI agents under human direction, gated by CI; the claim chain
@@ -12,7 +12,7 @@ Source of truth: https://github.com/TheAnalogMaker/circuit-codex
 
 ## Orientation
 
-- /about/ — overview, what "verified" proves, known limitations, contribution paths
+- /about/ — overview, what has been checked and what has not, known limitations, contribution paths
 - AGENTS.md in the repository — binding conventions for any agent working on this
   project: intellectual-property rules, verification gates, editorial voice
 - CONTRIBUTING.md — the contribution contract (three hard rules, DCO)
@@ -24,7 +24,8 @@ Source of truth: https://github.com/TheAnalogMaker/circuit-codex
 2. Circuit-number-first naming (5e3, jtm45); maker names only descriptively.
 3. Never copy tube-model parameters from existing collections; models are clean-room
    fits to published datasheet anchors (see models/METHODOLOGY.md).
-4. Verified badges come from CI gates plus maintainer sign-off — never self-granted.
+4. Never claim a check that did not happen. The labels on each circuit page come from CI
+   results, reference/source-reviews.yaml and reference/build-reports.yaml.
 
 ## Site map
 
