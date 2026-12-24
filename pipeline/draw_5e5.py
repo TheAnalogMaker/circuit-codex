@@ -9,7 +9,7 @@ Every input jack (JI1/JI2, JM1/JM2), both speaker jacks (JSPK switched, JEXT
 unswitched), the mains side (AC switch SW1, 3 A fuse F1, two-position SPDT
 ground switch SW3 + 0.05 uF 600 V cap CGND), the HT centre-tap standby switch
 SW2, the pilot lamp PL1 and both parallel 16 uF 450 V reservoir cans (C11/C12)
-are drawn. Only the 6.3 V and 5 V transformer windings and tube heater chains
+are drawn. Only the 6.3 V and rectifier-filament windings and tube heater chains
 are omitted (documented in the sheet note).
 """
 from pathlib import Path
@@ -330,7 +330,7 @@ s.wire(lp["hi"][0], lp["hi"][1] - 3.0, lp["hi"][0], lp["hi"][1])
 s.wire(lp["lo"][0], lp["lo"][1], lp["lo"][0], lp["lo"][1] + 3.0)
 s.gnd(lp["lo"][0], lp["lo"][1] + 3.0)
 
-s.note("Omitted: the 5 V rectifier-filament winding, the 6.3 V heater winding (one leg grounded) and the tube heaters, plus the internal speaker plugged into JSPK. Jacks are drawn with nothing plugged in.")
+s.note("Omitted: the rectifier-filament winding, the 6.3 V heater winding (one leg grounded) and the tube heaters, plus the internal speaker plugged into JSPK. Jacks are drawn with nothing plugged in. The ground switch has two throws, one to each mains lead.")
 s.note("Page differences: layout labels upper input jack 1 (grounded contact) and lower jack 2 (contact to jack 1 tip), while schematic omits 1/2 and reverses the vertical order; layout draws JSPK with a grounded shorting contact and \"EXT. SPKR.\", while schematic draws a plugged speaker with no shorting contact and \"EXTRA 8 Ω SPKR.\".")
 s.write(OUT, [
     "Fender \"PRO-AMP\" Model 5E5 — redrawn from published facts, never traced",

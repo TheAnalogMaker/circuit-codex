@@ -17,13 +17,15 @@ stoppers) → **V1** (12AY7, both halves paralleled at plate and cathode, grids
 split between jacks 1 and 2) ↘
 Mic channel (identical two-jack input) → **V2** (12AY7, both halves paralleled)
 ↗ shared 470 Ω cathode bypassed by 25 µF, separate 100 kΩ plate loads from the
-+300 V rail → 0.1 µF · 400 V couplers → wiper-fed 1 MΩ volume pots (CCW end
-grounded, CW end feeding the driver grid line).
++300 V rail → 0.1 µF · 400 V couplers → wiper-fed 1 MΩ volume pots (one end
+grounded, the other feeding the driver grid line).
 
 The single **Tone** control (1 MΩ) hangs inside the volume pair just like the
-5E3 Deluxe: 500 pF mica from the Instrument volume's wiper to the CW end of the
-Tone track, 0.005 µF · 600 V from the CCW end to ground, and the Tone wiper on
-the shared driver grid line.
+5E3 Deluxe: 500 pF mica from the Instrument volume's wiper to one end of the
+Tone track, 0.005 µF · 600 V from the other end to ground, and the Tone wiper on
+the shared driver grid line. Neither page marks a direction of rotation. The
+layout draws the grounded volume lugs and the 0.005 µF tone lug on the left of
+each pot.
 
 → **V3A** 12AX7 driver (100 kΩ plate, 1.5 kΩ cathode bypassed by 25 µF) →
 0.02 µF · 600 V → **V3B split-load cathodyne** (56 kΩ plate, 1.5 kΩ + 56 kΩ
@@ -33,7 +35,8 @@ of **1.5 kΩ grid stoppers** → **6L6GB pair**, cathode-biased through a shared
 250 Ω · 10 W resistor bypassed by 25 µF, screens tied straight to the +370 V
 rail → output transformer into the main speaker jack and a parallel external
 speaker jack (Mojotone's field guide records a single 15-inch speaker; the
-schematic prints "8 Ω" at the extra-speaker jack). There is no
+schematic prints "8 Ω" at the extra-speaker jack and no figure for the main
+speaker). There is no
 negative-feedback loop and no Presence control.
 
 Power supply: AC switch and 3 A fuse in the two mains leads, a two-position SPDT
