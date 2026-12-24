@@ -1,0 +1,74 @@
+# Parts list for the Fender Super-Amp Model 5C4 (wide-panel tweed).
+# Neither page prints part designators, so every designator below is functional
+# (the corpus's own). Both pages letter the three preamp sockets "6SC7" with
+# parenthetical miniature replacements "(12AY7)", "(12AY7)", "(12AX7)" and the
+# note: "NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s,
+# (SEE PARENTHESES)". This parts list and the accompanying schematic model the
+# parenthetical miniature revision; the original octal 6SC7 complement is noted
+# on V1, V2, and V3 below.
+notes: "Values are read from both pages of the CBS-era reprint of the Fender \"Super-Amp\" Model 5C4 drawing (no drawing code; cited under Sources). Neither page prints resistor wattages (except the 250 Ω · 10 W output cathode resistor), capacitor working voltages (except where stated below), or potentiometer tapers, so none is guessed. The sheet prints three preamp bottles as \"6SC7 (12AY7)\", \"6SC7 (12AY7)\", and \"6SC7 (12AX7)\"; this entry models the parenthetical 12AY7/12AX7 miniature revision."
+items:
+  # --- channel 1 (inputs + paralleled 6SC7 / 12AY7) ---
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel 1 input jack, upper of the pair (shorting to ground when unplugged)" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Channel 1 input jack, lower of the pair (shorting to ground when unplugged)" }
+  - { ref: CIN1, part: "Coupling capacitor", value: "0.1 µF · 200 V", role: "J1 → V1A grid coupling capacitor" }
+  - { ref: CIN2, part: "Coupling capacitor", value: "0.1 µF · 200 V", role: "J2 → V1B grid coupling capacitor" }
+  - { ref: RG1A, part: "Carbon comp resistor", value: "5 MΩ", role: "V1A grid leak to ground (grid-leak bias; cathode grounded)" }
+  - { ref: RG1B, part: "Carbon comp resistor", value: "5 MΩ", role: "V1B grid leak to ground (grid-leak bias; cathode grounded)" }
+  - { ref: RL1, part: "Carbon comp resistor", value: "250 kΩ", role: "Shared V1 plate load (both triode halves paralleled)" }
+  - { ref: CC1, part: "Coupling capacitor", value: "0.1 µF · 600 V", role: "Paralleled V1 plates → Volume 1 top (CW) lug and CT1" }
+  - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 Volume control (taper not printed). CCW to ground, CW from CC1, wiper to mixer junction" }
+  # --- channel 2 (inputs + paralleled 6SC7 / 12AY7) ---
+  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Channel 2 input jack, upper of the pair (shorting to ground when unplugged)" }
+  - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Channel 2 input jack, lower of the pair (shorting to ground when unplugged)" }
+  - { ref: CIN3, part: "Coupling capacitor", value: "0.1 µF · 200 V", role: "J3 → V2A grid coupling capacitor" }
+  - { ref: CIN4, part: "Coupling capacitor", value: "0.1 µF · 200 V", role: "J4 → V2B grid coupling capacitor" }
+  - { ref: RG2A, part: "Carbon comp resistor", value: "5 MΩ", role: "V2A grid leak to ground (grid-leak bias; cathode grounded)" }
+  - { ref: RG2B, part: "Carbon comp resistor", value: "5 MΩ", role: "V2B grid leak to ground (grid-leak bias; cathode grounded)" }
+  - { ref: RL2, part: "Carbon comp resistor", value: "250 kΩ", role: "Shared V2 plate load (both triode halves paralleled)" }
+  - { ref: CC2, part: "Coupling capacitor", value: "0.1 µF · 600 V", role: "Paralleled V2 plates → Volume 2 top (CW) lug" }
+  - { ref: VR2, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 Volume control (taper not printed). CCW to ground, CW from CC2, wiper to mixer junction" }
+  # --- single-knob tone network (per schematic page 2; page 1 swaps wiper/CW — see notes.md) ---
+  - { ref: CT1, part: "Mica capacitor", value: "500 pF", role: "Treble-path capacitor (lettered \".0005 MICA\" on layout, \".0005\" on schematic) from CC1/VR1 CW lug to Tone pot CW lug" }
+  - { ref: VR3, part: "Potentiometer", value: "1 MΩ", role: "Tone control (taper not printed). CW from CT1, CCW to CT2, wiper to mixer junction (V3A grid)" }
+  - { ref: CT2, part: "Film capacitor", value: "0.005 µF · 600 V", role: "Tone cut capacitor (lettered \".005 MFD. 600 VOLTS\" on layout, \".005\" on schematic) from Tone pot CCW lug to ground" }
+  # --- phase inverter (grounded-bottom paraphase, 6SC7 / 12AX7) ---
+  - { ref: RLA, part: "Carbon comp resistor", value: "250 kΩ", role: "V3A plate load (paraphase direct half)" }
+  - { ref: RLB, part: "Carbon comp resistor", value: "250 kΩ", role: "V3B plate load (paraphase inverted half)" }
+  - { ref: CPB, part: "Mica capacitor", value: "100 pF", role: "High-frequency stabilizing capacitor across V3A and V3B plates (lettered \".0001\" on both pages)" }
+  - { ref: RK3, part: "Carbon comp resistor", value: "2.5 kΩ", role: "Shared V3 cathode bias resistor (lettered \"2500\" on both pages)" }
+  - { ref: CK3, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared V3 cathode bypass (+ to V3 cathodes, − to ground)" }
+  - { ref: CC3, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "V3A plate → V4 grid and top of paraphase divider" }
+  - { ref: CC4, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "V3B plate → V5 grid and RGL2" }
+  - { ref: RGL1, part: "Carbon comp resistor", value: "250 kΩ", role: "Upper paraphase divider resistor / V4 grid leak leg (V4 grid → V3B grid)" }
+  - { ref: RPP, part: "Carbon comp resistor", value: "6.8 kΩ", role: "Lower paraphase divider resistor (lettered \"6800\" on both pages; V3B grid → ground)" }
+  - { ref: RGL2, part: "Carbon comp resistor", value: "250 kΩ", role: "V5 grid leak to ground" }
+  # --- output stage (6L6G push-pull, cathode-biased) ---
+  - { ref: RKOUT, part: "Wirewound resistor", value: "250 Ω · 10 W", role: "Shared 6L6G cathode bias resistor (lettered \"250 Ω 10 W\" on layout, \"250-10 W\" on schematic)" }
+  - { ref: CKOUT, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared 6L6G cathode bypass (+ to 6L6G cathodes, − to ground)" }
+  - { ref: J5, part: "Jack socket", value: "1/4 in", role: "Main speaker jack (\"SPKR JACK\" on layout; tip grounds when unplugged)" }
+  - { ref: J6, part: "Jack socket", value: "1/4 in", role: "External speaker jack (\"EXT. SPKR. JACK\" on layout; note on page 1 says early models have only one speaker jack)" }
+  - { ref: "—", part: "Speaker", value: "10 in", role: "Internal speaker (one of two wired in parallel on schematic; impedance not printed on either page; annotation only)" }
+  - { ref: "—", part: "Speaker", value: "10 in", role: "Internal speaker (second of two wired in parallel on schematic; impedance not printed on either page; annotation only)" }
+  # --- power supply ---
+  - { ref: CF1A, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter capacitor, first of two paralleled at B+1 (+ to B+1, − to ground)" }
+  - { ref: CF1B, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter capacitor, second of two paralleled at B+1 (+ to B+1, − to ground)" }
+  - { ref: RD1, part: "Resistor", value: "10 kΩ", role: "Screen-supply rail dropper (B+1 → B+2; wattage not printed)" }
+  - { ref: CF2, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Screen-rail filter capacitor at B+2 (+ to B+2, − to ground)" }
+  - { ref: RD2, part: "Resistor", value: "10 kΩ", role: "Preamp/inverter rail dropper (B+2 → B+3; wattage not printed)" }
+  - { ref: CF3, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Preamp/inverter filter capacitor at B+3 (+ to B+3, − to ground)" }
+  - { ref: CDEATH, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Mains line-to-chassis suppression capacitor (after fuse, to chassis ground)" }
+  - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse (\"2 AMP. FUSE\")" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Mains power switch (\"AC SWITCH\")" }
+  # --- iron & tubes ---
+  - { ref: T1, part: "Power transformer", value: "Fender 6516", role: "Power transformer (part number 6516 printed on schematic). HV secondary, 5 V rectifier winding, 6.3 V filament winding (one side grounded). Secondary voltages not printed" }
+  - { ref: T2, part: "Output transformer", value: "Fender 1848", role: "Push-pull output transformer (part number 1848 printed on schematic). Primary and secondary impedances not printed" }
+  - { ref: V1, part: "12AY7", value: "12AY7", role: "Channel 1 dual triode, both halves paralleled. Parenthetical miniature revision printed as \"6SC7 (12AY7)\"; original octal complement used a 6SC7" }
+  - { ref: V2, part: "12AY7", value: "12AY7", role: "Channel 2 dual triode, both halves paralleled. Parenthetical miniature revision printed as \"6SC7 (12AY7)\"; original octal complement used a 6SC7" }
+  - { ref: V3, part: "12AX7", value: "12AX7", role: "Paraphase phase-inverter dual triode. Parenthetical miniature revision printed as \"6SC7 (12AX7)\"; original octal complement used a 6SC7" }
+  - { ref: V4, part: "6L6G", value: "6L6G", role: "Output beam-power tube (simulation borrows the 5881/6L6GC family model)" }
+  - { ref: V5, part: "6L6G", value: "6L6G", role: "Output beam-power tube (simulation borrows the 5881/6L6GC family model)" }
+  - { ref: V6, part: "5U4G", value: "5U4G", role: "Full-wave vacuum rectifier (not instantiated in the DC netlist; B+1 is driven at an assumed +390 V)" }
+  # --- layout-only / note-only annotations ---
+  - { ref: "—", part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp (\"PILOT LITE\") shown on the layout sheet only, wired across the green 6.3 V filament winding; omitted from the schematic page" }
+  - { ref: "—", part: "Carbon comp resistor", value: "1 MΩ", role: "Optional later-model negative-feedback resistor (annotation from page 1 note: \"- LATER MODELS HAVE 1 MEG. FEEDBACK RESISTOR FROM VOICE COIL TO GRID OF 2ND 6L6G.\"); not drawn on either page" }

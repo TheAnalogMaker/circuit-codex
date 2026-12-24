@@ -168,6 +168,9 @@ UNCHECKED_NETWORKS = {
     # --- single-knob blends: the pot divides between a treble path and a cut
     # path, so its wiper sits on a third live net. tonestack.js models the cut
     # (trebleCutElements) but not the blend, and the two are different networks.
+    "5c4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
+           "from the channel 1 coupler and a 0.005 uF cut path to ground, with its wiper "
+           "feeding the mixed V3A grid. No lab model.",
     "5d3": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "and a 0.005 uF cut path, with its wiper feeding the next grid. No lab model.",
     "5e3": "Single-knob blend inside the interactive volume pair: the 1 M tone pot "

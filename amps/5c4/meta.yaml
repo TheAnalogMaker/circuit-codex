@@ -1,0 +1,37 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5c4"
+name_style: "Tweed Super-style"
+family: tweed
+era:
+  start: 1953
+  end: 1954
+wattage: 20   # drawing prints no power rating; nominal for cathode-biased 2×6L6G with 10 kΩ screen dropper
+tubes: [12AY7, 12AY7, 12AX7, 6L6G, 6L6G, 5U4G]
+topology:
+  rectifier: { kind: tube, type: "5U4G" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # wide-panel 5B4 and V-front predecessors have no landed circuit yet
+  influenced: []     # wide-panel 5D4 and narrow-panel 5E4-A follow in history/families/super.yaml
+conventions:
+  designators: functional   # sheet prints no part designators; corpus assigns role codes (RL, RK, RD, CF, CC, CIN, RG, RGL, RPP, VR)
+sources:
+  - desc: "Fender, \"Super-Amp\" Schematic and Layout, Model 5C4 (no drawing code; CBS-era reprint footed \"FENDER MUSICAL INSTRUMENTS / A DIVISION OF COLUMBIA RECORDS DISTRIBUTION CORP. / SANTA ANA, CALIFORNIA U.S.A.\"). Supplies every component value, the transformer part numbers (power transformer 6516, output transformer 1848), the tube complement, and the three running-change notes printed on page 1. The schematic and layout letter the three preamp sockets as octal 6SC7 with the parenthetical miniature revision noted on both pages: \"NOTE - LATEST MODELS USE 12 VOLT GLASS MINIATURES IN PLACE OF 6SC7s, (SEE PARENTHESES)\" — (12AY7), (12AY7), (12AX7). Neither page prints a voltage chart, only Fender's standard ±20 % measurement notice. This page models the parenthetical miniature revision; the original 6SC7 octal complement is recorded in the parts list, circuit notes, and family history. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_super_5c4.pdf"
+  - desc: "Fender, \"Super-Amp\" Schematic, Model 5E4-A* (drawing code G-EE). Referenced solely for the +390 V reservoir-node assumption used to run the DC operating point, because the 5C4 drawing prints no voltages. The 5E4-A is the earliest Super drawing in this archive with a printed voltage chart. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Fender/Fender_super_5e4a.pdf"
+  - desc: "RCA, 12AY7 data sheet (1 April 1953). Supplies the operating-point anchor and basing for the site's open (CC0) 12AY7 tube model used for V1 and V2 (the parenthetical revision)."
+    url: "https://frank.pocnet.net/sheets/049/1/12AY7.pdf"
+  - desc: "RCA, 12AX7 / 12AX7A data sheet. Supplies the operating-point anchor and basing for the site's open (CC0) 12AX7 tube model used for V3 (the parenthetical revision)."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+  - desc: "RCA, 6L6 / 6L6-G data sheet. Supplies the basing and maximum-rating context for the output pair. Because no separate 6L6G SPICE model is carried, simulation borrows the 5881/6L6GC-family model as noted in the circuit notes."
+    url: "https://frank.pocnet.net/sheets/049/6/6L6.pdf"
+verification:
+  status: draft   # no voltage chart is printed on either page of the 5C4 drawing;
+                  # the +390 V reservoir input is an assumption borrowed from
+                  # the 5E4-A Super chart, and the parenthetical 12AY7/12AX7
+                  # revision replaces the original octal 6SC7 preamp bottles.
+added: 2026-12-24
+contributors: [TheAnalogMaker]
