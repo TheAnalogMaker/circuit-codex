@@ -1,6 +1,18 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: output-plate-volts-2026-12-24
+    date: '2026-12-24'
+    amps: ['5c1', '5e1', '6g6b', 'jtm45']
+    title: Output-tube plate voltages on four drawn sheets
+    description: 'The drawn sheets lettered the supply voltage at the output plates as if it were read there. The 5C1, 6G6-B and JTM45 now show the plate figures their sources print: 300 V, 428 V and 430 V. The 5E1 drawing prints none, so its sheet shows none.'
+    commit: d142827b31cadc84954b95b804c2caaeffb85bf5
+  - id: g12-foot-switch-2026-12-24
+    date: '2026-12-24'
+    amps: ['g12']
+    title: G-12 echo foot switch
+    description: 'The schematic left the foot switch without its ground lead, so as drawn it could not mute the reverb. The factory sheet grounds that terminal, and both drawings now do too.'
+    commit: 7955faff5c281fdcb570b238a15a8b4294334163
   - id: 5c1-layout-reread-2026-12-22
     date: '2026-12-22'
     amps: ['5c1']

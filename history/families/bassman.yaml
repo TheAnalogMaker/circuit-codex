@@ -127,19 +127,29 @@ models:
   - designation: "6G6 / 6G6-A"
     name: "Bassman (brown/blonde piggyback)"
     years: { start: 1960, end: 1962 }
+    era_note: >-
+      This row carries the combined 6G6 / 6G6-A designation, so it spans both
+      revisions (1960-1962). The documented circuit is the 6G6-A (drawing code
+      A-FB; the drawing prints no date), which secondary sources place in
+      1961-1962. It uses solid-state silicon diodes (two
+      legs of three series diodes, no rectifier tube). Secondary sources report
+      a GZ34 tube rectifier on the earlier late-1960 6G6 revision.
     wattage: 50
     output: "push-pull 2x5881"
-    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 5881, 5881, GZ34]
+    tubes: [7025, 7025, 7025, 7025, 5881, 5881]
     key_change: >-
       A complete break from the tweed combo: the Bassman became a piggyback rig
       — a separate head atop its own speaker cabinet — in brown then blonde
-      Tolex, rated around 50 watts. The 6G6 (late 1960) kept a GZ34 rectifier;
-      the 6G6-A (early 1961) moved to a solid-state rectifier and a two-12"
-      cabinet. This brown/blonde era is the bridge between the tweed 4x10
+      Tolex, rated around 50 watts. Historical summaries report a GZ34 tube
+      rectifier on the late-1960 6G6; the early-1961 6G6-A drawing (A-FB, both
+      layout and schematic pages) shows solid-state rectification — two legs of
+      three series silicon diodes, with no rectifier tube. The same summaries
+      give the 6G6-A a two-12" cabinet; the drawing shows two speakers and no
+      size. This brown/blonde era is the bridge between the tweed 4x10
       guitar classic and the blackface bass head that followed.
-    circuit_ref: null
+    circuit_ref: "6g6a"
     sources:
-      - desc: "El34World schematic archive, Fender Bassman 6G6-A drawing (designation-indexed piggyback circuit)"
+      - desc: "Circuit Codex amp 6g6a (every component value, polarity mark and printed voltage read from both pages of the A-FB factory drawing; solid-state full-wave rectifier of two three-diode silicon legs with no rectifier tube, +470 V rails, -58 V fixed bias, 82k/100k long-tailed-pair PI, AC-coupled 470k mixing ahead of V4A)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6a.pdf"
       - desc: "Wikipedia, 'Fender Bassman' — 6G6 (late 1960) 50 W blonde/brown piggyback, GZ34 rectifier, 6G6-A (early 1961) solid-state rectifier and 2x12 cab"
         url: "https://en.wikipedia.org/wiki/Fender_Bassman"
@@ -155,9 +165,8 @@ models:
       two-channel amplifier — Bass and Normal each carry their own two-stage
       preamp and their own Bass/Treble/Volume network, mixing only at a shared
       driver stage ahead of the long-tailed-pair phase inverter. It carries
-      the 6G6-A's solid-state rectifier forward (no rectifier tube at all in
-      this drawing) and drops the GZ34 the combined 6G6/6G6-A designation
-      above still lists. Discontinued in 1964 when the blackface AA864
+      the 6G6-A's solid-state rectifier forward (no rectifier tube in either
+      the A-FB or E-FB drawing). Discontinued in 1964 when the blackface AA864
       piggyback head took the Bassman name back to a purpose-built bass
       circuit.
     circuit_ref: 6g6b

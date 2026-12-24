@@ -48,6 +48,7 @@
 # than the chart's 80 mA, which is why its output node sits at +315 V, and it
 # cannot reach +240 V on the preamp rail for the reason the closure test gives.
 source: "Gibson GA-8 drawing, working voltages printed beside the circuit: +350 at the rectifier filament, +320 at the 6V6 plates, +250 at the junction of the 10 kΩ and 22 kΩ droppers, +240 on the preamp rail, +160 at each 12AX7 plate, +1.2 at each 12AX7 cathode, +16 at the shared 6V6 cathode. Stated convention: all voltages measured to chassis with a 20,000 Ω/V meter. The link is under Sources."
+output_plate_chart: 320   # printed at the output plates; see docs/schema.md
 nodes:
   BP2:  { chart: 320, tol_pct: 5, note: "output-transformer supply node, below the 500 Ω dropper. The drawing prints +320 V at the two 6V6 plates and nothing at this node; primary winding resistance is not modelled, so the plates sit here" }
   BP3:  { chart: 250, tol_pct: 5, note: "both 6V6 screens, at the junction of the 10 kΩ and 22 kΩ droppers" }
