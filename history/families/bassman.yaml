@@ -133,16 +133,17 @@ models:
     key_change: >-
       A complete break from the tweed combo: the Bassman became a piggyback rig
       — a separate head atop its own speaker cabinet — rated around 50 watts.
-      This first piggyback revision (B-FA, late 1960 to early 1961) kept a
-      GZ34 rectifier tube ahead of two 5881 output tubes, a long-tailed-pair
-      phase inverter, and two distinct channels built on four 7025 preamp
-      tubes: a Normal channel with a tapped-treble tone stack, and a Bass
-      channel with a direct-coupled cathode follower, a 1 MΩ plate-to-plate
-      feedback loop across V2, and a Treble control placed after V2B.
+      This first piggyback revision (B-FA; secondary sources place it in late
+      1960 to early 1961) kept a GZ34 rectifier tube ahead of two 5881 output
+      tubes, a long-tailed-pair phase inverter, and two distinct channels built
+      on four 7025 preamp tubes: a Normal channel with a tapped-treble tone
+      stack, and a Bass channel with a direct-coupled cathode follower, a 1 MΩ
+      plate-to-plate feedback loop across V2, and a Treble control placed after
+      V2B.
     circuit_ref: "6g6"
     sources:
       - desc: "Circuit Codex amp 6g6 (every component value and printed voltage read from both pages of the B-FA factory drawing; GZ34 rectifier, four 7025 preamps, 82k/100k long-tailed-pair PI, -56 V fixed bias, TR1-125P5A, TR2-125C1A, TR3-125A5A)"
-        url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6.pdf"
+        url: "https://schematicheaven.net/fenderamps/bassman_6g6_schem.pdf"
       - desc: "Wikipedia, 'Fender Bassman' — 6G6 (late 1960) 50 W blonde/brown piggyback, GZ34 rectifier"
         url: "https://en.wikipedia.org/wiki/Fender_Bassman"
   - designation: "6G6-A"
@@ -150,15 +151,17 @@ models:
     years: { start: 1961, end: 1962 }
     wattage: 50
     output: "push-pull 2x5881"
-    tubes: [12AX7, 12AX7, 12AX7, 12AX7, 5881, 5881]
+    tubes: [7025, 7025, 7025, 7025, 5881, 5881]
     key_change: >-
-      Moved the piggyback Bassman from the 6G6's GZ34 tube rectifier to a
-      solid-state rectifier and paired the head with a two-12" cabinet. This
-      brown/blonde era is the bridge between the tweed 4x10 guitar classic and
-      the blackface bass head that followed.
-    circuit_ref: null
+      Moved the piggyback Bassman from the 6G6's GZ34 tube rectifier to
+      solid-state rectification — two legs of three series silicon diodes, with
+      no rectifier tube (A-FB, both layout and schematic pages). Secondary
+      summaries give the 6G6-A a two-12" cabinet; the drawing shows two
+      speakers and no size. This brown/blonde era is the bridge between the
+      tweed 4x10 guitar classic and the blackface bass head that followed.
+    circuit_ref: "6g6a"
     sources:
-      - desc: "El34World schematic archive, Fender Bassman 6G6-A drawing (designation-indexed piggyback circuit)"
+      - desc: "Circuit Codex amp 6g6a (every component value, polarity mark and printed voltage read from both pages of the A-FB factory drawing; solid-state full-wave rectifier of two three-diode silicon legs with no rectifier tube, +470 V rails, -58 V fixed bias, 82k/100k long-tailed-pair PI, AC-coupled 470k mixing ahead of V4A)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_bassman_6g6a.pdf"
       - desc: "Wikipedia, 'Fender Bassman' — 6G6-A (early 1961) solid-state rectifier and 2x12 cab"
         url: "https://en.wikipedia.org/wiki/Fender_Bassman"
@@ -174,9 +177,8 @@ models:
       two-channel amplifier — Bass and Normal each carry their own two-stage
       preamp and their own Bass/Treble/Volume network, mixing only at a shared
       driver stage ahead of the long-tailed-pair phase inverter. It carries
-      the 6G6-A's solid-state rectifier forward (no rectifier tube at all in
-      this drawing) and drops the GZ34 the 6G6 above still carries. Discontinued
-      in 1964 when the blackface AA864
+      the 6G6-A's solid-state rectifier forward (no rectifier tube in either
+      the A-FB or E-FB drawing). Discontinued in 1964 when the blackface AA864
       piggyback head took the Bassman name back to a purpose-built bass
       circuit.
     circuit_ref: 6g6b
