@@ -425,3 +425,9 @@ Every connection matched. Fixed:
 Every connection, value and tube pin matched. Only wording changed. The drawing prints the
 feedback resistor as a range, 6–10 kΩ, and the page shows it that way. The Blue Book lists
 6SN7 preamp tubes; this drawing prints 6SL7.
+
+### S6400 (Valco "Model 6400" schematic; one drawing)
+
+Every connection and value matched. Only wording changed. The drawing prints no voltages, so
+the simulated figures rest on a supply voltage borrowed from a related amp, and the page says
+so. The drawing is titled only "Valco Model 6400"; the link to the Supro S6400 is ours.

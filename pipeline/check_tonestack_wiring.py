@@ -339,6 +339,10 @@ UNCHECKED_NETWORKS = {
            "wiper sits on the 1 MOhm volume top lug, one end bleeds to ground through "
            "0.01 uF and the other reaches the volume wiper through 0.002 uF (Ampeg "
            "J-12, July 1961). No lab model.",
+    "s6400": "Single-knob treble cut with a fixed midpoint shunt off V1A's plate: "
+             "0.01 uF (CT1) from V1A's plate into the junction of a 0.001 uF fixed "
+             "capacitor to ground (CT2) and a 500 kOhm rheostat to ground (VR2) "
+             "(Valco Model 6400). No lab model.",
 }
 
 
