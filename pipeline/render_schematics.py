@@ -93,9 +93,10 @@ def pretty(value: str, kind: str, rating: str | None) -> str:
     return v.replace("k", "K") if kind in ("R", "POT", "POT_TAP") else v
 
 
-def fmt_volts(v: float) -> str:
+def fmt_volts(v: float, printed: bool = False) -> str:
+    """A simulated figure is rounded; a printed one is lettered as the source gives it."""
     a = abs(v)
-    t = f"{v:.0f}" if a >= 100 else f"{v:.1f}"
+    t = f"{v:g}" if printed else f"{v:.0f}" if a >= 100 else f"{v:.1f}"
     if t.endswith(".0"):
         t = t[:-2]
     return t.replace("-", "−") + " V"
@@ -136,7 +137,7 @@ class Sheet:
             return None
         row = self.volt.get(node) or {}
         if row.get("chart") is not None and not row.get("disputed"):
-            return fmt_volts(float(row["chart"])), True
+            return fmt_volts(float(row["chart"]), True), True
         if node in self.sim:
             # A supply the netlist is given is an input, not a result: it gets
             # square brackets and its own line in the key.
@@ -572,7 +573,7 @@ class Sheet:
                 r = self.reading(self.node(root))
                 if role == "plate" and it["kind"] == "PENTODE" and root in ot:
                     if self.plate_chart is not None:
-                        r = (fmt_volts(float(self.plate_chart)), True)
+                        r = (fmt_volts(float(self.plate_chart), True), True)
                     elif ot[root]:
                         r = None                 # the supply's figure, not the plate's
                 # A driven supply says nothing about the plate behind it.
