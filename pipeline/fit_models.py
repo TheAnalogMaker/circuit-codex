@@ -438,6 +438,40 @@ def main() -> None:
         emit_triode(at7, {"cgk": 2.2, "cgp": 1.5, "cpk": 0.5}, "") + "\n"
     (MODELS_DIR / "12at7.inc").write_text(txt)
 
+    # ---- 6SC7: high-mu common-cathode octal twin triode (mu=70), the wide-panel
+    #      tweed Princeton 5C2 preamp bottle. General Electric ET-T1370 (11-56)
+    #      and Tung-Sol (Plate 1345-1, Oct. 25, 1943) print the identical Class A1
+    #      characteristics block, values for each section: Va=250 V, Vg=-2.0 V ->
+    #      Ia=2.0 mA, gm=1325 umho, rp=53000 ohm (approx.), mu=70. gm*rp = 70.2
+    #      confirms the printed mu. Single-anchor fit at that point (KP, KG1
+    #      solved to Ia+gm), matching the 6SL7GT/6SN7GT/12AY7/12AT7 treatment;
+    #      MU=70, EX=1.5, KVB=300 V^2 fixed per METHODOLOGY.md.
+    #
+    #      Neither sheet tabulates plate current at a second plate voltage at the
+    #      same grid voltage, so nothing in the tabulated data constrains KVB;
+    #      the plate-characteristic families are not fitted to, per the 12AX7
+    #      calibration study (reference/studies/12ax7-calibration.md).
+    sc7 = fit_triode("6SC7", mu=70.0, vp=250.0, vg=-2.0, ia=2.0e-3, gm=1325e-6)
+    sc7_src = ("General Electric 6SC7/12SC7 data sheet ET-T1370, 11-56 "
+               "(https://frank.pocnet.net/sheets/093/6/6SC7.pdf), corroborated "
+               "by Tung-Sol 6SC7/6SC7GT Plate 1345-1, Oct. 25, 1943 "
+               "(https://frank.pocnet.net/sheets/127/6/6SC7.pdf)")
+    txt = common_header("6SC7 high-mu common-cathode twin triode (one section)",
+                        "Va=250 V, Vg=-2.0 V -> Ia=2.0 mA, gm=1325 umho, mu=70",
+                        ["Capacitances are GE ET-T1370 approximate figures with metal",
+                         "shell (pin 1) connected to common cathode (pin 6): Cgp=2.0 pF,",
+                         "Cin=2.0 pF, Cout=3.0 pF.",
+                         "Known residual: plate resistance at the anchor reads ~44.4 kohm",
+                         "here against the sheet's printed 53 kohm (16% low), so effective",
+                         "mu at the anchor is 58.8 rather than 70 — the same single-exponent",
+                         "Koren limit documented on the 6SL7GT model.",
+                         "Both triode sections share a single cathode (pin 6) inside the",
+                         "envelope; wire both instances' K nodes together in any circuit.",
+                         "Node order: P G K. Basing 8S (reference/tubes/6sc7.yaml)."],
+                        source=sc7_src) + "\n" + \
+        emit_triode(sc7, {"cgk": 2.0, "cgp": 2.0, "cpk": 3.0}, "") + "\n"
+    (MODELS_DIR / "6sc7.inc").write_text(txt)
+
     # ---- 6SL7GT: high-mu octal twin triode (mu=70), the octal counterpart of the
     #      12AX7 and the preamp/phase-inverter bottle of the Ampeg circuits. RCA
     #      6SL7-GT data sheet (November 5, 1954) prints ONE characteristics block,
@@ -1074,6 +1108,7 @@ Cak A K 4p
     print(f"  12AU7: MU={au7.mu:g} KP={au7.kp:.6g} KG1={au7.kg1:.6g} EX={au7.ex:g} KVB={au7.kvb:g}")
     print(f"  12AT7: MU={at7.mu:g} KP={at7.kp:.6g} KG1={at7.kg1:.6g} EX={at7.ex:g} KVB={at7.kvb:g}")
     print(f"  6AT6:  MU={at6.mu:g} KP={at6.kp:.6g} KG1={at6.kg1:.6g} EX={at6.ex:g} KVB={at6.kvb:g}")
+    print(f"  6SC7:  MU={sc7.mu:g} KP={sc7.kp:.6g} KG1={sc7.kg1:.6g} EX={sc7.ex:g} KVB={sc7.kvb:g}")
     print(f"  6SL7GT: MU={sl7.mu:g} KP={sl7.kp:.6g} KG1={sl7.kg1:.6g} EX={sl7.ex:g} KVB={sl7.kvb:g}")
     print(f"  6SN7GT: MU={sn7.mu:g} KP={sn7.kp:.6g} KG1={sn7.kg1:.6g} EX={sn7.ex:g} KVB={sn7.kvb:g}")
     print(f"  6V6GT: MU={v6.mu:g} KP={v6.kp:.6g} KG1={v6.kg1:.6g} KG2={v6.kg2:.6g} KVB={v6.kvb:g}")

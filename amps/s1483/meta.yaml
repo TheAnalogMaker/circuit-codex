@@ -1,0 +1,67 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+#
+# ID NOTE. The factory title block identifies this circuit by model and chassis
+# number: "SILVERTONE MUSICAL INSTRUMENT AMPLIFIER MODEL 1483 (CH. 185.11030)".
+# Because an id may not contain a dot, it follows the s1484 / s1485 convention:
+# the Sears catalogue model number prefixed with "s". Match a chassis plate
+# against 185.11030, not against the id.
+id: "s1483"
+name_style: "Silvertone 1483-style"
+family: other
+era:
+  # The factory drawing carries no date. 1963 to 1967 is the catalogue span
+  # recorded for Model 1483 by Silvertone World (cited below).
+  start: 1963
+  end: 1967
+wattage: 23
+tubes: [12AX7, 12AX7, 6CG7, 6L6GC, 6L6GC, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: cathodyne
+  tone_stack: per-channel-tb   # each channel carries its own passive Treble + Bass + Volume network between V1 and the V2A mixer; no shared tone stack and no middle control
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: sequential   # factory sheet letters R1–R41, C1–C20 (with triple filter can C15A/B/C), SW1, SW2, T1, T2, CH1 and PL; unlettered sockets, input jacks and fuse take V1–V6, J1a/J1b, J2a/J2b, F1 and PL1
+  notation: us
+sources:
+  - desc: >-
+      Sears, Roebuck & Co., "SILVERTONE MUSICAL INSTRUMENT AMPLIFIER MODEL 1483
+      (CH. 185.11030)" schematic. Supplies the complete circuit, every printed
+      component value and sequential designator (R1 through R41, C1 through C20
+      including triple filter can C15A/B/C, SW1, SW2, T1, T2, CH1 and PL No.
+      147), the tube-layout outline, the transformer winding resistances (T1
+      230 Ω per half-primary; T2 3.5 Ω primary and 70 Ω per 360 V high-voltage
+      secondary half), the mains draw ("117 VAC. 60C. 95 WATT .95 AMP"), the
+      speaker impedance ("V.C. 8Ω"), and every printed DC node voltage (measured
+      to chassis with a 20,000 Ω/V meter; resistors rated ½ W unless noted).
+      Caveats on the scan: no drawing date, resistor tolerances, potentiometer
+      tapers, film-capacitor working voltages, tube-socket designators, output-
+      power rating, or CH1 inductance and resistance are printed; the second
+      "70 Ω" label on T2 is drafted beside the 5 V rectifier filament winding
+      and is read here as belonging to the lower high-voltage half; and minor ink smudges partly
+      close the "8" of R18 and break the "E" of R19's "1MEG" label. R40's
+      rating looks like "SW" and is read as 5 W. The sheet has no wiring layout
+      and no rotation marks on the controls. Not reproduced
+      here; archived at Schematic Heaven.
+    url: "https://schematicheaven.net/bargainbin/silvertone1483.pdf"
+  - desc: >-
+      Silvertone World (collector archive), "Model 1483" page. Supplies the
+      23 W catalogue output rating, the Spring/Summer 1965 catalogue name "The
+      Bass Amplifier", the pairing with the Silvertone 1444 bass, and the
+      1963 to 1967 production span.
+    url: "https://www.silvertoneworld.net/amplifiers/1483/1483.html"
+  - desc: >-
+      RCA, 6CG7 data sheet (DATA 1, dated 8-59), "Medium-Mu Twin Triode", 9-pin
+      miniature. Supplies the clean-room 6CG7 model anchor (Va = 250 V,
+      Vg = −8 V gives Ia = 9 mA, gm = 2600 µmho, rp = 7700 Ω and µ = 20) and
+      the design-maximum ratings (330 V plate, 4 W per plate, 22 mA cathode,
+      9AJ basing with pin 9 as internal shield) that govern the V3 push-pull
+      driver socket.
+    url: "http://www.tubebooks.org/tubedata/hb-3/receiving_tubes_part_1/6CG7.PDF"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

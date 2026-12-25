@@ -1,0 +1,59 @@
+* 5C2 (Wide-panel Tweed Princeton-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5C2
+* (G-DH) schematic's component values (see meta.yaml sources); no factory
+* drawing reproduced.
+*
+* DC conventions:
+*  - G-DH prints NO DC voltage chart. B+1 is driven at an assumed 340 V,
+*    matching the printed reservoir voltage on two related single-ended
+*    5Y3GT / 6V6GT tweeds (Champ 5C1, and Princeton 5D2, where the blotted
+*    figure is a probable reading). Every
+*    downstream node is derived by simulation and recorded with chart: null.
+*  - Two resistor droppers, no choke:
+*      500 ohm B+1 -> B+2 (6V6GT plate via OT primary, DCR omitted)
+*      25k     B+2 -> B+3 (6V6GT screen AND both 6SC7 plates)
+*  - Inputs are modelled with nothing plugged in: both shorting jacks ground
+*    their tips, so R1 (75k) and R2 (75k) both return V1A's grid (G1A) to
+*    ground (37.5k DC resistance to ground; with one instrument plugged in,
+*    the unused jack provides 75k DC return).
+*  - Both halves of the 6SC7 share a single cathode pin (pin 6 -> node K1)
+*    biased by R3 (2.5k, lettered "2500") bypassed by C1 (25 uF · 25 V).
+*  - V1A couples into V1B through C2 (0.02 uF) and the fixed R5 (250k) /
+*    R6 (75k) voltage divider; R6 provides V1B's DC grid return to ground.
+*  - The 6V6GT control grid (G2) returns to ground through the 1M Volume pot
+*    at DC (modelled as RVOL); C3 (0.02 uF), C4 (0.005 uF) and C5 (500 pF)
+*    block DC in the coupler and tone blend network and stay outside the DC
+*    node graph except where both leads land on named DC nodes (C1, C2, C6).
+.include models/6sc7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 340
+
+* power-rail droppers (500 ohm then 25k; 8 uF / 8 uF / 16 uF 450 V filters)
+R9  BP1 BP2 500
+R10 BP2 BP3 25k
+
+* V1A input stage (6SC7 unit 1; shorting input jacks ground R1 and R2 at rest)
+R1   G1A 0 75k
+R2   G1A 0 75k
+R4   BP3 P1A 250k
+XV1A P1A G1A K1 6SC7
+
+* interstage coupling and 250k / 75k fixed voltage divider into V1B grid
+C2   P1A NC2 0.02u
+R5   NC2 G1B 250k
+R6   G1B 0 75k
+
+* V1B second gain stage (6SC7 unit 2; shares common cathode K1 with V1A)
+R7   BP3 P1B 250k
+XV1B P1B G1B K1 6SC7
+R3   K1 0 2.5k
+
+* 6V6GT single-ended output stage (plate at B+2 via OT primary, screen at B+3)
+XV2  BP2 BP3 G2 K2 6V6GT
+RVOL G2 0 1meg
+R8   K2 0 500
+
+* DC-open bypass capacitors on named DC nodes
+C1   K1 0 25u
+C6   K2 0 25u

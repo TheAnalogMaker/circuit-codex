@@ -24,7 +24,7 @@
 #         reason: <one sentence>
 #         added: YYYY-MM-DD
 
-updated: 2026-12-24
+updated: 2026-12-25
 amps:
   ac50:
     - pin: VR4.3
@@ -175,6 +175,14 @@ amps:
     - pin: VR5.3
       reason: "Presence is wired as a rheostat (hot lug on V4A's cathode, wiper to C10 and ground); both pages of Fender drawing F-ED leave its cold lug open."
       added: 2026-12-24
+
+  s1483:
+    - pin: R15.1
+      reason: "Channel One Treble is drawn as a rheostat on Sears sheet 185.11030: the wiper ties to the C5/C6 shunt-capacitor junction, the foot lug is grounded, and the top lug is left unconnected."
+      added: 2026-12-25
+    - pin: R16.1
+      reason: "Channel Two Treble is drawn as a rheostat on Sears sheet 185.11030: the wiper ties to the C3/C4 shunt-capacitor junction, the foot lug is grounded, and the top lug is left unconnected."
+      added: 2026-12-25
 
   s1484:
     - pin: R51.1
