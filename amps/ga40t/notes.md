@@ -1,162 +1,138 @@
 # Gibson GA-40T Les Paul-style — Circuit Notes
 
-The GA-40T is the closing revision of Gibson's Les Paul amplifier line, replacing
-every bottle and every house habit of the earlier 1950s 5879 / 6V6GT [GA-40](/amps/ga40/).
-Three **6EU7** low-noise high-µ twin triodes and a **12AU7** replace the pentode
-front end and paraphase inverter; a **GZ34** and a fixed-bias pair of **7591**
-beam power tubes replace the cathode-biased 6V6GTs; and an optical
-lamp-and-LDR tremolo on Channel II replaces the earlier screen-modulated
-tremolo.
+This is the 7591 and 6EU7 circuit that Gibson lettered `GA-40T`. It shares little
+with the 5879 and 6V6GT [GA-40](/amps/ga40/) documented separately on this site.
+Three **6EU7** and one **12AU7** twin triodes stand in for the pentode front end and
+the paraphase inverter. A **GZ34** and a fixed-bias pair of **7591** output tubes
+replace the 5Y3GT and the cathode-biased 6V6GTs. The tremolo is a bulb and a
+light-dependent resistor on Channel II. One tone control still serves the whole
+amplifier.
 
-## Source & What Is Not Printed
+## Source and what it leaves open
 
-Every component value, designator (`R1`–`R53`, `C1`–`C27`), tube pin number,
-part number and printed DC voltage comes from Gibson's undated factory `"GA-40T"`
-drawing (see Sources). The drawing does **not** print:
+The part values, designators, pin numbers and voltages come from one Gibson
+drawing, a schematic with a tube plan and a short parts list. No wiring layout was
+found to set beside it. The drawing does **not** print:
 
-- a date or revision code (the 1962–1963 span comes from GuitarPlayer's GA-40
-  chronology);
-- an output power rating (25 W in the page header is a nominal estimate for a
-  fixed-bias 7591 pair, matching the family's GA-30RVT; `gibson-ga.yaml` leaves
-  wattage unstated);
-- resistor wattage ratings (other than `R44` wirewound) or capacitor voltage
-  ratings;
-- winding DC resistances or impedances for `T1` (`TF-60P`), `T2` (`TF-P-6417`)
-  or choke `L1` (`TF-3021H`);
-- the voltmeter type or sensitivity used for the annotated DC readings;
-- the diode part number (`D1`) or pilot lamp bulb type.
+- a date, or the name "Les Paul". The name and the 1962–1963 bracket rest on
+  published accounts of the GA-40 line (see Sources);
+- a power rating. The 25 W in the page header is our estimate for a fixed-bias pair
+  of 7591s;
+- resistor wattages, capacitor voltage ratings, winding resistances, or the meter
+  used for the voltages;
+- the type of the bias diode `D1` or of the pilot lamp;
+- which end of any control is clockwise. We drew clockwise as louder, brighter,
+  faster and deeper, and as more bulb current at the internal trim `R44`.
 
-**Duplicate factory designator `C24`.** The factory schematic prints `C24` on
-two separate capacitors: the `20 µF` bias filter electrolytic (at the `−20 V`
-rail) and the `0.022 µF` mains polarity capacitor (on `S1B`). This archive splits
-them into `C24a` (`20 µF`) and `C24b` (`0.022 µF`).
+Some figures are hard to read:
 
-**Tube pin numbering.** Unlike a 12AX7 (9A base), the 6EU7 uses a **9LS** base
-with an un-tapped 6.3 V / 0.3 A heater on pins 1 and 2, no connection on pin 3,
-Unit 2 (cathode/grid/plate) on pins 4–5–6 and Unit 1 (plate/grid/cathode) on
-pins 7–8–9. The factory schematic puts every `A` half (`V1A`, `V2A`, `V4A`, and
-`V3A` on the 9A 12AU7) on Unit 2 and every `B` half on Unit 1, and our redrawn
-sheet preserves those exact pin assignments.
+- **`R50`**: the first digit is almost gone. `4.7 kΩ` is our reading. The resistor
+  drops only about 2 V, so the printed voltages do not settle it.
+- **`V4B` grid**: a small figure that reads as −5 V or −.5 V.
+- **`V4B` plate** (+115 V, written over) and **`R38`** (`330 kΩ`, first digit
+  distorted) are probable readings.
+- **`V2A` plate** is printed as "+1.55". Only 155 V makes sense there, and the
+  +430 V figure carries the same stray point.
 
-## Signal Path & Topology
+The drawing uses `C24` twice: for the `20 µF` bias filter and for the `0.022 µF`
+mains capacitor. They are `C24a` and `C24b` here. Can and switch sections are written
+`C26a` or `S1a`, where the drawing has capitals.
 
-### Dual Channels & Bridged-T Voicing (`V1`, `V2`)
+The 6EU7 is not a drop-in for a 12AX7. Its heater is on pins 1 and 2 and its two
+halves are on pins 4–5–6 and 7–8–9.
 
-Both channels begin with paired switched input jacks, a `1 MΩ` grid leak
-(`R1` / `R13`) and twin `68 kΩ` series resistors (`R2`/`R3`, `R14`/`R15`) into
-identical 6EU7 gain stages (`100 kΩ` plate load off `+225 V`, `1.5 kΩ` cathode
-bypassed by `20 µF`). On the factory drawing, each channel's two jacks carry an
-isolated normally-closed switch pair that shorts the grid directly to ground
-when both jacks are empty; the redrawn schematic represents this with the
-corpus's standard three-pin normalling jack symbol (`cx:JACK_SW`), which grounds
-both tips at rest and puts the same 0 V DC on each first-stage grid.
+## Signal path
 
-Between `V1` and `V2`, each channel passes through a fixed bridged-T shaping
-network (`220 kΩ` + `220 kΩ` series with `0.0033 µF` to ground at the midpoint,
-bridged by `500 pF`) into a `500 kΩ` audio Volume control (`R8` / `R20`) and a
-`100 kΩ` grid stopper (`R10` / `R22`). Channel I couples into its network with
-`C2 = 0.001 µF` and bypasses `V2A`'s cathode with `C5 = 0.1 µF`, voicing it
-brighter and leaner in the lows than Channel II (`C7 = 0.01 µF`, `C10 = 20 µF`).
-Channel II is also the tremolo channel: the photocell side of `R53`
-(`RE-LDR-430G`) shunts `R20`'s wiper directly to ground ahead of `R22`.
+### Inputs and the two channels (`V1`, `V2`)
 
-### Direct-Coupled Mixer, Single-Knob Tone & Driver (`V3B`)
+Each channel has two jacks, each feeding the first grid through its own `68 kΩ`
+resistor. The `1 MΩ` grid leak (`R1`, `R13`) sits on the upper jack's tip. Each jack
+also works a contact that is separate from its tip. The two contacts are in series
+from the grid to ground, so the grid is grounded only while both jacks are empty. A
+plug in either jack lifts that ground. With only the lower jack in use, the grid
+returns to ground through the upper jack's `68 kΩ` and `1 MΩ`.
 
-`V2A` and `V2B` feed a resistive mixer (`R12` and `R24`, `220 kΩ` each) loaded
-to ground by `R52` (`68 kΩ`) in parallel with `C13` (`750 pF`), with **no
-blocking capacitors** between the `V2` plates and `R12`/`R24`. A single `2 MΩ`
-audio Tone control (`R25`) hangs its wiper on the mixer node, blending between
-a `0.02 µF` treble cut to ground (`C12`) at one end and a `0.001 µF` treble
-bypass back to `V2B`'s plate (`C11`) at the other. `C14` (`0.005 µF`) blocks DC
-into `V3B` (`12AU7`, `470 kΩ` grid leak, `100 kΩ` plate load off `+305 V`,
-`1.5 kΩ || 0.1 µF` cathode).
+Between `V1` and `V2` each channel has a fixed bridged-T network: `220 kΩ` +
+`220 kΩ` with `0.0033 µF` to ground at the midpoint, bridged by `500 pF`. A `500 kΩ`
+audio Volume control and a `100 kΩ` grid stopper follow. Channel I has the smaller
+coupling capacitor (`C2` `0.001 µF` against `C7` `0.01 µF`) and the smaller bypass at
+its second cathode (`C5` `0.1 µF` against `C10` `20 µF`), so it is leaner in the bass.
+Channel II carries the tremolo: the light-dependent resistor in `R53` runs from the
+wiper of `R20` to ground.
 
-### Cathodyne Phase Inverter (`V4A`) & Fixed-Bias Output (`V5`, `V6`)
+### Mixer, tone and driver (`V3B`)
 
-`V3B` drives `V4A` (`6EU7`), a bootstrapped cathodyne phase inverter with
-matched `100 kΩ` plate (`R32`) and cathode (`R31`) loads, a `3.3 kΩ` self-bias
-resistor (`R30`), and `R29` (`470 kΩ`) returning the grid to the `R30`/`R31`
-junction (`+56 V` printed). No negative feedback is taken from the output
-transformer secondary; the `8 Ω` secondary returns one side directly to ground
-and drives the 12-inch `S-7414-2` speaker.
+The `V2` plates feed the mixer through `R12` and `R24` (`220 kΩ` each) into `R52`
+(`68 kΩ`) and `C13` (`750 pF`) to ground. The drawing shows no blocking capacitor
+between the plates and these resistors. The wiper of the `2 MΩ` Tone control `R25` is
+on the mixer node. One end leads through `C12` (`0.02 µF`) to ground and cuts treble.
+The other leads through `C11` (`0.001 µF`) to `V2B`'s plate and passes Channel II's
+treble around `R24`. `C14` (`0.005 µF`) carries the mix to `V3B`.
 
-`C17` and `C18` (`0.02 µF`) couple the inverter to two **7591** beam power
-tubes (`V5`, `V6`) with grounded cathodes (pin 5), `220 kΩ` grid leaks
-(`R33`/`R34`) to the `−20 V` fixed-bias rail, and `1.5 kΩ` grid stoppers
-(`R35`/`R36`). The factory drawing letters only pin 4 for each 7591 screen; the
-tube datasheet requires pins 4 and 8 to be strapped externally, so our sheet
-letters `4,8`.
+### Phase inverter and output (`V4A`, `V5`, `V6`)
 
-## Optical Tremolo (`V4B`, `V3A`, `R53`)
+`V4A` is a cathodyne inverter with `100 kΩ` in the plate (`R32`) and `100 kΩ` in the
+cathode circuit (`R31`). Its bias comes from `R30` (`3.3 kΩ`), and `R29` returns the
+grid to the `R30`/`R31` junction. `C17` takes the plate signal to `V5`. `C18` takes the
+other phase from the `R30`/`R31` junction, not from the cathode itself, to `V6`.
 
-`V4B` (`6EU7`, pins 7–9, grounded cathode, `150 kΩ` plate load `R37` off
-`+305 V`) is a three-stage RC phase-shift oscillator (`C20` `0.022 µF`, `C21`
-`0.022 µF`, `C22` `0.01 µF` with shunts `R38` `330 kΩ`, `R39` `150 kΩ` into
-Frequency rheostat `R41` `1 MΩ` reverse-audio, and `R40` `4.7 MΩ`). Foot switch
-`S2` opens the ground return of `R41` to stop oscillation. Through `C19`
-(`0.02 µF`), `R42` (`6.8 MΩ`) and Depth pot `R43` (`250 kΩ` reverse-audio), the
-oscillator drives `V3A` (`12AU7`, pins 1–3), whose plate powers the incandescent
-bulb inside `R53` (`RE-LDR-430G`) from the dedicated `+155 V` rail (`R45`
-`25 kΩ` / `C27A` `20 µF` fed directly off `+430 V`). Internal wirewound
-rheostat `R44` (`500 Ω`, `200 Ω` minimum) sets the bulb-driver bias and depth
-baseline.
+The 7591 cathodes are grounded and the grids are biased from the −20 V supply
+through `R33` and `R34`. The drawing letters pin 4 for each screen; pin 8 is the same
+grid, so our sheet letters `4,8`. The output transformer drives an 8 Ω, 12-inch
+speaker directly. No feedback is taken from it.
 
-Both `V4B` (running oscillator, no static DC point) and `V3A` (unprinted bulb
-hot resistance and unprinted `R44` trim setting) are excluded from the DC
-netlist and declared in `meta.yaml`.
+## Tremolo (`V4B`, `V3A`, `R53`)
 
-## Power Supply, Standby & Fixed Bias
+`V4B` is a phase-shift oscillator (`C20`–`C22`, `R38`–`R41`). The Frequency control
+`R41` is a variable resistor in the second leg of the network, and foot switch `S2`
+opens that leg to stop the oscillation. `C19`, `R42` (`6.8 MΩ`) and the Depth control
+`R43` pass the signal to `V3A`, whose plate current lights the bulb in `R53`. The bulb
+has its own +155 V supply through `R45` (`25 kΩ`) and `C27a`. `R44` (`500 Ω`, `200 Ω`
+minimum) is an internal trim in `V3A`'s cathode. It sets the bulb current and has
+nothing to do with the output tubes' bias.
 
-`T1` (`TF-60P`) has a `119 V` 50–60 Hz primary with a `3 A` fuse (`F1`), a
-grounded internal shield, a `700 V AC` centre-tapped HT secondary feeding `V7`
-(`GZ34`), a 5 V rectifier filament winding, and a `6.3 V` heater winding with a
-pilot lamp across it. The four-position rotary switch `S1` (`S-78`) combines
-mains power (`S1A`), polarity selection of `C24b` (`0.022 µF`, `S1B`) and
-high-voltage standby (`S1C`, shunted by `C23` `0.02 µF`, opening the feed
-between `R47` and `+305 V` while leaving the output plates and screens on B+).
-On a modern build, fit a grounded three-wire mains cord and omit the
-line-to-chassis polarity capacitor.
+Neither half is in the DC netlist. The figures printed for `V4B` are averages while it
+runs, and neither the bulb's resistance nor the setting of `R44` is given for `V3A`.
 
-From `V7` pin 8 (`+435 V`, `C26A` `20 µF`), choke `L1` (`TF-3021H`) drops 5 V
-to `+430 V` (`C26B` `10 µF`), which feeds `T2`'s centre tap, `R45` (`25 kΩ` to
-`+155 V` / `C27A` `20 µF`) and `R48` (`1 kΩ` to `+410 V` / `C26C` `10 µF`
-screens). `R47` (`15 kΩ`) and `S1C` feed `+305 V` (`C27B` `10 µF`), and `R46`
-(`22 kΩ`) drops `+305 V` to the `+225 V` preamp rail (`C27C` `10 µF`).
+## Power supply, standby and bias
 
-The `−20 V` fixed-bias supply taps one leg of the HT winding at `V7` pin 6
-(`350 V AC`) through `R51` (`390 kΩ`) into `D1` (cathode toward `R51` / AC,
-anode toward the negative rail), filtered by `C25` (`20 µF`), `R50` (`4.7 kΩ`)
-and `C24a` (`20 µF`, positive leads grounded) across load resistor `R49`
-(`51 kΩ`).
+`T1` has a 117 V, 50–60 Hz primary, a grounded shield, a `700 V AC` centre-tapped
+winding, a rectifier heater winding and a 6.3 V winding with the pilot lamp across it.
+A `3 A` fuse is in one mains lead. The two-blade plug has a separate ground-clip lead
+to the chassis.
 
-## DC Operating-Point Check & Honest Discrepancies
+`S1` has three sections and four positions: off, standby, and two playing positions.
+`S1a` switches the mains and is closed in all but the first. `S1c` feeds the +305 V
+line and is closed only in the playing positions, so standby takes the supply from the
+preamp, inverter and oscillator but leaves the output plates, the screens and the bulb
+supply on. `S1b` is what separates the two playing positions: it joins `C24b` to one
+mains lead or the other. On a modern build, fit a grounded three-wire mains cord and
+leave `C24b` out.
 
-The DC netlist drives only `BP1` (`+430 V`) and `NBIAS` (`−20 V`), solving
-every other rail and electrode voltage through the factory resistors plus our
-estimated `63 Ω` `ROT` (representing two ~`126 Ω` `T2` half-primaries in
-parallel to match the printed `5 V` drop at ~`79 mA` quiescent pair current).
-Every charted node lands within ±20% of the factory annotation, and four nodes
-exceed ±10% for clear, inspectable reasons:
+The supply runs from `V7` pin 8 (+435 V, `C26a`) through choke `L1` to +430 V
+(`C26b`), which feeds the output transformer's centre tap, `R45` and `R48`. `R48`
+gives +410 V for the screens (`C26c`), `R47` and `S1c` give +305 V (`C27b`), and `R46`
+gives +225 V for the preamp (`C27c`).
 
-- **`P2A` (−18.2%) and `P2B` (−12.6%):** Because `R12` (`220 kΩ`) and `R24`
-  (`220 kΩ`) connect straight to `V2A` and `V2B` plates with no blocking
-  capacitors ahead of grounded `R52` (`68 kΩ`), Ohm's law forces ~`0.35 mA` DC
-  out of each plate into the mixer node (~`48 V`), pulling both `V2` plates
-  down to `126.8 V`. By Kirchhoff's current law, the printed `+155 V` / `+145 V`
-  plates and `+1.15 V` cathodes cannot close simultaneously across `100 kΩ`
-  loads off `+225 V` with `R52` grounded — yet including that exact mixer DC
-  load makes total current through `R46` (`3.79 mA`, `83.4 V` drop) closely
-  match the chart's printed `80 V` drop (`305 V → 225 V`).
-- **`P3B` (+10.3%) and `K3B` (−12.7%):** On the factory drawing itself, `V3B`'s
-  plate drop (`(305 − 87)/100 kΩ = 2.18 mA`) disagrees with its cathode voltage
-  (`3.8 V / 1.5 kΩ = 2.53 mA`) by 14%. Simulation lands `K3B` at `3.32 V`
-  (within 1.5% of the chart's own plate-load current, `2.18 mA × 1.5 kΩ =
-  3.27 V`), while excluding `V4B`'s ~`1.27 mA` draw raises `BP3` by ~`12 V`
-  (`+4.0%`), lifting `P3B` to `95.9 V`.
-- **`K1B` (+12.5%):** `V1A` and `V1B` are DC-identical (`100 kΩ` / `1.5 kΩ`
-  off `BP4`), so simulation puts `1.24 V` on both cathodes against the chart's
-  `1.15 V` on `V1A` (`+7.6%`) and `1.1 V` on `V1B` (`+12.5%`).
-- **`BP2` (+1.4%):** The CC0 7591 model under-predicts quiescent screen current
-  at `−20 V` fixed bias (the documented 3/2-power-law residual on the 7591
-  reference page), which together with excluded `V4B` leaves `R48` slightly
-  underloaded (`415.9 V` vs `410 V`).
+The bias supply takes one 350 V end of the high-voltage winding through `R51`
+(`390 kΩ`) and `D1`, with `C25`, `R50` and `C24a` as the filter and `R49` (`51 kΩ`) to
+ground. Both electrolytics have their positive leads on ground.
+
+## Simulated voltages against the drawing
+
+The netlist fixes only +430 V and −20 V. The rest is solved through the drawing's
+resistors, plus `63 Ω` for the output transformer's primary. That resistance is our
+estimate, chosen to give the 5 V between the printed +430 V and +425 V.
+
+- **`V2` plates (disputed).** The drawing gives 155 V and 145 V, and the simulation
+  126.8 V on both. As drawn, `R12` and `R24` draw direct current from the plates. At the
+  printed plate voltages that would leave 0.26 mA and 0.40 mA for the tubes, while the
+  printed 1.15 V at each cathode needs 0.77 mA. The figures cannot all hold in this
+  circuit. We kept the wiring as drawn.
+- **`V3B`.** The simulation gives 95.9 V at the plate (87 V printed) and 3.32 V at the
+  cathode (3.8 V printed). The printed pair disagrees with itself: the plate load
+  passes 2.18 mA and the cathode resistor 2.53 mA.
+- **Supplies.** +305 V comes out at 317 V and +225 V at 234 V. The oscillator's draw,
+  about 1.3 mA by the printed figures, is not in the netlist.
+- **`V1B` cathode.** 1.24 V against 1.1 V. The two `V1` halves have the same DC circuit,
+  yet the drawing gives 1.15 V for one and 1.1 V for the other.

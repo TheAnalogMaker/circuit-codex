@@ -224,11 +224,11 @@ amps:
       reason: "The Vibrato-channel Bass control is a rheostat: the J-FC layout page wires only its wiper (to Treble CCW and the 0.1 µF cap) and its counter-clockwise end lug (to 0.033 µF and 6.8 kΩ), leaving the clockwise end lug bare."
       added: 2026-12-24
   ga40t:
-    - pin: R41.1
-      reason: "Tremolo Frequency (R41, 1 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-40T sheet: R39 feeds the wiper, the far end returns through foot pedal S2 to ground, and the remaining end lug is left open."
+    - pin: R41.3
+      reason: "Tremolo Frequency (R41, 1 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-40T sheet: R39 feeds the wiper, one end returns through foot pedal S2 to ground, and the other end lug is left open. Calling the open lug the counter-clockwise one (clockwise faster) is our reading."
       added: 2026-12-25
-    - pin: R44.1
-      reason: "Tremolo Gain Set (R44, 500 Ω wirewound / 200 Ω min.) is drawn as a rheostat on Gibson's GA-40T sheet: V3A's cathode connects to the wiper, one end is grounded, and the remaining end lug is left open."
+    - pin: R44.3
+      reason: "Tremolo Gain Set (R44, 500 Ω wirewound / 200 Ω min.) is drawn as a rheostat on Gibson's GA-40T sheet: V3A's cathode connects to the wiper, one end is grounded, and the other end lug is left open. Calling the open lug the counter-clockwise one is our reading."
       added: 2026-12-25
 
   ac50-mk3:

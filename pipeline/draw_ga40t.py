@@ -27,33 +27,26 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "ga40t" / "schematic.kic
 s = Sch()
 
 # ============================ NOTES BAND =============================
-s.note("Factory designators R1–R53 and C1–C27 follow Gibson's undated 'GA-40T' "
-       "drawing. The factory sheet prints 'C24' on both the 20 uF bias filter "
-       "and the 0.022 uF mains polarity capacitor; they are split here into "
-       "C24a and C24b. Unlettered jacks (J1–J4), fuse (F1) and pilot lamp (PL1) "
-       "carry corpus designators.")
-s.note("Tube pin assignments match the factory drawing pin for pin: 6EU7 uses "
-       "9LS basing (pins 1–2 heater, pin 3 NC, unit 2 on 4/5/6, unit 1 on "
-       "7/8/9), 12AU7 uses 9A (unit 2 on 1/2/3, unit 1 on 6/7/8), and every A "
-       "half sits on unit 2. 7591 screens letter 4,8 per datasheet (factory "
-       "sheet letters pin 4 only).")
-s.note("Inputs: factory sheet shows four-contact isolated-switch jacks that "
-       "short the first-stage grid to ground when both jacks are empty; drawn "
-       "here with standard three-pin normalling jacks (cx:JACK_SW) grounding "
-       "both tips at rest (same 0 V DC grid state).")
-s.note("Direct-coupled mixer: R12 (220k) and R24 (220k) connect straight to "
-       "V2A and V2B plates with no blocking capacitors ahead of grounded R52 "
-       "(68k). Tone pot R25 (2M-A) blends between C12 (.02u) to ground and C11 "
-       "(.001u) to V2B plate. Optical tremolo (V4B, V3A, LDR R53) shunts "
-       "Channel II Volume R20 wiper to ground ahead of R22.")
-s.note("Power supply: T1 (TF-60P, 119 V 50–60 Hz, 700 V AC CT, grounded "
-       "shield), 3 A fuse F1, four-position S-78 switch S1A/S1B/S1C (power, "
-       "polarity, standby), V7 (GZ34), choke L1 (TF-3021H). Rails: B+0 +435 V "
-       "(C26A), B+1 +430 V (C26B, T2 CT), B+2 +410 V (C26C, screens), B+3 "
-       "+305 V (C27B), B+4 +225 V (C27C), B+5 +155 V (C27A, LDR bulb), -20V "
-       "fixed bias. Fit three-wire grounded mains and omit C24b on a modern "
-       "build. Omitted: 6.3 V heater leads, 5 V rectifier filament and 12 in "
-       "8 Ohm speaker S-7414-2 (driven off T2 secondary).")
+s.note("Designators R1–R53 and C1–C27 are the drawing's own (can and switch "
+       "sections are written C26a, S1a here; the drawing has capitals). It gives "
+       "C24 to both the 20 uF bias filter and the 0.022 uF mains capacitor, split "
+       "here into C24a and C24b. Jacks J1–J4, their contacts, F1 and PL1 are named by us.")
+s.note("Tube pins are those on the drawing. 7591 screens are lettered 4,8: the "
+       "drawing letters pin 4 only, and pin 8 is the same grid.")
+s.note("Input contacts J1a–J4a: each belongs to the jack of the same number, is separate "
+       "from its tip, and is CLOSED while that jack is empty (the symbol is drawn open). "
+       "With both jacks of a channel empty the first grid is grounded; a plug in either "
+       "jack lifts the ground.")
+s.note("Clockwise is our reading, because the source is a schematic only: clockwise is "
+       "louder (R8, R20), brighter (R25), faster (R41) and deeper (R43), and gives more "
+       "bulb current at the internal trim R44.")
+s.note("S1 has four positions: off, standby (S1a closed, S1c open), and two playing "
+       "positions (S1a and S1c closed) that differ only in the mains lead S1b joins to "
+       "C24b. S1b is open in the first two. Fit a three-wire grounded mains cord and "
+       "leave C24b out of a modern build.")
+s.note("R50's first digit is not legible on the source; 4.7k is our reading. Not drawn: "
+       "T1's grounded shield and rectifier heater winding, the 6.3 V leads, the "
+       "plug's ground-clip lead, and the 12-inch 8 Ohm speaker S-7414-2, wired straight to T2.")
 
 
 def draw_channel(y: float, tag: str, j_top: str, j_bot: str,
@@ -69,9 +62,9 @@ def draw_channel(y: float, tag: str, j_top: str, j_bot: str,
     s.caption(f"{tag} — {v1_ref} / {v2_ref} (6EU7), bridged-T voicing, {r_vol} Volume",
               10, y - 34, 1.45)
 
-    # --- Switched input pair (J top/bot) + 1M leak + twin 68k stoppers ---
-    ja = s.jack_sw(j_top, f"{tag} 1", 11, y - 6.54, mirror=True, lx=-9.5, ly=-6.6)
-    jb = s.jack_sw(j_bot, f"{tag} 2", 11, y + 6.54, mirror=True, lx=-9.5, ly=-6.6)
+    # --- Input pair (J top/bot) + 1M leak on the upper tip + twin 68k ---
+    ja = s.jack(j_top, f"{tag} 1", 11, y - 6.54, mirror=True, lx=-9.5, ly=-6.6)
+    jb = s.jack(j_bot, f"{tag} 2", 11, y + 6.54, mirror=True, lx=-9.5, ly=-6.6)
     for j in (ja, jb):
         sx, sy = j["sleeve"]
         s.wire(sx, sy, 18.0, sy)
@@ -80,26 +73,27 @@ def draw_channel(y: float, tag: str, j_top: str, j_bot: str,
     gb = 46.0
     for j, rref in ((ja, r_in1), (jb, r_in2)):
         ty = j["tip"][1]
-        s.wire(j["tip"][0], ty, 26.0, ty)
         l, r = s.series_h("R", rref, "68k", 35.0, ty)
-        s.wire(26.0, ty, l, ty)
+        s.wire(j["tip"][0], ty, l, ty)
         s.wire(r, ty, gb, ty)
         s.wire(gb, ty, gb, y)
-    # 1M leak at upper jack tip (as on factory sheet), normalling contacts chained to GND
     y_top_tip = ja["tip"][1]
-    y_bot_tip = jb["tip"][1]
     s.junction(26.0, y_top_tip)
     s.sym("R", r_leak, "1M", 26.0, y_top_tip + 3.81, lx=2.4, ly=0.0)
     s.gnd(26.0, y_top_tip + 7.62)
-    # ja norm -> jb tip; jb norm -> jb sleeve (GND)
-    s.wire(ja["norm"][0], ja["norm"][1], 22.5, ja["norm"][1])
-    s.wire(22.5, ja["norm"][1], 22.5, y_bot_tip)
-    s.wire(22.5, y_bot_tip, 26.0, y_bot_tip)
-    s.junction(26.0, y_bot_tip)
-    s.wire(jb["norm"][0], jb["norm"][1], 18.0, jb["norm"][1])
-    s.wire(18.0, jb["norm"][1], 18.0, jb["sleeve"][1])
-    s.junction(18.0, jb["sleeve"][1])
     s.junction(gb, y)
+    # Contacts, separate from the tips, in series: grid -> upper jack's contact
+    # -> lower jack's contact -> ground. Both closed while the jacks are empty.
+    yc = y - 21.0
+    s.junction(gb, y_top_tip)
+    s.wire(gb, y_top_tip, gb, yc)
+    a_l, a_r = s.switch(f"{j_top}a", "closed when empty", 36.0, yc, lx=-7.0, ly=-5.6)
+    b_l, b_r = s.switch(f"{j_bot}a", "closed when empty", 15.0, yc, lx=-7.0, ly=-5.6)
+    s.wire(gb, yc, a_r, yc)
+    s.wire(a_l, yc, b_r, yc)
+    s.wire(b_l, yc, 6.0, yc)
+    s.wire(6.0, yc, 6.0, yc + 2.5)
+    s.gnd(6.0, yc + 2.5)
 
     # --- V1 (6EU7) ---
     v1x = 58.0
@@ -232,26 +226,24 @@ s.wire(256.0, YM, 256.0, YM + 4.0)
 s.sym("C", "C13", "750p", 256.0, YM + 7.81)
 s.gnd(256.0, YM + 11.62)
 
-# Tone pot R25 (2M-A): wiper (pin 2) on MIX; pin 1 -> C12 (.02u) -> GND;
-# pin 3 -> C11 (.001u) -> V2B plate (p2b_y = 144).
-# Place R25 mirrored (wiper on left) at (280, 124):
-#   pin 2 (wiper) = (274.92, 124) -> up to MIX at (274.92, 104)
-#   pin 1 (top)   = (280, 120.19) -> right to C12 (.02u) -> GND
-#   pin 3 (bot)   = (280, 127.81) -> down to C11 (.001u) -> V2B plate (144)
+# Tone pot R25 (2M-A): wiper (pin 2) on MIX; pin 3 -> C12 (.02u) -> GND;
+# pin 1 -> C11 (.001u) -> V2B plate. The source does not show which end is
+# clockwise; pin 1 = clockwise = brighter is our reading. Turned through 180
+# degrees: wiper on the left, pin 3 at the top, pin 1 at the bottom.
 TX = 282.0
 TY_POT = 124.0
-s.sym("POT", "R25", "2M-A", TX, TY_POT, mirror="y", lx=2.6, ly=-1.4)
+s.sym("POT", "R25", "2M-A", TX, TY_POT, rot=180, lx=2.6, ly=-1.4, label_rot=0)
 s.junction(TX - 5.08, YM)
 s.wire(TX - 5.08, YM, TX - 5.08, TY_POT)
 
-# Pin 1 -> C12 (.02u) -> GND (to the right, well above y=144)
+# Pin 3 -> C12 (.02u) -> GND (to the right, well above y=144)
 s.wire(TX, TY_POT - 3.81, TX, TY_POT - 7.5)
 c12l, c12r = s.series_h("C", "C12", ".02u", TX + 10.0, TY_POT - 7.5)
 s.wire(TX, TY_POT - 7.5, c12l, TY_POT - 7.5)
 s.wire(c12r, TY_POT - 7.5, TX + 18.0, TY_POT - 7.5)
 s.gnd(TX + 18.0, TY_POT - 7.5, 0)
 
-# Pin 3 -> C11 (.001u) -> V2B plate line (y = 144)
+# Pin 1 -> C11 (.001u) -> V2B plate line (y = 144)
 s.wire(TX, TY_POT + 3.81, TX, p2b_y)
 c11l, c11r = s.series_h("C", "C11", ".001u", 256.0, p2b_y)
 s.wire(MX, p2b_y, c11l, p2b_y)
@@ -430,16 +422,17 @@ s.wire(c21r, TEE4B, 74.0, TEE4B)
 s.wire(46.0, TEE4B, c21l, TEE4B)
 s.junction(46.0, TEE4B)
 
-# R39 (150k) down to R41 (1M-RA Frequency rheostat, pin 1 open) -> S2 -> GND
+# R39 (150k) down to R41 (1M-RA Frequency rheostat, pin 3 open) -> S2 -> GND
 s.wire(46.0, TEE4B, 46.0, TEE4B + 4.0)
 s.sym("R", "R39", "150k", 46.0, TEE4B + 7.81)
 s.wire(46.0, TEE4B + 11.62, 46.0, YT + 6.0)
-# R41 upright at (54, YT + 6): pin 2 wiper on right? Use mirror="y" so wiper (pin 2) faces left at 48.92!
+# Turned through 180 degrees: wiper left, pin 1 at the bottom. Pin 1 (clockwise)
+# is the end used, so clockwise is faster: our reading, not shown on the source.
 R41X = 54.0
 R41Y = YT + 6.0
-s.sym("POT", "R41", "1M-RA", R41X, R41Y, mirror="y", lx=2.6, ly=-3.0)
+s.sym("POT", "R41", "1M-RA", R41X, R41Y, rot=180, lx=2.6, ly=-3.0, label_rot=0)
 s.wire(46.0, R41Y, R41X - 5.08, R41Y)
-# R41 pin 3 (bottom, 54, R41Y + 3.81) -> S2 foot switch -> GND (pin 1 open, waived)
+# R41 pin 1 (bottom) -> S2 foot switch -> GND (pin 3 open, waived)
 s.wire(R41X, R41Y + 3.81, R41X, R41Y + 10.0)
 s2l, s2r = s.switch("S2", "foot pedal", R41X + 10.0, R41Y + 10.0, lx=-3.4, ly=4.5)
 s.wire(R41X, R41Y + 10.0, s2l, R41Y + 10.0)
@@ -456,16 +449,7 @@ s.junction(28.0, YT)
 s.sym("R", "R40", "4.7M", 28.0, YT + 5.81)
 s.wire(28.0, YT, 28.0, YT + 2.0)
 s.gnd(28.0, YT + 9.62)
-# Route grid wire BELOW R38/R39/R41? Wait — R38 GND is at TEE4B+9.62 = 241.62,
-# YT = 248, R41 is at R41Y = 254! Let's route the grid line BELOW R40 cleanly?
-# Wait: R39 is vertical at x=46 from y=236 to y=254, so a horizontal line at YT=248
-# crosses R39's vertical wire cleanly (orthogonal wire crossing, NOT a body!).
-# Check R39 body: centered at y=239.81, body y = 237.27..242.35! Completely ABOVE 248!
-# Check R41 body: centered at y=254, body y = 251.46..256.54! Completely BELOW 248!
-# Check R38 GND flag: at (74, 241.62), rot=270 -> flag extends down to ~248!
-# MOVE R38 GND flag to rot=0 (pointing right) or lift TEE4B by 4 mm so ZERO touch!
-# Better: set YT = 252, TEE4B = 232 -> R38 center 237.81, pin at 241.62, flag rot=0!
-# Wait let's keep R38 GND rot=0 at (74, 241.62) — flag stays right at y=241.62, 10 mm above YT=252!
+# Grid wire: crosses R39's lead without joining, clear of R38's ground above it.
 s.wire(28.0, YT, v4b["g"][0], YT)
 
 # Output of V4B plate -> C19 (.02u) -> R42 (6.8M) -> R43 (250k-RA Depth) -> V3A grid
@@ -485,10 +469,11 @@ v3a = s.triode("V3A", "12AU7", V3AX, YT, unit=2)
 s.wire(155.08, YT, v3a["g"][0], YT)
 
 # R44 (500 Ohm WW / 200 Ohm min.) rheostat: wiper (pin 2) from V3A cathode,
-# pin 3 to GND, pin 1 open (waived in sch_open_pins.yaml)
+# pin 1 to GND, pin 3 open (waived in sch_open_pins.yaml): clockwise = less
+# resistance = more bulb current, our reading
 R44X = 186.0
 R44Y = YT + 15.0
-s.sym("POT", "R44", "500 WW", R44X, R44Y, mirror="y", lx=2.6, ly=-2.4)
+s.sym("POT", "R44", "500 WW", R44X, R44Y, rot=180, lx=2.6, ly=-2.4, label_rot=0)
 s.wire(V3AX, v3a["k"][1], V3AX, R44Y)
 s.wire(V3AX, R44Y, R44X - 5.08, R44Y)
 s.wire(R44X, R44Y + 3.81, R44X, R44Y + 8.0)
@@ -513,36 +498,39 @@ s.gnd(OPX + 14.0, opto["p2"][1], 0)
 
 # ==================== POWER SUPPLY, RECTIFIER & -20 V BIAS ==================
 PY = 236.0
-s.caption("Power supply — T1 TF-60P, S1A/B/C (S-78), V7 GZ34, L1 TF-3021H, "
+s.caption("Power supply — T1 TF-60P, S1a/b/c (S-78), V7 GZ34, L1 TF-3021H, "
           "droppers and -20 V fixed bias",
           260, 198, 1.45)
 
 PTX, PTY = 326.0, 236.0
 pt = s.pt("T1", "TF-60P", PTX, PTY, spec="700V CT")
 
-# Mains primary: MAINS_N -> T1.pri1 (with S1B + C24b .022u polarity cap);
-# MAINS_L -> F1 (3A) -> S1A (S-78 power) -> T1.pri2
-s.glabel("MAINS_N", 268.0, PTY - 5.08, 180)
+# Mains primary: MAINS A straight to T1.pri1; MAINS B -> F1 (3A) -> S1a -> T1.pri2.
+s.glabel("MAINS A", 268.0, PTY - 5.08, 180)
 s.wire(268.0, PTY - 5.08, *pt["pri1"])
-
-# Polarity switch S1B + C24b (.022u, factory-lettered C24) off MAINS_N
-Y_POL = PTY - 18.0
-s.junction(280.0, PTY - 5.08)
-s.wire(280.0, PTY - 5.08, 280.0, Y_POL)
-s1bl, s1br = s.switch("S1B", "S-78 pol.", 290.0, Y_POL, lx=-4.0, ly=-5.8)
-s.wire(280.0, Y_POL, s1bl, Y_POL)
-c24bl, c24br = s.series_h("C", "C24b", ".022u", 306.0, Y_POL)
-s.wire(s1br, Y_POL, c24bl, Y_POL)
-s.wire(c24br, Y_POL, 316.0, Y_POL)
-s.gnd(316.0, Y_POL, 0)
-
-# Live leg: MAINS_L -> F1 (3A) -> S1A (S-78 power) -> T1.pri2
-s.glabel("MAINS_L", 268.0, PTY + 5.08, 180)
+s.glabel("MAINS B", 268.0, PTY + 5.08, 180)
 fl, fr = s.fuse("F1", "3 A", 282.0, PTY + 5.08, lx=-2.6, ly=4.2)
 s.wire(268.0, PTY + 5.08, fl, PTY + 5.08)
-s1al, s1ar = s.switch("S1A", "S-78 pwr", 302.0, PTY + 5.08, lx=-4.0, ly=4.2)
+s1al, s1ar = s.switch("S1a", "S-78 pwr", 302.0, PTY + 5.08, lx=-4.0, ly=4.2)
 s.wire(fr, PTY + 5.08, s1al, PTY + 5.08)
 s.wire(s1ar, PTY + 5.08, *pt["pri2"])
+
+# Polarity section S1b: its pole carries C24b (.022u, lettered C24 on the source)
+# to chassis; one throw is the MAINS A lead, the other the lead between S1a and T1.
+Y_POL = PTY - 20.0
+XT = 303.08
+s.wire(274.0, Y_POL, 274.0, Y_POL + 2.5)
+s.gnd(274.0, Y_POL + 2.5)
+c24bl, c24br = s.series_h("C", "C24b", ".022u", 282.0, Y_POL)
+s.wire(274.0, Y_POL, c24bl, Y_POL)
+s1bl, s1br = s.switch("S1b", "S-78 pol.", 298.0, Y_POL, lx=-12.0, ly=-6.8)
+s.wire(c24br, Y_POL, s1bl, Y_POL)
+s.wire(XT, Y_POL, XT, PTY - 5.08)               # throw on the MAINS A lead
+s.junction(XT, PTY - 5.08)
+s.wire(XT, Y_POL - 4.0, XT, Y_POL - 8.0)        # other throw: contact 4 mm away
+s.wire(XT, Y_POL - 8.0, 310.0, Y_POL - 8.0)
+s.wire(310.0, Y_POL - 8.0, 310.0, PTY + 5.08)   # crosses MAINS A, joins S1a's lead
+s.junction(310.0, PTY + 5.08)
 
 # Pilot lamp PL1 (6.3 V) below T1 across heater winding labels
 pl = s.lamp("PL1", "6.3 V", PTX, PTY + 26.0)
@@ -575,9 +563,9 @@ s.wire(V7BX, v7b["k"][1], V7BX, RY)
 s.wire(V7AX, RY, 404.0, RY)
 s.junction(V7BX, RY)
 
-# B+R (+435 V): C26A (20u) -> L1 (TF-3021H) -> BP1 (+430 V, C26B 10u)
+# B+R (+435 V): C26a (20u) -> L1 (TF-3021H) -> BP1 (+430 V, C26b 10u)
 s.junction(404.0, RY)
-s.sym("C", "C26A", "20u", 404.0, RY + 5.81)
+s.sym("C", "C26a", "20u", 404.0, RY + 5.81)
 s.wire(404.0, RY, 404.0, RY + 2.0)
 s.gnd(404.0, RY + 9.62)
 s.wire(404.0, RY, 404.0, RY - 8.0)
@@ -587,35 +575,35 @@ l1l, l1r = s.choke("L1", "TF-3021H", 424.0, RY)
 s.wire(404.0, RY, l1l, RY)
 s.wire(l1r, RY, 442.0, RY)
 
-# BP1 (+430 V): C26B (10u)
+# BP1 (+430 V): C26b (10u)
 s.junction(442.0, RY)
-s.sym("C", "C26B", "10u", 442.0, RY + 5.81)
+s.sym("C", "C26b", "10u", 442.0, RY + 5.81)
 s.wire(442.0, RY, 442.0, RY + 2.0)
 s.gnd(442.0, RY + 9.62)
 s.wire(442.0, RY, 442.0, RY - 8.0)
 s.glabel("B+1", 442.0, RY - 8.0, 90)
 
-# R48 (1k) -> BP2 (+410 V, C26C 10u)
+# R48 (1k) -> BP2 (+410 V, C26c 10u)
 r48l, r48r = s.series_h("R", "R48", "1k", 458.0, RY)
 s.wire(442.0, RY, r48l, RY)
 s.wire(r48r, RY, 472.0, RY)
 s.junction(472.0, RY)
-s.sym("C", "C26C", "10u", 472.0, RY + 5.81)
+s.sym("C", "C26c", "10u", 472.0, RY + 5.81)
 s.wire(472.0, RY, 472.0, RY + 2.0)
 s.gnd(472.0, RY + 9.62)
 s.wire(472.0, RY, 472.0, RY - 8.0)
 s.glabel("B+2", 472.0, RY - 8.0, 90)
 
-# R47 (15k) -> S1C (standby, shunted by C23 .02u) -> BP3 (+305 V, C27B 10u)
+# R47 (15k) -> S1c (standby, shunted by C23 .02u) -> BP3 (+305 V, C27b 10u)
 r47l, r47r = s.series_h("R", "R47", "15k", 488.0, RY)
 s.wire(472.0, RY, r47l, RY)
 s.wire(r47r, RY, 502.0, RY)
 s.junction(502.0, RY)
-s1cl, s1cr = s.switch("S1C", "S-78 stby", 514.0, RY, lx=-4.2, ly=-6.2)
+s1cl, s1cr = s.switch("S1c", "S-78 stby", 514.0, RY, lx=-4.2, ly=-6.2)
 s.wire(502.0, RY, s1cl, RY)
 s.wire(s1cr, RY, 526.0, RY)
 s.junction(526.0, RY)
-# C23 (.02u) snubber below S1C
+# C23 (.02u) snubber below S1c
 s.wire(502.0, RY, 502.0, RY + 11.0)
 c23l, c23r = s.series_h("C", "C23", ".02u", 514.0, RY + 11.0)
 s.wire(502.0, RY + 11.0, c23l, RY + 11.0)
@@ -624,30 +612,30 @@ s.wire(526.0, RY + 11.0, 526.0, RY)
 
 s.wire(526.0, RY, 536.0, RY)
 s.junction(536.0, RY)
-s.sym("C", "C27B", "10u", 536.0, RY + 5.81)
+s.sym("C", "C27b", "10u", 536.0, RY + 5.81)
 s.wire(536.0, RY, 536.0, RY + 2.0)
 s.gnd(536.0, RY + 9.62)
 s.wire(536.0, RY, 536.0, RY - 8.0)
 s.glabel("B+3", 536.0, RY - 8.0, 90)
 
-# R46 (22k) -> BP4 (+225 V, C27C 10u)
+# R46 (22k) -> BP4 (+225 V, C27c 10u)
 r46l, r46r = s.series_h("R", "R46", "22k", 552.0, RY)
 s.wire(536.0, RY, r46l, RY)
 s.wire(r46r, RY, 566.0, RY)
-s.sym("C", "C27C", "10u", 566.0, RY + 5.81)
+s.sym("C", "C27c", "10u", 566.0, RY + 5.81)
 s.wire(566.0, RY, 566.0, RY + 2.0)
 s.gnd(566.0, RY + 9.62)
 s.wire(566.0, RY, 566.0, RY - 8.0)
 s.glabel("B+4", 566.0, RY - 8.0, 90)
 
-# Dedicated tremolo bulb rail: BP1 -> R45 (25k) -> BP5 (+155 V, C27A 20u)
+# Dedicated tremolo bulb rail: BP1 -> R45 (25k) -> BP5 (+155 V, C27a 20u)
 Y_SUB = 282.0
 s.glabel("B+1", 364.0, Y_SUB, 180)
 r45l, r45r = s.series_h("R", "R45", "25k", 378.0, Y_SUB)
 s.wire(364.0, Y_SUB, r45l, Y_SUB)
 s.wire(r45r, Y_SUB, 394.0, Y_SUB)
 s.junction(394.0, Y_SUB)
-s.sym("C", "C27A", "20u", 394.0, Y_SUB + 5.81)
+s.sym("C", "C27a", "20u", 394.0, Y_SUB + 5.81)
 s.wire(394.0, Y_SUB, 394.0, Y_SUB + 2.0)
 s.gnd(394.0, Y_SUB + 9.62)
 s.wire(394.0, Y_SUB, 404.0, Y_SUB)
@@ -660,7 +648,7 @@ r51l, r51r = s.series_h("R", "R51", "390k", 448.0, Y_SUB)
 s.wire(434.0, Y_SUB, r51l, Y_SUB)
 # D1 at rot=180: pin 2 (cathode/bar) at 462-5.08=456.92 (LEFT -> R51/HT_B),
 # pin 1 (anode/triangle) at 462+5.08=467.08 (RIGHT -> C25/R50/NBIAS -20 V).
-s.sym("DIODE_SS", "D1", "Si", 464.0, Y_SUB, rot=180, lx=-2.0, ly=-5.8, label_rot=0)
+s.sym("DIODE_SS", "D1", "diode", 464.0, Y_SUB, rot=180, lx=-2.0, ly=-5.8, label_rot=0)
 s.wire(r51r, Y_SUB, 464.0 - 5.08, Y_SUB)
 s.wire(464.0 + 5.08, Y_SUB, 478.0, Y_SUB)
 s.junction(478.0, Y_SUB)

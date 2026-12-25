@@ -3,7 +3,8 @@ id: "ga40t"
 name_style: "Gibson GA-40T Les Paul-style"
 family: other
 era:
-  # The factory "GA-40T" drawing prints no date or revision code. The bracket
+  # The factory "GA-40T" drawing prints no date, no revision code and no "Les
+  # Paul"; that name and the dates come from published accounts. The bracket
   # comes from GuitarPlayer's GA-40 chronology (cited below): the closing years
   # of the Les Paul amplifier line before the agreement ended in late 1962 or
   # early 1963.
@@ -17,16 +18,16 @@ topology:
   phase_inverter: cathodyne
   tone_stack: single-knob
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V3A: "excluded — tremolo lamp driver (12AU7, pins 1–3): drives the RE-LDR-430G incandescent bulb off the +155 V rail (R45 25 kΩ / C27A 20 µF) on an adjustable 500 Ω wirewound gain-set rheostat (R44, 200 Ω min.); neither the bulb's hot resistance nor the trim position is printed, and its grid is driven by the excluded oscillator"
-  V4B: "excluded — tremolo phase-shift oscillator (6EU7, pins 7–9): a running three-stage RC phase-shift oscillator (C20–C22, R38–R41, foot switch S2) has no static DC operating point; the drawing prints +115 V at its plate and −5 V at its grid"
+  V3A: "excluded — tremolo lamp driver (12AU7, pins 1–3): drives the RE-LDR-430G incandescent bulb off the +155 V rail (R45 25 kΩ / C27a 20 µF) on an adjustable 500 Ω wirewound gain-set rheostat (R44, 200 Ω min.); neither the bulb's hot resistance nor the trim position is printed, and its grid is driven by the excluded oscillator"
+  V4B: "excluded — tremolo phase-shift oscillator (6EU7, pins 7–9): the figures printed for a running three-stage RC phase-shift oscillator (C20–C22, R38–R41, foot switch S2) are averages that a DC solution does not give. The drawing prints about +115 V at its plate (overwritten) and a small figure at its grid that reads as −5 V or −.5 V"
 lineage:
   derived_from: []
   influenced: []
 conventions:
-  designators: functional   # factory sequential R1–R53 / C1–C27 designators are kept; multi-section cans C26A–C26C, C27A–C27C and wafer switch sections S1A–S1C carry uppercase section letters, so the parts list reads functional under the sequential regex
+  designators: sequential   # the drawing numbers its parts R1–R53 and C1–C27; its section letters (C26A, S1A) are written in lower case here
   notation: us
 sources:
-  - desc: "Gibson, factory drawing titled \"GA-40T\" (undated). Supplies every component value and designator (R1–R53, C1–C27 with duplicate C24 on both the 20 µF bias filter and the 0.022 µF mains polarity capacitor), the tube-location strip (V1, V2 and V4 6EU7; V3 12AU7; V5 and V6 7591; V7 GZ34), printed pin numbers on every valve, the parts legend (R8/R20 500 kΩ audio C-BA-811-3707, R25 2 MΩ audio C-BA-811-3702, R41 1 MΩ reverse-audio C-BA-811-3705, R43 250 kΩ reverse-audio C-BA-811-3704, R44 500 Ω wirewound / 200 Ω min. C-B-23391, LDR R53 RE-LDR-430G, filter choke L1 TF-3021H, power transformer T1 TF-60P, output transformer T2 TF-P-6417, power/standby/polarity switch S1 S-78, foot switch S2, 12-inch 8 Ω speaker S-7414-2), 119 V 50–60 Hz mains with a 3 A fuse, 700 V AC CT HT secondary, and DC voltage annotations across the circuit (+435 to −20 V). Prints no date, no output wattage, no resistor wattages, no capacitor voltage ratings, no transformer or choke winding resistances or impedances, and no meter specification. Not reproduced here; archived at Schematic Heaven."
+  - desc: "Gibson, factory drawing titled \"GA-40T\" (undated). Supplies the component values and designators (R1–R53, C1–C27 with duplicate C24 on both the 20 µF bias filter and the 0.022 µF mains polarity capacitor), the tube-location strip (V1, V2 and V4 6EU7; V3 12AU7; V5 and V6 7591; V7 GZ34), printed pin numbers on every valve, the parts legend (R8/R20 500 kΩ audio C-BA-811-3707, R25 2 MΩ audio C-BA-811-3702, R41 1 MΩ reverse-audio C-BA-811-3705, R43 250 kΩ reverse-audio C-BA-811-3704, R44 500 Ω wirewound / 200 Ω min. C-B-23391, LDR R53 RE-LDR-430G, filter choke L1 TF-3021H, power transformer T1 TF-60P, output transformer T2 TF-P-6417, power/standby/polarity switch S1 S-78, foot switch S2, 12-inch 8 Ω speaker S-7414-2), 117 V 50–60 Hz mains with a 3 A fuse, 700 V AC CT HT secondary, and DC voltage annotations across the circuit (+435 to −20 V). Prints no date, no output wattage, no resistor wattages, no capacitor voltage ratings, no transformer or choke winding resistances or impedances, and no meter specification. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/gibsonamps/ga40t_crestline.pdf"
   - desc: "GuitarPlayer, \"Classic Gear: Gibson Les Paul GA-40 Amp\". Supplies the closing 1962–1963 production bracket for the end of the Les Paul GA-40 line before Gibson's agreement with Les Paul ended."
     url: "https://www.guitarplayer.com/gear/classic-gear-gibson-les-paul-ga-40-amp"
