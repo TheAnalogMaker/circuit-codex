@@ -1,0 +1,114 @@
+* Vox AC50 Mark 1 (valve-rectified, JMI drawing OS/044) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
+* printed on JMI drawing OS/044 ("AC 50 AMPLIFIER CIRCUIT"; archived at
+* voxac50.org.uk). No drawing reproduced.
+*
+* SOURCE BASIS. OS/044 prints NO tabulated valve-pin voltage chart and NO HT
+* rail voltages; its only printed DC voltage is "-32 TO -35 v" on the fixed-bias
+* line. Here:
+*   - BP1 (the reservoir node after the GZ34 and 22 Ohm 6 W surge resistor,
+*     feeding the output-transformer primary centre tap and the 8 H choke) is
+*     DRIVEN at an assumed 440 V — estimated from the 375-0-375 V secondary,
+*     GZ34 full-wave rectifier, 22 Ohm surge resistor and 32 uF reservoir under
+*     quiescent load, NOT a factory reading.
+*   - NBIAS is DRIVEN at -33.5 V, the midpoint of the printed -32 to -35 V range.
+*   - RCHOKE (150 Ohm) is an estimated winding DCR for the 100 mA / 8 H choke
+*     (mapped to CH1 in sch_map.yaml); because the EL34 anode current leaves at
+*     BP1 ahead of the choke, CH1 carries only the screen and preamp currents
+*     (~23 mA), so its exact DCR shifts BP2 by only a few volts.
+* Every node below BP1 and NBIAS is DERIVED through the drawn resistors and
+* reported informationally in voltages.yaml (chart: null).
+*
+* DC conventions: output-transformer primary DCR is omitted, so both EL34 anodes
+* sit at BP1. Only one triode half of V1 (12AU7) is drawn on OS/044; V1B is
+* declared "not drawn" in meta.yaml. DC-open capacitors whose both leads land on
+* named DC nodes are modelled (C1, C4, C9, C10, C11, C12, C13, C14, C15, C16) so
+* verify_schematic_nets.py verifies their placement and push-pull phase natively.
+* The tone stack, interstage couplers (C2, C8), bright cap (C3), input-jack
+* normalling contacts, mains/rectifier AC side, 22 Ohm surge resistor ahead of
+* BP1, and the neon-clamped AC bias rectifier stay out of this DC deck.
+.include models/12au7.inc
+.include models/12ax7.inc
+.include models/el34.inc
+
+VBP1 BP1 0 DC 440
+VBIAS NBIAS 0 DC -33.5
+
+* --- HT rail distribution ---
+* Reservoir BP1 (OT primary CT) -> 8 H 100 mA choke (RCHOKE) -> main smoothed
+* rail BP2 -> three parallel preamp droppers (R14 22k -> PI, R8 10k -> V2,
+* R27 22k -> V1) and the 800 Ohm 5 W screen dropper (R25 -> BPSCR).
+RCHOKE BP1 BP2 150
+C12 BP1 0 32u
+C13 BP2 0 32u
+
+R14 BP2 BPPI 22k
+C16 BPPI 0 16u
+R8  BP2 BPV2 10k
+C15 BPV2 0 32u
+R27 BP2 BPV1 22k
+C14 BPV1 0 16u
+
+* --- V1A (12AU7, single triode half drawn on OS/044) ---
+* With nothing plugged into J1 or J2, both switched jacks ground their tips:
+* R1 (68 k) and R2 (68 k) return V1A's grid to ground in parallel (R3, 1 M,
+* sits across J2's closed normalling contact and enters circuit when a plug
+* opens J2). Grid current is ~0 so G1A sits at 0 V.
+R5 BPV1 P1A 100k
+XV1A P1A G1A K1A 12AU7
+R1 G1A 0 68k
+R2 G1A 0 68k
+R4 K1A 0 1.5k
+C1 K1A 0 25u
+
+* --- V2 (12AX7): Top Boost voltage amplifier (V2A) + cathode follower (V2B) ---
+* V2A grid returns to ground through the 500 k Volume track (VR1, abstracted as
+* RVOL; declared in sch_map.yaml netlist_undrawn). V2A anode is direct-coupled
+* to V2B grid; V2B anode ties directly to BPV2; V2B cathode over R9 (56 k)
+* drives the treble/bass tone stack (capacitor-coupled at DC).
+R7 BPV2 P2A 100k
+XV2A P2A G2A K2A 12AX7
+RVOL G2A 0 500k
+R6 K2A 0 1.5k
+C4 K2A 0 25u
+XV2B BPV2 P2A K2B 12AX7
+R9 K2B 0 56k
+
+* --- V3 (12AX7): long-tailed-pair phase inverter ---
+* Equal 100 k anode loads (R13, R17) off BPPI; 1.2 k shared cathode (R16) over
+* 47 k tail (R15); both 1 M grid leaks (R12, R18) returned to the tail junction
+* JPI; V3B grid AC-grounded through C9 (0.1 uF) — no negative feedback loop.
+R13 BPPI P3A 100k
+XV3A P3A G3A KPI 12AX7
+R12 G3A JPI 1meg
+R17 BPPI P3B 100k
+XV3B P3B G3B KPI 12AX7
+R18 G3B JPI 1meg
+C9 G3B 0 0.1u
+R16 KPI JPI 1.2k
+R15 JPI 0 47k
+
+* --- V4, V5 (EL34): fixed-bias push-pull output stage ---
+* Cathodes and suppressor grids grounded. Anodes sit at reservoir BP1 (OT
+* primary DCR omitted). Screens feed from BP2 via the shared 800 Ohm 5 W
+* dropper (R25) and individual 100 Ohm stoppers (R23, R24).
+* Phase pairing as traced on OS/044:
+*   V3B (right PI anode) -> C11 (0.1 uF) -> R20 (220 k) -> R21 (47 k) -> V4 (upper EL34)
+*   V3A (left PI anode)  -> C10 (0.1 uF) -> R19 (220 k) -> R22 (47 k) -> V5 (lower EL34)
+* Note: at -33.5 V bias and ~426 V screens, the single-anchor EL34 model (fitted
+* at Vg2 = 250 V) predicts ~92 mA per valve (~40.6 W dissipation against the
+* 25 W design-centre limit) — the same high-screen extrapolation noted on dr103
+* and dr504, not a measurement of the amplifier.
+R25 BP2 BPSCR 800
+R23 BPSCR S4 100
+R24 BPSCR S5 100
+
+C11 P3B NGA 0.1u
+R20 NGA NBIAS 220k
+R21 NGA G4 47k
+XV4 BP1 S4 G4 0 EL34
+
+C10 P3A NGB 0.1u
+R19 NGB NBIAS 220k
+R22 NGB G5 47k
+XV5 BP1 S5 G5 0 EL34

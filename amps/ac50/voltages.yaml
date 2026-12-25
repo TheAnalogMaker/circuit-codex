@@ -1,0 +1,36 @@
+# Operating-point report for the Vox AC50 Mark 1 (valve-rectified, JMI OS/044).
+#
+# JMI drawing OS/044 prints NO tabulated valve-pin voltage chart and NO HT rail
+# figures. Its only printed DC voltage is "-32 TO -35 v" on the fixed-bias rail.
+# Here NBIAS is driven at the midpoint (-33.5 V) and the reservoir BP1 is driven
+# at an assumed 440 V (estimated from the 375-0-375 V secondary, GZ34 rectifier,
+# 22 Ohm 6 W surge resistor and 32 uF reservoir under idle load — NOT a factory
+# reading). Because no derived node has a factory voltage on OS/044, every node
+# below carries chart: null and is reported informationally.
+#
+# Output-stage caveat (same EL34 model limitation as amps/dr103 and amps/dr504):
+# at -33.5 V bias and ~426 V screen, the single-anchor EL34 model (fitted at
+# Vg2 = 250 V) predicts ~92.2 mA plate current per valve (~40.6 W dissipation
+# against the 25 W design-centre limit) and ~6.3 mA screen current per valve
+# (~10.1 V across the 800 Ohm 5 W screen dropper). The preamp voltages are only
+# mildly affected through the ~3.4 V choke drop.
+source: "JMI drawing OS/044 ('AC 50 AMPLIFIER CIRCUIT') prints no valve-pin voltage chart and no HT rail voltages — only '-32 TO -35 v' on the fixed-bias rail. In the simulation, NBIAS is driven at the midpoint (−33.5 V) and reservoir BP1 is driven at an assumed 440 V estimated from the 375–0–375 V secondary and GZ34 rectifier; all figures below are simulated."
+nodes:
+  BP2:   { chart: null, note: "Main smoothed HT rail after the 8 H · 100 mA choke (CH1, assumed 150 Ω DCR from an assumed 440 V reservoir BP1; carries screen and preamp current only, not EL34 anode current)" }
+  BPSCR: { chart: null, note: "Screen-grid junction after the shared 800 Ω · 5 W dropper (R25) from BP2" }
+  S4:    { chart: null, note: "V4 (upper EL34) screen grid after its 100 Ω stopper (R23); V5 (S5) is identical. EL34 model predicts ~6.3 mA per screen (see header note)" }
+  BPPI:  { chart: null, note: "Phase-inverter supply rail (B+3), after R14 (22 kΩ) from BP2, smoothed by 16 µF (C16)" }
+  BPV2:  { chart: null, note: "V2 supply rail (B+4), after R8 (10 kΩ) from BP2, smoothed by 32 µF (C15) — feeds V2A anode load (R7) and V2B cathode-follower anode directly" }
+  BPV1:  { chart: null, note: "V1 supply rail (B+5), after R27 (22 kΩ) from BP2, smoothed by 16 µF (C14) — pulled down ~58 V by V1A's ~2.66 mA 12AU7 idle current" }
+  P1A:   { chart: null, note: "V1A (12AU7) anode over R5 (100 kΩ); only one half of the 12AU7 is drawn on OS/044" }
+  K1A:   { chart: null, note: "V1A (12AU7) cathode over R4 (1.5 kΩ), bypassed by 25 µF (C1)" }
+  P2A:   { chart: null, note: "V2A (12AX7) anode over R7 (100 kΩ) — direct-coupled to V2B cathode-follower grid" }
+  K2A:   { chart: null, note: "V2A (12AX7) cathode over R6 (1.5 kΩ), bypassed by 25 µF (C4)" }
+  K2B:   { chart: null, note: "V2B (12AX7) cathode follower over R9 (56 kΩ), feeding the treble/bass tone stack" }
+  P3A:   { chart: null, note: "V3A (12AX7) phase-inverter anode, 100 kΩ load (R13) — drives lower EL34 (V5) via C10" }
+  P3B:   { chart: null, note: "V3B (12AX7) phase-inverter anode, 100 kΩ load (R17) — drives upper EL34 (V4) via C11" }
+  KPI:   { chart: null, note: "Phase-inverter joined cathodes above R16 (1.2 kΩ)" }
+  JPI:   { chart: null, note: "Phase-inverter tail junction over R15 (47 kΩ) — DC return for both 1 MΩ grid leaks (R12, R18)" }
+  NGA:   { chart: null, note: "Upper EL34 (V4) grid-drive line after C11 (0.1 µF), held at −33.5 V by R20 (220 kΩ)" }
+  NGB:   { chart: null, note: "Lower EL34 (V5) grid-drive line after C10 (0.1 µF), held at −33.5 V by R19 (220 kΩ)" }
+  G4:    { chart: null, note: "V4 control grid after its 47 kΩ stopper (R21); G5 is identical (no DC grid current; NBIAS is driven at −33.5 V, the midpoint of OS/044's printed −32 to −35 V range)" }

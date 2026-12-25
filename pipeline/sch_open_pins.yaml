@@ -26,6 +26,10 @@
 
 updated: 2026-12-24
 amps:
+  ac50:
+    - pin: VR4.3
+      reason: "Bias trim VR4 (.25 M LIN.) is wired as a fail-safe rheostat on JMI drawing OS/044: its top lug sits on the bias rail, its wiper goes through R30 (100 kΩ) to ground, and its bottom lug is left unconnected."
+      added: 2026-12-24
   aa763-deluxe:
     - pin: VRBN.1
       reason: "The Normal-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.033 uF / 6.8k foot), leaving the CW lug bare."
