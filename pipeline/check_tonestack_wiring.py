@@ -173,6 +173,11 @@ UNCHECKED_NETWORKS = {
            "at the 0.01 uF coupler node, one end bleeds to ground through 0.01 uF "
            "and the other reaches the volume wiper / V1B grid through 500 pF "
            "(undated Fender Princeton Amp sheet, items 5/10/11). No lab model.",
+    "5b5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot puts its wiper on Channel 2's 0.05 uF coupler / VR2 wiper node, "
+           "reaches the shared V3A grid mixing bus through a 250 pF 600 V mica cap "
+           "from one end, and bleeds to ground through 0.01 uF 600 V from the other "
+           "(undated Fender PRO-AMP sheet, items 3/9/10). No lab model.",
     "5c5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
            "tone pot runs from Channel 1's coupler node through 500 pF to one end and "
            "through 0.005 uF to ground from the other, with its wiper on the shared "
