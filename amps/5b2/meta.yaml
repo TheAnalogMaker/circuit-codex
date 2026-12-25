@@ -17,7 +17,7 @@ topology:
   tone_stack: single-knob
 lineage:
   derived_from: []
-  influenced: ["5d2"]
+  influenced: []     # the 5C2 follows it (history/families/princeton.yaml); edge added when amps/5c2 lands
 conventions:
   designators: sequential   # the factory sheet uses shared item numbers 1–17 rather than unique designators; sequential refs are ours
 sources:
@@ -35,8 +35,10 @@ verification:
                   # (2) V1A is grid-leak biased (grounded cathode, 5 MΩ leak), and
                   # the clean-room 6SL7GT model has no grid-current path;
                   # (3) item 7 literally prints "1½ Meg." (1.5 MΩ) on the 6V6 grid
-                  # leak, above the 0.5 MΩ cathode-bias datasheet rating (possible
-                  # factory parts-list misprint for ½ Meg.). No factory layout page
-                  # exists for this sheet.
+                  # leak, above the 0.5 MΩ cathode-bias datasheet rating;
+                  # (4) the ¼ of item 3 is partly filled in, and the item number
+                  # beside the 50 kΩ dropper is blotted (both probable readings);
+                  # (5) the direction of both controls is ours. The archive copy is
+                  # the schematic alone; we have not found a factory layout page.
 added: 2026-12-25
 contributors: [TheAnalogMaker]

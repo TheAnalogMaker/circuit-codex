@@ -8,7 +8,9 @@ drawing.
 
 The factory sheet prints NO DC voltages and NO tube pin numbers; pin unit
 assignments here follow standard octal basings (6SL7GT 8BD, 6V6GT 7AC, 5Y3GT
-5T), and choosing unit 1 for V1A and unit 2 for V1B is our own.
+5T), and choosing unit 1 for V1A and unit 2 for V1B is our own. So is the
+direction of both controls: pin 1 is the clockwise end, which is loud on the
+Volume pot and bright on the Tone pot.
 """
 from pathlib import Path
 
@@ -69,14 +71,15 @@ s.sym("POT", "VR1", "1M vol", 96.0, Y, lx=-11.8, ly=-1.2)
 s.wire(96.0, 103.81, 96.0, 110.0)
 s.gnd(96.0, 110.0)
 
-# Tone pot VR2 (1M, mirrored so wiper faces left to receive C2 node)
+# Tone pot VR2 (1M, rot 180: wiper on the left from the C2 node, pin 3 on top,
+# pin 1 = clockwise = bright end below)
 vr2x, vr2y = 122.0, 80.0
 s.wire(96.0, 88.9, 109.0, 88.9)
 s.wire(109.0, 88.9, 109.0, vr2y)
 s.wire(109.0, vr2y, vr2x - 5.08, vr2y)
-s.sym("POT", "VR2", "1M tone", vr2x, vr2y, mirror="y", lx=-14.0, ly=-5.8)
+s.sym("POT", "VR2", "1M tone", vr2x, vr2y, rot=180, lx=3.2, ly=-1.2)
 
-# VR2 dark end (pin 1, top) -> C4 (.01u) -> GND (routed cleanly right of VR2, above V1B grid)
+# VR2 dark end (pin 3, top) -> C4 (.01u) -> GND (routed cleanly right of VR2, above V1B grid)
 s.wire(vr2x, vr2y - 3.81, vr2x, 72.0)
 s.wire(vr2x, 72.0, 140.0, 72.0)
 s.wire(140.0, 72.0, 140.0, 76.19)
@@ -84,7 +87,7 @@ s.sym("C", "C4", ".01u", 140.0, 80.0, lx=2.6, ly=-0.8)
 s.wire(140.0, 83.81, 140.0, 88.0)
 s.gnd(140.0, 88.0)
 
-# VR2 bright end (pin 3, bottom) -> C3 (500p) -> VR1 wiper / V1B grid bus
+# VR2 bright end (pin 1, bottom) -> C3 (500p) -> VR1 wiper / V1B grid bus
 s.wire(vr2x, vr2y + 3.81, vr2x, 87.19)
 s.sym("C", "C3", "500p", vr2x, 91.0, lx=-10.2, ly=-0.8)
 s.wire(vr2x, 94.81, vr2x, Y)
@@ -138,8 +141,8 @@ s.glabel("SPKR B", 256.0, 92.54, 0)
 s.text("Speaker (item 16, hardwired)", 252.0, 79.0, 1.27)
 
 # ---- power supply (#6500 PT, 5Y3GT full-wave, 3x 8u, 500 + 50k) ---------
-s.note("Power supply — #6500 PT (110 V AC primary, 2 A fuse on upper lead, AC switch on Tone control in lower lead), 5Y3GT full-wave, three 8 µF · 450 V filters, 500 Ω and 50 kΩ droppers. B+2 feeds OT #7765 primary; B+3 feeds both the 6V6GT screen and both 6SL7GT plate loads. Not drawn: 5 V rectifier filament and 6.3 V heater windings (one 6.3 V leg grounded). No pilot lamp or line capacitor appears on the factory sheet.")
-s.note("Unprinted specifications & quirks — the factory 'FENDER PRINCETON AMP' sheet prints no '5B2' code, no date, no DC voltages, no tube pin numbers, no resistor wattages, no pot tapers, no HT voltage, no OT impedance and no speaker size/impedance. Pin basings (6SL7GT 8BD, 6V6GT 7AC, 5Y3GT 5T) and our choice of V1A=unit 1 / V1B=unit 2 are ours. R7 (item 7) is literally printed '1½ Meg.' (1.5 MΩ); see notes. Blue voltages in parentheses are simulated from an assumed 340 V reservoir, not factory figures.")
+s.note("Power supply — #6500 PT (110 V AC primary, 2 A fuse on upper lead, AC switch on Tone control in lower lead), 5Y3GT full-wave, three 8 µF · 450 V filters, 500 Ω and 50 kΩ droppers. B+2 feeds OT #7765 primary; B+3 feeds both the 6V6GT screen and both 6SL7GT plate loads. Not drawn: the rectifier filament winding and the 6.3 V heater winding (one 6.3 V leg grounded). No pilot lamp or line capacitor appears on the factory sheet.")
+s.note("Unprinted specifications & quirks — the factory 'FENDER PRINCETON AMP' sheet prints no '5B2' code, no date, no DC voltages, no tube pin numbers, no resistor wattages, no pot tapers, no HT voltage, no OT impedance and no speaker size/impedance. Pin basings (6SL7GT 8BD, 6V6GT 7AC, 5Y3GT 5T) and our choice of V1A=unit 1 / V1B=unit 2 are ours, and so is the direction of both controls (clockwise = louder, brighter). R7 (item 7) is printed '1½ Meg.' (1.5 MΩ); the ¼ of item 3 (R4, R5) and the blotted item number 9 at R10 are probable readings. Blue voltages in parentheses are simulated from an assumed 340 V reservoir, not factory figures.")
 
 pt = s.pt("T1", "#6500", 66.0, 162.0)
 s.glabel("110V A", 14.0, pt["pri1"][1], 180)

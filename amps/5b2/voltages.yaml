@@ -11,7 +11,6 @@
 # whose HT secondary voltage is not printed, this 340 V figure is an input
 # assumption only and not a factory reading for this model.
 source: "No DC voltages are printed on the Fender \"FENDER PRINCETON AMP\" schematic (indexed as 5B2). All figures below are simulated only from an assumed 340 V reservoir supply (BP1), matching the printed +340 V reservoir on sibling single-ended 5Y3GT/6V6GT tweed sheets (5C1 and 5D2). They are not factory chart figures."
-reference_circuit: "Fender Champ 5C1 / Princeton 5D2 (sibling single-ended 5Y3GT/6V6GT reservoir)"
 nodes:
   BP2: { chart: null, note: "informational — supply end of output transformer #7765 primary, after the 500 Ω dropper (R9). Primary DCR is not printed and is omitted, so the 6V6GT plate sits at this node in simulation" }
   BP3: { chart: null, note: "informational — shared 6V6GT screen and 6SL7GT preamp rail, after the 50 kΩ dropper (R10). The large 50 kΩ dropper pulls both the screen and preamp rails down below 200 V under the 340 V assumption, holding 6V6GT idle current to ~22.6 mA" }

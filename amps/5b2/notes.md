@@ -2,8 +2,8 @@
 
 This early tweed Princeton pairs an octal **6SL7GT** dual-triode preamp with a
 cathode-biased single-ended **6V6GT** output stage and a **5Y3GT** rectifier.
-Its tone circuit is the three-terminal single-knob blend that Fender would later
-bring back on the 5F2-A Princeton and 5F10 Harvard, while its power supply feeds
+Its tone circuit is a three-terminal single-knob blend, the same arrangement as
+on our 5F2-A Princeton and 5F10 Harvard sheets, while its power supply feeds
 both the 6V6GT screen and both preamp plates through a single **50 kΩ** dropper
 off the plate rail.
 
@@ -29,15 +29,16 @@ the sheet names.
 ## Circuit walkthrough
 
 **Inputs and grid-leak stage (V1A).** Two identical switching input jacks
-(`J1`, `J2`) each carry a normalling contact that grounds the tip when no plug
-is inserted. Each jack feeds its own **50 kΩ** series resistor (`R1`, `R2`,
-factory item 1) into a shared summing node, forming a passive two-input mixer
+(`J1`, `J2`) each carry a contact that grounds the tip when no plug is inserted.
+That is our reading of the arrow drawn from ground towards each tip spring; on
+the upper jack the arrow stops just short of it. Each jack feeds its own
+**50 kΩ** series resistor (`R1`, `R2`, factory item 1) into a shared summing node, forming a passive two-input mixer
 with a 6 dB divider whenever one jack is left unplugged. A **0.01 µF · 600 V**
 coupling capacitor (`C1`, item 10) isolates that input network from **V1A**'s
 grid so that **V1A** can run on **grid-leak (contact) bias**: its cathode
 connects straight to ground and its grid returns through a **5 MΩ** resistor
 (`R3`, item 2). Its plate loads into **250 kΩ** (`R4`, item 3, printed
-`¼ Meg.`) off rail `B+3`.
+`¼ Meg.`, a probable reading) off rail `B+3`.
 
 **Volume and single-knob tone blend.** V1A's plate couples through
 **0.01 µF · 600 V** (`C2`, item 10) to a junction feeding both **1 MΩ** controls
@@ -53,7 +54,9 @@ connects straight to ground and its grid returns through a **5 MΩ** resistor
 Rotating the Tone wiper toward `C3` places 500 pF in parallel with the upper leg
 of the Volume control as a bright bypass (audible whenever Volume is below full
 rotation); rotating it toward `C4` shunts high frequencies from the `C2` node
-directly to ground through 0.01 µF. The mains power switch (`SW1`, item 6) is
+directly to ground through 0.01 µF. The sheet does not show which end of either
+control is clockwise. We take clockwise as louder and brighter, so the `C3` end
+is the clockwise one on our schematic. The mains power switch (`SW1`, item 6) is
 ganged to the back of the Tone pot.
 
 **Driver stage (V1B).** The second half of the 6SL7GT uses a **250 kΩ** plate
@@ -67,7 +70,7 @@ item 8) bypassed by **25 µF · 25 V** (`C6`, item 12). The plate drives the
 primary of single-ended output transformer **#7765** (`T2`, item 14) fed from
 `B+2`, while the **6V6GT screen grid** ties directly to **`B+3`**, sharing that
 rail with both 6SL7GT plate loads. The transformer secondary wires directly to
-the voice coil of a permanent-magnet loudspeaker (`item 16`) with no speaker
+the voice coil of the loudspeaker (`item 16`) with no speaker
 jack and no secondary ground symbol drawn.
 
 **Power supply (V3, T1).** Power transformer **#6500** (`T1`, item 17) takes
@@ -85,17 +88,24 @@ no choke:
   6V6GT screen and 6SL7GT preamp rail.
 
 The 6.3 V heater winding grounds one side to chassis and sends the hot leg to
-the tube heaters; our schematic omits the 5 V and 6.3 V heater windings.
+the tube heaters; our schematic omits that winding and the rectifier's own
+filament winding, whose voltage is not printed (a 5Y3GT needs 5 V). The sheet marks no polarity on any
+electrolytic capacitor; the `+` signs are ours.
 
 ## Printed quirks and unprinted specifications
 
 - **6V6GT grid leak printed `1½ Meg.` (`R7`, item 7).** At native resolution,
   line 7 of the parts list clearly prints a full-size `1` before the stacked
-  `½` fraction (`1½ Meg. ohm resistor`), directly below `3 - ¼ Meg.` and
-  `5 - 1 Meg.`. We retain **1.5 MΩ** in the schematic, parts list, and netlist
-  to match what is printed, while noting that 1.5 MΩ is three times the
-  **0.5 MΩ** maximum cathode-bias grid-No. 1 resistance specified on the GE
-  6V6GT datasheet — it may be a parts-list misprint for `½ Meg.` (500 kΩ).
+  `½` fraction (`1½ Meg. ohm resistor`). We use **1.5 MΩ**, as printed. It is
+  three times the **0.5 MΩ** maximum cathode-bias grid-No. 1 resistance specified on the GE
+  6V6GT datasheet.
+- **Item 3 is a probable reading.** The lower figure of its fraction is filled in
+  on the scan. Its outline is that of a 4 and unlike the clear 2 of item 7, so
+  we read `¼ Meg.` (250 kΩ) for both plate loads. With no voltages printed,
+  nothing else on the sheet can confirm it.
+- **The number beside the 50 kΩ dropper (`R10`) is blotted.** Its outline fits a
+  `9`, and item 9 (50,000 ohm) appears nowhere else on the drawing, so we read
+  it as item 9. That too is a probable reading.
 - **No tube pin numbers printed.** The factory schematic prints no pin numbers
   on `6SL7`, `6V6`, or `5Y3`. Pin references in the parts list follow standard
   octal basings (`6SL7GT` 8BD, `6V6GT` 7AC, `5Y3GT` 5T), and assigning `V1A` to
@@ -123,12 +133,14 @@ Under that 340 V assumption:
 
 - **`B+2` (`328.3 V`) and `B+3` (`191.8 V`).** The 50 kΩ dropper (`R10`) pulls
   the shared 6V6GT screen and preamp rail down much further than the 25 kΩ
-  dropper on the 5C1 (280 V) or the 20 kΩ dropper on the 5D2 (250 V).
+  dropper on the 5C1 (280 V printed) or the 20 kΩ dropper on the 5D2
+  (250 V printed).
 - **6V6GT output stage (`K2 = 11.3 V`).** With the screen held to 191.8 V
   (~180.5 V screen-to-cathode), idle cathode current settles around **22.6 mA**
   (roughly 20.7 mA plate, 1.9 mA screen), putting about **6.6 W** into the
-  6V6GT plate — well below the 12 W design-centre ceiling and noticeably cooler
-  than later single-ended tweed Princetons and Champs.
+  6V6GT plate — well below the 12 W design-centre ceiling and cooler
+  than the seven later single-ended tweed Princetons and Champs here (5C1, 5D2,
+  5E1, 5E2, 5F1, 5F2 and 5F2-A), which simulate at 28 to 38 mA of plate current.
 - **V1B driver (`P1B = 118.3 V`, `K1B = 1.47 V`).** Draws ~0.29 mA through its
   250 kΩ plate load and unbypassed 5 kΩ cathode resistor.
 - **V1A input caveat (`P1A = 48.7 V`, `G1A = 0 V`).** Because this site's
