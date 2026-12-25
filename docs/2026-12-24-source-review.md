@@ -409,3 +409,13 @@ Every connection and part value matched. Fixed:
 - The output tube's plate was simulated at the supply's 380 V. The drawing prints 375 V there.
 - The drawing prints no tube pin numbers. The page now says that the pins are the standard ones
   and that the choice of 12AX7 half is ours.
+
+### S6424 (Supro "Model S6424" schematic; one drawing)
+
+Every connection matched. Fixed:
+
+- The tremolo oscillator's cathode was given as 1.6 V. The drawing prints .6 V.
+- The two high-voltage leads to the rectifier were labelled the wrong way round.
+- The output plates were simulated at the 352 V supply. The drawing prints 350 V there.
+- The history page treated the 1624T and the S6424 as one model. The drawing does not mention
+  the 1624T, so they have separate rows.
