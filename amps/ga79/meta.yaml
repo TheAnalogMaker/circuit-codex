@@ -1,0 +1,43 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ga79"
+name_style: "Gibson GA-79 Stereo-style"
+family: other
+era:
+  # Gibson's factory "GA-79" drawing prints no date and no revision box. It
+  # shows the initial non-reverb stereo circuit (four 6EU7 and four 6BQ5, with
+  # tremolo on Channel 1 only and no reverb), predating the nine-tube GA-79RVT
+  # (three 6EU7, 7199, 12AU7, four 6BQ5) catalogued 1960–1967 in the Blue Book
+  # of Guitar Values cited below. RCA's 6EU7 data sheet is dated August 1960,
+  # so 1960–1961 is an outer bracket for this non-reverb revision rather than a
+  # dated changeover.
+  start: 1960
+  end: 1961
+wattage: 30   # nominal estimate for two cathode-biased 2×6BQ5 stereo sides (matching the Blue Book's 30 W mono / two 15 W stereo sides rating for the GA-79RVT); the factory GA-79 drawing prints no power rating
+tubes: [6EU7, 6EU7, 6EU7, 6BQ5, 6BQ5, 6EU7, 6BQ5, 6BQ5]
+topology:
+  rectifier: { kind: solid-state, type: "silicon" }
+  bias: cathode
+  phase_inverter: cathodyne
+  tone_stack: single-knob
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V3A: "unused — unit 2 of V3 (6EU7, pins 4–6): omitted from the circuit diagram and marked with dashes across pins 4, 5 and 6 in the printed VOLTAGE CHART"
+  V3B: "excluded — tremolo phase-shift oscillator (6EU7, unit 1, pins 7–9): the printed VTVM figures (122 V plate, 0 V grid, 0.85 V cathode) are averages of a running RC phase-shift oscillator that a static DC solution does not reproduce; omitting its 270 kΩ plate load (~0.57 mA off the +275 V rail) leaves BP2 slightly higher than if loaded"
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional   # factory sheet letters only the tubes (V1–V8); passive designators carry role codes
+  notation: us
+sources:
+  - desc: "Gibson, factory drawing titled \"GA-79\" (undated; bleed-through from the reverse shows \"GIBSON INC., KALAMAZOO, MICH.\" and \"MODEL GA-79 AMPLIFIER\"). Supplies the tube placement chart (V1–V8: four 6EU7 and four 6BQ5), full pin-by-pin VOLTAGE CHART measured to chassis with a V.T.V.M., every component value, the five-jack mono/stereo input switching network, dual per-channel tone/volume networks with Phono jacks, Stereo/Mono switch, dual V6 cathodyne phase inverters, Channel 1 bias-modulated tremolo (V3B), two independent cathode-biased 2×6BQ5 output stages with separate output transformers (Channel 1 with External Speaker jack), and the separate Power Supply Chassis with 110–125 V AC 50–60 Hz mains, 2 A fuse, polarity switch, 260-0-260 V AC HT secondary, two series diodes and 10 Ω surge resistor per leg, filter choke, and eight-pin umbilical connection. Prints no date, no output wattage, no passive reference designators, no diode part numbers, no resistor wattages, no capacitor voltage ratings, and no transformer or choke impedances or winding resistances. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/gibsonamps/ga79.pdf"
+  - desc: "Blue Book of Guitar Values, \"Gibson Electric Tube Amplifiers: GA (GA-55 - GA-79) Series\". Supplies the 30 W (two 15 W stereo sides) rating and 1960–1967 production context for the subsequent reverb-equipped GA-79RVT stereo amplifier (three 6EU7, 7199, 12AU7, four 6BQ5)."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-55-ga-79-series/models"
+  - desc: "RCA, 6EU7 data sheet (DATA 1–2, 8-60), \"High-Mu Twin Triode\". Supplies the two Class A1 operating points (250 V / −2 V → 1.2 mA, 1600 µmho, µ = 100 and 100 V / −1 V → 0.5 mA, 1250 µmho), interelectrode capacitances, 9LS basing (pins 1–2 heater, pin 3 NC, unit 2 on 4/5/6, unit 1 on 7/8/9) and design-maximum ratings (330 V, 1.2 W) behind the site's CC0 6EU7 model."
+    url: "https://frank.pocnet.net/sheets/049/6/6EU7.pdf"
+  - desc: "Philips / Mullard, EL84 data sheet (January 1969), and RCA, 6BQ5 data sheet (\"Power Pentode\", 9CV basing). Supply the Class-A operating anchor (250 V / 250 V / −7.3 V → 48 mA plate, 5.5 mA screen, 11,300 µmho, µ = 19) and 9CV basing (pin 2 grid, pin 3 cathode/g3, pins 4–5 heater, pin 7 plate, pin 9 screen) behind the site's CC0 EL84 model."
+    url: "https://frank.pocnet.net/sheets/049/6/6BQ5.pdf"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

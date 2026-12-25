@@ -247,6 +247,9 @@ def stage_cathode_resistors(rows: list[list[str]], stage: dict) -> tuple[float |
 
     Shared cathode node (one resistor carrying all n tubes' current):
       rk_total is that resistor; rk_per_tube is n * rk_total.
+    Paired cathode nodes (e.g. stereo 4×EL84 with two independent pairs each
+    sharing a 200 Ω cathode resistor, as in the Gibson GA-79):
+      rk_total is each pair's resistor (200 Ω); rk_per_tube is 2 * 200 = 400 Ω.
     Individual per-tube cathode nodes (each bottle on its own cathode resistor,
     e.g. the Vox AC80/100's four 270 Ω resistors):
       both rk_per_tube and rk_total carry the per-bottle resistor value when all
@@ -254,18 +257,15 @@ def stage_cathode_resistors(rows: list[list[str]], stage: dict) -> tuple[float |
       and callers can distinguish per-tube resistors (rk_total == rk_per_tube
       with n > 1) from a shared resistor (rk_total * n == rk_per_tube).
     """
-    n = stage["n"]
     cathodes = stage.get("cathodes") or [stage["cathode"]]
-    uniq = list(dict.fromkeys(cathodes))
-    if len(uniq) == 1:
-        rk = cathode_resistor(rows, uniq[0])
-        if rk is None:
-            return None, None
-        return round(rk, 4), round(rk * n, 4)
-    rks = [cathode_resistor(rows, k) for k in cathodes]
-    if all(r is not None for r in rks) and max(rks) - min(rks) < 1e-6:
-        val = round(rks[0], 4)
-        return val, val
+    counts: dict[str, int] = {}
+    for k in cathodes:
+        counts[k] = counts.get(k, 0) + 1
+    rks_raw = [cathode_resistor(rows, k) for k in cathodes]
+    if all(r is not None for r in rks_raw):
+        rks_per_tube = [r * counts[k] for r, k in zip(rks_raw, cathodes)]
+        if max(rks_raw) - min(rks_raw) < 1e-6 and max(rks_per_tube) - min(rks_per_tube) < 1e-6:
+            return round(rks_raw[0], 4), round(rks_per_tube[0], 4)
     return None, None
 
 
@@ -778,6 +778,30 @@ def selftest() -> int:
     print(f"  {'caught' if indiv_ok else 'MISSED'}  "
           "4xEL34 with individual plate stoppers and 270 Ohm cathode resistors")
     ok = ok and indiv_ok
+
+    # Paired stereo output stage (two independent push-pull pairs each sharing
+    # one 200 Ohm cathode resistor, as in the Gibson GA-79): must report
+    # rk_total=200 and rk_per_tube=400 (2 tubes per 200 Ohm resistor).
+    stereo_rows = rows_of("""
+        XV4 PL1 BP1 G4 K45 EL84
+        XV5 PL1 BP1 G5 K45 EL84
+        XV7 PL2 BP1 G7 K78 EL84
+        XV8 PL2 BP1 G8 K78 EL84
+        RK45 K45 0 200
+        RK78 K78 0 200
+        RG4 G4 0 220k
+        RG5 G5 0 220k
+        RG7 G7 0 220k
+        RG8 G8 0 220k
+    """)
+    st_s = find_output_stage(stereo_rows)
+    rk_ts, rk_ps = stage_cathode_resistors(stereo_rows, st_s) if st_s else (None, None)
+    stereo_ok = (st_s is not None and st_s["n"] == 4
+                 and stage_config(stereo_rows, st_s) == "push-pull"
+                 and rk_ts == 200.0 and rk_ps == 400.0)
+    print(f"  {'caught' if stereo_ok else 'MISSED'}  "
+          "stereo 4xEL84 with two paired 200 Ohm cathode resistors (rk_per_tube=400)")
+    ok = ok and stereo_ok
     if not ok:
         print("FAIL export_loadlines --selftest: the consistency gate missed a "
               "planted fault")

@@ -252,6 +252,13 @@ UNCHECKED_NETWORKS = {
              "through C12 (0.02 uF) and the other reaching V2B's plate through C11 "
              "(0.001 uF), plus fixed bridged-T shaping ahead of each channel's volume "
              "control. No lab model.",
+    "ga79": "Two identical per-channel passive bridged-T tilt controls ahead of the "
+            "1 MOhm Volume pots (VR2, VR4): each channel runs V1 plate through 0.02 uF "
+            "(CC1A/CC1B) into a 250 pF treble bridge (CT1A/CT1B) in parallel with two "
+            "series 150 kOhm resistors (RT1A/RT2A, RT1B/RT2B), with 0.01 uF to ground "
+            "(CB1A/CB1B) and the 2 MOhm Tone wiper (VR1/VR3) at the 150 kOhm midpoint; "
+            "the Tone ends span tone-out/Volume-top (CCW, darker) and ground (CW, "
+            "brighter). No lab model.",
     "s6424": "Two independent per-channel three-terminal 500 kOhm Tone dividers (R27 "
              "with C15 0.0033 uF on channel 1, R28 with C25 0.0033 uF on channel 2): "
              "each channel's Volume wiper feeds its Tone pot's top lug, the bottom lug "
