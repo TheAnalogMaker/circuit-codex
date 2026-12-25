@@ -336,6 +336,7 @@ s.wire(78, OY - 30, 78, p3a_tee)
 s.plate_load("RLO1", "470k", t3a["p"], "BL")
 s.junction(62, p3a_tee)
 s.wire(62, p3a_tee, 78, p3a_tee)
+s.junction(78, p3a_tee)
 # CO4 (.03u) plate shunt to GND
 s.junction(74, p3a_tee)
 s.sym("C", "CO4", ".03u", 74, p3a_tee + 3.81, lx=2.6, ly=0.0)
