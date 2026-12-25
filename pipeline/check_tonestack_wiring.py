@@ -276,6 +276,15 @@ UNCHECKED_NETWORKS = {
                  "0.25 uF capacitors and a 10 kOhm dropper paralleled by a 25 kOhm Bass "
                  "control, and the channel's Treble control sitting in the shared driver "
                  "bottle's own signal path. No lab model.",
+    "6g8:normal": "AC-coupled tapped-treble network (0.05 uF input coupler, 220 kOhm "
+                  "slope, 200 pF treble cap, 350 kOhm treble pot with 70 kOhm tap and "
+                  "0.005 uF cold-lug bleed, 1 MOhm-D three-lug bass divider bridged by "
+                  "0.001 uF and 0.01 uF over a 10 kOhm foot). No lab model yet.",
+    "6g8:vibrato": "AC-coupled tapped-treble network on the Vibrato channel (0.05 uF "
+                   "input coupler, 180 kOhm slope, 250 pF treble cap, 350 kOhm treble "
+                   "pot with 70 kOhm tap and 0.005 uF cold-lug bleed, 1 MOhm-D three-lug "
+                   "bass divider bridged by 0.001 uF and 0.01 uF over a 10 kOhm foot). "
+                   "No lab model yet.",
     "6g8a:normal": "Tapped-treble ladder (100 kOhm slope, 250 pF treble, 350 kOhm-A "
                    "treble pot with 70 kOhm tap, 0.1 uF mid cap to tap, 0.05 uF bass "
                    "cap to 6.8 kOhm foot, 250 kOhm-A bass rheostat, 0.003 uF cold-lug "

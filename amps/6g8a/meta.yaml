@@ -18,7 +18,7 @@ sections:
   V3: "excluded — vibrato oscillator (V3A) and its direct-coupled cathode follower (V3B): a running phase-shift oscillator has no static DC point, and V3B's grid sits directly on V3A's plate"
   V4A: "unused — pins 1–3 of the vibrato phase-splitter bottle carry no connections on either page"
 lineage:
-  derived_from: []   # the 6G8 it revises is not in this archive; it stands between the tweed 5F8-A and the blackface AB763 Twin Reverb; see history/families/twin.yaml
+  derived_from: ["6g8"]   # both stand between the tweed 5F8-A and the blackface AB763 Twin Reverb; see history/families/twin.yaml
   influenced: ["ab763-twin"]
 conventions:
   designators: functional

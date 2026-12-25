@@ -76,3 +76,18 @@ The drawn circuit matched the drawing. Fixed:
 Open: no line joins the 450 V figures to the screens, so that placement is probable. The first
 stage's 12 V cathode simulates at 9.2 V. The figure is clear on the sheet, but the plate figures
 printed beside it work out to about 10 V.
+
+### Twin 6G8 (Fender drawing F-FJ, schematic and layout)
+
+No part or wire on the sheet was wrong. Fixed:
+
+- The page said Fender's two pages agree on every connection. They differ on one: two vibrato
+  capacitors go to the cathode on the layout, and one resistor lower on the schematic. We follow
+  the layout, as the later 6G8-A schematic does, and the page now gives both readings.
+- Two transformer numbers are cut off at the page edge. We now print only the digits that can be read.
+- One wire ran over a supply label. It has been moved.
+- The 6G8-A page now links to this circuit as the one it revises.
+
+Open: one supply point simulates at 376 V against a printed 330 V, mainly because the vibrato
+oscillator is left out of the simulation. The two tone stacks have no automatic check and were
+compared by hand.

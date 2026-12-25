@@ -1,0 +1,169 @@
+* 6G8 (Blonde Twin-Amp-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "Twin-Amp" Model 6G8 (F-FJ) schematic and layout component values (see
+* meta.yaml); no drawing reproduced. All six preamp bottles (V1-V6) are printed
+* 7025 (a 12AX7 alias in reference/tubes/12ax7.yaml) on both pages; the four
+* output bottles (V7-V10) are printed 6L6GC and simulated on models/6l6gc.inc.
+*
+* Socket order on the layout page (right to left, preamp to power):
+*   V1 (7025): Normal channel — V1A (pins 1-3, 1st stage), V1B (pins 6-8, 2nd)
+*   V2 (7025): Vibrato channel — V2A (pins 1-3, 1st stage), V2B (pins 6-8, 2nd)
+*     V1B and V2B share cathode node KD ([D], 820 Ohm || 25 uF / 25 V).
+*   V3 (7025): Vibrato oscillator (V3A, pins 1-3) + direct-coupled cathode
+*     follower (V3B, pins 6-8) — EXCLUDED: a running oscillator swings around its
+*     printed pin voltages; leaving it out lets rails BV and BL sit high.
+*   V4 (7025): V4A (pins 1-3) UNUSED; V4B (pins 6-8) cathodyne phase splitter
+*     for the vibrato — MODELLED (ordinary cathode-biased stage with printed
+*     +290 V plate, +72 V cathode, +70 V tail junction).
+*   V5 (7025): Harmonic vibrato band-split mixer pair — V5A (low-pass, pins
+*     1-3) and V5B (high-pass, pins 6-8), shared 4.7 kOhm || 4 uF / 25 V cathode.
+*   V6 (7025): Long-tailed-pair phase inverter — V6A (82 kOhm 5%, pins 1-3)
+*     and V6B (100 kOhm 5%, pins 6-8).
+*   V7-V10 (4x 6L6GC): Push-pull-parallel fixed-bias output stage.
+*
+* DC conventions. Both pages print +432 V at the reservoir ahead of the standby
+* switch, +430 V at both 6L6GC plate pairs, and +430 V at post-choke node [A]
+* (screen bus and dropper feed). Neither page prints choke or output-transformer
+* winding resistance. BR (+432 V, reservoir / OT centre tap), BP1 (+430 V,
+* post-choke node [A]) and NBIAS (-55 V) are driven. ROT (38 Ohm) is our
+* ESTIMATE of the output transformer's two half-primaries lumped into one
+* resistor carrying all four plate currents, sized to the printed 2 V drop from
+* +432 V to +430 V at idle (so PL agrees with the chart by construction).
+*
+* Dropper chain (every value from F-FJ schematic):
+*   BP1 (+430 V) -> RD1 4.7k    -> BC (+400 V, PI plates)
+*   BC  (+400 V) -> RD2 56k     -> BA (+250 V, [B], V1 & V2 plates)
+*   BP1 (+430 V) -> RD3 27k 1W  -> BV (+350 V, [C], V5 plates & V4B splitter)
+*   BV  (+350 V) -> RD4 27k 1W  -> BL (+330 V, V3 oscillator & follower — unloaded)
+*
+* Omitted DC-open external subcircuits: AC-coupled tone stacks (0.05 uF input
+* coupler, tapped-treble 350 kOhm pot with 70 kOhm tap, 1 MOhm-D bass divider),
+* volume pots (represented at V1B and V2B grids by 500 kOhm leaks RG1B and RG2B,
+* bound via sch_map.yaml element_pins), the oscillator ladder and Speed/Intensity
+* controls, the Presence RC branch (5 kOhm-L + 0.1 uF / 200 V), the mains /
+* standby / rectifier switches and diodes, and heaters.
+*
+* INPUTS are modelled with nothing plugged in: jack 1's normalling contact
+* grounds its tip and jack 2's contact ties its tip to jack 1's, so each first
+* grid returns to ground through its two 68 kOhm stoppers (R1N1/R1N2,
+* R2N1/R2N2), and the 1 MOhm leak at jack 1 (RG1A, RG2A) is shorted out. With
+* no DC grid current this moves nothing.
+.include models/12ax7.inc
+.include models/6l6gc.inc
+
+VBR BR 0 DC 432
+VBP1 BP1 0 DC 430
+VBIAS NBIAS 0 DC -55
+
+* --- Dropper chain ---
+RD1 BP1 BC 4.7k
+RD2 BC BA 56k
+RD3 BP1 BV 27k
+RD4 BV BL 27k
+
+* --- V1: Normal channel (7025) ---
+RL1A BA P1A 100k
+XV1A P1A G1A K1A 12AX7
+R1N1 G1A 0 68k
+R1N2 G1A 0 68k
+RK1A K1A 0 2.7k
+CK1A K1A 0 50u
+
+RL1B BA P1B 100k
+XV1B P1B G1B KD 12AX7
+RG1B G1B 0 500k
+
+* --- V2: Vibrato channel (7025) ---
+RL2A BA P2A 100k
+XV2A P2A G2A K2A 12AX7
+R2N1 G2A 0 68k
+R2N2 G2A 0 68k
+RK2A K2A 0 2.7k
+CK2A K2A 0 50u
+
+* V2B plate load is 100k + 4.7k in series to rail [B]; output taps N2D.
+RL2B N2D P2B 100k
+RLD2 BA N2D 4.7k
+XV2B P2B G2B KD 12AX7
+RG2B G2B 0 500k
+
+* Shared cathode [D] for V1B and V2B
+RK2 KD 0 820
+CK2 KD 0 25u
+
+* --- Harmonic vibrato band-split filters (off Vibrato channel) ---
+* Omitted from the DC netlist: CC2O (0.05u), CHP (250p), RLP (220k),
+* CLP1 (0.01u) and CLP2 (0.005u) form a purely AC-coupled island isolated
+* from ground at DC by capacitors on every branch, which leaves VIN floating
+* in ngspice's DC matrix. Drawn in full on schematic.kicad_sch.
+
+* --- V4B: Vibrato cathodyne phase splitter (V4A unused, V3 excluded) ---
+* Grid leak RGS returns to the 1.5k / 56k junction KS2 (+70 V), NOT ground.
+RLS BV PS 56k
+XV4B PS GS KS1 12AX7
+RKS1 KS1 KS2 1.5k
+RKS2 KS2 0 56k
+RGS GS KS2 1meg
+* CPS2 and CSP2 leave the cathode KS1 as on the layout page. The schematic
+* page takes both from the junction KS2. DC is the same either way.
+CPS1 PS 0 0.1u
+CPS2 KS1 0 0.1u
+CSP1 PS XSP1 0.05u
+RSP1 XSP1 GV1 1meg
+CSP2 KS1 XSP2 0.05u
+RSP2 XSP2 GV2 1meg
+
+* --- V5: Harmonic vibrato mixer pair (7025) ---
+* High-pass side (RLV1, RGV1, RMV1) is V5B (pins 6-8); low-pass side
+* (RLV2, RGV2, RMV2) is V5A (pins 1-3).
+RLV1 BV PV1 100k
+XV5B PV1 GV1 KV 12AX7
+RGV1 GV1 0 1meg
+RLV2 BV PV2 100k
+XV5A PV2 GV2 KV 12AX7
+RGV2 GV2 0 1meg
+RKV KV 0 4.7k
+CKV KV 0 4u
+RMV1 PV1 VMIX 470k
+RMV2 PV2 VMIX 470k
+
+* --- Normal channel into mixing node ---
+CC1O P1B X1M 0.05u
+RM1 X1M VMIX 1meg
+
+* --- V6: Long-tailed-pair phase inverter (7025) ---
+CPIN VMIX GPIA 0.001u
+RLA BC PPIA 82k
+XV6A PPIA GPIA KPI 12AX7
+RGA GPIA JPI 1meg
+RLB BC PPIB 100k
+XV6B PPIB GPIB KPI 12AX7
+RGB GPIB JPI 1meg
+RTAIL KPI JPI 820
+RT2 JPI NFT 6.8k
+RPF NFT 0 1.5k
+RNFB NFT 0 22k
+CGB GPIB NFT 0.1u
+CPP PPIA PPIB 47p
+
+* --- Output stage: 4x 6L6GC push-pull-parallel, fixed bias ---
+C1 PPIA G71 0.05u
+C2 PPIB G91 0.05u
+
+RGL1 NBIAS G71 220k
+RGS1 G71 G81 1.5k
+RSC1 BP1 S71 470
+RSC2 BP1 S81 470
+
+RGL2 NBIAS G91 220k
+RGS2 G91 G101 1.5k
+RSC3 BP1 S91 470
+RSC4 BP1 S101 470
+
+* Estimated lumped OT primary DCR (38 Ohm): sized to the printed 2 V drop
+* between +432 V reservoir and +430 V at the four 6L6GC plates.
+ROT BR PL 38
+XV7 PL S71 G71 0 6L6GC
+XV8 PL S81 G81 0 6L6GC
+XV9 PL S91 G91 0 6L6GC
+XV10 PL S101 G101 0 6L6GC
