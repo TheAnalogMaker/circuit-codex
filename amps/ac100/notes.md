@@ -58,11 +58,12 @@ wiper couples through `C8` (0.047 µF) to the phase inverter.
 halves of a medium-µ **ECC82** (`V3a` on pins 1, 2 and 3; `V3b` on pins 6, 7
 and 8) with matched 47 kΩ · 5% plate loads (`R16`, `R18`) off the +430 V rail,
 1 MΩ grid leaks (`R13`, `R15`) straight to ground, and a small shared 1.5 kΩ
-cathode resistor (`R14`). Because a 1.5 kΩ tail alone cannot balance a
-low-gain ECC82 long-tailed pair, JMI added a push-pull summing divider (`R19`
-and `R20`, both 1 MΩ) across the two output grid-drive buses after the 0.1 µF
-coupling capacitors (`C11`, `C12`), feeding their midpoint back to `V3b`'s grid
-through `C13` (0.1 µF).
+cathode resistor (`R14`). `V3b` has no input of its own. Two 1 MΩ resistors
+(`R19`, `R20`) bridge the two drive lines after the 0.1 µF coupling capacitors
+(`C11`, `C12`), and their midpoint feeds `V3b`'s grid through `C13` (0.1 µF).
+Any difference between the two outputs appears at that midpoint and drives
+`V3b` until they nearly match. This is a self-balancing, or floating,
+paraphase; the unbypassed shared cathode resistor couples the halves as well.
 
 **Output stage (4× EL34, fixed bias).** Four **EL34** pentodes run in parallel
 push-pull with all cathodes and suppressor grids (pins 1 and 8) grounded. Each

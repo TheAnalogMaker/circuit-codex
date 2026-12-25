@@ -9,7 +9,7 @@ Sheet reads left to right:
   Top row: Switched inputs (Jack A high, Jack B padded) -> V1A (ECC82, only
            half drawn on OS/036) -> RV1 Volume -> V2A (ECC83) -> direct-coupled
            V2B cathode follower -> Vox Top Boost Treble/Bass network (RV3 Bass
-           as a 3-terminal divider) -> V3 (ECC82) self-balancing LTP phase
+           as a 3-terminal divider) -> V3 (ECC82) self-balancing paraphase phase
            inverter (R19/R20/C13) -> 4x EL34 with 100 Ohm anode stoppers
            (R26-R29) and direct 450 V screens -> T2 (1.75 kOhm a-a) + R32a.
   Bottom row: Mains (DPST SW1, F1 3A, SEL1 115-245 V) -> T1 (360 V 585 mA HT,
@@ -190,7 +190,7 @@ s.wire(206, BASS_Y, 226 - 5.08, BASS_Y)
 s.wire(226, BASS_Y + 3.81, 226, BASS_Y + 11.62)
 s.gnd(226, BASS_Y + 11.62)
 
-# ======================= V3 (ECC82) SELF-BALANCING LTP PI ==================
+# ======================= V3 (ECC82) SELF-BALANCING PARAPHASE PI ==================
 s.caption("V3 (ECC82) self-balancing phase inverter and 4× EL34 output stage", 254, 16, 1.6)
 
 # C8 (.047u) from RV2 wiper (231.08, 66) -> V3A grid (y=76)

@@ -33,7 +33,7 @@ items:
   - { ref: RV2, part: "Potentiometer", value: "1 MΩ", role: "Treble control (log taper; wiper couples via C8 to V3a grid)" }
   - { ref: RV3, part: "Potentiometer", value: "1 MΩ", role: "Bass control (log taper; 3-terminal divider from RV2 cold / C6 to ground, wiper on C5 / R11)" }
   - { ref: C8, part: "Film capacitor", value: "0.047 µF", role: "Tone-stack output coupling capacitor from RV2 wiper to V3a grid (pin 2; working voltage not printed)" }
-  # --- V3 (ECC82) self-balancing long-tailed-pair phase inverter ---
+  # --- V3 (ECC82) self-balancing paraphase phase inverter ---
   - { ref: R13, part: "Resistor", value: "1 MΩ", role: "V3a grid leak to ground (pin 2)" }
   - { ref: R14, part: "Resistor", value: "1.5 kΩ", role: "V3 shared cathode resistor (pins 3 and 8) to ground" }
   - { ref: R15, part: "Resistor", value: "1 MΩ", role: "V3b grid leak to ground (pin 7)" }
@@ -89,7 +89,7 @@ items:
   - { ref: "—", part: "Pilot lamp", value: "6.3 V", role: "Indicator lamp across the 6.3 V · 2 A preamp heater winding X/Y (annotation; heaters are not drawn)" }
   - { ref: V1, part: "ECC82", value: "ECC82", role: "Input stage (V1a, pins 6/7/8); the second half of this bottle is not drawn on OS/036" }
   - { ref: V2, part: "ECC83", value: "ECC83", role: "Second voltage amplifier (V2a, pins 6/7/8) and direct-coupled cathode follower (V2b, pins 1/2/3)" }
-  - { ref: V3, part: "ECC82", value: "ECC82", role: "Self-balancing long-tailed-pair phase inverter (V3a pins 1/2/3, V3b pins 6/7/8)" }
+  - { ref: V3, part: "ECC82", value: "ECC82", role: "Self-balancing paraphase phase inverter (V3a pins 1/2/3, V3b pins 6/7/8)" }
   - { ref: V4, part: "EL34", value: "EL34", role: "Output pentode (upper push-pull pair)" }
   - { ref: V5, part: "EL34", value: "EL34", role: "Output pentode (upper push-pull pair)" }
   - { ref: V6, part: "EL34", value: "EL34", role: "Output pentode (lower push-pull pair)" }

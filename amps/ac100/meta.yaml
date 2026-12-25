@@ -10,7 +10,7 @@ tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
 topology:
   rectifier: { kind: solid-state, type: "4×BY100" }
   bias: fixed
-  phase_inverter: long-tailed-pair
+  phase_inverter: paraphase  # self-balancing (floating): 1 MΩ / 1 MΩ across the two drive lines feeds V3b
   tone_stack: cathode-follower-tb
 lineage:
   derived_from: ["ac30"]   # JMI's high-power evolution of the AC line: Top Boost cathode-follower tone stack paired with four fixed-bias EL34s
