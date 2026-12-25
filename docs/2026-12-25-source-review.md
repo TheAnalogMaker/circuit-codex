@@ -148,3 +148,16 @@ Fixed:
 Open: one bias resistor reads 56K but could be 36K, and we take the 16 Ω speaker contact to be the
 one made with no plug in. In the driver stage the simulated plate and screen are about 25 % above the
 printed figures.
+
+### AC80/100 (JMI OS/036, 26 September 1963; schematic only)
+
+Every connection matched. Fixed:
+
+- The Bass control's lugs were numbered so that clockwise gave less bass. The sheet prints no
+  direction, so clockwise = more bass is our reading.
+- The rectifiers were listed as BY108. The sheet most likely reads BY100; its last figure is clotted.
+- One capacitor was called unreadable. It reads .1 µF, 1000 V.
+- The page now says that the 1965 AC100/2 sheet carries the same drawing number.
+
+Open: a few cathode voltages are blotted. The sheet joins the pilot lamp to two points of its heater
+winding; we draw one reading.

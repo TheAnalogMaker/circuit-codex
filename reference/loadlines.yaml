@@ -1720,7 +1720,7 @@ stages:
   screen_v: 460.048
   cathode_node: KV4
   cathode_v: 2.204
-  rk_total: 23.5
+  rk_total: 47.0
   rk_per_tube: 47.0
   grid_node: G4
   grid_v: -41.378
@@ -1735,6 +1735,34 @@ stages:
     8 Ω and 15 Ω loudspeaker taps)'
   sim_ip_ma: 46.8896
   sim_ig2_ma: 0.0
+- amp: 'ac80'
+  name_style: Vox AC80/100-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: cathode
+  plate_node: P4
+  plate_v: 420.144
+  screen_node: S45
+  screen_v: 421.49
+  cathode_node: K4
+  cathode_v: 29.057
+  rk_total: 270.0
+  rk_per_tube: 270.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 1700.0
+  ot_primary_approx: false
+  ot_primary_note: '1.7 kΩ : 8 / 15 Ω — Push-pull output transformer (lettered TR2 on OS/036, 1.7 kΩ anode
+    to anode at 430 V; the 1 is blotted); secondary has bare COM. (grounded), 8 Ω and 15 Ω L/S terminals
+    (8 Ω tap omitted on our schematic because the library symbol has no secondary tap)'
+  sim_ip_ma: 98.5642
+  sim_ig2_ma: 9.0528
 - amp: 'b12xt'
   name_style: Ampeg B-12-XT Portaflex-style
   tube: '7027A'
