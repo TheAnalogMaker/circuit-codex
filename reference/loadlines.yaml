@@ -1925,6 +1925,33 @@ stages:
     8 Ω, black common to interlock F)
   sim_ip_ma: 21.5654
   sim_ig2_ma: 0.369
+- amp: 'b15s'
+  name_style: Ampeg B-15S Portaflex-style
+  tube: '7027A'
+  tube_lettered: '7027A'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: A
+  plate_v: 582.0
+  screen_node: SG5
+  screen_v: 573.295
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -58.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -58.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 'Ampeg OT 8950029 — Push-pull 7027A output transformer: centre-tapped primary (BROWN/RED/BLUE),
+    8 Ω (WHITE) / 4 Ω (YEL) / 2 Ω (RED/WHT) / COMMON (BLCK) secondary'
+  sim_ip_ma: 71.4013
+  sim_ig2_ma: 3.5242
 - amp: 'dr103'
   name_style: Hiwatt Custom 100-style
   tube: 'EL34'

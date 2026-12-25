@@ -1,0 +1,26 @@
+# amps/b15s/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: A                  # OT 8950029 primary, V5 plate end (BROWN) — primary DCR omitted
+  T2.2: A                  # OT 8950029 primary centre tap (RED, 582 V reservoir A)
+  T2.3: A                  # OT 8950029 primary, V6 plate end (BLUE) — primary DCR omitted
+  T2.4: "0"                # OT 8950029 secondary 8 Ω WHITE tap — global NFB R43//C24 returns here (0 V DC)
+  T2.5: "0"                # OT 8950029 secondary COMMON (BLCK) — chassis ground
+  SW3.1: "0"               # HV bridge negative return (C31/R58/D3/D4) — grounded through closed STANDBY SW3 and forward-biased D5 in Operate mode
+  D5.2: "0"                # F-10 negative-return blocking diode cathode (SW3/PL2 junction) — ~0 V DC return in Operate mode
+
+netlist_undrawn:
+  RVR1: "V1B's DC grid return through the 1 MΩ linear Channel 1 Volume track (VR1); the sheet draws VR1, not a discrete leak."
+  RVR4: "V2B's DC grid return through the 1 MΩ linear Channel 2 Volume track (VR4); the sheet draws VR4, not a discrete leak."
+
+open_switches:
+  SW1a: "SW1 Pole 1 drawn open in FLAT position (closes in Guitar to bypass V1A cathode with C3)."
+  SW1b: "SW1 Pole 2 drawn open in FLAT position (closes in Guitar to insert the R7/R60/R8/C4 divider)."
+  SW1c: "SW1 Pole 3 drawn open in FLAT position (closes in Bass to insert the C6/C7/C9/R9/R10/C10 network)."
+  SW1d: "SW1 Pole 4 drawn open in FLAT position (closes in Guitar to insert the C8/C5/R61 bright network)."
+  SW1e: "SW1 Pole 5 drawn open in FLAT position (closes in Bass/Guitar to bypass V1B cathode with C12/C11)."
+  SW1f: "SW1 Pole 6 drawn open in FLAT position (closes in Bass to ground the foot of C13)."
+
+# Left unset until a reviewer confirms the drawing against the netlist.
+# schematic_claim: verified

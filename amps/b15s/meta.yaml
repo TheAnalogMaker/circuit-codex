@@ -1,0 +1,39 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: b15s
+name_style: "Ampeg B-15S Portaflex-style"
+family: other
+era:
+  # Factory drawing DWG. NO. 06400 (PART NO. 40102580, REV. C) is dated 3-71.
+  # Production span 1971–1977 matches history/families/ampeg-portaflex.yaml.
+  start: 1971
+  end: 1977
+wattage: 60   # Published B-15S RMS rating (2×7027A at 575 V plates); DWG. NO. 06400 prints no power rating
+tubes: [12AX7, 12AX7, 12DW7, 12AU7, 7027A, 7027A]
+topology:
+  rectifier: { kind: solid-state, type: "4×F-10 bridge" }
+  bias: fixed               # half-wave F-8 diode D6 off HT secondary RED/WH via C26 0.047 µF · 600 V, −58 V rail
+  phase_inverter: paraphase # V4 12AU7 floating paraphase: R41 820 kΩ / R42 1 MΩ divider across plates via C22 0.01 µF to V4B grid, shared R37 1.5 kΩ cathode
+  tone_stack: per-channel-tb # two identical PEC NO. 6470000 passive James Bass + Treble boards (one per channel)
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: us
+  designators: functional   # factory sheet's own R1..R65, C1..C33, VR1..VR7, J1..J6, SW1..SW5, D1..D6, V1..V6 are kept verbatim;
+                            # the 12 unlettered parts inside the two PEC NO. 6470000 modules carry RTA*/CTA* and RTB*/CTB*
+                            # and the three-section 40 µF · 500 V can C28 carries C28A/C28B/C28C — see bom.yaml
+sources:
+  - desc: "Ampeg, \"MODEL B15S\" factory schematic (U.S. Patent Pending, DRN BY S.C., DATE 3-71, DWG. NO. 06400, PART NO. 40102580, REV. C; Post Office Box 515, Linden, New Jersey 07036). Supplies the six-tube complement (V1–V2 12AX7, V3 12DW7, V4 12AU7, V5–V6 7027A), every component value and factory designator, all 19 annotated DC voltages (measured with no signal applied using a 20,000 Ω/V voltmeter), Channel 1's 6-pole 3-position Bass/Flat/Guitar rotary switch SW1, both PEC NO. 6470000 tone boards, Power Amp PC Bd No. 64-60-076, PT 8930076 (dual-voltage 120/240 V primary, 4×F-10 bridge, F-10 D5 + SW3 standby return, F-8 D6 bias supply, 6.3 V heater winding with VR7 100 Ω hum balance tied to −58 V), and OT 8950029 with 8/4/2 Ω selector SW2, 4-pin speaker socket and J6 EXT. SPKR. Prints no wattage rating. Not reproduced here."
+    url: "https://schematicheaven.net/ampegamps/b15s_portaflex.pdf"
+  - desc: "Tung-Sol, 12DW7 Tentative Data (July 1, 1960, Plate #5907, Dissimilar Double Triode, EIA 7247). Supplies the clean-room anchors, interelectrode capacitances, design-maximum ratings and 9A basing for models/12dw7.inc: Section #1 (pins 6/7/8, high-µ = 100) at 250 V/−2 V → 1.2 mA / 1600 µmho and 100 V/−1 V → 0.5 mA; Section #2 (pins 1/2/3, medium-µ = 17) at 250 V/−8.5 V → 10.5 mA / 2200 µmho."
+    url: "https://frank.pocnet.net/sheets/127/1/12DW7.pdf"
+  - desc: "RCA, 7027-A data sheet (DATA 1–2, 8-59, Beam Power Tube). Supplies the Class A1 anchor (Va=250 V, Vg2=250 V, Vg1=−14 V → Ia=72 mA, Ig2=5 mA, gm=6000 µmho), 8HY octal basing and design-maximum ratings (35 W plate, 600 V plate, 500 V screen, 5 W screen) for models/7027a.inc."
+    url: "https://frank.pocnet.net/sheets/049/7/7027A.pdf"
+  - desc: "RCA Receiving Tube Manual RC-19 (1959) / GE 12AX7 data sheet ET-T509B (June 1953). Supplies the two-point Class A1 anchors (250 V/−2 V → 1.2 mA, 1600 µmho; 100 V/−1 V → 0.5 mA; µ=100) and 9A basing for models/12ax7.inc."
+    url: "https://frank.pocnet.net/sheets/093/1/12AX7.pdf"
+  - desc: "RCA, 12AU7-A data sheet (DATA 1, 7-61) / RC-19 (1959). Supplies the Class A1 anchor (250 V/−8.5 V → 10.5 mA, 2200 µmho, µ=17) and 9A basing for V4 (models/12au7.inc)."
+    url: "https://frank.pocnet.net/sheets/049/1/12AU7A.pdf"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

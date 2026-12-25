@@ -1,0 +1,124 @@
+* b15s (Ampeg B-15S Portaflex-style, DWG. NO. 06400, PART NO. 40102580, REV. C, 3-71)
+* DC operating-point netlist — Circuit Codex (CC-BY-SA 4.0).
+* Independently written from the published component values of Ampeg factory
+* schematic "MODEL B15S" (DWG. NO. 06400, 3-71 — see meta.yaml). No drawing is
+* reproduced.
+*
+* TEST CONDITION on DWG. NO. 06400: "D.C. VOLTAGE READINGS WITH NO SIGNAL
+* APPLIED USING A 20,000 OHM PER VOLT VOLTMETER."
+*
+* DRIVEN RAILS:
+*   A     = +582 V — F-10 (4) bridge output / C30+C31 reservoir / OT 8950029 CT.
+*                    OT primary winding resistance is not printed and is omitted
+*                    here; the sheet prints 575 V at both 7027A plates (pin 3),
+*                    carried via output_plate_chart: 575 in voltages.yaml.
+*   NBIAS = -58 V  — fixed-bias rail from half-wave F-8 diode D6 off PT RED/WH
+*                    through C26 0.047 uF 600 V (AC-fed; driven directly here).
+* Derived rails:
+*   B (580 V)  = 7027A screen bus behind R56 (1 kOhm 10 W) off A. Stacked caps
+*                C29 (40 uF 450 V) + C28C (40 uF 500 V) carry no DC equalizer
+*                resistors and are omitted from DC .op (floating midpoint).
+*   C (490 V)  = intermediate dropper behind R55 (4.7 kOhm 2 W) off A (C28B 40 uF).
+*   D (405 V)  = V4 12AU7 phase-inverter supply behind R53 (4.7 kOhm 2 W) off C (C28A 40 uF).
+*   E (390 V)  = preamp and V3 12DW7 driver supply behind R52 (2.2 kOhm) off D (C27 40 uF).
+*
+* EXCLUDED FROM DC .OP:
+*   - Standby neon pilot lamp PL2 + R54 (120 kOhm) off rail D: maintaining voltage
+*     is not printed on the drawing, so it is left out rather than invented. Its
+*     ~2.8 mA lit draw accounts for C/D/E simulating ~15-23 V above chart.
+*   - Channel 1 voicing switch SW1 (drawn in F = FLAT), passive PEC NO. 6470000
+*     tone networks, J1-J4 input networks, VR1/VR4 volume pot tracks (represented
+*     by RVR1/RVR4 1 MOhm DC grid returns), mains/PT/bridge/SW3/D5/heaters/VR7.
+.include models/12ax7.inc
+.include models/12au7.inc
+.include models/12dw7.inc
+.include models/7027a.inc
+
+VA    A     0 DC 582
+VBIAS NBIAS 0 DC -58
+
+* --- B+ dropper chain & filter capacitors ------------------------------------
+R57  A    AMID 100k
+R58  AMID 0    100k
+C30  A    AMID 80u
+C31  AMID 0    80u
+R56  A B 1k
+R55  A C 4.7k
+C28B C 0 40u
+R53  C D 4.7k
+C28A D 0 40u
+R52  D E 2.2k
+C27  E 0 40u
+
+* --- Channel 1: V1A (12AX7 pins 1/2/3) -> V1B (12AX7 pins 6/7/8) -------------
+R3   G1A 0   5.6meg
+R6   E   P1A 390k
+XV1A P1A G1A K1A 12AX7
+R4   K1A 0   3.3k
+
+* V1B grid returns to ground through VR1 (1 MOhm linear Volume track).
+RVR1 G1B 0   1meg
+R11  E   P1B 150k
+XV1B P1B G1B K1B 12AX7
+R12  K1B 0   3.3k
+R14  K1B C12P 47k
+C12  C12P 0  6.8u
+
+* --- Channel 2: V2A (12AX7 pins 1/2/3) -> V2B (12AX7 pins 6/7/8) -------------
+R18  G2A 0   5.6meg
+R19  E   P2A 390k
+XV2A P2A G2A K2A 12AX7
+R20  K2A 0   3.3k
+
+* V2B grid returns to ground through VR4 (1 MOhm linear Volume track).
+RVR4 G2B 0   1meg
+R21  E   P2B 150k
+XV2B P2B G2B K2B 12AX7
+R22  K2B 0   3.3k
+
+* --- V3 (12DW7): V3A = Section #2 (12DW7B, pins 1/2/3) bootstrapped CF -------
+*                 V3B = Section #1 (12DW7A, pins 6/7/8) NFB voltage driver ----
+XV3A E   G3A K3A 12DW7B
+R28  K3A K3AM 1k
+R29  K3AM 0   47k
+R27  G3A K3AM 1meg
+
+C19  K3A N30 0.47u
+R30  N30 J5T 10k
+R31  J5T 0   100k
+R32  J5T G3B 10k
+
+R33  E   P3B 220k
+XV3B P3B G3B K3B 12DW7A
+R34  K3B K3BM 3.3k
+R35  K3BM 0   33
+* Global NFB from OT 8950029 8 Ohm WHITE tap (0 V DC through grounded secondary)
+R43  K3BM 0   4.7k
+C24  K3BM 0   500p
+
+* --- V4 (12AU7): floating paraphase phase inverter ---------------------------
+C20  P3B G4A 0.01u
+R36  G4A 0   1meg
+R38  G4B 0   1meg
+R40  D   P4A 47k
+R39  D   P4B 47k
+R41  P4A NPP 820k
+R42  NPP P4B 1meg
+C22  NPP G4B 0.01u
+XV4A P4A G4A K4 12AU7
+XV4B P4B G4B K4 12AU7
+R37  K4  0   1.5k
+
+* --- Output stage: V5, V6 (7027A push-pull, fixed bias) ----------------------
+R48  B   SG5 470
+R49  B   SG6 470
+
+C23  P4A G5N 0.33u
+R44  G5N NBIAS 100k
+R47  G5N G5  47k
+XV5  A   SG5 G5 0 7027A
+
+C21  P4B G6N 0.33u
+R45  G6N NBIAS 100k
+R46  G6N G6  47k
+XV6  A   SG6 G6 0 7027A

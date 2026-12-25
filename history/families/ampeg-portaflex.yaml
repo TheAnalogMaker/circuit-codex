@@ -366,12 +366,14 @@ models:
       the higher-dissipation 7027A on a much higher rail — the drawing annotates
       575 V at the anodes against the B-15N's 450 V. The rectifier tube is gone
       too, replaced by a silicon bridge, and the tone controls sit on a
-      power-amplifier printed board with a four-position rotary voicing switch
-      ahead of them.
-    circuit_ref: null
+      power-amplifier printed board with a three-position Bass/Flat/Guitar
+      rotary voicing switch ahead of Channel 1.
+    circuit_ref: "b15s"
     sources:
-      - desc: "Ampeg factory schematic — title block reads 'MODEL B15S / U.S. PATENT PENDING', DRN. BY S.C., DATE 3-71, DWG. NO. 06400, PART NO. 591717-1, REV. C, with the sheet marked 12/71 - 194. Read from the drawing: V1 and V2 12AX7 channel stages annotated 185 V and 280 V anodes, V3 12DW7 and V4 12AU7 driver stages annotated 240 V, V5 and V6 7027A annotated 575 V anodes with a -58 V bias line, a four-position Bass/Flat/Guitar rotary switch (SW1), power-amp printed board 64-60-076, output transformer 8950029, power transformer 8930076 and a silicon bridge rectifier. Not reproduced here"
+      - desc: "Ampeg factory schematic — title block reads 'MODEL B15S / U.S. PATENT PENDING', DRN. BY S.C., DATE 3-71, DWG. NO. 06400, PART NO. 591717-1, REV. C, with the sheet marked 12/71 - 194. Read from the drawing: V1 and V2 12AX7 channel stages annotated 185 V and 280 V anodes, V3 12DW7 and V4 12AU7 driver stages annotated 240 V, V5 and V6 7027A annotated 575 V anodes with a -58 V bias line, a three-position Bass/Flat/Guitar rotary switch (SW1), power-amp printed board 64-60-076, output transformer 8950029, power transformer 8930076 and a silicon bridge rectifier. Not reproduced here"
         url: "https://ampeg.com/data/6/0a0005091483661ff88b417bc/application/pdf/"
+      - desc: "Ampeg factory schematic — same DWG. NO. 06400, REV. C, DRN BY S.C., DATE 3-71 carrying PART NO. 40102580 (archived at Schematic Heaven). Supplies every component value, factory designator, annotated DC voltage, both PEC NO. 6470000 tone boards, SW1 voicing switch and OT 8950029 8/4/2 Ω selector SW2 documented on the b15s circuit page. Not reproduced here."
+        url: "https://schematicheaven.net/ampegamps/b15s_portaflex.pdf"
 
   - designation: "B-15 (reissue)"
     name: "B-15 / B-15R Portaflex reissue"

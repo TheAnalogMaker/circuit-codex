@@ -261,3 +261,8 @@ amps:
     - pin: T1.4
       reason: "The factory 360 V HT winding has two leads into the 4x BY100 bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
       added: 2026-12-24
+
+  b15s:
+    - pin: T1.4
+      reason: "Ampeg PT 8930076 has an un-tapped HV secondary (RED/WH and RED) feeding the 4x F-10 bridge rectifier; pin 4 is the library centre-tap pin and is left unwired."
+      added: 2026-12-25

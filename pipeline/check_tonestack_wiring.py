@@ -407,6 +407,11 @@ UNCHECKED_NETWORKS = {
              "bridged by 0.001 uF and 0.01 uF over 22 kOhm, 470 pF into 1 MOhm Treble "
              "over 0.0047 uF, 120 kOhm wiper link; Ampeg 5-67 sheet). Not yet added "
              "to the site's James lab preset table in site/src/lib/corpus.js.",
+    "b15s": "Two identical passive PEC NO. 6470000 James Bass + Treble networks (one per "
+            "channel, after V1B and V2B: 220 kOhm into 1 MOhm log Bass bridged by 0.001 uF "
+            "and 0.01 uF over 22 kOhm, 470 pF into 1 MOhm log Treble over 0.0047 uF, "
+            "120 kOhm wiper link; Ampeg DWG. NO. 06400). Not yet added to the site's "
+            "James lab preset table in site/src/lib/corpus.js.",
     "ac80": "Cathode-follower-driven Top Boost Treble/Bass network (JMI OS/036: "
             "100 kOhm slope R11, 50 pF treble cap C6, 1 MOhm log Treble pot RV2, "
             "two 0.022 uF caps C7/C8, and a 1 MOhm log Bass pot RV3 wired as a "

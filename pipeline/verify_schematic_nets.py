@@ -255,6 +255,11 @@ DIODE_PINS = {"anode": "1", "cathode": "2"}
 # a lamp, a jack, or another diode.
 POLARITY_WALK_LIBS = {"cx:R", "cx:POT", "cx:POT_TAP", "cx:CHOKE", "cx:FUSE",
                       "cx:SWITCH"}
+# AC-feed walk from a rectifier's AC side to a transformer winding: also crosses
+# coupling capacitors (cx:C), which conduct mains AC in capacitively-coupled
+# bias supplies and voltage doublers (e.g. Ampeg B-15S C26 -> D6). Never used
+# for DC polarity walks (POLARITY_WALK_LIBS above stays strictly DC-conducting).
+FEED_WALK_LIBS = POLARITY_WALK_LIBS | {"cx:C"}
 # Every winding a transformer-type symbol draws, by the symbol's own pin NAMES
 # (schematic_lib.LIB), as (winding, end, end, the winding this is half of). A
 # centre tap is not an end: CT to ground or CT to B+ is how a winding is used,
@@ -894,7 +899,7 @@ def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
                 sref, _, num = m.rpartition(".")
                 if sref == judged_ref or sref in modelled_refs:
                     continue
-                if G.lib.get(sref) in POLARITY_WALK_LIBS or sref in mates:
+                if G.lib.get(sref) in FEED_WALK_LIBS or sref in mates:
                     for other in G.nets.pins.get(sref, {}):
                         if other != num:
                             yield sref, G.term(f"{sref}.{other}")
