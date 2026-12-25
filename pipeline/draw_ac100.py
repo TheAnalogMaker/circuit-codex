@@ -2,7 +2,7 @@
 """Generate amps/ac100/schematic.kicad_sch from the stage-template library.
 
 Values per JMI factory drawing OS/036 ("AC 100/2 AMPLIFIER", Issue 4,
-3 September 1965, drawn by A.E.H.) — see amps/ac100/meta.yaml. Redrawn from
+3 September 1965) — see amps/ac100/meta.yaml. Redrawn from
 circuit facts; never a trace of a published drawing.
 
 Sheet reads left to right:
@@ -15,7 +15,7 @@ Sheet reads left to right:
   Bottom row: Mains (DPST SW1, F1 3A, SEL1 115-245 V) -> T1 (360 V 585 mA HT,
               C18 0.1u 1kV snubber) -> 4x BY100 bridge -> F2 1A A/S -> BPP
               (T2 CT take-off) -> R34 Brimistor CZ4 -> C17 (100u 500V) -> L1
-              (13H 100mA) -> BPS (450 V, C16, R23 18k bleeder) -> parallel
+              (19H 100mA) -> BPS (450 V, C16, R23 18k bleeder) -> parallel
               droppers (R17 -> BPPI 430 V; R7 -> BPV2 310 V -> R6 -> BPV1
               270 V), plus the capacitive Zener-regulated -35 V bias supply
               off HT_B (C15, D5, R33, C14, R32b, D6/D7).
@@ -33,16 +33,17 @@ s = Sch()
 # ============================== NOTES ======================================
 s.note(
     "Redrawn from the facts of JMI factory drawing OS/036 (\"AC 100/2 "
-    "AMPLIFIER\", Issue 4, 3 September 1965, drawn by A.E.H.). Only V1a (pins "
-    "6, 7 and 8 of the first ECC82) is drawn on OS/036; V1b is unused and "
-    "omitted."
+    "AMPLIFIER\", Issue 4, 3 September 1965). Only V1a (pins "
+    "6, 7 and 8 of the first ECC82) is drawn on OS/036; V1b does not "
+    "appear."
 )
 s.note(
     "Designators follow OS/036 sequentially (R1-R33, C1-C18, RV1-RV3, V1-V7, "
     "T1, T2). OS/036 assigns R32 twice: R32a is the 470 Ohm speaker secondary "
     "resistor and R32b is the 10 kOhm bias-supply resistor. Unnumbered parts "
     "carry sequential labels (R34 Brimistor, L1 choke, F1/F2 fuses, D1-D7 "
-    "diodes, SEL1 voltage selector, J1/J2 input jacks)."
+    "diodes, SEL1 voltage selector, J1/J2 input jacks). SEL1 is drawn as one "
+    "contact; it joins F1 to one of T1's 115, 160, 205, 225 or 245 V taps."
 )
 s.note(
     "Heaters and the 6.3 V pilot lamp are omitted here. OS/036 draws two "
@@ -54,7 +55,9 @@ s.note(
     "OS/036 places the T2 primary centre-tap take-off (BPP, 470 V) on the "
     "fuse side of Brimistor CZ4 (R34), with 470 V printed both above the "
     "Brimistor and on the T2 primary leads. EL34 anodes print 466 V behind "
-    "their 100 Ohm anode stoppers (R26-R29); screens tie straight to BPS (450 V)."
+    "their 100 Ohm anode stoppers (R26-R29); screens tie straight to BPS (450 V). "
+    "Suppressors (pin 1) join the cathodes (pin 8). T2 also has an 8 Ohm "
+    "speaker tap, not drawn: the symbol has no secondary tap."
 )
 s.note(
     "Bias supply: HT_B (marked 210 V ref. to earth on OS/036) feeds C15 "
@@ -311,7 +314,7 @@ for vref, gy, rsref, raref, bus_x, py_top in [
 
 # Output transformer T2 (1.75 kOhm a-a, 8/15 Ohm secondary, R32a 470 Ohm load)
 T2_X, T2_Y = 472.0, 74.0
-t2 = s.ot_pp("T2", "1.75k a-a", T2_X, T2_Y, lx=-6.0, ly=-13.6, spec="8/15 Ω L/S")
+t2 = s.ot_pp("T2", "1.75k a-a", T2_X, T2_Y, lx=-6.0, ly=-13.6, spec="8 Ω tap not shown")
 
 # Upper primary bus (x=446, y=24..68.92) -> T2.1 (never crosses lower bus!)
 s.wire(446, 24.0, 446, t2["pri_a"][1])
@@ -327,7 +330,7 @@ s.wire(446, t2["pri_b"][1], t2["pri_b"][0], t2["pri_b"][1])
 s.wire(t2["ct"][0], t2["ct"][1], 452, t2["ct"][1])
 s.glabel("BPP", 452, t2["ct"][1], 180)
 
-# Secondary: R32a (470 Ohm) across 15 Ohm and COM (grounded); 8/15 Ohm terminals noted
+# Secondary: R32a (470 Ohm) across 15 Ohm and COM (grounded); 15 Ohm and COM speaker terminals
 s.wire(t2["sec_h"][0], t2["sec_h"][1], 492, t2["sec_h"][1])
 s.wire(492, t2["sec_h"][1], 492, T2_Y - 6.0)
 s.wire(492, T2_Y - 6.0, 498, T2_Y - 6.0)
@@ -337,6 +340,12 @@ s.wire(498, T2_Y + 3.81, 498, T2_Y + 6.0)
 s.wire(498, T2_Y + 6.0, 492, T2_Y + 6.0)
 s.wire(492, T2_Y + 6.0, 492, t2["sec_c"][1])
 s.wire(t2["sec_c"][0], t2["sec_c"][1], 492, t2["sec_c"][1])
+s.junction(498, T2_Y - 6.0)
+s.wire(498, T2_Y - 6.0, 508, T2_Y - 6.0)
+s.glabel("L/S 15Ω", 508, T2_Y - 6.0, 0)
+s.junction(498, T2_Y + 6.0)
+s.wire(498, T2_Y + 6.0, 508, T2_Y + 6.0)
+s.glabel("L/S COM", 508, T2_Y + 6.0, 0)
 s.junction(486, t2["sec_c"][1])
 s.wire(486, t2["sec_c"][1], 486, t2["sec_c"][1] + 5)
 s.gnd(486, t2["sec_c"][1] + 5)
@@ -344,7 +353,7 @@ s.gnd(486, t2["sec_c"][1] + 5)
 # ======================= POWER SUPPLY + NEGATIVE BIAS ======================
 PY = 176.0
 s.caption(
-    "Power supply — mains, 4× BY100 bridge, Brimistor CZ4, 13 H choke, droppers and −35 V Zener bias",
+    "Power supply — mains, 4× BY100 bridge, Brimistor CZ4, 19 H choke, droppers and −35 V Zener bias",
     16, 150, 1.55,
 )
 
@@ -400,7 +409,7 @@ s.wire(BX_L, BY_BOT, BX_R, BY_BOT)
 s.junction((BX_L + BX_R) / 2.0, BY_BOT)
 s.gnd((BX_L + BX_R) / 2.0, BY_BOT)
 
-# F2 (1A anti-surge) -> BPP take-off -> R34 (Brimistor CZ4) -> C17 (100u 500V) -> L1 (13H 100mA) -> BPS (450 V)
+# F2 (1A anti-surge) -> BPP take-off -> R34 (Brimistor CZ4) -> C17 (100u 500V) -> L1 (19H 100mA) -> BPS (450 V)
 f2l, f2r = s.fuse("F2", "1A A/S", 192, BY_TOP)
 s.wire(BX_R, BY_TOP, f2l, BY_TOP)
 s.wire(f2r, BY_TOP, 208, BY_TOP)
@@ -416,7 +425,7 @@ s.sym("C", "C17", "100u 500V", 242, BY_TOP + 6.0, lx=2.6)
 s.wire(242, BY_TOP, 242, BY_TOP + 6.0 - 3.81)
 s.gnd(242, BY_TOP + 6.0 + 3.81)
 
-l1l, l1r = s.choke("L1", "13H", 264, BY_TOP, spec="100 mA")
+l1l, l1r = s.choke("L1", "19H", 264, BY_TOP, spec="100 mA")
 s.wire(242, BY_TOP, l1l, BY_TOP)
 s.wire(l1r, BY_TOP, 294, BY_TOP)
 

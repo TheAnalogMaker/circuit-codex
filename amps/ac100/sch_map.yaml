@@ -19,6 +19,9 @@ series_bridge:
 element_pins:
   RRV1: [RV1.2, RV1.3]     # V2a DC grid return through the 500 kOhm Volume track (wiper pin 2 to grounded cold end pin 3)
 
+# verify_schematic_nets.py reports UNFED RECTIFIER on D5 and D7. Both are drawn as
+# on the source: D5 is a shunt clamp fed through C15 from HT_B, and D6/D7 are
+# Zener diodes across the bias rail. The check expects a series rectifier.
 # Leave unclaimed while the sheet is open to review; verify_schematic_nets.py is
 # report-only without schematic_claim.
 # schematic_claim: verified

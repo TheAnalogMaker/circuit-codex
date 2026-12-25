@@ -13,17 +13,17 @@
 # leads (4 V / 100 Ω = 40 mA idle plate current per valve). Because the DC
 # netlist collapses the four anodes onto BPP for load-line grouping, the 466 V
 # plate figure is carried as output_plate_chart below.
-source: "JMI drawing OS/036, \"AC 100/2 AMPLIFIER\" (Issue 4, 3 September 1965) — working DC voltages printed beside the circuit: 470 V reservoir and OT primary leads, 466 V at all four EL34 anodes (behind 100 Ω anode stoppers R26–R29), 450 V post-choke and EL34 screens, 430 V phase-inverter rail, 310 V V2 rail, 270 V V1 rail, 80 V V1a plate, 3.1 V V1a cathode, 190 V V2a plate and V2b cathode, 1.4 V V2a cathode, 240 V at both V3 plates, 11.5 V at V3 shared cathodes, and −35 V / −65 V / −37 V in the bias supply. No tabulated chart or measurement convention is printed."
+source: "JMI drawing OS/036, \"AC 100/2 AMPLIFIER\" (Issue 4, 3 September 1965) — working DC voltages printed beside the circuit: 470 V reservoir and OT primary leads, 466 V at all four EL34 anodes (behind 100 Ω anode stoppers R26–R29), 450 V post-choke and EL34 screens, 430 V phase-inverter rail, 310 V V2 rail, 270 V V1 rail, 80 V V1a plate, 3.1 V V1a cathode, 190 V V2a plate (middle figure filled in; 180 V is possible), 190 V V2b cathode, 1.4 V V2a cathode, 240 V at both V3 plates, 11.5 V at V3 shared cathodes, and −35 V / −65 V / −37 V in the bias supply. No tabulated chart or measurement convention is printed."
 output_plate_chart: 466   # printed at all four EL34 anodes (pin 3), behind 100 Ω anode stoppers R26–R29; see docs/schema.md
 nodes:
   BPPI: { chart: 430, tol_pct: 20, note: "phase-inverter rail after R17 (2.2 kΩ) from the 450 V post-choke rail, smoothed by C10 (32 µF · 450 V)" }
   BPV2: { chart: 310, tol_pct: 20, note: "V2 supply rail after R7 (22 kΩ · 2 W) from the 450 V post-choke rail, smoothed by C9 (32 µF · 350 V)" }
   BPV1: { chart: 270, tol_pct: 20, note: "V1a supply rail after R6 (22 kΩ) from the 310 V rail, smoothed by C1 (16 µF · 350 V)" }
-  PV1A: { chart: 80,  tol_pct: 20, note: "V1a (ECC82) plate (pin 6), 100 kΩ load R5 off the 270 V rail" }
+  PV1A: { chart: 80,  tol_pct: 20, note: "V1a (ECC82) plate (pin 6), 100 kΩ load R5 off the 270 V rail. The first figure is filled in on the scan; 80 is the likely reading" }
   KV1A: { chart: 3.1, tol_pct: 20, note: "V1a (ECC82) cathode (pin 8), 1.5 kΩ R4 bypassed by C3 (25 µF)" }
-  PV2A: { chart: 190, tol_pct: 20, note: "V2a (ECC83) plate (pin 6), 100 kΩ load R8 off the 310 V rail, direct-coupled to V2b grid (pin 2)" }
+  PV2A: { chart: 190, tol_pct: 20, note: "V2a (ECC83) plate (pin 6), 100 kΩ load R8 off the 310 V rail, direct-coupled to V2b grid (pin 2). The middle figure is filled in on the scan and could be an 8 or a 9; 190 is used because the direct-coupled V2b cathode clearly prints 190" }
   KV2A: { chart: 1.4, tol_pct: 20, note: "V2a (ECC83) cathode (pin 8), 1.5 kΩ R9 bypassed by C4 (25 µF)" }
-  KV2B: { chart: 190, tol_pct: 20, note: "V2b (ECC83) cathode-follower cathode (pin 3), 56 kΩ R10 to ground; grid sits at V2a plate (190 V). Simulated cathode lands slightly below grid because the 12AX7 model omits grid current at this 3.6 mA cathode load" }
+  KV2B: { chart: 190, tol_pct: 20, note: "V2b (ECC83) cathode-follower cathode (pin 3), 56 kΩ R10 to ground. Clearly printed; its grid is the V2a plate. Simulated cathode lands slightly below grid because the 12AX7 model omits grid current at this 3.6 mA cathode load" }
   PV3A: { chart: 240, tol_pct: 20, note: "V3a (ECC82) phase-inverter plate (pin 1), 47 kΩ · 5% load R16 off the 430 V rail" }
   PV3B: { chart: 240, tol_pct: 20, note: "V3b (ECC82) phase-inverter plate (pin 6), 47 kΩ · 5% load R18 off the 430 V rail" }
   KV3:  { chart: 11.5, tol_pct: 20, note: "V3 (ECC82) shared cathodes (pins 3 and 8 tied), 1.5 kΩ tail resistor R14 to ground" }

@@ -7,7 +7,7 @@
 * RV1..RV3, V1..V7, T1, T2). Because OS/036 prints R32 on two separate parts,
 * the speaker secondary resistor is labelled R32a (470 Ohm) and the bias Zener
 * feed resistor R32b (10 kOhm). The unnumbered Brimistor CZ4 is R34, the
-* unnumbered 13 H choke is L1, the mains/HT fuses are F1/F2, the diodes D1..D7,
+* unnumbered 19 H choke is L1, the mains/HT fuses are F1/F2, the diodes D1..D7,
 * the voltage selector SEL1, and the input jacks J1/J2.
 *
 * DC conventions:
@@ -28,7 +28,7 @@
 *     switching contact connects R2 (68k) to R3 (1M) to ground, placing V1A's
 *     grid cleanly at 0 V.
 *   - RRV1 models V2A's DC grid return through the 500 kOhm Volume track (RV1);
-*     bound to RV1.2/RV1.1 in sch_map.yaml.
+*     bound to RV1.2/RV1.3 in sch_map.yaml.
 *   - DC-open capacitors whose leads both land on named DC nodes (C1, C3, C4,
 *     C9, C10, C11, C12, C13) are included to fix bypass, filter, push-pull
 *     phase and self-balancing inverter feedback in the data.

@@ -2,12 +2,14 @@
 
 This page documents the fixed-bias **AC100/2** (Mark 2) amplifier from JMI
 factory drawing **OS/036** (*"AC 100/2 AMPLIFIER"*, Issue 4, dated
-3 September 1965, drawn by A.E.H.). Its revision box traces four issues: the
-first on 26 September 1963 (the original cathode-biased AC80/100), a redraw on
-17 June 1965 for the fixed-bias circuit, the addition of the Brimistor surge
-limiter and DC working voltages on 28 June 1965, and an update on
-3 September 1965 adding the heater winding current ratings and revising a
-power-transformer voltage annotation.
+3 September 1965). Its revision box lists four issues: the first on
+26 September 1963, a redraw on 17 June 1965, the addition of the Brimistor surge
+limiter and DC working voltages on 28 June 1965, and a change to the
+power-transformer voltages on 3 September 1965, with a last line that is
+overwritten and seems to add the heater currents. The box does not say what the
+1963 issue showed; the Vox AC50 archive gives that date for the earlier
+cathode-biased AC80/100. The sheet prints no output power: 100 W is the figure in
+the model name.
 
 Where the earlier AC15 and AC30 run cathode-biased EL84 output stages with no
 bias supply, the AC100 Mark 2 scales up to four fixed-biased **EL34** pentodes
@@ -33,8 +35,8 @@ ground, while Jack B's switching contact goes to ground through `R3` (1 MΩ).
 Plugging into Jack A opens its ground shunt and gives a full-sensitivity input
 with `R2` + `R3` (1.068 MΩ) as the grid return; plugging into Jack B leaves
 `R1` grounded through Jack A's closed contact, forming a 6 dB input pad. Only
-one half of V1 is drawn on `OS/036`; the second triode half (`V1b`) is unused
-and omitted from the drawing. V1a runs off the +270 V rail with a 100 kΩ plate
+one half of V1 is drawn on `OS/036`; the sheet does not say what, if anything,
+the second half (`V1b`) does. V1a runs off the +270 V rail with a 100 kΩ plate
 load (`R5`) and a 1.5 kΩ cathode resistor (`R4`) bypassed by 25 µF (`C3`),
 coupling through `C2` (0.047 µF) to the 500 kΩ log Volume pot (`RV1`).
 
@@ -65,7 +67,8 @@ through `C13` (0.1 µF).
 **Output stage (4× EL34, fixed bias).** Four **EL34** pentodes run in parallel
 push-pull with all cathodes and suppressor grids (pins 1 and 8) grounded. Each
 control grid has an individual 47 kΩ stopper (`R24`, `R30`, `R25`, `R31`),
-sharing 330 kΩ grid leaks (`R21`, `R22`) to the −35 V bias rail. All four screen
+sharing 330 kΩ grid leaks (`R21`, `R22`) to the −35 V bias rail (the second
+figure of `R21` is blurred and could be a 5; `R22` reads 330K). All four screen
 grids (pin 4) connect directly to the +450 V post-choke rail with no individual
 screen stoppers. Each anode (pin 3) connects to the output transformer primary
 through an individual 100 Ω anode stopper (`R26`–`R29`), dropping the 470 V
@@ -83,8 +86,8 @@ heater centre taps. Positive HT passes through `F2` (1 A anti-surge) to the
 output-transformer centre-tap junction and through the **Brimistor CZ4** NTC
 surge limiter (`R34`) to the +470 V reservoir (`C17`, 100 µF · 500 V). Notice
 that `OS/036` places the `T2` centre-tap take-off on the fuse side of the
-Brimistor rather than on `C17` — likely a relic of inserting the Brimistor at
-Issue 3 while keeping `470 V` marked on both sides. A 13 H · 100 mA choke
+Brimistor rather than on `C17`, so the output valves' plate current does not pass
+through the Brimistor; it prints 470 V on both sides. A 19 H · 100 mA choke
 (`L1`) and second 100 µF · 500 V capacitor (`C16`) supply the +450 V screen
 rail, loaded by an 18 kΩ bleeder (`R23`, dissipating 11.25 W at 450 V) and
 feeding two dropper chains: `R17` (2.2 kΩ, `C10` 32 µF · 450 V) to the +430 V
@@ -106,7 +109,7 @@ Running an **ECC82** at the input stage keeps front-end gain moderate and clean
 compared with an ECC83, letting the guitar signal hit the Top Boost
 cathode-follower tone stack with plenty of headroom. Downstream, the
 self-balancing ECC82 phase inverter can swing large grid voltages cleanly into
-the four EL34s without the heavy loading of an ECC83 inverter, and the absence
+the four EL34s, and the absence
 of global negative feedback keeps the output stage lively and open in the upper
 midrange.
 
@@ -126,7 +129,9 @@ closely with simulation (every node lands within 13.2% of its printed figure):
   +1.4 V on V2a, and +200.4 V vs +190 V on V2b's cathode. With `R10` at 56 kΩ
   passing ~3.6 mA, V2b runs near zero grid-cathode bias; our 12AX7 model does
   not include grid current, so it predicts the cathode slightly below the grid
-  where a real valve clamps near 0 V and loads V2a's plate down toward 190 V.
+  where a real valve clamps near 0 V and loads V2a's plate down. The middle figure of
+  the plate voltage is filled in on the scan and could be an 8 or a 9; 190 V is
+  used here because the direct-coupled cathode clearly prints 190 V.
 - **V3 (ECC82):** simulated +251.0 V at both plates vs +240 V, and +11.62 V at
   the shared cathodes vs +11.5 V.
 - **EL34 output stage:** `OS/036` prints 466 V at every EL34 plate against
@@ -142,9 +147,13 @@ closely with simulation (every node lands within 13.2% of its printed figure):
   junction, −65 V across `C14`, and −35 V at the Zener rail. Passing 3 mA
   through `R32b` (10 kΩ) from −65 V to −35 V is consistent with Zener
   regulation, whereas a true DC average of −37 V ahead of `R33` (10 kΩ) cannot
-  drive `C14` to −65 V; the −37 V reading reflects either meter loading on the
-  unfiltered pulsating clamping node or a transposed annotation.
+  drive `C14` to −65 V; the sheet does not explain the −37 V. A meter reading on
+  the unfiltered, pulsating node is one possibility.
+- **Blurred figures:** besides the readings above, the 8 in `T1`'s 585 mA and the
+  8 in V1a's 80 V are filled in, and a stray mark crosses `C15`'s 750 V. Each is
+  given here as its likeliest reading.
 - **Unprinted ratings:** capacitor working voltages on `C2`–`C8` and `C11`–`C13`,
   resistor wattages on every resistor except `R7` (notably `R23`, which
   dissipates 11.25 W), choke DC resistance, individual breakdown voltages of the
-  two series Zeners (`D6`, `D7`), and the unused half of `V1`.
+  two series Zeners (`D6`, `D7`), and the second half of `V1`. Capacitor types are
+  our reading of the values and symbols; the sheet names none.
