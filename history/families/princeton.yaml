@@ -52,8 +52,10 @@ models:
     key_change: >
       Wide-panel tweed cabinet; the single-ended 6V6 circuit and octal preamp
       carry over from the 5B2 with detail component changes. Still pre-12AX7.
-    circuit_ref: null
+    circuit_ref: "5c2"
     sources:
+      - desc: "Fender, \"Princeton\" Model 5C2 schematic (drawing code G-DH), read directly for values (archived at Schematic Heaven)"
+        url: "https://schematicheaven.net/fenderamps/princeton_5c2_schem.pdf"
       - desc: "EL34World schematic archive, Fender Princeton 5C2 sheet (indexed by designation)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5c2_schem.pdf"
   - designation: "5D2"
