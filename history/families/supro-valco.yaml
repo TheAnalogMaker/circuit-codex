@@ -14,9 +14,9 @@ summary: >-
   by the name on the cabinet. The house style is consistent across the badges
   and unlike anything from Fullerton: cathode bias on one shared resistor with
   no bias supply, paraphase phase inverters long after other makers had moved to
-  the long-tailed pair, a single treble-cut tone control shared by both channels
-  instead of a tone stack, tremolo that modulates a preamp cathode rather than
-  gating the signal path, and — in the mid-power amplifiers — the 6973, a
+  the long-tailed pair, a treble-cut tone control (one shared by both channels on
+  the 6161, one per channel on the S6424) instead of a tone stack, tremolo that
+  modulates a preamp cathode rather than gating the signal path, and — in the mid-power amplifiers — the 6973, a
   nine-pin beam power tube with only 12 W of plate dissipation that almost
   nobody else adopted. Valco merged with the Kay Musical Instrument Company in
   1967 and the merged company folded the following year.
@@ -76,20 +76,32 @@ models:
     years: { start: 1964, end: 1968 }
     wattage: 17
     output: "push-pull 2×6973"
-    tubes: [12AX7, 12AX7, 6973, 6973, 5Y3]
+    tubes: [12AX7, 12AX7, 6973, 6973, 5Y3GT]
     key_change: >-
-      The plainest of the 6973 amplifiers: one channel, three inputs, and just
-      a volume control and a tone control in front of a pair of 6973s and a
-      5Y3 rectifier, into one 10-inch Jensen. It shows how far down the range
+      The plainest of the 6973 amplifiers: one channel, three inputs (Treble
+      and two Bass), a grid-leak biased preamp with only one half of V1 drawn, a
+      volume control and a tone control in front of a paraphase inverter, a
+      pair of 6973s on an unbypassed 250 Ω · 7 W cathode resistor, and a 5Y3GT
+      rectifier into one 10-inch 8 Ω speaker. It shows how far down the range
       Valco took the 6973, the small nine-pin output valve that sets these
       amplifiers apart.
-    circuit_ref: null
+    circuit_ref: s6400
     sources:
       - desc: >-
+          Valco, "Valco Model 6400" schematic (undated). Supplies the circuit
+          complement (V1 and V2 12AX7 with only pins 1, 2 and 3 of V1 drawn,
+          V3 and V4 6973, V5 5Y3GT), every component value, power transformer
+          E-3693A, output transformer E-6487, and the single 10-inch 8 Ω
+          speaker (550-3). Prints no date, wattage, or DC voltages, and does
+          not name Supro; the match to the S6400 Supreme is by number, tubes,
+          single channel and speaker. Archived at
+          Schematic Heaven.
+        url: "https://schematicheaven.net/bargainbin/valco_6400.pdf"
+      - desc: >-
           Blue Book of Guitar Values, "Supro Electric Tube Amplifiers: Early
-          Models". Supplies the Supreme's 17 W rating, its valves (two 12AX7,
-          two 6973, a 5Y3), the single channel with volume and tone, the 10-inch
-          Jensen, and its production from 1964 to 1968.
+          Models". Supplies the Supreme's 17 W rating, the single channel with
+          volume and tone, the 10-inch Jensen, and its production from 1964 to
+          1968 (listing the rectifier as 5Y3).
         url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
 
   - designation: "S6450 Royal Reverb"
@@ -133,6 +145,31 @@ models:
           production from 1964 to 1968.
         url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
 
+  - designation: "S6424"
+    name: "Supro Dual-Tone Tremolo (S6424)"
+    years: { start: 1964, end: 1968 }
+    wattage: 16
+    output: "push-pull 2×6973"
+    tubes: [12AX7, 12AX7, 12AX7, 6973, 6973, 5Y3GT]
+    key_change: >-
+      Read from the factory "Supro Model S6424" drawing. It has the 6161's
+      supply chain, shared 250 Ω output cathode resistor with 35 µF bypass,
+      270 kΩ/12 kΩ paraphase divider, unbypassed 3.9 kΩ inverter cathode and
+      cathode-modulated second channel. What changes is the front end: each
+      channel has its own volume and its own tone control, with 0.0033 µF of
+      treble cut, ahead of the mixer. The heater centre tap is grounded, the
+      speaker is a single 12-inch 8 Ω, and the sheet prints DC voltages at 16
+      nodes. It prints no power rating; the 16 W here was measured on a 1965
+      1624T.
+    circuit_ref: s6424
+    sources:
+      - desc: "Valco, factory schematic titled \"Supro Model S6424\" — three 12AX7s, two 6973s and a 5Y3, per-channel 500 kΩ volume and tone controls, output transformer 6487, power transformer 3693, 12-inch 8 Ω speaker 550-29, and DC voltages at 16 nodes. No date and no power rating"
+        url: "https://schematicheaven.net/bargainbin/supro_s6424.pdf"
+      - desc: "Blue Book of Guitar Values, \"Supro Electric Tube Amplifiers: Early Models\". Supplies the Dual-Tone Tremolo name and the 1964–1968 production span (S6424/S6524)"
+        url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/supro/category/supro-electric-tube-amplifiers-early-models/models"
+      - desc: "Measurement set taken on a 1965 Supro 1624T and published by Stevem on The Amp Garage, 17 August 2022. Supplies the 16 W RMS into 8 Ω at clipping"
+        url: "https://ampgarage.com/forum/viewtopic.php?t=35643"
+
   - designation: "1624T"
     name: "Supro Dual Tone"
     years: { start: 1965, end: 1965 }
@@ -156,12 +193,13 @@ models:
       - desc: "Measurement set taken on a 1965 Supro 1624T and published by Stevem on The Amp Garage, 17 August 2022: HT secondary 336 V AC per leg unloaded and 323 V loaded at idle, '6973 plate=369', '6973 screen=350', '6973 grid resistor =250 ohm, idle voltage 24', preamp readings by socket, and 16 W RMS into 8 Ω at clipping with 19.6 W peak"
         url: "https://ampgarage.com/forum/viewtopic.php?t=35643"
 notes: >-
-  The two 6161 rows and the 1624T rest on factory drawings, published redraws
-  and measured examples, and say what each source supplies. The three
-  S-numbered rows from 1964 rest on one reference, the Blue Book of Guitar
-  Values, which gives valves, ratings and production years for the Supro
-  catalogue models; no Valco drawing was read for them, and their dates are
-  the reference's production ranges rather than dated documents. The Blue
-  Book also lists a Dual-Tone Tremolo (S6424/S6524) with two 6973s, made 1964
-  to 1968, which is not added as a separate row: how it relates to the 1624T
-  above is not settled by anything read here.
+  The two 6161 rows, the 1624T and the S6424 rest on factory drawings, a
+  published redraw and measured examples, and say what each source supplies.
+  The other three S-numbered rows from 1964 take their ratings and production
+  years from one reference, the Blue Book of Guitar Values; those dates are its
+  production ranges rather than dated documents. The S6400 row also rests on
+  Valco's own Model 6400 drawing. No Valco drawing was read for the S6450 and
+  S6497. The 1624T and the S6424 share a tube complement, an inverter and an
+  output stage, but the one 1624T drawing cited here has a single tone control
+  where the factory S6424 sheet has two. Nothing read here says whether they
+  are the same model under two numbers.

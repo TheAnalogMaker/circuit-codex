@@ -144,9 +144,10 @@ QUANTITY_CATS = {"res", "film", "mica", "electro"}
 _NUM = r"\d[\d,]*(?:\.\d+)?"
 _UNIT = r"(?:Ω|kΩ|MΩ|pF|nF|µF)"
 _RE_QTY = re.compile(rf"^{_NUM}\s*{_UNIT}$")
-# En-dash range (e.g. "16–32 µF · 450 V") — distinct from hyphenated era
-# value-voltage shorthand ("30-450 µF"), which _RE_DASH_PAIR still rejects.
+# En-dash range (e.g. "16–32 µF · 450 V" or "6–10 kΩ") — distinct from hyphenated
+# era value-voltage shorthand ("30-450 µF"), which _RE_DASH_PAIR still rejects.
 _RE_RANGE = re.compile(rf"^({_NUM})\s*–\s*({_NUM})\s*(pF|nF|µF)$")
+_RE_OHM_RANGE = re.compile(rf"^({_NUM})\s*–\s*({_NUM})\s*(Ω|kΩ|MΩ)$")
 # A multi-section can is one physical part carrying two values, and the factory
 # drawings write it as such. The house form spells both out — "25 µF + 25 µF" —
 # because the alternatives in use here ("25/25 µF", "50+50 µF dual can",
@@ -203,7 +204,9 @@ def grammar_errors(value: str, cat: str) -> list[str]:
     fields = [f.strip() for f in body.split("·")]
     head = fields[0]
     range_m = _RE_RANGE.match(head)
+    ohm_range_m = _RE_OHM_RANGE.match(head)
     if not (_RE_QTY.match(head) or _RE_MULTI.match(head)
+            or (ohm_range_m and cat == "res")
             or (range_m and cat != "res" and len(fields) > 1
                 and any(_RE_VOLT_FIELD.match(f) for f in fields[1:]))):
         if not _RE_LOOKS_NUMERIC.match(head):
@@ -222,7 +225,10 @@ def grammar_errors(value: str, cat: str) -> list[str]:
     sections = (
         [f"{range_m.group(1)} {range_m.group(3)}",
          f"{range_m.group(2)} {range_m.group(3)}"]
-        if range_m else [s.strip() for s in head.split("+")]
+        if range_m else
+        [f"{ohm_range_m.group(1)} {ohm_range_m.group(3)}",
+         f"{ohm_range_m.group(2)} {ohm_range_m.group(3)}"]
+        if ohm_range_m else [s.strip() for s in head.split("+")]
     )
     for section in sections:
         qty = _parse_ohms(section) if cat == "res" else _parse_farads(section)
