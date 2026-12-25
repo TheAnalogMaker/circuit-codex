@@ -1,0 +1,106 @@
+# Parts list for the AC10 Amplifier No. 3 (JMI drawing OS/008, dated 9-9-60,
+# Issue 3 dated 14-9-64).
+# Designators are FUNCTIONAL (the site's own): OS/008 prints component values
+# and valve designations only, with no reference designators.
+#
+# Values, tolerances, wattages, tapers and voltage ratings are read from OS/008.
+# Jack size, switch types and the A/B taper letters are this site's own. Ratings
+# not printed on OS/008 (film-capacitor working voltages, small-signal resistor
+# wattages and transformer part numbers) are deliberately left unstated rather
+# than invented.
+notes: "Values transcribed from JMI drawing OS/008 (9-9-60, Issue 3 of 14-9-64). Only the ratings printed on OS/008 appear here: 8 W on the 130 Ω EL84 cathode resistor, 5% on the 100 kΩ inverter anode loads, 10% on the 220 kΩ EL84 grid leaks, working voltages on the electrolytic capacitors, tapers (LIN. / LOG.) on the five controls, and the 8000 Ω anode-to-anode output primary impedance. The later Thomas Organ / Vox redraw (NO V-1-3) differs in preferred film values (0.0047 / 0.047 µF), an added 200 Ω 5 W surge resistor, a 5 H choke, a 0.05 µF 800 V mains cap, a pilot lamp and an SPST mains switch; this list follows JMI OS/008. OS/008 marks no clockwise end on any control; the directions here are our reading."
+items:
+  # --- Channel 1 (Tremolo): EF86 pentode preamp ---
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Tremolo channel input 1 (switched, shunt grounded)" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Tremolo channel input 2 (switched, shunt grounded)" }
+  - { ref: RIN1, part: "Resistor", value: "220 kΩ", role: "Tremolo channel input 1 mixing resistor" }
+  - { ref: RIN2, part: "Resistor", value: "220 kΩ", role: "Tremolo channel input 2 mixing resistor" }
+  - { ref: RG1, part: "Resistor", value: "1 MΩ", role: "EF86 (V1) control-grid leak (pin 9)" }
+  - { ref: RL1, part: "Resistor", value: "470 kΩ", role: "EF86 (V1) anode load (pin 6)" }
+  - { ref: RS1, part: "Resistor", value: "750 kΩ", role: "EF86 (V1) screen-grid upper divider resistor from B+3" }
+  - { ref: RS2, part: "Resistor", value: "150 kΩ", role: "EF86 (V1) screen-grid lower divider resistor to Tremolo Amplitude control" }
+  - { ref: VR1, part: "Linear potentiometer", value: "500 kΩ-B", role: "Tremolo Amplitude (printed 1/2 MΩ LIN.) — wired as a variable resistor from RS2 to ground; clockwise reduces resistance to pull V1 screen from 80 V down to 40 V (deeper tremolo; direction is our reading)" }
+  - { ref: CS1, part: "Capacitor", value: "0.1 µF", role: "EF86 (V1) screen-grid bypass across Tremolo Amplitude control VR1" }
+  - { ref: RK1, part: "Resistor", value: "1.5 kΩ", role: "EF86 (V1) cathode bias resistor, shared with the ECF82 pentode oscillator (V2A) cathode pin 7" }
+  - { ref: CK1, part: "Electrolytic capacitor", value: "25 µF · 12 V", role: "EF86 (V1) / V2A shared cathode bypass" }
+  - { ref: CHP1, part: "Capacitor", value: "0.005 µF", role: "Tremolo channel high-pass filter stage 1 (strips LFO thump off EF86 anode)" }
+  - { ref: RHP1, part: "Resistor", value: "1 MΩ", role: "Tremolo channel high-pass filter stage 1 shunt to ground" }
+  - { ref: CHP2, part: "Capacitor", value: "0.005 µF", role: "Tremolo channel high-pass filter stage 2" }
+  - { ref: RHP2, part: "Resistor", value: "1 MΩ", role: "Tremolo channel high-pass filter stage 2 shunt to ground" }
+  - { ref: CHP3, part: "Capacitor", value: "0.005 µF", role: "Tremolo channel high-pass filter stage 3" }
+  - { ref: RHP3, part: "Resistor", value: "1 MΩ", role: "Tremolo channel high-pass filter stage 3 shunt to ground" }
+  - { ref: CHP4, part: "Capacitor", value: "0.005 µF", role: "Tremolo channel high-pass coupler to Tremolo Volume" }
+  - { ref: VR2, part: "Log potentiometer", value: "500 kΩ-A", role: "Tremolo Volume (printed 1/2 MΩ LOG.)" }
+  - { ref: CIN1, part: "Capacitor", value: "0.01 µF", role: "Tremolo Volume wiper → phase-inverter grid (V3A, pin 7)" }
+
+  # --- Tremolo oscillator: ECF82 pentode half (V2A) ---
+  - { ref: RO1, part: "Resistor", value: "220 kΩ", role: "ECF82 pentode (V2A) oscillator anode load (pin 6)" }
+  - { ref: ROS1, part: "Resistor", value: "330 kΩ", role: "ECF82 pentode (V2A) screen-grid upper divider resistor from B+3" }
+  - { ref: ROS2, part: "Resistor", value: "100 kΩ", role: "ECF82 pentode (V2A) screen-grid lower divider resistor to ground (pin 3)" }
+  - { ref: RM1, part: "Resistor", value: "330 kΩ", role: "Tremolo LFO low-pass filter resistor, EF86 anode side" }
+  - { ref: RM2, part: "Resistor", value: "330 kΩ", role: "Tremolo LFO low-pass filter resistor, V2A anode side" }
+  - { ref: CM1, part: "Capacitor", value: "0.05 µF", role: "Tremolo LFO low-pass filter shunt capacitor to ground" }
+  - { ref: CP1, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift oscillator ladder capacitor 1" }
+  - { ref: CP2, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift oscillator ladder capacitor 2" }
+  - { ref: CP3, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift oscillator ladder capacitor 3" }
+  - { ref: RP1, part: "Resistor", value: "470 kΩ", role: "Tremolo phase-shift ladder leg 1 series resistor above Speed control" }
+  - { ref: VR3, part: "Linear potentiometer", value: "2 MΩ-B", role: "Tremolo Speed (printed 2 MΩ LIN.) — wired as a variable resistor in series with RP1 to ground; clockwise reduces resistance (faster; direction is our reading)" }
+  - { ref: RP2, part: "Resistor", value: "1 MΩ", role: "Tremolo phase-shift ladder leg 2 resistor to footswitch SW2" }
+  - { ref: SW2, part: "Footswitch", value: "SPST", role: "On-Off Tremolo Footswitch — opens RP2 return to stop oscillation; closed grounds RP2 to enable tremolo" }
+  - { ref: RP3, part: "Resistor", value: "1 MΩ", role: "Tremolo phase-shift ladder leg 3 / V2A grid (pin 2) leak straight to ground" }
+
+  # --- Channel 2 (Normal): ECF82 triode half (V2B) ---
+  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Normal channel input 1 (switched, shunt grounded)" }
+  - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Normal channel input 2 (switched, shunt grounded)" }
+  - { ref: RIN3, part: "Resistor", value: "220 kΩ", role: "Normal channel input 1 mixing resistor" }
+  - { ref: RIN4, part: "Resistor", value: "220 kΩ", role: "Normal channel input 2 mixing resistor" }
+  - { ref: RG2, part: "Resistor", value: "1 MΩ", role: "ECF82 triode (V2B) grid leak (pin 9)" }
+  - { ref: RL2, part: "Resistor", value: "220 kΩ", role: "ECF82 triode (V2B) anode load (pin 1)" }
+  - { ref: RK2, part: "Resistor", value: "820 Ω", role: "ECF82 triode (V2B) cathode bias resistor (pin 8)" }
+  - { ref: CK2, part: "Electrolytic capacitor", value: "25 µF · 12 V", role: "ECF82 triode (V2B) cathode bypass" }
+  - { ref: CO1, part: "Capacitor", value: "0.022 µF", role: "ECF82 triode (V2B) anode coupler to Normal Volume" }
+  - { ref: VR4, part: "Log potentiometer", value: "500 kΩ-A", role: "Normal Volume (printed 1/2 MΩ LOG.)" }
+  - { ref: CIN2, part: "Capacitor", value: "0.01 µF", role: "Normal Volume wiper → phase-inverter grid (V3B, pin 2)" }
+
+  # --- Phase inverter: 12AX7 long-tailed pair (V3) & differential Tone Cut ---
+  - { ref: RLA, part: "Resistor", value: "100 kΩ · 5%", role: "Phase-inverter anode load (V3A, pin 6, Tremolo side)" }
+  - { ref: RLB, part: "Resistor", value: "100 kΩ · 5%", role: "Phase-inverter anode load (V3B, pin 1, Normal side)" }
+  - { ref: RGA, part: "Resistor", value: "1 MΩ", role: "Phase-inverter grid leak (V3A, pin 7), returned to tail junction" }
+  - { ref: RGB, part: "Resistor", value: "1 MΩ", role: "Phase-inverter grid leak (V3B, pin 2), returned to tail junction" }
+  - { ref: RTAIL, part: "Resistor", value: "1.2 kΩ", role: "Phase-inverter shared cathode bias resistor (pins 8 and 3)" }
+  - { ref: RT2, part: "Resistor", value: "47 kΩ", role: "Phase-inverter tail resistor (junction → ground)" }
+  - { ref: CC1, part: "Capacitor", value: "0.05 µF", role: "Phase inverter (V3A) → EL84 (V4) grid-drive coupler" }
+  - { ref: CC2, part: "Capacitor", value: "0.05 µF", role: "Phase inverter (V3B) → EL84 (V5) grid-drive coupler" }
+  - { ref: VR5, part: "Log potentiometer", value: "250 kΩ-A", role: "Tone (printed 1/4 MΩ LOG.) — differential Top Cut variable resistor in series with CTC across the post-CC1/CC2 EL84 grid-drive lines; clockwise increases series resistance (brighter / less cut; direction is our reading)" }
+  - { ref: CTC, part: "Capacitor", value: "0.005 µF", role: "Tone differential Top Cut capacitor in series with VR5 across the EL84 grid-drive lines" }
+
+  # --- Output stage: 2x EL84 push-pull, cathode bias (V4 / V5) ---
+  - { ref: RGL1, part: "Resistor", value: "220 kΩ · 10%", role: "EL84 (V4) grid leak to ground" }
+  - { ref: RGL2, part: "Resistor", value: "220 kΩ · 10%", role: "EL84 (V5) grid leak to ground" }
+  - { ref: RST1, part: "Resistor", value: "1.5 kΩ", role: "EL84 (V4) control-grid stopper (pin 2)" }
+  - { ref: RST2, part: "Resistor", value: "1.5 kΩ", role: "EL84 (V5) control-grid stopper (pin 2)" }
+  - { ref: RA1, part: "Resistor", value: "100 Ω", role: "EL84 (V4) anode protection stopper (pin 7 → OT primary)" }
+  - { ref: RA2, part: "Resistor", value: "100 Ω", role: "EL84 (V5) anode protection stopper (pin 7 → OT primary)" }
+  - { ref: RKO, part: "Power resistor", value: "130 Ω · 8 W", role: "Shared EL84 cathode bias resistor (pins 3)" }
+  - { ref: CKO, part: "Electrolytic capacitor", value: "50 µF · 50 V", role: "Shared EL84 cathode bypass" }
+
+  # --- Power supply and decoupling ---
+  - { ref: CR1, part: "Electrolytic capacitor", value: "16 µF + 16 µF · 450 V", role: "Dual reservoir (320 V) and post-choke (305 V) HT smoothing can (16+16 MFD 450V)" }
+  - { ref: L1, part: "Filter choke", value: "8 H · 120 mA", role: "HT smoothing choke between reservoir (320 V) and post-choke rail B+1 (305 V)" }
+  - { ref: RD1, part: "Resistor", value: "22 kΩ", role: "HT dropper, B+1 (305 V) → phase-inverter supply rail B+2 (280 V)" }
+  - { ref: CF1, part: "Electrolytic capacitor", value: "8 µF · 500 V", role: "Phase-inverter supply smoothing (B+2)" }
+  - { ref: RD2, part: "Resistor", value: "22 kΩ", role: "HT dropper, B+1 (305 V) → preamp and tremolo-oscillator supply rail B+3 (255 V)" }
+  - { ref: CF2, part: "Electrolytic capacitor", value: "8 µF · 500 V", role: "Preamp and oscillator supply smoothing (B+3)" }
+  - { ref: T1, part: "Power transformer", value: "300-0-300 V · 120 mA HT · 6.3 V · 3 A heaters · 245 / 225 / 205 / 160 / 115 V primary taps with electrostatic shield", role: "Mains transformer (no maker or part number printed on OS/008)" }
+  - { ref: T2, part: "Output transformer", value: "8 kΩ : 8 / 15 Ω", role: "Push-pull output transformer (printed 'PRIMARY IMPED. ANODE TO ANODE 8000 Ω'; 15 Ω, 8 Ω and grounded 0 Ω secondary taps)" }
+  - { ref: SW1A, part: "Toggle switch", value: "DPDT (pole A)", role: "Mains switch, live pole (printed 'D.P.D.T. MAINS SWITCH'; no mains fuse or pilot lamp drawn on OS/008)" }
+  - { ref: SW1B, part: "Toggle switch", value: "DPDT (pole B)", role: "Mains switch, neutral pole (ganged to SW1A)" }
+  - { ref: SEL1, part: "Voltage selector", value: "245 / 225 / 205 / 160 / 115 V", role: "Mains primary tap selector (shown at 225 V on OS/008 Issue 3; 160 V and 115 V taps added at Issue 2)" }
+
+  # --- Valves ---
+  - { ref: V1, part: "Preamp tube", value: "EF86", role: "Tremolo channel high-gain pentode preamp (anode-injected LFO, screen-voltage depth control)" }
+  - { ref: V2, part: "Preamp tube", value: "ECF82", role: "Triode-pentode (9AE): pentode half V2A drives tremolo oscillator; triode half V2B is Normal channel preamp" }
+  - { ref: V3, part: "Preamp tube", value: "12AX7", role: "Long-tailed-pair phase inverter (lettered ECC83 on OS/008) — both channels mix at opposite grids" }
+  - { ref: V4, part: "Power tube", value: "EL84", role: "Push-pull output pentode (upper)" }
+  - { ref: V5, part: "Power tube", value: "EL84", role: "Push-pull output pentode (lower)" }
+  - { ref: V6, part: "Rectifier tube", value: "EZ81", role: "Full-wave HT rectifier" }

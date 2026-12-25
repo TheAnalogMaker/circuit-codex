@@ -1575,6 +1575,33 @@ stages:
     speakers; its hot end also feeds the 820 Ω feedback resistor
   sim_ip_ma: 29.6255
   sim_ig2_ma: 0.8279
+- amp: 'ac10'
+  name_style: British-style AC10 Amplifier No. 3 (OS/008)
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: P4
+  plate_v: 301.243
+  screen_node: BP1
+  screen_v: 305.0
+  cathode_node: KOUT
+  cathode_v: 10.794
+  rk_total: 130.0
+  rk_per_tube: 260.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 8000.0
+  ot_primary_approx: false
+  ot_primary_note: '8 kΩ : 8 / 15 Ω — Push-pull output transformer (printed ''PRIMARY IMPED. ANODE TO
+    ANODE 8000 Ω''; 15 Ω, 8 Ω and grounded 0 Ω secondary taps)'
+  sim_ip_ma: 37.573
+  sim_ig2_ma: 3.9412
 - amp: 'ac100'
   name_style: Vox AC100 Mark 2-style
   tube: 'EL34'

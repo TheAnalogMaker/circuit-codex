@@ -1,0 +1,109 @@
+* AC10 Amplifier No. 3 (British-style AC10, JMI drawing OS/008)
+* DC operating-point netlist — Circuit Codex (CC-BY-SA 4.0).
+* Independently transcribed from the published component values of JMI drawing
+* OS/008, "AC/10 AMPLIFIER No 3 (CIRCUIT)", dated 9-9-60 (Issue 3, 14-9-64;
+* see meta.yaml). No factory drawing reproduced.
+*
+* Designators are functional (the site's own): OS/008 prints component values
+* and valve designations only, with no reference designators. See bom.yaml.
+*
+* SCOPE — this netlist covers Channel 1's EF86 pentode preamp (V1, with the
+* Tremolo Amplitude rheostat VR1 at full 500 kOhm / minimum depth), Channel 2's
+* ECF82 triode half (V2B, subckt ECF82T), the 12AX7 long-tailed-pair phase
+* inverter (V3A/V3B), and the cathode-biased EL84 output pair (V4/V5) with
+* their 100 Ohm anode stoppers.
+*
+* EXCLUDED:
+*   - V2A, the pentode half of the ECF82 (pins 2, 3, 6, 7), running as the
+*     three-stage RC phase-shift tremolo oscillator. A running oscillator has
+*     no static DC operating point; declared in meta.yaml sections:.
+*   - Because V2A's 220 kOhm anode load and 330 kOhm / 100 kOhm screen divider
+*     hang off the same BPR rail (after the 22 kOhm dropper RD2) as V1 and V2B,
+*     and V2A's cathode (pin 7) shares V1's 1.5 kOhm cathode resistor RK1, and
+*     the 330 kOhm / 0.05 uF / 330 kOhm LFO filter bridges V2A's anode to V1's
+*     anode, excluding V2A leaves BPR slightly high (265.8 V vs 255 V) and KEF
+*     low (1.0 V vs 2 V). voltages.yaml records the figures with V2A conducting
+*     statically for comparison.
+*   - The four-section 0.005 uF / 1 MOhm high-pass filter, both 500 kOhm log
+*     volume pots, the post-inverter 250 kOhm / 0.005 uF Tone Cut network, and
+*     the mains/EZ81/8 H choke front end stay outside the DC model.
+*
+* DRIVEN RAIL: BP1 is driven at the +305 V post-choke rail printed on OS/008
+* Issue 3 (16 uF smoothing side of the 16+16 uF 450 V can, feeding the output-
+* transformer centre tap, both EL84 screens, and the two parallel 22 kOhm
+* droppers RD1 and RD2). Every node below BP1 is derived. Output-transformer
+* primary DCR is omitted, so the two 100 Ohm anode stoppers RA1/RA2 drop
+* directly from BP1 to the EL84 anodes P4 and P5. Heaters are not modelled.
+.include models/ef86.inc
+.include models/ecf82.inc
+.include models/12ax7.inc
+.include models/el84.inc
+
+VBP1 BP1 0 DC 305
+
+* --- HT distribution: two parallel 22 kOhm droppers off post-choke BP1 -------
+* RD1 feeds the 12AX7 phase inverter (CF1 8 uF 500 V, printed 280 V).
+* RD2 feeds both preamps and the tremolo oscillator (CF2 8 uF 500 V, 255 V).
+RD1 BP1 BPP 22k
+CF1 BPP 0 8u
+RD2 BP1 BPR 22k
+CF2 BPR 0 8u
+
+* --- Channel 1 (Tremolo): EF86 pentode preamp (V1) ---------------------------
+* Twin 220 kOhm input resistors carry zero DC and are omitted; RG1 1 MOhm
+* returns the control grid (pin 9) to ground. Screen grid (pin 1) sits on a
+* 750 kOhm / (150 kOhm + VR1) divider from BPR, with CS1 0.1 uF across VR1.
+* RAMP models VR1 at 500 kOhm (minimum tremolo depth, matching tremolo off).
+* Suppressor grid g3 (pin 8) is strapped to cathode (pin 3).
+RL1 BPR PEF 470k
+RS1 BPR SEF 750k
+RS2 SEF SBOT 150k
+RAMP SBOT 0 500k
+CS1 SBOT 0 0.1u
+XV1 PEF SEF GEF KEF EF86
+RG1 GEF 0 1meg
+RK1 KEF 0 1.5k
+CK1 KEF 0 25u
+
+* --- Channel 2 (Normal): ECF82 triode half (V2B, pins 1/9/8) -----------------
+* Twin 220 kOhm input resistors carry zero DC and are omitted; RG2 1 MOhm
+* returns the triode grid (pin 9) to ground.
+RL2 BPR P2B 220k
+XV2B P2B G2B K2B ECF82T
+RG2 G2B 0 1meg
+RK2 K2B 0 820
+CK2 K2B 0 25u
+
+* --- Phase inverter: 12AX7 long-tailed pair (V3A / V3B) ----------------------
+* OS/008 puts the Tremolo side on pins 6/7/8 (V3A, 9A unit 1) and Normal side
+* on pins 1/2/3 (V3B, 9A unit 2). Tremolo volume feeds V3A grid (pin 7) via
+* 0.01 uF; Normal volume feeds V3B grid (pin 2) via 0.01 uF. Both 1 MOhm grid
+* leaks return to the tail junction J3 between the 1.2 kOhm cathode bias
+* resistor and the 47 kOhm tail.
+RLA BPP P3A 100k
+XV3A P3A G3A K3 12AX7
+RGA G3A J3 1meg
+RLB BPP P3B 100k
+XV3B P3B G3B K3 12AX7
+RGB G3B J3 1meg
+RTAIL K3 J3 1.2k
+RT2 J3 0 47k
+
+* --- Output stage: 2x EL84 push-pull, cathode bias (V4 / V5) -----------------
+* 0.05 uF couplers, 220 kOhm 10% grid leaks, 1.5 kOhm grid stoppers, 100 Ohm
+* anode stoppers (RA1/RA2) between OT primary ends and pins 7, screens (pins 9)
+* tied directly to post-choke BP1, shared 130 Ohm 8 W || 50 uF 50 V cathode.
+CC1 P3A NG4 0.05u
+RGL1 NG4 0 220k
+RST1 NG4 G4 1.5k
+RA1 BP1 P4 100
+XV4 P4 BP1 G4 KOUT EL84
+
+CC2 P3B NG5 0.05u
+RGL2 NG5 0 220k
+RST2 NG5 G5 1.5k
+RA2 BP1 P5 100
+XV5 P5 BP1 G5 KOUT EL84
+
+RKO KOUT 0 130
+CKO KOUT 0 50u
