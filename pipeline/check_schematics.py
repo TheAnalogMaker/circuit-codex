@@ -577,6 +577,43 @@ def label_selftest(src: Path) -> int:
     return 0
 
 
+# A wire may overlap a two-pin part's lead (leads are about 1.3 mm); past that
+# it runs over the body.
+LEAD_OVERLAP_MM = 1.3
+
+
+def overdrawn_part_report(path: Path) -> list[tuple[str, float]]:
+    """[(reference, mm), ...] for every two-terminal part with a wire drawn
+    along its own axis, over its body.
+
+    The net list is right in this case, because KiCad joins wires at their
+    ends. The picture is wrong: a wire over a capacitor's plates reads as a
+    short, and one part-way down a resistor reads as a tap. The 6G2's 56K tail
+    resistor was live like that until 2026-12-25."""
+    nets = Nets(path)
+    wires = [[(q.X, q.Y) for q in g.points] for g in nets.sch.graphicalItems
+             if getattr(g, "type", "") == "wire"]
+    out = []
+    for ref, pinmap in sorted(nets.pins.items()):
+        if len(pinmap) != 2:
+            continue
+        p, q = pinmap.values()
+        for axis in (0, 1):
+            other = 1 - axis
+            if abs(p[other] - q[other]) > 0.01:
+                continue
+            lo, hi = sorted((p[axis], q[axis]))
+            worst = 0.0
+            for w in wires:
+                for a, b in zip(w, w[1:]):
+                    if abs(a[other] - p[other]) < 0.01 and abs(b[other] - p[other]) < 0.01:
+                        s, e = sorted((a[axis], b[axis]))
+                        worst = max(worst, min(hi, e) - max(lo, s))
+            if worst > LEAD_OVERLAP_MM:
+                out.append((ref, worst))
+    return out
+
+
 def part_selftest(src: Path) -> int:
     """Draw a wire from one pin of a two-terminal part to its other pin — the
     AB763's .001 that sat with both ends on one grid — and require the
@@ -607,11 +644,16 @@ def part_selftest(src: Path) -> int:
         shutil.copy(src, planted)
         planted.write_text(planted_text)
         found = shorted_part_report(planted)
+        over = overdrawn_part_report(planted)
     if not any(r == target for r, _, _ in found):
         print(f"SELFTEST FAILED: a wire across {target}'s two pins was not reported ({found})")
         return 1
+    if not any(r == target for r, _ in over):
+        print(f"SELFTEST FAILED: a wire over {target}'s body was not reported ({over})")
+        return 1
     print(f"selftest ok: a wire drawn across {target}'s two pins on the 5E3 is caught as a "
           f"part shorted by the drawing")
+    print(f"selftest ok: a wire drawn over {target}'s body on the 5E3 is caught")
     return 0
 
 
@@ -637,6 +679,7 @@ def main() -> int:
     conn_failures = 0
     dang_total = 0
     short_total = 0
+    over_total = 0
     dang_sheets = 0
 
     files = sorted((ROOT / "amps").glob("*/schematic.kicad_sch"))
@@ -707,7 +750,12 @@ def main() -> int:
             for ref, lib, members in shorted:
                 more = " …" if len(members) > 6 else ""
                 print(f"       {ref} ({lib}): {', '.join(members[:6])}{more}")
-        if mode == "error" and (found or stale or dangling or shorted):
+        overdrawn = overdrawn_part_report(f)
+        if overdrawn:
+            over_total += len(overdrawn)
+            print(f"{'FAIL' if mode == 'error' else 'warn'} {amp}: wire drawn over the body of "
+                  + ", ".join(f"{r} ({mm:.1f} mm)" for r, mm in overdrawn))
+        if mode == "error" and (found or stale or dangling or shorted or overdrawn):
             conn_failures += 1
 
     print(f"checked {len(files)} schematic(s), {failures} failure(s)")
@@ -719,6 +767,7 @@ def main() -> int:
               f"sheet(s), {waived_n} waived — {tail}")
         print(f"labels: {dang_total} touching no wire or pin on {dang_sheets} sheet(s)")
         print(f"parts: {short_total} two-terminal part(s) with both pins on one net")
+        print(f"wires: {over_total} part(s) with a wire drawn over the body")
     return 1 if (failures or conn_failures) else 0
 
 

@@ -198,7 +198,14 @@ def model_qualifier(slug: str, name_style: str) -> str:
     words = [w for w in str(name_style or "").split() if w]
     for i, w in enumerate(words):
         if re.sub(r"[^A-Za-z0-9].*$", "", w).lower() == slug:
-            return " ".join(words[i:])
+            # The label sets this in its own parentheses, so a bracketed remark in
+            # name_style (or the half of one the slug sits in) is left out.
+            tail = re.sub(r"\s*\([^()]*\)", "", " ".join(words[i:]))
+            return re.sub(r"[()]", "", tail).strip()
+    # The model only appears inside brackets: use the name's own spelling of it.
+    for w in re.findall(r"[A-Za-z0-9]+", str(name_style or "")):
+        if w.lower() == slug:
+            return w
     return slug[:1].upper() + slug[1:]
 
 

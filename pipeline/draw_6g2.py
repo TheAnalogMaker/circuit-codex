@@ -169,11 +169,11 @@ s.gnd(XPI, 91.24)
 
 # Grid leak RGPI (1M): GPI (grid) -> tail junction JPI — NOT to ground. Two
 # separate wire runs meeting only at the resistor's own pins, so nothing
-# bypasses it (a single wire spanning grid-to-JPI would short RGPI out).
-s.wire(GX, GY, GX, 79.81)
-s.sym("R", "RGPI", "1M", GX, 83.62)
-s.wire(GX, 87.43, JPI_X, 87.43)
-s.wire(JPI_X, 87.43, JPI_X, JPI_Y)
+# bypasses it (a single wire spanning grid-to-JPI would short RGPI out). Its
+# foot meets the junction level with it, not down over RKB's body.
+s.wire(GX, GY, GX, 76)
+s.sym("R", "RGPI", "1M", GX, 79.81)
+s.wire(GX, JPI_Y, JPI_X, JPI_Y)
 
 # ============================ OUTPUT COUPLERS + 6V6 PAIR =================
 s.caption('Output pair: grounded cathodes, fixed bias', 200, 44, 1.4)

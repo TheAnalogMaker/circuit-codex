@@ -31,7 +31,7 @@ items:
   - { ref: C5, part: "Film capacitor", value: "0.022 µF", role: "Tone-stack bass capacitor from slope foot to RV3 wiper / R11 junction (working voltage not printed)" }
   - { ref: R11, part: "Resistor", value: "10 kΩ", role: "Tone-stack foot resistor from RV3 wiper / C5 junction to ground" }
   - { ref: RV2, part: "Potentiometer", value: "1 MΩ", role: "Treble control (log taper; wiper couples via C8 to V3a grid)" }
-  - { ref: RV3, part: "Potentiometer", value: "1 MΩ", role: "Bass control (log taper; 3-terminal divider from RV2 cold / C6 to ground, wiper on C5 / R11)" }
+  - { ref: RV3, part: "Potentiometer", value: "1 MΩ", role: "Bass control (log taper; 3-terminal divider from RV2 cold / C6 to ground, wiper on C5 / R11); the grounded end is taken as clockwise (most bass), our reading" }
   - { ref: C8, part: "Film capacitor", value: "0.047 µF", role: "Tone-stack output coupling capacitor from RV2 wiper to V3a grid (pin 2; working voltage not printed)" }
   # --- V3 (ECC82) self-balancing paraphase phase inverter ---
   - { ref: R13, part: "Resistor", value: "1 MΩ", role: "V3a grid leak to ground (pin 2)" }

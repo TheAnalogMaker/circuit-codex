@@ -34,9 +34,9 @@ items:
   - { ref: C8, part: "Silver mica capacitor", value: "47 pF", role: "Normal tone stack treble capacitor (printed 47pF S/M)" }
   - { ref: R10, part: "Resistor", value: "100 kΩ · 1 W", role: "Normal tone stack slope resistor" }
   - { ref: C6, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Normal tone stack slope foot to Bass wiper and R11" }
-  - { ref: C7, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Normal tone stack slope foot to Treble cold lug and Bass hot lug" }
+  - { ref: C7, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Normal tone stack slope foot to Treble cold lug and one end of Bass" }
   - { ref: R11, part: "Resistor", value: "10 kΩ · 1 W", role: "Normal tone stack bass foot resistor to ground" }
-  - { ref: RV2, part: "Log potentiometer", value: "1 MΩ", role: "Normal channel Bass" }
+  - { ref: RV2, part: "Log potentiometer", value: "1 MΩ", role: "Normal channel Bass; the earthed end is taken as clockwise (most bass), our reading" }
   - { ref: RV3, part: "Linear potentiometer", value: "1 MΩ", role: "Normal channel Treble" }
   - { ref: R12, part: "Resistor", value: "470 kΩ · 1 W", role: "Normal channel mixing resistor, RV3 wiper to V3a grid" }
   # --- Brilliant channel inputs & V1b (ECC82) ---
@@ -60,9 +60,9 @@ items:
   - { ref: C21, part: "Silver mica capacitor", value: "47 pF", role: "Brilliant tone stack treble capacitor (printed 47pF S/M)" }
   - { ref: R40, part: "Resistor", value: "100 kΩ · 1 W", role: "Brilliant tone stack slope resistor" }
   - { ref: C19, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Brilliant tone stack slope foot to Bass wiper and R41" }
-  - { ref: C20, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Brilliant tone stack slope foot to Treble cold lug and Bass hot lug" }
+  - { ref: C20, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Brilliant tone stack slope foot to Treble cold lug and one end of Bass" }
   - { ref: R41, part: "Resistor", value: "10 kΩ · 1 W", role: "Brilliant tone stack bass foot resistor to ground" }
-  - { ref: RV7, part: "Log potentiometer", value: "1 MΩ", role: "Brilliant channel Bass" }
+  - { ref: RV7, part: "Log potentiometer", value: "1 MΩ", role: "Brilliant channel Bass; the earthed end is taken as clockwise (most bass), our reading" }
   - { ref: RV8, part: "Linear potentiometer", value: "1 MΩ", role: "Brilliant channel Treble" }
   - { ref: R42, part: "Resistor", value: "470 kΩ · 1 W", role: "Brilliant channel mixing resistor, RV8 wiper to V3a grid" }
   # --- V3 (ECC83) floating paraphase phase inverter ---

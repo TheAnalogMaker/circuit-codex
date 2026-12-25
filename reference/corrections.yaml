@@ -1,6 +1,18 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: 6g2-grid-leak-drawing-2026-12-25
+    date: '2026-12-25'
+    amps: ['6g2']
+    title: '6G2 phase-inverter resistor drawn as if tapped part-way'
+    description: 'On the schematic, the wire from the 1 MΩ grid resistor ran down over the 56 kΩ resistor and looked like a tap in the middle of it. It joins above the 56 kΩ, where that meets the 1 kΩ. The sheet now shows that. The KiCad file already had the right connection, and the parts list and board drawing have not changed.'
+    commit: 39e5293a7093a9c2362cbb62b082a45482b88004
+  - id: vox-bass-direction-2026-12-25
+    date: '2026-12-25'
+    amps: ['ac30-top', 'ac50', 'ac50-mk3', 'ac100']
+    title: 'Bass control direction reversed on four Vox amps'
+    description: 'The AC30/6 Top Boost page said bass is cut with the Bass control at its earthed end. It is strongest there. On all four amps the KiCad file numbered the lugs so that clockwise gave less bass. Clockwise now gives more. The factory drawings do not print a direction, so this is our reading. The connections have not changed.'
+    commit: 27c29e2d8a86e0b9fd7bb125c8867f132e4b511d
   - id: speed-control-direction-2026-12-25
     date: '2026-12-25'
     amps: ['aa763-deluxe', '6g4', '6g5', 'ab763-super']

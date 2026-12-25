@@ -169,7 +169,12 @@ function styleById(id) {
 function modelQualifier(slug, nameStyle) {
   const words = String(nameStyle || '').split(/\s+/).filter(Boolean);
   const at = words.findIndex((w) => w.replace(/[^A-Za-z0-9].*$/, '').toLowerCase() === slug);
-  if (at >= 0) return words.slice(at).join(' ');
+  // The label sets this in its own parentheses, so a bracketed remark in
+  // name_style (or the half of one the slug sits in) is left out.
+  if (at >= 0) return words.slice(at).join(' ').replace(/\s*\([^()]*\)/g, '').replace(/[()]/g, '').trim();
+  // The model only appears inside brackets: use the name's own spelling of it.
+  const own = (String(nameStyle || '').match(/[A-Za-z0-9]+/g) || []).find((w) => w.toLowerCase() === slug);
+  if (own) return own;
   // No name_style to hand (or none that names the model): say only what the id
   // itself says rather than inventing a style name for it.
   return slug.charAt(0).toUpperCase() + slug.slice(1);

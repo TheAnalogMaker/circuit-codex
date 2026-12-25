@@ -477,3 +477,10 @@ wrong end lug. Fender's layout page joins the wiper and the counter-clockwise lu
 resistor. The sheet now follows it. Only this control was compared again on 2026-12-25; the rest of
 the comparison is from 2026-12-24. The 6G4, 6G5 and AB763 Super had the same fault, and the same
 control was checked on their layout pages.
+
+### Later correction, 2026-12-25: Vox Bass control
+
+The comparison above missed that the lugs of the Bass control were numbered so that clockwise gave
+less bass. The factory drawings print no direction. We calculated the response: at 50 Hz, bass is
+about 19 dB stronger with the wiper at the earthed end, so that end is now clockwise. The connections
+are the same as before. This applies to the AC30/6 Top Boost. Only this control was looked at again.

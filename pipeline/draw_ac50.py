@@ -29,6 +29,10 @@ s.note(
     "and no resistor wattages beyond 22 Ω 6 W (R26) and 800 Ω 5 W (R25) are printed."
 )
 s.note(
+    "No sheet shows which end of a control is clockwise. The Bass control's earthed "
+    "end is taken as clockwise, because bass is strongest there."
+)
+s.note(
     "CH1 is read as 8 H; a dot before the 8 on OS/044 leaves .8 H possible. No type is printed for bias diode D1. "
     "VR4's bottom lug is left open as drawn (fail-safe rheostat via R30). No standby switch is drawn, and no lamp but the neon."
 )
@@ -155,7 +159,7 @@ s.junction(216, 96)
 s.wire(216, 69.62, 216, 96)          # VR2 bottom lug -> N4
 s.wire(216, 96, 228, 96)             # N4 -> VR3 top lug column
 s.wire(228, 96, 228, 102.19)
-s.sym("POT", "VR3", "1M log bass", 228, 106.0, lx=-14.0, ly=4.0)
+s.sym("POT", "VR3", "1M log bass", 228, 106.0, mirror="x", lx=-14.0, ly=4.0)  # pin 1 (clockwise) earthed
 s.wire(228, 109.81, 228, 114)
 s.gnd(228, 114)
 

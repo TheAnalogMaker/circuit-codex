@@ -51,7 +51,9 @@ capacitor (`C7`) to the top of the 1 MΩ log Treble pot (`RV2`), and a 100 kΩ
 slope resistor (`R12`) feeding two 0.022 µF capacitors (`C5` and `C6`). Unlike a
 Marshall or Fender bass rheostat, the 1 MΩ log Bass pot (`RV3`) is wired as a
 three-terminal voltage divider from the cold end of Treble (`C6` junction) to
-ground, with its wiper tied to the `C5` / 10 kΩ (`R11`) junction. The Treble
+ground, with its wiper tied to the `C5` / 10 kΩ (`R11`) junction. OS/036 does not
+say which end is clockwise; bass is strongest at the earthed end, so our drawing
+takes that one. The Treble
 wiper couples through `C8` (0.047 µF) to the phase inverter.
 
 **V3 (ECC82) self-balancing phase inverter.** The phase inverter uses both

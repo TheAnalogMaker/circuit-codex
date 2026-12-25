@@ -27,6 +27,8 @@ amplifier from input to power supply:
   cathode follower. Each follower feeds an identical Vox-style Treble/Bass
   network (47 pF silver mica treble cap, 100 kΩ slope resistor, two 0.022 µF
   caps, 10 kΩ bass foot, 1 MΩ linear Treble and 1 MΩ log Bass).
+  OS/072 does not say which end of a control is clockwise. Bass is strongest with
+  the wiper at the earthed end, so our drawing takes that end as clockwise.
 - **Floating paraphase phase inverter.** Both channels mix through 470 kΩ
   resistors (R12, R42) into V3a's grid (pin 2, 1 MΩ leak R16). V3 is an ECC83
   with both cathodes tied together over a bypassed 820 Ω resistor (R17 / C9)
