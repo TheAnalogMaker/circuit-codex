@@ -1626,6 +1626,33 @@ stages:
   ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer
   sim_ip_ma: 47.9413
   sim_ig2_ma: 5.1832
+- amp: 'ac4'
+  name_style: Vox AC4-style
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: BP1
+  plate_v: 270.0
+  screen_node: BP1
+  screen_v: 270.0
+  cathode_node: K4
+  cathode_v: 8.468
+  rk_total: 180.0
+  rk_per_tube: 180.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 5000.0
+  ot_primary_approx: false
+  ot_primary_note: '5 kΩ : 3 Ω — Single-ended output transformer into the 3 Ω speaker (OS/051 letters
+    the 5 kΩ "anode to anode", although the stage has one valve)'
+  sim_ip_ma: 42.3179
+  sim_ig2_ma: 4.7286
 - amp: 'ac50'
   name_style: Vox AC50 Mark 1-style
   tube: 'EL34'

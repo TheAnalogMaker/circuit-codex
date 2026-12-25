@@ -2,21 +2,21 @@
 """Generate amps/ac4/schematic.kicad_sch from the stage-template library.
 
 Values and reference designators per JMI factory drawing OS/051, "AC4 AMPLIFIER
-& DOMINO NORMAL" (Issue 2, September 1964) — see amps/ac4/meta.yaml. Redrawn
+& DOMINO NORMAL" (Issue 2) — see amps/ac4/meta.yaml. Redrawn
 from circuit facts — never a trace of a factory drawing.
 
 Three horizontal bands:
-  1. Audio path (top): switched input jacks J1/J2 (R1/R2 100k, R5 1M) -> V1
+  1. Audio path (top): input jacks J1/J2 (R1/R2 100k, R5 1M) -> V1
      (EF86 pentode, R6 220k plate, R4 5.5M / C1 0.1u screen, R7 1.5k || C2 25u
-     cathode) -> C3 (0.05u) -> Tone cut (C11 0.001u, RV2 1M log rheostat, cold
-     lug open) & Volume (RV3 1M log) -> R16 (5.6k) -> V4 (EL84 single-ended,
+     cathode) -> C3 (0.05u) -> Tone cut (C11 0.001u, RV2 1M log rheostat,
+     clockwise lug open) & Volume (RV3 1M log) -> R16 (5.6k) -> V4 (EL84 single-ended,
      R17 180 || C12 25u cathode) -> T2 (5k:3 SE OT) -> 3 ohm 8-inch speaker.
   2. Tremolo (middle): V2A (12AX7 unit 2, pins 1/2/3) direct-coupled cathode
      follower feeding R8 (100k) into V1's cathode (TREM_K); V2B (12AX7 unit 1,
      pins 6/7/8) three-stage RC phase-shift oscillator (C6/C7/C8, VR1+R11 Speed,
      R13, R14, R10 10M bleed from B+2, footswitch SW3 grounding C7/C8/R13).
-  3. Power supply (bottom): mains switch SW1 (DPST, ganged to RV2) and voltage
-     selector SW2 (115/230 V) -> T1 (250-0-250 V HT, 6.3 V 2 A heaters) -> V3
+  3. Power supply (bottom): mains switch SW1a/SW1b (DPST, ganged to RV2) and voltage
+     selector SW2 (115/230 V) -> T1 (250-0-250 V HT, 6.5 V 2 A heaters) -> V3
      (EZ80, pin 7 upper anode, pin 1 lower anode, pin 3 cathode) -> C10 (32u)
      reservoir -> R15 (1k 5W) -> C9 (32u, B+1 270 V) -> R3 (22k) -> C4 (8u,
      B+2 260 V).
@@ -30,47 +30,42 @@ s = Sch()
 
 # ============================= NOTES BAND ==================================
 s.note("Reference designators R1–R17, C1–C12, VR1, RV2, RV3 and V1–V4 follow "
-       "JMI drawing OS/051 (Issue 2, September 1964). Pin numbers on V1 (EF86), "
+       "JMI drawing OS/051 (Issue 2). Pin numbers on V1 (EF86), "
        "V2 (12AX7: V2A pins 1/2/3, V2B pins 6/7/8), V3 (EZ80: pins 7, 1, 3) and "
-       "V4 (EL84) match the factory drawing; V1 suppressor pin 8 straps to cathode pin 3.")
+       "V4 (EL84) are the ones it prints; it numbers V1's suppressor pin 8 but wires nothing to it.")
 s.note("V2B plate (pin 6) couples directly to V2A grid (pin 2); the short vertical "
        "segment between their horizontal stubs dropped out on the OS/051 scan and "
        "is restored here. V2A's cathode injects ~1.6 mA through R8 (100 kΩ) into "
        "V1's cathode, providing both V1's resting bias and cathode-modulated tremolo.")
-s.note("Tone (RV2) is a rheostat with its bottom lug open (waived); C11 is read "
-       "as 0.001 µF (final digit touches the micro symbol). VR1's taper is smudged "
-       "and omitted. Closing SW3 grounds C7–C8–R13 to stop tremolo (printed OFF/ON).")
-s.note("Mains: SW1 (DPST, ganged to Tone RV2) breaks both poles ahead of SW2 "
-       "(115/230 V selector); OS/051 draws no mains fuse. T1 also carries a centre-"
-       "tapped 6.3 V 2 A heater winding (centre tap grounded with HT 0 V; heaters not drawn). "
-       "T2 prints 'PRIMARY IMP. ANODE TO ANODE 5K' for this single-ended 5 kΩ : 3 Ω transformer "
-       "feeding a hardwired 3 Ω 8-inch speaker.")
+s.note("Clockwise is louder (RV3), brighter (RV2, clockwise lug open) and faster (VR1): our reading, "
+       "OS/051 marks no direction. R17's middle digit is unclear: 180 Ω or 150 Ω. VR1's taper is unreadable.")
+s.note("Closing SW3 grounds C7–C8–R13 and stops the tremolo; OS/051 letters that contact ON. "
+       "T1 also carries a 6.5 V 2 A heater winding, centre tap grounded (heaters not drawn).")
+s.note("SW1a and SW1b are one switch, ganged to Tone RV2. SW2 is drawn at 230 V; its other contact "
+       "goes to a 115 V tap on the same primary, not drawn here. OS/051 draws no mains fuse.")
 
 # ===================== BAND 1 — AUDIO PATH (TOP) ===========================
 s.caption("Audio path — inputs, V1 (EF86), Tone / Volume, V4 (EL84) and 5 kΩ : 3 Ω output",
           14, 24, 1.5)
 
 JX = 22.0
-# J1 (Input 1): switched jack (tip -> R1 100k -> V1 grid; norm + sleeve -> GND)
-j1 = s.jack_sw("J1", "1/4 in", JX, 56.54, mirror=True, lx=-11.2, ly=-1.0)
+# J1 (Input 1): tip -> R1 100k -> V1 grid, sleeve -> GND. OS/051 draws two
+# contacts per jack and no shunt contact.
+j1 = s.jack("J1", "1/4 in", JX, 56.54, mirror=True, lx=-11.2, ly=-1.0)
 l, r = s.series_h("R", "R1", "100k", 44.0, 54.0)
 s.wire(j1["tip"][0], 54.0, l, 54.0)
 s.wire(r, 54.0, 58.0, 54.0)
-s.wire(j1["norm"][0], j1["norm"][1], 32.0, j1["norm"][1])
 s.wire(j1["sleeve"][0], j1["sleeve"][1], 32.0, j1["sleeve"][1])
-s.wire(32.0, j1["norm"][1], 32.0, 62.5)
-s.junction(32.0, j1["sleeve"][1])
+s.wire(32.0, j1["sleeve"][1], 32.0, 62.5)
 s.gnd(32.0, 62.5)
 
-# J2 (Input 2): switched jack (tip -> R2 100k -> V1 grid; norm + sleeve -> GND)
-j2 = s.jack_sw("J2", "1/4 in", JX, 76.54, mirror=True, lx=-11.2, ly=-1.0)
+# J2 (Input 2): tip -> R2 100k -> V1 grid, sleeve -> GND
+j2 = s.jack("J2", "1/4 in", JX, 76.54, mirror=True, lx=-11.2, ly=-1.0)
 l, r = s.series_h("R", "R2", "100k", 44.0, 74.0)
 s.wire(j2["tip"][0], 74.0, l, 74.0)
 s.wire(r, 74.0, 58.0, 74.0)
-s.wire(j2["norm"][0], j2["norm"][1], 32.0, j2["norm"][1])
 s.wire(j2["sleeve"][0], j2["sleeve"][1], 32.0, j2["sleeve"][1])
-s.wire(32.0, j2["norm"][1], 32.0, 82.5)
-s.junction(32.0, j2["sleeve"][1])
+s.wire(32.0, j2["sleeve"][1], 32.0, 82.5)
 s.gnd(32.0, 82.5)
 
 # Grid bus (x = 58) with 1 MOhm grid leak R5
@@ -127,12 +122,14 @@ s.wire(76.0, TEE, cl, TEE)
 s.wire(cr, TEE, 142.0, TEE)
 s.junction(142.0, TEE)
 
-# Tone branch: C11 (0.001u) -> RV2 (1M log, pin 1 top, pin 2 wiper -> GND, pin 3 open)
+# Tone branch: C11 (0.001u) -> RV2 (1M log, pin 3 on C11, pin 2 wiper -> GND, pin 1 open).
+# Wiper at the C11 end grounds C11 outright (dullest); at the open end 1 MOhm is in
+# series (brightest). So the open end is the clockwise lug, pin 1: our reading.
 s.sym("C", "C11", "0.001u", 142.0, 58.0, lx=-12.0)
 s.wire(142.0, TEE, 142.0, 54.19)
-s.sym("POT", "RV2", "1M log", 142.0, 74.0, lx=-13.0)
+s.sym("POT", "RV2", "1M log", 142.0, 74.0, lx=-13.0, mirror="x")
 s.wire(142.0, 61.81, 142.0, 70.19)
-# RV2 wiper (pin 2 at 147.08, 74.0) to ground; pin 3 (bottom) left open per OS/051
+# RV2 wiper (pin 2 at 147.08, 74.0) to ground; the far lug is left open per OS/051
 s.wire(147.08, 74.0, 152.0, 74.0)
 s.wire(152.0, 74.0, 152.0, 81.0)
 s.gnd(152.0, 81.0)
@@ -291,14 +288,16 @@ s.caption("Power supply — 250-0-250 V HT, V3 (EZ80), 32 µF / 1 kΩ 5 W / 32 �
           14, 198, 1.5)
 
 pt = s.pt("T1", "250-0-250 V", 86.0, 224.0)
-sl1, sr1 = s.switch("SW1", "DPST", 38.0, pt["pri1"][1])
+sl1, sr1 = s.switch("SW1a", "DPST", 38.0, pt["pri1"][1])
+sn1, sn2 = s.switch("SW1b", "DPST", 38.0, pt["pri2"][1])
 sl2, sr2 = s.switch("SW2", "115/230V", 60.0, pt["pri1"][1])
 s.glabel("MAINS L", 22.0, pt["pri1"][1], 180)
 s.wire(22.0, pt["pri1"][1], sl1, pt["pri1"][1])
 s.wire(sr1, pt["pri1"][1], sl2, pt["pri1"][1])
 s.wire(sr2, pt["pri1"][1], pt["pri1"][0], pt["pri1"][1])
 s.glabel("MAINS N", 22.0, pt["pri2"][1], 180)
-s.wire(22.0, pt["pri2"][1], pt["pri2"][0], pt["pri2"][1])
+s.wire(22.0, pt["pri2"][1], sn1, pt["pri2"][1])
+s.wire(sn2, pt["pri2"][1], pt["pri2"][0], pt["pri2"][1])
 
 # HT secondary
 s.wire(pt["ht_a"][0], pt["ht_a"][1], 106.0, pt["ht_a"][1])

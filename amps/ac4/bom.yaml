@@ -1,24 +1,24 @@
 # Parts list for the Vox AC4 (and Domino Normal), read directly from JMI
-# factory drawing OS/051, Issue 2 (September 1964; meta.yaml, first source).
+# factory drawing OS/051, Issue 2 (meta.yaml, first source).
 #
 # Reference designators R1–R17, C1–C12, VR1, RV2, RV3 and V1–V4 follow OS/051
 # verbatim (note that OS/051 letters the speed control VR1 and the tone and
 # volume controls RV2 and RV3). Input jacks (J1, J2), transformers (T1, T2) and
-# switches (SW1–SW3) carry sequential designators because OS/051 draws them
+# switches (SW1a/SW1b, SW2, SW3) carry sequential designators because OS/051 draws them
 # without reference letters.
-notes: "Only R15 carries a printed wattage rating (5 W); all other resistors print resistance only. Capacitor working voltages are printed only on C4 (350 V), C9 and C10 (shared 350 V label on the dual filter), and C12 (12 V); C2 and C5 carry a '+' polarity mark without a working voltage, and no non-polar capacitor prints a working voltage or dielectric type. The taper label printed below VR1 is smudged beyond legibility on this scan, so no taper is claimed for VR1. The final digit of C11 touches the 'µ' symbol on the scan and is read as 0.001 µF. No mains fuse appears on OS/051. The 8-inch 3 Ω speaker is listed at the end as an annotation."
+notes: "Only R15 carries a printed wattage rating (5 W); all other resistors print resistance only. Capacitor working voltages are printed only on C4 (350 V), C9 and C10 (shared 350 V label on the dual filter), and C12 (12 V); C2 and C5 carry a '+' polarity mark without a working voltage, and no non-polar capacitor prints a working voltage or dielectric type. The taper label printed below VR1 is smudged beyond legibility on this scan, so no taper is claimed for VR1. The final digit of C11 touches the 'µ' symbol on the scan and is read as 0.001 µF. The middle digit of R17 is filled in: 150 Ω and 180 Ω are both possible, and 180 Ω is listed because it suits the printed 8.5 V. The drawing marks no clockwise end on any control, so the directions given for VR1, RV2 and RV3 are our reading. No mains fuse appears on OS/051. The 8-inch 3 Ω speaker is listed at the end as an annotation."
 items:
   # --- valves ---
-  - { ref: V1, part: "Preamp tube", value: "EF86", role: "Pentode preamp (pin 6 anode, pin 1 screen g2, pin 8 suppressor g3 strapped to cathode, pin 9 grid g1, pin 3 cathode)" }
+  - { ref: V1, part: "Preamp tube", value: "EF86", role: "Pentode preamp (pin 6 anode, pin 1 screen g2, pin 8 suppressor g3 numbered but drawn with no wire, pin 9 grid g1, pin 3 cathode)" }
   - { ref: V2, part: "Preamp tube", value: "12AX7", role: "Tremolo dual triode — V2A cathode-follower modulator (pins 1, 2 and 3) and V2B phase-shift oscillator (pins 6, 7 and 8); lettered \"12AX7\" on OS/051" }
   - { ref: V3, part: "Rectifier tube", value: "EZ80", role: "Indirectly-heated full-wave rectifier (V3A pin 7 upper anode, V3B pin 1 lower anode, pin 3 cathode)" }
   - { ref: V4, part: "Power tube", value: "EL84", role: "Single-ended output pentode (pin 7 anode, pin 9 screen g2, pin 2 grid g1, pin 3 cathode)" }
   # --- transformers ---
-  - { ref: T1, part: "Power transformer", value: "250-0-250 V · 6.3 V 2 A", role: "Mains transformer — 115 V / 230 V primary (0 V common), 250-0-250 V HT secondary with grounded centre tap, and 6.3 V 2 A heater winding with grounded centre tap" }
-  - { ref: T2, part: "Output transformer", value: "5 kΩ : 3 Ω", role: "Single-ended output transformer into the 3 Ω speaker (OS/051 prints \"PRIMARY IMP. ANODE TO ANODE 5K\", push-pull wording carried over onto a single-ended stage)" }
+  - { ref: T1, part: "Power transformer", value: "250-0-250 V · 6.5 V 2 A", role: "Mains transformer — 115 V / 230 V primary (0 V common), 250-0-250 V HT secondary with grounded centre tap, and a heater winding lettered 6.5 V 2 A with grounded centre tap" }
+  - { ref: T2, part: "Output transformer", value: "5 kΩ : 3 Ω", role: "Single-ended output transformer into the 3 Ω speaker (OS/051 letters the 5 kΩ \"anode to anode\", although the stage has one valve)" }
   # --- inputs ---
-  - { ref: J1, part: "Jack socket, switched", value: "1/4 in", role: "Input 1 — normalling shunt contact grounds tip when unplugged" }
-  - { ref: J2, part: "Jack socket, switched", value: "1/4 in", role: "Input 2 — normalling shunt contact grounds tip when unplugged" }
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Input 1 — tip to R1, sleeve to ground; no shunt contact drawn" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Input 2 — tip to R2, sleeve to ground; no shunt contact drawn" }
   - { ref: R1, part: "Resistor", value: "100 kΩ", role: "Input 1 series mixing / grid-stopper resistor" }
   - { ref: R2, part: "Resistor", value: "100 kΩ", role: "Input 2 series mixing / grid-stopper resistor" }
   - { ref: R5, part: "Resistor", value: "1 MΩ", role: "V1 (EF86) control-grid leak to ground" }
@@ -37,7 +37,7 @@ items:
   - { ref: R12, part: "Resistor", value: "3.3 kΩ", role: "V2B oscillator cathode bias resistor" }
   - { ref: C5, part: "Electrolytic capacitor", value: "25 µF", role: "V2B oscillator cathode bypass across R12 (positive to pin 8; no working voltage printed)" }
   - { ref: C6, part: "Capacitor", value: "0.02 µF", role: "Phase-shift oscillator ladder stage 1, V2B anode → VR1 / C7 junction" }
-  - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Tremolo speed control — top lug on C6/C7 junction, bottom lug grounded, wiper shunted to ground through R11 (taper word below \"1M\" is smudged on this scan)" }
+  - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Tremolo speed control — clockwise lug on the C6/C7 junction, counter-clockwise lug grounded, wiper to ground through R11, so clockwise is faster (direction is our reading; taper word below \"1M\" is smudged on this scan)" }
   - { ref: R11, part: "Resistor", value: "220 kΩ", role: "Tremolo speed range resistor from VR1 wiper to VR1's grounded foot lug (sets minimum shunt resistance)" }
   - { ref: C7, part: "Capacitor", value: "0.01 µF", role: "Phase-shift oscillator ladder stage 2, VR1 top → R13 / C8 / R10 / footswitch junction" }
   - { ref: R10, part: "Resistor", value: "10 MΩ", role: "Bleed resistor from the 260 V rail to the C7 / C8 / R13 / footswitch junction" }
@@ -47,16 +47,17 @@ items:
   - { ref: SW3, part: "Footswitch", value: "SPST", role: "Tremolo footswitch — grounds the C7 / C8 / R13 junction to stop oscillation (OS/051 labels the open contact \"OFF\" and the grounded contact \"ON\")" }
   # --- tone, volume and V4 (EL84) output stage ---
   - { ref: C11, part: "Capacitor", value: "0.001 µF", role: "Tone treble-cut capacitor from the C3 / RV3 node to RV2 top lug (final digit touches the 'µ' on this scan)" }
-  - { ref: RV2, part: "Log potentiometer", value: "1 MΩ", role: "Tone control (printed \"1M LOG\") — rheostat with top lug on C11, wiper grounded and bottom lug left unconnected; mechanically ganged to mains switch SW1" }
-  - { ref: RV3, part: "Log potentiometer", value: "1 MΩ", role: "Volume control (printed \"1M LOG\") — top lug from C3, bottom lug grounded, wiper to R16 (provides V4's DC grid return)" }
+  - { ref: RV2, part: "Log potentiometer", value: "1 MΩ", role: "Tone control (printed \"1M LOG\") — rheostat with counter-clockwise lug on C11, wiper grounded and clockwise lug left unconnected, so clockwise is brighter (direction is our reading); ganged to mains switch SW1a/SW1b" }
+  - { ref: RV3, part: "Log potentiometer", value: "1 MΩ", role: "Volume control (printed \"1M LOG\") — clockwise lug from C3, counter-clockwise lug grounded, wiper to R16, so clockwise is louder (direction is our reading; provides V4's DC grid return)" }
   - { ref: R16, part: "Resistor", value: "5.6 kΩ", role: "V4 (EL84) control-grid stopper" }
-  - { ref: R17, part: "Resistor", value: "180 Ω", role: "V4 (EL84) cathode bias resistor" }
+  - { ref: R17, part: "Resistor", value: "180 Ω", role: "V4 (EL84) cathode bias resistor. The middle digit is filled in on the scan and could be a 5 (150 Ω); 180 Ω suits the printed 8.5 V, which would mean 57 mA through 150 Ω" }
   - { ref: C12, part: "Electrolytic capacitor", value: "25 µF · 12 V", role: "V4 (EL84) cathode bypass across R17 (positive to pin 3)" }
   # --- power supply and mains ---
   - { ref: C10, part: "Electrolytic capacitor", value: "32 µF · 350 V", role: "Reservoir filter capacitor at V3 (EZ80) cathode (pin 3); shares a 350 V rating label with C9" }
   - { ref: R15, part: "Power resistor", value: "1 kΩ · 5 W", role: "Main HT smoothing resistor, C10 reservoir → C9 / 270 V main rail" }
   - { ref: C9, part: "Electrolytic capacitor", value: "32 µF · 350 V", role: "Main HT smoothing filter capacitor on the 270 V rail; shares a 350 V rating label with C10" }
-  - { ref: SW1, part: "Switch", value: "DPST", role: "Mains power switch, mechanically ganged to the Tone control RV2 (printed \"SW GANGED TO TONE\")" }
-  - { ref: SW2, part: "Switch", value: "SPDT", role: "Mains voltage selector — 230 V or 115 V primary tap" }
+  - { ref: SW1a, part: "Switch", value: "DPST", role: "Mains switch ganged to the Tone control RV2, pole ahead of the voltage selector" }
+  - { ref: SW1b, part: "Switch", value: "DPST", role: "Mains switch, pole in the 0 V side of the primary — the other half of SW1a, not a second switch" }
+  - { ref: SW2, part: "Switch", value: "SPDT", role: "Mains voltage selector — 230 V end or 115 V tap of the primary, drawn at 230 V" }
   # --- annotation only ---
-  - { ref: "—", part: "Speaker", value: "8 in · 3 Ω", role: "Single 8-inch 3 Ω loudspeaker hardwired to T2's secondary (printed \"3Ω 8\\\" SPEAKER\", cold lead grounded; annotation only)" }
+  - { ref: "—", part: "Speaker", value: "8 in · 3 Ω", role: "Single 8-inch 3 Ω loudspeaker on T2's secondary, no speaker jack drawn (printed \"3Ω 8\\\" SPEAKER\", cold lead grounded; annotation only)" }

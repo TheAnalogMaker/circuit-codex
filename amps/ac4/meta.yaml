@@ -18,7 +18,7 @@ lineage:
 conventions:
   designators: sequential   # R1–R17, C1–C12, VR1, RV2, RV3, V1–V4 directly from JMI OS/051
 sources:
-  - desc: "JMI (Jennings Musical Industries), \"AC4 AMPLIFIER & DOMINO NORMAL\" schematic (drawing OS/051, Issue 2, redrawn September 1964; day and year digits are partly smudged on this scan). Supplies every component value and reference designator (R1–R17, C1–C12, VR1, RV2, RV3, V1–V4), the valve pin numbers, the transformer winding figures (250-0-250 V HT, 6.3 V 2 A heaters, 5 kΩ output primary into a 3 Ω 8-inch speaker) and the annotated working voltages (270 V, 260 V, 215 V, 2.7 V, 163 V, 145–165 V, 1.7 V and 8.5 V). No voltage is printed at the EL84 plate or at the C10 reservoir, no mains fuse is drawn, the taper below VR1 is smudged, the final digit of C11 touches the micro symbol (read as 0.001 µF), and the short vertical line joining V2B's plate to V2A's grid has dropped out between two horizontal stubs that meet at the same column. Not reproduced here; archived at Schematic Heaven."
+  - desc: "JMI (Jennings Musical Industries), \"AC4 AMPLIFIER & DOMINO NORMAL\" schematic (drawing OS/051, Issue 2, marked as redrawn; the date reads 25/9 and the year is damaged on this scan). Supplies every component value and reference designator (R1–R17, C1–C12, VR1, RV2, RV3, V1–V4), the valve pin numbers, the transformer winding figures (250-0-250 V HT, 6.5 V 2 A heaters, 5 kΩ output primary into a 3 Ω 8-inch speaker) and the annotated working voltages (270 V, 260 V, 215 V, 2.7 V, 163 V, 145–165 V, 1.7 V and 8.5 V). No voltage is printed at the EL84 plate or at the C10 reservoir, no mains fuse is drawn, the taper below VR1 is smudged, the final digit of C11 touches the micro symbol (read as 0.001 µF), the middle digit of R17 is filled in (150 Ω or 180 Ω), no control has its clockwise end marked, and the short vertical line joining V2B's plate to V2A's grid has dropped out between two horizontal stubs that end at the same column. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/voxamps/ac4.pdf"
   - desc: "Vox AC30 history archive, \"The Vox AC4 - late 1961-summer 1963\". Supplies the AC4's introduction as the renamed AC2, JMI's October 1961 price list, and the 4 W rating."
     url: "https://www.voxac30.org.uk/vox_ac4_early.html"
@@ -42,7 +42,7 @@ verification:
                   # plate.
                   # (2) V1's EF86 anode (84.5 V vs 215 V printed) and cathode
                   # (3.54 V vs 2.7 V printed) diverge by a 0.56 mA excess plate
-                  # current caused by the v0 EF86 model's hard-cutoff screen
+                  # current caused by the EF86 model's hard-cutoff screen
                   # term interacting with the unusually high 5.5 MOhm screen
                   # resistor R4 (see voltages.yaml). BP2, V2A cathode, V2B
                   # cathode and V4 cathode all land within 0.5–3.8%.

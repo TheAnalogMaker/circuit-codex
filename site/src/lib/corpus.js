@@ -1439,7 +1439,7 @@ const TONE_STACK_GATE_EXTRAS = [
   },
   {
     // The Vox AC4 (JMI OS/051) places a 0.001 µF treble-cut capacitor (C11) in
-    // series with a 1 MΩ log rheostat (RV2, wiper grounded, bottom lug open)
+    // series with a 1 MΩ log rheostat (RV2, wiper grounded, clockwise lug open)
     // across the C3 / RV3 volume-input node.
     id: 'ac4', kind: 'single-knob', wiring: 'treble-cut',
     refs: { tonePot: 'RV2', cutCap: 'C11' },

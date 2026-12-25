@@ -1,5 +1,5 @@
 # Voltages annotated on the factory drawing. JMI drawing OS/051, "AC4 AMPLIFIER
-# & DOMINO NORMAL" (Issue 2, September 1964), prints eight working voltages
+# & DOMINO NORMAL" (Issue 2), prints eight working voltages
 # beside the circuit — 270 V main HT rail, 260 V preamp rail, 215 V V1 plate,
 # 2.7 V V1 cathode, 163 V V2A cathode, 145–165 V V2B plate, 1.7 V V2B cathode,
 # and 8.5 V V4 cathode — with no tabulated valve-voltage chart and no stated
@@ -8,14 +8,14 @@
 #
 # BP1 (270 V) is DRIVEN at its printed value and is omitted from the gated list
 # below; every other node is DERIVED by ngspice. P2B carries chart: null because
-# OS/051 prints a dynamic swing ("145V - 165V") for the running oscillator
-# rather than a single static voltage; simulated quiescent (161.0 V) lands
+# OS/051 prints a range ("145V - 165V"), most likely the swing of the running
+# oscillator, rather than one figure; simulated quiescent (161.0 V) lands
 # cleanly inside that range.
 #
 # HONEST RESIDUAL ON V1 (EF86): BP2 (252.3 V vs 260 V), V2A cathode (161.1 V vs
 # 163 V), V2B cathode (1.64 V vs 1.7 V) and V4 cathode (8.46 V vs 8.5 V) all
 # land within 0.5–3.8% of OS/051. V1's EF86 anode (84.5 V vs 215 V) and cathode
-# (3.54 V vs 2.7 V) do not, for one single reason: the v0 Koren pentode model
+# (3.54 V vs 2.7 V) do not, for one single reason: the EF86's Koren pentode model
 # pairs a softplus subthreshold tail on plate current with a hard uramp cutoff
 # on screen current. Behind the AC4's unusually high 5.5 MOhm screen resistor
 # R4, the hard-cutoff screen draws only ~20 uA near cutoff, letting the screen
@@ -23,14 +23,14 @@
 # of the ~0.205 mA printed on OS/051 ((260 - 215) / 220 kOhm). That single
 # 0.56 mA excess explains both V1 discrepancies simultaneously: 0.56 mA across
 # R7 (1.5 kOhm) adds exactly +0.84 V to the printed 2.70 V cathode (3.54 V).
-source: "JMI drawing OS/051, 'AC4 AMPLIFIER & DOMINO NORMAL', Issue 2 (September 1964) — working voltages annotated beside the circuit: 270 V main HT rail, 260 V preamp rail, 215 V V1 plate, 2.7 V V1 cathode, 163 V V2A cathode, 145–165 V V2B plate, 1.7 V V2B cathode, and 8.5 V V4 cathode. No voltage is printed at V4's plate and no tabulated valve-voltage chart is given."
+source: "JMI drawing OS/051, 'AC4 AMPLIFIER & DOMINO NORMAL', Issue 2 — working voltages annotated beside the circuit: 270 V main HT rail, 260 V preamp rail, 215 V V1 plate, 2.7 V V1 cathode, 163 V V2A cathode, 145–165 V V2B plate, 1.7 V V2B cathode, and 8.5 V V4 cathode. No voltage is printed at V4's plate and no tabulated valve-voltage chart is given."
 nodes:
   BP2: { chart: 260, tol_pct: 10, note: "preamp HT rail after R3 (22 kΩ) from the 270 V main rail (8 µF smoothed)" }
-  P1:  { chart: 215, tol_pct: 20, note: "V1 (EF86) anode — 220 kΩ load R6. Simulates low (~85 V) because the v0 EF86 model's hard-cutoff screen term lets the screen climb behind R4 (5.5 MΩ) while the plate's softplus tail draws 0.76 mA instead of the ~0.20 mA OS/051 implies" }
+  P1:  { chart: 215, tol_pct: 20, note: "V1 (EF86) anode — 220 kΩ load R6. Simulates low (~85 V) because the EF86 model's hard-cutoff screen term lets the screen climb behind R4 (5.5 MΩ) while the plate's softplus tail draws 0.76 mA instead of the ~0.20 mA OS/051 implies" }
   S1:  { chart: null, note: "V1 (EF86) screen grid (pin 1), fed through R4 (5.5 MΩ) and bypassed by C1 (0.1 µF) — no voltage printed on OS/051" }
   K1:  { chart: 2.7, tol_pct: 20, note: "V1 (EF86) cathode (pin 3, R7 1.5 kΩ || C2 25 µF) — carries V1 cathode current plus ~1.6 mA injected from V2A through R8 (100 kΩ). Simulates 0.84 V high directly from V1's 0.56 mA excess plate current across R7" }
   K2A: { chart: 163, tol_pct: 20, note: "V2A (12AX7) cathode-follower modulator cathode (pin 3), feeding R8 (100 kΩ) into V1's cathode" }
-  P2B: { chart: null, note: "V2B (12AX7) oscillator anode (pin 6, R9 220 kΩ) — OS/051 prints a 145–165 V swing for the running oscillator; quiescent (tremolo off) simulation sits at 161 V, inside that range" }
+  P2B: { chart: null, note: "V2B (12AX7) oscillator anode (pin 6, R9 220 kΩ) — OS/051 prints a range, 145–165 V, most likely the swing of the running oscillator; quiescent (tremolo off) simulation sits at 161 V, inside that range" }
   K2B: { chart: 1.7, tol_pct: 20, note: "V2B (12AX7) oscillator cathode (pin 8, R12 3.3 kΩ || C5 25 µF)" }
   NPS2: { chart: null, note: "phase-shift ladder midpoint (C7/C8/R13/R10/footswitch junction) with SW3 open; ~23 V from the 10 MΩ / 1 MΩ divider off BP2" }
-  K4:  { chart: 8.5, tol_pct: 20, note: "V4 (EL84) cathode (pin 3, R17 180 Ω || C12 25 µF 12 V) — single-ended bias" }
+  K4:  { chart: 8.5, tol_pct: 20, note: "V4 (EL84) cathode (pin 3, R17 || C12 25 µF 12 V). R17 is taken as 180 Ω; its middle digit is unclear and 150 Ω, the other reading, simulates at 8.0 V" }
