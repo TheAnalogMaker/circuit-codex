@@ -246,6 +246,12 @@ UNCHECKED_NETWORKS = {
             "treble path and 0.01 uF cut: the tone wiper sits on the 1 MOhm volume top "
             "lug, one end bleeds to ground through 0.01 uF and the other reaches the "
             "volume wiper through 0.002 uF (Ampeg R-12-R, May 1961). No lab model.",
+    "ga40t": "Single-knob blend on the direct-coupled V2A/V2B plate mixer: 2 MOhm "
+             "audio Tone pot (R25) hangs its wiper on the mixer node (R12/R24 220 kOhm "
+             "into grounded R52 68 kOhm || C13 750 pF), with one end bleeding to ground "
+             "through C12 (0.02 uF) and the other reaching V2B's plate through C11 "
+             "(0.001 uF), plus fixed bridged-T shaping ahead of each channel's volume "
+             "control. No lab model.",
     "s6424": "Two independent per-channel three-terminal 500 kOhm Tone dividers (R27 "
              "with C15 0.0033 uF on channel 1, R28 with C25 0.0033 uF on channel 2): "
              "each channel's Volume wiper feeds its Tone pot's top lug, the bottom lug "

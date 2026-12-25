@@ -581,6 +581,46 @@ def main() -> None:
         emit_triode(cg7, {"cgk": 2.3, "cgp": 4.0, "cpk": 2.2}, "") + "\n"
     (MODELS_DIR / "6cg7.inc").write_text(txt)
 
+    # ---- 6EU7: high-mu low-noise / low-hum nine-pin twin triode (mu=100),
+    #      Gibson's early-1960s preamp and phase-inverter bottle (GA-40T).
+    #      RCA 6EU7 data sheet (DATA 1, 8-60) prints TWO Class-A1 amplifier
+    #      columns, values for each unit:
+    #        Va=100 V, Vg=-1 V -> Ia=0.5 mA, gm=1250 umho, rp=80000 ohm, mu=100
+    #        Va=250 V, Vg=-2 V -> Ia=1.2 mA, gm=1600 umho, rp=62500 ohm, mu=100
+    #      These are the exact same two Class-A1 operating points as the 12AX7;
+    #      unlike the 12AX7's 9A basing, the 6EU7 uses 9LS basing (pins 1-2
+    #      6.3 V / 0.3 A heater with no centre tap, pin 3 NC, unit 2 on 4/5/6,
+    #      unit 1 on 7/8/9) to keep heater leads clear of the grids, and carries
+    #      design-maximum ratings (330 V, 1.2 W) and lower interelectrode
+    #      capacitances (Cgp=1.5 pF, Cgk=1.6 pF, Cpk=0.2 pF).
+    #      Two-point fit (same v1 treatment as 12AX7 — holding both tabulated
+    #      plate voltages with MU=100, EX=1.5 fixed; KP, KG1, KVB fitted so Ia
+    #      is exact at 250 V/-2 V and 100 V/-1 V and gm is exact at 250 V/-2 V).
+    #      Unfitted check: rp at 250 V/-2 V reads 61.5 kohm vs RCA's 62.5 kohm
+    #      (1.6% low); gm at 100 V/-1 V reads 800 umho vs 1250 umho (-36%), the
+    #      same single-exponent Koren residual documented on 12AX7.
+    eu7 = fit_triode_multipoint(
+        "6EU7", mu=100.0,
+        ia_points=[(250.0, -2.0, 1.2e-3), (100.0, -1.0, 0.5e-3)],
+        gm_anchor=(250.0, -2.0, 1600e-6))
+    eu7_src = ("RCA 6EU7 data sheet, DATA 1, 8-60, Class A1 amplifier "
+               "characteristics; https://frank.pocnet.net/sheets/049/6/6EU7.pdf")
+    txt = common_header("6EU7 high-mu twin triode (one section)",
+                        "Va=250 V, Vg=-2 V -> Ia=1.2 mA, gm=1600 umho AND "
+                        "Va=100 V, Vg=-1 V -> Ia=0.5 mA (mu=100); two-point fit",
+                        ["Low-noise, low-hum high-mu twin triode on 9LS basing (6.3 V /",
+                         "0.3 A heater on pins 1-2 with no centre tap; pin 3 NC; unit 2",
+                         "K/G/P on 4/5/6; unit 1 P/G/K on 7/8/9 — NOT pin-compatible",
+                         "with 12AX7). Capacitances from RCA DATA 1: Cgp=1.5 pF,",
+                         "Cgk+h=1.6 pF, Cpk+h=0.2 pF.",
+                         "Unfitted checks: rp at 250 V/-2 V reads 61.5 kohm vs 62.5 kohm",
+                         "printed (-1.6%); gm at 100 V/-1 V reads 800 umho vs 1250 umho",
+                         "printed (-36%, single-exponent Koren limit shared with 12AX7).",
+                         "Node order: P G K. Basing 9LS (reference/tubes/6eu7.yaml)."],
+                        source=eu7_src) + "\n" + \
+        emit_triode(eu7, {"cgk": 1.6, "cgp": 1.5, "cpk": 0.2}, "") + "\n"
+    (MODELS_DIR / "6eu7.inc").write_text(txt)
+
     # ---- 6V6GT: Va=250, Vg2=250, Vg1=-12.5 -> Ia=45 mA, Ig2=4.5 mA, gm=4100 umho
     v6 = fit_pentode("6V6GT", mu=9.6, vp=250.0, vg2=250.0, vg1=-12.5,
                      ia=45e-3, ig2=4.5e-3, gm=4100e-6)
@@ -1111,6 +1151,7 @@ Cak A K 4p
     print(f"  6SC7:  MU={sc7.mu:g} KP={sc7.kp:.6g} KG1={sc7.kg1:.6g} EX={sc7.ex:g} KVB={sc7.kvb:g}")
     print(f"  6SL7GT: MU={sl7.mu:g} KP={sl7.kp:.6g} KG1={sl7.kg1:.6g} EX={sl7.ex:g} KVB={sl7.kvb:g}")
     print(f"  6SN7GT: MU={sn7.mu:g} KP={sn7.kp:.6g} KG1={sn7.kg1:.6g} EX={sn7.ex:g} KVB={sn7.kvb:g}")
+    print(f"  6EU7:  MU={eu7.mu:g} KP={eu7.kp:.6g} KG1={eu7.kg1:.6g} EX={eu7.ex:g} KVB={eu7.kvb:.6g} (two-point)")
     print(f"  6V6GT: MU={v6.mu:g} KP={v6.kp:.6g} KG1={v6.kg1:.6g} KG2={v6.kg2:.6g} KVB={v6.kvb:g}")
     print(f"  5Y3GT: PERV={perv:.6g}")
     print(f"  5881:  MU={p5881.mu:g} KP={p5881.kp:.6g} KG1={p5881.kg1:.6g} KG2={p5881.kg2:.6g}")

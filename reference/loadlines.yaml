@@ -1979,6 +1979,32 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga40t'
+  name_style: Gibson GA-40T Les Paul-style
+  tube: '7591'
+  tube_lettered: '7591'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 425.023
+  screen_node: BP2
+  screen_v: 415.882
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -20.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -20.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: TF-P-6417 — Push-pull output transformer into 8 Ω speaker (S-7414-2 12-inch)
+  sim_ip_ma: 39.4961
+  sim_ig2_ma: 3.7662
 - amp: 'ga5-skylark'
   name_style: Gibson GA-5 Skylark-style
   tube: '6V6GT'

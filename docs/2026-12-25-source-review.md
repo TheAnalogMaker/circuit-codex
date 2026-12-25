@@ -161,3 +161,20 @@ Every connection matched. Fixed:
 
 Open: a few cathode voltages are blotted. The sheet joins the pilot lamp to two points of its heater
 winding; we draw one reading.
+
+### GA-40T (Gibson schematic, one page, no layout)
+
+Apart from the mains voltage, the part values match the factory drawing.
+
+Fixed:
+
+- The input jacks' switch contacts were wired so that an unused jack loaded the other. They run in series
+  and ground the tube's grid when both jacks are empty.
+- The polarity switch had one position wired. It has two, one for each mains lead.
+- Tone, Speed and the internal tremolo trim worked backwards. The drawing marks no direction, so
+  clockwise for more is our reading.
+- The mains voltage is 117 V, not 119 V.
+
+Open: the first digit of R50 cannot be read (we give 4.7K) and R4 is blurred (1.5K fits the printed
+voltages). The two printed second-stage plate voltages cannot hold with the resistors as drawn, so the
+sheet shows our simulated figure there.

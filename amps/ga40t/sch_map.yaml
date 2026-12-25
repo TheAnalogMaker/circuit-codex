@@ -1,0 +1,31 @@
+# amps/ga40t/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/ga40t/schematic.kicad_sch and amps/ga40t/netlist.cir.
+
+anchors:
+  T2.1: PL                 # OT primary, V5 plate end; both plate ends share one modelled node
+  T2.2: BP1                # OT primary centre tap (+430 V, post-choke C26b)
+  T2.3: PL                 # OT primary, V6 plate end (equal currents, equal volts)
+
+series_bridge:
+  S1c: "standby switch section — closed in play mode, joining R47 (15 kΩ) to BP3 (+305 V)"
+  J1a: "Channel I upper jack's own contact — closed while the jack is empty, the state netlist.cir models"
+  J2a: "Channel I lower jack's own contact — closed while the jack is empty"
+  J3a: "Channel II upper jack's own contact — closed while the jack is empty"
+  J4a: "Channel II lower jack's own contact — closed while the jack is empty"
+
+element_pins:
+  # netlist ROT (63 Ω, estimated) lumps both OT half-primaries in parallel,
+  # centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+  # V2A and V2B grids return through 100 kΩ stoppers (R10, R22) to the wipers
+  # of the 500 kΩ-A Volume pots (R8, R20), whose cold lugs are grounded.
+  R8:  [R8.2, R8.3]
+  R20: [R20.2, R20.3]
+
+# Input contacts: each channel's grid goes to ground through the two jacks'
+# contacts in series (J1a then J2a; J3a then J4a). They are separate from the
+# tips, so with the jacks empty the grid is node 0 and the tips are TJ1..TJ4.
+#
+# V3A (12AU7 tremolo bulb driver) and V4B (6EU7 tremolo oscillator) are excluded
+# in meta.yaml sections: and omitted from netlist.cir.
