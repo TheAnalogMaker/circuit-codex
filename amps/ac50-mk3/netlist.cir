@@ -21,11 +21,10 @@
 *     anchor EL34 model's screen term sits at 0 mA idle, so a physical choke
 *     carrying real idle screen current has lower DCR). BP2 agrees with 460 V
 *     by construction and is not an independent check.
-*   - T2 (3.5 k anode-to-anode OT) prints +450 V at both EL34 anodes, 20 V
-*     below the +470 V centre tap, and no winding resistance. ROT (213 Ohm) is
-*     an ESTIMATE sized to that 20 V drop with both half-primaries lumped into
-*     one resistor carrying both plate currents (93.6 mA total), so V4 and V5
-*     plates share node PL and agree with 450 V by construction.
+*   - T2 (3.5 k anode-to-anode OT) prints no winding resistance and OS/072
+*     prints no figure at the EL34 anodes, so both anodes sit on BP1 here.
+*   - The "450V" beside each EL34 stands just under pin 4 and its 100 Ohm
+*     resistor, with no leader line. It is read here as the screen voltage.
 *   - NBIAS (C22-, after R44/R45 from -200 V) is driven at the printed -50 V.
 *     The drawing's preset bias divider (RV4 and RV5, 25 k lin each, in
 *     parallel above R23 12 k to ground) gives an adjustment window of -24.5 V
@@ -50,8 +49,6 @@ VBIAS NBIAS 0 DC -50
 C27 BP1 0 32u
 RCHOKE BP1 BP2 550
 C28 BP2 0 32u
-* Output transformer half-primaries lumped (DCR estimate for printed 470 -> 450 V)
-ROT BP1 PL 213
 
 * Shared EL34 screen supply off BP2 (+460 V)
 R29 BP2 SG 750
@@ -131,11 +128,11 @@ RV4B W4 NBIAS 8.45k
 C11 PPIA NG4 0.1u
 R24 W5 NG4 220k
 R26 NG4 G4 1k
-XV4 PL SG4 G4 KV4 EL34
+XV4 BP1 SG4 G4 KV4 EL34
 R27 KV4 0 47
 
 C13 PPIB NG5 0.1u
 R22 W4 NG5 220k
 R25 NG5 G5 1k
-XV5 PL SG5 G5 KV5 EL34
+XV5 BP1 SG5 G5 KV5 EL34
 R28 KV5 0 47

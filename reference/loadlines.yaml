@@ -1553,12 +1553,12 @@ stages:
   output_tubes: 2
   config: push-pull
   bias: fixed
-  plate_node: PL
-  plate_v: 450.054
+  plate_node: BP1
+  plate_v: 470.0
   screen_node: SG4
   screen_v: 460.048
   cathode_node: KV4
-  cathode_v: 2.201
+  cathode_v: 2.204
   rk_total: 23.5
   rk_per_tube: 47.0
   grid_node: G4
@@ -1572,7 +1572,7 @@ stages:
   ot_primary_approx: false
   ot_primary_note: '3.5 kΩ : 8 / 15 Ω — Push-pull output transformer (printed 3.5K anode to anode; 0,
     8 Ω and 15 Ω loudspeaker taps)'
-  sim_ip_ma: 46.8205
+  sim_ip_ma: 46.8896
   sim_ig2_ma: 0.0
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style

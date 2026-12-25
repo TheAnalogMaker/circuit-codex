@@ -23,9 +23,9 @@ lineage:
 conventions:
   designators: sequential   # JMI factory designators (R1–R47, C1–C28, RV1–RV8, V1–V6, T1–T2, L1); R36 is duplicated on OS/072 (numbered R36a/R36b here), and unnumbered parts take sequential refs (R48, D1–D5, F1–F2, SW1–SW2, SEL1, J1–J4, SPK1)
 sources:
-  - desc: "JMI (Jennings Musical Industries), \"A.C 50/4 AMPLIFIER MK III\" (drawing OS/072, Issue 1 dated 7 January 1965, Issue 2 dated 14 October 1965 adding the Brimistor, Issue 3 dated 1 December 1965 changing C17 from 100 pF to 150 pF and adding the Brilliant switch). Supplies every component value, reference designator, valve pin number, power and output transformer rating (380 V 250 mA HT, 6.3 V 4 A heaters, 3.5 kΩ anode-to-anode output with 8 Ω and 15 Ω taps), and working DC voltages annotated beside the circuit. Three caveats on this sheet: the draughtsman duplicated R36 on both V1b's 100 kΩ anode load and its 1.5 kΩ cathode resistor (split here as R36a and R36b); the bias rectifier diode BY100 is drawn reversed relative to the printed −200 V and −50 V rails and every bias electrolytic's polarity mark (drawn in working polarity here); and this archived colour scan carries later pencilled shop notes (\".01uf .005uf\") beside C11 and C13 that are not part of the drawing. Not reproduced here; archived at the Vox AC50 website."
+  - desc: "JMI (Jennings Musical Industries), \"A.C 50/4 AMPLIFIER MK III\" (drawing OS/072, Issue 1 dated 7 January 1965, Issue 2 dated 14 October 1965 adding the Brimistor, Issue 3 dated 1 December 1965 changing C17 from 100 pF to 150 pF and adding the Brilliant switch). Supplies every component value, reference designator, valve pin number, power and output transformer rating (380 V 250 mA HT, 6.3 V 4 A heaters, 3.5 kΩ anode-to-anode output with 8 Ω and 15 Ω taps), and working DC voltages annotated beside the circuit. Two caveats on this sheet: the draughtsman duplicated R36 on both V1b's 100 kΩ anode load and its 1.5 kΩ cathode resistor (split here as R36a and R36b); and this archived colour scan carries later handwritten notes (\".01uf .005uf\") beside C11 and C13 that are not part of the drawing. Not reproduced here; archived at the Vox AC50 website."
     url: "https://www.voxac50.org.uk/images/schematics/closeups/os072.jpg"
-  - desc: "JMI (Jennings Musical Industries), \"A.C 50/4 AMPLIFIER MK III\" (drawing OS/072, Issue 3 dated 1 December 1965). Black-and-white copy used to cross-check legibility: confirms clean 0.1 µF markings on C11 and C13 without the pencilled shop notes, and resolves R13 as 10 kΩ where a fold crosses the first digit on the colour scan. Not reproduced here; archived at Schematic Heaven."
+  - desc: "JMI (Jennings Musical Industries), \"A.C 50/4 AMPLIFIER MK III\" (drawing OS/072, Issue 3 dated 1 December 1965). Black-and-white copy used to cross-check legibility: confirms clean 0.1 µF markings on C11 and C13 without the handwritten notes, and resolves R13 as 10 kΩ where a fold crosses the first digit on the colour scan. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/voxamps/ac50_1.pdf"
   - desc: "Vox AC50 archive, \"The Vox AC50 Amplifier - dating AC50s\". Supplies the 1965–1968 JMI production span for the silicon-rectified Mark 3, the shift from GZ34 to silicon diodes from early 1965, and production moving to Burndept Electronics in Erith."
     url: "https://www.voxac50.org.uk/dating.htm"
@@ -38,8 +38,8 @@ sources:
 verification:
   status: draft   # Working DC voltages are annotated beside the circuit on OS/072
                   # rather than tabulated in a formal valve-voltage chart, and
-                  # V1a/V1b's printed cathode figures (12 V / 3.5 V) do not close
-                  # with Kirchhoff's law against their own printed anode drops
+                  # V1a/V1b's printed cathode figures (12 V / 3.5 V) are 17-20% above
+                  # what their own printed anode drops imply at nominal values
                   # (300 V -> 200 V across 47 kOhm implies 10.0 V across 4.7 kOhm;
                   # 300 V -> 100 V across 100 kOhm implies 3.0 V across 1.5 kOhm),
                   # leaving V1a's cathode simulated at 9.21 V (-23.2% vs 12 V).

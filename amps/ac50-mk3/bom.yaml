@@ -13,7 +13,7 @@
 #      high stability) and all non-electrolytic/non-mica capacitors 400 V
 #      polystyrene unless shown (C8, C15, C17, C21 are marked S/M for silver
 #      mica; C26 is 1500 V).
-notes: "Default ratings from the drawing's lower-left notes: resistors are 1 W, 10% unless marked otherwise (R29 and R32 are 3 W; R15 and R18 are specified high stability), and unrated film capacitors are 400 V polystyrene unless marked otherwise (C8, C15, C17 and C21 are marked silver mica; C26 is 1500 V). The drawing duplicates designator R36 on both V1b's 100 kΩ anode load and its 1.5 kΩ cathode resistor; they are listed as R36a and R36b here. The bias diode D5 (BY100) is drawn reversed on OS/072 relative to its printed −200 V and −50 V rails and every bias electrolytic's polarity mark, and is drawn in working polarity on our schematic. Pencilled shop notes (\".01uf .005uf\") beside C11 and C13 on the archived colour scan are absent from the clean B&W copy and are not part of the drawing. No pilot lamp or cabinet speaker is drawn on OS/072."
+notes: "Default ratings from the drawing's lower-left notes: resistors are 1 W, 10% unless marked otherwise (R29 and R32 are 3 W; R15 and R18 are specified high stability), and unrated film capacitors are 400 V polystyrene unless marked otherwise (C8, C15, C17 and C21 are marked silver mica; C26 is 1500 V). The drawing duplicates designator R36 on both V1b's 100 kΩ anode load and its 1.5 kΩ cathode resistor; they are listed as R36a and R36b here. Later handwritten notes (\".01uf .005uf\") beside C11 and C13 on the archived colour scan are absent from the black-and-white copy and are not part of the drawing. No pilot lamp or cabinet speaker is drawn on OS/072."
 items:
   # --- Normal channel inputs & V1a (ECC82) ---
   - { ref: J1, part: "Switched jack socket", value: "1/4 in", role: "Normal channel input 1 (shunt grounded to sleeve)" }
@@ -90,7 +90,7 @@ items:
   - { ref: R29, part: "Power resistor", value: "750 Ω · 3 W", role: "Shared EL34 screen dropper from 460 V rail" }
   - { ref: R31, part: "Resistor", value: "100 Ω · 1 W", role: "V4 screen-grid stopper" }
   - { ref: R30, part: "Resistor", value: "100 Ω · 1 W", role: "V5 screen-grid stopper" }
-  - { ref: R32, part: "Power resistor", value: "470 Ω · 3 W", role: "Permanent safety load across T2 15 Ω and 0 speaker terminals" }
+  - { ref: R32, part: "Power resistor", value: "470 Ω · 3 W", role: "Permanent load across T2 15 Ω and 0 speaker terminals" }
   # --- Power supply, bias rectifier & decoupling ---
   - { ref: R6, part: "Resistor", value: "22 kΩ · 1 W", role: "Preamp dropper, 390 V (C4) → 300 V (C3) for V1a and V1b" }
   - { ref: R13, part: "Resistor", value: "10 kΩ · 1 W", role: "Normal channel rail dropper, 460 V → 390 V (C4)" }
@@ -113,7 +113,7 @@ items:
   - { ref: R47, part: "Resistor", value: "220 kΩ · 1 W", role: "Bias dropper equalizing resistor across C25" }
   - { ref: C24, part: "Electrolytic capacitor", value: "4 µF · 350 V", role: "Bias capacitive dropper upper section (+ to C25−, − to −200 V)" }
   - { ref: R46, part: "Resistor", value: "220 kΩ · 1 W", role: "Bias dropper equalizing resistor across C24" }
-  - { ref: D5, part: "Silicon rectifier diode", value: "BY100", role: "Bias clamp/rectifier diode (−200 V to ground; drawn reversed on OS/072, corrected to working polarity here)" }
+  - { ref: D5, part: "Silicon rectifier diode", value: "BY100", role: "Bias clamp/rectifier diode (anode at the −200 V node, cathode to ground)" }
   - { ref: R45, part: "Resistor", value: "33 kΩ · 1 W", role: "Bias supply first RC filter dropper (−200 V → C23−)" }
   - { ref: C23, part: "Electrolytic capacitor", value: "8 µF · 150 V", role: "Bias supply first filter capacitor (+ to ground)" }
   - { ref: R44, part: "Resistor", value: "33 kΩ · 1 W", role: "Bias supply second RC filter dropper (C23− → −50 V)" }
@@ -126,11 +126,11 @@ items:
   - { ref: V4, part: "Power tube", value: "EL34", role: "Push-pull output pentode, upper (pins 1 & 8 tied to R27)" }
   - { ref: V5, part: "Power tube", value: "EL34", role: "Push-pull output pentode, lower (pins 1 & 8 tied to R28)" }
   # --- Transformers, fuses, switches, terminals ---
-  - { ref: T1, part: "Power transformer", value: "380 V · 250 mA HT secondary · 6.3 V · 4 A CT heaters · primary 0/115/160/205/225/245 V", role: "Mains/HT power transformer (core grounded)" }
+  - { ref: T1, part: "Power transformer", value: "380 V · 250 mA HT secondary · 6.3 V · 4 A CT heaters · primary 0/115/160/205/225/245 V", role: "Mains/HT power transformer (the broken line drawn beside the core, normally a screen, is grounded)" }
   - { ref: T2, part: "Output transformer", value: "3.5 kΩ : 8 / 15 Ω", role: "Push-pull output transformer (printed 3.5K anode to anode; 0, 8 Ω and 15 Ω loudspeaker taps)" }
   - { ref: SW1a, part: "Toggle switch", value: "DPST", role: "Mains on/off switch, live pole (one DPST switch, two ganged poles)" }
   - { ref: SW1b, part: "Toggle switch", value: "DPST", role: "Mains on/off switch, neutral pole — second pole of SW1a, not a second switch" }
   - { ref: F1, part: "Fuse", value: "3 A anti-surge", role: "Mains fuse (printed F.S.1. 3A ANTI-SURGE)" }
   - { ref: F2, part: "Fuse", value: "750 mA", role: "HT negative-return fuse between bridge − and ground (printed F.S.2. 750mA.)" }
   - { ref: SEL1, part: "Voltage selector plug", value: "115/160/205/225/245 V", role: "Mains primary voltage selector (printed V.S.P.)" }
-  - { ref: SPK1, part: "Speaker terminals", value: "15 / 8 / 0 Ω", role: "Loudspeaker output terminals (printed L/S with 15 Ω, 8 Ω and 0 taps)" }
+  - { ref: SPK1, part: "Speaker terminals", value: "15 / 8 / 0 Ω", role: "Loudspeaker output terminals (printed L/S: three terminals, 15 Ω, 8 Ω and 0; drawn on our schematic as one outlet)" }

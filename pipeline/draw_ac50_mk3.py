@@ -16,8 +16,7 @@ push-pull output stage with 47 Ω cathode sensing resistors (R27/R28) and T2
 3.5 kΩ output transformer with permanent 470 Ω 3 W load R32.
 Bottom band: mains input (SW1, F1, SEL1, T1 380 V 250 mA / 6.3 V 4 A CT),
 4×BY100 bridge (F2 750 mA in negative return), CZ4 Brimistor, L1 8 H 100 mA
-choke, preamp droppers, and capacitive-dropper −200 V / −50 V bias supply
-(D5 BY100 drawn in working polarity; OS/072 draws it reversed).
+choke, preamp droppers, and capacitive-dropper −200 V / −50 V bias supply.
 """
 from pathlib import Path
 
@@ -392,21 +391,30 @@ s.wire(448, t2["pri_b"][1], t2["pri_b"][0], t2["pri_b"][1])
 s.wire(t2["ct"][0], t2["ct"][1], 452, t2["ct"][1])
 s.glabel("B+1", 452, t2["ct"][1], 180)
 
-# T2 secondary: permanent load R32 470 Ω 3 W across 15 Ω and 0 + speaker terminals SPK1
-s.wire(t2["sec_h"][0], t2["sec_h"][1], 486, t2["sec_h"][1])
-s.junction(486, t2["sec_h"][1])
-s.wire(486, t2["sec_h"][1], 486, OT_Y - 3.81)
-s.sym("R", "R32", "470 3W", 486, OT_Y, lx=-11.5)
-s.wire(486, OT_Y + 3.81, 486, t2["sec_c"][1])
-s.wire(t2["sec_c"][0], t2["sec_c"][1], 486, t2["sec_c"][1])
-s.junction(486, t2["sec_c"][1])
-s.wire(486, t2["sec_c"][1], 486, t2["sec_c"][1] + 5.0)
-s.gnd(486, t2["sec_c"][1] + 5.0)
+# T2 secondary: permanent load R32 470 Ω 3 W across 15 Ω and 0 + speaker outlet SPK1.
+# The leads fan out so R32 stands clear between them.
+SEC_X = t2["sec_h"][0] + 4.0
+Y_H, Y_C = OT_Y - 9.0, OT_Y + 9.0
+s.wire(t2["sec_h"][0], t2["sec_h"][1], SEC_X, t2["sec_h"][1])
+s.wire(SEC_X, t2["sec_h"][1], SEC_X, Y_H)
+s.wire(SEC_X, Y_H, 492, Y_H)
+s.junction(492, Y_H)
+s.wire(492, Y_H, 492, OT_Y - 3.81)
+s.sym("R", "R32", "470 3W", 492, OT_Y, lx=2.6)
+s.wire(492, OT_Y + 3.81, 492, Y_C)
+s.wire(t2["sec_c"][0], t2["sec_c"][1], SEC_X, t2["sec_c"][1])
+s.wire(SEC_X, t2["sec_c"][1], SEC_X, Y_C)
+s.wire(SEC_X, Y_C, 492, Y_C)
+s.junction(492, Y_C)
+s.wire(492, Y_C, 492, Y_C + 5.0)
+s.gnd(492, Y_C + 5.0)
 
-spk = s.jack("SPK1", "15/8/0 Ω", 502, t2["sec_h"][1] + 2.54, lx=3.0, ly=-6.6)
-s.wire(486, t2["sec_h"][1], spk["tip"][0], t2["sec_h"][1])
-s.wire(486, t2["sec_c"][1], spk["sleeve"][0], t2["sec_c"][1])
-s.text("L/S taps: 15 Ω, 8 Ω, 0 (R32 across 15 Ω–0)", 456, 126, 1.05)
+spk = s.jack("SPK1", "15/8/0 Ω", 512, OT_Y, lx=-1.0, ly=-6.6)
+s.wire(492, Y_H, spk["tip"][0], Y_H)
+s.wire(spk["tip"][0], Y_H, spk["tip"][0], spk["tip"][1])
+s.wire(492, Y_C, spk["sleeve"][0], Y_C)
+s.wire(spk["sleeve"][0], Y_C, spk["sleeve"][0], spk["sleeve"][1])
+s.text("L/S on OS/072 is three terminals, 15 Ω, 8 Ω and 0; SPK1 and R32 are drawn across 15 Ω and 0, and the 8 Ω tap is not drawn", 456, 126, 1.05)
 
 # ============================ POWER SUPPLY =================================
 PY = 232.0
@@ -433,7 +441,7 @@ t1 = s.pt("T1", "380V 250mA", 86, PY, lx=-6.5, ly=-12.5, heater_ct="internal")
 s.wire(sel1r, PY - 5.08, t1["pri1"][0], PY - 5.08)
 s.wire(sw1br, PY + 5.08, t1["pri2"][0], PY + 5.08)
 s.text("V.S.P. taps: 115 / 160 / 205 / 225 / 245 V", 28, PY + 18.0, 1.05)
-s.text("6.3 V 4 A CT heaters (CT grounded); T1 core grounded", 28, PY + 22.0, 1.05)
+s.text("6.3 V 4 A CT heaters (CT grounded); T1 screen grounded", 28, PY + 22.0, 1.05)
 
 # C26 0.05u 1500V across 380V secondary; HT_A / HT_B into bridge
 ht_a = t1["ht_a"]
@@ -599,7 +607,6 @@ s.sym("C", "C22", "8u 150V", 478, BS_Y + 3.81, lx=2.4)
 s.gnd(478, BS_Y + 7.62)
 s.wire(478, BS_Y, 488, BS_Y)
 s.glabel("-50V", 488, BS_Y, 0)
-s.text("D5 drawn in working polarity (OS/072 draws BY100 reversed)", 368, BS_Y + 22.0, 1.05)
 
 s.write(OUT, [
     "Vox AC50/4 Mark III-style (JMI OS/072, Issue 3) — ECC82 twin input, per-channel ECC83 CF Treble/Bass stacks, floating paraphase PI, fixed-bias EL34s.",

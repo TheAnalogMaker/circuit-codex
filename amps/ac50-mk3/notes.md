@@ -39,7 +39,7 @@ amplifier from input to power supply:
   grid stoppers (R26, R25) and 220 kΩ grid leaks (R24, R22). Each EL34 has its
   own 25 kΩ linear bias preset (RV5 for V4, RV4 for V5) wired in parallel above
   a shared 12 kΩ ground-return resistor (R23) and fed from the −50 V bias rail,
-  giving a safe adjustment span from −24.5 V to −50.0 V. Each EL34 cathode
+  giving an adjustment span from −24.5 V to −50.0 V. Each EL34 cathode
   (pins 1 and 8 strapped together) returns to ground through its own **47 Ω**
   resistor (R27, R28); the factory note instructs setting the presets for
   **2.2 V DC** across each 47 Ω resistor (46.8 mA per valve). Both screens draw
@@ -47,9 +47,10 @@ amplifier from input to power supply:
   individual 100 Ω stoppers (R31, R30).
 - **Output transformer and permanent load.** T2 is specified at 3.5 kΩ anode to
   anode with 0, 8 Ω and 15 Ω loudspeaker terminals. A **470 Ω · 3 W** resistor
-  (R32) stays permanently wired across the 15 Ω and 0 terminals to protect the
-  transformer if the amplifier is switched on without a speaker connected. There
-  is no global negative-feedback loop.
+  (R32) stays permanently wired across the 15 Ω and 0 terminals, probably to
+  protect the transformer if the amplifier is run without a speaker. Our
+  schematic draws one outlet across 15 Ω and 0 and leaves out the 8 Ω tap. No
+  negative feedback is taken from the output transformer.
 - **Silicon bridge HT and capacitive-dropper bias supply.** The mains primary
   offers five voltage-selector taps (115, 160, 205, 225 and 245 V) behind a
   two-pole mains switch (SW1) and a 3 A anti-surge fuse (F1). The 380 V, 250 mA
@@ -72,56 +73,56 @@ amplifier from input to power supply:
 - **Duplicated resistor number `R36`.** OS/072 prints `R36` on both V1b's
   100 kΩ anode load and its 1.5 kΩ cathode resistor. This page numbers them
   `R36a` (100 kΩ) and `R36b` (1.5 kΩ) so every part carries a unique reference.
-- **Bias rectifier diode drawn reversed on OS/072.** The drawing prints −200 V
-  and −50 V along the bias chain, places the positive leads of C22 and C23 on
-  ground, and places the positive leads of C24 and C25 toward the 380 V winding,
-  yet draws the BY100 diode symbol pointing from ground into the −200 V node.
-  Our schematic draws D5 in working polarity (cathode to ground, anode to
-  −200 V) to match every polarity mark and voltage on the sheet.
-- **Pencilled marks on the archived colour scan.** Later hand-pencilled notes
-  (".01uf .005uf") sit beside C11 and C13 on the archived colour blueprint scan.
-  The clean black-and-white Issue 3 copy confirms both capacitors are printed
-  0.1 µF, and our circuit follows the printed values.
+- **What the 450 V beside each EL34 refers to.** The figure stands just under pin
+  4 and its 100 Ω resistor, with no line leading to any electrode. This page
+  reads it as the screen voltage. That fits the parts: the 10 V drop from the
+  460 V rail through 750 Ω and 100 Ω is about 6 mA of screen current per valve.
+  Read as the anode voltage, it would need about 430 Ω in each half of the
+  output-transformer primary. The drawing prints no figure at the anodes.
+- **Handwritten marks on the archived colour scan.** Later handwritten notes
+  (".01uf .005uf") sit beside C11 and C13 on the colour scan, and an ohm sign
+  beside R32. The black-and-white copy of the same issue has none of them and
+  shows both capacitors printed as 0.1 µF, which our circuit follows.
 - **No voltmeter convention or winding resistances.** OS/072 annotates working
   DC voltages beside the circuit without stating a meter impedance, tolerance,
-  or transformer/choke DCR. In our simulation, the 8 H choke resistance
-  (550 Ω) and output-transformer primary resistance (213 Ω, both half-primaries
-  lumped) are estimates sized to reproduce the printed 470 V → 460 V and
-  470 V → 450 V drops. Note that 20 V across an EL34 output primary is higher
-  than a typical 50 W transformer's cold DCR, so the printed 450 V may also
-  include rounding.
-- **Kirchhoff closure on V1.** OS/072 prints 300 V at C3, 200 V at V1a's anode
+  or transformer/choke DCR. In our simulation the 8 H choke resistance (550 Ω)
+  is an estimate sized to reproduce the printed 470 V → 460 V drop. The output
+  transformer's winding resistance is left out, so the simulated EL34 anodes sit
+  at the 470 V of the centre tap.
+- **V1's cathode voltages.** OS/072 prints 300 V at C3, 200 V at V1a's anode
   (47 kΩ load → 2.13 mA) and 12 V at V1a's cathode (4.7 kΩ → 2.55 mA), whereas
   2.13 mA across 4.7 kΩ gives 10.0 V. Likewise V1b prints 100 V at its anode
   (100 kΩ → 2.00 mA) and 3.5 V at its cathode (1.5 kΩ → 2.33 mA), where 2.00 mA
-  gives 3.0 V.
+  gives 3.0 V. The drawing's general 10% resistor tolerance is wide enough to
+  cover both gaps, and the 12 V is clear on the colour scan. The black-and-white
+  copy has lost the thin "1" and seems to read 2 V.
 - **Single-anchor EL34 screen current.** At −41.4 V grid bias and 460 V on the
   screens, the site's EL34 model puts idle screen current at 0 mA (its screen
   term cuts off when Vg2/11 + Vg1 ≤ 0), so the simulated 750 Ω screen dropper
   shows no idle drop and the estimated choke DCR (550 Ω) absorbs the 10 V drop
   on the preamp current alone (~18.1 mA). A physical amplifier carries idle
   screen current through both L1 and R29.
-- **No board layout or pilot lamp.** OS/072 carries no pilot lamp, cabinet
+- **No board layout or pilot lamp.** OS/072 shows no pilot lamp, cabinet
   speaker specification or chassis layout; no board layout is drawn here.
 - **Power rating.** The 50 W figure comes from the model designation ("A.C
   50/4") and JMI's 50 W series rating; OS/072 prints no measured output power.
 
 ## Operating point
 
-BP1 (+470 V) and NBIAS (−50 V) are driven directly; BP2 (+460 V) and PL
-(+450 V) follow from the estimated choke and output-transformer resistances; and
-RV4/RV5 are trimmed to −41.38 V (within their −24.5 V to −50.0 V range) to hit
-the factory 2.20 V target across R27 and R28 (46.8 mA per EL34). Every other row
-below is an independent simulation result from the drawn component values:
+BP1 (+470 V) and NBIAS (−50 V) are driven directly; BP2 (+460 V) follows from
+the estimated choke resistance; and RV4/RV5 are trimmed to −41.38 V (within their
+−24.5 V to −50.0 V range) to hit the factory 2.2 V target across R27 and R28
+(46.8 mA per EL34). Every other row below is an independent simulation result from the drawn component values:
 
 | Node | Simulated | OS/072 printed | Difference |
 |---|---:|---:|---:|
 | BP1 (C27 reservoir / T2 CT) | 470.0 V | 470 V | driven |
-| BP2 (C28 post-choke) | 460.1 V | 460 V | estimate |
-| PL (V4, V5 anodes) | 450.1 V | 450 V | estimate |
+| BP2 (C28 post-choke) | 460.0 V | 460 V | estimate |
+| V4 / V5 anodes (on BP1) | 470.0 V | — | — |
+| V4 / V5 screens (pin 4) | 460.0 V | 450 V | +2.2% |
 | BPN (C4 Normal V2 rail) | 365.7 V | 390 V | −6.2% |
-| BPV1 (C3 V1 rail) | 279.9 V | 300 V | −6.7% |
-| BPB (C16 Brilliant V6 rail) | 399.6 V | — | — |
+| BPV1 (C3 V1 rail) | 279.8 V | 300 V | −6.7% |
+| BPB (C16 Brilliant V6 rail) | 399.5 V | — | — |
 | BPPI (C10 V3 PI rail) | 402.6 V | — | — |
 | V1a anode (ECC82) | 187.7 V | 200 V | −6.1% |
 | V1a cathode (4.7 kΩ) | 9.21 V | 12 V | −23.2% |
@@ -142,9 +143,9 @@ below is an independent simulation result from the drawn component values:
 Two details stand out in the table. First, V2a (241.3 V) and V6a (264.2 V)
 straddle the 250 V printed on both anodes because Normal's 10 kΩ dropper (R13)
 carries V1a and V1b in addition to V2, pulling BPN down to 365.7 V, while
-Brilliant's 10 kΩ dropper (R43) serves V6 alone and sits at 399.6 V. Second,
-this circuit is the first in this archive to exercise the 12AU7 (ECC82) model in
-a full operating-point simulation: V1a and V1b's simulated cathodes (9.21 V and
-2.91 V) sit within 8% and 3% of the 10.0 V and 3.0 V required by Kirchhoff's law
-from the drawing's own anode drops, even though they read −23.2% and −16.8%
-below the sheet's rounded 12 V and 3.5 V labels.
+Brilliant's 10 kΩ dropper (R43) serves V6 alone and sits at 399.5 V. Second,
+V1a's cathode is the one figure outside 20%. V1's supply simulates 20 V below the
+printed 300 V, and the site's 12AU7 model settles at 9.21 V, within 8% of the
+10.0 V that the drawing's own anode drop implies. The simulated screens show no
+drop from the 460 V rail because the EL34 model draws no screen current at this
+grid voltage.

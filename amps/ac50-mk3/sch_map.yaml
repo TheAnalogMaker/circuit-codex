@@ -3,9 +3,9 @@
 # against this sheet and against netlist.cir. See docs/schematic-nets.md.
 
 anchors:
-  T2.1: PL                 # OT primary, V4 plate end; both plate ends share one modelled node
+  T2.1: BP1                # OT primary, V4 plate end — primary DCR omitted (none printed)
   T2.2: BP1                # OT primary centre tap, on <B+1> (reservoir C27+)
-  T2.3: PL                 # OT primary, V5 plate end (equal currents, equal volts)
+  T2.3: BP1                # OT primary, V5 plate end
 
 symbols:
   # netlist RCHOKE BP1 BP2 550 Ohm is the filter choke's estimated winding
@@ -21,9 +21,6 @@ series_bridge:
   R34: "68 kΩ Brilliant input 2 grid stopper — netlist node 0 runs through it"
 
 element_pins:
-  # netlist ROT is both OT half-primaries lumped into one estimated resistor;
-  # the sheet draws the transformer as T2.
-  ROT: [T2.1, T2.2]
   # RV4 and RV5 are 25 kOhm linear bias presets split in the netlist into upper
   # (BTOP to wiper) and lower (wiper to NBIAS) halves to hit the 2.2 V cathode target.
   RV5A: [RV5.1, RV5.2]
@@ -39,5 +36,11 @@ netlist_undrawn:
   RGV2A: "V2a grid DC return through Normal volume pot RV1 (470 kΩ log); the sheet draws RV1, not a discrete resistor."
   RGV6A: "V6a grid DC return through Brilliant volume pot RV6 (470 kΩ log); the sheet draws RV6, not a discrete resistor."
 
-# Draft landing: leave unclaimed until reviewed by a maintainer.
-# schematic_claim: verified
+# schematic_claim is left out on purpose. The net check reports two findings here
+# that are limits of the check, not of the sheet, and both diodes stand the way
+# OS/072 draws them:
+#   D3  bridge low side, cathode on the winding, anode to ground through F2. The
+#       check walks from that winding end through R47, R46, R45 and R44 to the
+#       -50 V node and takes the bridge diode for the bias rectifier.
+#   D5  shunt bias rectifier: cathode to ground, anode at -200 V, fed through C25
+#       and C24. The check looks for the winding at the other terminal.
