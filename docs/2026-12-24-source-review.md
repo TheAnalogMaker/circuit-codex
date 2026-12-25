@@ -401,3 +401,11 @@ Open: the first digit of the resistor between the vibrato tube and the Intensity
 filled with ink. It looks like 8.2 MΩ on the schematic and 2.2 MΩ on the layout; the page
 draws 2.2 MΩ and says so. The vibrato tube is not simulated, so its supply simulates 12 %
 above the printed 350 V.
+
+### GA-5 Skylark (Gibson "GA-5" schematic; one drawing, two scans)
+
+Every connection and part value matched. Fixed:
+
+- The output tube's plate was simulated at the supply's 380 V. The drawing prints 375 V there.
+- The drawing prints no tube pin numbers. The page now says that the pins are the standard ones
+  and that the choice of 12AX7 half is ours.
