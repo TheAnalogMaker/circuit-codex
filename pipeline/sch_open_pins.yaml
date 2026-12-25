@@ -236,6 +236,9 @@ amps:
     - pin: VRBV.1
       reason: "The Vibrato-channel Bass control is a rheostat: the J-FC layout page wires only its wiper (to Treble CCW and the 0.1 µF cap) and its counter-clockwise end lug (to 0.033 µF and 6.8 kΩ), leaving the clockwise end lug bare."
       added: 2026-12-24
+  ac4:
+    - pin: RV2.1
+      reason: "The Tone control is a rheostat on JMI drawing OS/051: C11 feeds one end lug, the wiper goes to ground, and the other end lug is drawn open. The open end gives the least treble cut, so it is drawn here as the clockwise lug (our reading; the drawing marks no direction)."
   ga40t:
     - pin: R41.3
       reason: "Tremolo Frequency (R41, 1 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-40T sheet: R39 feeds the wiper, one end returns through foot pedal S2 to ground, and the other end lug is left open. Calling the open lug the counter-clockwise one (clockwise faster) is our reading."

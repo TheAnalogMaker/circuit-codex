@@ -1,0 +1,94 @@
+* AC4 (Vox AC4-style, JMI drawing OS/051 Issue 2) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of JMI drawing OS/051, "AC4 AMPLIFIER & DOMINO NORMAL", Issue 2
+* (see meta.yaml). No drawing reproduced.
+*
+* Reference designators R1-R17, C1-C12, VR1, RV2, RV3 and V1-V4 follow OS/051.
+*
+* SCOPE — all four amplifying valve sections in the chassis (V1 EF86, V2A 12AX7
+* cathode-follower modulator, V2B 12AX7 tremolo oscillator in its static /
+* tremolo-off DC operating point, and V4 EL84 single-ended output) are modelled.
+* Unlike circuits whose tremolo oscillator is AC-coupled and isolated at DC,
+* V2B's plate is DIRECT-COUPLED to V2A's grid, and V2A's cathode (+163 V
+* printed) feeds V1's cathode (+2.7 V printed) directly through R8 (100 kOhm),
+* supplying about nine tenths of V1's cathode current by the printed figures. Solving V2B at
+* its static DC point (C6/C7/C8 open at DC, equivalent to tremolo off) lets
+* ngspice derive V2B, V2A and V1 together without injecting any artificial bias
+* source.
+*
+* DC conventions:
+*  - BP1 = 270 V per OS/051's printed HT rail after R15 (1 kOhm 5 W) and C9
+*    (32 uF). The EZ80 rectifier V3, reservoir C10 and R15 sit ahead of BP1
+*    and are outside the DC operating-point model (the clean-room EZ80 model is
+*    verified independently in pipeline/test_models.py).
+*  - Output-transformer primary DCR is omitted, so V4's anode sits on BP1
+*    (OS/051 prints no voltage at V4's plate). V4's screen (pin 9) connects
+*    directly to BP1 with no screen stopper.
+*  - OS/051 draws two contacts on each input jack (tip and sleeve) and no shunt
+*    contact, so with nothing plugged in R1 and R2 end on open tips (nodes TIP1
+*    and TIP2) and R5 (1 MOhm) alone returns V1's grid to ground.
+*  - RV3 (1 MOhm Volume) provides V4's DC grid return to ground ahead of R16
+*    (5.6 kOhm); abstracted as RVOL (1 MOhm) because Tone/Volume sit behind
+*    DC-blocking capacitor C3 (0.05 uF).
+*  - R10 (10 MOhm) from BP2 to the C7/C8/R13 junction and R13 (1 MOhm) to
+*    ground carry ~23 uA of steady bleed current from BP2 (with SW3 in its drawn
+*    open position) and are modelled so BP2's total load matches OS/051.
+*  - R17 is modelled as 180 Ohm. Its middle digit is filled in on the scan and is
+*    shaped more like a 5, so 150 Ohm is the other reading. The printed 8.5 V
+*    means 47 mA through 180 Ohm (about 11 W at the EL84's anode) or 57 mA through
+*    150 Ohm (about 13 W, over the valve's 12 W rating). With 150 Ohm this
+*    netlist gives 8.0 V at K4, with 180 Ohm 8.5 V.
+*  - DC-open capacitors with both leads on named DC nodes (C1, C2, C4, C5, C8,
+*    C12) are included; they move no DC operating point and let
+*    verify_schematic_nets.py check their exact node placement.
+.include models/ef86.inc
+.include models/12ax7.inc
+.include models/el84.inc
+
+VBP1 BP1 0 DC 270
+
+* Preamp rail dropper: BP1 (270 V) -> R3 (22k) -> BP2 (260 V printed), C4 (8 uF)
+R3  BP1 BP2 22k
+C4  BP2 0   8u
+
+* --- V1 (EF86) pentode preamp ------------------------------------------------
+* R1 and R2 end on the open tips of J1 and J2; R5 is the only grid return.
+* The EF86 model ties g3 to the cathode; OS/051 numbers pin 8 and wires nothing
+* to it.
+R1  G1  TIP1 100k
+R2  G1  TIP2 100k
+R5  G1  0   1meg
+R6  BP2 P1  220k
+R4  BP2 S1  5.5meg
+C1  S1  0   0.1u
+XV1 P1  S1  G1  K1  EF86
+R7  K1  0   1.5k
+C2  K1  0   25u
+
+* --- V2 (12AX7) tremolo oscillator (V2B) + cathode-follower modulator (V2A) --
+* V2A plate and R9 (V2B plate load) both take 270 V (BP1) directly.
+* V2B plate (P2B) is direct-coupled to V2A grid; V2A cathode (K2A) injects
+* bias current into V1 cathode (K1) through R8 (100 kOhm).
+R9   BP1 P2B 220k
+XV2B P2B G2B K2B 12AX7
+R14  G2B 0   1meg
+R12  K2B 0   3.3k
+C5   K2B 0   25u
+
+* Phase-shift ladder bleed path off BP2 (R10 10M into R13 1M, C8 to V2B grid)
+R10  BP2 NPS2 10meg
+R13  NPS2 0   1meg
+C8   NPS2 G2B 0.01u
+
+* V2A cathode follower modulator
+XV2A BP1 P2B K2A 12AX7
+R8   K2A K1  100k
+
+* --- V4 (EL84) single-ended output stage -------------------------------------
+* Volume pot RV3 (1 MOhm) is V4's DC grid return ahead of R16 (5.6 kOhm).
+* Screen (pin 9) hangs directly on BP1 (270 V); anode sits on BP1 (OT DCR omitted).
+RVOL NG4 0   1meg
+R16  NG4 G4  5.6k
+XV4  BP1 BP1 G4  K4  EL84
+R17  K4  0   180
+C12  K4  0   25u

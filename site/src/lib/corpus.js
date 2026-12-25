@@ -1437,6 +1437,13 @@ const TONE_STACK_GATE_EXTRAS = [
     id: '6161', kind: 'single-knob', wiring: 'treble-cut',
     refs: { tonePot: 'VR3', cutCap: 'CT2' },
   },
+  {
+    // The Vox AC4 (JMI OS/051) places a 0.001 µF treble-cut capacitor (C11) in
+    // series with a 1 MΩ log rheostat (RV2, wiper grounded, clockwise lug open)
+    // across the C3 / RV3 volume-input node.
+    id: 'ac4', kind: 'single-knob', wiring: 'treble-cut',
+    refs: { tonePot: 'RV2', cutCap: 'C11' },
+  },
   // Two-knob networks the wiring gate walks lug for lug but this lab has NO
   // model for as drawn (TONE_STACK_UNMODELLED_WIRINGS). Declared so the drawings
   // are compared against their factory sheets; never plotted as the blackface

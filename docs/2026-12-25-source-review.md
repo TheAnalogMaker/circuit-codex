@@ -192,3 +192,19 @@ Fixed:
 
 Open: two printed cathode voltages (1.70 V and 12.5 V) cannot be right for those stages, so the sheet
 shows our simulated figures. A 50 Ω control is clearly printed but would do almost nothing.
+
+### AC4 (JMI drawing OS/051, issue 2, schematic only)
+
+Fixed:
+
+- Both input jacks were drawn with a contact that grounds the tip when empty. The drawing shows plain
+  two-contact jacks.
+- The mains switch was in one wire. The drawing switches both.
+- Turning up the Tone control dulled the sound. The drawing marks no direction, so clockwise for
+  brighter is our reading.
+- The heater winding is 6.5 V, not 6.3 V.
+
+Open: the output valve's cathode resistor reads 150 or 180 Ω. We use 180, which fits the printed 8.5 V.
+The wire from the tremolo oscillator to the valve it drives is missing from this scan, and the
+printed voltages agree with our joining it. The simulated EF86 anode is 84 V against 215 V printed,
+which comes from our model of that valve.
