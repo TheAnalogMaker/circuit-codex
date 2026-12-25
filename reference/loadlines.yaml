@@ -1546,6 +1546,34 @@ stages:
   ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer
   sim_ip_ma: 47.9413
   sim_ig2_ma: 5.1832
+- amp: 'ac50-mk3'
+  name_style: Vox AC50 Mk3-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 450.054
+  screen_node: SG4
+  screen_v: 460.048
+  cathode_node: KV4
+  cathode_v: 2.201
+  rk_total: 23.5
+  rk_per_tube: 47.0
+  grid_node: G4
+  grid_v: -41.378
+  grid_supply_node: W5
+  grid_supply_v: -41.378
+  grid_supply_basis: network
+  grid_supply_note: 'W5 is not itself a source: the netlist derives it from NBIAS (-50.0 V) through a
+    resistive network to ground, and grid_supply_v is that node''s simulated DC level.'
+  ot_primary_z: 3500.0
+  ot_primary_approx: false
+  ot_primary_note: '3.5 kΩ : 8 / 15 Ω — Push-pull output transformer (printed 3.5K anode to anode; 0,
+    8 Ω and 15 Ω loudspeaker taps)'
+  sim_ip_ma: 46.8205
+  sim_ig2_ma: 0.0
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style
   tube: '6L6GC'
