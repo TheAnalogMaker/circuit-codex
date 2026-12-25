@@ -17,7 +17,7 @@ topology:
   tone_stack: single-knob
 lineage:
   derived_from: []
-  influenced: []     # the 5C2 follows it (history/families/princeton.yaml); edge added when amps/5c2 lands
+  influenced: ["5c2"]
 conventions:
   designators: sequential   # the factory sheet uses shared item numbers 1–17 rather than unique designators; sequential refs are ours
 sources:

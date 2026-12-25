@@ -53,10 +53,15 @@ models:
     output: "single-ended 6V6"
     tubes: [6SC7, 6V6GT, 5Y3GT]
     key_change: >
-      Wide-panel tweed cabinet; the single-ended 6V6 circuit and octal preamp
-      carry over from the 5B2 with detail component changes. Still pre-12AX7.
-    circuit_ref: null
+      Wide-panel tweed cabinet. The output stage stays a single-ended 6V6, but
+      the preamp is reworked around a 6SC7, whose two halves share one cathode,
+      where the 5B2 drawing shows a 6SL7. A fixed divider now joins the two
+      preamp stages, and the volume and tone controls move from between them to
+      after the second. Still pre-12AX7.
+    circuit_ref: "5c2"
     sources:
+      - desc: "Fender, \"Princeton\" Model 5C2 schematic (drawing code G-DH), read directly for values (archived at Schematic Heaven)"
+        url: "https://schematicheaven.net/fenderamps/princeton_5c2_schem.pdf"
       - desc: "EL34World schematic archive, Fender Princeton 5C2 sheet (indexed by designation)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5c2_schem.pdf"
   - designation: "5D2"

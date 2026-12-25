@@ -91,6 +91,32 @@ stages:
     6V6 load)'
   sim_ip_ma: 28.2493
   sim_ig2_ma: 2.4635
+- amp: '5c2'
+  name_style: Wide-panel Tweed Princeton-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: BP2
+  plate_v: 324.587
+  screen_node: BP3
+  screen_v: 245.279
+  cathode_node: K2
+  cathode_v: 15.036
+  rk_total: 500.0
+  rk_per_tube: 500.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: OT — Single-ended output (part number and impedances not printed on G-DH)
+  sim_ip_ma: 27.6538
+  sim_ig2_ma: 2.4172
 - amp: '5c4'
   name_style: Tweed Super-style
   tube: '5881'

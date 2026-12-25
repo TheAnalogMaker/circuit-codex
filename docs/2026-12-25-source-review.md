@@ -103,3 +103,17 @@ Every value and connection matched. Fixed:
 
 Open: the ¼ Meg plate resistors and one item number are blotted, so both are probable readings.
 The sheet prints no voltages. Ours are simulated from an assumed 340 V supply.
+
+### 5C2 Princeton (Fender sheet G-DH, schematic only)
+
+The part values match the factory drawing.
+
+Fixed:
+
+- One side of the output transformer's speaker winding was grounded. The drawing takes both leads to
+  the speaker only, and puts a ground on the speaker's frame.
+- Turning up the Tone control dulled the sound. The small bright capacitor is now at the clockwise
+  end. The drawing marks no direction, so that is our reading.
+- The Princeton history gave the wrong preamp change from the 5B2 (the 6SL7 became a 6SC7).
+
+Open: the drawing prints no voltages. Ours are simulated from an assumed 340 V supply.

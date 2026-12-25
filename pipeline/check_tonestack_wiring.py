@@ -379,6 +379,10 @@ UNCHECKED_NETWORKS = {
                 "Treble, 100 kOhm slope resistor into two 0.022 uF capacitors (one to the "
                 "Treble cold / Bass hot junction, one to the 1 MOhm log Bass wiper over a "
                 "10 kOhm foot resistor to ground; JMI OS/072). No lab preset yet.",
+    "5c2": "Single-knob blend after V1B (G-DH): the 1 M tone pot's wiper sits "
+           "on the 1 M volume pot's top lug with the 0.02 uF coupler, one end "
+           "bleeds to ground through 0.005 uF and the other reaches the volume "
+           "wiper and 6V6 grid through 500 pF. No lab model.",
 }
 
 
