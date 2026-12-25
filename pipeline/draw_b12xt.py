@@ -375,9 +375,9 @@ s.wire(338, v3a["k"][1], 338, k3a_y)
 s.junction(338, k3a_y)
 # C34 from screen (x=358, g2y) routed via x=370 clear of R55 to k3a_y
 s.wire(358, g2y, 370, g2y)
-s.wire(370, g2y, 370, g2y + 12)
-s.sym("C", "C34", ".1u", 370, g2y + 15.81, lx=2.2, ly=-0.6)
-s.wire(370, g2y + 19.62, 370, k3a_y)
+s.wire(370, g2y, 370, g2y + 4.19)
+s.sym("C", "C34", ".1u", 370, g2y + 8.0, lx=2.2, ly=-0.6)
+s.wire(370, g2y + 11.81, 370, k3a_y)
 s.wire(370, k3a_y, 338, k3a_y)
 # R58 10k NFB arriving from left into K3A
 l58, r58 = s.series_h("R", "R58", "10k", 322, k3a_y)
