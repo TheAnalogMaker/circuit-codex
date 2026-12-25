@@ -7,7 +7,7 @@ Redrawn from circuit facts; never a trace of a factory drawing.
 
 Sheet layout (left to right, top to bottom):
   * Top left:    Channel II — EF86 pentode preamp, grid-side passive Tone
-                 control (500k lin + .01u), four-stage .005u / 1M high-pass
+                 control (250k lin + .01u), four-stage .005u / 1M high-pass
                  filter, and 500k log Volume.
   * Middle left: Vibravox Unit No. 2 (B9G plug-in tremolo network) around the
                  chassis-mounted ECF82 pentode half (V2A, pins 2/3/6/7) and
@@ -18,7 +18,7 @@ Sheet layout (left to right, top to bottom):
                  cathode over 47k tail, no Top Cut and no NFB), cathode-biased
                  EL84 pair (10k grid stoppers, 220k 10% leaks, 100 ohm anode
                  stoppers, screens on post-choke B+1, shared 130 ohm 8W ||
-                 50u 50V cathode) and output transformer (15 / 8 / 0 ohm taps).
+                 50u cathode) and output transformer (15 / 8 / 0 ohm taps).
   * Bottom right: Mains transformer (250/230/200 V taps, 300-0-300 V 120 mA,
                  6.3 V 3 A, electrostatic shield), EZ81 rectifier, 16+16 uF
                  450 V dual can flanking the 8 H 120 mA choke, and two parallel
@@ -58,19 +58,21 @@ def switched_inputs(jrefs, rrefs, ys, leakref, gbx):
 
 # ============================== NOTES ======================================
 s.note("JMI drawing OS/005 (4-12-59) prints no DC voltages and no reference designators; designators here are functional. No Top Cut, no bias supply and no negative feedback. Both channels enter opposite grids of the 12AX7 long-tailed pair.")
-s.note("Vibravox Unit No. 2 passives (RO1, ROS1, ROS2, RM1, RM2, CM1, RDM, SW2, CP1–CP3, RP1–RP3, VR3) sit inside a separate plug-in box connected via a B9G plug and socket; both halves of V2 (ECF82, basing 9AE) and the external DPST tremolo footswitch (SW3A/SW3B) sit on the main chassis. Heaters (6.3 V · 3 A) are not drawn.")
+s.note("Vibravox Unit No. 2 passives (RO1, ROS1, ROS2, RM1, RM2, CM1, RDM, SW2, CP1–CP3, RP1–RP3, VR3) sit inside a separate plug-in box connected via a B9G plug and socket; both halves of V2 (ECF82, basing 9AE) and the external DPST tremolo footswitch (SW3A/SW3B) sit outside it. Heaters (6.3 V · 3 A) are not drawn; OS/005 earths one side of the heater line at ECF82 pin 4.")
+s.note("Voltages in italics are simulated from an assumed 315 V supply with the Vibravox unit unplugged. Plugged in, V2A adds its current to RK1 and loads B+R.")
+s.note("OS/005 is a schematic and shows no clockwise end on any control. Clockwise here is our reading: louder, brighter, faster.")
 
 # ====================== CHANNEL II — EF86 PREAMP ===========================
 s.caption("Channel II — EF86 preamp & high-pass LFO filter", 14, 21, 1.6)
 switched_inputs(["J1", "J2"], ["RIN1", "RIN2"], [34, 52], "RG1", 52)
 
-# Grid bus -> Channel II Tone (500k lin rheostat + 0.01u to ground) -> V1 g1
+# Grid bus -> Channel II Tone (250k lin rheostat + 0.01u to ground) -> V1 g1
 s.wire(52, 44, 80, 44)
 s.junction(52, 44)
 s.junction(64, 44)
 s.wire(64, 44, 64, 50)
-s.sym("POT", "VR1", "500k-B tone", 64, 53.81, lx=6.2, ly=-1.4)
-# wiper strapped to pin 1 (top): CW increases resistance to ground (brighter)
+s.sym("POT", "VR1", "250k-B tone", 64, 53.81, lx=6.2, ly=-1.4)
+# our reading (OS/005 shows no direction): wiper strapped to pin 1 (top): CW increases resistance to ground (brighter)
 s.wire(69.08, 53.81, 69.08, 49.0)
 s.wire(69.08, 49.0, 64, 49.0)
 s.junction(64, 49.0)
@@ -83,12 +85,12 @@ s.wire(80, 44, v1["g1"][0], 44)
 s.plate_load("RL1", "470k", v1["p"], "B+R")
 TEE_EF = v1["p"][1] - 3.48  # EF86 anode tap
 
-# EF86 anode -> LFO modulation port (B9G pin 9)
+# EF86 anode -> LFO modulation port
 s.junction(88, TEE_EF)
 s.wire(88, TEE_EF, 72, TEE_EF)
 s.glabel("EF86_P", 72, TEE_EF, 180)
 
-# EF86 screen grid (pin 1): 1M / 220k divider from B+R + port to Vibravox DEEP (B9G pin 3)
+# EF86 screen grid (pin 1): 1M / 220k divider from B+R + port to Vibravox DEEP
 s.wire(v1["g2"][0], v1["g2"][1], 104, v1["g2"][1])
 s.junction(104, v1["g2"][1])
 s.sym("R", "RS1", "1M", 104, v1["g2"][1] - 3.81, lx=2.6)
@@ -103,6 +105,10 @@ s.glabel("EF86_G2", 116, v1["g2"][1], 0)
 # EF86 cathode (pin 3, g3 pin 8 strapped): 1.5k || 25u 12V
 s.wire(88, v1["k"][1], 88, 56)
 s.shunt_rc("RK1", "1.5k", "CK1", "25u 12V", 88, 56)
+# ... shared with the ECF82 pentode cathode (V2A pin 7)
+s.wire(88, 56, 80, 56)
+s.junction(88, 56)
+s.glabel("EF86_K", 80, 56, 180)
 s.text("g3 (pin 8) tied to k", 74, 72.5, 1.1)
 
 # Four-stage 0.005u / 1M high-pass filter stripping LFO thump -> Channel II Volume
@@ -167,13 +173,15 @@ s.sym("R", "RO1", "220k", 88, Y_MOD - 5.81, lx=2.6)
 s.wire(88, Y_MOD, 88, Y_MOD - 2.0)
 s.wire(88, Y_MOD - 9.62, 88, 96)
 s.glabel("B+R", 88, 96, 90)
-# V2A cathode (pin 7) directly to chassis ground
+# V2A cathode (pin 7) joins the EF86 cathode line (pin 3, RK1 || CK1): OS/005
+# runs one line between them, broken with a gap at each wire it crosses
 s.wire(88, v2a["k"][1], 88, 140)
-s.gnd(88, 140)
-# V2A grid (pin 2) fed by phase-shift oscillator feedback (B9G pin 6)
+s.wire(88, 140, 80, 140)
+s.glabel("EF86_K", 80, 140, 180)
+# V2A grid (pin 2) fed by phase-shift oscillator feedback
 s.wire(v2a["g1"][0], 128, 72, 128)
 s.glabel("OSC_G1", 72, 128, 180)
-# V2A screen (pin 3): 330k / 100k voltage divider from B+R to ground (B9G pin 2)
+# V2A screen (pin 3): 330k / 100k voltage divider from B+R to ground
 s.wire(v2a["g2"][0], v2a["g2"][1], 106, v2a["g2"][1])
 s.junction(106, v2a["g2"][1])
 s.sym("R", "ROS1", "330k", 106, v2a["g2"][1] - 5.81, lx=2.6)
@@ -191,7 +199,7 @@ s.wire(124, Y_MOD, cp1l, Y_MOD)
 s.wire(cp1r, Y_MOD, 142, Y_MOD)
 s.junction(142, Y_MOD)
 
-# Leg 1: RP1 470k + VR3 2M lin Tremolo Speed (rheostat: wiper to pin 3 gnd so CW = faster)
+# Leg 1: RP1 470k + VR3 2M lin Tremolo Speed (rheostat: wiper to pin 3 gnd so CW = less resistance = faster; our reading)
 s.wire(142, Y_MOD, 142, 115)
 s.sym("R", "RP1", "470k", 142, 118.81, lx=-11.2)
 s.wire(142, 122.62, 142, 129)
@@ -255,7 +263,7 @@ s.wire(114, TEE_C1, 114, 192)
 s.sym("C", "CT2", ".022u", 114, 195.81, lx=2.8)
 s.wire(114, 199.62, 114, 206)
 s.sym("POT", "VR4", "250k-B tone", 114, 209.81, lx=6.2, ly=-1.4)
-# wiper strapped to pin 1 (top): CW increases resistance to ground (brighter)
+# our reading (OS/005 shows no direction): wiper strapped to pin 1 (top): CW increases resistance to ground (brighter)
 s.wire(119.08, 209.81, 119.08, 205.0)
 s.wire(119.08, 205.0, 114, 205.0)
 s.junction(114, 205.0)
@@ -341,7 +349,7 @@ for tee, cref, vref, glref, stref, raref, g1y in [
     s.glabel("B+1", 352, p["g2"][1], 0)
     el_plates[vref] = p["p"]
 
-# Shared EL84 cathode: 130 ohm 8W || 50 uF 50V
+# Shared EL84 cathode: 130 ohm 8W || 50 uF
 s.wire(336, 56.985, 336, 62)
 s.wire(336, 62, 348, 62)
 s.wire(336, 116.985, 336, 122)
@@ -349,7 +357,7 @@ s.wire(336, 122, 348, 122)
 s.wire(348, 62, 348, 128)
 s.junction(348, 122)
 s.sym("R", "RKO", "130 8W", 348, 131.81, lx=-13.8, ly=-0.4)
-s.sym("C", "CKO", "50u 50V", 358.0, 131.81, lx=2.8, ly=-0.4)
+s.sym("C", "CKO", "50u", 358.0, 131.81, lx=2.8, ly=-0.4)
 s.wire(348, 128, 358.0, 128)
 s.wire(348, 135.62, 358.0, 135.62)
 s.gnd(348, 135.62)
@@ -397,7 +405,7 @@ s.glabel("MAINS N", 216, 207.08, 180)
 sw1l, sw1r = s.switch("SW1", "mains", 232, 207.08, lx=-4.2, ly=5.2)
 s.wire(216, 207.08, sw1l, 207.08)
 s.wire(sw1r, 207.08, t1["pri2"][0], 207.08)
-s.text("6.3 V 3 A heater winding & E.S. shield on T1 (not drawn)", 216, 221, 1.1)
+s.text("T1 also has a 6.3 V 3 A heater winding and an earthed shield (not drawn); SEL1 is a link between 250, 230 and 200 V taps, shown at 230 V", 216, 221, 1.1)
 
 for pin, label in [("ht_a", "HT_A"), ("ht_ct", "GND"), ("ht_b", "HT_B")]:
     x, y = t1[pin]

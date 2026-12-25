@@ -2,11 +2,11 @@
 # Designators are FUNCTIONAL (the site's own): OS/005 prints component values
 # and valve designations only, with no reference designators.
 #
-# Every value, tolerance, wattage, taper and voltage rating listed below is
-# printed on OS/005. Ratings not printed on OS/005 (film-capacitor working
+# Values, tolerances, wattages, tapers and voltage ratings are read from OS/005.
+# Jack size, switch types and the A/B taper letters are this site's own. Ratings not printed on OS/005 (film-capacitor working
 # voltages, small-signal resistor wattages, transformer part numbers and output
 # primary impedance) are deliberately left unstated rather than invented.
-notes: "Values transcribed from JMI drawing OS/005 (4-12-59). Only the ratings printed on the drawing appear here: 8 W on the 130 Ω EL84 cathode resistor, 5% on the 100 kΩ inverter anode loads, 10% on the 220 kΩ EL84 grid leaks, working voltages on the electrolytic capacitors, and tapers (LIN. / LOG.) on the five controls. Parts inside the Vibravox Unit No. 2 dotted area connect to the main chassis through a B9G plug and socket; they are wired in full on the schematic and excluded from the static DC netlist. On the available scan, the second zero of the fourth 0.005 µF Channel II coupling cap (CHP4) and the final digit of the Channel I tone cap (CT2, read as 0.022 µF; possibly 0.025 µF) are partially broken."
+notes: "Values transcribed from JMI drawing OS/005 (4-12-59). Only the ratings printed on the drawing appear here: 8 W on the 130 Ω EL84 cathode resistor, 5% on the 100 kΩ inverter anode loads, 10% on the 220 kΩ EL84 grid leaks, working voltages on the electrolytic capacitors, and tapers (LIN. / LOG.) on the five controls. Parts inside the Vibravox Unit No. 2 dotted area connect to the main chassis through a B9G plug and socket; they are wired in full on the schematic and excluded from the static DC netlist. On the available scan, the second zero of the fourth 0.005 µF Channel II coupling cap (CHP4) and the final digit of the Channel I tone cap (CT2, read as 0.022 µF; possibly 0.025 µF) are partially broken, the third (CHP3) is overinked. The Channel II Tone value is read as 1/4 MΩ, but the lower figure is broken and 1/2 MΩ is possible. The Channel I cathode resistor is read as 820 Ω, but the first figure is broken and looks like a 3. The working voltage of the 50 µF EL84 cathode capacitor is not readable. OS/005 shows no clockwise end on any control; the directions here are our reading."
 items:
   # --- Channel II: EF86 pentode preamp ---
   - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel II input 1 (switched, shunt grounded)" }
@@ -14,12 +14,12 @@ items:
   - { ref: RIN1, part: "Resistor", value: "220 kΩ", role: "Channel II input 1 mixing resistor" }
   - { ref: RIN2, part: "Resistor", value: "220 kΩ", role: "Channel II input 2 mixing resistor" }
   - { ref: RG1, part: "Resistor", value: "1 MΩ", role: "EF86 (V1) control-grid leak" }
-  - { ref: VR1, part: "Linear potentiometer", value: "500 kΩ-B", role: "Channel II Tone — wired as a variable resistor from V1 grid in series with CT1 to ground (printed 1/2 MΩ LIN.)" }
+  - { ref: VR1, part: "Linear potentiometer", value: "250 kΩ-B", role: "Channel II Tone — wired as a variable resistor from V1 grid in series with CT1 to ground (read as 1/4 MΩ LIN.; the lower figure is broken and 1/2 MΩ is possible)" }
   - { ref: CT1, part: "Capacitor", value: "0.01 µF", role: "Channel II Tone treble-cut shunt capacitor" }
   - { ref: RL1, part: "Resistor", value: "470 kΩ", role: "EF86 (V1) anode load" }
   - { ref: RS1, part: "Resistor", value: "1 MΩ", role: "EF86 (V1) screen-grid upper divider resistor" }
   - { ref: RS2, part: "Resistor", value: "220 kΩ", role: "EF86 (V1) screen-grid lower divider resistor to ground" }
-  - { ref: RK1, part: "Resistor", value: "1.5 kΩ", role: "EF86 (V1) cathode bias resistor" }
+  - { ref: RK1, part: "Resistor", value: "1.5 kΩ", role: "EF86 (V1) cathode bias resistor, shared with the ECF82 pentode (V2A) cathode" }
   - { ref: CK1, part: "Electrolytic capacitor", value: "25 µF · 12 V", role: "EF86 (V1) cathode bypass" }
   - { ref: CHP1, part: "Capacitor", value: "0.005 µF", role: "Channel II high-pass filter stage 1 (strips tremolo LFO from EF86 anode)" }
   - { ref: RHP1, part: "Resistor", value: "1 MΩ", role: "Channel II high-pass filter stage 1 shunt to ground" }
@@ -27,7 +27,7 @@ items:
   - { ref: RHP2, part: "Resistor", value: "1 MΩ", role: "Channel II high-pass filter stage 2 shunt to ground" }
   - { ref: CHP3, part: "Capacitor", value: "0.005 µF", role: "Channel II high-pass filter stage 3" }
   - { ref: RHP3, part: "Resistor", value: "1 MΩ", role: "Channel II high-pass filter stage 3 shunt to ground" }
-  - { ref: CHP4, part: "Capacitor", value: "0.005 µF", role: "Channel II high-pass coupler to Channel II Volume (second zero partly broken in scan)" }
+  - { ref: CHP4, part: "Capacitor", value: "0.005 µF", role: "Channel II high-pass coupler to Channel II Volume (second zero partly broken in scan; 0.015 µF not excluded)" }
   - { ref: VR2, part: "Log potentiometer", value: "500 kΩ-A", role: "Channel II Volume (printed 1/2 MΩ LOG.)" }
   - { ref: CIN2, part: "Capacitor", value: "0.01 µF", role: "Channel II Volume wiper → phase-inverter grid (V3A)" }
 
@@ -39,7 +39,7 @@ items:
   - { ref: RM2, part: "Resistor", value: "330 kΩ", role: "Tremolo LFO low-pass filter resistor, V2A anode side (Vibravox B9G box)" }
   - { ref: CM1, part: "Capacitor", value: "0.05 µF", role: "Tremolo LFO low-pass filter shunt capacitor to ground (Vibravox B9G box)" }
   - { ref: RDM, part: "Resistor", value: "180 kΩ", role: "Tremolo Deep screen-grid loading resistor from EF86 pin 1 (Vibravox B9G box)" }
-  - { ref: SW2, part: "Toggle switch", value: "SPST", role: "Tremolo Deep / Soft selector (closes RDM to footswitch in Deep; Vibravox B9G box)" }
+  - { ref: SW2, part: "Toggle switch", value: "SPST", role: "Tremolo Deep / Soft selector (closed = Deep is our reading; connects RDM to the footswitch; Vibravox B9G box)" }
   - { ref: CP1, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift oscillator ladder capacitor 1 (Vibravox B9G box)" }
   - { ref: CP2, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift oscillator ladder capacitor 2 (Vibravox B9G box)" }
   - { ref: CP3, part: "Capacitor", value: "0.01 µF", role: "Tremolo phase-shift oscillator ladder capacitor 3 (Vibravox B9G box)" }
@@ -57,7 +57,7 @@ items:
   - { ref: RIN4, part: "Resistor", value: "220 kΩ", role: "Channel I input 2 mixing resistor" }
   - { ref: RG2, part: "Resistor", value: "1 MΩ", role: "ECF82 triode (V2B) grid leak" }
   - { ref: RL2, part: "Resistor", value: "220 kΩ", role: "ECF82 triode (V2B) anode load" }
-  - { ref: RK2, part: "Resistor", value: "820 Ω", role: "ECF82 triode (V2B) cathode bias resistor" }
+  - { ref: RK2, part: "Resistor", value: "820 Ω", role: "ECF82 triode (V2B) cathode bias resistor (first figure broken in scan, looks like 320)" }
   - { ref: CK2, part: "Electrolytic capacitor", value: "25 µF · 12 V", role: "ECF82 triode (V2B) cathode bypass" }
   - { ref: CT2, part: "Capacitor", value: "0.022 µF", role: "Channel I Tone capacitor from V2B anode to VR4 (final digit partly broken in scan; may read 0.025 µF)" }
   - { ref: VR4, part: "Linear potentiometer", value: "250 kΩ-B", role: "Channel I Tone — wired as a variable resistor from CT2 to ground (printed 1/4 MΩ LIN.)" }
@@ -83,7 +83,7 @@ items:
   - { ref: RA1, part: "Resistor", value: "100 Ω", role: "EL84 (V4) anode protection stopper (pin 7 → OT primary)" }
   - { ref: RA2, part: "Resistor", value: "100 Ω", role: "EL84 (V5) anode protection stopper (pin 7 → OT primary)" }
   - { ref: RKO, part: "Power resistor", value: "130 Ω · 8 W", role: "Shared EL84 cathode bias resistor" }
-  - { ref: CKO, part: "Electrolytic capacitor", value: "50 µF · 50 V", role: "Shared EL84 cathode bypass" }
+  - { ref: CKO, part: "Electrolytic capacitor", value: "50 µF", role: "Shared EL84 cathode bypass (working voltage printed but not readable in scan)" }
 
   # --- Power supply and decoupling ---
   - { ref: CR1, part: "Electrolytic capacitor", value: "16 µF + 16 µF · 450 V", role: "Dual reservoir and post-choke HT smoothing can (16+16 MFD 450V)" }
@@ -95,11 +95,11 @@ items:
   - { ref: T1, part: "Power transformer", value: "300-0-300 V · 120 mA HT · 6.3 V · 3 A heaters · 250 / 230 / 200 V primary taps with electrostatic shield", role: "Mains transformer (no maker or part number printed on OS/005)" }
   - { ref: T2, part: "Output transformer", value: "push-pull EL84 primary · 15 Ω / 8 Ω / 0 Ω secondary taps", role: "Output transformer (primary impedance and part number not printed on OS/005)" }
   - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Mains switch on primary 0 V lead" }
-  - { ref: SEL1, part: "Voltage selector", value: "250 / 230 / 200 V", role: "Mains primary tap selector plug (shown at 230 V with integral unrated fuse link)" }
+  - { ref: SEL1, part: "Voltage selector", value: "250 / 230 / 200 V", role: "Mains primary tap selector plug (link shown at 230 V; no fuse is lettered)" }
 
   # --- Valves ---
   - { ref: V1, part: "Preamp tube", value: "EF86", role: "Channel II high-gain pentode preamp (tremolo-modulated)" }
-  - { ref: V2, part: "Preamp tube", value: "ECF82", role: "Dual triode-pentode (9AE): pentode half V2A drives Vibravox tremolo oscillator; triode half V2B is Channel I preamp" }
+  - { ref: V2, part: "Preamp tube", value: "ECF82", role: "Triode-pentode (9AE): pentode half V2A drives Vibravox tremolo oscillator; triode half V2B is Channel I preamp" }
   - { ref: V3, part: "Preamp tube", value: "12AX7", role: "Long-tailed-pair phase inverter — both channels mix at opposite grids" }
   - { ref: V4, part: "Power tube", value: "EL84", role: "Push-pull output pentode (upper)" }
   - { ref: V5, part: "Power tube", value: "EL84", role: "Push-pull output pentode (lower)" }

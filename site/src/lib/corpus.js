@@ -1440,7 +1440,7 @@ const TONE_STACK_GATE_EXTRAS = [
   {
     // JMI OS/005 (AC15 second circuit) carries an independent passive treble-cut
     // control on each channel: 0.022 uF + 250 kOhm linear off the ECF82 triode
-    // anode on Channel I, and 500 kOhm linear + 0.01 uF off the EF86 grid on
+    // anode on Channel I, and 250 kOhm linear + 0.01 uF off the EF86 grid on
     // Channel II. Both are walked here.
     id: 'ac15-second', kind: 'single-knob', wiring: 'treble-cut', channel: 'channel 1',
     refs: { tonePot: 'VR4', cutCap: 'CT2' },
