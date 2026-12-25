@@ -349,6 +349,12 @@ UNCHECKED_NETWORKS = {
              "0.01 uF (CT1) from V1A's plate into the junction of a 0.001 uF fixed "
              "capacitor to ground (CT2) and a 500 kOhm rheostat to ground (VR2) "
              "(Valco Model 6400). No lab model.",
+    "ac50": "Cathode-follower-driven Vox Top Boost treble/bass stack (OS/044): 47 pF "
+            "treble cap, 100 kOhm slope resistor (R10) into two 0.022 uF caps (C6, C7), "
+            "1 MOhm log Treble pot (VR2) and a 1 MOhm log Bass pot (VR3) wired as a "
+            "three-terminal divider (hot lug on Treble cold / C6, cold lug grounded, "
+            "wiper on C7 with R11 10 kOhm shunting wiper to ground) rather than a "
+            "two-terminal ladder rheostat. No lab model.",
     "ac100": "Vox Top Boost cathode-follower two-knob tone network (JMI OS/036): "
              "50 pF treble cap (C7) to 1 MOhm log Treble (RV2), 100 kOhm slope (R12) "
              "into two 0.022 uF caps (C5, C6), and 1 MOhm log Bass (RV3) wired as a "
