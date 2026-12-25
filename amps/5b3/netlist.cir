@@ -1,0 +1,75 @@
+* 5B3 (Wide-panel Tweed Deluxe-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "DELUXE AMP 5B3" schematic (page 1) and layout (page 2) (see meta.yaml
+* sources); no factory drawing reproduced.
+*
+* DC conventions:
+*  - B+1 is driven at 350 V, taken directly from page 2's "+350 VOLTS" eyelet
+*    marking on the first 20 uF / 450 V reservoir capacitor. Page 2 prints no
+*    separate figure at the 6V6 plates (and omits the OT), so output_plate_chart
+*    is omitted in voltages.yaml.
+*  - Output-transformer primary DCR is omitted (6V6GT plates sit at BP1).
+*  - Two 10 kOhm droppers feed B+2 (6V6GT screens, 20 uF / 450 V) and B+3
+*    (all four 250 kOhm preamp and inverter plate loads, 20 uF / 450 V).
+*  - V1 (6SC7) is grid-leak biased: shared cathode pin 6 is directly grounded,
+*    each grid sits behind a 0.05 uF / 600 V input coupler (CIN1/CIN2) with a
+*    5 MOhm grid-leak resistor to ground (RG1/RG2). Because models/6sc7.inc has
+*    no grid-current / contact-potential model, G1A and G1B idle at 0 V rather
+*    than page 2's printed -0.9 V, which pulls simulated P1A/P1B to 65.0 V vs
+*    page 2's printed +92 V. RIN1 and RIN2 (50 kOhm) sit on the input-jack side
+*    of CIN1 and are DC-isolated from G1A.
+*  - V2A (6SC7 driver, pins 5-4-6) grid returns to ground through the two 1 MOhm
+*    wiper-fed volume pots in parallel (VR1, VR2, modelled at DC as RV1, RV2).
+*  - V2B (6SC7 paraphase inverter, pins 2-3-6) shares common cathode pin 6 (K2)
+*    with V2A across RK2 (2.5 kOhm) bypassed by CK2 (25 uF / 25 V). Its grid
+*    (GPI) taps the 250 kOhm (RPA) / 7 kOhm (RPT) divider from V3's grid (G6A).
+*    Page 2's 100 pF / 1000 V plate bridge CB1 sits between P2A and P2B (open
+*    at DC).
+*  - Both 6V6GT output tubes share RK66 (250 ohm / 5 W) bypassed by CK3
+*    (25 uF / 25 V) on K66.
+.include models/6sc7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 350
+
+* power-rail droppers — two 10 kOhm resistors, three 20 uF / 450 V filter caps
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+
+* V1 6SC7 — dual-channel grid-leak-biased input stage (shared cathode pin 6 grounded)
+* Channel 1 (dual inputs via 50k summing resistors into CIN1 -> G1A, unit 1 pins 5-4-6 on page 1)
+RL1 BP3 P1A 250k
+XV1A P1A G1A 0 6SC7
+RG1 G1A 0 5meg
+* Channel 2 (single input via CIN2 -> G1B, unit 2 pins 2-3-6 on page 1)
+RL2 BP3 P1B 250k
+XV1B P1B G1B 0 6SC7
+RG2 G1B 0 5meg
+
+* V2 6SC7 — driver (V2A, pins 5-4-6) and paraphase inverter (V2B, pins 2-3-6)
+* Both halves share common cathode pin 6 (K2) across 2.5 kOhm || 25 uF
+RL3 BP3 P2A 250k
+XV2A P2A G2A K2 6SC7
+RV1 G2A 0 1meg
+RV2 G2A 0 1meg
+
+RL4 BP3 P2B 250k
+XV2B P2B GPI K2 6SC7
+RK2 K2 0 2.5k
+
+* Paraphase divider (250 kOhm / 7 kOhm) and V4 grid leak (250 kOhm)
+RPA G6A GPI 250k
+RPT GPI 0 7k
+RPB G6B 0 250k
+
+* Output stage — push-pull 6V6GT pair, shared 250 ohm 5 W cathode
+XV3 BP1 BP2 G6A K66 6V6GT
+XV4 BP1 BP2 G6B K66 6V6GT
+RK66 K66 0 250
+
+* DC-open capacitors (both leads on named DC nodes)
+CK2 K2 0 25u
+CK3 K66 0 25u
+CC3 P2A G6A 0.05u
+CC4 P2B G6B 0.05u
+CB1 P2A P2B 100p
