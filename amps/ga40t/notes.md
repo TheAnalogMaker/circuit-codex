@@ -26,6 +26,8 @@ found to set beside it. The drawing does **not** print:
 
 Some figures are hard to read:
 
+- **`R4`**: the middle digit is blurred. `1.5 kΩ` is our reading, and it fits the printed
+  plate and cathode voltages.
 - **`R50`**: the first digit is almost gone. `4.7 kΩ` is our reading. The resistor
   drops only about 2 V, so the printed voltages do not settle it.
 - **`V4B` grid**: a small figure that reads as −5 V or −.5 V.
