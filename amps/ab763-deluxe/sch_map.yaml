@@ -1,0 +1,20 @@
+# amps/ab763-deluxe/sch_map.yaml — schematic <-> netlist reconciliation.
+anchors:
+  T3.1: PL                 # OT primary, V5 plate end; both plate ends share one modelled node
+  T3.2: BP0                # OT primary centre tap (<B+1>, +420 V after standby)
+  T3.3: PL                 # OT primary, V6 plate end (equal currents, equal volts)
+  T3.4: "0"                # OT secondary hot — secondary DCR folded into ground
+  T2.1: BP0                # choke, standby/OT-CT side (+420 V)
+  T2.2: BP1                # choke, screen-rail [A] side (+410 V)
+
+# Input jacks JN1, JN2, JV1 and JV2 draw their shunt contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts both 68 kOhm stoppers of each
+# channel from grid to ground (matching netlist.cir) and shorts the 1 MOhm
+# leaks RGN1 and RGV1, which the netlist therefore omits.
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T3.
+  ROT: [T3.1, T3.2]
+  RGN2: [VRVN.2, VRVN.3]   # Normal volume pot wiper -> grounded end is V1b DC grid return
+  RGV2: [VRVV.2, VRVV.3]   # Vibrato volume pot wiper -> grounded end is V2b DC grid return

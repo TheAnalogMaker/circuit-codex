@@ -26,12 +26,23 @@
 
 updated: 2026-12-24
 amps:
+  ac50:
+    - pin: VR4.3
+      reason: "Bias trim VR4 (.25 M LIN.) is wired as a fail-safe rheostat on JMI drawing OS/044: its top lug sits on the bias rail, its wiper goes through R30 (100 kΩ) to ground, and its bottom lug is left unconnected."
+      added: 2026-12-24
   aa763-deluxe:
     - pin: VRBN.1
       reason: "The Normal-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.033 uF / 6.8k foot), leaving the CW lug bare."
       added: 2026-12-24
     - pin: VRBV.1
       reason: "The Vibrato-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.033 uF / 6.8k foot), leaving the CW lug bare."
+      added: 2026-12-24
+  ab763-deluxe:
+    - pin: VRBN.1
+      reason: "The Normal-channel Bass control is a rheostat: the C-FD layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.047 uF / 6.8k foot), leaving the CW lug bare."
+      added: 2026-12-24
+    - pin: VRBV.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the C-FD layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.047 uF / 6.8k foot), leaving the CW lug bare."
       added: 2026-12-24
   ga40:
     - pin: V2.1
@@ -216,4 +227,8 @@ amps:
   ac50-mk3:
     - pin: T1.4
       reason: "The factory 380 V, 250 mA HT secondary feeds the 4×BY100 bridge with no centre tap; pin 4 is the library centre-tap pin and is left unwired."
+
+  ac100:
+    - pin: T1.4
+      reason: "The factory 360 V HT winding has two leads into the 4x BY100 bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
       added: 2026-12-24
