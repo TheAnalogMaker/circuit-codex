@@ -252,6 +252,12 @@ UNCHECKED_NETWORKS = {
              "through C12 (0.02 uF) and the other reaching V2B's plate through C11 "
              "(0.001 uF), plus fixed bridged-T shaping ahead of each channel's volume "
              "control. No lab model.",
+    "ga40-first": "Symmetrical passive bridge single-knob Tone control between the "
+                  "R13/R14 (270 kOhm) channel mixer and V3's grid (Gibson GA40 1954): "
+                  "upper high-pass arm C7 (0.001 uF) into R17 (470 kOhm) to ground, "
+                  "lower low-pass arm R15 (470 kOhm) into C8 (0.001 uF) to ground, "
+                  "with R16 (2 MOhm linear) spanning the two branch outputs and its "
+                  "wiper feeding V3's grid directly. No lab model.",
     "s6424": "Two independent per-channel three-terminal 500 kOhm Tone dividers (R27 "
              "with C15 0.0033 uF on channel 1, R28 with C25 0.0033 uF on channel 2): "
              "each channel's Volume wiper feeds its Tone pot's top lug, the bottom lug "

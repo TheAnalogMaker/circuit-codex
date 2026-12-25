@@ -1,0 +1,36 @@
+# The 1954 Gibson GA-40 schematic prints NO DC voltages — no tube-voltage table
+# and no annotated working voltages beside the circuit. Every node below is
+# therefore informational (chart: null), derived by simulation only, and
+# output_plate_chart is omitted so no unprinted factory figures appear on the
+# drawn schematic sheet.
+#
+# BP1 (post-choke filter node C16) is driven at an assumed 320 V — consistent
+# with T1's printed 650 V C.T. (325-0-325 V) at 120 mA secondary, V8 (5V4G)
+# indirectly heated rectifier, 10 uF reservoir C17, and filter choke L1 (GA25C,
+# 10 H at 120 mA) under roughly 115-120 mA total amplifier load. L2 (E1896,
+# 30 H at 30 mA) prints no DC resistance and is modelled as 700 Ohm (our
+# estimate). Because tremolo tubes V4B and V7 are excluded from the static
+# netlist, SG56 sits ~7-8 V higher and K56 ~0.2 V lower than with V7 idling
+# through L2 and R30 (1 kOhm) with footswitch S2 open (see notes.md).
+source: "No DC voltages are printed on the 1954 Gibson GA-40 factory schematic (ga40_2.pdf). All figures below are simulated only, from an assumed 320 V main B+1 rail (C16 after L1) chosen to match the printed 650 V C.T. transformer, 5V4G rectifier, 10 µF reservoir and 10 H filter choke under load, with an estimated 700 Ω DC resistance for screen choke L2. They are not factory chart figures."
+nodes:
+  SG56: { chart: null, note: "informational — V5/V6 screen-grid node after tremolo choke L2 (30 H, modelled at 700 Ω estimated DCR); with V7 excluded this carries only the two output screens (~9.7 mA). With V7 idling through R30 (S2 open), SG56 drops roughly 7–8 V further" }
+  BP2:  { chart: null, note: "informational — driver and phase-inverter supply rail after R29 (10 kΩ · 1 W), smoothed by C11 (10 µF)" }
+  BP3:  { chart: null, note: "informational — Microphone and Instrument preamp supply rail after R18 (47 kΩ · 1 W), smoothed by C10 (10 µF)" }
+  P1:   { chart: null, note: "informational — V1 (6SJ7 Microphone preamp) plate across R2 (270 kΩ) off BP3" }
+  SG1:  { chart: null, note: "informational — V1 screen grid across R3 (1 MΩ) off BP3, bypassed by C2 (0.05 µF)" }
+  K1:   { chart: null, note: "informational — V1 cathode across R4 (1 kΩ), bypassed by C1 (20 µF)" }
+  P2:   { chart: null, note: "informational — V2 (6SJ7 Instrument preamp) plate across R8 (270 kΩ) off BP3 (identical DC circuit to V1)" }
+  SG2:  { chart: null, note: "informational — V2 screen grid across R9 (1 MΩ) off BP3, bypassed by C5 (0.05 µF)" }
+  K2:   { chart: null, note: "informational — V2 cathode across R10 (1 kΩ), bypassed by C4 (20 µF)" }
+  P3:   { chart: null, note: "informational — V3 (6SJ7 Driver) plate across R20 (270 kΩ) off BP2" }
+  SG3:  { chart: null, note: "informational — V3 screen grid across R22 (1 MΩ) off BP2, bypassed by C9 (0.05 µF)" }
+  K3:   { chart: null, note: "informational — V3 unbypassed cathode across R19 (1 kΩ) in parallel with R28 (470 kΩ NFB return)" }
+  P4A:  { chart: null, note: "informational — V4A (6SN7GT cathodyne phase inverter) plate across R24 (47 kΩ) off BP2; sits high because R21 returns straight to ground rather than to a cathode bias tap" }
+  K4A:  { chart: null, note: "informational — V4A cathodyne cathode across R23 (47 kΩ) to ground; self-biases near cutoff at ~0.33 mA because R21 is grounded" }
+  K56:  { chart: null, note: "informational — shared V5/V6 (2×6V6GT) cathode across R27 (150 Ω · 10 W), bypassed by C15 (20 µF); also elevates the 6.3 V heater centre tap and receives V7 cathode return via R30/S2" }
+  G2:   { chart: null, note: "informational — V2 control grid returned to ground through R5, R6 and R7 (100 kΩ each) via unplugged shorting jacks J2–J4; idles at 0 V" }
+  G3:   { chart: null, note: "informational — V3 control grid returned to ground through the passive Tone network; idles at 0 V" }
+  G4A:  { chart: null, note: "informational — V4A control grid returned to ground through R21 (1 MΩ); idles at 0 V" }
+  G5:   { chart: null, note: "informational — V5 control grid returned to ground through R25 (470 kΩ); idles at 0 V" }
+  G6:   { chart: null, note: "informational — V6 control grid returned to ground through R26 (470 kΩ); idles at 0 V" }
