@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate amps/ga77/schematic.kicad_sch from the stage-template library.
 
-Values per the undated Gibson drawing titled "Gibson GA-77 Vanguard" (see
+Values per the undated Gibson drawing captioned "Gibson GA-77 Vanguard" (see
 amps/ga77/meta.yaml). The circuit is redrawn from the extracted component list,
 not traced.
 """
@@ -156,7 +156,7 @@ s.wire(174.0, 86.0, 174.0, 94.0)
 s.wire(174.0, 94.0, rsl, 94.0)
 s.wire(rsr, 94.0, 210.0, 94.0)
 s.junction(210.0, 94.0)
-# Bass capacitor column at x=210, Bass pot VR5 (mirrored, wiper left) at x=228
+# Bass capacitor column at x=210, Bass pot VR5 (turned over, wiper left) at x=228
 s.wire(196.0, 75.81, 196.0, 79.0)
 s.wire(196.0, 79.0, 228.0, 79.0)
 s.junction(210.0, 79.0)
@@ -170,9 +170,12 @@ s.junction(210.0, 109.0)
 s.wire(210.0, 109.0, 210.0, 113.19)
 s.sym("R", "RF1", "10k", 210.0, 117.0)
 s.gnd(210.0, 120.81)
-# VR5 1M Bass (mirror="y": wiper on left at 222.92, 109)
+# VR5 1M Bass, rot=180: wiper on the left at (222.92, 109), pin 1 (clockwise) at
+# the bottom on ground, pin 3 at the top on CB1. Bass rises as the wiper nears the
+# grounded end (at 60 Hz about -3 dB there, -22 dB at the CB1 end), so clockwise =
+# more bass puts pin 1 on ground. The source prints no direction.
 s.wire(228.0, 79.0, 228.0, 105.19)
-s.sym("POT", "VR5", "1M", 228.0, 109.0, mirror="y")
+s.sym("POT", "VR5", "1M", 228.0, 109.0, rot=180, label_rot=0)
 s.wire(210.0, 109.0, 222.92, 109.0)
 s.gnd(228.0, 112.81)
 
@@ -316,7 +319,7 @@ s.gnd(454.5, 116.0)                    # J5.S -> GND
 s.glabel("INT SPKR 8R", 448.0, 114.0, 270)
 
 # ---- Power supply + negative bias supply -----------------------------------
-# Mains primary: S1A (3-pos power wafer) in upper leg, F1 (3A Slo-Blo) in lower leg
+# Mains primary: S1A (3-position mains section) in upper leg, F1 (3A Slo-Blo) in lower leg
 pt = s.pt("T1", "360-0-360 V · 5 V · 6.3 V", 64.0, 174.0, tap=True)
 s.sym("SWITCH", "S1A", "3-position (section A)", 38.0, pt["pri1"][1])
 s.wire(24.0, pt["pri1"][1], 32.92, pt["pri1"][1])
@@ -407,8 +410,9 @@ s.gnd(362.0, 191.81)
 s.glabel("-50V", 376.0, 178.0, 0)
 
 s.write(OUT, [
-    "Unprinted values on the archived sheet: CK2 (V2A cathode bypass), RKA (V3B cathodyne self-bias, estimated 1.5 kΩ in DC model), RGPI (V3B grid leak), D1 diode type, L1 choke DCR (estimated 80 Ω), and OT primary impedance.",
-    "Rotary switch S1 (1 OFF, 2 STANDBY, 3 ON): S1A energises T1 in positions 2 & 3; S1B closes in position 2 (STANDBY) to short the two 0.1 µF PI outputs and mute push-pull drive while B+ remains live.",
+    "Unprinted values on the archived sheet: CK2 (V2A cathode bypass), RKA (V3B cathodyne self-bias, estimated 1.5 kΩ in DC model), RGPI (V3B grid leak), D1 diode type, L1 choke DCR (estimated 80 Ω), and OT primary impedance and winding resistance (estimated 110 Ω, both halves lumped).",
+    "Three-position switch S1 (1 OFF, 2 STANDBY, 3 ON): S1A energises T1 in positions 2 & 3; S1B closes in position 2 (STANDBY) to short the two 0.1 µF PI outputs and mute push-pull drive while B+ remains live.",
     "5 V rectifier heater (5V4G pins 2 & 8) and 6.3 V heater/pilot winding omitted; the archived sheet ties the 6.3 V heater centre tap to the −50 V bias rail.",
+    "Control names, pin numbers and the clockwise end of each control are our reading: the sheet prints none. VR6 is printed 50 Ω, which gives almost no audible range with 0.1 µF.",
 ])
 print(f"wrote {OUT}")

@@ -9,9 +9,9 @@
 # channel from grid to ground exactly as netlist.cir models them.
 
 anchors:
-  T2.1: BPA                # OT primary, V4 plate end — primary DCR omitted
+  T2.1: PL                 # OT primary, V4 plate end; both plate ends share one modelled node
   T2.2: BPA                # OT primary centre tap (node "A", with the screens)
-  T2.3: BPA                # OT primary, V5 plate end
+  T2.3: PL                 # OT primary, V5 plate end
   T2.4: "0"                # OT 8 Ω secondary hot — secondary DCR folded into
                            # ground for RNF (100 kΩ NFB return to V3A cathode)
 
@@ -20,12 +20,17 @@ symbols:
   # the sheet draws the choke itself as L1.
   RCHOKE: L1
 
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates (an estimate); the sheet draws T2.
+  ROT: [T2.1, T2.2]
+
 netlist_undrawn:
   RG3: "DC-return placeholder for V2A's grid, which physically returns to ground through the 270 kΩ mixers RM1/RM2 and 1 MΩ volume tracks VR1/VR3"
   RG4: "DC-return placeholder for V3A's grid, which physically returns to ground through the 1 MΩ Treble (VR4) and 1 MΩ Bass (VR5) tracks in series"
 
 open_switches:
-  S1B: "Standby-mute wafer of 3-position rotary switch S1 — rests open in Position 3 (ON, normal playing) and closes in Position 2 (STANDBY) to short the two antiphase phase-inverter outputs together"
+  S1B: "Standby section of 3-position switch S1 — rests open in Position 3 (ON, normal playing) and closes in Position 2 (STANDBY) to short the two antiphase phase-inverter outputs together"
 
 # Draft landing: leave unclaimed until maintainer review.
 # schematic_claim: verified

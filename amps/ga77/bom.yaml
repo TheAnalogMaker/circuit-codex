@@ -1,16 +1,16 @@
 # Parts list for the Gibson GA-77 Vanguard, read from the undated drawing
-# titled "Gibson GA-77 Vanguard" archived at Schematic Heaven.
+# captioned "Gibson GA-77 Vanguard" archived at Schematic Heaven.
 #
 # Designators are FUNCTIONAL (the corpus's own) for passive parts: the drawing
-# letters the bottles (V1A/V1B, V2A/V2B, V3A/V3B, V4, V5, V6) and the two-wafer
-# rotary switch (S1A, S1B), and prints no passive reference designators.
+# letters the bottles (V1A/V1B, V2A/V2B, V3A/V3B, V4, V5, V6) and the two-section
+# switch (S1A, S1B), and prints no passive reference designators.
 #
 # Three drawn passives carry NO printed value on this copy: V2A's cathode bypass
 # electrolytic (CK2), V3B's cathodyne self-bias cathode resistor (RKA), and
 # V3B's cathodyne grid leak (RGPI). All three are listed honestly as
 # "not printed" rather than invented; the DC netlist notes the estimates used
 # to close V3B's bias loop. The bias rectifier diode D1 carries no type marking.
-notes: "The drawing prints no resistor wattages or tolerances, no capacitor voltage ratings, no potentiometer tapers, no transformer part numbers or output-transformer primary impedance, and no type for bias diode D1. Three drawn passives carry no printed value (CK2, RKA, RGPI) and are listed as not printed; RKA's 1.5 kΩ and L1's 80 Ω DCR in the DC netlist are documented estimates. Resistor and capacitor construction types (carbon comp, film, mica) are not printed on the drawing; electrolytic symbols are distinguished by their curved-plate / polarity markings on the sheet."
+notes: "The drawing prints no resistor wattages or tolerances, no capacitor voltage ratings, no potentiometer tapers, no transformer part numbers or output-transformer primary impedance, and no type for bias diode D1. Three drawn passives carry no printed value (CK2, RKA, RGPI) and are listed as not printed; RKA's 1.5 kΩ, L1's 80 Ω and the output transformer's 110 Ω in the DC netlist are our estimates. The drawing names no control and prints no direction of rotation; the names and the clockwise ends given here are our reading, chosen so that clockwise gives more. Resistor and capacitor construction types (carbon comp, film, mica) are not printed on the drawing; electrolytic symbols are distinguished by their curved-plate / polarity markings on the sheet."
 items:
   # --- bottles ---
   - { ref: V1, part: "Tube", value: "12AY7", role: "Dual-channel preamp input twin triode (V1A Channel 1, V1B Channel 2)" }
@@ -31,7 +31,7 @@ items:
   - { ref: RG1, part: "Resistor", value: "1 MΩ", role: "Channel 1 input grid leak, J2 tip / J1 shunt node to ground (wattage not printed)" }
   - { ref: RL1, part: "Resistor", value: "100 kΩ", role: "V1A plate load to rail \"C\" (wattage not printed)" }
   - { ref: CC1, part: "Capacitor", value: "0.02 µF", role: "V1A plate coupling capacitor to Channel 1 volume VR1 (voltage rating not printed)" }
-  - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 Volume control (taper not printed)" }
+  - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 Volume control (taper not printed; clockwise end to CC1, other end grounded — our reading)" }
   - { ref: RM1, part: "Resistor", value: "270 kΩ", role: "Channel 1 mixing resistor, VR1 wiper to V2A grid (wattage not printed)" }
   # --- Channel 2 inputs & V1B ---
   - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Channel 2 upper input (shorting jack; tip to R3s, normalling contact to J4 tip and RG2, sleeve grounded — −6 dB pad when used alone)" }
@@ -41,10 +41,10 @@ items:
   - { ref: RG2, part: "Resistor", value: "1 MΩ", role: "Channel 2 input grid leak, J4 tip / J3 shunt node to ground (wattage not printed)" }
   - { ref: RL2, part: "Resistor", value: "100 kΩ", role: "V1B plate load to rail \"C\" (the supply arrow under RL2 omits the \"C\" label on the drawing; wattage not printed)" }
   - { ref: CC2, part: "Capacitor", value: "0.02 µF", role: "V1B plate coupling capacitor to Channel 2 volume/tone network (voltage rating not printed)" }
-  - { ref: CT1, part: "Capacitor", value: "500 pF", role: "Channel 2 tone treble-bypass capacitor, printed \".0005\", CC2 output to VR2 top lug (voltage rating not printed)" }
-  - { ref: VR2, part: "Potentiometer", value: "2 MΩ", role: "Channel 2 Tone control (taper not printed; blends between 500 pF treble path from CC2 and 0.005 µF treble cut to ground; wiper joined to VR3 wiper and RM2)" }
-  - { ref: CT2, part: "Capacitor", value: "0.005 µF", role: "Channel 2 tone treble-cut capacitor, VR2 bottom lug to ground (voltage rating not printed)" }
-  - { ref: VR3, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 Volume control (taper not printed; wiper joined to VR2 wiper and RM2)" }
+  - { ref: CT1, part: "Capacitor", value: "500 pF", role: "Channel 2 tone treble-bypass capacitor, printed \".0005\", CC2 output to VR2 clockwise lug (voltage rating not printed)" }
+  - { ref: VR2, part: "Potentiometer", value: "2 MΩ", role: "Channel 2 Tone control (taper not printed; blends between 500 pF treble path from CC2 and 0.005 µF treble cut to ground; clockwise end to CT1 — our reading; wiper joined to VR3 wiper and RM2)" }
+  - { ref: CT2, part: "Capacitor", value: "0.005 µF", role: "Channel 2 tone treble-cut capacitor, VR2 counter-clockwise lug to ground (voltage rating not printed)" }
+  - { ref: VR3, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 Volume control (taper not printed; clockwise end to CC2, other end grounded — our reading; wiper joined to VR2 wiper and RM2)" }
   - { ref: RM2, part: "Resistor", value: "270 kΩ", role: "Channel 2 mixing resistor, VR3/VR2 joined wipers to V2A grid (wattage not printed)" }
   # --- Shared V1 cathode ---
   - { ref: RK1, part: "Resistor", value: "820 Ω", role: "Shared V1A/V1B cathode bias resistor (wattage not printed)" }
@@ -57,26 +57,26 @@ items:
   # --- Cathode-follower Treble/Bass tone stack ---
   - { ref: CT3, part: "Capacitor", value: "50 pF", role: "Tone-stack treble capacitor, V2B cathode to VR4 hot lug (voltage rating not printed)" }
   - { ref: RS1, part: "Resistor", value: "100 kΩ", role: "Tone-stack slope resistor, V2B cathode to CB1/CB2 junction (wattage not printed)" }
-  - { ref: VR4, part: "Potentiometer", value: "1 MΩ", role: "Treble control (taper not printed; wiper feeds V3A grid directly, cold lug feeds CB1 and VR5 top lug)" }
-  - { ref: CB1, part: "Capacitor", value: "0.02 µF", role: "Tone-stack upper bass capacitor, VR4 cold lug / VR5 top lug to RS1 foot (voltage rating not printed)" }
+  - { ref: VR4, part: "Potentiometer", value: "1 MΩ", role: "Treble control (taper not printed; clockwise end to CT3 — our reading; wiper feeds V3A grid directly, cold lug feeds CB1 and VR5)" }
+  - { ref: CB1, part: "Capacitor", value: "0.02 µF", role: "Tone-stack upper bass capacitor, VR4 cold lug / VR5 counter-clockwise lug to RS1 foot (voltage rating not printed)" }
   - { ref: CB2, part: "Capacitor", value: "0.02 µF", role: "Tone-stack lower bass capacitor, RS1 foot to VR5 wiper / RF1 top (voltage rating not printed)" }
-  - { ref: VR5, part: "Potentiometer", value: "1 MΩ", role: "Bass control (taper not printed; three-terminal divider from CB1 top to ground with wiper on CB2 foot / RF1 top)" }
+  - { ref: VR5, part: "Potentiometer", value: "1 MΩ", role: "Bass control (taper not printed; track runs from CB1 to ground with the wiper on CB2 / RF1; the grounded end gives the most bass, so it is taken as the clockwise end — our reading)" }
   - { ref: RF1, part: "Resistor", value: "10 kΩ", role: "Tone-stack bass foot resistor, CB2 / VR5 wiper to ground (wattage not printed)" }
   # --- V3A driver, NFB & presence/fidelity ---
   - { ref: RL4, part: "Resistor", value: "100 kΩ", role: "V3A driver plate load to rail \"B\" (wattage not printed)" }
   - { ref: RK3, part: "Resistor", value: "1.5 kΩ", role: "V3A driver cathode bias resistor to ground (wattage not printed)" }
   - { ref: RNF, part: "Resistor", value: "100 kΩ", role: "Negative feedback resistor, OT 8 Ω secondary hot to V3A cathode (wattage not printed)" }
-  - { ref: VR6, part: "Potentiometer", value: "50 Ω", role: "Presence / fidelity control (taper not printed; wired as a rheostat with wiper strapped to its lower lug, between V3A cathode and CP1)" }
+  - { ref: VR6, part: "Potentiometer", value: "50 Ω", role: "Presence / fidelity control, printed \"50Ω\" — so little that its range is almost nothing with CP1, and a missing K is possible (taper not printed; rheostat with the wiper strapped to the CP1 end; clockwise end to V3A cathode — our reading)" }
   - { ref: CP1, part: "Capacitor", value: "0.1 µF", role: "Presence / fidelity high-frequency cathode-bypass capacitor, VR6 to ground (voltage rating not printed)" }
   # --- V3B split-load cathodyne phase inverter & standby mute ---
   - { ref: CC3, part: "Capacitor", value: "0.02 µF", role: "V3A plate to V3B cathodyne grid coupling capacitor (voltage rating not printed)" }
   - { ref: RL5, part: "Resistor", value: "56 kΩ", role: "V3B cathodyne plate load to rail \"B\" (wattage not printed)" }
-  - { ref: RKA, part: "Resistor", value: "not printed", role: "V3B cathodyne self-bias cathode resistor above the 56 kΩ tail RKB (value and wattage not printed on the drawing; DC netlist uses a 1.5 kΩ estimate)" }
+  - { ref: RKA, part: "Resistor", value: "not printed", role: "V3B cathodyne self-bias cathode resistor above the 56 kΩ tail RKB (value and wattage not printed on the drawing; DC netlist uses our 1.5 kΩ estimate)" }
   - { ref: RKB, part: "Resistor", value: "56 kΩ", role: "V3B cathodyne lower cathode load resistor, RKA/RGPI junction to ground (wattage not printed)" }
   - { ref: RGPI, part: "Resistor", value: "not printed", role: "V3B cathodyne grid leak returning to the RKA/RKB cathode junction (value and wattage not printed on the drawing; DC netlist uses a 1 MΩ placeholder)" }
   - { ref: CC4, part: "Capacitor", value: "0.1 µF", role: "V3B plate to V4 grid-bus coupling capacitor (voltage rating not printed)" }
   - { ref: CC5, part: "Capacitor", value: "0.1 µF", role: "V3B cathode to V5 grid-bus coupling capacitor (voltage rating not printed)" }
-  - { ref: S1B, part: "Rotary switch", value: "3-position (section B)", role: "Standby mute wafer of S1: open in Position 1 (OFF) and Position 3 (ON), closes across the two 0.1 µF phase-inverter outputs in Position 2 (STANDBY) to mute push-pull drive while B+ stays live" }
+  - { ref: S1B, part: "Three-position switch", value: "3-position (section B)", role: "Standby section of S1: open in Position 1 (OFF) and Position 3 (ON), closes across the two 0.1 µF phase-inverter outputs in Position 2 (STANDBY) to mute push-pull drive while B+ stays live" }
   # --- V4, V5 5881 output stage & extension jacks ---
   - { ref: RGL4, part: "Resistor", value: "220 kΩ", role: "V4 control-grid leak to −50 V bias rail (wattage not printed)" }
   - { ref: RGL5, part: "Resistor", value: "220 kΩ", role: "V5 control-grid leak to −50 V bias rail (wattage not printed)" }
@@ -86,7 +86,7 @@ items:
   - { ref: J6, part: "Jack socket", value: "1/4 in", role: "Lower extension speaker jack (switching jack on OT 8 Ω secondary hot; inserting a plug opens its normalling contact and disconnects the internal 15-inch speaker and J5)" }
   # --- Power supply & −50 V bias supply ---
   - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse, lettered \"3amp SLO-BLO\", in one 117 V AC line leg" }
-  - { ref: S1A, part: "Rotary switch", value: "3-position (section A)", role: "Mains power wafer of S1: open in Position 1 (OFF), closed to T1 primary in Position 2 (STANDBY) and Position 3 (ON)" }
+  - { ref: S1A, part: "Three-position switch", value: "3-position (section A)", role: "Mains section of S1: open in Position 1 (OFF), closed to T1 primary in Position 2 (STANDBY) and Position 3 (ON)" }
   - { ref: CF1, part: "Electrolytic capacitor", value: "20 µF", role: "B+ reservoir electrolytic at V6 cathode, printed 430 V (+ to cathode; voltage rating not printed)" }
   - { ref: CF2, part: "Electrolytic capacitor", value: "10 µF", role: "Post-choke filter electrolytic at node \"A\" (425 V; feeds OT centre tap and V4/V5 screens; voltage rating not printed)" }
   - { ref: RD1, part: "Resistor", value: "10 kΩ", role: "Supply rail dropper, node \"A\" to node \"B\" (wattage not printed)" }

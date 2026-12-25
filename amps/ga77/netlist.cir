@@ -1,10 +1,10 @@
 * GA-77 (Gibson GA-77 Vanguard-style) — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
-* values of the undated Gibson drawing titled "Gibson GA-77 Vanguard" (see
+* values of the undated Gibson drawing captioned "Gibson GA-77 Vanguard" (see
 * meta.yaml). No drawing reproduced.
 *
 * Designators are functional (the corpus's own) for passive parts; bottle names
-* (V1–V6) and rotary switch sections (S1A/S1B) match the drawing.
+* (V1–V6) and switch sections (S1A/S1B) match the drawing.
 *
 * DC conventions:
 *   - Reservoir node BP0 (V6 5V4G cathode) is driven at its printed +430 V, and
@@ -12,20 +12,22 @@
 *     -50 V. Every downstream rail ("A", "B", "C") and every stage node is
 *     DERIVED from those two sources.
 *   - Filter choke L1 (3 H, DCR not printed) is modelled as RCHOKE = 80 Ohm
-*     (estimate, matching the printed 430 -> 425 V drop at ~55 mA total draw).
-*   - Output-transformer primary DCR is omitted, so both 5881 plates sit on BPA
-*     (the drawing prints 425 V on the screens/CT and 420 V on the plates; that
-*     5 V half-primary drop is carried as output_plate_chart: 420 in
-*     voltages.yaml).
+*     (our estimate, sized to the printed 430 -> 425 V drop at ~55 mA, so
+*     agreement at BPA is by construction).
+*   - The drawing prints 425 V on the screens and 420 V on the plates, and no
+*     winding resistance. ROT (110 Ohm) is our estimate, sized to that 5 V: the
+*     two half-primaries are lumped into one resistor carrying both plate
+*     currents, so agreement at PL is by construction.
 *   - Switched input jacks J1–J4 are modelled with nothing plugged in: J2/J4's
 *     normalling contacts ground their tips (shorting the 1 MOhm leaks RG1/RG2)
 *     and J1/J3's normalling contacts tie their tips to J2/J4, placing both
 *     68 kOhm stoppers per channel from grid to ground.
 *   - Unprinted resistor values on V3B (split-load cathodyne): the archived
 *     drawing leaves both V3B's self-bias cathode resistor (RKA) and its grid
-*     leak (RGPI) unlabeled. RKA is entered at a 1.5 kOhm estimate (matching
-*     V2A/V3A's 1.5 kOhm cathodes and reproducing V3B's printed 205 V plate to
-*     0.2%); RGPI is entered at 1 MOhm (zero DC grid current in v0 models, so
+*     leak (RGPI) unlabeled. RKA is entered at 1.5 kOhm, our estimate
+*     (the value of V2A's and V3A's cathode resistors). V3B's plate barely
+*     depends on it: 1 k gives 197 V and 2.2 k gives 214 V against 205 V
+*     printed, so the print does not settle the value; RGPI is entered at 1 MOhm (zero DC grid current in v0 models, so
 *     its value moves no operating point).
 *   - V2A's cathode bypass electrolytic (CK2) carries no printed value on the
 *     drawing and is DC-open, so it is omitted from the DC deck.
@@ -84,8 +86,8 @@ RK3 K3A 0 1.5k
 RNF K3A 0 100k
 
 * --- V3B 12AU7: split-load cathodyne phase inverter --------------------------
-* RKA and RGPI are drawn without printed values on the factory sheet: RKA is
-* estimated at 1.5 kOhm (matches V3B's printed 205 V plate) and RGPI at 1 MOhm.
+* RKA and RGPI are drawn without printed values on the factory sheet: both
+* figures below are our estimates.
 CC3 P3A G3B 0.02u
 RL5 BPB P3B 56k
 XV3B P3B G3B K3B 12AU7
@@ -94,13 +96,14 @@ RKB J3B 0 56k
 RGPI G3B J3B 1meg
 
 * --- V4, V5 5881: fixed-bias push-pull output pair ---------------------------
-* Screens sit directly on node "A" (BPA) with the OT centre tap; plates sit on
-* BPA (OT primary DCR omitted). Cathodes grounded directly.
+* Screens sit directly on node "A" (BPA) with the OT centre tap; both plates
+* sit below it across ROT (estimate). Cathodes grounded directly.
 CC4 P3B NG4 0.1u
 CC5 K3B NG5 0.1u
 RGL4 NG4 NBIAS 220k
 RGL5 NG5 NBIAS 220k
 RS4 NG4 G4 1.5k
 RS5 NG5 G5 1.5k
-XV4 BPA BPA G4 0 5881
-XV5 BPA BPA G5 0 5881
+ROT BPA PL 110
+XV4 PL BPA G4 0 5881
+XV5 PL BPA G5 0 5881

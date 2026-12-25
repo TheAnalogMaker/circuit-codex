@@ -3,7 +3,7 @@
 #
 #   V6  5V4G cathode (reservoir):  430 V   (driven as BP0)
 #   V4/V5 5881 screens / node "A": 425 V   (derived across 3 H choke L1)
-#   V4/V5 5881 plates:             420 V   (5 V OT half-primary drop -> output_plate_chart)
+#   V4/V5 5881 plates:             420 V   (below "A" across the OT winding, ROT estimated)
 #   V4/V5 5881 grids:              -45 V   (fed via 220 kΩ + 1.5 kΩ from -50 V source)
 #   Bias supply:                   -50 V   (driven as NBIAS)
 #   V2B 12AX7 plate / node "C":    270 V   (derived across RD1 + RD2)
@@ -29,19 +29,19 @@
 #   - V3A: 3.4 V / (1.5 kΩ || 100 kΩ) = 2.30 mA -> across 100 kΩ plate load drops
 #     230 V, placing unprinted rail "B" at 86 + 230 = 316 V (simulated BPB = 319.5 V!).
 #   - V3B: off "B" ≈ 320 V, (320 - 205)/56k = 2.05 mA -> across 56 kΩ tail RKB
-#     drops 115 V, plus ~3 V self-bias across RKA (~1.5 kΩ) = ~118 V cathode,
+#     drops 115 V, plus ~3 V self-bias across RKA (our 1.5 kΩ estimate) = ~118 V cathode,
 #     proving "12.5V" is a spurious decimal point on 125 V (simulated 117.9 V,
 #     -5.7% vs 125 V).
 #   - V4/V5 grids: the sheet prints "-50V SOURCE" on the bias rail and "-45V" at
-#     both 5881 grids behind 220 kΩ + 1.5 kΩ. A 20,000 Ω/V meter on its 100 V scale
-#     (2 MΩ input resistance) measuring -50 V through 221.5 kΩ reads -45.0 V.
+#     both 5881 grids behind 220 kΩ + 1.5 kΩ. No meter is named. Meter loading is
+#     one possible reason: a 2 MΩ meter reads about -45 V through 221.5 kΩ.
 source: "Gibson, 'Gibson GA-77 Vanguard' schematic (undated). Annotated working voltages beside the circuit: 430 V at V6 5V4G cathode (driven as BP0), 425 V at V4/V5 screens (node 'A'), 420 V at V4/V5 plates, -50 V bias source (driven as NBIAS), -45 V at V4/V5 grids, 270 V at V2B plate (node 'C'), 120 V V1A plate, 130 V V1B plate, 2.1 V shared V1 cathode, 170 V V2A plate, 1.25 V V2A cathode, '1.70V' V2B cathode (disputed decimal-point misprint), 86 V V3A plate, 3.4 V V3A cathode, 205 V V3B plate, and '12.5V' V3B cathode (disputed decimal-point misprint). Node 'B' has no printed voltage, and no measurement convention is stated."
-output_plate_chart: 420
 nodes:
-  BPA: { chart: 425, tol_pct: 8, note: "node 'A' (V4/V5 screens and OT centre tap) after 3 H choke L1 (modelled at an 80 Ω DCR estimate from the driven 430 V reservoir). V4/V5 plates print 420 V — a 5 V OT half-primary drop not modelled in the DC deck" }
+  BPA: { chart: 425, tol_pct: 8, note: "node 'A' (V4/V5 screens and OT centre tap) after 3 H choke L1 (its resistance is not printed; the model's 80 Ω is estimated from this 5 V drop, so agreement here is by construction)" }
+  PL:  { chart: 420, tol_pct: 20, note: "both 5881 plates, printed 420 V, 5 V under the screens. The output transformer's winding resistance is not printed; the model's 110 Ω, both halves lumped together, is estimated from this 5 V drop, so agreement here is by construction" }
   BPB: { chart: null, note: "node 'B' after 10 kΩ dropper RD1 (feeds V3A/V3B) — unprinted on the drawing; V3A's printed 3.4 V cathode and 86 V plate imply ~316 V here" }
   BPC: { chart: 270, tol_pct: 8, note: "node 'C' after 10 kΩ dropper RD2 — printed 270 V at V2B's plate, which connects straight to 'C'" }
-  P1A: { chart: 120, tol_pct: 20, note: "V1A (Channel 1 12AY7) plate, 100 kΩ load off 'C'. The drawing prints 120 V here and 130 V on the symmetric V1B half — likely real section-to-section spread in the test sample" }
+  P1A: { chart: 120, tol_pct: 20, note: "V1A (Channel 1 12AY7) plate, 100 kΩ load off 'C'. The drawing prints 120 V here and 130 V on the symmetric V1B half — the sheet gives no reason; ordinary spread between sections would explain it" }
   P1B: { chart: 130, tol_pct: 20, note: "V1B (Channel 2 12AY7) plate, 100 kΩ load off 'C'" }
   K1:  { chart: 2.1, tol_pct: 20, note: "shared V1A/V1B cathode across 820 Ω (bypassed by 20 µF)" }
   P2A: { chart: 170, tol_pct: 20, note: "V2A (12AX7 mixer) plate, 100 kΩ load off 'C', direct-coupled to V2B grid" }
@@ -53,12 +53,12 @@ nodes:
     dispute_note: "The drawing prints '1.70V' at V2B's cathode, which is physically impossible: V2B's grid is direct-coupled to V2A's +170 V plate over a 56 kΩ cathode resistor, so the cathode must sit near +170 V (~3 mA). '1.70V' is a spurious decimal point on '170V'; the simulation lands at 165.4 V (-2.7% vs 170 V)."
   P3A: { chart: 86, tol_pct: 20, note: "V3A (12AU7 driver) plate, 100 kΩ load off 'B'" }
   K3A: { chart: 3.4, tol_pct: 20, note: "V3A cathode across 1.5 kΩ in DC parallel with the 100 kΩ NFB resistor to the grounded 8 Ω secondary" }
-  P3B: { chart: 205, tol_pct: 20, note: "V3B (12AU7 split-load cathodyne) plate, 56 kΩ load off 'B' (with unprinted self-bias resistor RKA estimated at 1.5 kΩ)" }
+  P3B: { chart: 205, tol_pct: 20, note: "V3B (12AU7 split-load cathodyne) plate, 56 kΩ load off 'B' (self-bias resistor RKA is unprinted; 1.5 kΩ is our estimate, and 1 kΩ to 2.2 kΩ would all land within 5 % of the printed figure)" }
   K3B:
     chart: 12.5
     tol_pct: 20
     disputed: true
     dispute_note: "The drawing prints '12.5V' at V3B's cathode, which is physically impossible for a symmetric 56 kΩ / 56 kΩ split-load cathodyne: V3B's 205 V plate off ~320 V rail 'B' passes ~2.05 mA, which drops ~115 V across the 56 kΩ tail RKB alone (~118–125 V at the cathode). '12.5V' is a spurious decimal point on '125V'; the simulation lands at 117.9 V (-5.7% vs 125 V)."
   J3B: { chart: null, note: "informational — V3B cathodyne RKA/RKB cathode junction, where unprinted grid leak RGPI returns" }
-  G4:  { chart: -45, tol_pct: 20, note: "V4 (5881) control grid, fed from the -50 V bias rail through 220 kΩ leak RGL4 and 1.5 kΩ stopper RS4. Ideal simulation gives -50.0 V (+11.1%); a 20 kΩ/V meter on its 100 V scale (2 MΩ) loads -50 V through 221.5 kΩ down to exactly -45.0 V" }
-  G5:  { chart: -45, tol_pct: 20, note: "V5 (5881) control grid, symmetric with G4 (-50.0 V simulated vs -45 V printed; same meter-loading shift)" }
+  G4:  { chart: -45, tol_pct: 20, note: "V4 (5881) control grid, fed from the -50 V bias rail through 220 kΩ leak RGL4 and 1.5 kΩ stopper RS4. Simulation gives -50.0 V. The sheet names no meter; loading by a 2 MΩ meter through 221.5 kΩ would read about -45 V and is one possible reason" }
+  G5:  { chart: -45, tol_pct: 20, note: "V5 (5881) control grid, symmetric with G4 (-50.0 V simulated vs -45 V printed)" }
