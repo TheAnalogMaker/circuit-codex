@@ -1,0 +1,136 @@
+* Hiwatt DR103 Two-Input Revision (S/No. AB0309 Onwards) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
+* printed on three dated Hiwatt factory sheets in the Biacrown / Audio Brothers
+* DR103 owner's manual (Hiwatt_100w_dr103.pdf, archived at EL34World):
+*   - "HIWATT DR103 POWER SUPPLY CIRCUIT DIAGRAM"  Drawn 22/11/94  Issue 3.
+*   - "HIWATT DR103 PREAMPLIFIER CIRCUIT DIAGRAM"  Drawn 19/05/95  Issue 4. S/No. AB0309 Onwards
+*   - "HIWATT DR103 OUTPUT STAGE CIRCUIT DIAGRAM"  Drawn 25/04/94  Issue 1.
+* No factory drawing is reproduced.
+*
+* SOURCE BASIS. Three voltages are printed across the three sheets: BIAS (-38V)
+* on the Issue 3 supply sheet, 160 V at V1A's plate and 140 V at V2's shared
+* plate on the Issue 4 preamp sheet. No HT supply voltage is printed anywhere in
+* the manual. HT1 (BP1) is driven at a stated assumption of 460 V (matching the
+* July 1979 DR504 factory supply sheet's printed 460 V for the same stacked-cap
+* 100 R / 1 k / 10 k / 10 k dropper topology), and NBIAS is driven directly at
+* the printed -38 V.
+*
+* VALVE COMPLEMENT. The Issue 4 preamp schematic explicitly prints "VALVES
+* V1,V2,V3,V4 = ECC83", contradicting the manual's specification page ("Preamp
+* valve V4: 1 x ECC81"). This deck follows the preamp schematic (4x 12AX7) and
+* models the output quartet as 4x EL34 ("V5-V8 = EL34 (MATCHED)").
+*
+* DC CONVENTIONS. Output-transformer primary DCR is omitted, so all four EL34
+* plates sit at BP1. The 16 ohm feedback tap is taken as DC ground, so RNFB
+* (10 k) returns to 0. Page 4 draws open NORMAL INPUT and BRILLIANT INPUT
+* terminals with neither input jacks nor grid-leak resistors shown; RG1 and RG2
+* (1 M) provide the SPICE DC grid return and are declared in sch_map.yaml as
+* netlist_undrawn (same as RG2A, RG2B and RMV, which represent pot tracks).
+* The four 100 ohm resistors on Page 5 are per-valve SCREEN-GRID stoppers
+* (RSC5-RSC8) behind the shared 470 R 10 W screen dropper (RSCR) off HT2; the
+* anodes connect straight to the OT primary halves.
+*
+* DC-open capacitors whose leads land on named DC nodes are modelled (C1, C4,
+* C10, C11, C15, C16, C19A, C19B, C20, C21, C22). The passive tone stack, V1
+* volume couplers, presence network (C12/VR7/RPG/C13) and NFB shunt leg
+* (RPD/C14) carry no DC and stay out of this deck.
+.include models/12ax7.inc
+.include models/el34.inc
+
+VBP1 BP1 0 DC 460
+VBIAS NBIAS 0 DC -38
+
+* --- supply rails ---
+* HT1 (assumed 460 V, EL34 plates / OT CT) -> 100 R 5 W -> HT2 (screen feed
+* through 470 R 10 W) -> 1 k 1 W -> HT3 (PI plate loads) -> 10 k -> BP4 (V2
+* common plate, 32 uF filter) -> 10 k -> BP5 (16 uF filter: V1A, V1B, V3A
+* plate, V3B CF plate and 1 M divider top via the top-border rail).
+RD1 BP1 BP2 100
+RD2 BP2 BP3 1k
+RD3 BP3 BP4 10k
+RD4 BP4 BP5 10k
+* HT2/HT3 dual 50 uF 450 V filter caps sharing a common negative terminal
+* stacked on a 220 uF 350 V cap to ground, equalised by two 220 k resistors.
+RB5 BP2 BMID 220k
+RB6 BMID 0 220k
+C19A BP2 BMID 50u
+C19B BP3 BMID 50u
+C20 BMID 0 220u
+C21 BP4 0 32u
+C22 BP5 0 16u
+
+* --- V1 (ECC83) input valve: Normal (V1A) and Brilliant (V1B), shared cathode ---
+* Page 4 draws open NORMAL INPUT / BRILLIANT INPUT terminals with no grid leaks;
+* RG1 and RG2 are netlist-only DC returns (sch_map.yaml netlist_undrawn).
+RL1 BP5 P1A 220k
+XV1A P1A G1A K1 12AX7
+RG1 G1A 0 1meg
+RL2 BP5 P1B 220k
+XV1B P1B G1B K1 12AX7
+RG2 G1B 0 1meg
+RK1 K1 0 1.5k
+C1 K1 0 100u
+
+* --- V2 (ECC83) common-plate dual-triode mixer ---
+* V2A = Normal (1 k unbypassed), V2B = Brilliant (1 k || 47 nF).
+* Grids return to ground through the 470 k log volume tracks.
+RG2A G2A 0 470k
+RG2B G2B 0 470k
+RL3 BP4 P2 100k
+XV2A P2 G2A K2A 12AX7
+RK2A K2A 0 1k
+XV2B P2 G2B K2B 12AX7
+RK2B K2B 0 1k
+C4 K2B 0 47n
+
+* --- V3 (ECC83) driver (V3A) + DC-reference cathode follower (V3B) ---
+* V3A grid returns through the 220 k lin Master Volume track.
+* Both V3A's 100 k plate load and V3B's plate/1 M divider sit on BP5 (16 uF rail).
+RMV G3A 0 220k
+RL4 BP5 P3A 100k
+XV3A P3A G3A K3A 12AX7
+RK3 K3A 0 1.5k
+RBG1 BP5 G3B 1meg
+RBG2 G3B 0 220k
+XV3B BP5 G3B KCF 12AX7
+RKCF KCF 0 220k
+C10 P3A GV4 47n
+RS4 GV4 KCF 100k
+
+* --- V4 (ECC83, per Issue 4 schematic) long-tailed-pair phase inverter ---
+* Unequal plate loads 82 k (V4A -> OUTPUT 1) and 91 k (V4B -> OUTPUT 2) off HT3.
+* V4B grid leak (1 M) returns to V3B's cathode (KCF); C11 (100 nF 160 V) AC-ties
+* V4B grid to JPI. RNFB (10 k) returns from the 16 ohm OT tap (DC ground) to JPI.
+RLA BP3 PPIA 82k
+XV4A PPIA GV4 KPI 12AX7
+RLB BP3 PPIB 91k
+XV4B PPIB GPIB KPI 12AX7
+RGB KCF GPIB 1meg
+C11 GPIB JPI 0.1u
+RTAIL KPI JPI 22k
+RT2 JPI 0 2.2k
+RNFB JPI 0 10k
+
+* --- V5-V8 (4x EL34 matched) push-pull parallel output, fixed bias ---
+* Shared 470 R 10 W screen dropper (RSCR) off HT2 into four individual 100 R
+* screen-grid stoppers (RSC5-RSC8). Anodes connect straight to the OT primary.
+* OUTPUT 1 (V4A, 82 k) -> INPUT 1 -> V5/V6; OUTPUT 2 (V4B, 91 k) -> INPUT 2 -> V7/V8.
+RSCR BP2 BSCR 470
+
+C15 PPIA NGA 47n
+RGL1 NGA NBIAS 100k
+RS5 NGA G5 22k
+RS6 NGA G6 22k
+RSC5 BSCR SG5 100
+RSC6 BSCR SG6 100
+XV5 BP1 SG5 G5 0 EL34
+XV6 BP1 SG6 G6 0 EL34
+
+C16 PPIB NGB 47n
+RGL2 NGB NBIAS 100k
+RS7 NGB G7 22k
+RS8 NGB G8 22k
+RSC7 BSCR SG7 100
+RSC8 BSCR SG8 100
+XV7 BP1 SG7 G7 0 EL34
+XV8 BP1 SG8 G8 0 EL34

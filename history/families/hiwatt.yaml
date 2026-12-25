@@ -212,7 +212,7 @@ models:
     years: { start: 1994, end: 1995 }
     wattage: 100
     output: "push-pull 4×EL34"
-    tubes: [ECC83, ECC83, ECC83, ECC81, EL34, EL34, EL34, EL34]
+    tubes: [ECC83, ECC83, ECC83, ECC83, EL34, EL34, EL34, EL34]
     key_change: >
       The revision the surviving factory title blocks actually describe, and a
       different amplifier from the four-input head: one jack per channel, 470 kΩ
@@ -225,8 +225,9 @@ models:
       no serial-number end, only a start: "S/No. AB0309 Onwards". The
       accompanying specification page and the preamp drawing contradict each
       other on the phase-inverter valve, the page calling it an ECC81 and the
-      drawing lettering all four preamp valves ECC83.
-    circuit_ref: null
+      drawing lettering all four preamp valves ECC83; this entry follows the
+      preamp drawing.
+    circuit_ref: "dr103-ab0309"
     sources:
       - desc: "Hiwatt DR103 owner's manual (\"THIS MANUAL COVERS MODEL NUMBER DR103\", \"Distributed by Biacrown Ltd\", \"Manufactured in England by the Audio Brothers\") carrying three dated factory sheets whose title blocks read \"HIWATT DR103 POWER SUPPLY CIRCUIT DIAGRAM  Drawn 22/11/94  Issue 3.\", \"HIWATT DR103 OUTPUT STAGE CIRCUIT DIAGRAM  Drawn 25/04/94  Issue 1.\" and \"HIWATT DR103 PREAMPLIFIER CIRCUIT DIAGRAM  Drawn 19/05/95  Issue 4.  S/No. AB0309 Onwards\", plus a DR103 SPECIFICATION page giving 4×matched EL34, 3×ECC83 for V1-V3 and 1×ECC81 for V4, 100 W RMS minimum into 8 Ω, 4/8/16 Ω speaker taps, 100/117.5/225/250 V line taps, 330 W maximum consumption, 640×288×269 mm and 20.5 kg"
         url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_100w_dr103.pdf"
@@ -250,6 +251,7 @@ notes: >
   of its own: it lists four ECC83s in the preamp of the 50 W and 100 W
   amplifiers. The DR504 preamp page agrees with it; the DR103 layout and the
   S/N 903 drawing put an ECC81 in the fourth socket, the phase inverter. Rows built on a drawing follow the
-  drawing; rows built only on the catalogue follow the catalogue. Only the DR103
-  and DR504 have documented circuit entries on this site at present; every other
-  row is a timeline entry until one is built.
+  drawing; rows built only on the catalogue follow the catalogue. Only the
+  four-input DR103, the DR504 and the S/No. AB0309 two-input DR103 have
+  documented circuit entries on this site at present; every other row is a
+  timeline entry until one is built.

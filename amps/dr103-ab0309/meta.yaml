@@ -1,0 +1,48 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "dr103-ab0309"
+name_style: "British-style DR103 Two-Input (S/No. AB0309)"
+family: british
+era:
+  start: 1994
+  end: 1995
+wattage: 100
+tubes: [ECC83, ECC83, ECC83, ECC83, EL34, EL34, EL34, EL34]
+topology:
+  rectifier: { kind: solid-state, type: "4×1N5408 bridge" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: hiwatt-passive
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: functional   # role-coded designators (RL plate load, RK cathode, RD dropper, RB bias/balance, RS stopper, RSC screen stopper)
+  notation: uk    # Hiwatt factory drafting: RKM infix resistors (2k2, 1k5) and nanofarad film caps (47n, 22n)
+sources:
+  - desc: "Hiwatt / Biacrown Ltd (manufactured by the Audio Brothers), DR103 owner's manual with specification page (\"DR103 SPECIFICATION\") and three dated factory schematics: \"HIWATT DR103 POWER SUPPLY CIRCUIT DIAGRAM\" (Issue 3., drawn 22/11/94), \"HIWATT DR103 PREAMPLIFIER CIRCUIT DIAGRAM\" (Issue 4., S/No. AB0309 Onwards, drawn 19/05/95) and \"HIWATT DR103 OUTPUT STAGE CIRCUIT DIAGRAM\" (Issue 1., drawn 25/04/94). Supplies every component value, the transformer types (mains TH7548/5, output TH7549/2), the printed working voltages (160 V at V1A plate, 140 V at the shared V2 plate, −38 V fixed bias), the rated 100 W RMS minimum output into 8 Ω, the fuse ratings and chassis dimensions. The specification page lists ECC81 for V4 while the Issue 4 preamp schematic prints all four preamp valves as ECC83; this entry follows the preamp schematic. A narrow vertical scan gap clips the \"p\" of the 1000 pF presence feed capacitor and the \"K\" of V3B's 220 kΩ cathode resistor on the preamp sheet, and clips lettering on the output sheet. No HT supply voltage, no heater winding, no valve pin numbers and no input-jack wiring appear on the sheets. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_100w_dr103.pdf"
+  - desc: "Hiwatt, hand-drawn factory-lineage sheets archived with the DR504 (output stage and power supply signed \"HIWATT JULY 79\"). Cross-reference only: supplies the 460 V HT1 figure used as the stated netlist supply assumption for the shared stacked-capacitor 100 Ω / 1 kΩ / 10 kΩ / 10 kΩ dropper chain, because the 1994 DR103 supply sheet prints no HT voltage. Not reproduced here; archived at EL34World."
+    url: "https://el34world.com/charts/Schematics/files/Hiwatt/Hiwatt_50w_dr504.pdf"
+  - desc: "Mullard/Philips, EL34 data sheet, January 1969 (\"A.F. Output Pentode\"). The anchor for the site's open (CC0) EL34 tube model and its octal basing: Va = 250 V, Vg2 = 250 V and Vg1 = −13.5 V give Ia = 100 mA, Ig2 = 14.9 mA, gm = 12.5 mA/V and µ(g1-g2) = 11."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+  - desc: "RCA, Receiving Tube Manual RC-19 (1959), 12AX7 average characteristics. The two-point anchor for the site's open (CC0) 12AX7 tube model, used for all four ECC83s: Va = 250 V and Vg = −2 V give 1.2 mA at 1600 µmho; Va = 100 V and Vg = −1 V give 0.5 mA; µ = 100."
+    url: "https://frank.pocnet.net/sheets/093/1/12AX7.pdf"
+  - desc: "RCA, 12AT7 data sheet (March 1, 1954). The tabulated Class A1 characteristics behind the site's open (CC0) 12AT7 tube model, used only for the ECC81 comparison noted against the manual's specification page: Va = 250 V with 200 Ω cathode bias gives Ia = 10 mA, gm = 5500 µmho and µ = 60. Basing 9A."
+    url: "https://frank.pocnet.net/sheets/049/1/12AT7.pdf"
+verification:
+  status: draft   # What the sources leave open:
+                  # (1) No HT supply voltage is printed on the Issue 3 supply sheet
+                  # or the specification page; HT1 is driven at an assumed 460 V
+                  # (matching the July 1979 DR504 supply sheet's printed figure for
+                  # the same stacked-cap dropper chain).
+                  # (2) At 460 V HT1, V2's shared plate simulates 165.3 V (+18.1% vs
+                  # the printed 140 V), but V1A's plate simulates 215.3 V (+34.6% vs
+                  # the printed 160 V — outside 20%; see voltages.yaml and notes.md).
+                  # (3) The manual's specification page lists ECC81 for V4 whereas
+                  # the Issue 4 preamp schematic prints V1, V2, V3, V4 = ECC83.
+                  # (4) At -38 V fixed bias and ~452 V screens, the single-anchor
+                  # EL34 model predicts ~79.4 mA per valve (~36.5 W plate dissipation
+                  # against the 25 W limit) — an extrapolation artefact of the model.
+                  # No factory board-layout drawing was read for this entry.
+added: 2026-12-25
+contributors: [TheAnalogMaker]

@@ -329,6 +329,11 @@ class Sheet:
             if (self.stack_reaches_pos(r[a], ref, gnd) and not self.stack_reaches_pos(r[b], ref, gnd)
                     and self.stack_reaches_gnd(r[b], ref, gnd) and not self.stack_reaches_gnd(r[a], ref, gnd)):
                 return a
+        # Parallel upper cans sharing a stacked midpoint (e.g. dual 50 uF on 220 uF):
+        # both ends have known simulated DC volts, so the higher-potential pin is +.
+        v1, v2 = self.sim.get(self.node(r["1"])), self.sim.get(self.node(r["2"]))
+        if v1 is not None and v2 is not None and abs(v1 - v2) > 0.2:
+            return "1" if v1 > v2 else "2"
         return None
 
     def cans(self, root) -> set:

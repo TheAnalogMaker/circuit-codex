@@ -258,6 +258,12 @@ UNCHECKED_NETWORKS = {
              "across the 220 kOhm linear treble pot, 22 kOhm down to a 100 kOhm linear "
              "middle rheostat shunted by 1000 pF, and a 470 kOhm log bass rheostat. "
              "No lab model.",
+    "dr103-ab0309": "Plate-driven Hiwatt passive tone stack from the Issue 4 DR103 "
+                    "preamp page (S/No. AB0309 Onwards): 100 kOhm slope resistor into "
+                    "two 0.047 uF caps (one to the middle/bass junction, one to ground), "
+                    "1000 pF and 220 pF treble branch with 220 kOhm across the 220 kOhm "
+                    "linear treble pot, 22 kOhm down to a 100 kOhm linear middle rheostat "
+                    "shunted by 1000 pF, and a 470 kOhm log bass rheostat. No lab model.",
 
     # --- networks the lab has no `kind` for at all.
     "6g6:bass": "Cathode-follower-fed network with a 1 MOhm bass leg bridged by two "

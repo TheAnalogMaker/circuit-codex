@@ -1,0 +1,22 @@
+# amps/dr103-ab0309/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT primary, V5/V6 plate end — primary DCR omitted
+  T2.2: BP1                # OT primary centre tap (H.T.SUPPLY 1 / B+1)
+  T2.3: BP1                # OT primary, V7/V8 plate end
+  T2.4: "0"                # OT secondary 16 ohm feedback tap — secondary DCR folded into ground
+
+netlist_undrawn:
+  RG1: "SPICE DC grid return for V1A; Page 4 draws an open NORMAL INPUT terminal with no input jack or grid-leak resistor."
+  RG2: "SPICE DC grid return for V1B; Page 4 draws an open BRILLIANT INPUT terminal with no input jack or grid-leak resistor."
+  RG2A: "V2A's DC grid return through the 470 kΩ Normal volume pot track; the sheet draws VR1, not a discrete leak."
+  RG2B: "V2B's DC grid return through the 470 kΩ Brilliant volume pot track; the sheet draws VR2, not a discrete leak."
+  RMV: "V3A's DC grid return through the 220 kΩ Master Volume pot track; the sheet draws VR6, not a discrete leak."
+
+winding_labels:
+  BIAS_AC: bias            # separate grounded bias winding on T1 (TH7548/5) feeding RB1 and D5
+
+# Unclaimed pending independent review.
+# schematic_claim: verified

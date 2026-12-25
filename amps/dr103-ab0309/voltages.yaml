@@ -1,0 +1,59 @@
+# Operating-point report for the Hiwatt DR103 Two-Input Revision (S/No. AB0309 Onwards).
+#
+# Three voltages are printed across the three dated factory sheets in the owner's
+# manual (Hiwatt_100w_dr103.pdf):
+#   * BIAS (-38V) on Page 3 (Power Supply, Drawn 22/11/94, Issue 3.)
+#   * 160V at V1A's plate on Page 4 (Preamplifier, Drawn 19/05/95, Issue 4.)
+#   * 140V at V2's shared plate on Page 4
+#
+# NO HT supply voltage is printed anywhere in the manual. HT1 (BP1) is therefore
+# driven at an assumed 460 V (matching the July 1979 DR504 factory supply sheet's
+# printed 460 V for the identical stacked-cap 100 R / 1 k / 10 k / 10 k dropper
+# chain). NBIAS is driven directly at the printed -38 V.
+#
+# At HT1 = 460 V, P2 simulates 165.3 V (+18.1% vs the printed 140 V, within 20%),
+# whereas P1A simulates 215.3 V (+34.6% vs the printed 160 V, outside 20%).
+# Physics note: with BP5 at 362.8 V, putting V1A's plate at 160 V across a 220 k
+# plate load would require 0.92 mA per V1 triode, or 1.84 mA through the shared
+# 1.5 k cathode resistor (Vk = 2.77 V) — past cutoff for an ECC83 at Va = 160 V.
+# To idle V1A at 160 V, BP5 must sit near 280-290 V (as on the earlier 4-input
+# DR103 with 47 k + 22 k droppers, which simulates 162.6 V at V1A). Lowering HT1
+# to ~400 V brings P1A to 185.2 V (+15.7%) and P2 to 142.9 V (+2.0%), but leaves
+# a 4x EL34 output stage well short of the manual's 100 W RMS minimum rating and
+# inconsistent with the series-stacked 350 V reservoir and filter capacitors.
+# Both printed figures are kept intact rather than force-fitting HT1.
+#
+# Output-stage caveat (same EL34 model limitation as dr103 and dr504): at -38 V
+# bias and 452.1 V screens, the single-anchor EL34 model (fitted at Vg2 = 250 V)
+# predicts 79.4 mA plate current per valve (36.5 W plate dissipation against the
+# 25 W limit) and 2.9 mA screen current per valve.
+source: "Three working voltages are printed across the dated 1994-95 factory sheets: 160 V at V1A plate and 140 V at V2 shared plate (Issue 4 preamp sheet, 19/05/95), and −38 V on the fixed-bias rail (Issue 3 supply sheet, 22/11/94). No HT supply voltage is printed; HT1 is driven at an assumed 460 V (from the July 1979 DR504 supply sheet) and NBIAS at the printed −38 V."
+nodes:
+  BP1:   { chart: null, note: "HT1 — unprinted on the 1994-95 sheets; driven at an assumed 460 V (matching the July 1979 DR504 supply sheet). Output-transformer primary DCR is omitted, so all four EL34 plates sit here" }
+  BP2:   { chart: null, note: "HT2, after the 100 Ω · 5 W dropper — feeds the shared 470 Ω · 10 W screen dropper and the preamp dropper chain" }
+  BSCR:  { chart: null, note: "EL34 screen bus, after the shared 470 Ω · 10 W dropper from HT2 — feeds the four individual 100 Ω screen-grid stoppers" }
+  BMID:  { chart: null, note: "Common negative terminal of the two 50 µF · 450 V HT2/HT3 filter sections stacked on the 220 µF · 350 V capacitor, held near half of HT2 by two 220 kΩ balancing resistors" }
+  BP3:   { chart: null, note: "HT3, after the 1 kΩ · 1 W dropper — feeds the V4 phase-inverter plate loads (82 kΩ and 91 kΩ)" }
+  BP4:   { chart: null, note: "V2 common-plate rail, after the first 10 kΩ preamp dropper, filtered by 32 µF" }
+  BP5:   { chart: null, note: "Preamp rail after the second 10 kΩ dropper, filtered by 16 µF — feeds V1A, V1B, V3A plate, V3B plate and V3B's 1 MΩ grid-divider top via the top-border rail" }
+  P1A:   { chart: 160, tol_pct: 20, note: "V1A plate (Normal, 220 kΩ load off the 16 µF rail) — printed 160 V on the Issue 4 preamp sheet. At the assumed 460 V HT1 this simulates 215.3 V (+34.6%): with BP5 at 362.8 V, 160 V at the plate would require 0.92 mA per half (2.77 V across the shared 1.5 kΩ cathode), past ECC83 cutoff. Likely a carry-over from the earlier 47 kΩ + 22 kΩ dropper chain or a lower unprinted HT1" }
+  P1B:   { chart: null, note: "V1B plate (Brilliant), 220 kΩ load off the 16 µF rail — identical DC idle to V1A (no voltage printed here)" }
+  K1:    { chart: null, note: "Shared V1 cathode over 1.5 kΩ bypassed by 100 µF · 10 V (linked by the sheet's \"From V1a\" arrow)" }
+  P2:    { chart: 140, tol_pct: 20, note: "V2 shared plate (V2A Normal and V2B Brilliant tied together on one 100 kΩ load) — printed 140 V on the Issue 4 preamp sheet; simulates 165.3 V (+18.1%) at the assumed 460 V HT1" }
+  K2A:   { chart: null, note: "V2A cathode (Normal mixer) over 1 kΩ, unbypassed" }
+  K2B:   { chart: null, note: "V2B cathode (Brilliant mixer) over 1 kΩ bypassed by 0.047 µF" }
+  P3A:   { chart: null, note: "V3A plate (driver), 100 kΩ load off the 16 µF rail" }
+  K3A:   { chart: null, note: "V3A cathode over 1.5 kΩ, unbypassed" }
+  G3B:   { chart: null, note: "V3B grid, biased by the 1 MΩ / 220 kΩ divider from the 16 µF rail" }
+  KCF:   { chart: null, note: "V3B cathode over 220 kΩ — steady DC bias reference for both V4 phase-inverter grids, through 100 kΩ (V4A) and 1 MΩ (V4B)" }
+  GV4:   { chart: null, note: "V4A grid — junction of the 0.047 µF coupler from V3A's plate and the 100 kΩ leak to V3B's cathode" }
+  PPIA:  { chart: null, note: "V4A phase-inverter plate, 82 kΩ load — feeds OUTPUT 1 (V5 and V6)" }
+  PPIB:  { chart: null, note: "V4B phase-inverter plate, 91 kΩ load — feeds OUTPUT 2 (V7 and V8)" }
+  KPI:   { chart: null, note: "V4 shared phase-inverter cathode, sitting just above the elevated grid voltage set by V3B" }
+  JPI:   { chart: null, note: "Tail junction between the 22 kΩ tail, 2.2 kΩ to ground and the 10 kΩ feedback resistor from the 16 Ω OT tap (DC ground)" }
+  GPIB:  { chart: null, note: "V4B grid, DC-referred to V3B's cathode through 1 MΩ and AC-tied to JPI through 0.1 µF · 160 V" }
+  NBIAS: { chart: -38, tol_pct: 5, note: "Fixed-bias rail — printed \"BIAS (-38V)\" on the Issue 3 supply sheet; driven directly in the netlist as an input, not an independent check" }
+  NGA:   { chart: null, note: "V5/V6 grid line (INPUT 1), after the 0.047 µF · 400 V coupler from OUTPUT 1, held at −38 V by the 100 kΩ leak" }
+  NGB:   { chart: null, note: "V7/V8 grid line (INPUT 2), after the 0.047 µF · 400 V coupler from OUTPUT 2, held at −38 V by the 100 kΩ leak" }
+  G5:    { chart: -38, tol_pct: 5, note: "V5 control grid after its 22 kΩ stopper — no DC grid current, sits at the printed −38 V fixed-bias rail (driven directly in the netlist, not an independent check)" }
+  SG5:   { chart: null, note: "V5 screen grid after the shared 470 Ω · 10 W dropper and its own 100 Ω screen stopper (model predicts 2.9 mA screen current per valve)" }
