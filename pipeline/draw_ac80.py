@@ -22,11 +22,11 @@ Sheet reads left to right (top row: signal path; bottom row: power supply):
     R34/C16) into T2 (1.7k a-a output transformer, 15 Ohm and grounded COM
     terminals; 8 Ohm tap omitted as the library symbol has no secondary tap).
   - Bottom: QS1 mains inlet, SW1a/SW1b DPST switch, F1 3A mains fuse, SEL1
-    115-245 V tap selector, T1 (350 V HT secondary), C17 (1000 V WKG snubber),
-    D1-D4 (4xBY108 bridge), F2 1A HT fuse, C18 100u reservoir (+430 V -> B+1),
+    115-245 V tap selector, T1 (350 V HT secondary), C17 (.1u 1000 V across the HT winding),
+    D1-D4 (4xBY100 bridge), F2 1A HT fuse, C18 100u reservoir (+430 V -> B+1),
     L1 10H 250mA choke, C19 100u + R35 18k bleeder (-> B+2), three rail
     droppers (R17/C10 -> B+V3, R9/C5 -> B+V2, R6/C1 -> B+V1), and pilot lamp
-    PL1 (6.3 V across the x/y preamp heater winding, annotation).
+    PL1 (drawn across the x/y heater winding, our reading; annotation).
 """
 from pathlib import Path
 
@@ -43,7 +43,7 @@ s.note(
     "gain stage + cathode follower into three-terminal Bass divider tone "
     "network, V3 ECC82 floating paraphase PI (R18/R19 1M summing bridge to V3 "
     "pin 7, R16 1.5k shared cathode), and 4xEL34 with four individual 270 Ohm "
-    "/ 100 uF cathode bias networks (25 V printed on each)."
+    "/ 100 uF cathode bias networks (25 V; blotted at V4 and V6)."
 )
 s.note(
     "Rails: B+1 +430 V reservoir at C18 (feeds T2 primary CT) -> L1 (10 H "
@@ -54,10 +54,16 @@ s.note(
 )
 s.note(
     "OS/036 designators normalized to sequential classes where needed: "
-    "J1/J2 (JK.A/JK.B), T1/T2 (TR1/TR2), D1-D4 (MR1-MR4 4xBY108), F1/F2 "
-    "(FS1/FS2), SW1a/SW1b (SW.1 DPST), PL1 (LP.L). C17's capacitance figure is "
-    "clotted on the scan (1000 V WKG printed). T2 secondary carries bare COM., "
-    "8 Ohm and 15 Ohm terminals on OS/036; 15 Ohm and COM are drawn here."
+    "J1/J2 (JK.A/JK.B), T1/T2 (TR1/TR2), D1-D4 (MR1-MR4 4xBY100), F1/F2 "
+    "(FS1/FS2), SW1a/SW1b (SW.1 DPST), PL1 (LP.L). The last figure of BY100 is "
+    "clotted on the scan. T2 secondary carries bare COM., 8 Ohm and 15 Ohm "
+    "terminals on OS/036; 15 Ohm and COM are drawn here."
+)
+s.note(
+    "Our readings: OS/036 does not show which end of a control is clockwise. RV3's "
+    "earthed end is taken as clockwise because bass is strongest there. OS/036 "
+    "joins the pilot lamp's foot to the heater centre tap as well as pointing it "
+    "at y; it is drawn here from x to y."
 )
 
 
@@ -191,8 +197,9 @@ s.wire(226, 68, 226, 71.19)
 s.sym("R", "R12", "10k", 226, 75, lx=-8.8)
 s.gnd(226, 78.81)
 
-# RV3 (1M log Bass, mirrored so wiper points left to N5): three-terminal divider
-s.sym("POT", "RV3", "1M log bass", 238, 57.81, mirror="y", lx=3.2, ly=0.0)
+# RV3 (1M log Bass): three-terminal divider, wiper left to N5. Turned end for end so
+# that pin 1 (clockwise) is the earthed end: bass is strongest with the wiper there.
+s.sym("POT", "RV3", "1M log bass", 238, 57.81, rot=180, lx=3.2, ly=0.0, label_rot=0)
 s.wire(232.92, 57.81, 226, 57.81)
 s.wire(226, 57.81, 226, 68)
 s.wire(238, 61.62, 238, 78.81)
@@ -375,9 +382,9 @@ s.text("T2: 1.7 kOhm a-a, 430 V", 492.0, 136.0, 1.1)
 s.text("L/S: 15 Ohm, COM (8 Ohm tap not drawn)", 492.0, 141.0, 1.1)
 
 
-# ==================== POWER SUPPLY — 4×BY108 BRIDGE ========================
+# ==================== POWER SUPPLY — 4×BY100 BRIDGE ========================
 PY = 232.0
-s.text("Power supply — T1 (350 V), 4xBY108 bridge, L1 (10 H 250 mA), R35 (18 kOhm bleeder)",
+s.text("Power supply — T1 (350 V), 4xBY100 bridge, L1 (10 H 250 mA), R35 (18 kOhm bleeder)",
        14, 206, 1.6)
 
 # Mains input QS1 (L, E, N), DPST switch SW1a/SW1b, F1 3A, SEL1 115-245V -> T1
@@ -407,16 +414,16 @@ s.wire(sel_r, PY - 5.08, t1["pri1"][0], t1["pri1"][1])
 s.wire(sw1b_r, PY + 5.08, t1["pri2"][0], t1["pri2"][1])
 s.text("SEL1 taps: 115 / 160 / 205 / 225 / 245 V", 28.0, PY + 18.0, 1.05)
 
-# C17 (HT snubber, value not legible · 1000 V WKG) across T1 350 V secondary
+# C17 (.1u, 1000 V) across T1 350 V secondary
 s.wire(t1["ht_a"][0], t1["ht_a"][1], 116.0, t1["ht_a"][1])
 s.wire(t1["ht_b"][0], t1["ht_b"][1], 116.0, t1["ht_b"][1])
 s.junction(116.0, t1["ht_a"][1])
 s.junction(116.0, t1["ht_b"][1])
 s.wire(116.0, t1["ht_a"][1], 116.0, PY - 3.81)
-s.sym("C", "C17", "not legible 1000V", 116.0, PY, lx=2.6, ly=-1.0)
+s.sym("C", "C17", ".1u 1000V", 116.0, PY, lx=2.6, ly=-1.0)
 s.wire(116.0, PY + 3.81, 116.0, t1["ht_b"][1])
 
-# Route HT_A (top) and HT_B (bottom) to bridge rectifier D1-D4 (4xBY108)
+# Route HT_A (top) and HT_B (bottom) to bridge rectifier D1-D4 (4xBY100)
 # D1/D3 left column at x=150 (fed by HT_A), D2/D4 right column at x=174 (fed by HT_B)
 # rot=90: anode at bottom (+5.08), cathode at top (-5.08) -> top bus = DC+, bottom bus = GND
 BR_TOP = 216.0
@@ -433,10 +440,10 @@ s.wire(186.0, 264.0, 186.0, BR_MID)
 s.wire(186.0, BR_MID, 174.0, BR_MID)
 
 for x, dU, dL in [(150.0, "D2", "D1"), (174.0, "D4", "D3")]:
-    s.sym("DIODE_SS", dU, "BY108", x, 224.0, rot=90, lx=2.6, ly=-1.0)
+    s.sym("DIODE_SS", dU, "BY100", x, 224.0, rot=90, lx=2.6, ly=-1.0)
     s.wire(x, 218.92, x, BR_TOP)
     s.wire(x, 229.08, x, BR_MID)
-    s.sym("DIODE_SS", dL, "BY108", x, 240.0, rot=90, lx=2.6, ly=-1.0)
+    s.sym("DIODE_SS", dL, "BY100", x, 240.0, rot=90, lx=2.6, ly=-1.0)
     s.wire(x, 234.92, x, BR_MID)
     s.wire(x, 245.08, x, BR_BOT)
     s.junction(x, BR_MID)
@@ -511,7 +518,7 @@ s.wire(pl1["hi"][0], pl1["hi"][1], 422.0, 232.0)
 s.glabel("HEAT_X", 422.0, 232.0, 90)
 s.wire(pl1["lo"][0], pl1["lo"][1], 422.0, 252.0)
 s.glabel("HEAT_Y", 422.0, 252.0, 270)
-s.text("T1: 3.15-0-3.15 V (V4-V7) and 3.15-0-3.15 V x/y (V1-V3 + PL1), CTs grounded",
+s.text("T1: 3.15-0-3.15 V x/y (V1-V3 + PL1) and 3.15-0-3.15 V unlabelled (V4-V7 inferred), CTs grounded",
        400.0, 264.0, 1.05)
 
 

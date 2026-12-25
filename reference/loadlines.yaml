@@ -1702,11 +1702,11 @@ stages:
   grid_supply_v: null
   grid_supply_basis: cathode-bias
   grid_supply_note: null
-  ot_primary_z: null
+  ot_primary_z: 1700.0
   ot_primary_approx: false
-  ot_primary_note: 1.7 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Push-pull output transformer
-    (lettered TR2 on OS/036, 'ANODE TO ANODE 1.7KΩ, 430V'); secondary has bare COM. (grounded), 8 Ω and
-    15 Ω L/S terminals (8 Ω tap omitted on our schematic because the library symbol has no secondary tap)
+  ot_primary_note: '1.7 kΩ : 8 / 15 Ω — Push-pull output transformer (lettered TR2 on OS/036, 1.7 kΩ anode
+    to anode at 430 V; the 1 is blotted); secondary has bare COM. (grounded), 8 Ω and 15 Ω L/S terminals
+    (8 Ω tap omitted on our schematic because the library symbol has no secondary tap)'
   sim_ip_ma: 98.5642
   sim_ig2_ma: 9.0528
 - amp: 'b15n'

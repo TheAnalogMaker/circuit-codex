@@ -9,13 +9,12 @@
 # F1/F2 (FS1/FS2), SW1a/SW1b (SW.1 DPST), PL1 (LP.L), SEL1 and QS1.
 #
 # OS/036 prints no resistor wattages and no capacitor working voltages except
-# 1000 V WKG on C17 (whose capacitance figure is clotted and not legible on
-# this scan).
-notes: "Coupling, tone-stack, cathode-bypass and HT snubber capacitors are open at DC and do not move the operating point; they are listed for completeness. OS/036 prints values, not component construction types, resistor wattages or capacitor voltage ratings (except 1000 V WKG on C17), so carbon comp, film, mica and electrolytic descriptions here follow period practice rather than a factory statement. C17's capacitance figure is clotted and not legible on the archived scan of OS/036. OS/036 draws three bare loudspeaker terminals (COM., 8 Ω and 15 Ω) rather than a speaker jack; our redrawn schematic shows the 15 Ω and grounded COM terminals because the library transformer symbol has no secondary tap."
+# 1000 V on C17.
+notes: "Coupling, tone-stack, cathode-bypass and HT snubber capacitors are open at DC and do not move the operating point; they are listed for completeness. OS/036 prints values, not component construction types, resistor wattages or capacitor voltage ratings (except 1000 V on C17), so carbon comp, film, mica and electrolytic descriptions here follow period practice rather than a factory statement. The last figure of the rectifier type (BY100) is clotted on the archived scan; it is read as 0 from its shape, and the later issue of OS/036 for the AC100/2 notes BY100. OS/036 draws three bare loudspeaker terminals (COM., 8 Ω and 15 Ω) rather than a speaker jack; our redrawn schematic shows the 15 Ω and grounded COM terminals because the library transformer symbol has no secondary tap."
 items:
   # --- inputs ---
   - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Input jack A (lettered JK.A on OS/036); tip feeds R2 (68 kΩ) and R1 (1 MΩ) to ground, sleeve grounded" }
-  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Input jack B (lettered JK.B on OS/036, switched); normalling contact grounds tip to sleeve when unplugged, tip feeds R3 (68 kΩ)" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Input jack B (lettered JK.B on OS/036); the drawn link from tip to earth is read as a contact that opens when a plug goes in, since a fixed wire would mute this jack; tip feeds R3 (68 kΩ)" }
   - { ref: R1, part: "Carbon comp resistor", value: "1 MΩ", role: "Input grid-return resistor at J1 tip to ground" }
   - { ref: R2, part: "Carbon comp resistor", value: "68 kΩ", role: "Input grid stopper from J1 (JK.A) to V1A grid (pin 7)" }
   - { ref: R3, part: "Carbon comp resistor", value: "68 kΩ", role: "Input grid stopper from J2 (JK.B) to V1A grid (pin 7)" }
@@ -23,7 +22,7 @@ items:
   - { ref: R6, part: "Carbon comp resistor", value: "22 kΩ", role: "Rail dropper, post-choke HT rail → V1 anode supply (C1)" }
   - { ref: C1, part: "Electrolytic capacitor", value: "8 µF", role: "V1 anode supply smoothing" }
   - { ref: R5, part: "Carbon comp resistor", value: "100 kΩ", role: "V1A anode load (pin 6, printed 110 V)" }
-  - { ref: R4, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V1A cathode bias resistor (pin 8, printed 4.1 V)" }
+  - { ref: R4, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V1A cathode bias resistor (pin 8, printed 4.1 V or 4.2 V; the second figure is blotted)" }
   - { ref: C2, part: "Electrolytic capacitor", value: "25 µF", role: "V1A cathode bypass" }
   - { ref: C3, part: "Coupling capacitor", value: "0.047 µF", role: "V1A anode → Volume control (RV1 hot lug)" }
   - { ref: RV1, part: "Log potentiometer", value: "500 kΩ", role: "Volume control (lettered 500K LOG on OS/036); wiper feeds V2A grid (pin 7) directly" }
@@ -36,11 +35,11 @@ items:
   - { ref: R10, part: "Carbon comp resistor", value: "56 kΩ", role: "V2B direct-coupled cathode-follower load (pin 3, printed 220 V)" }
   - { ref: C6, part: "Mica capacitor", value: "50 pF", role: "Tone-stack treble capacitor, V2B cathode → RV2 Treble hot lug" }
   - { ref: R11, part: "Carbon comp resistor", value: "100 kΩ", role: "Tone-stack slope resistor, V2B cathode → C7/C8 junction" }
-  - { ref: C7, part: "Film capacitor", value: "0.022 µF", role: "Tone-stack bass capacitor, slope foot → RV2 Treble cold lug and RV3 Bass hot lug" }
+  - { ref: C7, part: "Film capacitor", value: "0.022 µF", role: "Tone-stack bass capacitor, slope foot → RV2 Treble cold lug and RV3 Bass" }
   - { ref: C8, part: "Film capacitor", value: "0.022 µF", role: "Tone-stack mid capacitor, slope foot → RV3 Bass wiper and R12 junction" }
   - { ref: R12, part: "Carbon comp resistor", value: "10 kΩ", role: "Tone-stack foot resistor, RV3 Bass wiper / C8 junction → ground" }
-  - { ref: RV2, part: "Log potentiometer", value: "1 MΩ", role: "Treble control (1M LOG TREBLE); hot lug from C6 (50 pF), cold lug to C7 and RV3 hot lug, wiper → C9" }
-  - { ref: RV3, part: "Log potentiometer", value: "1 MΩ", role: "Bass control (1M LOG BASS) — three-terminal divider on OS/036: hot lug on RV2 cold / C7, wiper on C8 / R12 (10 kΩ), cold lug to ground" }
+  - { ref: RV2, part: "Log potentiometer", value: "1 MΩ", role: "Treble control (1M LOG TREBLE); hot lug from C6 (50 pF), cold lug to C7 and RV3, wiper → C9" }
+  - { ref: RV3, part: "Log potentiometer", value: "1 MΩ", role: "Bass control (1M LOG BASS) — three-terminal divider on OS/036: one end on RV2 cold / C7, wiper on C8 / R12 (10 kΩ), other end to ground. Bass is strongest with the wiper at the grounded end, so that end is taken as clockwise; OS/036 does not mark it" }
   - { ref: C9, part: "Coupling capacitor", value: "0.047 µF", role: "Tone-stack output (RV2 Treble wiper) → V3A phase-inverter grid (pin 2)" }
   # --- V3: ECC82 floating paraphase phase inverter ---
   - { ref: R17, part: "Carbon comp resistor", value: "2.2 kΩ", role: "Rail dropper, post-choke HT rail → V3 phase-inverter supply (C10)" }
@@ -66,11 +65,11 @@ items:
   - { ref: R31, part: "Carbon comp resistor", value: "100 Ω", role: "V7 anode stopper (pin 3 → T2 primary lower half)" }
   - { ref: R32, part: "Power resistor", value: "470 Ω", role: "Shared screen-grid resistor for V4 and V5 (pin 4, printed 410 V) from post-choke HT rail" }
   - { ref: R28, part: "Power resistor", value: "470 Ω", role: "Shared screen-grid resistor for V6 and V7 (pin 4) from post-choke HT rail" }
-  - { ref: R26, part: "Power resistor", value: "270 Ω", role: "V4 individual cathode bias resistor (pin 8, printed 25 V; suppressor pin 1 tied to pin 8)" }
+  - { ref: R26, part: "Power resistor", value: "270 Ω", role: "V4 individual cathode bias resistor (pin 8, printed 25 V with the second figure blotted; suppressor pin 1 tied to pin 8)" }
   - { ref: C13, part: "Electrolytic capacitor", value: "100 µF", role: "V4 cathode bypass" }
   - { ref: R33, part: "Power resistor", value: "270 Ω", role: "V5 individual cathode bias resistor (pin 8, printed 25 V; suppressor pin 1 tied to pin 8)" }
   - { ref: C15, part: "Electrolytic capacitor", value: "100 µF", role: "V5 cathode bypass" }
-  - { ref: R27, part: "Power resistor", value: "270 Ω", role: "V6 individual cathode bias resistor (pin 8, printed 25 V; suppressor pin 1 tied to pin 8)" }
+  - { ref: R27, part: "Power resistor", value: "270 Ω", role: "V6 individual cathode bias resistor (pin 8, printed 25 V with the second figure blotted; suppressor pin 1 tied to pin 8)" }
   - { ref: C14, part: "Electrolytic capacitor", value: "100 µF", role: "V6 cathode bypass" }
   - { ref: R34, part: "Power resistor", value: "270 Ω", role: "V7 individual cathode bias resistor (pin 8, printed 25 V; suppressor pin 1 tied to pin 8)" }
   - { ref: C16, part: "Electrolytic capacitor", value: "100 µF", role: "V7 cathode bypass" }
@@ -83,14 +82,14 @@ items:
   - { ref: V6, part: "Power tube", value: "EL34", role: "Push-pull output, lower side (with V7)" }
   - { ref: V7, part: "Power tube", value: "EL34", role: "Push-pull output, lower side (parallel with V6)" }
   # --- power supply, transformers, hardware ---
-  - { ref: T1, part: "Power transformer", value: "HT secondary 350 V · two 3.15-0-3.15 V heater windings · primary taps 115/160/205/225/245 V", role: "Mains/HT transformer (lettered TR1 on OS/036); both heater centre taps grounded" }
-  - { ref: T2, part: "Output transformer", value: "1.7 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps", role: "Push-pull output transformer (lettered TR2 on OS/036, 'ANODE TO ANODE 1.7KΩ, 430V'); secondary has bare COM. (grounded), 8 Ω and 15 Ω L/S terminals (8 Ω tap omitted on our schematic because the library symbol has no secondary tap)" }
+  - { ref: T1, part: "Power transformer", value: "HT secondary 350 V · two 3.15-0-3.15 V heater windings · primary taps 115/160/205/225/245 V", role: "Mains/HT transformer (lettered TR1 on OS/036); both heater centre taps grounded. The broken line drawn beside the core, probably a screen, has no connection on the sheet" }
+  - { ref: T2, part: "Output transformer", value: "1.7 kΩ : 8 / 15 Ω", role: "Push-pull output transformer (lettered TR2 on OS/036, 1.7 kΩ anode to anode at 430 V; the 1 is blotted); secondary has bare COM. (grounded), 8 Ω and 15 Ω L/S terminals (8 Ω tap omitted on our schematic because the library symbol has no secondary tap)" }
   - { ref: L1, part: "Filter choke", value: "10 H · 250 mA DC", role: "HT smoothing choke between C18 reservoir (+430 V) and C19 smoothing node" }
-  - { ref: C17, part: "Film capacitor", value: "value not legible · 1000 V", role: "HT secondary snubber across the 350 V AC winding ahead of the bridge rectifier; OS/036 prints 1000 V WKG, while the capacitance figure above it is clotted and not legible on this scan" }
-  - { ref: D1, part: "Silicon diode", value: "BY108", role: "HT bridge rectifier (lettered MR1 of '4×BY108' on OS/036)" }
-  - { ref: D2, part: "Silicon diode", value: "BY108", role: "HT bridge rectifier (lettered MR2 of '4×BY108' on OS/036)" }
-  - { ref: D3, part: "Silicon diode", value: "BY108", role: "HT bridge rectifier (lettered MR3 of '4×BY108' on OS/036)" }
-  - { ref: D4, part: "Silicon diode", value: "BY108", role: "HT bridge rectifier (lettered MR4 of '4×BY108' on OS/036)" }
+  - { ref: C17, part: "Film capacitor", value: "0.1 µF · 1000 V", role: "Across the 350 V AC winding ahead of the bridge rectifier (lettered .1 µF, 1000 V; the 1 runs into the unit on this scan)" }
+  - { ref: D1, part: "Silicon diode", value: "BY100", role: "HT bridge rectifier (lettered MR1 of '4×BY100' on OS/036)" }
+  - { ref: D2, part: "Silicon diode", value: "BY100", role: "HT bridge rectifier (lettered MR2 of '4×BY100' on OS/036)" }
+  - { ref: D3, part: "Silicon diode", value: "BY100", role: "HT bridge rectifier (lettered MR3 of '4×BY100' on OS/036)" }
+  - { ref: D4, part: "Silicon diode", value: "BY100", role: "HT bridge rectifier (lettered MR4 of '4×BY100' on OS/036)" }
   - { ref: C18, part: "Electrolytic capacitor", value: "100 µF", role: "HT reservoir filter (+430 V printed), also feeding T2 primary centre tap" }
   - { ref: C19, part: "Electrolytic capacitor", value: "100 µF", role: "HT smoothing filter after choke L1" }
   - { ref: R35, part: "Power resistor", value: "18 kΩ", role: "Post-choke HT bleeder resistor across C19 to ground" }
@@ -100,4 +99,4 @@ items:
   - { ref: SW1b, part: "Toggle switch", value: "DPST", role: "Mains power switch, neutral pole (second pole of SW.1)" }
   - { ref: SEL1, part: "Voltage selector", value: "115/160/205/225/245 V", role: "5-tap mains primary voltage selector" }
   - { ref: QS1, part: "Mains socket", value: "3-pin", role: "Mains input (L, E, N)" }
-  - { ref: PL1, part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp across the x/y 3.15-0-3.15 V preamp heater winding (lettered LP.L on OS/036; bulb voltage not printed, inferred from full 6.3 V winding span)" }
+  - { ref: PL1, part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp on the x/y heater winding (lettered LP.L on OS/036; bulb voltage not printed). Drawn here from x to y. OS/036 also joins the lamp's foot to the grounded centre tap, which would give it 3.15 V, so its real connection is unclear" }

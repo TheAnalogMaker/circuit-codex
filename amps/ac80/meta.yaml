@@ -8,7 +8,7 @@ era:
 wattage: 80
 tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
 topology:
-  rectifier: { kind: solid-state, type: "4×BY108" }
+  rectifier: { kind: solid-state, type: "4×BY100" }
   bias: cathode
   phase_inverter: paraphase
   tone_stack: cathode-follower-tb
@@ -21,7 +21,7 @@ lineage:
 conventions:
   designators: sequential      # factory OS/036 sequential numbers retained on R1–R36, C1–C19, RV1–RV3, L1 and V1–V7; punctuation-bearing/non-standard prefixes normalized to corpus sequential classes (J1/J2, T1/T2, D1–D4, F1/F2, SW1a/SW1b, PL1, SEL1, QS1)
 sources:
-  - desc: "JMI (Jennings Musical Industries), \"80-100 WATT AMPLIFIER CIRCUIT\" (drawing OS/036, dated 26 September 1963, checked D.U., engineering approval D.D.; drawn initials partially blotted on this scan). Supplies the valve complement (ECC82 V1 with only pins 6–8 drawn, ECC83 V2, ECC82 V3, four EL34s V4–V7), component values and reference designators (R1–R36, C1–C19, RV1–RV3, L1, TR1, TR2, MR1–MR4 4×BY108, FS1 3 A, FS2 1 A, SW.1, LP.L, JK.A, JK.B), floating paraphase phase-inverter wiring, individual 270 Ω / 100 µF EL34 cathode networks, 1.7 kΩ anode-to-anode output transformer with COM / 8 Ω / 15 Ω speaker terminals, and annotated working voltages beside the circuit. Prints no tabulated valve-voltage chart, no measurement convention, no resistor wattages, and no capacitor voltage ratings except 1000 V WKG on C17 (whose capacitance figure is clotted and not legible on this scan). Not reproduced here; archived at the Vox AC100 website."
+  - desc: "JMI (Jennings Musical Industries), \"80-100 WATT AMPLIFIER CIRCUIT\" (drawing OS/036, dated 26 September 1963, no issue number; only initials in the drawn, checked and approval boxes). JMI used the number OS/036 again for the 1965 AC 100/2 (Issue 4), which is the ac100 circuit here.. Supplies the valve complement (ECC82 V1 with only pins 6–8 drawn, ECC83 V2, ECC82 V3, four EL34s V4–V7), component values and reference designators (R1–R36, C1–C19, RV1–RV3, L1, TR1, TR2, MR1–MR4 4×BY100, FS1 3 A, FS2 1 A, SW.1, LP.L, JK.A, JK.B), floating paraphase phase-inverter wiring, individual 270 Ω / 100 µF EL34 cathode networks, 1.7 kΩ anode-to-anode output transformer with COM / 8 Ω / 15 Ω speaker terminals, and annotated working voltages beside the circuit. Prints no tabulated valve-voltage chart, no measurement convention, no resistor wattages, and no capacitor voltage ratings except 1000 V on C17. The last figure of BY100 is clotted. Not reproduced here; archived at the Vox AC100 website."
     url: "https://www.voxac100.org.uk/images/schematics/closeups/ac80_100.jpg"
   - desc: "Vox AC100 archive, \"Early Vox AC100 Amplifiers - the cathode biased AC80/100\". Supplies the production span (December 1963 into the second quarter of 1965), model context (first issued to Paul McCartney in late December 1963), and the archive page hosting drawing OS/036."
     url: "https://www.voxac100.org.uk/cathode_intro.htm"
