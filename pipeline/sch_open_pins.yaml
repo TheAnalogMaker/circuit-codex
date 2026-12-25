@@ -261,3 +261,8 @@ amps:
     - pin: T1.4
       reason: "The factory 360 V HT winding has two leads into the 4x BY100 bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
       added: 2026-12-24
+
+  5b6:
+    - pin: VR1.1
+      reason: "The Tone control (250 kΩ) is drawn as a treble-cut rheostat on both pages: CT1 feeds one end lug, the wiper goes to ground, and the far end lug is left unconnected. Drawing the open end as the clockwise lug (pin 1) makes turning clockwise brighten, matching the control-panel inset."
+      added: 2026-12-25

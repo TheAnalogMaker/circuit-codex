@@ -64,6 +64,33 @@ stages:
     printed)'
   sim_ip_ma: 20.7077
   sim_ig2_ma: 1.8626
+- amp: '5b6'
+  name_style: TV-front / Wide-panel Tweed Bassman-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 400.0
+  screen_node: BP2
+  screen_v: 324.142
+  cathode_node: KOUT
+  cathode_v: 25.188
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G3
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull (impedances not marked) — Push-pull output transformer (primary red CT, blue,
+    brown; secondary black hot, green grounded on page 2); no part number or impedances printed
+  sim_ip_ma: 47.4077
+  sim_ig2_ma: 2.9672
 - amp: '5c1'
   name_style: Wide-panel Champ-style
   tube: '6V6GT'

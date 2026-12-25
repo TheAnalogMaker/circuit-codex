@@ -1,0 +1,59 @@
+# Parts list — reference designators match schematic.kicad_sch and netlist.cir.
+notes: "Designators are functional (this site's own; neither page prints designators). Component values combine page 1 (\"BASSMAN SCHEMATIC\") and page 2 (\"FENDER 'BASSMAN' AMPLIFIER PARTS LAYOUT\"). Page 2 supplies the tube complement (6SC7, 6SL7GT, 5881 ×2, 5U4G), the socket pin assignments, the V1 plate load value (\"250K Ω\", unlabelled on page 1), the 6.3 V pilot lamp, and the eleven printed DC voltages. Where the two pages disagree, our schematic follows page 1 on the mains line capacitor (0.05 µF · 600 V vs page 2's 0.1 µF · 600 V) and omits page 2's 0.1 µF · 600 V capacitor from the left 5881 plate to B+1 (recorded below as a layout-only annotation). Neither page prints resistor wattages other than \"250-10W\" / \"250 Ω 10 WATTS\" on RKOUT, resistor construction, capacitor dielectrics, potentiometer tapers, jack size, pilot-lamp bulb type, transformer part numbers or impedances, or speaker size and impedance."
+items:
+  # --- bottles (designations and pin assignments from page 2; page 1 prints symbols only) ---
+  - { ref: V1,    part: "Preamp tube",               value: "6SC7",              role: "Paralleled input stage — plates strapped (pins 2 and 5), common cathode (pin 6), metal shell grounded (pin 1), separate grids (V1A pin 3 from J1 via octal pin 2; V1B pin 4 from J2 via octal pin 1)" }
+  - { ref: V2,    part: "Preamp tube",               value: "6SL7GT",            role: "Paraphase phase inverter — driver half V2A (pins 4-5-6, cathode returned to the NFB junction) and inverting half V2B (pins 1-2-3, cathode grounded)" }
+  - { ref: V3,    part: "Power tube",                value: "5881",              role: "Push-pull output, upper (left 5881 socket on page 2; blue OT primary lead; grid driven via CC2 and the 250 kΩ / 6.8 kΩ paraphase divider)" }
+  - { ref: V4,    part: "Power tube",                value: "5881",              role: "Push-pull output, lower (right 5881 socket on page 2; brown OT primary lead; grid driven via CC3 and RGL2; unused pin 6 serves as the B+1 / red OT centre-tap tie-point on page 2)" }
+  - { ref: V5,    part: "Rectifier tube",            value: "5U4G",              role: "Full-wave vacuum rectifier (V5A/V5B, plates pins 4 and 6, 5 V filament pins 2 and 8); B+1 leaves pin 8" }
+  # --- iron ---
+  - { ref: T1,    part: "Power transformer",         value: "centre-tapped HT · 6.3 V · 5 V (voltages not marked)", role: "Mains transformer — centre-tapped HT secondary (red, red-yellow CT to ground), 5 V rectifier filament (yellow), 6.3 V heater winding (green, one side grounded); no part number or voltages printed" }
+  - { ref: T2,    part: "Output transformer",        value: "push-pull (impedances not marked)", role: "Push-pull output transformer (primary red CT, blue, brown; secondary black hot, green grounded on page 2); no part number or impedances printed" }
+  # --- inputs & remote control-panel front end (no grid stoppers on either page) ---
+  - { ref: J1,    part: "Jack socket, switched",     value: "1/4 in",            role: "Input jack 1 on remote control panel — tip via octal plug pin 2 to V1A grid (6SC7 pin 3); shunt contact grounds tip when unplugged" }
+  - { ref: J2,    part: "Jack socket, switched",     value: "1/4 in",            role: "Input jack 2 on remote control panel — tip via octal plug pin 1 to V1B grid (6SC7 pin 4); shunt contact grounds tip when unplugged" }
+  - { ref: RG1,   part: "Resistor",                  value: "2 MΩ",              role: "V1A input grid leak to ground (on remote control panel; lettered \"2 MEG.\" on page 1)" }
+  - { ref: RG2,   part: "Resistor",                  value: "2 MΩ",              role: "V1B input grid leak to ground (on remote control panel; lettered \"2 MEG.\" on page 1)" }
+  # --- V1 6SC7 paralleled preamp ---
+  - { ref: RL1,   part: "Resistor",                  value: "250 kΩ",            role: "Shared V1 plate load (pins 2 and 5) to B+3 — drawn unlabelled on page 1, lettered \"250K Ω\" on page 2" }
+  - { ref: RK1,   part: "Resistor",                  value: "2.5 kΩ",            role: "Shared V1 common-cathode bias resistor (pin 6; lettered \"2500\" on page 1, \"2500 Ω\" on page 2)" }
+  - { ref: CK1,   part: "Electrolytic capacitor",    value: "250 µF · 6 V",      role: "Shared V1 cathode bypass, positive to pin 6 (lettered \"250-6\" on page 1, \"250 MFD. 6 VOLTS\" on page 2)" }
+  # --- tone and volume controls (on remote control panel via octal plug) ---
+  - { ref: CT1,   part: "Capacitor",                 value: "0.1 µF · 600 V",    role: "Tone treble-cut capacitor from paralleled V1 plates via octal plug pin 5 to VR1 (lettered \".1-600\" on page 1, \".1 MFD. 600 VOLTS\" on page 2)" }
+  - { ref: VR1,   part: "Potentiometer (taper not marked)", value: "250 kΩ",     role: "Tone control (lettered \"250K\" and \"¼ MEG. TONE\" on page 1). Wired as a treble-cut rheostat to ground with the clockwise lug left open so turning clockwise brightens" }
+  - { ref: CC1,   part: "Capacitor",                 value: "0.1 µF · 600 V",    role: "Interstage coupling capacitor from paralleled V1 plates via octal plug pin 4 to VR2 clockwise lug (lettered \".1-600\" on page 1, \".1 MFD. 600 VOLTS\" on page 2)" }
+  - { ref: VR2,   part: "Potentiometer (taper not marked)", value: "1 MΩ",       role: "Volume control (lettered \"1 MEG.\" and \"1 MEG. VOL.\" on page 1). CW lug from CC1 (octal pin 4), wiper to V2A grid (octal pin 3 -> 6SL7GT pin 4), CCW lug grounded" }
+  # --- V2 6SL7GT paraphase phase inverter ---
+  - { ref: RL2A,  part: "Resistor",                  value: "250 kΩ",            role: "V2A driver plate load (pin 5) to B+3" }
+  - { ref: RL2B,  part: "Resistor",                  value: "250 kΩ",            role: "V2B inverter plate load (pin 2) to B+3" }
+  - { ref: RK2A,  part: "Resistor",                  value: "5 kΩ",              role: "V2A driver cathode bias resistor (pin 6; lettered \"5000\" / \"5000 Ω\") — bottom end returns to the NFB divider junction (RFB1/RFB2), not directly to ground" }
+  - { ref: CK2A,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "V2A cathode bypass across RK2A, positive to pin 6 and negative to the NFB junction" }
+  - { ref: RK2B,  part: "Resistor",                  value: "5 kΩ",              role: "V2B inverter cathode bias resistor (pin 3; lettered \"5000\" / \"5000 Ω\") to ground" }
+  - { ref: CK2B,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "V2B cathode bypass across RK2B, positive to pin 3 and negative to ground" }
+  - { ref: CC2,   part: "Capacitor",                 value: "0.1 µF · 600 V",    role: "V2A plate (pin 5) → V3 grid (pin 5) and top of paraphase divider RGL1" }
+  - { ref: CC3,   part: "Capacitor",                 value: "0.1 µF · 600 V",    role: "V2B plate (pin 2) → V4 grid (pin 5) and RGL2" }
+  - { ref: RGL1,  part: "Resistor",                  value: "250 kΩ",            role: "Upper paraphase divider resistor / V3 grid leak leg (V3 grid → V2B grid pin 1)" }
+  - { ref: RPP,   part: "Resistor",                  value: "6.8 kΩ",            role: "Lower paraphase divider resistor (lettered \"6800\" / \"6800 Ω\"; V2B grid pin 1 → ground)" }
+  - { ref: RGL2,  part: "Resistor",                  value: "250 kΩ",            role: "V4 grid leak to ground" }
+  # --- output stage, cathode NFB and speaker jack ---
+  - { ref: RKOUT, part: "Power resistor",            value: "250 Ω · 10 W",      role: "Shared V3/V4 cathode bias resistor (lettered \"250-10W\" on page 1, \"250 Ω 10 WATTS\" on page 2)" }
+  - { ref: CKOUT, part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "Shared V3/V4 cathode bypass, positive to pin 8 and negative to ground" }
+  - { ref: RFB1,  part: "Resistor",                  value: "6.8 kΩ",            role: "Negative feedback series resistor (lettered \"6800\" / \"6800 Ω\") from output transformer secondary hot lead to the NFB junction" }
+  - { ref: RFB2,  part: "Resistor",                  value: "25 Ω",              role: "Negative feedback foot resistor (lettered \"25 Ω\") from the NFB junction to ground; V2A's cathode network returns here" }
+  - { ref: JSPK,  part: "Jack socket, switched",     value: "1/4 in",            role: "Speaker jack — page 2 draws a shorting \"SPKR. JACK\" grounding the black hot lead when unplugged; page 1 draws a two-contact speaker plug/socket" }
+  # --- power supply, mains and pilot lamp ---
+  - { ref: SW1,   part: "Switch",                    value: "SPST",              role: "AC power switch (\"SWITCH\" on page 1, \"A.C. SWITCH\" on page 2) in one mains primary lead" }
+  - { ref: F1,    part: "Fuse",                      value: "2 A",               role: "Mains fuse (\"2 AMP. FUSE\") in the other mains primary lead" }
+  - { ref: CGND,  part: "Capacitor",                 value: "0.05 µF · 600 V",   role: "Fixed mains line-to-chassis capacitor on the line (pre-switch) side of SW1 to ground — follows page 1 (\".05-600\"); page 2 prints \".1 MFD. 600 VOLTS\" (0.1 µF · 600 V) in the same position. Do not build this: it predates grounded three-wire practice" }
+  - { ref: CF1,   part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Reservoir filter capacitor, first of parallel pair on B+1 (32 µF total), positive to B+1" }
+  - { ref: CF2,   part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Reservoir filter capacitor, second of parallel pair on B+1 (32 µF total), positive to B+1" }
+  - { ref: RD1,   part: "Resistor",                  value: "10 kΩ",             role: "Screen-rail dropper B+1 → B+2 (wattage not printed)" }
+  - { ref: CF3,   part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Screen-rail filter capacitor on B+2 (5881 screens), positive to B+2" }
+  - { ref: RD2,   part: "Resistor",                  value: "10 kΩ",             role: "Preamp/inverter rail dropper B+2 → B+3 (wattage not printed)" }
+  - { ref: CF4,   part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Preamp/inverter filter capacitor on B+3 (V1 and V2 plate loads), positive to B+3" }
+  - { ref: PL1,   part: "Pilot lamp",                value: "6.3 V (bulb type not marked)", role: "Pilot lamp (\"PILOT LITE\") on page 2 only, fed by the ungrounded green 6.3 V heater wire; the chassis return is this site's reading" }
+  # --- layout-only and annotation-only items (not on our schematic) ---
+  - { ref: "—",   part: "Capacitor",                 value: "0.1 µF · 600 V",    role: "Layout-only capacitor (page 2, \".1 MFD. 600 V.\") wired between the left 5881 plate (pin 3) and the B+1 / OT centre-tap tie-point on the right 5881 socket's unused pin 6; absent from page 1 schematic and not drawn on our schematic" }
+  - { ref: "—",   part: "Octal connector",           value: "8-pin plug and socket", role: "Interconnect between the remote control panel (J1, J2, RG1, RG2, VR1, VR2) and the main chassis (page 1 \"OCTAL PLUG\" inset and page 2 socket; pin 8 shield ground on page 1, pins 7 and 8 tied to ground on page 2); omitted as an inline connector on our schematic" }
+  - { ref: "—",   part: "Speaker",                   value: "not marked (15 in per secondary history; impedance not marked)", role: "Single loudspeaker drawn on page 1 only (annotation only; not on our schematic)" }
