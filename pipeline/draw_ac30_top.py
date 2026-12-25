@@ -51,10 +51,14 @@ s.note(
     "grounded end; the 1971 sheet agrees. OS/013 uses the C3 end, drawn here."
 )
 s.note(
-    "OS/010 earths CKTB, RKTB, RKCF, RBF and VRB's cold lug on an isolated "
+    "OS/010 earths CKTB, RKTB, RKCF, RBF and VRB's earthed lug on an isolated "
     "earth bus (D) returned to the earth tag at V1 only (CFTB earths locally), "
     "and connects V11 heaters in parallel with V2. Heaters are an annotation "
     "layer; neither OS/065 nor OS/010 draws a pilot lamp."
+)
+s.note(
+    "No sheet shows which end of a control is clockwise. The Bass control's earthed "
+    "end is taken as clockwise, because bass is strongest there."
 )
 s.note(
     "Rails: B+1 +320 V (after choke) · B+N +290 V front end · B+TB +290 V Top "
@@ -164,9 +168,9 @@ s.sym("R", "RBF", "10k", 244, 65.81, lx=-8.6)
 s.gnd(244, 69.62)
 
 # VRB (Bass 1M log, mirrored so wiper points left to N5)
-# pin 1 (hot) = (256, 49) on N4; pin 2 (wiper) = (250.92, 52.81) -> N5 (244, 62);
-# pin 3 (cold) = (256, 56.62) -> GND (256, 69.62)
-s.sym("POT", "VRB", "1M log bass", 256, 52.81, mirror="y", lx=3.2, ly=0.0)
+# pin 3 = (256, 49) on N4; pin 2 (wiper) = (250.92, 52.81) -> N5 (244, 62);
+# pin 1 (clockwise, most bass) = (256, 56.62) -> GND (256, 69.62)
+s.sym("POT", "VRB", "1M log bass", 256, 52.81, rot=180, lx=3.2, ly=0.0, label_rot=0)
 s.wire(250.92, 52.81, 244, 52.81)
 s.wire(244, 52.81, 244, 62)
 s.wire(256, 56.62, 256, 69.62)

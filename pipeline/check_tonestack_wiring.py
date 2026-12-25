@@ -361,7 +361,7 @@ UNCHECKED_NETWORKS = {
     "ac50": "Cathode-follower-driven Vox Top Boost treble/bass stack (OS/044): 47 pF "
             "treble cap, 100 kOhm slope resistor (R10) into two 0.022 uF caps (C6, C7), "
             "1 MOhm log Treble pot (VR2) and a 1 MOhm log Bass pot (VR3) wired as a "
-            "three-terminal divider (hot lug on Treble cold / C6, cold lug grounded, "
+            "three-terminal divider (one end on Treble cold / C6, the other grounded, "
             "wiper on C7 with R11 10 kOhm shunting wiper to ground) rather than a "
             "two-terminal ladder rheostat. No lab model.",
     "ac100": "Vox Top Boost cathode-follower two-knob tone network (JMI OS/036): "
@@ -372,7 +372,7 @@ UNCHECKED_NETWORKS = {
     "ac50-mk3": "Two identical Vox-style cathode-follower Treble/Bass networks (one per "
                 "channel, off V2B and V6B cathodes): 47 pF silver mica to 1 MOhm linear "
                 "Treble, 100 kOhm slope resistor into two 0.022 uF capacitors (one to the "
-                "Treble cold / Bass hot junction, one to the 1 MOhm log Bass wiper over a "
+                "Treble cold / Bass end junction, one to the 1 MOhm log Bass wiper over a "
                 "10 kOhm foot resistor to ground; JMI OS/072). No lab preset yet.",
 }
 

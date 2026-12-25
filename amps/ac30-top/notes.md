@@ -65,20 +65,21 @@ the **OS/010** pinout:
 cathode, signal splits into a 50 pF treble capacitor feeding the Treble pot (1
 MΩ log) and a 100 kΩ slope resistor feeding two 0.022 µF capacitors (**OS/010**
 Issue 1 notes that a 0.022 µF part was 0.03 µF before). One 0.022 µF runs to
-the junction of the Treble pot's cold end and the Bass pot's hot end; the
+the junction of the Treble pot's cold end and one end of the Bass pot; the
 second 0.022 µF runs to the junction of the Bass pot's wiper and a fixed 10 kΩ
 resistor to ground.
 
 Look closely at the **Bass potentiometer** (1 MΩ log) on **OS/010** — and on
 Vox Sound Ltd's later integrated drawings (**OS/013** and the 1971 sheet).
 Instead of strapping its wiper to one end lug as a variable resistor above the
-10 kΩ foot (the Fender/Marshall ladder wiring), Vox grounds the Bass pot's cold
+10 kΩ foot (the Fender/Marshall ladder wiring), Vox grounds the Bass pot's far
 lug right beside the foot of the 10 kΩ resistor. That puts the lower half of
 the Bass track in parallel with the 10 kΩ resistor to ground while the upper
 half bridges down from the Treble pot's cold lug. With the wiper at the
-Treble-pot end, nearly the full 10 kΩ stays in the foot; with it at the earth
-end, the wiper node is shorted to ground and both bass and midrange are cut
-hard. Because this circuit has no middle pot and uses a ground-referenced Bass
+Treble-pot end, bass is cut hard: by our calculation about 19 dB less at 50 Hz
+than at the other end. With the wiper at the earthed end, bass is strongest and
+the lower midrange is cut most. Our drawing therefore takes the earthed end as
+clockwise; no factory sheet says which end is which. Because this circuit has no middle pot and uses a ground-referenced Bass
 divider, Treble and Bass interact strongly across the whole midrange.
 
 The Treble wiper leaves the unit at terminal **(B)** into R9 (220 kΩ), where it

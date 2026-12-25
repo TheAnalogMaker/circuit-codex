@@ -49,11 +49,11 @@ items:
   - { ref: RKCF, part: "Carbon comp resistor", value: "56 kΩ", role: "V11B direct-coupled cathode-follower load to isolated earth bus (D) (pin 8, printed +180 V)" }
   - { ref: CTB, part: "Mica capacitor", value: "50 pF", role: "Top Boost treble capacitor, V11B cathode → Treble hot lug" }
   - { ref: RSL, part: "Carbon comp resistor", value: "100 kΩ", role: "Top Boost tone-stack slope resistor, V11B cathode → CB1/CB2 junction" }
-  - { ref: CB1, part: "Film capacitor", value: "0.022 µF", role: "Top Boost bass capacitor, slope foot → Treble cold lug and Bass hot lug" }
+  - { ref: CB1, part: "Film capacitor", value: "0.022 µF", role: "Top Boost bass capacitor, slope foot → Treble cold lug and one end of Bass" }
   - { ref: CB2, part: "Film capacitor", value: "0.022 µF", role: "Top Boost mid capacitor, slope foot → Bass wiper and RBF junction" }
   - { ref: RBF, part: "Carbon comp resistor", value: "10 kΩ", role: "Top Boost tone-stack foot resistor, Bass wiper / CB2 junction → isolated earth bus (D)" }
-  - { ref: VRT, part: "Log potentiometer", value: "1 MΩ", role: "Top Boost Treble — hot lug from CTB (50 pF), cold lug to CB1 and Bass hot lug, wiper → terminal (B) OUT → R9" }
-  - { ref: VRB, part: "Log potentiometer", value: "1 MΩ", role: "Top Boost Bass — three-terminal divider on OS/010: hot lug on Treble cold / CB1, wiper on CB2 / RBF (10 kΩ), cold lug to isolated earth bus (D)" }
+  - { ref: VRT, part: "Log potentiometer", value: "1 MΩ", role: "Top Boost Treble — hot lug from CTB (50 pF), cold lug to CB1 and one end of Bass, wiper → terminal (B) OUT → R9" }
+  - { ref: VRB, part: "Log potentiometer", value: "1 MΩ", role: "Top Boost Bass — three-terminal divider on OS/010: one end on Treble cold / CB1, wiper on CB2 / RBF (10 kΩ), the other end to isolated earth bus (D); the earthed end is taken as clockwise (most bass), our reading" }
   # --- channel mixing into V2 ---
   - { ref: R9, part: "Carbon comp resistor", value: "220 kΩ", role: "Top Boost output (terminal B, Treble wiper) → phase-inverter mixing node" }
   - { ref: R7, part: "Carbon comp resistor", value: "220 kΩ", role: "Normal volume wiper → phase-inverter mixing node" }

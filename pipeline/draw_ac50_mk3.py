@@ -134,7 +134,7 @@ def channel_cf_tonestack(y, rail, va_ref, vb_ref, ra_ref, rk_ref, ck_ref,
     s.gnd(sx, y_bass + 7.62)
 
     # Bass pot (1 M log, mirror="y" so wiper faces left at x = px - 5.08)
-    s.sym("POT", bass_ref, "1M log", px, y_bass, mirror="y", lx=3.0)
+    s.sym("POT", bass_ref, "1M log", px, y_bass, rot=180, lx=3.0, label_rot=0)  # pin 1 (clockwise) earthed
     s.wire(sx, y_bass, px - 5.08, y_bass)
     s.wire(px, y_bass + 3.81, px, y_bass + 6.5)
     s.gnd(px, y_bass + 6.5)
@@ -148,6 +148,10 @@ def channel_cf_tonestack(y, rail, va_ref, vb_ref, ra_ref, rk_ref, ck_ref,
 
 
 # ================================ TITLE NOTES ==============================
+s.note(
+    "No sheet shows which end of a control is clockwise. The Bass control's earthed "
+    "end is taken as clockwise, because bass is strongest there."
+)
 s.note("Rails: B+1 +470 V (C27/T2 CT) · B+2 +460 V (post-choke) · B+N +390 V · B+V1 +300 V · B+B (V6) · B+PI (V3) · −50 V bias (RV4/RV5 set for 2.2 V across 47 Ω).")
 
 # ============================ NORMAL CHANNEL ===============================

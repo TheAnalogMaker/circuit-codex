@@ -34,9 +34,9 @@ items:
   - { ref: C5, part: "Capacitor", value: "47 pF", role: "Tone-stack treble capacitor, V2B cathode → VR2 hot lug (\"47 pF\")" }
   - { ref: VR2, part: "Log potentiometer", value: "1 MΩ", role: "Treble (\"1 M LOG\"); wiper feeds C8 to phase inverter" }
   - { ref: R10, part: "Resistor", value: "100 kΩ", role: "Tone-stack slope resistor, V2B cathode → C6/C7 junction" }
-  - { ref: C6, part: "Capacitor", value: "0.022 µF", role: "Tone-stack bass capacitor, VR2 cold / VR3 hot lug → slope foot (\".022\")" }
+  - { ref: C6, part: "Capacitor", value: "0.022 µF", role: "Tone-stack bass capacitor, VR2 cold / one end of VR3 → slope foot (\".022\")" }
   - { ref: C7, part: "Capacitor", value: "0.022 µF", role: "Tone-stack mid/low capacitor, slope foot → VR3 wiper / R11 junction (\".022\")" }
-  - { ref: VR3, part: "Log potentiometer", value: "1 MΩ", role: "Bass (\"1 M LOG\") — wired as a 3-terminal divider (hot lug on VR2 cold / C6, cold lug grounded, wiper on C7 and R11)" }
+  - { ref: VR3, part: "Log potentiometer", value: "1 MΩ", role: "Bass (\"1 M LOG\") — wired as a 3-terminal divider (one end on VR2 cold / C6, the other grounded, wiper on C7 and R11); the grounded end is taken as clockwise (most bass), our reading" }
   - { ref: R11, part: "Resistor", value: "10 kΩ", role: "Tone-stack bass-foot shunt resistor, VR3 wiper / C7 junction → ground" }
   # --- V3 (12AX7): long-tailed-pair phase inverter ---
   - { ref: C8, part: "Coupling capacitor", value: "0.01 µF", role: "Treble wiper → V3A grid (\".01\")" }

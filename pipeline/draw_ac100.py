@@ -60,6 +60,10 @@ s.note(
     "speaker tap, not drawn: the symbol has no secondary tap."
 )
 s.note(
+    "No sheet shows which end of a control is clockwise. The Bass control's earthed "
+    "end is taken as clockwise, because bass is strongest there."
+)
+s.note(
     "Bias supply: HT_B (marked 210 V ref. to earth on OS/036) feeds C15 "
     "(0.25u 750V) into shunt clamping diode D5 (BY100 or OA211), R33 (10k), "
     "C14 (8u 150V, + to ground), R32b (10k), and two series Zener diodes "
@@ -184,7 +188,7 @@ s.sym("R", "R11", "10k", 206, BASS_Y + 7.81, lx=-8.4)
 s.gnd(206, BASS_Y + 11.62)
 
 # Bass pot RV3 (3-terminal divider, mirrored so wiper faces left at (220.92, 94))
-s.sym("POT", "RV3", "1M log bass", 226, BASS_Y, mirror="y", lx=3.0, ly=-0.5)
+s.sym("POT", "RV3", "1M log bass", 226, BASS_Y, rot=180, lx=3.0, ly=-0.5, label_rot=0)  # pin 1 (clockwise) earthed
 s.wire(226, CF_Y, 226, BASS_Y - 3.81)
 s.wire(206, BASS_Y, 226 - 5.08, BASS_Y)
 s.wire(226, BASS_Y + 3.81, 226, BASS_Y + 11.62)

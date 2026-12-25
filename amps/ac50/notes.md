@@ -40,9 +40,11 @@ capacitor feeds the hot lug of the **1 MΩ log** Treble pot (**VR2**), while a
 **100 kΩ** slope resistor (**R10**) feeds two **0.022 µF** capacitors (**C6**
 and **C7**). One detail sets this Top Boost network apart from a Fender or
 Marshall ladder: the **1 MΩ log** Bass pot (**VR3**) is wired as a
-**three-terminal divider**, not a strapped rheostat. Its hot lug meets the cold
-end of Treble and **C6**, its cold lug goes straight to ground, and **R11**
+**three-terminal divider**, not a strapped rheostat. One end meets the cold
+end of Treble and **C6**, the other goes straight to ground, and **R11**
 (**10 kΩ**) shunts its wiper (where **C7** lands) to ground.
+Bass is strongest with the wiper at the earthed end, so our drawing takes that
+end as clockwise. The factory sheets do not say which end is which.
 
 **Phase inverter (V3, 12AX7).** The Treble wiper couples through **0.01 µF**
 into a symmetrical **long-tailed pair**: **100 kΩ** anode loads (**R13** and
