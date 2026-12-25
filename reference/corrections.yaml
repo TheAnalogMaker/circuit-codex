@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: ac30-inputs-vibrato-2026-12-24
+    date: '2026-12-24'
+    amps: ['ac30']
+    title: 'AC30/6 input jacks, 280 kΩ resistor, transformer feed and vibrato channel'
+    description: 'The 1 MΩ input resistors were on jack 2; they belong on jack 1, so our correction of 2026-12-09 was wrong on this. The 280 kΩ output-grid resistor is 220 kΩ, and R20 and R21 were swapped. The output transformer centre tap goes to the first filter capacitor, ahead of the choke. The vibrato channel, once called unreadable, is now drawn and simulated. If you built from the earlier board drawing, move the 1 MΩ resistors and the centre tap.'
+    commit: ca93792e21fc771246a82db0d380e40e284477e0
   - id: s1484-reverb-driver-2026-12-24
     date: '2026-12-24'
     amps: ['s1484']

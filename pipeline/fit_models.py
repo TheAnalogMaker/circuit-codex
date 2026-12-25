@@ -406,11 +406,9 @@ def main() -> None:
     au7 = fit_triode("12AU7", mu=17.0, vp=250.0, vg=-8.5, ia=10.5e-3, gm=2200e-6)
     txt = common_header("12AU7 medium-mu twin triode (one section)",
                         "Va=250 V, Vg=-8.5 V -> Ia=10.5 mA, gm=2200 umho, mu=17",
-                        ["European designation ECC82. Used in this corpus only as the",
-                         "AC15 vibrato modulator, which the DC netlist does not solve",
-                         "(a running phase-shift network has no static operating point),",
-                         "so this model is anchor-verified but not yet exercised by an",
-                         "amp simulation. Single-anchor v0 fit — see METHODOLOGY.md.",
+                        ["European designation ECC82. The AC30/6 Top Boost's vibrato",
+                         "modulator is simulated with this model; the AC15's is not.",
+                         "Single-anchor v0 fit — see METHODOLOGY.md.",
                          "Node order: P G K"]) + "\n" + \
         emit_triode(au7, {"cgk": 1.6, "cgp": 1.5, "cpk": 0.5}, "") + "\n"
     (MODELS_DIR / "12au7.inc").write_text(txt)

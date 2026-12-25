@@ -4,16 +4,18 @@
 
 anchors:
   T1.1: BP1                # OT primary, V3/V5 plate end — primary DCR omitted
-  T1.2: BP1                # OT primary centre tap (the <B+1> rail)
+  T1.2: BP1                # OT primary centre tap — drawn on the reservoir (<B+R>, ahead of CH1) as on
+                           # OS/065, which prints no voltage there; the netlist holds it at +320 V
   T1.3: BP1                # OT primary, V4/V6 plate end
 
+# Input jacks J1/J2 (Brilliant), J3/J4 (Normal) and J5/J6 (Vibrato/Tremolo) draw
+# their switching contacts (cx:JACK_SW), closed with nothing plugged in: jack
+# 1's contact grounds its tip (shorting the 1 MΩ leak R3 / R14 / R33) and jack
+# 2's contact ties its tip to jack 1's, putting both 68 kΩ stoppers from each
+# first-stage grid to ground exactly as netlist.cir models them.
+
 series_bridge:
-  # 68 k input resistors on the jack-2 tips. OS/065 hangs each channel's 1 M
-  # leak on jack 2 (its normalling contact, closed on the tip with nothing
-  # plugged in), the jack side of that jack's 68 k; no DC grid current flows,
-  # so the netlist's grid node runs through the 68 k to the leak.
-  R1: "68 k Brilliant jack-2 input resistor — netlist node GV1A runs through it to the 1 M leak R3 at the jack-2 tip"
-  R12: "68 k Normal jack-2 input resistor — netlist node GV1B runs through it to the 1 M leak R14 at the jack-2 tip"
+  CH1: "choke between the reservoir, which feeds the OT centre tap, and the +320 V line — OS/065 prints neither its resistance nor a reservoir voltage, so the netlist treats both ends as one node"
 
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Claimed 2026-09-02 after the drawing went clean against netlist.cir.

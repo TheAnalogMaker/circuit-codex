@@ -192,6 +192,11 @@ amps:
       reason: "Tremolo Speed is drawn as a rheostat on the May 1961 sheet: the wiper feeds the junction of C6 and C7, the foot lug is grounded, and the top lug is left unconnected."
       added: 2026-12-22
 
+  j12:
+    - pin: VR3.1
+      reason: "Tremolo Speed is drawn as a rheostat on the July 1961 sheet: R9 (120 kΩ) feeds the wiper, the foot lug is grounded, and the unused top lug is left unconnected."
+      added: 2026-12-24
+
   6g13a:
     - pin: VRB1.1
       reason: "The Normal-channel Bass control is a rheostat: the K-FJ layout page wires only its wiper (to the Treble pot's 70k tap) and its counter-clockwise lug (to the 6.8k foot), leaving its clockwise lug bare in the amplifier as well as on the sheet."

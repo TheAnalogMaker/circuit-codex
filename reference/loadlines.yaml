@@ -1520,33 +1520,32 @@ stages:
   ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer (Haddon)
   sim_ip_ma: 47.9413
   sim_ig2_ma: 5.1832
-- amp: 'ac50'
-  name_style: Vox AC50 Mark 1-style
-  tube: 'EL34'
-  tube_lettered: 'EL34'
-  output_tubes: 2
+- amp: 'ac30-top'
+  name_style: Vox AC30/6 Top Boost-style
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 4
   config: push-pull
-  bias: fixed
+  bias: cathode
   plate_node: BP1
-  plate_v: 440.0
-  screen_node: S4
-  screen_v: 425.834
-  cathode_node: '0'
-  cathode_v: 0.0
-  rk_total: null
-  rk_per_tube: null
-  grid_node: G4
-  grid_v: -33.5
-  grid_supply_node: NBIAS
-  grid_supply_v: -33.5
-  grid_supply_basis: source
+  plate_v: 320.0
+  screen_node: S3
+  screen_v: 319.482
+  cathode_node: KOUT
+  cathode_v: 10.625
+  rk_total: 50.0
+  rk_per_tube: 200.0
+  grid_node: G3
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
   grid_supply_note: null
   ot_primary_z: null
   ot_primary_approx: false
-  ot_primary_note: 3.5 kΩ a-a · 8 Ω / 15 Ω — Push-pull output transformer ("A.A LOAD 3.5 K"); primary
-    centre tap off reservoir B+1; bare 15 Ω, 8 Ω and grounded common terminals
-  sim_ip_ma: 92.1989
-  sim_ig2_ma: 6.3256
+  ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer
+  sim_ip_ma: 47.9413
+  sim_ig2_ma: 5.1832
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style
   tube: '6L6GC'
@@ -1736,6 +1735,33 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga5-skylark'
+  name_style: Gibson GA-5 Skylark-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: PL
+  plate_v: 375.056
+  screen_node: BP2
+  screen_v: 331.968
+  cathode_node: K2
+  cathode_v: 20.997
+  rk_total: 470.0
+  rk_per_tube: 470.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 'Gibson GA5-O — Single-ended output transformer driving an 8 Ω speaker. Factory parts
+    list: "OUTPUT TRANSFORMER #GA5-O"; no primary impedance or winding resistance is printed'
+  sim_ip_ma: 41.2004
+  sim_ig2_ma: 3.474
 - amp: 'ga8-gibsonette'
   name_style: Gibson GA-8 Gibsonette-style
   tube: '6V6GT'
@@ -1764,6 +1790,33 @@ stages:
     resistance
   sim_ip_ma: 31.3505
   sim_ig2_ma: 2.8963
+- amp: 'j12'
+  name_style: Ampeg J-12 Jet-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: A
+  plate_v: 310.0
+  screen_node: B
+  screen_v: 301.645
+  cathode_node: KOUT
+  cathode_v: 19.095
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G3
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Unmarked — Push-pull output transformer, primary centre tap on rail A, 8 Ω secondary;
+    no part number or primary impedance printed
+  sim_ip_ma: 35.188
+  sim_ig2_ma: 3.0015
 - amp: 'jtm100'
   name_style: British 100-watt lead-style
   tube: 'KT66'
@@ -2034,3 +2087,58 @@ stages:
     three 10-inch 8 Ω speakers in parallel, lower secondary lead grounded
   sim_ip_ma: 27.648
   sim_ig2_ma: 1.088
+- amp: 's6400'
+  name_style: Supro S6400 Supreme-style
+  tube: '6973'
+  tube_lettered: '6973'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 369.0
+  screen_node: BP2
+  screen_v: 361.43
+  cathode_node: KOUT
+  cathode_v: 25.265
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Valco E-6487 — Push-pull output transformer — centre-tapped primary (centre tap to
+    BP1 reservoir, ends to V4 and V3 plates) and secondary to the 8 Ω speaker with its cold lead grounded.
+    No impedance ratio or primary DCR is printed
+  sim_ip_ma: 47.5586
+  sim_ig2_ma: 2.9718
+- amp: 's6424'
+  name_style: Supro S6424 Dual-Tone-style
+  tube: '6973'
+  tube_lettered: '6973'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: PL
+  plate_v: 350.03
+  screen_node: BP2
+  screen_v: 343.194
+  cathode_node: KOUT
+  cathode_v: 23.804
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Valco 6487 — Push-pull output transformer, centre-tapped primary fed from reservoir
+    C22c (352 V); secondary drives the 8 Ω 12-inch speaker with no ground symbol and no negative feedback
+  sim_ip_ma: 44.77
+  sim_ig2_ma: 2.838
