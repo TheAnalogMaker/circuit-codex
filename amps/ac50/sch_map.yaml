@@ -1,0 +1,20 @@
+# amps/ac50/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT primary, V4 plate end — primary DCR omitted
+  T2.2: BP1                # OT primary centre tap (reservoir B+1, ahead of CH1)
+  T2.3: BP1                # OT primary, V5 plate end
+
+symbols:
+  # netlist RCHOKE BP1 BP2 150 Ohm is the filter choke's estimated winding DCR,
+  # not a discrete resistor: the sheet draws the choke itself as CH1.
+  RCHOKE: CH1
+
+netlist_undrawn:
+  RVOL: "V2A's DC grid return through the 500 kΩ Volume track; the sheet draws VR1, not a discrete leak."
+
+# Leave unclaimed during initial landing; verify_schematic_nets.py still runs and
+# reports every finding.
+# schematic_claim: verified

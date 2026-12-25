@@ -340,10 +340,10 @@ terms:
     definition: >-
       A two-triode phase-inverter topology in which the second triode is driven from
       a tap of the signal already standing on the output grids, so it supplies
-      whatever inverted share is missing. In the self-balancing form this archive
-      documents, the two output grid leaks meet at a junction that both returns to
-      ground through a smaller resistor and feeds the second grid, and the leaks are
-      deliberately unequal so the extra stage of gain does not overshoot.
+      whatever inverted share is missing. In the self-balancing form, two
+      resistors from the two output lines meet at a junction that feeds the second
+      grid. In some circuits that junction also returns to ground through a smaller
+      resistor, and the two resistors may be equal or slightly unequal.
     related: [phase-inverter, cathodyne, long-tailed-pair, grid-leak, push-pull]
     appears:
       - { label: "5D3 — Wide-panel Tweed Deluxe-style", href: "/amps/5d3/" }
