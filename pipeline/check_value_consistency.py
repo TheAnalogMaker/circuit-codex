@@ -316,7 +316,7 @@ _RE_HENRY_RANGE = re.compile(
 _RE_FARAD_RANGE = re.compile(
     r"^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*([µμunp]F?)$", re.I)
 # "6–10 kΩ" (parts list, en dash) and "6-10k" (drawing, hyphen or en dash) —
-# a factory select-on-test resistance range. Trailing unit is required so
+# a resistance the drawing prints as a range. Trailing unit is required so
 # dashed value-wattage pairs ("470-5") stay AMBIGUOUS.
 _RE_OHM_RANGE = re.compile(
     r"^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*([kKM]\s*(?:Ω|ohms?)?|Ω|ohms?)$")
@@ -347,7 +347,7 @@ def _ohm_range(s: str) -> tuple[Decimal, Decimal] | None:
     u = m.group(3).strip()
     mult = _OHM_MULT.get(u[0] if u and u[0] in ("k", "K", "M") else None)
     a, b = _dec(m.group(1)), _dec(m.group(2))
-    if a is None or b is None or mult is None:
+    if a is None or b is None or mult is None or a >= b:   # a range rises
         return None
     return (a * mult, b * mult)
 
@@ -1128,6 +1128,9 @@ _SELFTEST = [
     ("25 µF + 25 µF", "Electrolytic capacitor (dual can)", "25u+50u", False),
     ("470 Ω · 5 W", "Wirewound resistor", "470 5W", True),
     ("470 Ω · 5 W", "Wirewound resistor", "470 1W", False),       # wattage clash
+    ("6–10 kΩ", "Carbon comp resistor", "6-10k", True),           # a printed range
+    ("6–10 kΩ", "Carbon comp resistor", "6-1k", False),           # one end differs
+    ("10–6 kΩ", "Carbon comp resistor", "10-6k", False),          # a range rises
     ("12AX7", "Preamp tube", "12AX7 norm", True),                 # role note
     ("12AX7 (7025)", "Preamp tube", "7025", True),                # stated alias
     ("12AX7", "Preamp tube", "12AY7", False),                     # different tube
