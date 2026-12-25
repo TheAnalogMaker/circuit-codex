@@ -15,8 +15,12 @@
 # A listed amp's page says "changed since". Being listed never fails CI. To
 # clear an entry, compare the circuit with the factory drawing again and update
 # its record; re-exporting this file never does that.
-amps: {}
+amps:
+  aa763-deluxe:
+    compared: '2026-12-24'
+    current: fc60dfe6aa55aa42a69c58d750522e55420f100c8d5a0f9551e67f8d384978ca
+    recorded: 8df74ffd93ec5a2d42a2aca5cdd4bd7dac4fc622319eb4a5e28763e516fa4171
 summary:
-  changed_since: 0
+  changed_since: 1
   compared: 53
   fingerprint_version: 1
