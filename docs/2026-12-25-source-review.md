@@ -132,3 +132,19 @@ Fixed:
 
 Open: the printed preamp and driver voltages do not agree with the printed resistors, so the simulated
 figures differ from them by up to 19 %. The choke across the speaker has no printed value.
+
+### B-12-XT Portaflex (Ampeg sheet dated 5-67; schematic only)
+
+Fixed:
+
+- The extension speaker jack was wired so that it shorted the output transformer's 8 Ω tap with no
+  plug in.
+- The Dimension (reverb) control had its wiper and end lug exchanged.
+- Two values were wrong: a bias resistor (100K, not 10K) and a capacitor at the echo unit (.02 µF, not .2).
+- Intensity and Speed now rise clockwise. The sheet prints no direction, so that is our reading.
+- The output plates were simulated at 500 V. The sheet prints 490 V.
+- One capacitor was drawn so close to a wire that it looked shorted.
+
+Open: one bias resistor reads 56K but could be 36K, and we take the 16 Ω speaker contact to be the
+one made with no plug in. In the driver stage the simulated plate and screen are about 25 % above the
+printed figures.

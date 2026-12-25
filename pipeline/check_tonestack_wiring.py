@@ -390,6 +390,11 @@ UNCHECKED_NETWORKS = {
            "on the 1 M volume pot's top lug with the 0.02 uF coupler, one end "
            "bleeds to ground through 0.005 uF and the other reaches the volume "
            "wiper and 6V6 grid through 500 pF. No lab model.",
+    "b12xt": "Two identical passive James Bass + Treble networks (one per channel, "
+             "between V4A/V5B and the vibrato/mix outputs: 220 kOhm into 1 MOhm Bass "
+             "bridged by 0.001 uF and 0.01 uF over 22 kOhm, 470 pF into 1 MOhm Treble "
+             "over 0.0047 uF, 120 kOhm wiper link; Ampeg 5-67 sheet). Not yet added "
+             "to the site's James lab preset table in site/src/lib/corpus.js.",
 }
 
 
