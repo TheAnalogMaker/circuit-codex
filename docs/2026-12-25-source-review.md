@@ -221,3 +221,20 @@ Fixed:
 Open: the scan is worn. We read Channel I's cathode resistor as 820 Ω, though it looks like 320, and
 three capacitor values are also uncertain. The parts list marks each one. The drawing prints no
 voltages, so ours are simulated from an assumed 315 V supply.
+
+### DR103 two-input (Hiwatt sheets of 1994 and 1995, serial AB0309 onwards; schematics only)
+
+The connections and part values match the three factory sheets.
+
+Fixed:
+
+- Turning up the Presence control dulled the sound. The end that goes to the feedback line is now
+  clockwise. The sheets mark no direction, so this is our reading.
+- The impedance selector and the two speaker jacks were only named in a note. They are now drawn. With
+  both jacks empty the output is shorted, as the factory sheet has it.
+- The bias voltage was shown as a printed reading at an output valve's grid. The sheet prints it at the
+  bias supply only.
+
+Open: the sheets print no main supply voltage, and we assume 460 V. The simulated first-stage plate is
+215 V against 160 V printed, and the second 165 V against 140 V. No single supply voltage fits both.
+The manual names V4 as ECC83 on the schematic and ECC81 on the specification page; we follow the schematic.

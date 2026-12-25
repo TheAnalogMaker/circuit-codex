@@ -1953,6 +1953,33 @@ stages:
     consulted
   sim_ip_ma: 94.5341
   sim_ig2_ma: 5.0238
+- amp: 'dr103-ab0309'
+  name_style: British-style DR103 Two-Input (S/No. AB0309)
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: BP1
+  plate_v: 460.0
+  screen_node: SG5
+  screen_v: 452.136
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -38.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -38.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: TYPE TH7549/2 — Output transformer, 4 / 8 / 16 Ω secondary taps, feedback off 16 Ω
+    tap
+  sim_ip_ma: 79.4464
+  sim_ig2_ma: 2.906
 - amp: 'dr504'
   name_style: Hiwatt Custom 50-style
   tube: 'EL34'
