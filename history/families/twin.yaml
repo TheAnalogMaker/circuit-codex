@@ -21,18 +21,22 @@ models:
     name: "Twin 5C8 (wide-panel tweed)"
     years: { start: 1952, end: 1954 }
     wattage: 25
-    output: "push-pull 2x6L6"
-    tubes: [6SC7, 6SC7, 6J7, 6L6, 6L6, 5U4G]
+    output: "push-pull 2x6L6 / 5881"
+    tubes: [6SC7, 6SC7, 6J5, 6SC7, 5881, 5881, 5U4G]
     key_change: >-
       The original Twin, and the first Fender amplifier built around a pair of 12-inch
-      speakers. An octal front end feeds a cathode-biased 6L6 pair on a 5U4G rectifier
-      for a rated 25 W, with separate instrument and microphone volumes and a
-      bass/treble pair on the top panel — already a two-knob tone stack when most of
+      speakers. An all-octal seven-tube layout (two grid-leak 6SC7 input channels, a
+      6J5 single-triode mixer/driver, and a 6SC7 paraphase inverter) feeds a
+      cathode-biased 6L6 / 5881 pair on a 5U4G rectifier for a nominal 25 W, with
+      separate instrument and microphone volumes and a plate-driven passive
+      treble/bass pair on the top panel — already a two-knob tone circuit when most of
       the line still had one. The wide-panel cabinet dates the run; the model itself
       was introduced in 1952, before the tweed cosmetics settled.
-    circuit_ref: null
+    circuit_ref: "5c8"
     sources:
-      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Twin' — circuits 5C8 and 5D8, 25 W, 2 x 12 in; 5C8 preamp two 6SC7 plus a 6J7, output two 6L6 or 5881, cathode bias, 5U4G rectifier; the wide-panel run bracketed 1953-1955"
+      - desc: "Fender, \"Twin-Amp\" Model 5C8 schematic (page 1) and layout (page 2), two pages, no drawing code and no date. Supplies the seven-tube complement (three 6SC7, one 6J5, two 6L6/5881, one 5U4G), every component value, the cathode-biased 250 Ω · 10 W output stage, the plate-driven treble/bass network and the layout page's printed DC voltages. Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/twin_5c8_schem.pdf"
+      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Twin' — circuits 5C8 and 5D8, 25 W, 2 x 12 in, cathode bias, 5U4G rectifier; the wide-panel run bracketed 1953-1955. Note: the field guide lists two 6SC7s plus a 6J7; both pages of the factory 5C8 drawing print three 6SC7s and one 6J5."
         url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-twin"
       - desc: "Wikipedia, 'Fender Twin' — the Twin introduced in 1952; the original an all-tube combo with dual 12-inch speakers and two 6L6 tubes rated at 25 W"
         url: "https://en.wikipedia.org/wiki/Fender_Twin"

@@ -1,0 +1,38 @@
+# Printed DC voltages read directly from Fender "Twin-Amp" Model 5C8 layout
+# drawing (page 2; page 1 schematic prints no voltages). Page 2 carries the
+# notice: "ALL VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN
+# + OR - 20%".
+#
+# B+1 is driven at the printed +380 V reservoir node. Output plates are printed
+# +370 V at both 6L6/5881 pin 3 sockets (10 V under B+1 across the unprinted OT
+# primary resistance) and carried via output_plate_chart below.
+#
+# V1 and V2 (6SC7) use grid-leak bias (5 MOhm leaks, grounded pin 6 cathodes;
+# page 2 prints -0.7 V on all four grids and +65 V on both tied-plate pairs).
+# Because models/6sc7.inc has no grid-current / contact-potential bias model,
+# P1 and P2 are carried as chart: null with model-limit notes rather than
+# force-fitted.
+#
+# V3 (6J5) plate prints +160 V on page 2 alongside +2.7 V at its cathode across
+# 1.5 kOhm off +270 V through 100 kOhm. Those three figures contradict Kirchhoff's
+# current law for a single triode (1.80 mA cathode current vs 1.10 mA plate
+# current) and RCA's 6J5 curves, so P3 is recorded as printed and marked disputed.
+source: "Fender \"Twin-Amp\" Model 5C8 layout drawing (page 2, https://schematicheaven.net/fenderamps/twin_5c8_schem.pdf): rails +380 / +300 / +270 V; 6L6/5881 plates +370 V (×2), shared cathode +24 V; 6SC7 PI plates +160 V (×2), shared cathode +2.1 V; 6J5 plate +160 V (disputed — see P3), cathode +2.7 V; V1/V2 6SC7 tied plates +65 V (×2) and grids −0.7 V (×4)"
+output_plate_chart: 370   # printed "+370 V." at pin 3 of both 6L6/5881 sockets on page 2; OT primary DCR omitted in netlist.cir
+nodes:
+  BP1: { chart: 380, tol_pct: 8,  note: "reservoir at the two parallel 16 µF · 450 V caps and OT primary centre tap — driven directly in netlist.cir, so not a test" }
+  BP2: { chart: 300, tol_pct: 10, note: "V5/V6 screen rail after first 10 kΩ dropper (RD1)" }
+  BP3: { chart: 270, tol_pct: 10, note: "preamp and phase-inverter rail after second 10 kΩ dropper (RD2); simulates ~9% low partly because grid-leak V1/V2 draw extra current at Vg=0 V in the v0 model" }
+  P1:  { chart: null, note: "V1 (6SC7, Instrument) tied plates (pins 2+5, 250 kΩ load) — page 2 prints +65 V (with −0.7 V contact-potential grid-leak bias on pins 3 and 4 across 5 MΩ). Models/6sc7.inc has no grid-current model (Vg = 0 V in SPICE), pulling simulated P1 down to ~43.5 V" }
+  P2:  { chart: null, note: "V2 (6SC7, Microphone) tied plates (pins 2+5, 250 kΩ load) — page 2 prints +65 V (with −0.7 V contact-potential grid-leak bias on pins 3 and 4 across 5 MΩ). Models/6sc7.inc has no grid-current model (Vg = 0 V in SPICE), pulling simulated P2 down to ~43.5 V" }
+  P3:
+    chart: 160
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Page 2 prints +160 V on the 6J5 plate alongside +2.7 V on its 1.5 kΩ cathode off +270 V through 100 kΩ. A single triode has Ia = Ik: +2.7 V across 1.5 kΩ is 1.80 mA, which drops 180 V across 100 kΩ and puts the plate near +90 V (simulation gives 80.6 V at 1.66 mA and +2.49 V cathode, matching RCA 6J5 plate chart 92CM-4771R1). Conversely, +160 V allows only 1.10 mA (+1.65 V cathode), where a real 6J5 would conduct roughly 10 mA. The +160 V figure sits on the 0.05 µF eyelet right next to the two +160 V phase-inverter plate eyelets and looks like a drafting copy-over."
+    note: "V3 (6J5) plate (pin 3, 100 kΩ load) — page 2 prints +160 V, disputed by Kirchhoff's current law against K3 (+2.7 V across 1.5 kΩ)"
+  K3:  { chart: 2.7, tol_pct: 20, note: "V3 (6J5) cathode (pin 8) across 1.5 kΩ bypassed by 250 µF · 6 V" }
+  P4A: { chart: 160, tol_pct: 20, note: "V4A (6SC7) driven phase-inverter plate (pin 5, 250 kΩ load)" }
+  P4B: { chart: 160, tol_pct: 20, note: "V4B (6SC7) inverting phase-inverter plate (pin 2, 250 kΩ load)" }
+  K4:  { chart: 2.1, tol_pct: 20, note: "shared V4A/V4B (6SC7) common cathode (pin 6) across 2.5 kΩ bypassed by 25 µF · 25 V" }
+  K56: { chart: 24,  tol_pct: 20, note: "shared V5/V6 (6L6/5881) cathode (pin 8) across 250 Ω · 10 W bypassed by 25 µF · 25 V" }

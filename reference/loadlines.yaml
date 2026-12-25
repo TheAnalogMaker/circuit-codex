@@ -172,6 +172,33 @@ stages:
     no color. Part number 1846 is printed on schematic page 1 only; no impedance ratio or DCR is printed
   sim_ip_ma: 44.4285
   sim_ig2_ma: 2.796
+- amp: '5c8'
+  name_style: Wide-panel Tweed Twin-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 380.0
+  screen_node: BP2
+  screen_v: 287.229
+  cathode_node: K56
+  cathode_v: 21.962
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G5
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Not marked — Push-pull output into two parallel internal speakers plus extension jack
+    (part number and primary impedance not printed)
+  sim_ip_ma: 41.3089
+  sim_ig2_ma: 2.6147
 - amp: '5d2'
   name_style: Tweed Princeton-style
   tube: '6V6GT'
