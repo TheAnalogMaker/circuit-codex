@@ -44,9 +44,9 @@ verification:
                   # voltages beside the circuit rather than printing a tabulated
                   # valve-voltage chart, and neither states a measurement
                   # convention — the same reason the sibling ac15 and ac30
-                  # circuits stay draft. Every gated node lands within 13% of
-                  # its printed figure (worst: V11A cathode at 1.45 V vs 1.65 V,
-                  # 12.3%; V11A anode at 181.7 V vs 180 V, 0.9%; V11B cathode at
+                  # circuits stay draft. Every gated node lands within 14% of
+                  # its printed figure (worst: V9B cathode at 22.5 V vs 26 V,
+                  # 13.6%; V11A cathode at 1.45 V vs 1.65 V, 12.3%; V11A anode at 181.7 V vs 180 V, 0.9%; V11B cathode at
                   # 180.4 V vs 180 V, 0.2%).
                   # OPEN: OS/065 takes T1's primary centre tap from the
                   # reservoir ahead of the choke. The sheet draws it there; the
@@ -56,6 +56,4 @@ added: 2026-12-24
 contributors: [TheAnalogMaker]
 
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V7: "excluded — the Vibrato/Tremolo channel's first stage, left out with the whole channel, which is not modelled or fully drawn here. OS/065 feeds it from the +320 V line through R42 22 kΩ"
-  V8: "excluded — the Vibrato/Tremolo modulator, left out with the whole channel (see V7)"
-  V9: "excluded — the Vibrato/Tremolo phase-shift oscillator: a running oscillator has no static operating point"
+  V9A: "excluded — the Vibrato/Tremolo phase-shift oscillator: a running oscillator has no static operating point"

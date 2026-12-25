@@ -99,10 +99,18 @@ Everything outside the Brilliant-channel insert stays as on the plain AC30/6
   through 68 kΩ grid stoppers with a 1 MΩ leak at jack 1's tip.
   V1's two halves share a single 1.5 kΩ / 25 µF cathode network and use 220 kΩ
   anode loads off the +290 V front-end rail (R10 22 kΩ, C4 8 µF).
-- **Vibrato/Tremolo channel (V7, V8, V9).** This channel enters the phase
-  inverter's opposite grid (V2B) through VR4 and C7. Its supply comes off the
-  +320 V line through R42 (22 kΩ) into C19 (32 µF). It is not in the DC
-  simulation, and only part of it is drawn.
+- **Vibrato/Tremolo channel (V7, V8, V9).** V7A (ECC83) amplifies the input and
+  V7B splits it into two opposite phases. Two resistor-capacitor networks turn
+  those into two signals with different phase shifts, one for each half of V8
+  (ECC82). V9A is a slow oscillator and V9B splits its output so that one half
+  of V8 turns up as the other turns down. The mixed output therefore swings
+  between the two phase shifts, which is the vibrato. Closing SW3 grounds one of the
+  two signals through C38, so only the level moves: tremolo. A ladder of four
+  0.0047 µF capacitors and three 1 MΩ resistors strips out the slow
+  oscillator signal before VR4 and C7 take the channel to the phase inverter's
+  opposite grid (V2B). SW1 sets one of three speeds, SW2 is the foot switch and
+  VR5 is a preset for depth. The channel's supply comes off the +320 V line
+  through R42 (22 kΩ) into C19 (32 µF).
 - **Phase inverter, Cut and EL84 output stage.** V2 (ECC83) long-tailed pair
   (100 kΩ anode loads, 1.2 kΩ cathode, 47 kΩ tail), 0.15 µF couplers (C6, C9)
   bridged by the differential Cut control (VR3 250 kΩ log + C10 0.0047 µF)
@@ -134,6 +142,19 @@ gives:
   V1's shared cathode at 1.68 V against 1.6 V, the phase-inverter anodes at
   227.1 V against 230 V, its tail junction at 60.6 V against 55 V (+10.2%), and
   the EL84 shared cathode at 10.6 V against 10 V (+6.2%).
+- In the Vibrato/Tremolo channel (**OS/065**): V7A's anode lands at 135.8 V
+  against 140 V and its cathode at 1.29 V against 1.2 V; V7B's at 205.2 V against
+  200 V and 17.1 V against 18 V; V8's anodes at 78.1 V against 75 V and its joined
+  cathodes at 3.22 V against 3 V; and V9B's at 201.0 V against 195 V and 22.5 V
+  against 26 V (−13.6%).
+
+**The oscillator is left out of the simulation.** V9A has no steady working
+point while it runs. The current it would draw, about 0.36 mA, is missing from
+the channel's supply, so that supply simulates about 6 V high, at 222 V.
+**OS/065** prints a figure at V9A's cathode that reads 17 V. With its
+anode at the printed 120 V, the current through the 270 kΩ load gives only about
+1.4 V across the 3.9 kΩ cathode resistor, so 1.7 V with a lost decimal point is
+likely.
 
 **The output transformer feed.** **OS/065** takes the primary centre tap from
 the reservoir, ahead of the choke, and the sheet draws it there. The drawing
@@ -146,7 +167,8 @@ The sheet shows the switched contacts on the six input jacks, both poles of the
 mains switch and the Top Boost valve's pins. The voltage selector is drawn as
 one switch with its five taps lettered. **OS/065** ends the output in three
 speaker terminals (15 Ω, 8 Ω and a grounded common); the sheet stands one jack in
-for them. In the Vibrato/Tremolo channel, the phase-shift networks, the
-oscillator, the speed switch and the depth preset appear only as named
-connections. No factory board-layout drawing has been located for the AC30/6 Top
-Boost, so no layout diagram is included here.
+for them. The three-way speed switch is drawn as three contacts, only one of
+which is closed at a time. C31's value is lost on **OS/065** and comes from the
+later sheets, and C41 (0.005 µF) and R69 (750 kΩ) are the likely readings of
+unclear figures. No factory board-layout drawing has been located for the
+AC30/6 Top Boost, so no layout diagram is included here.

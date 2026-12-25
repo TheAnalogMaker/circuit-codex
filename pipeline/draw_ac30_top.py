@@ -22,13 +22,14 @@ Sheet reads left to right:
     and post-inverter differential Cut (VR3 250k + C10 .0047u).
   - Top right: 4x EL84 parallel push-pull on shared 50 Ohm / 250u cathode ->
     T1 4k a-a output transformer (8/15 Ohm taps) -> JSPK1.
-  - Bottom left: Vibrato/Tremolo channel (excluded from the DC netlist): only
-    the supply dropper R42/C19, R40, R41/C41, R43/R44 and the valves are drawn;
-    named interfaces stand for the rest.
-  - Bottom right: 3-pin mains socket QS, 3A fuse F1, DPST switch SW4A/SW4B,
+  - Middle left: 3-pin mains socket QS, 3A fuse F1, DPST switch SW4A/SW4B,
     voltage selector SEL1 (115-245 V), T2 (280-0-280 V), V10 GZ34,
-    C39/CH1/C40 -> B+1 (+320 V), and three rail droppers: R10/C4 -> B+N (+290 V),
-    R11/C8 -> B+P, and RDTB/CFTB (10k / 32u) -> B+TB (+290 V).
+    C39/CH1/C40 -> B+1 (+320 V), and four rail droppers: R10/C4 -> B+N (+290 V),
+    R11/C8 -> B+P, R42/C19 -> B+V, and RDTB/CFTB (10k / 32u) -> B+TB (+290 V).
+  - Bottom: the Vibrato/Tremolo channel. J5/J6 -> V7 -> two phase-shift
+    networks -> V8 modulator -> ladder C12-C15 -> VR4 -> C7. Below it V9:
+    oscillator with SW1 speed and SW2 foot switch -> filter -> VR5 depth ->
+    splitter -> C34/C37 to the V8 grid leaks. SW3 grounds C38.
 """
 from pathlib import Path
 
@@ -99,8 +100,9 @@ s.note(
     "JMI AC30/6 Normal (OS/065, through Issue 4 of 11-9-64) with JMI Optional "
     "Brilliance Unit / Top Boost (OS/010, through Issue 3 of 15-2-65). R74 "
     "(150 kOhm) removed per OS/010. OS/010 adds 100 pF (CBRI) from VR2's "
-    "wiper to an end lug it does not name; drawn to the C3 end, as on the "
-    "later OS/013. The 1971 sheet uses the grounded end."
+    "wiper to an end lug it does not name. Its figure shows the right-hand "
+    "end, and its inset puts C3 on the left, which would make that the "
+    "grounded end; the 1971 sheet agrees. OS/013 uses the C3 end, drawn here."
 )
 s.note(
     "OS/010 earths CKTB, RKTB, RKCF, RBF and VRB's cold lug on an isolated "
@@ -115,9 +117,11 @@ s.note(
 )
 
 s.note(
-    "Vibrato/Tremolo: B+V is fed by R42 from B+1. Not drawn: R31-R33, the "
-    "second halves of V7 and V9, the phase-shift, oscillator, speed and depth "
-    "parts, C38, and the ladder C12-C15 / R35-R37 between LADDER IN and LADDER OUT."
+    "Vibrato/Tremolo: SW1 closes one contact at a time; OS/065 draws speed 2. "
+    "V9A runs as an oscillator and is left out of the DC model; OS/065 prints "
+    "120 V at its pin 1, and at pin 3 a figure that reads 17 V, where 3.9 kOhm "
+    "calls for about 1.4 V. C31 is illegible on OS/065 and taken from OS/013. "
+    "C41 and R69 are the likely readings of unclear figures."
 )
 
 # ===================== BRILLIANT + NORMAL CHANNELS — V1 ====================
@@ -401,107 +405,251 @@ s.wire(368 + DX, 107.54, 368 + DX, 116)
 s.gnd(368 + DX, 116)
 s.text("T1: 4 kOhm a-a. Speaker terminals 15 Ohm, 8 Ohm and grounded common; one tap drawn", 340 + DX, 148, 1.1)
 
-# ================== VIBRATO / TREMOLO CHANNEL (not asserted) ===============
-s.text("Vibrato/Tremolo channel — part drawn, not in the DC model",
-       16, 136, 1.6)
-# OS/065: each tip has its own 68k (R31, R32, not drawn) to V7's grid. J5's
-# contact rests on J6's tip, J6's on ground.
-for jref, jy, norm in [("J5", 148, "J6 TIP"), ("J6", 162, None)]:
-    j = s.jack_sw(jref, "1/4 in", 20, jy + 2.54, mirror=True)
-    s.wire(j["tip"][0], jy, 44, jy)
-    s.glabel(f"{jref} TIP", 44, jy, 0)
-    s.wire(j["sleeve"][0], jy + 5.08, 30, jy + 5.08)
-    s.wire(30, jy + 5.08, 30, jy + 8.08)
-    s.gnd(30, jy + 8.08)
-    if norm:
-        s.wire(j["norm"][0], jy + 2.54, 44, jy + 2.54)
-        s.glabel(norm, 44, jy + 2.54, 0)
-    else:
-        s.wire(j["norm"][0], jy + 2.54, 30, jy + 2.54)
-        s.wire(30, jy + 2.54, 30, jy + 5.08)
-        s.junction(30, jy + 5.08)
+# ================== VIBRATO / TREMOLO CHANNEL (OS/065) =====================
+s.text("Vibrato/Tremolo channel (OS/065)", 16, 224, 1.6)
 
-v7 = s.triode("V7", "ECC83", 84, 155)
-s.glabel("VIB-IN NET", 64, 155, 180)
-s.wire(64, 155, v7["g"][0], 155)
-s.wire(84, 147.38, 84, 142)
-s.glabel("VIB-NET a", 84, 142, 90)
-s.wire(84, 162.62, 84, 168)
-s.glabel("VIB-NET k", 84, 168, 270)
 
-v9 = s.triode("V9", "ECC83", 136, 155)
-s.glabel("OSC-NET g", 118, 155, 180)
-s.wire(118, 155, v9["g"][0], 155)
-s.wire(136, 147.38, 136, 142)
-s.glabel("OSC-NET a", 136, 142, 90)
-s.wire(136, 162.62, 136, 168)
-s.glabel("OSC-NET k", 136, 168, 270)
+def path(*pts):
+    """Wire through a list of points."""
+    for a, b in zip(pts, pts[1:]):
+        s.wire(*a, *b)
 
-# SW3 grounds C38 (.1u, not drawn), which hangs on the network feeding V8 pin 2
-s.glabel("C38", 164, 155, 180)
-s.wire(164, 155, 174.92, 155)
-sl2, sr2 = s.switch("SW3", "SPST", 180, 155, lx=-3.4, ly=6.4)
-s.wire(sr2, 155, 192, 155)
-s.wire(192, 155, 192, 159)
-s.gnd(192, 159)
 
-# Supply: R42 22k off the +320 V line, C19 at its lower end
-s.glabel("B+1", 20, 184, 180)
-s.wire(20, 184, 32.19, 184)
-l, r = s.series_h("R", "R42", "22k", 36, 184)
-s.wire(r, 184, 60, 184)
-s.junction(50, 184)
-s.sym("C", "C19", "32u", 50, 187.81, lx=2.6)
-s.gnd(50, 191.62)
-s.glabel("B+V", 60, 184, 0)
+# ---- inputs, V7A (pins 1-2-3), V7B network driver (pins 6-7-8) ------------
+YV = 279.0
+input_pair_sw(["J5", "J6"], ["Vib 2", "Vib 1"], ["R31", "R32"], YV, 56, "R33")
+v7a = s.triode("V7A", "ECC83", 74, YV, unit=2)
+s.wire(56, YV, v7a["g"][0], YV)
+s.wire(74, v7a["k"][1], 74, 291)
+s.shunt_rc("R34", "2.2k", "C17", "25u", 74, 291, dx=12.0)
+# split anode load: R38 47k, tap, R39 100k
+s.wire(74, v7a["p"][1], 74, 268)
+s.sym("R", "R38", "47k", 74, 264.19)
+s.wire(74, 260.38, 74, 253.62)
+s.sym("R", "R39", "100k", 74, 249.81)
+s.wire(74, 246, 74, 243)
+s.glabel("B+V", 74, 243, 90)
+s.junction(74, 257)
+cl, cr = s.series_h("C", "C18", ".01u", 92, 257)
+s.wire(74, 257, cl, 257)
+path((cr, 257), (108, 257), (108, YV))
+v7b = s.triode("V7B", "ECC83", 126, YV, unit=1)
+s.wire(108, YV, v7b["g"][0], YV)
+s.junction(108, YV)
+s.wire(108, YV, 108, 286)
+s.sym("R", "R45", "1M", 108, 289.81)
+path((108, 293.62), (108, 301), (126, 301))
+s.wire(126, v7b["k"][1], 126, 289.38)
+s.sym("R", "R47", "2.2k", 126, 293.19)
+s.wire(126, 297, 126, 304)
+s.junction(126, 301)
+s.sym("R", "R46", "22k", 126, 307.81)
+s.gnd(126, 311.62)
+s.wire(126, v7b["p"][1], 126, 268)
+s.junction(126, 268)
+s.sym("R", "R48", "22k", 126, 264.19)
+s.wire(126, 260.38, 126, 257)
+s.glabel("B+V", 126, 257, 90)
 
-# Vib/Trem volume VR4 -> VIB VOL (opposite PI phase)
-s.glabel("LADDER OUT", 16, 208, 180)
-s.wire(16, 208, 24, 208)
-s.sym("POT", "VR4", "500k log", 24, 211.81, lx=2.6)
-s.wire(24, 215.62, 24, 220)
-s.gnd(24, 220)
-s.wire(29.08, 211.81, 40, 211.81)
-s.glabel("VIB VOL", 40, 211.81, 0)
+# ---- two phase-shift networks: anode through C + R, tail through R || C ----
+path((126, 268), (160, 268), (216, 268))
+s.junction(160, 268)
+path((126, 301), (142, 301), (142, 316), (198, 316), (198, 299.62))
+s.wire(142, 301, 142, 299.62)
+s.junction(142, 301)
+for x0, cs, csv, rs, rt, ct, ctv, rg, cg, cgv in [
+        (142, "C26", "500p",   "R58", "R55", "C23", "100p", "R54", "C22", "200p"),
+        (198, "C27", ".0022u", "R59", "R57", "C25", "500p", "R56", "C24", "750p")]:
+    xs = x0 + 18
+    s.wire(xs, 268, xs, 269.19)
+    s.sym("C", cs, csv, xs, 273)
+    s.wire(xs, 276.81, xs, 278.19)
+    s.sym("R", rs, "68k", xs, 282)
+    s.wire(xs, 285.81, xs, 289)
+    s.junction(xs, 289)
+    s.wire(x0, 289, x0 + 39, 289)
+    for dx, lib, ref, val in [(0, "R", rt, "330k"), (13, "C", ct, ctv),
+                              (26, "R", rg, "180k"), (39, "C", cg, cgv)]:
+        s.wire(x0 + dx, 289, x0 + dx, 292)
+        s.sym(lib, ref, val, x0 + dx, 295.81)
+        if dx in (13, 26):
+            s.junction(x0 + dx, 289)
+    s.wire(x0, 299.62, x0 + 13, 299.62)
+    s.junction(x0, 299.62)
+    s.wire(x0 + 26, 299.62, x0 + 39, 299.62)
+    s.junction(x0 + 26, 299.62)
+    s.gnd(x0 + 26, 299.62)
+    s.junction(x0 + 39, 289)
 
-# V8 ECC82 modulator
-for x, vref, lref, gl, kl in [(100, "V8A", "R43", "MOD-NET g1", "MOD-NET k"),
-                              (160, "V8B", "R44", "MOD-NET g2", "MOD-NET k")]:
-    v8 = s.triode(vref, "ECC82", x, 234)
-    s.wire(x, 226.38, x, 222.9)
-    s.sym("R", lref, "10k", x, 219.09)
-    s.wire(x, 215.28, x, 212.74)
-    s.glabel("MOD TOP", x, 212.74, 90)
-    s.wire(v8["g"][0], 234, x - 22, 234)
-    s.glabel(gl, x - 22, 234, 180)
-    s.wire(x, 241.62, x, 246)
-    s.glabel(kl, x, 246, 270)
+# ---- V8 ECC82 modulator ----------------------------------------------------
+YM = 258.0
+v8a = s.triode("V8A", "ECC82", 296, YM, unit=1)
+v8b = s.triode("V8B", "ECC82", 350, YM, unit=2)
+# network A -> C20 -> pin 7
+path((181, 289), (190, 289), (190, YM), (258.19, YM))
+s.series_h("C", "C20", ".1u", 262, YM)
+s.wire(265.81, YM, v8a["g"][0], YM)
+# network B -> C21 -> pin 2, with C38 + SW3 to ground ahead of C21
+path((237, 289), (244, 289), (244, 306), (296.19, 306))
+s.series_h("C", "C21", ".1u", 300, 306)
+path((303.81, 306), (320, 306), (320, YM), (v8b["g"][0], YM))
+s.junction(252, 306)
+s.wire(252, 306, 252, 308.19)
+s.sym("C", "C38", ".1u", 252, 312, lx=-9.4)
+s.wire(252, 315.81, 252, 320)
+sl, sr = s.switch("SW3", "trem on/off", 259, 320, lx=-6.0, ly=3.4)
+s.wire(252, 320, sl, 320)
+s.wire(sr, 320, 265.5, 320)
+s.gnd(265.5, 320, 0)
+# grid leaks, split for the modulation feeds
+for gx, ra, rb, tx in [(279, "R49", "R50", 272), (334, "R52", "R53", 327)]:
+    s.junction(gx, YM)
+    s.wire(gx, YM, gx, 262)
+    s.sym("R", ra, "470k", gx, 265.81)
+    s.wire(gx, 269.62, gx, 276)
+    s.junction(gx, 273)
+    s.sym("R", rb, "1M", gx, 279.81)
+    s.gnd(gx, 283.62)
+    s.wire(gx, 273, tx, 273)
+# joined cathodes
+path((296, v8a["k"][1]), (296, 293), (350, 293))
+s.wire(350, v8b["k"][1], 350, 296)
+s.junction(350, 293)
+s.sym("R", "R51", "1.5k", 350, 299.81)
+s.gnd(350, 303.62)
+# anodes: R43, R44 -> R41 || C41 -> ladder input, R40 to the supply
+for x, ref, v in [(296, "R43", v8a), (350, "R44", v8b)]:
+    s.wire(x, v["p"][1], x, 247)
+    s.sym("R", ref, "10k", x, 243.19)
+    s.wire(x, 239.38, x, 236)
+s.wire(296, 236, 370.19, 236)
+s.junction(350, 236)
+s.series_h("R", "R41", "47k", 374, 236)
+s.wire(377.81, 236, 396.19, 236)
+s.junction(364, 236)
+path((364, 236), (364, 248), (370.19, 248))
+s.series_h("C", "C41", ".005u", 374, 248)
+path((377.81, 248), (386, 248), (386, 236))
+s.junction(386, 236)
+s.wire(386, 236, 386, 233)
+s.sym("R", "R40", "15k", 386, 229.19)
+s.wire(386, 225.38, 386, 222)
+s.glabel("B+V", 386, 222, 90)
+# output ladder -> VR4 -> inverter side B
+xl = 396.19
+for n, (cref, rref) in enumerate([("C12", "R35"), ("C13", "R36"), ("C14", "R37"),
+                                  ("C15", None)]):
+    cx = 400 + 21 * n
+    s.series_h("C", cref, ".0047u", cx, 236)
+    if rref:
+        tee = cx + 10.5
+        s.wire(cx + 3.81, 236, cx + 17.19, 236)
+        s.junction(tee, 236)
+        s.wire(tee, 236, tee, 240)
+        s.shunt_r(rref, "1M", tee, 240)
+s.wire(466.81, 236, 476, 236)
+s.sym("POT", "VR4", "500k log", 476, 239.81, lx=2.6, ly=4.0)
+s.gnd(476, 243.62)
+s.wire(481.08, 239.81, 488, 239.81)
+s.glabel("VIB VOL", 488, 239.81, 0)
 
-# R40 from the channel supply to the ladder input; R41 || C41 on to the common
-# end of R43 and R44
-s.glabel("B+V", 16, 266, 180)
-l, r = s.series_h("R", "R40", "15k", 26, 266)
-s.wire(16, 266, l, 266)
-s.wire(r, 266, 42, 266)
-s.junction(42, 266)
-s.wire(42, 266, 42, 260)
-s.glabel("LADDER IN", 42, 260, 90)
-l, r = s.series_h("R", "R41", "47k", 54, 266)
-s.wire(42, 266, l, 266)
-s.wire(42, 266, 42, 274)
-cl2, cr2 = s.series_h("C", "C41", ".005u", 54, 274)
-s.wire(42, 274, cl2, 274)
-s.wire(cr2, 274, 66, 274)
-s.wire(66, 274, 66, 266)
-s.wire(r, 266, 76, 266)
-s.junction(66, 266)
-s.glabel("MOD TOP", 76, 266, 0)
+# ---- V9A oscillator (pins 1-2-3) -------------------------------------------
+YO = 362.0
+v9a = s.triode("V9A", "ECC83", 120, YO, unit=2)
+s.plate_load("R60", "270k", v9a["p"], "B+V")
+YT = YO - 7.62 - 3.48                            # anode tee, 350.9
+s.junction(120, YT)
+path((120, YT), (34, YT), (34, YO), (42.19, YO))
+s.series_h("C", "C28", ".01u", 46, YO)
+s.wire(49.81, YO, 66.19, YO)
+s.series_h("C", "C29", ".01u", 70, YO)
+s.wire(73.81, YO, 88.19, YO)
+s.series_h("C", "C30", ".01u", 92, YO)
+s.wire(95.81, YO, v9a["g"][0], YO)
+for x, ref in [(58, "R66"), (104, "R67")]:
+    s.junction(x, YO)
+    s.wire(x, YO, x, 366)
+    s.sym("R", ref, "1M", x, 369.81)
+    s.wire(x, 373.62, x, 378)
+s.wire(58, 378, 104, 378)
+s.junction(58, 378)
+sl, sr = s.switch("SW2", "foot sw", 42, 378)
+s.wire(sr, 378, 58, 378)
+s.wire(sl, 378, 30, 378)
+s.wire(30, 378, 30, 381)
+s.gnd(30, 381)
+s.wire(120, v9a["k"][1], 120, 373)
+s.shunt_rc("R68", "3.9k", "C31", "25u", 120, 373, dx=12.0)
+# speed: SW1 joins the C29/C30 node to one of three resistors to ground
+s.junction(82, YO)
+s.wire(82, YO, 82, 420)
+for n, (sec, val, ref, rv) in enumerate([("SW1A", "speed 1", "R63", "330k"),
+                                         ("SW1B", "speed 2", "R64", "560k"),
+                                         ("SW1C", "speed 3", "R65", "1M")]):
+    y = 392 + 14 * n
+    sl, sr = s.switch(sec, val, 92, y)
+    s.wire(82, y, sl, y)
+    l, r = s.series_h("R", ref, rv, 110, y)
+    s.wire(sr, y, l, y)
+    s.wire(r, y, 122, y)
+    if n < 2:
+        s.junction(82, y)
+        s.wire(122, y, 122, y + 14)
+        if n:
+            s.junction(122, y)
+s.junction(122, 420)
+s.gnd(122, 420)
+
+# ---- filter, depth, V9B splitter (pins 6-7-8) -------------------------------
+l, r = s.series_h("R", "R61", "220k", 142, YT)
+s.wire(120, YT, l, YT)
+s.wire(r, YT, 164.19, YT)
+s.junction(154, YT)
+s.wire(154, YT, 154, 354)
+s.shunt_r("C32", ".1u", 154, 354, lib="C")
+s.series_h("C", "C33", ".1u", 168, YT)
+s.wire(171.81, YT, 180.19, YT)
+s.series_h("R", "R69", "750k", 184, YT)
+s.wire(187.81, YT, 224.19, YT)
+s.junction(196, YT)
+s.wire(196, YT, 196, 354)
+s.shunt_r("C36", ".022u", 196, 354, lib="C")
+s.junction(212, YT)
+s.wire(212, YT, 212, 354)
+s.sym("POT", "VR5", "500k log", 212, 357.81, lx=2.6, ly=-6.0)
+path((217.08, 357.81), (217.08, 365), (212, 365))
+s.wire(212, 361.62, 212, 368)
+s.junction(212, 365)
+s.sym("R", "R73", "150k", 212, 371.81)
+s.gnd(212, 375.62)
+s.series_h("C", "C35", ".1u", 228, YT)
+v9b = s.triode("V9B", "ECC83", 254, YO, unit=1)
+path((231.81, YT), (238, YT), (238, YO), (v9b["g"][0], YO))
+s.junction(238, YO)
+s.wire(238, YO, 238, 369)
+s.sym("R", "R71", "560k", 238, 372.81, lx=-9.4)
+path((238, 376.62), (238, 385), (254, 385))
+s.wire(254, v9b["k"][1], 254, 373)
+s.sym("R", "R70", "1.5k", 254, 376.81)
+s.wire(254, 380.62, 254, 388)
+s.junction(254, 385)
+s.sym("R", "R72", "22k", 254, 391.81)
+s.gnd(254, 395.62)
+s.plate_load("R62", "22k", v9b["p"], "B+V")
+s.junction(254, YT)
+# antiphase modulation to the V8 grid leaks
+path((254, YT), (272, YT), (272, 343.81))
+s.sym("C", "C34", ".1u", 272, 340)
+s.wire(272, 336.19, 272, 273)
+s.wire(254, 385, 286.19, 385)
+s.series_h("C", "C37", ".1u", 290, 385)
+path((293.81, 385), (327, 385), (327, 273))
 
 # ======================= POWER SUPPLY — GZ34 rectifier =====================
-PX = 228.0
-PY = 238.0
+PX = 16.0
+PY = 166.0
 s.text("Power — T2 (280-0-280 V, 160 mA), GZ34, choke, "
-       "rail droppers", PX, 206, 1.6)
+       "rail droppers", PX, 134, 1.6)
 
 # 3-pin mains inlet QS (rot=180: pins point down at y=PY+5.08;
 # pin 1 right = L, pin 2 middle = E -> GND, pin 3 left = N)
@@ -534,45 +682,47 @@ for pin, label in [("ht_a", "HT_A"), ("ht_ct", "GND"), ("ht_b", "HT_B")]:
 s.text("SEL1 taps: 115 / 160 / 205 / 225 / 245 V", PX, PY + 16, 1.05)
 
 # GZ34 rectifier V10 + C39 16u + CH1 10-20H + C40 16u -> B+1 (+320 V)
-RX = PX + 126                                   # 354
+RX = PX + 126                                   # 142
 for x, ref, ht in [(RX, "V10A", "HT_A"), (RX + 18, "V10B", "HT_B")]:
-    s.glabel(ht, x, 218, 90)
-    s.wire(x, 218, x, 223.38)
-    s.diode_tube(ref, "GZ34", x, 231, lx=(-12.4 if ref == "V10A" else 6.0))
-    s.wire(x, 238.62, x, 244)
-s.wire(RX, 244, RX + 36.38, 244)
-s.junction(RX + 18, 244)
-s.wire(RX + 24, 244, RX + 24, 238)
-s.junction(RX + 24, 244)
-s.glabel("B+R", RX + 24, 238, 90)
-s.junction(RX + 28, 244)
-s.sym("C", "C39", "16u", RX + 28, 247.81, lx=2.6)
-s.gnd(RX + 28, 251.62)
-s.sym("CHOKE", "CH1", "10-20H", RX + 44, 244, lx=-5.6, ly=-7.4)
-s.wire(RX + 51.62, 244, RX + 62, 244)
-s.junction(RX + 62, 244)
-s.sym("C", "C40", "16u", RX + 62, 247.81, lx=2.6)
-s.gnd(RX + 62, 251.62)
-s.wire(RX + 62, 244, RX + 76, 244)
-s.glabel("B+1", RX + 76, 244, 0)
+    s.glabel(ht, x, 146, 90)
+    s.wire(x, 146, x, 151.38)
+    s.diode_tube(ref, "GZ34", x, 159, lx=(-12.4 if ref == "V10A" else 6.0))
+    s.wire(x, 166.62, x, 172)
+s.wire(RX, 172, RX + 36.38, 172)
+s.junction(RX + 18, 172)
+s.wire(RX + 24, 172, RX + 24, 166)
+s.junction(RX + 24, 172)
+s.glabel("B+R", RX + 24, 166, 90)
+s.junction(RX + 28, 172)
+s.sym("C", "C39", "16u", RX + 28, 175.81, lx=2.6)
+s.gnd(RX + 28, 179.62)
+s.sym("CHOKE", "CH1", "10-20H", RX + 44, 172, lx=-5.6, ly=-7.4)
+s.wire(RX + 51.62, 172, RX + 62, 172)
+s.junction(RX + 62, 172)
+s.sym("C", "C40", "16u", RX + 62, 175.81, lx=2.6)
+s.gnd(RX + 62, 179.62)
+s.wire(RX + 62, 172, RX + 76, 172)
+s.glabel("B+1", RX + 76, 172, 0)
 
-# Three rail droppers off B+1 (+320 V):
+# Four rail droppers off B+1 (+320 V):
 #   R10 22k / C4 8u   -> B+N  (+290 V front end)
 #   R11 22k / C8 8u   -> B+P  (phase inverter)
+#   R42 22k / C19 32u  -> B+V  (Vibrato/Tremolo channel, no voltage printed)
 #   RDTB 10k / CFTB 32u -> B+TB (+290 V Top Boost, OS/010 terminal C)
 for gx, dref, dval, cref, cval, rail in [
         (PX + 10,  "R10",  "22k", "C4",   "8u",  "B+N"),
-        (PX + 96,  "R11",  "22k", "C8",   "8u",  "B+P"),
-        (PX + 182, "RDTB", "10k", "CFTB", "32u", "B+TB")]:
-    s.glabel("B+1", gx, 274, 180)
-    s.wire(gx, 274, gx + 6, 274)
-    l, r = s.series_h("R", dref, dval, gx + 16, 274)
-    s.wire(gx + 6, 274, l, 274)
-    s.wire(r, 274, gx + 36, 274)
-    s.junction(gx + 24, 274)
-    s.sym("C", cref, cval, gx + 24, 277.81, lx=2.6)
-    s.gnd(gx + 24, 281.62)
-    s.glabel(rail, gx + 36, 274, 0)
+        (PX + 72,  "R11",  "22k", "C8",   "8u",  "B+P"),
+        (PX + 134, "R42",  "22k", "C19",  "32u", "B+V"),
+        (PX + 196, "RDTB", "10k", "CFTB", "32u", "B+TB")]:
+    s.glabel("B+1", gx, 202, 180)
+    s.wire(gx, 202, gx + 6, 202)
+    l, r = s.series_h("R", dref, dval, gx + 16, 202)
+    s.wire(gx + 6, 202, l, 202)
+    s.wire(r, 202, gx + 36, 202)
+    s.junction(gx + 24, 202)
+    s.sym("C", cref, cval, gx + 24, 205.81, lx=2.6)
+    s.gnd(gx + 24, 209.62)
+    s.glabel(rail, gx + 36, 202, 0)
 
 s.write(OUT)
 print(f"wrote {OUT}")

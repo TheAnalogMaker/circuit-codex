@@ -7,10 +7,17 @@
 *
 * SCOPE — models the Brilliant and Normal first stages (V1), the Top Boost
 * ECC83 gain stage and direct-coupled cathode follower (V11), the long-tailed-
-* pair phase inverter (V2) and the cathode-biased EL84 quad (V3-V6). The
-* Vibrato/Tremolo channel (V7, V8, V9) is left out of this model (declared in
-* meta.yaml sections:). OS/065 does show its supply: R42 22 kOhm from the +320 V
-* line to C19 32 uF.
+* pair phase inverter (V2), the cathode-biased EL84 quad (V3-V6) and, in the
+* Vibrato/Tremolo channel, V7 (both sections), V8 (both) and V9B. That channel
+* is fed from the +320 V line through R42 22 kOhm into C19 32 uF, node HTV.
+*
+* EXCLUDED — V9A, the Vibrato/Tremolo oscillator (pins 1-2-3). A running
+* phase-shift oscillator has no static DC point. Its anode feed R60 270 kOhm
+* hangs on HTV, so the exclusion is not free: OS/065 prints +120 V at pin 1,
+* about 0.36 mA that the model leaves out. Drawing that current would lower
+* HTV by about 6 V, from 222 V to 216 V. OS/065 prints no figure at HTV. Its
+* pin 3 figure reads 17 V; 0.36 mA through R68 3.9 kOhm gives about 1.4 V, so a
+* decimal point is probably lost (1.7 V). It is not used here.
 *
 * DC conventions: the +320 V HT rail (BP1 — OS/010 terminal C, "CONNECT TO
 * JUNCTION OF R10, R11") is driven at its printed value, and every node below
@@ -19,10 +26,10 @@
 * GZ34 cathode and C39, but prints no voltage there, no EL84 anode voltage and
 * no choke resistance, so the model has no figure for that node.
 *
-* Switched input jacks (J1/J2 Brilliant, J3/J4 Normal) are modelled with
+* Switched input jacks (J1/J2 Brilliant, J3/J4 Normal, J5/J6 Vibrato/Tremolo) are modelled with
 * nothing plugged in: jack 1's normalling contact grounds its tip (shorting the
-* 1 MOhm leak R3 / R14) and jack 2's contact ties its tip to jack 1's, putting
-* both 68 kOhm stoppers from each V1 grid to ground.
+* 1 MOhm leak R3 / R14 / R33) and jack 2's contact ties its tip to jack 1's, putting
+* both 68 kOhm stoppers from each V1 and V7A grid to ground.
 *
 * RVR2 is not a discrete resistor: OS/010 connects VR2's wiper directly to V11A
 * grid (pin 2) with no separate grid leak, so VR2's 500 kOhm track (wiper to
@@ -31,6 +38,7 @@
 * (CTB) and 100 kOhm (RSL) into two 0.022 uF blocking caps (CB1, CB2), so it
 * draws zero DC current and stays out of the DC deck.
 .include models/12ax7.inc
+.include models/12au7.inc
 .include models/el84.inc
 
 VBP1 BP1 0 DC 320
@@ -101,3 +109,47 @@ XV6 BP1 S6 G6 KOUT EL84
 
 R24 KOUT 0 50
 C11 KOUT 0 250u
+
+* --- Vibrato/Tremolo channel supply, off the +320 V line ----------------------
+R42 BP1 HTV 22k
+C19 HTV 0 32u
+
+* --- V7 ECC83: channel first stage (pins 1-2-3) and network driver (6-7-8) ----
+* R54-R57 are the resistive parts of the two phase-shift networks. They return
+* to the driver's cathode-tail junction, so they carry a little direct current.
+R31 GV7A 0 68k
+R32 GV7A 0 68k
+R34 KV7A 0 2.2k
+C17 KV7A 0 25u
+R38 PV7A NV7A 47k
+R39 NV7A HTV 100k
+XV7A PV7A GV7A KV7A 12AX7
+R45 GV7B JV7B 1meg
+R47 KV7B JV7B 2.2k
+R46 JV7B 0 22k
+R48 PV7B HTV 22k
+XV7B PV7B GV7B KV7B 12AX7
+R55 JV7B NETA 330k
+R54 NETA 0 180k
+R57 JV7B NETB 330k
+R56 NETB 0 180k
+
+* --- V8 ECC82: modulator, joined cathodes, both anodes on one load ------------
+R49 GV8A TV8A 470k
+R50 TV8A 0 1meg
+R52 GV8B TV8B 470k
+R53 TV8B 0 1meg
+R51 KV8 0 1.5k
+R43 PV8A MOD 10k
+R44 PV8B MOD 10k
+R41 MOD VIBOUT 47k
+R40 VIBOUT HTV 15k
+XV8A PV8A GV8A KV8 12AU7
+XV8B PV8B GV8B KV8 12AU7
+
+* --- V9B ECC83: modulation phase splitter (pins 6-7-8; V9A is excluded) -------
+R71 GV9B JV9B 560k
+R70 KV9B JV9B 1.5k
+R72 JV9B 0 22k
+R62 PV9B HTV 22k
+XV9B PV9B GV9B KV9B 12AX7
