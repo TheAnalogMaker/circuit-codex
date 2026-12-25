@@ -3,7 +3,7 @@
 
 Values per page 1 ONLY of the Ampeg PDF headed "MODEL NO. J-12  JULY 1961"
 (tube location: 6SL7 6SL7 6V6 6V6 5Y3) — see amps/j12/meta.yaml.
-Page 2 of the PDF (the later May 1968 7591 / 12AX7 revision) is NOT used here.
+Page 2 of the PDF (the later 7591 / 12AX7 revision) is NOT used here.
 
 Redrawn from circuit facts — never a trace of a factory drawing.
 
@@ -396,7 +396,7 @@ s.glabel("C", rx + 102, 234, 0)
 # ==================== NOTES BAND =======================================
 s.note(
     "Source: Ampeg, 'MODEL NO. J-12', July 1961 (page 1 of a two-page PDF). "
-    "Page 2 is the later May 1968 7591 / 12AX7 revision and is not mixed in. "
+    "Page 2 is the later 7591 / 12AX7 revision and is not mixed in. "
     "The original drawing prints no reference designators, no wattage rating, "
     "no transformer part numbers, no capacitor voltage ratings, no pot tapers, "
     "no meter-loading note and no 5Y3 pin numbers. All sequential designators "
@@ -406,7 +406,9 @@ s.note(
     "Sheet notations: C10 on V2A's plate is printed '500' without a unit suffix "
     "(500 pF, matching '500 MM' on C13 at V2B's grid). Negative-feedback "
     "resistor R20 is printed as a range ('F.B. 6-10K'). The 5 V rectifier and "
-    "centre-tapped 6.3 V heater windings are not wired here."
+    "grounded-tap 6.3 V heater windings are not wired here. The line from R16 "
+    "and C11 stops just short of the V2 cathode wire on the original and is "
+    "joined here."
 )
 s.note(
     "Simulation notes: V1B (tremolo phase-shift oscillator; table prints "

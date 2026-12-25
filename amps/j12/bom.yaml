@@ -19,12 +19,12 @@ items:
   - { ref: V4, part: "Tube", value: "6V6GT", role: "Output beam power tube, lower on the sheet. Sheet prints 6V6" }
   - { ref: V5, part: "Tube", value: "5Y3GT", role: "Full-wave vacuum rectifier. Sheet prints 5Y3 with no pin numbers" }
   # --- iron, mains and switches ---
-  - { ref: T1, part: "Power transformer", value: "Unmarked", role: "Mains transformer (117 V AC primary) with 5 V rectifier, centre-tapped HV and centre-tapped 6.3 V heater secondaries; no part number or HV voltage printed" }
+  - { ref: T1, part: "Power transformer", value: "Unmarked", role: "Mains transformer (117 V AC primary) with 5 V rectifier, centre-tapped HV and 6.3 V heater secondaries, the heater winding with a grounded tap; no part number or HV voltage printed" }
   - { ref: T2, part: "Output transformer", value: "Unmarked", role: "Push-pull output transformer, primary centre tap on rail A, 8 Ω secondary; no part number or primary impedance printed" }
   - { ref: "—", part: "Speaker", value: "8 Ω", role: "Loudspeaker across T2 secondary (annotation only; sheet prints 8 Ω, no diameter or model)" }
   - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse in the top primary leg; printed 3 AMP." }
   - { ref: SW1, part: "Switch", value: "SPST", role: "Power switch in the bottom mains primary leg; C17 joins its transformer side to chassis" }
-  - { ref: SW2, part: "Foot switch", value: "SPST", role: "Tremolo foot switch (TREMOLO SW.) between R11 (1 kΩ) and ground" }
+  - { ref: SW2, part: "Switch", value: "SPST", role: "Tremolo switch (printed TREMOLO SW.) between R11 (1 kΩ) and ground; the sheet does not say whether it is on the panel or a foot switch" }
   # --- inputs and V1A preamp ---
   - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Input jack 1 (upper on sheet), tip and sleeve only; R2 sits from tip to ground" }
   - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Input jack 2 (lower on sheet), tip and sleeve only" }
@@ -58,14 +58,14 @@ items:
   - { ref: R14, part: "Resistor", value: "120 kΩ", role: "V2B plate load, off rail C" }
   - { ref: C10, part: "Capacitor", value: "500 pF", role: "V2A plate to ground; printed 500 without unit suffix (matching 500 MM on V2B grid)" }
   - { ref: R15, part: "Resistor", value: "220 Ω", role: "V2A unbypassed cathode resistor (negative-feedback injection)" }
-  - { ref: R16, part: "Resistor", value: "1 kΩ", role: "Shared V2A/V2B cathode resistor to ground" }
+  - { ref: R16, part: "Resistor", value: "1 kΩ", role: "Shared V2A/V2B cathode resistor to ground; its line stops just short of the cathode wire on the sheet and is read as joined" }
   - { ref: C11, part: "Electrolytic capacitor", value: "100 µF", role: "Shared V2 cathode bypass; printed 100 M, no voltage rating" }
   - { ref: R17, part: "Resistor", value: "470 kΩ", role: "Floating-paraphase divider upper half (from V2A plate)" }
   - { ref: R18, part: "Resistor", value: "510 kΩ", role: "Floating-paraphase divider lower half (from V2B plate)" }
   - { ref: C12, part: "Capacitor", value: "0.02 µF", role: "Paraphase divider midpoint coupling capacitor to V2B grid" }
   - { ref: R19, part: "Resistor", value: "470 kΩ", role: "V2B grid leak" }
   - { ref: C13, part: "Capacitor", value: "500 pF", role: "V2B grid to ground; printed 500 MM" }
-  - { ref: R20, part: "Resistor", value: "6–10 kΩ", role: "Negative-feedback resistor from T2 8 Ω secondary hot to V2A cathode; printed F.B. 6-10K (select-on-test range)" }
+  - { ref: R20, part: "Resistor", value: "6–10 kΩ", role: "Negative-feedback resistor from T2 8 Ω secondary hot to V2A cathode; printed F.B. 6-10K, a range with no explanation; the 6 is broken in the scan" }
   - { ref: C14, part: "Capacitor", value: "0.02 µF", role: "V2A plate coupling capacitor to V3 grid network" }
   - { ref: C15, part: "Capacitor", value: "0.02 µF", role: "V2B plate coupling capacitor to V4 grid network" }
   # --- V3 / V4 output stage ---
