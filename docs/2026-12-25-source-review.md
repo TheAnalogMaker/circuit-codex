@@ -50,3 +50,15 @@ marks −37 V at the bias rectifier, and nothing on it explains that figure.
 Changed with this circuit: the phase inverter is classed as a self-balancing paraphase, as the same
 arrangement is elsewhere on the site. The class page, glossary and Vox history were reworded to fit.
 The load-line page no longer says a drawing prints no output impedance when we have only left it blank.
+
+### Deluxe AB763, non-reverb (Fender drawing C-FD, schematic and layout)
+
+- Fixed: the tremolo Speed control's wiper was joined to the wrong end lug, so the knob would have
+  worked backwards. It now follows the layout page.
+- Fixed: the published sheet had not been redrawn after its last data change. Its wiring labels
+  now match.
+- Text fixed: how many simulated voltages miss by more than 10 %, and two unsupported statements
+  about the model's history.
+
+Open: neither page gives a date or a power rating. The simulated phase-inverter cathode is 74 V
+against a printed 90 V, inside the ±20 % the drawing allows.

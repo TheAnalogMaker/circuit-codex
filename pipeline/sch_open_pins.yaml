@@ -37,6 +37,13 @@ amps:
     - pin: VRBV.1
       reason: "The Vibrato-channel Bass control is a rheostat: the I-FC layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.033 uF / 6.8k foot), leaving the CW lug bare."
       added: 2026-12-24
+  ab763-deluxe:
+    - pin: VRBN.1
+      reason: "The Normal-channel Bass control is a rheostat: the C-FD layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.047 uF / 6.8k foot), leaving the CW lug bare."
+      added: 2026-12-24
+    - pin: VRBV.1
+      reason: "The Vibrato-channel Bass control is a rheostat: the C-FD layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.047 uF / 6.8k foot), leaving the CW lug bare."
+      added: 2026-12-24
   ga40:
     - pin: V2.1
       reason: "Channel 2's 5879 is declared in layout.yaml net_map.excluded_tubes: its screen is fed through the tremolo's Depth network, which does not resolve on the only published drawing, so no signal pin of this socket is modelled in netlist.cir and the sheet draws the bottle without asserting wiring."
