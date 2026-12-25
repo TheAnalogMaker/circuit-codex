@@ -295,8 +295,16 @@ models:
       early 1965. The 50 W figure is JMI's own,
       from its 1963 advertising; one collector archive measures the Mark 2 at
       about 45 W RMS.
-    circuit_ref: null
+    circuit_ref: ac50
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries), "AC 50 AMPLIFIER CIRCUIT" (drawing
+          OS/044). Supplies the valve-rectified single-channel Mark 1 circuit
+          documented on this site (12AU7 single-section first stage, 12AX7 Top
+          Boost stage and cathode-follower tone stack, 12AX7 LTP inverter, two
+          fixed-bias EL34s, GZ34 rectifier and neon-clamped fixed-bias supply).
+          Not reproduced here; archived at the Vox AC50 website.
+        url: "https://www.voxac50.org.uk/ac50_schematics.htm"
       - desc: >-
           Vox AC50 archive, "The Vox AC50 Amplifier - introduction". Supplies the
           design history (begun summer 1963, for the Beatles), the first drawing
@@ -439,10 +447,9 @@ notes: >
   AC15's introduction is given as late 1957 by the Vox history archive and early
   1958 by the general reference used here, and no drawing has been read that
   settles it. And accounts of the earliest AC30 output stage disagree, so the
-  1959-60 AC30 row above claims wattage and years but no valve complement. Three
-  circuits in this line now have documented pages on this site — the third
-  AC15 circuit, the post-1961 AC30/6 "Normal" and the AC30/6 Top Boost — and
-  every other row is a timeline entry until one is built.
+  1959-60 AC30 row above claims wattage and years but no valve complement. Rows
+  that link to a page have a documented circuit on this site; every other row is
+  a timeline entry until one is built.
 
   The smaller and larger amplifiers added to this page rest on two collector
   archives that sometimes disagree, and where they do the page says so rather
