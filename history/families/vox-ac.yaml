@@ -215,19 +215,22 @@ models:
         url: "https://en.wikipedia.org/wiki/Vox_AC30"
 
   - designation: "AC30/6 Top Boost"
-    name: "AC30/6 with Top Boost (Brilliant channel treble and bass)"
+    name: "AC30/6 with Top Boost (JMI drawings OS/065 and OS/010)"
     years: { start: 1961, end: 1965 }
     wattage: 30
     output: "push-pull 4×EL84"
-    tubes: null
+    tubes: [ECC83, ECC83, ECC83, EL84, EL84, EL84, EL84, ECC83, ECC82, ECC83, GZ34]
     key_change: >
-      Top Boost began in 1961 as a factory retrofit — an extra valve stage with
-      its own treble and bass controls, added to amplifiers already sold — and
-      was folded into the standard AC30/6 by 1963, its two knobs joining the top
-      control panel. It is the first time the line carried a real tone stack
-      rather than the single Top Cut the AC15 uses.
-    circuit_ref: null
+      Top Boost began in 1961 as a factory retrofit — an extra ECC83 stage
+      (gain stage plus direct-coupled cathode follower) with its own Treble and
+      Bass controls, added to amplifiers already sold — and was folded into the
+      standard AC30/6 by 1963, its two knobs joining the top control panel. It
+      is the first time the line carried a real tone stack rather than the
+      single Top Cut the AC15 uses.
+    circuit_ref: ac30-top
     sources:
+      - desc: "JMI (Jennings Musical Industries), \"OPTIONAL BRILLIANCE UNIT AND CONNECTIONS TO AC30/6 (CIRCUIT)\" (drawing OS/010, drawn 11 December 1961, Issue 3 dated 15 February 1965). Supplies the Top Boost valve (12AX7/ECC83), its Treble and Bass network, its connection points into the AC30/6 Brilliant channel and its annotated working voltages. Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/voxamps/tbmod.pdf"
       - desc: "Wikipedia, \"Vox AC30\" — \"The Top Boost circuit started out in 1961 as a retrofit performed at the factory\", integrated as standard on the AC30/6 by 1963 with bass and treble controls added to the top panel"
         url: "https://en.wikipedia.org/wiki/Vox_AC30"
 
@@ -443,9 +446,8 @@ notes: >
   AC15's introduction is given as late 1957 by the Vox history archive and early
   1958 by the general reference used here, and no drawing has been read that
   settles it. And accounts of the earliest AC30 output stage disagree, so the
-  1959-60 AC30 row above claims wattage and years but no valve complement. Two
-  circuits in this line now have documented pages on this site — the third
-  AC15 circuit and the post-1961 AC30/6 "Normal" — and every other row is
+  1959-60 AC30 row above claims wattage and years but no valve complement. Rows
+  that link to a page have a documented circuit on this site; every other row is
   a timeline entry until one is built.
 
   The smaller and larger amplifiers added to this page rest on two collector

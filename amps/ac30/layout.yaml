@@ -18,9 +18,10 @@
 #
 # Machine-checked equivalence: the point-to-point wiring below has been verified
 # electrically equivalent to netlist.cir by pipeline/verify_layout_nets.py — see
-# the net_map block at the foot of this file and docs/layout-schema.md. Heaters,
-# the mains/rectifier AC side and the three Vibrato/Tremolo valves are an
-# excluded annotation layer (not in netlist.cir).
+# the net_map block at the foot of this file and docs/layout-schema.md. Heaters
+# and the mains/rectifier AC side are an excluded annotation layer (not in
+# netlist.cir). The Vibrato/Tremolo channel is in netlist.cir but is left off this
+# board: its parts are declared in net_map, one by one, and nothing here checks them.
 wiring_claim: verified
 
 board:
@@ -55,7 +56,7 @@ heaters_unsourced: >-
   supply is referenced to chassis or the order the valves are wired in. No
   factory drawing can establish those.
 
-caption: "A derived layout: JMI published no board-layout drawing for the AC30/6, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's tag-strip construction. Every value comes from the parts list, which is read from JMI drawing OS/065. One ECC83 (V1) serves both the Brilliant and the Normal channel from a single shared cathode network, and both volume controls mix through 220 kΩ resistors into one grid of the phase inverter; the Vibrato/Tremolo volume drives the other. The Vibrato/Tremolo generator is not drawn: its voicing, phase-shift, modulator and oscillator networks are not resolved by the published drawing, so only its three valve sockets and their heaters appear here, with its volume control feeding the inverter's second grid. The mains switch, fuse and voltage selector are panel-mounted and are not drawn, and the drawing shows no pilot lamp. The 6.3 V heater chain (green twisted pair — mains transformer, the four EL84s, the phase inverter, the three vibrato valves, the shared first stage) runs in the order a builder would wire it; the GZ34 sits on its own 5 V winding instead, drawn as the pair of leads onto its filament and cathode pins. Not a trace or a reproduction of any drawing."
+caption: "A derived layout: JMI published no board-layout drawing for the AC30/6, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's tag-strip construction. Every value comes from the parts list, which is read from JMI drawing OS/065. One ECC83 (V1) serves both the Brilliant and the Normal channel from a single shared cathode network, and both volume controls mix through 220 kΩ resistors into one grid of the phase inverter; the Vibrato/Tremolo volume drives the other. The parts of the Vibrato/Tremolo channel are left off this board and are drawn on the schematic instead. Only its three valve sockets, their heaters and its volume control appear here. The input jacks need switching contacts, which this board does not draw: with nothing plugged in, jack 2's contact rests on jack 1's tip, and jack 1's contact rests on ground. The mains switch, fuse and voltage selector are panel-mounted and are not drawn, and the drawing shows no pilot lamp. The 6.3 V heater chain (green twisted pair — mains transformer, the four EL84s, the phase inverter, the three vibrato valves, the shared first stage) runs in the order a builder would wire it; the GZ34 sits on its own 5 V winding instead, drawn as the pair of leads onto its filament and cathode pins. Not a trace or a reproduction of any drawing."
 source:
   desc: "JMI drawing OS/065, \"VOX A.C.30.36 AMPLIFIER CIRCUIT / NORMAL\" (title-block date 29-4-60, main body as amended to Issue 4 of 11-9-64) — layout DERIVED from that circuit drawing; JMI published no board-layout sheet for the AC30/6 and none was located"
   url: "https://www.voxac30.org.uk/vox_ac30_circuit_diagrams.html"
@@ -76,9 +77,9 @@ parts:
   - { ref: C8,  a: [0, 8],  b: [1, 8] , plus: a }    # 8 µF inverter smoothing (shares the BPPI eyelet)
   # --- the two grid-drive lines out of the inverter ---------------------------
   - { ref: C6,  a: [0, 10], b: [0, 12] }   # 0.15 µF inverter anode A → drive line A
-  - { ref: R20, a: [0, 12], b: [1, 12] }   # 220 kΩ drive-line-A return (grid leak, V3 + V5)
+  - { ref: R21, a: [0, 12], b: [1, 12] }   # 220 kΩ drive-line-A return (grid leak, V3 + V5)
   - { ref: C9,  a: [0, 14], b: [0, 16] }   # 0.15 µF inverter anode B → drive line B
-  - { ref: R21, a: [0, 16], b: [1, 16] }   # 280 kΩ drive-line-B return — the drawing's asymmetric partner
+  - { ref: R20, a: [0, 16], b: [1, 16] }   # 220 kΩ drive-line-B return (grid leak, V4 + V6)
   # --- the output quartet's ENTIRE bias arrangement: one resistor, one can -----
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C11.a: KOUT = +10.6 V (op-points); lead C11.b: 0 = +0.0 V (ground); more-positive lead is C11.a.
   - { ref: C11, a: [0, 18], b: [1, 18] , plus: a }   # 250 µF cathode bypass
@@ -112,8 +113,8 @@ parts:
   - { ref: R4,  a: [0, 88], b: [1, 88] }   # 1.5 kΩ SHARED cathode resistor, both channels
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C1.a: KV1 = +1.7 V (op-points); lead C1.b: 0 = +0.0 V (ground); more-positive lead is C1.a.
   - { ref: C1,  a: [0, 89], b: [1, 89] , plus: a }   # 25 µF shared cathode bypass
-  - { ref: R14, a: [0, 91], b: [1, 91] }   # 1 MΩ Normal input leak, at the jack-2 (J3) tip
-  - { ref: R3,  a: [0, 93], b: [1, 93] }   # 1 MΩ Brilliant input leak, at the jack-2 (J1) tip
+  - { ref: R14, a: [0, 91], b: [1, 91] }   # 1 MΩ Normal input leak, at the jack-1 (J4) tip
+  - { ref: R3,  a: [0, 93], b: [1, 93] }   # 1 MΩ Brilliant input leak, at the jack-1 (J2) tip
 
 offboard:
   - { id: T2,  ref: T2,  kind: xfmr,  edge: left,   at: 0.35, label: "Mains trans" }
@@ -165,9 +166,12 @@ runs:
   - { from: T2.yellow1, to: V10.pin2, via: [[-0.8, 0.53], [-0.8, 3.55], [1.6, 3.55]] }
   - { from: T2.yellow2, to: V10.pin8, via: [[-0.5, 0.65], [-0.5, 3.95], [3.45, 3.95], [3.45, 2.62]] }
 
-  # === +320 V rail (BP1): post-choke can, the two droppers, all four screen
-  # stoppers, and the output transformer's primary centre tap. ================
-  - { from: C40.a, to: T1.red, color: red, via: [[2, -0.62], [45.6, -0.62], [45.6, 1.15]] }
+  # === output transformer centre tap: OS/065 takes it from the reservoir (GZ34
+  # cathode and C39), ahead of the choke, not from the +320 V rail =============
+  - { from: C39.a, to: T1.red, color: red, via: [[0.7, -0.62], [45.6, -0.62], [45.6, 1.15]] }
+
+  # === +320 V rail (BP1): post-choke can, the two droppers and all four screen
+  # stoppers ===================================================================
   - { from: C40.a, to: R10.a, color: red, via: [[2.36, -0.3], [3.7, -0.3]] }
   - { from: R10.a, to: R11.a, color: red, via: [[4.3, -0.3], [6.7, -0.3]] }
   - { from: R11.a, to: R25.a, color: red, via: [[7.35, -0.3], [24.65, -0.3]] }
@@ -186,8 +190,8 @@ runs:
   - { from: R22.a, to: R27.a, via: [[21.4, -1.12], [26.6, -1.12]] }
   - { from: C9.b, to: R23.a, via: [[16.6, -1.44], [32.2, -1.44]] }
   - { from: R23.a, to: R28.a, via: [[33.5, -1.68], [38.6, -1.68]] }
-  - { from: R20.b, to: [1.45, 12] }
-  - { from: R21.b, to: [1.45, 16] }
+  - { from: R21.b, to: [1.45, 12] }
+  - { from: R20.b, to: [1.45, 16] }
   - { from: R22.b, to: V3.pin2, via: [[22.4, 0.62], [22.4, 2.3], [22.813, 2.3]] }
   - { from: R27.b, to: V5.pin2, via: [[28.4, 0.62], [28.4, 2.3], [28.813, 2.3]] }
   - { from: R23.b, to: V4.pin2, via: [[34.4, 0.62], [34.4, 2.3], [34.813, 2.3]] }
@@ -264,19 +268,24 @@ runs:
   - { from: R2.a, to: V1.pin2, via: [[88.9, 2.45], [88.9, 3.1], [80.6, 3.1], [80.6, 2.069]] }
   - { from: R3.b, to: [1.45, 93] }
 
-  # === inputs — 68 kΩ at each jack onto the channel's grid bus ================
+  # === inputs — 68 kΩ at each jack onto the channel's grid bus; the 1 MΩ leak
+  # sits on jack 1's tip ======================================================
   - { from: J4.tip, to: R13.b, via: [[92.361, -1.5], [90.389, -1.5]] }
   - { from: J3.tip, to: R12.b, via: [[97.361, -1.5], [95.389, -1.5]] }
   - { from: R12.a, to: R13.a, via: [[94.611, -1.75], [89.611, -1.75]] }
-  - { from: R12.b, to: R14.a, via: [[95.7, -0.75], [91.4, -0.75]] }
+  - { from: J4.tip, to: R14.a, via: [[92.361, -0.75], [91.4, -0.75]] }
   - { from: J4.sleeve, to: [1.45, 92], via: [[92.639, -1.95], [92, -1.95]] }
   - { from: J3.sleeve, to: [1.45, 96.6], via: [[97.639, -2.25], [96.6, -2.25]] }
   - { from: J2.tip, to: R2.b, via: [[92.361, 2.3], [90.389, 2.3]] }
   - { from: J1.tip, to: R1.b, via: [[97.361, 2.3], [95.389, 2.3]] }
   - { from: R1.a, to: R2.a, via: [[94.611, 2.55], [89.611, 2.55]] }
-  - { from: R1.b, to: R3.a, via: [[95.7, 1.6], [93.4, 1.6]] }
+  - { from: J2.tip, to: R3.a, via: [[92.361, 1.7], [92.4, 0.3]] }
   - { from: J2.sleeve, to: [1.45, 93.6], via: [[92.639, 2.75], [93.6, 2.75]] }
   - { from: J1.sleeve, to: [1.45, 96.4], via: [[97.639, 3.05], [96.4, 3.05]] }
+
+  # === V8's joined cathodes — the one Vibrato/Tremolo joint that is made at a
+  # valve socket; the rest of that channel is left off this board ==============
+  - { from: V8.pin3, to: V8.pin8, via: [[65.65, 1.95], [65.65, 2.36], [67.35, 2.36], [67.35, 2.1]] }
 
   # === 6.3 V heater chain (green twisted pair) =================================
   # Mains transformer → the four EL84s → the phase inverter → the three vibrato
@@ -297,41 +306,110 @@ runs:
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
 net_map:
-  # The whole Vibrato/Tremolo channel is outside netlist.cir's scope: its ECC83
-  # first stage, ECC82 modulator and ECC83 phase-shift oscillator hang off a
-  # dropper chain the published drawing does not resolve back to a named rail,
-  # and a running phase-shift oscillator has no static DC operating point.
-  # Declared here socket by socket so each is an annotation-layer exclusion
-  # printed loudly, like the rectifier — an UNdeclared unmodelled signal tube
-  # still hard-fails.
-  excluded_tubes:
-    V7: "ECC83 Vibrato/Tremolo channel first stage — excluded from netlist.cir with the rest of that channel (unresolved supply dropper; see notes.md). Its 6.3 V heater is on the twisted chain; no signal pin is DC-checked."
-    V8: "ECC82 vibrato modulator — excluded from netlist.cir: it works into the phase-shift ladder, which has no static DC operating point. Heater only."
-    V9: "ECC83 phase-shift oscillator — a running oscillator has no quiescent operating point to verify (the same treatment amps/ac15 and amps/ab763 give their oscillators). Heater only."
+  # No excluded_tubes block belongs here. V7, V8 and V9 are in netlist.cir (V9
+  # through its second half; the first half, the oscillator, has no static DC
+  # operating point), so their sockets anchor by basing. This board draws only
+  # their sockets and heaters, though: every netlist part of that channel is
+  # declared under netlist_unplaced below, so none of its wiring is checked here.
+  # The schematic carries it, and verify_schematic_nets.py checks it there.
   anchors:
     # The netlist omits output-transformer primary DCR, so all four EL84 anode
     # nodes and the primary centre tap collapse onto the +320 V rail. Note the
     # drawing's lettering: T1 is the OUTPUT transformer, T2 the mains one.
     T1.blue:  BP1    # OT primary, drive-line-A anodes (V3 + V5)
     T1.brown: BP1    # OT primary, drive-line-B anodes (V4 + V6)
-    T1.red:   BP1    # OT primary centre tap → the rail
+    T1.red:   BP1    # OT primary centre tap. It is wired to the reservoir, ahead of CH1;
+                     # OS/065 prints no voltage there and no choke resistance, so the
+                     # netlist holds both ends of the choke at +320 V
+    CH1.lo:   BP1    # the choke's rail end; with T1.red this declares the choke a DC bridge
     JSPK1: "0"       # speaker jack — OT-secondary DCR folded into ground
-  series_bridge:
-    R1:  "68 kΩ input resistor at Brilliant jack 2 — no DC grid current flows, so the netlist's grid node runs through it"
-    R2:  "68 kΩ input resistor at Brilliant jack 1 — no DC grid current flows, so the netlist's grid node runs through it"
-    R12: "68 kΩ input resistor at Normal jack 2 — no DC grid current flows, so the netlist's grid node runs through it"
-    R13: "68 kΩ input resistor at Normal jack 1 — no DC grid current flows, so the netlist's grid node runs through it"
-  # Parts the sheet draws that this board neither places nor wires. JMI
-  # published no board-layout drawing for the AC30/6, so no factory sheet says
-  # where any of them mounts: each entry states what the circuit drawing
-  # (OS/065) shows and why this DERIVED board leaves it out (sheet ↔ board
-  # gate, 2026-10-02).
+    # With nothing plugged in, jack 1's contact grounds its tip and jack 2's
+    # contact ties its tip to jack 1's. The board has no terminal for a contact,
+    # so the grounded state netlist.cir models is declared at the four tips.
+    J1.tip: "0"
+    J2.tip: "0"
+    J3.tip: "0"
+    J4.tip: "0"
+  leads:             # sheet pin → board lead, so the sheet ↔ board check reads T1
+    T1.1: T1.blue
+    T1.2: T1.red
+    T1.3: T1.brown
+  # Vibrato/Tremolo parts that netlist.cir models. The channel is left off this
+  # board by choice: OS/065 shows all of it and the schematic draws it. JMI
+  # published no layout sheet, so where the factory mounted them is not on record.
+  netlist_unplaced:
+    R42: "22 kΩ — Vibrato/Tremolo supply dropper, +320 V line → C19; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C19: "32 µF — Vibrato/Tremolo supply smoothing, after R42; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R31: "68 kΩ — Input 2 grid stopper (J5); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R32: "68 kΩ — Input 1 grid stopper (J6); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R34: "2.2 kΩ — V7A cathode resistor; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C17: "25 µF · 25 V — V7A cathode bypass; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R38: "47 kΩ — V7A anode load, anode → output tap; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R39: "100 kΩ — V7A anode load, output tap → channel supply; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R45: "1 MΩ — V7B grid leak, returned to the R46/R47 junction; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R47: "2.2 kΩ — V7B cathode resistor; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R46: "22 kΩ — V7B tail — takes the in-phase drive for both phase-shift networks; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R48: "22 kΩ — V7B anode load — the opposite phase for both networks; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R55: "330 kΩ — Network A, V7B tail → output node; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R54: "180 kΩ — Network A, output node → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R57: "330 kΩ — Network B, V7B tail → output node; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R56: "180 kΩ — Network B, output node → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R49: "470 kΩ — V8A grid → modulation tap; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R50: "1 MΩ — V8A modulation tap → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R52: "470 kΩ — V8B grid → modulation tap; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R53: "1 MΩ — V8B modulation tap → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R51: "1.5 kΩ — V8 shared cathode resistor, no bypass; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R43: "10 kΩ — V8A anode resistor (pin 6), other end to R41 and R44; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R44: "10 kΩ — V8B anode resistor (pin 1), other end to R41 and R43; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R41: "47 kΩ — Common end of R43 and R44 → output ladder; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R40: "15 kΩ — Channel supply → output ladder, R41 and C41; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R71: "560 kΩ — V9B grid leak, returned to the R70/R72 junction; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R70: "1.5 kΩ — V9B cathode resistor; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R72: "22 kΩ — V9B tail — modulation output, cathode side; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R62: "22 kΩ — V9B anode load — modulation output, anode side; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+  # Parts the schematic draws that this board neither places nor wires and that
+  # the DC netlist does not model.
   not_on_board:
+    C12: "0.0047 µF — Output ladder, first series capacitor; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C13: "0.0047 µF — Output ladder, second series capacitor; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C14: "0.0047 µF — Output ladder, third series capacitor; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C15: "0.0047 µF — Output ladder, fourth series capacitor → VR4; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C18: "0.01 µF — V7A output tap → V7B grid; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C20: "0.1 µF — Network A → V8A grid (pin 7); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C21: "0.1 µF — Network B → V8B grid (pin 2); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C22: "200 pF — Network A, in parallel with R54; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C23: "100 pF — Network A, in parallel with R55; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C24: "750 pF — Network B, in parallel with R56; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C25: "500 pF — Network B, in parallel with R57; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C26: "500 pF — Network A, V7B anode → R58; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C27: "0.0022 µF — Network B, V7B anode → R59; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C28: "0.01 µF — Oscillator feedback, V9A anode → C29 and R66; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C29: "0.01 µF — Oscillator feedback, C28 → C30 and SW1; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C30: "0.01 µF — Oscillator feedback, C29 → V9A grid; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C31: "25 µF — V9A cathode bypass; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C32: "0.1 µF — Oscillator output filter → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C33: "0.1 µF — Filtered oscillator signal → R69; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C34: "0.1 µF — V9B anode → V8A modulation tap (R49/R50); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C35: "0.1 µF — Depth network → V9B grid; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C36: "0.022 µF — Depth network → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C37: "0.1 µF — V9B tail → V8B modulation tap (R52/R53); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C38: "0.1 µF — Network B → SW3, which grounds it for tremolo; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    C41: "0.005 µF — In parallel with R41 (added 7-2-61); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
     F1: "3 A mains fuse — on the primary side of the circuit drawing; this derived board does not draw the mains switch, fuse or selector (caption). JMI published no layout sheet, so where the factory mounted it is not on record"
-    R40: "15 kΩ Vibrato/Tremolo supply dropper — the Vibrato/Tremolo generator is not drawn on this derived board (caption: its networks are not resolved by the published drawing; only its three valve sockets and heaters appear). No factory layout records where it mounts"
-    C19: "32 µF Vibrato/Tremolo supply smoothing — the generator is not drawn on this derived board (caption). No factory layout records where it mounts"
-    R41: "47 kΩ Vibrato/Tremolo modulator anode network — the generator is not drawn on this derived board (caption). No factory layout records where it mounts"
-    R42: "22 kΩ Vibrato/Tremolo modulator network — the generator is not drawn on this derived board (caption). No factory layout records where it mounts"
-    R43: "10 kΩ Vibrato/Tremolo modulator anode load (V8, one section) — the generator is not drawn on this derived board (caption). No factory layout records where it mounts"
-    R44: "10 kΩ Vibrato/Tremolo modulator anode load (V8, other section) — the generator is not drawn on this derived board (caption). No factory layout records where it mounts"
-    C41: "0.005 µF Vibrato/Tremolo modulator-network cap (the 7-2-61 modification) — the generator is not drawn on this derived board (caption). No factory layout records where it mounts"
+    R33: "1 MΩ — Input leak from J6's tip to ground; J6's contact shorts it with nothing plugged in; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R35: "1 MΩ — Output ladder, C12/C13 → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R36: "1 MΩ — Output ladder, C13/C14 → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R37: "1 MΩ — Output ladder, C14/C15 → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R58: "68 kΩ — Network A, C26 → output node; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R59: "68 kΩ — Network B, C27 → output node; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R60: "270 kΩ — V9A oscillator anode load; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R61: "220 kΩ — Oscillator output filter, V9A anode → C32; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R63: "330 kΩ — Speed resistor, SW1 position 1 → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R64: "560 kΩ — Speed resistor, SW1 position 2 → ground (the position OS/065 draws); left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R65: "1 MΩ — Speed resistor, SW1 position 3 → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R66: "1 MΩ — Oscillator feedback, C28/C29 → SW2; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R67: "1 MΩ — V9A grid leak → SW2; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R68: "3.9 kΩ — V9A cathode resistor; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R69: "750 kΩ — C33 → depth network; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    R73: "150 kΩ — Depth preset foot → ground; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"
+    VR5: "500 kΩ — Depth preset, wired as a variable resistor to R73; left off this board with the rest of the Vibrato/Tremolo channel; see the schematic"

@@ -28,25 +28,34 @@ models:
     years: { start: 1958, end: 1963 }
     wattage: 12
     output: "push-pull 2×6V6GT"
-    tubes: [6SN7, 6SN7, 6V6GT, 6V6GT, 5Y3]
+    tubes: [6SL7, 6SL7, 6V6GT, 6V6GT, 5Y3GT]
     key_change: >
       Not a Portaflex, but the small guitar combo Ampeg was building when the
       Portaflex arrived, and the amplifier the company first tried reverb on.
       It belongs to Ampeg's "Universal" series, so called because the amps
-      served guitar, accordion and microphone alike. One 12-inch speaker, two
-      6SN7 twin triodes, a pair of 6V6GTs and a 5Y3 rectifier give about 12 W,
-      with volume, tone and tremolo. In April 1961 Ampeg built a reverb
-      prototype onto a Jet, which became the Reverberocket. The Jet name came
-      back from 1967 to 1970 on a different, 7591-powered circuit, which this
-      row does not cover.
-    circuit_ref: null
+      served guitar, accordion and microphone alike. It has one 12-inch speaker,
+      a pair of 6V6GTs, a 5Y3 rectifier, volume, tone and tremolo, and the
+      Blue Book rates it at 12 W. That book lists two 6SN7 preamp tubes;
+      Ampeg's own July 1961 drawing prints two 6SL7s, the tubes given here;
+      we have no drawing for the other years.
+      In April 1961 Ampeg built a reverb prototype onto a Jet, which became
+      the Reverberocket. The Jet name came back from 1967 to 1970 on a
+      different, 7591-powered circuit, which this row does not cover.
+    circuit_ref: j12
     sources:
+      - desc: >-
+          Ampeg, "MODEL NO. J-12" factory schematic (July 1961, page 1 of a
+          two-page PDF). Supplies the tube location strip (6SL7, 6SL7, 6V6,
+          6V6, 5Y3), every component value and the 11-entry voltage table
+          documented on the j12 circuit page. Page 2 is the later
+          7591 / 12AX7 revision. Not reproduced here.
+        url: "https://ampeg.com/data/6/0a0005091d2866204eef4bb8c/application/pdf/"
       - desc: >-
           Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Universal Series
           (Jet, Mercury, & Rocket Models)". Supplies the series history, the J-12
-          Jet's 12 W rating, its valves (two 6SN7, two 6V6GT, a 5Y3), its
-          controls, its 1958-1963 production, and the later 7591 version of
-          1967-1970.
+          Jet's 12 W rating, its controls, its 1958-1963 production, and the
+          later 7591 version of 1967-1970 (lists 6SN7 where Ampeg's July 1961
+          factory sheet prints 6SL7).
         url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-universal-series-jet-mercury-rocket-models/models"
       - desc: >-
           Guitar Player, "The Ampeg Reverberocket is a Reverb-o-File's Dream"
