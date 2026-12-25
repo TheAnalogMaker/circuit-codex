@@ -62,3 +62,17 @@ The load-line page no longer says a drawing prints no output impedance when we h
 
 Open: neither page gives a date or a power rating. The simulated phase-inverter cathode is 74 V
 against a printed 90 V, inside the ±20 % the drawing allows.
+
+### AC50/4 Mark III (JMI OS/072, Issue 3; schematic only)
+
+The drawn circuit matched the drawing. Fixed:
+
+- 450 V was given at the output plates. It is lettered beside the screen pins, so it is now
+  shown there. No plate voltage is printed.
+- A 213 Ω output-transformer resistance had been made up to reach that plate voltage. It is gone.
+- The page said the bias diode was drawn backwards. It is not.
+- One resistor was drawn across the transformer leads.
+
+Open: no line joins the 450 V figures to the screens, so that placement is probable. The first
+stage's 12 V cathode simulates at 9.2 V. The figure is clear on the sheet, but the plate figures
+printed beside it work out to about 10 V.
