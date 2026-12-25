@@ -1,0 +1,17 @@
+# amps/5b2/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP2                # OT #7765 primary, V2 plate end — primary DCR omitted
+  T2.2: BP2                # OT #7765 primary, B+2 end (the <B+2> rail)
+
+element_pins:
+  RVOL: [VR1.2, VR1.3]     # V1B's grid returns to ground through the volume
+                           # control: wiper (2) -> track -> grounded lug (3)
+
+# Leave unclaimed until the sheet is reviewed against netlist.cir.
+# schematic_claim: verified
+
+# J1 and J2 draw their normalling contacts, closed with nothing plugged in, so
+# R1 and R2 return C1's input side (MIX) to ground, as netlist.cir has them.
