@@ -241,10 +241,11 @@ UNCHECKED_NETWORKS = {
             "treble path and 0.01 uF cut: the tone wiper sits on the 1 MOhm volume top "
             "lug, one end bleeds to ground through 0.01 uF and the other reaches the "
             "volume wiper through 0.002 uF (Ampeg R-12-R, May 1961). No lab model.",
-    "s6400": "Single-knob treble cut with a fixed midpoint shunt off V1A's plate: "
-             "0.01 uF (CT1) from V1A's plate into the junction of a 0.001 uF fixed "
-             "capacitor to ground (CT2) and a 500 kOhm rheostat to ground (VR2) "
-             "(Valco Model 6400). No lab model.",
+    "s6424": "Two independent per-channel three-terminal 500 kOhm Tone dividers (R27 "
+             "with C15 0.0033 uF on channel 1, R28 with C25 0.0033 uF on channel 2): "
+             "each channel's Volume wiper feeds its Tone pot's top lug, the bottom lug "
+             "bleeds to ground through 0.0033 uF, and the wiper feeds a 270 kOhm mixing "
+             "resistor (R29/R30) into V2A's grid with a fixed 500 pF shunt (C17). No lab model.",
     "m1974": "Per-channel tone + volume on the Normal channel: 0.005 uF from the "
              "paralleled V1 anodes straight to the top of the 500 k volume pot, and 0.1 uF "
              "from the same anodes into one end of the 500 k tone pot, whose other end "
@@ -334,6 +335,14 @@ UNCHECKED_NETWORKS = {
              "350 kOhm / 70 kOhm tap Treble pot, 0.003 uF cold-lug bleed, 0.1 uF to "
              "tap, 0.02 uF to 6.8 kOhm Bass foot, 250 kOhm-A Bass rheostat; K-FJ). "
              "Same topology as 6G6-B Normal; no corpus.js preset yet.",
+    "j12": "Single-knob blend, the same Ampeg network as the R-12-R: the 500 kOhm tone "
+           "wiper sits on the 1 MOhm volume top lug, one end bleeds to ground through "
+           "0.01 uF and the other reaches the volume wiper through 0.002 uF (Ampeg "
+           "J-12, July 1961). No lab model.",
+    "s6400": "Single-knob treble cut with a fixed midpoint shunt off V1A's plate: "
+             "0.01 uF (CT1) from V1A's plate into the junction of a 0.001 uF fixed "
+             "capacitor to ground (CT2) and a 500 kOhm rheostat to ground (VR2) "
+             "(Valco Model 6400). No lab model.",
 }
 
 

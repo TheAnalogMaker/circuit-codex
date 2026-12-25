@@ -101,7 +101,7 @@ heater:
   source: >-
     RCA 6973 data sheet, General Data — "Heater, for Unipotential Cathode:\n    Voltage (AC or DC) 6.3 ± 10% volts, Current at 6.3 volts 0.45 amp". The two\n    heater pins are this file's own basing block (noval 4 and 5); pin 9 is a\n    plate connection, not a heater centre tap.
   source_url: https://frank.pocnet.net/sheets/049/6/6973.pdf
-used_in: ["6161", "s6400"]
+used_in: ["6161", "s6400", "s6424"]
 datasheets:
   - publisher: RCA
     designation: "6973"
