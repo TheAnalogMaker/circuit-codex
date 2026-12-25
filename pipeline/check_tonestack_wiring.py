@@ -355,6 +355,11 @@ UNCHECKED_NETWORKS = {
             "three-terminal divider (hot lug on Treble cold / C6, cold lug grounded, "
             "wiper on C7 with R11 10 kOhm shunting wiper to ground) rather than a "
             "two-terminal ladder rheostat. No lab model.",
+    "ac100": "Vox Top Boost cathode-follower two-knob tone network (JMI OS/036): "
+             "50 pF treble cap (C7) to 1 MOhm log Treble (RV2), 100 kOhm slope (R12) "
+             "into two 0.022 uF caps (C5, C6), and 1 MOhm log Bass (RV3) wired as a "
+             "three-terminal divider from RV2 cold / C6 to ground with its wiper on "
+             "the C5 / 10 kOhm (R11) junction. No lab model.",
 }
 
 

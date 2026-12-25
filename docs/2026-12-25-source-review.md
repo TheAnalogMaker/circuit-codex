@@ -32,3 +32,21 @@ The drawn circuit matched the drawing. Fixed in the text and data:
 Open: the choke reads as 8 H, but a dot before the figure leaves .8 H possible. The joint between
 the preamp supply and the rest of the supply is past the edge of the scan. The only DC voltage
 printed is the bias range, so the simulated tube voltages cannot be checked against the drawing.
+
+### AC100 Mark 2 (JMI OS/036; schematic only)
+
+The drawn circuit matched the drawing. Fixed:
+
+- The choke was read as 13 H. It is 19 H.
+- The speaker terminals were missing. The 15 Ω and common terminals are now drawn, and a note
+  gives the 8 Ω tap.
+- Statements the drawing does not print, such as what the unused half of V1 does, were removed
+  or credited to their source.
+
+Open: the V2A plate voltage is blurred and could be 180 V or 190 V. 190 V is used because the
+next cathode, joined to it, prints 190 V. R21 could be read as 330 kΩ or 350 kΩ. The drawing
+marks −37 V at the bias rectifier, and nothing on it explains that figure.
+
+Changed with this circuit: the phase inverter is classed as a self-balancing paraphase, as the same
+arrangement is elsewhere on the site. The class page, glossary and Vox history were reworded to fit.
+The load-line page no longer says a drawing prints no output impedance when we have only left it blank.
