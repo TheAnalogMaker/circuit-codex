@@ -257,10 +257,11 @@ run((XMID, (YLD + TT) / 2 + 3.81), (XMID, TT), (X3A, TT))
 
 # Speed control along YLD: 3M-RA rheostat (wiper strapped to 100k side) + 100k -> GND
 XSPD = 102
-s.sym("POT", "VRSPD", "3M-RA speed", XSPD, YLD, rot=270, label_rot=0, lx=-5.0, ly=-7.0)
+s.sym("POT", "VRSPD", "3M-RA speed", XSPD, YLD, rot=90, lx=-4.6, ly=6.4)
 run((XMID, YLD), (XSPD - 3.81, YLD))
-# Wiper (at y = YLD + 5.08) strapped to pin 1 (right, x = XSPD + 3.81)
-run((XSPD, YLD + 5.08), (XSPD + 6.5, YLD + 5.08), (XSPD + 6.5, YLD))
+# Pin 1 (CW, left) on the ladder; wiper strapped to pin 3 (CCW, right) and RTO1,
+# lug for lug as the layout page wires it.
+run((XSPD, YLD - 5.08), (XSPD + 6.5, YLD - 5.08), (XSPD + 6.5, YLD))
 s.junction(XSPD + 6.5, YLD)
 s.series_h("R", "RTO1", "100k", 119, YLD)
 run((XSPD + 3.81, YLD), (115.19, YLD))

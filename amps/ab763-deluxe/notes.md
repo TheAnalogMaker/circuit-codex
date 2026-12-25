@@ -1,11 +1,11 @@
 # AB763 (Deluxe-style) — Blackface Deluxe-style
 
-The AB763 non-reverb Deluxe is the second and final blackface revision of the
-bare Deluxe, following [AA763](/amps/aa763-deluxe/) and running alongside the
-reverb-equipped [AB763](/amps/ab763/) Deluxe Reverb. Secondary guides (Mojotone
-and Wikipedia) place the blackface non-reverb Deluxe at 22 W across 1963–1966
-(1964–1966 for the AB763 revision after AA763); Fender drawing C-FD prints no
-date and no power rating. Like AA763, it uses seven tubes — two 7025s (low-noise
+The AB763 non-reverb Deluxe follows the [AA763](/amps/aa763-deluxe/) drawing of
+the same amp and is the counterpart of the reverb-equipped
+[AB763](/amps/ab763/) Deluxe Reverb. The Mojotone field guide gives the
+blackface non-reverb Deluxe as 22 W and 1963–1966; the 1964 start shown here for
+AB763 is inferred from its place after AA763. Fender drawing C-FD prints no date
+and no power rating. Like AA763, it uses seven tubes — two 7025s (low-noise
 12AX7 equivalents) for the Normal and Vibrato channels, a 12AX7 for the
 optocoupler tremolo, a 12AT7 long-tailed-pair phase inverter, two fixed-bias
 6V6GTs, and a GZ34 rectifier.
@@ -65,9 +65,10 @@ and 25 µF · 25 V bypass (+250 V plate, +2.2 V cathode). A 0.02 µF / 0.01 µF 
 rheostat in series with 100 kΩ tunes the middle ladder node to ground. The
 second half (V3, pins 6-7-8) takes its grid signal (pin 7) from the outer
 ladder node between the two 0.01 µF capacitors and drives the optocoupler's
-neon lamp from node **A** through a 100 kΩ lamp resistor in parallel with a
-10 MΩ bleed resistor (+340 V plate), over a 100 kΩ cathode resistor bypassed by
-25 µF · 25 V (+17.0 V cathode). A 2.2 MΩ resistor connects the raw −55 V bias
+neon lamp, which is fed from node **A** through a 100 kΩ resistor. A 10 MΩ
+resistor runs from node **A** straight to the plate (+340 V), across the lamp
+and its resistor together. The cathode has 100 kΩ bypassed by 25 µF · 25 V
+(+17.0 V). A 2.2 MΩ resistor connects the raw −55 V bias
 rail to the vibrato-pedal jack and both 1 MΩ ladder resistors so the oscillator
 stays cut off until the footswitch grounds that node.
 
@@ -126,7 +127,8 @@ electrical circuit with these differences:
   the rectifier pin-8 lead and board eyelet ahead of the standby switch.
 - **Speed pot wiring and label:** the schematic draws a two-terminal variable
   resistor marked "3M-RA"; the layout prints "3.0 M RA" and explicitly straps
-  the CCW lug and wiper together onto the 100 kΩ resistor to ground.
+  the CCW lug and wiper together onto the 100 kΩ resistor to ground. Our
+  schematic follows the layout's lugs.
 - **Intensity pot code:** the layout prints "2-35" beneath "50K-RA"; the
   schematic omits "2-35".
 - **+88.5 V at the phase-inverter tail junction:** printed clearly on the
@@ -171,7 +173,7 @@ phase-inverter rail lands at +342.9 V against +340 V (0.9% off) and preamp rail
 [B] lands at +250.2 V against +230 V (8.8% off). All four 7025 plates settle
 within 4.4% of +170 V (+162.5 V on V1A/V2A, +166.1 V on V1B/V2B).
 
-Four cathode/tail nodes diverge by more than 10% (all still within the sheet's
+Five cathode/tail nodes diverge by more than 10% (all still within the sheet's
 ±20% tolerance):
 
 - **Preamp cathodes (V1A/V2A at +1.32 V vs +1.6 V, 17.8% off; shared [C] at
@@ -179,8 +181,8 @@ Four cathode/tail nodes diverge by more than 10% (all still within the sheet's
   exactly under Ohm's law. Four plates at +170 V off +230 V through 100 kΩ
   loads imply 0.60 mA per triode (2.40 mA total, or a 64.8 V drop across the
   27 kΩ dropper), whereas +1.6 V across two 1.5 kΩ cathodes and one shared
-  820 Ω cathode implies 4.09 mA total (matching the printed 110 V drop across
-  27 kΩ). The 12AX7 model settles between the two at ~0.88 mA per stage
+  820 Ω cathode implies 4.08 mA total (matching the printed 110 V drop across
+  27 kΩ). The 12AX7 model settles between the two at 0.84–0.88 mA per triode
   (3.44 mA total).
 - **Phase-inverter cathodes (+73.7 V vs +90 V, 18.1% off) and tail junction
   (+72.2 V vs +88.5 V, 18.5% off):** drawing C-FD carries over the same
@@ -188,7 +190,7 @@ Four cathode/tail nodes diverge by more than 10% (all still within the sheet's
   earlier AA763 drawing even though AB763 changes the plate loads to 82 kΩ /
   100 kΩ and reduces the tail resistor from 27 kΩ to 22 kΩ. Under Ohm's law,
   +180 V from +340 V across 82 kΩ and 100 kΩ gives 3.55 mA total, which drops
-  78.3 V across 22 kΩ + 47 Ω rather than 88.5 V (4.02 mA). Our 12AT7 model
+  78.3 V across 22 kΩ + 47 Ω rather than 88.5 V (4.01 mA). Our 12AT7 model
   draws 3.27 mA total, putting the hot plate (82 kΩ) at +197.8 V (9.9% off) and
   the cold plate (100 kΩ) at +192.5 V (7.0% off).
 
