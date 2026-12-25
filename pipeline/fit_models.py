@@ -296,6 +296,85 @@ def fit_rectifier_perveance(v_drop: float, i_at_drop: float) -> float:
     return i_at_drop / (v_drop ** 1.5)
 
 
+def _rectifier_half_cycle_vdc(perv: float, v_rms: float, r_t: float,
+                              c_filt: float, i_dc: float, v_target: float,
+                              freq: float = 50.0, steps: int = 300) -> float:
+    """Periodic steady-state DC output voltage of a two-phase half-wave
+    capacitor-input rectifier (two identical Child's-law anodes off a centre-
+    tapped V_rms-0-V_rms secondary through protecting resistance r_t per anode,
+    into c_filt and load R_load = v_target / i_dc).
+
+    Because the two half-cycles are symmetric, shooting one half-cycle
+    (T/2 = 1/(2*freq)) and bisecting on the starting capacitor voltage vc0
+    until vc(T/2) == vc0 finds the periodic steady state deterministically in
+    pure stdlib Python and agrees with ngspice transient integration to
+    <0.05 V.
+    """
+    v_pk = v_rms * math.sqrt(2.0)
+    dt = 1.0 / (2.0 * freq * steps)
+    r_load = v_target / i_dc
+    b = perv ** (-2.0 / 3.0)
+    sins = [v_pk * math.sin(math.pi * (s + 0.5) / steps) for s in range(steps)]
+
+    def anode_i(v_diff: float) -> float:
+        if v_diff <= 0.0:
+            return 0.0
+        # Solve r_t * i + (i / perv)**(2/3) = v_diff via u = i**(1/3).
+        u = (v_diff / b) ** 0.5
+        for _ in range(10):
+            f = r_t * u * u * u + b * u * u - v_diff
+            df = 3.0 * r_t * u * u + 2.0 * b * u
+            u -= f / df
+        return u * u * u
+
+    def half_cycle(vc0: float) -> tuple[float, float]:
+        vc = vc0
+        v_sum = 0.0
+        for vs in sins:
+            vc += (anode_i(vs - vc) - vc / r_load) * dt / c_filt
+            v_sum += vc
+        return vc - vc0, v_sum / steps
+
+    lo, hi = 0.3 * v_pk, 0.99 * v_pk
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        dv, _ = half_cycle(mid)
+        if dv > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    _, v_avg = half_cycle(0.5 * (lo + hi))
+    return v_avg
+
+
+def solve_rectifier_perveance_from_rows(
+    rows: list[tuple[float, float, float, float, float]],
+    lo: float = 1e-4, hi: float = 5e-3, freq: float = 50.0,
+) -> float:
+    """Solve Child's-law perveance PERV directly from a datasheet's tabulated
+    whole-rectifier operating-characteristics rows
+    (v_rms_per_anode, r_t_per_anode, c_filt, i_dc, v_dc_target), when the sheet
+    publishes neither a per-anode tube drop nor an Ia-Va curve (e.g. Philips
+    EZ80). Fixed golden-section refinement keeps the output deterministic.
+    """
+    def score(perv: float) -> float:
+        s = 0.0
+        for v_rms, r_t, c_filt, i_dc, v_t in rows:
+            got = _rectifier_half_cycle_vdc(perv, v_rms, r_t, c_filt, i_dc, v_t, freq=freq)
+            s += ((got - v_t) / v_t) ** 2
+        return s
+
+    inv_phi = (math.sqrt(5.0) - 1.0) / 2.0
+    c, d = hi - inv_phi * (hi - lo), lo + inv_phi * (hi - lo)
+    for _ in range(40):
+        if score(c) < score(d):
+            hi = d
+        else:
+            lo = c
+        c, d = hi - inv_phi * (hi - lo), lo + inv_phi * (hi - lo)
+    return 0.5 * (lo + hi)
+
+
 def arc_rectifier(v_arc: float, i_ref: float, v_soft: float) -> tuple[float, float, float]:
     """Mercury-vapour rectifier: a gas discharge, NOT a space-charge-limited
     vacuum diode, so Child's law does not describe it. Once the arc strikes, the
@@ -438,6 +517,40 @@ def main() -> None:
         emit_triode(at7, {"cgk": 2.2, "cgp": 1.5, "cpk": 0.5}, "") + "\n"
     (MODELS_DIR / "12at7.inc").write_text(txt)
 
+    # ---- 6SC7: high-mu common-cathode octal twin triode (mu=70), the wide-panel
+    #      tweed Princeton 5C2 preamp bottle. General Electric ET-T1370 (11-56)
+    #      and Tung-Sol (Plate 1345-1, Oct. 25, 1943) print the identical Class A1
+    #      characteristics block, values for each section: Va=250 V, Vg=-2.0 V ->
+    #      Ia=2.0 mA, gm=1325 umho, rp=53000 ohm (approx.), mu=70. gm*rp = 70.2
+    #      confirms the printed mu. Single-anchor fit at that point (KP, KG1
+    #      solved to Ia+gm), matching the 6SL7GT/6SN7GT/12AY7/12AT7 treatment;
+    #      MU=70, EX=1.5, KVB=300 V^2 fixed per METHODOLOGY.md.
+    #
+    #      Neither sheet tabulates plate current at a second plate voltage at the
+    #      same grid voltage, so nothing in the tabulated data constrains KVB;
+    #      the plate-characteristic families are not fitted to, per the 12AX7
+    #      calibration study (reference/studies/12ax7-calibration.md).
+    sc7 = fit_triode("6SC7", mu=70.0, vp=250.0, vg=-2.0, ia=2.0e-3, gm=1325e-6)
+    sc7_src = ("General Electric 6SC7/12SC7 data sheet ET-T1370, 11-56 "
+               "(https://frank.pocnet.net/sheets/093/6/6SC7.pdf), corroborated "
+               "by Tung-Sol 6SC7/6SC7GT Plate 1345-1, Oct. 25, 1943 "
+               "(https://frank.pocnet.net/sheets/127/6/6SC7.pdf)")
+    txt = common_header("6SC7 high-mu common-cathode twin triode (one section)",
+                        "Va=250 V, Vg=-2.0 V -> Ia=2.0 mA, gm=1325 umho, mu=70",
+                        ["Capacitances are GE ET-T1370 approximate figures with metal",
+                         "shell (pin 1) connected to common cathode (pin 6): Cgp=2.0 pF,",
+                         "Cin=2.0 pF, Cout=3.0 pF.",
+                         "Known residual: plate resistance at the anchor reads ~44.4 kohm",
+                         "here against the sheet's printed 53 kohm (16% low), so effective",
+                         "mu at the anchor is 58.8 rather than 70 — the same single-exponent",
+                         "Koren limit documented on the 6SL7GT model.",
+                         "Both triode sections share a single cathode (pin 6) inside the",
+                         "envelope; wire both instances' K nodes together in any circuit.",
+                         "Node order: P G K. Basing 8S (reference/tubes/6sc7.yaml)."],
+                        source=sc7_src) + "\n" + \
+        emit_triode(sc7, {"cgk": 2.0, "cgp": 2.0, "cpk": 3.0}, "") + "\n"
+    (MODELS_DIR / "6sc7.inc").write_text(txt)
+
     # ---- 6SL7GT: high-mu octal twin triode (mu=70), the octal counterpart of the
     #      12AX7 and the preamp/phase-inverter bottle of the Ampeg circuits. RCA
     #      6SL7-GT data sheet (November 5, 1954) prints ONE characteristics block,
@@ -547,6 +660,46 @@ def main() -> None:
         emit_triode(cg7, {"cgk": 2.3, "cgp": 4.0, "cpk": 2.2}, "") + "\n"
     (MODELS_DIR / "6cg7.inc").write_text(txt)
 
+    # ---- 6EU7: high-mu low-noise / low-hum nine-pin twin triode (mu=100),
+    #      Gibson's early-1960s preamp and phase-inverter bottle (GA-40T).
+    #      RCA 6EU7 data sheet (DATA 1, 8-60) prints TWO Class-A1 amplifier
+    #      columns, values for each unit:
+    #        Va=100 V, Vg=-1 V -> Ia=0.5 mA, gm=1250 umho, rp=80000 ohm, mu=100
+    #        Va=250 V, Vg=-2 V -> Ia=1.2 mA, gm=1600 umho, rp=62500 ohm, mu=100
+    #      These are the exact same two Class-A1 operating points as the 12AX7;
+    #      unlike the 12AX7's 9A basing, the 6EU7 uses 9LS basing (pins 1-2
+    #      6.3 V / 0.3 A heater with no centre tap, pin 3 NC, unit 2 on 4/5/6,
+    #      unit 1 on 7/8/9) to keep heater leads clear of the grids, and carries
+    #      design-maximum ratings (330 V, 1.2 W) and lower interelectrode
+    #      capacitances (Cgp=1.5 pF, Cgk=1.6 pF, Cpk=0.2 pF).
+    #      Two-point fit (same v1 treatment as 12AX7 — holding both tabulated
+    #      plate voltages with MU=100, EX=1.5 fixed; KP, KG1, KVB fitted so Ia
+    #      is exact at 250 V/-2 V and 100 V/-1 V and gm is exact at 250 V/-2 V).
+    #      Unfitted check: rp at 250 V/-2 V reads 61.5 kohm vs RCA's 62.5 kohm
+    #      (1.6% low); gm at 100 V/-1 V reads 800 umho vs 1250 umho (-36%), the
+    #      same single-exponent Koren residual documented on 12AX7.
+    eu7 = fit_triode_multipoint(
+        "6EU7", mu=100.0,
+        ia_points=[(250.0, -2.0, 1.2e-3), (100.0, -1.0, 0.5e-3)],
+        gm_anchor=(250.0, -2.0, 1600e-6))
+    eu7_src = ("RCA 6EU7 data sheet, DATA 1, 8-60, Class A1 amplifier "
+               "characteristics; https://frank.pocnet.net/sheets/049/6/6EU7.pdf")
+    txt = common_header("6EU7 high-mu twin triode (one section)",
+                        "Va=250 V, Vg=-2 V -> Ia=1.2 mA, gm=1600 umho AND "
+                        "Va=100 V, Vg=-1 V -> Ia=0.5 mA (mu=100); two-point fit",
+                        ["Low-noise, low-hum high-mu twin triode on 9LS basing (6.3 V /",
+                         "0.3 A heater on pins 1-2 with no centre tap; pin 3 NC; unit 2",
+                         "K/G/P on 4/5/6; unit 1 P/G/K on 7/8/9 — NOT pin-compatible",
+                         "with 12AX7). Capacitances from RCA DATA 1: Cgp=1.5 pF,",
+                         "Cgk+h=1.6 pF, Cpk+h=0.2 pF.",
+                         "Unfitted checks: rp at 250 V/-2 V reads 61.5 kohm vs 62.5 kohm",
+                         "printed (-1.6%); gm at 100 V/-1 V reads 800 umho vs 1250 umho",
+                         "printed (-36%, single-exponent Koren limit shared with 12AX7).",
+                         "Node order: P G K. Basing 9LS (reference/tubes/6eu7.yaml)."],
+                        source=eu7_src) + "\n" + \
+        emit_triode(eu7, {"cgk": 1.6, "cgp": 1.5, "cpk": 0.2}, "") + "\n"
+    (MODELS_DIR / "6eu7.inc").write_text(txt)
+
     # ---- 6V6GT: Va=250, Vg2=250, Vg1=-12.5 -> Ia=45 mA, Ig2=4.5 mA, gm=4100 umho
     v6 = fit_pentode("6V6GT", mu=9.6, vp=250.0, vg2=250.0, vg1=-12.5,
                      ia=45e-3, ig2=4.5e-3, gm=4100e-6)
@@ -615,6 +768,43 @@ Cak A K 4p
                                 "characteristics; https://frank.pocnet.net/sheets/049/6/6L6GC.pdf")) \
         + "\n" + emit_pentode(g6l6gc, {"cin": 10.0, "cgp": 0.6, "cout": 6.5}) + "\n"
     (MODELS_DIR / "6l6gc.inc").write_text(txt)
+
+    # ---- 7027A (RCA beam power tube, Ampeg B-12-XT / B-18-X output): the RCA
+    #      7027-A data sheet (8-59, DATA 1) prints one Class A1 amplifier
+    #      characteristics block: Va=250, Vg2=250, Vg1=-14 -> Ia=72 mA,
+    #      Ig2=5 mA, gm=6000 umho, rp=22500 ohm approx. Like the RCA 6L6-GC
+    #      sheet, it prints no grid-No.1-to-grid-No.2 amplification factor;
+    #      MU=8 is the 6L6-family factor from RCA RC-19, directly corroborated
+    #      by the 7027-A sheet's own triode-connection plate family (92CM-9568,
+    #      p. 9: at Ib=60 mA, Ec1=0/-10/-20/-30/-40 V land near Eb=110/200/280/
+    #      355/430 V, an average dEb/dEc1 of 8.0).
+    #
+    #      The Class A1 anchor coincides with 6L6GC because the 7027-A shares
+    #      the 6L6GC gun geometry; it is carried as a separate model because
+    #      its maximum ratings (35 W plate, 600 V plate, 500 V screen vs 6L6GC
+    #      30 W / 500 V / 450 V), its interelectrode capacitances (Cg1-p=1.5,
+    #      Cin=10, Cout=7.5 pF without external shield) and its 8HY octal
+    #      basing (pins 1&4 screen, 5&6 grid) are all distinct from 6L6GC.
+    p7027a = fit_pentode("7027A", mu=8.0, vp=250.0, vg2=250.0, vg1=-14.0,
+                         ia=72e-3, ig2=5e-3, gm=6000e-6)
+    src_7027a = ("RCA 7027-A data sheet, DATA 1, 8-59, Class A1 characteristics; "
+                 "https://frank.pocnet.net/sheets/049/7/7027A.pdf")
+    txt = common_header("7027A beam power tube",
+                        "Va=250 V, Vg2=250 V, Vg1=-14 V -> Ia=72 mA, Ig2=5 mA, gm=6000 umho",
+                        ["mu=8 is the 6L6-family grid-No.1-to-grid-No.2 amplification factor",
+                         "(RCA RC-19); the 7027-A sheet prints none, and its own triode-connection",
+                         "plate curves (92CM-9568) give an average dEb/dEc1 of 8.0.",
+                         "Separate from models/6l6gc.inc because maximum ratings (35 W / 600 V /",
+                         "500 V screen), interelectrode capacitances (Cg1-p=1.5 pF, Cin=10 pF,",
+                         "Cout=7.5 pF without external shield), and 8HY octal basing differ.",
+                         "Unfitted checks on the sheet's fixed-bias push-pull rows (halved):",
+                         "  400/300/-25 V -> 49.2 mA plate (-3.6% vs 51), 3.08 mA screen (+2.8%);",
+                         "  540/400/-38 V -> 52.3 mA plate (+4.5% vs 50), 2.90 mA screen (+16%);",
+                         "  450/350/-30 V -> 57.9 mA plate (+21.9% vs 47.5), 3.56 mA screen (+109%).",
+                         "Node order: P G2 G1 K. Basing 8HY (reference/tubes/7027a.yaml)."],
+                        source=src_7027a) + "\n" + \
+        emit_pentode(p7027a, {"cin": 10.0, "cgp": 1.5, "cout": 7.5}) + "\n"
+    (MODELS_DIR / "7027a.inc").write_text(txt)
 
     # ---- KT66 (GEC beam power tube, JTM45 output): plate/gm anchor at the
     #      GEC datasheet's gm test point Va=250, Vg2=250, Vg1=-15 -> Ia=85 mA,
@@ -931,6 +1121,112 @@ Cak A K 4p
     # emit_pentode/emit_triode use fit.name as the .subckt name (7199P / 7199T).
     (MODELS_DIR / "7199.inc").write_text(txt)
 
+    # ---- ECF82 / 6U8A (medium-mu triode + sharp-cutoff pentode, the Vox AC15
+    #      second-circuit OS/005 Channel I preamp + Vibravox oscillator bottle):
+    #      TWO dissimilar amplifying sections in one 9-pin miniature envelope
+    #      (basing 9AE). Fitted independently from the RCA 6U8-A data sheet
+    #      (DATA 1-3, 1-61; exact EIA electrical and basing equivalent of the
+    #      Mullard/Philips ECF82) and emitted as ECF82P (P G2 G1 K) and
+    #      ECF82T (P G K) in models/ecf82.inc. Never alias another tube.
+    #
+    # Triode unit: Class A1 characteristics print Va=125 V, Vg=-1 V ->
+    # Ia=13.5 mA, gm=7500 umho, mu=40, rp=5400 ohm (gm*rp = 40.5). Single-anchor
+    # fit at that point.
+    tecf82 = fit_triode("ECF82T", mu=40.0, vp=125.0, vg=-1.0, ia=13.5e-3, gm=7500e-6)
+    #
+    # Pentode unit: Class A1 characteristics print one complete operating column
+    # (Va=125 V, Vg2=110 V, Vg1=-1 V -> Ia=9.5 mA, Ig2=3.5 mA, gm=5000 umho,
+    # rp=200 kohm) and NO grid-No.1-to-grid-No.2 amplification factor. MU is
+    # solved from the sheet's own average-characteristics charts at Eb=125 V,
+    # Ec2=110 V (plate family 92CM-7869R1 and transfer curves 92CM-10902, which
+    # agree with each other and reproduce the tabulated anchor at Ec1=-1 V),
+    # reading Ib and Ic2 at Ec1=0/-2/-3 V. The tabulated anchor is reproduced
+    # exactly; curve readings are approximate and residuals are published.
+    pecf82_anchor = dict(vp=125.0, vg2=110.0, vg1=-1.0,
+                         ia=9.5e-3, ig2=3.5e-3, gm=5000e-6)
+    pecf82_ia_rows = [(125.0, 110.0, -1.0, 9.5e-3),
+                      (125.0, 110.0, 0.0, 15.2e-3),
+                      (125.0, 110.0, -2.0, 5.4e-3),
+                      (125.0, 110.0, -3.0, 2.6e-3)]
+    pecf82_ig2_rows = [(110.0, -1.0, 3.5e-3),
+                       (110.0, 0.0, 6.3e-3),
+                       (110.0, -2.0, 1.8e-3),
+                       (110.0, -3.0, 0.8e-3)]
+    muecf82 = solve_pentode_mu(**pecf82_anchor,
+                               ia_rows=pecf82_ia_rows, ig2_rows=pecf82_ig2_rows)
+    pecf82 = fit_pentode("ECF82P", mu=muecf82, **pecf82_anchor)
+    src_ecf82 = ("RCA 6U8-A data sheet, DATA 1–3, 1-61 (Medium-Mu Triode—Sharp-Cutoff "
+                 "Pentode; EIA equivalent of Mullard/Philips ECF82, identical basing 9AE); "
+                 "https://frank.pocnet.net/sheets/049/6/6U8A.pdf")
+    txt = common_header(
+        "ECF82 / 6U8A medium-mu triode / sharp-cutoff pentode (TWO sections)",
+        "triode Va=125 V, Vg=-1 V -> Ia=13.5 mA, gm=7500 umho, mu=40; "
+        "pentode Va=125 V, Vg2=110 V, Vg1=-1 V -> Ia=9.5 mA, Ig2=3.5 mA, gm=5000 umho",
+        [f"Pentode mu={muecf82:.4g} is SOLVED, not read: the data sheet prints no",
+         "grid-No.1-to-grid-No.2 amplification factor. It is fitted to the sheet's",
+         "own average-characteristics curves at Eb=125 V, Ec2=110 V (charts",
+         "92CM-7869R1 and 92CM-10902, readings at Ec1=0/-2/-3 V), which hold the",
+         "screen fixed and so measure it; the tabulated Class A1 anchor above is",
+         "still reproduced exactly. Curve readings are approximate. Residuals on",
+         "those rows: plate about -2%/-7%/-25% at 0/-2/-3 V; screen about",
+         "-12%/0%/-34%.",
+         "Triode mu=40 is the printed amplification factor on the same Class A1 row.",
+         "Unfitted check: triode rp at the anchor reads ~4.53 kohm against the",
+         "sheet's printed 5400 ohm (16% low, single-exponent Koren limit).",
+         "Capacitances from the sheet (without external shield): triode Cg-p=1.8 pF,",
+         "Cgk=2.8 pF, Cpk=1.5 pF; pentode Cg1-p=0.015 pF max, Cin=5 pF, Cout=2.6 pF.",
+         "Physical basing 9AE (bottom view): 1 triode plate, 2 pentode g1,",
+         "3 pentode g2, 4/5 heater (6.3 V / 0.45 A), 6 pentode plate,",
+         "7 pentode k+g3+internal shield, 8 triode cathode, 9 triode grid.",
+         "Suppressor/g3 is strapped to the pentode cathode inside the envelope",
+         "(pin 7), so it is not a model node.",
+         "Node orders: ECF82P P G2 G1 K ; ECF82T P G K"],
+        source=src_ecf82) + "\n" + \
+        emit_pentode(pecf82, {"cin": 5.0, "cgp": 0.015, "cout": 2.6}) + "\n" + \
+        emit_triode(tecf82, {"cgk": 2.8, "cgp": 1.8, "cpk": 1.5}, "") + "\n"
+    (MODELS_DIR / "ecf82.inc").write_text(txt)
+    # ---- EZ80 (6V4): Philips EZ80 Data handbook (Dec 1969 / Jan 1969) prints
+    #      NO per-anode tube drop and NO Ia-Va curve — only four tabulated
+    #      whole-rectifier operating-characteristics rows as a two-phase
+    #      half-wave capacitor-input rectifier (C_filt = 50 uF, I_o = 90 mA):
+    #        2x250 V_RMS, R_t = 2x125 ohm -> V_o = 260 V
+    #        2x275 V_RMS, R_t = 2x175 ohm -> V_o = 285 V
+    #        2x300 V_RMS, R_t = 2x215 ohm -> V_o = 310 V
+    #        2x350 V_RMS, R_t = 2x300 ohm -> V_o = 360 V
+    #      PERV is solved directly against all four tabulated rows in steady-
+    #      state 50 Hz full-wave rectification (pure stdlib, deterministic).
+    #      Implied per-anode forward drop at 90 mA is 22.8 V (73.9 mA at 20 V),
+    #      and ngspice transient simulation reproduces all four rows within 0.7%.
+    ez80_rows = [
+        (250.0, 125.0, 50e-6, 90e-3, 260.0),
+        (275.0, 175.0, 50e-6, 90e-3, 285.0),
+        (300.0, 215.0, 50e-6, 90e-3, 310.0),
+        (350.0, 300.0, 50e-6, 90e-3, 360.0),
+    ]
+    perv_ez80 = solve_rectifier_perveance_from_rows(ez80_rows)
+    ez80_v90 = (90e-3 / perv_ez80) ** (2.0 / 3.0)
+    ez80_src = ("Philips EZ80 data sheet, December 1969 (Double Anode Rectifying Tube), "
+                "operating characteristics as two-phase half-wave rectifier; "
+                "https://frank.pocnet.net/sheets/010/e/EZ80.pdf")
+    txt = common_header("EZ80 full-wave rectifier (ONE anode unit — instantiate twice)",
+                        "2x250/275/300/350 V_RMS, Rt=2x125/175/215/300 ohm, Cfilt=50 uF, "
+                        f"Io=90 mA -> Vo=260/285/310/360 V (implied per-anode drop {ez80_v90:.2f} V at 90 mA)",
+                        ["Child's-law diode: I = PERV * V^1.5; PERV solved from the four",
+                         "tabulated whole-rectifier system rows (the sheet publishes no",
+                         "per-anode drop figure and no Ia-Va graph). Verified in ngspice",
+                         "transient simulation against all four rows (+0.7/-0.1/-0.2/-0.6%).",
+                         "Indirectly heated noval double diode (6.3 V / 0.6 A); both anodes",
+                         "share one cathode (pin 3), anodes on pins 1 and 7.",
+                         "Node order: A K (anode, cathode)"],
+                        source=ez80_src) + f"""
+.subckt EZ80 A K
+* fitted: PERV={perv_ez80:.6g} EX=1.5
+Bd A K I=pow(uramp(V(A,K)),1.5)*{perv_ez80:.6g}
+Cak A K 4p
+.ends EZ80
+"""
+    (MODELS_DIR / "ez80.inc").write_text(txt)
+
     # ---- EZ81: the Philips sheet tabulates NO per-anode tube drop — only whole-
     #      rectifier system rows (transformer volts in, DC volts out). The only
     #      per-anode datum published is the Ia-Va anode characteristic, fig.
@@ -972,6 +1268,42 @@ Cak A K 4p
 .ends GZ34
 """
     (MODELS_DIR / "gz34.inc").write_text(txt)
+
+    # ---- 5V4G: indirectly-heated full-wave octal rectifier (Gibson GA-77
+    #      Vanguard). The RCA 5V4-G data sheet (Sept. 2, 1941) tabulates no
+    #      single per-plate voltage-drop number — only whole-rectifier operation
+    #      curves (92C-6090R1) and the per-plate AVERAGE PLATE CHARACTERISTIC
+    #      (92C-6110, "ONE PLATE ONLY", Ef = 5.0 V). The anchor below is READ
+    #      from the solid (measured) portion of chart 92C-6110 at the 20 V grid
+    #      line (below the dashed extension above ~22 V), and is recorded as a
+    #      graph-read anchor in reference/tubes/5v4g.yaml. Cross-curve checks
+    #      against the same chart: 16 V -> 104 mA vs ~105 mA (-1%), 28 V ->
+    #      240 mA vs ~240 mA (+0.1%), 40 V -> 410 mA vs ~400 mA (+2.5%),
+    #      48 V -> 539 mA vs ~525 mA (+2.7%).
+    perv_5v4 = fit_rectifier_perveance(v_drop=20.0, i_at_drop=145e-3)
+    src_5v4 = ("RCA 5V4-G data sheet, Sept. 2, 1941 (Full-Wave High-Vacuum "
+               "Rectifier), average plate characteristic 92C-6110; "
+               "https://frank.pocnet.net/sheets/049/5/5V4G.pdf")
+    txt = common_header("5V4G full-wave rectifier (ONE plate unit — instantiate twice)",
+                        "Va=20 V -> Ia=145 mA per plate (read from the solid portion of "
+                        "average plate characteristic 92C-6110)",
+                        ["Child's-law diode: I = PERV * V^1.5; PERV fitted to the curve anchor.",
+                         "GRAPH-READ anchor, not a tabulated point: the RCA 5V4-G sheet prints",
+                         "no per-plate drop table, only chart 92C-6110 and whole-rectifier",
+                         "operation curves (92C-6090R1). Read on the 20 V grid line from the",
+                         "solid (measured) curve, below the dashed extension. Fits the rest",
+                         "of 92C-6110 (16..48 V) within about +/-3%.",
+                         "Indirectly heated octal rectifier (basing 5L, 5.0 V / 2.0 A heater",
+                         "with cathode tied internally to pin 8).",
+                         "Node order: A K (anode, cathode)"],
+                        source=src_5v4) + f"""
+.subckt 5V4G A K
+* fitted: PERV={perv_5v4:.6g} EX=1.5
+Bd A K I=pow(uramp(V(A,K)),1.5)*{perv_5v4:.6g}
+Cak A K 4p
+.ends 5V4G
+"""
+    (MODELS_DIR / "5v4g.inc").write_text(txt)
 
     # ---- 5U4G: tube drop ~50 V at 200 mA per plate (RC-19 average characteristic)
     perv_5u4 = fit_rectifier_perveance(v_drop=50.0, i_at_drop=200e-3)
@@ -1037,12 +1369,15 @@ Cak A K 4p
     print(f"  12AU7: MU={au7.mu:g} KP={au7.kp:.6g} KG1={au7.kg1:.6g} EX={au7.ex:g} KVB={au7.kvb:g}")
     print(f"  12AT7: MU={at7.mu:g} KP={at7.kp:.6g} KG1={at7.kg1:.6g} EX={at7.ex:g} KVB={at7.kvb:g}")
     print(f"  6AT6:  MU={at6.mu:g} KP={at6.kp:.6g} KG1={at6.kg1:.6g} EX={at6.ex:g} KVB={at6.kvb:g}")
+    print(f"  6SC7:  MU={sc7.mu:g} KP={sc7.kp:.6g} KG1={sc7.kg1:.6g} EX={sc7.ex:g} KVB={sc7.kvb:g}")
     print(f"  6SL7GT: MU={sl7.mu:g} KP={sl7.kp:.6g} KG1={sl7.kg1:.6g} EX={sl7.ex:g} KVB={sl7.kvb:g}")
     print(f"  6SN7GT: MU={sn7.mu:g} KP={sn7.kp:.6g} KG1={sn7.kg1:.6g} EX={sn7.ex:g} KVB={sn7.kvb:g}")
+    print(f"  6EU7:  MU={eu7.mu:g} KP={eu7.kp:.6g} KG1={eu7.kg1:.6g} EX={eu7.ex:g} KVB={eu7.kvb:.6g} (two-point)")
     print(f"  6V6GT: MU={v6.mu:g} KP={v6.kp:.6g} KG1={v6.kg1:.6g} KG2={v6.kg2:.6g} KVB={v6.kvb:g}")
     print(f"  5Y3GT: PERV={perv:.6g}")
     print(f"  5881:  MU={p5881.mu:g} KP={p5881.kp:.6g} KG1={p5881.kg1:.6g} KG2={p5881.kg2:.6g}")
     print(f"  6L6GC: MU={g6l6gc.mu:g} KP={g6l6gc.kp:.6g} KG1={g6l6gc.kg1:.6g} KG2={g6l6gc.kg2:.6g}")
+    print(f"  7027A: MU={p7027a.mu:g} KP={p7027a.kp:.6g} KG1={p7027a.kg1:.6g} KG2={p7027a.kg2:.6g}")
     print(f"  KT66:  MU={kt66.mu:g} KP={kt66.kp:.6g} KG1={kt66.kg1:.6g} KG2={kt66.kg2:.6g}")
     print(f"  EL34:  MU={el34.mu:g} KP={el34.kp:.6g} KG1={el34.kg1:.6g} KG2={el34.kg2:.6g}")
     print(f"  EL84:  MU={el84.mu:g} KP={el84.kp:.6g} KG1={el84.kg1:.6g} KG2={el84.kg2:.6g}")
@@ -1053,8 +1388,12 @@ Cak A K 4p
     print(f"  5879:  MU={p5879.mu:g} KP={p5879.kp:.6g} KG1={p5879.kg1:.6g} KG2={p5879.kg2:.6g}")
     print(f"  7199P: MU={p7199.mu:.6g} KP={p7199.kp:.6g} KG1={p7199.kg1:.6g} KG2={p7199.kg2:.6g} (MU solved from Ec2=130 V family)")
     print(f"  7199T: MU={t7199.mu:g} KP={t7199.kp:.6g} KG1={t7199.kg1:.6g}")
+    print(f"  ECF82P: MU={pecf82.mu:.6g} KP={pecf82.kp:.6g} KG1={pecf82.kg1:.6g} KG2={pecf82.kg2:.6g} (MU solved from Ec2=110 V family)")
+    print(f"  ECF82T: MU={tecf82.mu:g} KP={tecf82.kp:.6g} KG1={tecf82.kg1:.6g}")
+    print(f"  EZ80:  PERV={perv_ez80:.6g} (solved from 4 Philips system rows; Va@90mA={ez80_v90:.2f} V)")
     print(f"  EZ81:  PERV={perv_ez:.6g}")
     print(f"  GZ34:  PERV={perv_gz:.6g}")
+    print(f"  5V4G:  PERV={perv_5v4:.6g}")
     print(f"  5U4G:  PERV={perv_5u4:.6g}")
     print(f"  83:    VARC={v_arc:g} IREF={i_arc:g} VSOFT={v_soft:g} (mercury-vapour arc)")
     # Counted, not hard-coded: the literal here read "19" while the directory held

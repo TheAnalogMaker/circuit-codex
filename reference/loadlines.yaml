@@ -36,6 +36,34 @@
 #                 could not follow. grid_supply_note says what it looked for and
 #                 what it found. This is a defect to fix, never a resting state.
 stages:
+- amp: '5b2'
+  name_style: TV-front Tweed Princeton-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: BP2
+  plate_v: 328.282
+  screen_node: BP3
+  screen_v: 191.825
+  cathode_node: K2
+  cathode_v: 11.285
+  rk_total: 500.0
+  rk_per_tube: 500.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 'Fender #7765 — Factory item 14 (#7765): single-ended output transformer, primary between
+    6V6GT plate and B+2, secondary wired directly to speaker voice coil (impedances and primary DCR not
+    printed)'
+  sim_ip_ma: 20.7077
+  sim_ig2_ma: 1.8626
 - amp: '5c1'
   name_style: Wide-panel Champ-style
   tube: '6V6GT'
@@ -63,6 +91,32 @@ stages:
     6V6 load)'
   sim_ip_ma: 28.2493
   sim_ig2_ma: 2.4635
+- amp: '5c2'
+  name_style: Wide-panel Tweed Princeton-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: BP2
+  plate_v: 324.587
+  screen_node: BP3
+  screen_v: 245.279
+  cathode_node: K2
+  cathode_v: 15.036
+  rk_total: 500.0
+  rk_per_tube: 500.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: OT — Single-ended output (part number and impedances not printed on G-DH)
+  sim_ip_ma: 27.6538
+  sim_ig2_ma: 2.4172
 - amp: '5c4'
   name_style: Tweed Super-style
   tube: '5881'
@@ -1574,6 +1628,33 @@ stages:
   ot_primary_note: Haddon OA 063 · push-pull EL84 primary · 8 Ω / 15 Ω secondary taps — Output transformer
   sim_ip_ma: 38.9545
   sim_ig2_ma: 4.0605
+- amp: 'ac15-second'
+  name_style: British-style AC15 Second Circuit (OS/005)
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: P4
+  plate_v: 311.1
+  screen_node: BP1
+  screen_v: 315.0
+  cathode_node: KOUT
+  cathode_v: 11.198
+  rk_total: 130.0
+  rk_per_tube: 260.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull EL84 primary · 15 Ω / 8 Ω / 0 Ω secondary taps — Output transformer (primary
+    impedance and part number not printed on OS/005)
+  sim_ip_ma: 39.0001
+  sim_ig2_ma: 4.0689
 - amp: 'ac30'
   name_style: Vox AC30/6-style
   tube: 'EL84'
@@ -1626,6 +1707,33 @@ stages:
   ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer
   sim_ip_ma: 47.9413
   sim_ig2_ma: 5.1832
+- amp: 'ac4'
+  name_style: Vox AC4-style
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: BP1
+  plate_v: 270.0
+  screen_node: BP1
+  screen_v: 270.0
+  cathode_node: K4
+  cathode_v: 8.468
+  rk_total: 180.0
+  rk_per_tube: 180.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 5000.0
+  ot_primary_approx: false
+  ot_primary_note: '5 kΩ : 3 Ω — Single-ended output transformer into the 3 Ω speaker (OS/051 letters
+    the 5 kΩ "anode to anode", although the stage has one valve)'
+  sim_ip_ma: 42.3179
+  sim_ig2_ma: 4.7286
 - amp: 'ac50'
   name_style: Vox AC50 Mark 1-style
   tube: 'EL34'
@@ -1666,7 +1774,7 @@ stages:
   screen_v: 460.048
   cathode_node: KV4
   cathode_v: 2.204
-  rk_total: 23.5
+  rk_total: 47.0
   rk_per_tube: 47.0
   grid_node: G4
   grid_v: -41.378
@@ -1681,6 +1789,61 @@ stages:
     8 Ω and 15 Ω loudspeaker taps)'
   sim_ip_ma: 46.8896
   sim_ig2_ma: 0.0
+- amp: 'ac80'
+  name_style: Vox AC80/100-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: cathode
+  plate_node: P4
+  plate_v: 420.144
+  screen_node: S45
+  screen_v: 421.49
+  cathode_node: K4
+  cathode_v: 29.057
+  rk_total: 270.0
+  rk_per_tube: 270.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 1700.0
+  ot_primary_approx: false
+  ot_primary_note: '1.7 kΩ : 8 / 15 Ω — Push-pull output transformer (lettered TR2 on OS/036, 1.7 kΩ anode
+    to anode at 430 V; the 1 is blotted); secondary has bare COM. (grounded), 8 Ω and 15 Ω L/S terminals
+    (8 Ω tap omitted on our schematic because the library symbol has no secondary tap)'
+  sim_ip_ma: 98.5642
+  sim_ig2_ma: 9.0528
+- amp: 'b12xt'
+  name_style: Ampeg B-12-XT Portaflex-style
+  tube: '7027A'
+  tube_lettered: '7027A'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 490.041
+  screen_node: B
+  screen_v: 470.68
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G2
+  grid_v: -44.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -44.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Ampeg OT-471 — Push-pull output transformer, centre-tapped primary (BROWN/RED/BLUE),
+    0 / 8 Ω (YELLOW) / 16 Ω (GREEN) secondary; primary impedance not printed
+  sim_ip_ma: 70.1371
+  sim_ig2_ma: 3.9877
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style
   tube: '6L6GC'
@@ -1790,6 +1953,33 @@ stages:
     consulted
   sim_ip_ma: 94.5341
   sim_ig2_ma: 5.0238
+- amp: 'dr103-ab0309'
+  name_style: British-style DR103 Two-Input (S/No. AB0309)
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: BP1
+  plate_v: 460.0
+  screen_node: SG5
+  screen_v: 452.136
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -38.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -38.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: TYPE TH7549/2 — Output transformer, 4 / 8 / 16 Ω secondary taps, feedback off 16 Ω
+    tap
+  sim_ip_ma: 79.4464
+  sim_ig2_ma: 2.906
 - amp: 'dr504'
   name_style: Hiwatt Custom 50-style
   tube: 'EL34'
@@ -1870,6 +2060,32 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga40t'
+  name_style: Gibson GA-40T Les Paul-style
+  tube: '7591'
+  tube_lettered: '7591'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 425.023
+  screen_node: BP2
+  screen_v: 415.882
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -20.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -20.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: TF-P-6417 — Push-pull output transformer into 8 Ω speaker (S-7414-2 12-inch)
+  sim_ip_ma: 39.4961
+  sim_ig2_ma: 3.7662
 - amp: 'ga5-skylark'
   name_style: Gibson GA-5 Skylark-style
   tube: '6V6GT'
@@ -1897,6 +2113,34 @@ stages:
     list: "OUTPUT TRANSFORMER #GA5-O"; no primary impedance or winding resistance is printed'
   sim_ip_ma: 41.2004
   sim_ig2_ma: 3.474
+- amp: 'ga77'
+  name_style: Gibson GA-77 Vanguard-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 420.72
+  screen_node: BPA
+  screen_v: 425.564
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G4
+  grid_v: -50.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -50.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: PP OT (8 Ω sec) — Push-pull output transformer (no part number or primary impedance
+    printed; centre tap on post-choke node "A" with the screens; 8 Ω secondary feeds the 15-inch speaker,
+    extension jacks and 100 kΩ negative feedback loop)
+  sim_ip_ma: 22.0204
+  sim_ig2_ma: 0.3987
 - amp: 'ga8-gibsonette'
   name_style: Gibson GA-8 Gibsonette-style
   tube: '6V6GT'
@@ -2167,6 +2411,34 @@ stages:
     or impedance printed
   sim_ip_ma: 39.5255
   sim_ig2_ma: 3.2859
+- amp: 's1483'
+  name_style: Silvertone 1483-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: PL
+  plate_v: 349.008
+  screen_node: B2
+  screen_v: 344.244
+  cathode_node: KOUT
+  cathode_v: 27.411
+  rk_total: 270.0
+  rk_per_tube: 540.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Primary impedance not printed — Push-pull output transformer, centre-tapped primary
+    with 230 Ω DC winding resistance printed beside each half; the secondary feeds an 8 Ω voice coil ('V.C.
+    8Ω')
+  sim_ip_ma: 47.7897
+  sim_ig2_ma: 2.9714
 - amp: 's1484'
   name_style: Silvertone Twin Twelve-style
   tube: '6L6GC'

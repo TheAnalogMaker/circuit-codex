@@ -88,6 +88,26 @@ echo M ia0=$&ia
 .end
 """
 
+# Whole-rectifier two-phase half-wave capacitor-input verification (Philips EZ80
+# operating-characteristics table: no per-anode drop or Ia-Va curve is printed).
+RECT_SYSTEM_BENCH = """* {name} full-wave system verification
+.include {inc}
+V1 s1 0 SIN(0 {vpk:.4f} 50)
+V2 s2 0 SIN(0 -{vpk:.4f} 50)
+Rt1 s1 a1 {rt}
+Rt2 s2 a2 {rt}
+X1 a1 k {name}
+X2 a2 k {name}
+Cf k 0 {cfilt} ic={vtarget}
+Rl k 0 {rload:.4f}
+.control
+tran 100u 0.4 0.3 uic
+meas tran vavg avg v(k) from=0.3 to=0.4
+echo M vavg=$&vavg
+.endc
+.end
+"""
+
 # Mercury-vapour rectifiers are anchored the way their datasheets state them: a
 # tube *drop* that is near-constant over the rated current range, not a current at
 # a stated voltage. So this bench drives the rated current and reads the drop back,
@@ -176,6 +196,12 @@ def main() -> int:
     failures += check("6AT6", "Ia", r["ia0"], 1.0e-3, TOL_I)
     failures += check("6AT6", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1200e-6, TOL_GM)
 
+    print("6SC7 @ Va=250, Vg=-2:")
+    r = run_bench(TRIODE_BENCH.format(name="6SC7", inc=MODELS / "6sc7.inc",
+                                      vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
+    failures += check("6SC7", "Ia", r["ia0"], 2.0e-3, TOL_I)
+    failures += check("6SC7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1325e-6, TOL_GM)
+
     print("6SL7GT @ Va=250, Vg=-2:")
     r = run_bench(TRIODE_BENCH.format(name="6SL7GT", inc=MODELS / "6sl7gt.inc",
                                       vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
@@ -193,6 +219,17 @@ def main() -> int:
                                       vp=250, vg=-8, vg_hi=-7.95, vg_lo=-8.05))
     failures += check("6CG7", "Ia", r["ia0"], 9.0e-3, TOL_I)
     failures += check("6CG7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2600e-6, TOL_GM)
+
+    print("6EU7 @ Va=250, Vg=-2 (primary Class A1 anchor):")
+    r = run_bench(TRIODE_BENCH.format(name="6EU7", inc=MODELS / "6eu7.inc",
+                                      vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
+    failures += check("6EU7", "Ia", r["ia0"], 1.2e-3, TOL_I)
+    failures += check("6EU7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1600e-6, TOL_GM)
+
+    print("6EU7 @ Va=100, Vg=-1 (second tabulated Class A1 point):")
+    r = run_bench(TRIODE_BENCH.format(name="6EU7", inc=MODELS / "6eu7.inc",
+                                      vp=100, vg=-1, vg_hi=-0.95, vg_lo=-1.05))
+    failures += check("6EU7", "Ia @ Va=100", r["ia0"], 0.5e-3, TOL_I)
 
     print("6V6GT @ Va=250, Vg2=250, Vg1=-12.5:")
     r = run_bench(PENTODE_BENCH.format(name="6V6GT", inc=MODELS / "6v6gt.inc",
@@ -217,6 +254,14 @@ def main() -> int:
     failures += check("6L6GC", "Ia", r["ia0"], 72e-3, TOL_I)
     failures += check("6L6GC", "Ig2", r["ig2"], 5e-3, TOL_I)
     failures += check("6L6GC", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 6000e-6, TOL_GM)
+
+    print("7027A @ Va=250, Vg2=250, Vg1=-14:")
+    r = run_bench(PENTODE_BENCH.format(name="7027A", inc=MODELS / "7027a.inc",
+                                       vp=250, vg2=250, vg1=-14,
+                                       vg_hi=-13.95, vg_lo=-14.05))
+    failures += check("7027A", "Ia", r["ia0"], 72e-3, TOL_I)
+    failures += check("7027A", "Ig2", r["ig2"], 5e-3, TOL_I)
+    failures += check("7027A", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 6000e-6, TOL_GM)
 
     print("KT66 @ Va=250, Vg2=250, Vg1=-15 (plate/gm anchor):")
     r = run_bench(PENTODE_BENCH.format(name="KT66", inc=MODELS / "kt66.inc",
@@ -314,6 +359,33 @@ def main() -> int:
     failures += check("7199T", "Ia", r["ia0"], 9.0e-3, TOL_I)
     failures += check("7199T", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2100e-6, TOL_GM)
 
+    # ECF82 / 6U8A: dissimilar dual-section bottle — both subckts live in models/ecf82.inc.
+    print("ECF82P @ Va=125, Vg2=110, Vg1=-1:")
+    r = run_bench(PENTODE_BENCH.format(name="ECF82P", inc=MODELS / "ecf82.inc",
+                                       vp=125, vg2=110, vg1=-1.0,
+                                       vg_hi=-0.95, vg_lo=-1.05))
+    failures += check("ECF82P", "Ia", r["ia0"], 9.5e-3, TOL_I)
+    failures += check("ECF82P", "Ig2", r["ig2"], 3.5e-3, TOL_I)
+    failures += check("ECF82P", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 5000e-6, TOL_GM)
+
+    print("ECF82T @ Va=125, Vg=-1:")
+    r = run_bench(TRIODE_BENCH.format(name="ECF82T", inc=MODELS / "ecf82.inc",
+                                      vp=125, vg=-1.0,
+                                      vg_hi=-0.95, vg_lo=-1.05))
+    failures += check("ECF82T", "Ia", r["ia0"], 13.5e-3, TOL_I)
+    failures += check("ECF82T", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 7500e-6, TOL_GM)
+    print("EZ80 @ Va=22.81 (per anode, implied by Philips 4-row system fit):")
+    r = run_bench(RECT_BENCH.format(name="EZ80", inc=MODELS / "ez80.inc", va=22.81))
+    failures += check("EZ80", "Ia", r["ia0"], 90e-3, TOL_I)
+
+    print("EZ80 Philips operating characteristics (50 Hz, 50 uF, 90 mA):")
+    for v_rms, rt, v_out in [(250, 125, 260), (275, 175, 285), (300, 215, 310), (350, 300, 360)]:
+        r = run_bench(RECT_SYSTEM_BENCH.format(
+            name="EZ80", inc=MODELS / "ez80.inc",
+            vpk=v_rms * (2 ** 0.5), rt=rt, cfilt="50u",
+            vtarget=v_out, rload=v_out / 0.09))
+        failures += check("EZ80", f"Vo @ 2x{v_rms}V/{rt}R", r["vavg"], float(v_out), TOL_I)
+
     print("EZ81 @ Va=10 (per anode):")
     r = run_bench(RECT_BENCH.format(name="EZ81", inc=MODELS / "ez81.inc", va=10))
     failures += check("EZ81", "Ia", r["ia0"], 60e-3, TOL_I)
@@ -321,6 +393,10 @@ def main() -> int:
     print("GZ34 @ Va=17 (per plate):")
     r = run_bench(RECT_BENCH.format(name="GZ34", inc=MODELS / "gz34.inc", va=17))
     failures += check("GZ34", "Ia", r["ia0"], 250e-3, TOL_I)
+
+    print("5V4G @ Va=20 (per plate):")
+    r = run_bench(RECT_BENCH.format(name="5V4G", inc=MODELS / "5v4g.inc", va=20))
+    failures += check("5V4G", "Ia", r["ia0"], 145e-3, TOL_I)
 
     print("5Y3GT @ Va=60 (per plate):")
     r = run_bench(RECT_BENCH.format(name="5Y3GT", inc=MODELS / "5y3gt.inc", va=60))

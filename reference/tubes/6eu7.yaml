@@ -1,0 +1,90 @@
+tube: 6eu7
+name: 6EU7
+also_known_as: []
+role: >-
+  Low-noise, low-hum high-mu (µ=100) nine-pin twin triode built for high-gain
+  audio preamplifiers — Gibson's preamp, phase-inverter and oscillator bottle in
+  its early-1960s amplifiers. Electrically it shares the 12AX7's Class A1
+  characteristics (100 µ, 1.2 mA and 1600 µmho at 250 V / −2 V; 0.5 mA and
+  1250 µmho at 100 V / −1 V), but it is not pin-compatible with a 12AX7: its
+  9LS base moves the un-tapped 6.3 V heater to pins 1 and 2 beside an unused
+  pin 3 so the heater leads sit across the socket from the grids, and RCA specs
+  an average equivalent grid-referenced noise and hum voltage of 1.8 µV RMS.
+model:
+  file: models/6eu7.inc
+  anchor: "Va=250 V, Vg=-2 V → Ia=1.2 mA, gm=1600 µmho, µ=100; Va=100 V, Vg=-1 V → Ia=0.5 mA"
+  anchor_source: "RCA 6EU7 data sheet, DATA 1, 8-60 — Characteristics, Class A1 Amplifier (Each Unit)"
+  anchor_source_url: https://frank.pocnet.net/sheets/049/6/6EU7.pdf
+  note: >-
+    Two-point fit following the v1 12AX7 calibration method (METHODOLOGY.md):
+    MU=100 and EX=1.5 are fixed, while KP, KG1 and KVB are fitted so plate
+    current holds both of RCA's tabulated Class A1 columns (250 V / −2 V →
+    1.2 mA and 100 V / −1 V → 0.5 mA) and transconductance hits 1600 µmho at
+    250 V / −2 V. Capacitances are read from RCA DATA 1: grid-to-plate 1.5 pF,
+    grid-to-cathode-and-heater 1.6 pF, plate-to-cathode-and-heater 0.2 pF.
+  corroboration: >-
+    Unfitted check on plate resistance: at 250 V / −2 V the model reads
+    61.5 kΩ against RCA's printed 62.5 kΩ (1.6% low). RCA's average plate
+    characteristics chart (92CM-10470, DATA 2, 8-60) also lands near 1.2 mA at
+    Eb=250 V, Ec=−2 V.
+  known_limitation: >-
+    Transconductance at the 100 V / −1 V column reads 800 µmho against RCA's
+    printed 1250 µmho (36% low) — the same inherent single-exponent Koren limit
+    documented for the 12AX7 two-point fit, while plate current is exact at both
+    tabulated operating points. Large-signal curve shape is approximate, and
+    grid current and heater warm-up are not modelled.
+max_ratings:
+  note: >-
+    Design-maximum values, each unit (RCA DATA 1, 8-60). Unlike the design-centre
+    300 V / 1.0 W ratings on early 12AX7 sheets, RCA publishes design-maximum
+    ceilings of 330 V plate and 1.2 W plate dissipation.
+  items:
+    - { label: "Plate voltage", value: "330 V" }
+    - { label: "Grid voltage, negative-bias value", value: "55 V" }
+    - { label: "Grid voltage, positive-bias value", value: "0 V" }
+    - { label: "Plate dissipation", value: "1.2 W" }
+    - { label: "Peak heater-cathode voltage, heater negative with respect to cathode", value: "200 V" }
+    - { label: "Peak heater-cathode voltage, heater positive with respect to cathode", value: "200 V (DC component 100 V max)" }
+  limits:
+    plate_dissipation_w: 1.2
+    plate_voltage_v: 330
+  rating_system: design-maximum
+  source: "RCA 6EU7 data sheet, DATA 1, 8-60 — Amplifier Class A1, maximum ratings (design-maximum values), values for each unit"
+  source_url: https://frank.pocnet.net/sheets/049/6/6EU7.pdf
+basing:
+  code: 9LS
+  base: noval-b9a
+  view: bottom
+  source: >-
+    RCA 6EU7 data sheet, DATA 1, 8-60 — "Base: Small-Button Noval 9-Pin (JEDEC
+    No. E9-1)", "Basing Designation for BOTTOM VIEW ... 9LS", with the terminal
+    list reproduced below pin for pin. Pins 1 and 2 carry the 6.3 V heater with
+    no centre tap, pin 3 has no connection, Unit No. 2 sits on pins 4/5/6
+    (cathode/grid/plate) and Unit No. 1 sits on pins 7/8/9 (plate/grid/cathode).
+  pins:
+    1: { element: heater }
+    2: { element: heater }
+    3: { element: nc }
+    4: { element: cathode, unit: 2 }
+    5: { element: grid, unit: 2 }
+    6: { element: plate, unit: 2, hv: true }
+    7: { element: plate, unit: 1, hv: true }
+    8: { element: grid, unit: 1 }
+    9: { element: cathode, unit: 1 }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.3
+      legs: [[1], [2]]
+  source: >-
+    RCA 6EU7 data sheet, DATA 1, 8-60, General Data — "Heater, for Unipotential
+    Cathodes: Voltage (AC or DC) 6.3 ± 10% volts, Current at 6.3 volts 0.3 amp",
+    with the 9LS bottom-view basing diagram assigning Pin 1 and Pin 2 to the
+    heater with no centre tap.
+  source_url: https://frank.pocnet.net/sheets/049/6/6EU7.pdf
+used_in: ["ga40t"]
+datasheets:
+  - publisher: RCA
+    designation: 6EU7
+    url: https://frank.pocnet.net/sheets/049/6/6EU7.pdf
+    confidence: high

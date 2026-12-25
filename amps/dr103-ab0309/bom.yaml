@@ -1,0 +1,126 @@
+# Parts list for the Hiwatt DR103 Two-Input Revision (S/No. AB0309 Onwards) —
+# 100 W head, two channels, 4x ECC83 preamp (per Issue 4 schematic), 4x EL34
+# matched output quartet, full-wave silicon bridge rectifier.
+# Values are read directly from the three dated factory schematics and the
+# specification page in the Biacrown / Audio Brothers DR103 owner's manual
+# (el34world.com archive, Hiwatt_100w_dr103.pdf). None of the sheets print
+# component reference designators; designators here are functional (role-coded).
+notes: "Values are read from three dated Hiwatt factory sheets in the DR103 owner's manual: Power Supply (Drawn 22/11/94, Issue 3.), Preamplifier (Drawn 19/05/95, Issue 4. S/No. AB0309 Onwards) and Output Stage (Drawn 25/04/94, Issue 1.), plus the manual's DR103 SPECIFICATION page. What the sheets leave open or contradict: (1) The Issue 4 preamp schematic prints \"VALVES V1,V2,V3,V4 = ECC83\", whereas the specification page lists 3 × ECC83 for V1–V3 and 1 × ECC81 for V4; this list follows the preamp schematic. (2) A narrow vertical scan gap on the preamp sheet clips the \"p\" of C12 (1000 pF) and the \"K\" of RKCF (220 kΩ), and clips lettering on the output sheet. (3) Pages are numbered as in the PDF: 1 is the cover. Page 4 draws open NORMAL INPUT and BRILLIANT INPUT terminals with neither input jacks nor input grid-leak resistors shown; J1 and J2 are added on the schematic as open jack terminals, and no unprinted grid-leak resistors are invented here. (4) No HT supply voltage, no heater winding, no valve pin numbers, no preamp resistor wattages and no voltage ratings for C21/C22 (32 µF / 16 µF) or the 100 Ω screen stoppers are printed. (5) On Page 3 the bias filter capacitor C23 (100 µF · 63 V) is drawn with the same thick-bar-up electrolytic symbol as the positive-rail cans; electrically its positive lead goes to ground and its negative lead to the −38 V rail. (6) The manual has no layout page, so the clockwise end of each pot and the valve pin numbers are our reading; the sheet letters the valve halves (V1a, V1b and so on) but not their pins."
+items:
+  # --- inputs (V1) ---
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Normal input — Page 4 draws one open terminal (\"NORMAL INPUT\") with neither jack nor grid-leak resistor shown" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Brilliant input — Page 4 draws one open terminal (\"BRILLIANT INPUT\") with neither jack nor grid-leak resistor shown" }
+  # --- V1 ECC83 input valve, shared cathode linked via "From V1a" ---
+  - { ref: RL1, part: "Resistor", value: "220 kΩ", role: "V1A plate load (Normal) to the 16 µF preamp rail (160 V printed at plate)" }
+  - { ref: RL2, part: "Resistor", value: "220 kΩ", role: "V1B plate load (Brilliant) to the 16 µF preamp rail" }
+  - { ref: RK1, part: "Resistor", value: "1.5 kΩ", role: "Shared V1 cathode bias — V1A joins V1B's cathode via the sheet's \"From V1a\" arrow" }
+  - { ref: C1, part: "Electrolytic capacitor", value: "100 µF · 10 V", role: "Shared V1 cathode bypass (\"100uF 10V\")" }
+  # --- interstage couplers and channel volumes ---
+  - { ref: C2, part: "Coupling capacitor", value: "0.022 µF", role: "V1A plate → Normal volume (\"22nF\")" }
+  - { ref: VR1, part: "Log potentiometer", value: "470 kΩ", role: "Normal volume (\"470K log NORMAL VOLUME\"); clockwise lug at the signal end (our reading: no direction is printed)" }
+  - { ref: C3, part: "Coupling capacitor", value: "0.001 µF", role: "V1B plate → Brilliant volume (\"1000pF\")" }
+  - { ref: VR2, part: "Log potentiometer", value: "470 kΩ", role: "Brilliant volume (\"470K log BRILLIANT VOLUME\"); clockwise lug at the signal end (our reading: no direction is printed)" }
+  # --- V2 ECC83 common-plate dual mixer ---
+  - { ref: RL3, part: "Resistor", value: "100 kΩ", role: "Shared plate load for V2A and V2B to the 32 µF rail (140 V printed at shared plate)" }
+  - { ref: RK2A, part: "Resistor", value: "1 kΩ", role: "V2A cathode bias (Normal mixer), unbypassed" }
+  - { ref: RK2B, part: "Resistor", value: "1 kΩ", role: "V2B cathode bias (Brilliant mixer)" }
+  - { ref: C4, part: "Film capacitor", value: "0.047 µF", role: "V2B cathode bypass (\"47nF\")" }
+  # --- plate-driven Hiwatt passive tone stack & master volume ---
+  - { ref: RSL, part: "Resistor", value: "100 kΩ", role: "Tone-stack slope resistor from V2 shared plate to C5 and C6" }
+  - { ref: C5, part: "Film capacitor", value: "0.047 µF", role: "Slope foot → middle/bass junction (\"47nF\")" }
+  - { ref: C6, part: "Film capacitor", value: "0.047 µF", role: "Slope foot → ground (\"47nF\")" }
+  - { ref: C7, part: "Capacitor", value: "0.001 µF", role: "V2 shared plate → treble-branch junction (\"1000pF\")" }
+  - { ref: C8, part: "Capacitor", value: "220 pF", role: "Treble-branch junction → top lug of treble pot (\"220pF\")" }
+  - { ref: RTB, part: "Resistor", value: "220 kΩ", role: "Treble-branch junction → bottom lug of treble pot" }
+  - { ref: VR3, part: "Linear potentiometer", value: "220 kΩ", role: "Treble (\"TREBLE 220K lin\"); clockwise lug at the 220 pF end, which gives more treble (our reading: no direction is printed)" }
+  - { ref: RTM, part: "Resistor", value: "22 kΩ", role: "Treble bottom lug → middle pot top lug" }
+  - { ref: VR4, part: "Linear potentiometer", value: "100 kΩ", role: "Middle (\"MIDDLE 100K lin\") — wired as a rheostat, wiper strapped to its top lug, taken as the clockwise one: full resistance gives more midrange (our reading: no direction is printed)" }
+  - { ref: C9, part: "Capacitor", value: "0.001 µF", role: "Shunt capacitor across middle pot (\"1000pF\")" }
+  - { ref: VR5, part: "Log potentiometer", value: "470 kΩ", role: "Bass (\"BASS 470K log\") — wired as a rheostat, wiper strapped to its top lug, taken as the clockwise one: full resistance gives more bass (our reading: no direction is printed)" }
+  - { ref: RMV1, part: "Resistor", value: "22 kΩ", role: "Treble wiper → master volume top lug" }
+  - { ref: VR6, part: "Linear potentiometer", value: "220 kΩ", role: "Master volume (\"220K lin MASTER VOLUME\"); clockwise lug at the signal end (our reading: no direction is printed)" }
+  # --- V3 ECC83 driver + DC-reference cathode follower ---
+  - { ref: RL4, part: "Resistor", value: "100 kΩ", role: "V3A plate load (driver) to the 16 µF preamp rail via the top-border bus" }
+  - { ref: RK3, part: "Resistor", value: "1.5 kΩ", role: "V3A cathode bias, unbypassed" }
+  - { ref: RBG1, part: "Resistor", value: "1 MΩ", role: "16 µF preamp rail → V3B grid (upper leg of the DC bias divider)" }
+  - { ref: RBG2, part: "Resistor", value: "220 kΩ", role: "V3B grid → ground (lower leg of the DC bias divider)" }
+  - { ref: RKCF, part: "Resistor", value: "220 kΩ", role: "V3B cathode-follower load to ground (trailing \"K\" clipped by vertical scan gap); cathode supplies DC bias to both V4 grids" }
+  - { ref: C10, part: "Coupling capacitor", value: "0.047 µF", role: "V3A plate → V4A grid (\"47nF\")" }
+  - { ref: RS4, part: "Resistor", value: "100 kΩ", role: "V4A grid leak from C10 / V4A grid junction to V3B cathode" }
+  # --- V4 ECC83 long-tailed-pair phase inverter ---
+  - { ref: RLA, part: "Resistor", value: "82 kΩ", role: "V4A plate load to HT3 — drives OUTPUT 1 (V5 and V6)" }
+  - { ref: RLB, part: "Resistor", value: "91 kΩ", role: "V4B plate load to HT3 — drives OUTPUT 2 (V7 and V8)" }
+  - { ref: RGB, part: "Resistor", value: "1 MΩ", role: "V4B grid leak to V3B cathode" }
+  - { ref: C11, part: "Film capacitor", value: "0.1 µF · 160 V", role: "V4B grid → feedback junction (\"100nF 160V\")" }
+  - { ref: RTAIL, part: "Resistor", value: "22 kΩ", role: "V4 shared cathode → feedback junction" }
+  - { ref: RT2, part: "Resistor", value: "2.2 kΩ", role: "Feedback junction → ground" }
+  # --- presence and negative feedback ---
+  - { ref: C12, part: "Capacitor", value: "0.001 µF", role: "V3A plate → presence pot counter-clockwise lug (\"1000pF\"; the \"p\" is clipped by the vertical scan gap)" }
+  - { ref: VR7, part: "Linear potentiometer", value: "100 kΩ", role: "Presence (\"PRESENCE 100K lin\"); clockwise lug at the C13 end, where the wiper shunts treble out of the feedback and the amp gets brighter (our reading: no direction is printed)" }
+  - { ref: RPG, part: "Resistor", value: "470 Ω", role: "Presence wiper → ground (\"470R\")" }
+  - { ref: C13, part: "Film capacitor", value: "0.1 µF", role: "Presence pot clockwise lug → feedback junction (\"100nF\")" }
+  - { ref: RNFB, part: "Resistor", value: "10 kΩ", role: "Negative feedback from the 16 Ω output-transformer tap to the feedback junction (\"10K / 16 OHM FEEDBACK\")" }
+  - { ref: RPD, part: "Resistor", value: "470 Ω", role: "Feedback-junction shunt leg, in series with C14 (\"470R\")" }
+  - { ref: C14, part: "Film capacitor", value: "0.01 µF", role: "Feedback-junction shunt leg to ground (\"10nF\")" }
+  # --- output stage (V5–V8 EL34 matched) ---
+  - { ref: C15, part: "Coupling capacitor", value: "0.047 µF · 400 V", role: "V4A (82 kΩ) plate → OUTPUT 1 / INPUT 1 (V5 and V6 grid line; \"47nF 400V\")" }
+  - { ref: C16, part: "Coupling capacitor", value: "0.047 µF · 400 V", role: "V4B (91 kΩ) plate → OUTPUT 2 / INPUT 2 (V7 and V8 grid line; \"47nF 400V\")" }
+  - { ref: RGL1, part: "Resistor", value: "100 kΩ", role: "V5/V6 grid leak (INPUT 1) to fixed-bias rail (−38 V)" }
+  - { ref: RGL2, part: "Resistor", value: "100 kΩ", role: "V7/V8 grid leak (INPUT 2) to fixed-bias rail (−38 V)" }
+  - { ref: RS5, part: "Resistor", value: "22 kΩ", role: "V5 control-grid stopper" }
+  - { ref: RS6, part: "Resistor", value: "22 kΩ", role: "V6 control-grid stopper" }
+  - { ref: RS7, part: "Resistor", value: "22 kΩ", role: "V7 control-grid stopper" }
+  - { ref: RS8, part: "Resistor", value: "22 kΩ", role: "V8 control-grid stopper" }
+  - { ref: RSCR, part: "Power resistor", value: "470 Ω · 10 W", role: "Shared screen-supply dropper from HT2 to the four screen-grid stoppers (\"470R 10W\")" }
+  - { ref: RSC5, part: "Resistor", value: "100 Ω", role: "V5 screen-grid stopper from the shared screen bus (\"100R\"; no wattage printed)" }
+  - { ref: RSC6, part: "Resistor", value: "100 Ω", role: "V6 screen-grid stopper from the shared screen bus (\"100R\"; no wattage printed)" }
+  - { ref: RSC7, part: "Resistor", value: "100 Ω", role: "V7 screen-grid stopper from the shared screen bus (\"100R\"; no wattage printed)" }
+  - { ref: RSC8, part: "Resistor", value: "100 Ω", role: "V8 screen-grid stopper from the shared screen bus (\"100R\"; no wattage printed)" }
+  # --- power supply (Issue 3, Drawn 22/11/94) ---
+  - { ref: D1, part: "Silicon rectifier diode", value: "1N5408", role: "HT full-wave bridge rectifier (HT winding end A to the positive side)" }
+  - { ref: D2, part: "Silicon rectifier diode", value: "1N5408", role: "HT full-wave bridge rectifier (HT winding end B to the positive side)" }
+  - { ref: D3, part: "Silicon rectifier diode", value: "1N5408", role: "HT full-wave bridge rectifier (negative side to HT winding end A)" }
+  - { ref: D4, part: "Silicon rectifier diode", value: "1N5408", role: "HT full-wave bridge rectifier (negative side to HT winding end B)" }
+  - { ref: C17, part: "Electrolytic capacitor", value: "220 µF · 350 V", role: "Pre-standby reservoir, upper half of series pair" }
+  - { ref: C18, part: "Electrolytic capacitor", value: "220 µF · 350 V", role: "Pre-standby reservoir, lower half of series pair" }
+  - { ref: RB3, part: "Resistor", value: "220 kΩ", role: "Reservoir voltage-equalising / bleeder resistor across C17" }
+  - { ref: RB4, part: "Resistor", value: "220 kΩ", role: "Reservoir voltage-equalising / bleeder resistor across C18" }
+  - { ref: RD1, part: "Power resistor", value: "100 Ω · 5 W", role: "Dropper HT1 (plates) → HT2 (screens; \"100R 5W\")" }
+  - { ref: RD2, part: "Power resistor", value: "1 kΩ · 1 W", role: "Dropper HT2 → HT3 (PI plate loads; \"1K 1W\")" }
+  - { ref: C19A, part: "Electrolytic capacitor", value: "50 µF · 450 V", role: "HT2 filter — stacked with C19B on top of C20" }
+  - { ref: C19B, part: "Electrolytic capacitor", value: "50 µF · 450 V", role: "HT3 filter — shares C19A's negative junction stacked on C20" }
+  - { ref: RB5, part: "Resistor", value: "220 kΩ", role: "Voltage-equalising resistor across C19A (HT2 to shared midpoint)" }
+  - { ref: C20, part: "Electrolytic capacitor", value: "220 µF · 350 V", role: "Lower filter capacitor of the HT2/HT3 stack, shared midpoint to ground" }
+  - { ref: RB6, part: "Resistor", value: "220 kΩ", role: "Voltage-equalising resistor across C20 (shared midpoint to ground)" }
+  - { ref: RD3, part: "Resistor", value: "10 kΩ", role: "Preamp dropper HT3 → V2 common-plate rail (BP4; no wattage printed)" }
+  - { ref: C21, part: "Electrolytic capacitor", value: "32 µF", role: "V2 rail filter capacitor to ground (\"32uF\"; no voltage rating printed)" }
+  - { ref: RD4, part: "Resistor", value: "10 kΩ", role: "Preamp dropper BP4 → V1/V3 rail (BP5; no wattage printed)" }
+  - { ref: C22, part: "Electrolytic capacitor", value: "16 µF", role: "V1/V3 rail filter capacitor to ground (\"16uF\"; no voltage rating printed)" }
+  # --- fixed-bias supply (separate bias winding on TH7548/5) ---
+  - { ref: RB1, part: "Power resistor", value: "1 kΩ · 1 W", role: "Bias-supply series resistor off the dedicated bias winding (\"1K 1W\")" }
+  - { ref: D5, part: "Silicon rectifier diode", value: "1N5408", role: "Bias half-wave rectifier (cathode toward AC winding, anode toward −38 V rail)" }
+  - { ref: C23, part: "Electrolytic capacitor", value: "100 µF · 63 V", role: "Bias filter capacitor — positive lead to ground, negative lead to −38 V (Page 3 draws the generic thick-bar-up cap symbol)" }
+  - { ref: RB2, part: "Resistor", value: "47 kΩ", role: "Bias-supply load / bleeder resistor to ground — non-adjustable fixed bias (\"BIAS (-38V)\")" }
+  # --- valves ---
+  - { ref: V1, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Input valve — V1A Normal, V1B Brilliant, shared cathode via \"From V1a\"" }
+  - { ref: V2, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Common-plate dual-triode mixer — V2A Normal (1 kΩ), V2B Brilliant (1 kΩ || 0.047 µF)" }
+  - { ref: V3, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Driver (V3A) and DC-reference cathode follower (V3B) for V4 grid bias" }
+  - { ref: V4, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Long-tailed-pair phase inverter — ECC83 per Issue 4 schematic; manual specification page lists ECC81 (see notes)" }
+  - { ref: V5, part: "Power tube", value: "EL34", role: "Matched push-pull parallel output, upper pair (INPUT 1); suppressor tied to grounded cathode" }
+  - { ref: V6, part: "Power tube", value: "EL34", role: "Matched push-pull parallel output, upper pair (INPUT 1); suppressor tied to grounded cathode" }
+  - { ref: V7, part: "Power tube", value: "EL34", role: "Matched push-pull parallel output, lower pair (INPUT 2); suppressor tied to grounded cathode" }
+  - { ref: V8, part: "Power tube", value: "EL34", role: "Matched push-pull parallel output, lower pair (INPUT 2); suppressor tied to grounded cathode" }
+  # --- transformers and chassis hardware ---
+  - { ref: T1, part: "Power transformer", value: "TYPE TH7548/5", role: "Mains transformer, 100 / 117.5 / 225 / 250 V primary taps, un-tapped HT secondary for bridge rectifier, dedicated grounded bias winding (heater winding not drawn)" }
+  - { ref: T2, part: "Output transformer", value: "TYPE TH7549/2", role: "Output transformer, 4 / 8 / 16 Ω secondary taps, feedback off 16 Ω tap" }
+  - { ref: F1, part: "Fuse", value: "3.15 A / 6.3 A slow-blow", role: "Mains fuse (\"3.15A (6.3A)\" on Page 3; spec page specifies 3.15 A (T) slowblow for 225/250 V and 6.3 A (T) slowblow for 100/117.5 V)" }
+  - { ref: F2, part: "Fuse", value: "3.15 A slow-blow", role: "HT fuse (\"H.T.FUSE 3.15A\" on Page 3; spec page specifies 3.15 A (T) slowblow), between bridge negative and chassis ground" }
+  - { ref: SW1A, part: "Toggle switch", value: "DPST", role: "Mains power switch, Live (Hot) pole (switch type not printed)" }
+  - { ref: SW1B, part: "Toggle switch", value: "DPST", role: "Mains power switch, Neutral pole (ganged with SW1A)" }
+  - { ref: SW2, part: "Toggle switch", value: "SPST", role: "HT standby switch (type not printed), between pre-standby reservoir stack and HT1" }
+  - { ref: LP1, part: "Neon indicator", value: "mains neon", role: "Mains pilot indicator (\"MAINS NEON\"), across the 250 V primary tap and switched neutral" }
+  - { ref: SEL2, part: "Voltage selector", value: "100/117.5/225/250 V", role: "Four-position primary tap selector feeding the mains transformer primary from fused Live; the sheet draws it at 250 V" }
+  - { ref: SEL1, part: "Rotary switch", value: "3-position", role: "Speaker impedance selector: feeds both speaker jacks from the 16, 8 or 4 Ω tap of T2 (\"SELECTOR\"; the sheet draws it at 16). The feedback stays on the 16 Ω end" }
+  - { ref: JO1, part: "Jack socket", value: "1/4 in", role: "Upper speaker jack; its tip contact runs to the lower jack's sleeve contact. Its own sleeve contact is drawn unused" }
+  - { ref: JO2, part: "Jack socket", value: "1/4 in", role: "Lower speaker jack, in parallel with the upper one. Its tip contact is drawn unused" }
+  - { ref: JO2S, part: "Jack contact", value: "part of JO2", role: "Sleeve contact of JO2, closed with no plug in it: with both jacks empty it shorts the speaker line to ground through JO1's tip contact" }

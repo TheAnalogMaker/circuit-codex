@@ -1,0 +1,51 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ga77"
+name_style: "Gibson GA-77 Vanguard-style"
+family: other
+era:
+  # The archived Gibson GA-77 Vanguard drawing is undated and prints no drawing
+  # number or revision box. The 1954–1961 production span comes from the Blue
+  # Book of Guitar Values cited below (which also notes the added "fidelity"
+  # control from 1958 — matching the 50 Ω + 0.1 µF presence network on V3A's
+  # cathode on this sheet).
+  start: 1954
+  end: 1961
+wattage: 25
+tubes: [12AY7, 12AX7, 12AU7, 5881, 5881, 5V4G]
+topology:
+  rectifier: { kind: tube, type: "5V4G" }
+  bias: fixed
+  phase_inverter: cathodyne
+  tone_stack: cathode-follower-tb
+lineage:
+  derived_from: []
+  influenced: ["ac30-top"]
+conventions:
+  designators: functional   # factory sheet letters only the tubes (V1–V6) and switch S1 (S1A/S1B); passive designators carry role codes
+  notation: us
+sources:
+  - desc: "Gibson, \"Gibson GA-77 Vanguard\" schematic (undated; the caption is in a different typeface from the drawing and may have been added to the scan). Supplies the tube complement (12AY7, 12AX7, 12AU7, two 5881, 5V4G), every printed component value, the three-position power/standby switch (S1A/S1B), the switching extension-speaker jacks, the negative-bias tap and −50 V heater center-tap elevation, and the annotated working voltages. Three drawn passives carry no printed value on this copy: V2A's cathode bypass electrolytic and both V3B's cathodyne self-bias cathode resistor and grid leak. Two cathode voltages carry misplaced decimal points (\"1.70V\" at V2B and \"12.5V\" at V3B), and the sheet prints no tabulated measurement convention, transformer part numbers, resistor wattages, capacitor voltage ratings or potentiometer tapers. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/gibsonamps/ga77_vanguard.pdf"
+  - desc: "Blue Book of Guitar Values, \"Gibson Electric Tube Amplifiers: GA (GA-55 - GA-79) Series\". Supplies the GA-77 Vanguard's 25 W output rating, its 1954–1961 production span, 1,220 shipped, its 15-inch speaker, and the addition of a fidelity control from 1958. Its valve list prints \"6L6\" and \"5V4\" where the archived schematic letters 5881 and 5V4G."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-55-ga-79-series/models"
+  - desc: "Vox AC50 archive, \"The Vox AC50 Amplifier - introduction\". Supplies the historical note, credited to Glen Lambert, that Dick Denney borrowed the Vox AC30's 1961 Top Boost tone stack from the Gibson GA-77 Vanguard."
+    url: "https://www.voxac50.org.uk/ac50_introduction.htm"
+  - desc: "RCA, \"5V4-G\" data sheet (Sept. 2, 1941, \"Full-Wave High-Vacuum Rectifier\"). Supplies the 5L octal basing (pin 2 heater, pin 4 plate #2, pin 6 plate #1, pin 8 heater and cathode, 5.0 V / 2.0 A heater), maximum ratings (1400 V PIV, 175 mA DC output, 375 V RMS per plate condenser-input), and the average plate characteristic (chart 92C-6110) behind the site's open (CC0) 5V4G rectifier model."
+    url: "https://frank.pocnet.net/sheets/049/5/5V4G.pdf"
+  - desc: "RCA, \"12AU7A\" data sheet (7-61) for the 9A basing, and RCA Receiving Tube Manual RC-19 (1959) for the average characteristics behind the site's open (CC0) 12AU7 model."
+    url: "https://frank.pocnet.net/sheets/049/1/12AU7A.pdf"
+verification:
+  status: draft   # Three honest reasons this entry stays draft:
+                  # (1) The archived drawing leaves three passives unlabeled
+                  # (V2A's cathode bypass electrolytic, plus V3B's cathodyne
+                  # self-bias resistor and grid leak); the DC netlist uses
+                  # our own estimates: 1.5 kΩ for RKA, 80 Ω for the choke L1
+                  # and 110 Ω for the output transformer, the last two sized
+                  # to the printed drops.
+                  # (2) Two printed cathode voltages are decimal-point
+                  # misprints ("1.70V" on V2B for ~170 V and "12.5V" on V3B
+                  # for ~125 V) and are marked disputed rather than edited.
+                  # (3) The sheet is undated, prints no tabulated measurement
+                  # convention, and has no factory board layout to cross-check.
+added: 2026-12-25
+contributors: [TheAnalogMaker]

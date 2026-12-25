@@ -98,3 +98,149 @@ The comparison above missed that the lugs of the Bass control were numbered so t
 less bass. The factory drawings print no direction. We calculated the response: at 50 Hz, bass is
 about 19 dB stronger with the wiper at the earthed end, so that end is now clockwise. The connections
 are the same as before. This applies to the AC50 Mark I, AC50/4 Mark III and AC100. Only this control was looked at again.
+### Princeton 5B2 (undated Fender sheet, schematic with a parts legend)
+
+Every value and connection matched. Fixed:
+
+- The Tone control was drawn so that clockwise was darker. The sheet prints no direction. Clockwise
+  is now the bright end, and the page says that the direction of both controls is our reading.
+- Text the sheet does not support is gone: a "misprint" theory about one resistor, the speaker type,
+  and a claimed link to a later amp.
+
+Open: the ¼ Meg plate resistors and one item number are blotted, so both are probable readings.
+The sheet prints no voltages. Ours are simulated from an assumed 340 V supply.
+
+### 5C2 Princeton (Fender sheet G-DH, schematic only)
+
+The part values match the factory drawing.
+
+Fixed:
+
+- One side of the output transformer's speaker winding was grounded. The drawing takes both leads to
+  the speaker only, and puts a ground on the speaker's frame.
+- Turning up the Tone control dulled the sound. The small bright capacitor is now at the clockwise
+  end. The drawing marks no direction, so that is our reading.
+- The Princeton history gave the wrong preamp change from the 5B2 (the 6SL7 became a 6SC7).
+
+Open: the drawing prints no voltages. Ours are simulated from an assumed 340 V supply.
+
+### Silvertone 1483 (Sears schematic for chassis 185.11030; schematic with a tube-position sketch)
+
+The connections and part values match the factory drawing.
+
+Fixed:
+
+- The output transformer was listed with a 230 Ω primary impedance. The drawing letters 230 Ω beside
+  each half of the winding, which is its DC resistance. No impedance is printed, so we now give none.
+- A speaker plug and a grid-resistor limit with no source were removed.
+- Control direction, the job of the switch across the output grids and the 5 W rating of the cathode
+  resistor are labelled as our reading.
+
+Open: the printed preamp and driver voltages do not agree with the printed resistors, so the simulated
+figures differ from them by up to 19 %. The choke across the speaker has no printed value.
+
+### B-12-XT Portaflex (Ampeg sheet dated 5-67; schematic only)
+
+Fixed:
+
+- The extension speaker jack was wired so that it shorted the output transformer's 8 Ω tap with no
+  plug in.
+- The Dimension (reverb) control had its wiper and end lug exchanged.
+- Two values were wrong: a bias resistor (100K, not 10K) and a capacitor at the echo unit (.02 µF, not .2).
+- Intensity and Speed now rise clockwise. The sheet prints no direction, so that is our reading.
+- The output plates were simulated at 500 V. The sheet prints 490 V.
+- One capacitor was drawn so close to a wire that it looked shorted.
+
+Open: one bias resistor reads 56K but could be 36K, and we take the 16 Ω speaker contact to be the
+one made with no plug in. In the driver stage the simulated plate and screen are about 25 % above the
+printed figures.
+
+### AC80/100 (JMI OS/036, 26 September 1963; schematic only)
+
+Every connection matched. Fixed:
+
+- The Bass control's lugs were numbered so that clockwise gave less bass. The sheet prints no
+  direction, so clockwise = more bass is our reading.
+- The rectifiers were listed as BY108. The sheet most likely reads BY100; its last figure is clotted.
+- One capacitor was called unreadable. It reads .1 µF, 1000 V.
+- The page now says that the 1965 AC100/2 sheet carries the same drawing number.
+
+Open: a few cathode voltages are blotted. The sheet joins the pilot lamp to two points of its heater
+winding; we draw one reading.
+
+### GA-40T (Gibson schematic, one page, no layout)
+
+Apart from the mains voltage, the part values match the factory drawing.
+
+Fixed:
+
+- The input jacks' switch contacts were wired so that an unused jack loaded the other. They run in series
+  and ground the tube's grid when both jacks are empty.
+- The polarity switch had one position wired. It has two, one for each mains lead.
+- Tone, Speed and the internal tremolo trim worked backwards. The drawing marks no direction, so
+  clockwise for more is our reading.
+- The mains voltage is 117 V, not 119 V.
+
+Open: the first digit of R50 cannot be read (we give 4.7K) and R4 is blurred (1.5K fits the printed
+voltages). The two printed second-stage plate voltages cannot hold with the resistors as drawn, so the
+sheet shows our simulated figure there.
+
+### GA-77 Vanguard (Gibson schematic, one page, no layout)
+
+The connections and part values match the factory drawing.
+
+Fixed:
+
+- Turning up the Bass control cut the bass. By calculation the grounded end gives the most bass, so
+  that end is now clockwise. The drawing marks no direction, so this is our reading.
+- The output plates were simulated at the 425 V screen supply. The drawing prints 420 V at the plates.
+- Three values the drawing leaves blank are labelled as our estimates.
+
+Open: two printed cathode voltages (1.70 V and 12.5 V) cannot be right for those stages, so the sheet
+shows our simulated figures. A 50 Ω control is clearly printed but would do almost nothing.
+
+### AC4 (JMI drawing OS/051, issue 2, schematic only)
+
+Fixed:
+
+- Both input jacks were drawn with a contact that grounds the tip when empty. The drawing shows plain
+  two-contact jacks.
+- The mains switch was in one wire. The drawing switches both.
+- Turning up the Tone control dulled the sound. The drawing marks no direction, so clockwise for
+  brighter is our reading.
+- The heater winding is 6.5 V, not 6.3 V.
+
+Open: the output valve's cathode resistor reads 150 or 180 Ω. We use 180, which fits the printed 8.5 V.
+The wire from the tremolo oscillator to the valve it drives is missing from this scan, and the
+printed voltages agree with our joining it. The simulated EF86 anode is 84 V against 215 V printed,
+which comes from our model of that valve.
+
+### AC15 second circuit (JMI drawing OS/005, schematic only)
+
+Fixed:
+
+- The tremolo oscillator's cathode was grounded. The drawing joins it to the cathode of the EF86, so the
+  two valves share one resistor.
+- The Channel II Tone control is read as 250K, not 500K. The figure is worn and 500K is possible.
+- A working voltage we gave for the output cathode capacitor cannot be read, so it is removed.
+
+Open: the scan is worn. We read Channel I's cathode resistor as 820 Ω, though it looks like 320, and
+three capacitor values are also uncertain. The parts list marks each one. The drawing prints no
+voltages, so ours are simulated from an assumed 315 V supply.
+
+### DR103 two-input (Hiwatt sheets of 1994 and 1995, serial AB0309 onwards; schematics only)
+
+The connections and part values match the three factory sheets.
+
+Fixed:
+
+- Turning up the Presence control dulled the sound. The end that goes to the feedback line is now
+  clockwise. The sheets mark no direction, so this is our reading.
+- The impedance selector and the two speaker jacks were only named in a note. They are now drawn. With
+  both jacks empty the output is shorted, as the factory sheet has it.
+- The bias voltage was shown as a printed reading at an output valve's grid. The sheet prints it at the
+  bias supply only.
+
+Open: the sheets print no main supply voltage, and we assume 460 V. The simulated first-stage plate is
+215 V against 160 V printed, and the second 165 V against 140 V. No single supply voltage fits both.
+The manual names V4 as ECC83 on the schematic and ECC81 on the specification page; we follow the schematic.
