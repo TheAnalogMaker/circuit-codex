@@ -6,7 +6,7 @@ facts on JMI drawing OS/044 ("AC 50 AMPLIFIER CIRCUIT", archived at
 voxac50.org.uk). Nothing is traced: this is a clean redraw from the values
 that sheet prints.
 
-Designators R1–R20 and VR1 are printed on OS/044; unnumbered parts continue
+Designators R1–R20 and VR1 are handwritten on the archived OS/044; unnumbered parts continue
 the same sequential numbering (R21–R30, C1–C18, VR2–VR4, V1–V6, D1, PL1, CH1,
 T1, T2, F1, F2, SW1a/SW1b, J1–J2). Decimal component notation matches OS/044.
 """
@@ -19,7 +19,7 @@ s = Sch()
 
 # ============================== NOTES ======================================
 s.note(
-    "Drawn from JMI OS/044 ('AC 50 AMPLIFIER CIRCUIT'). Only R1–R20 and VR1 are numbered on OS/044; "
+    "Drawn from JMI OS/044 ('AC 50 AMPLIFIER CIRCUIT'). R1–R20 and VR1 are handwritten on the archived copy; "
     "all other designators are ours. Rails: B+1 (reservoir, assumed 440 V — not printed), B+2 (post-choke), "
     "B+3 (PI), B+4 (V2), B+5 (V1). Fixed bias: −32 to −35 V printed (modelled at −33.5 V)."
 )
@@ -29,14 +29,13 @@ s.note(
     "and no resistor wattages beyond 22 Ω 6 W (R26) and 800 Ω 5 W (R25) are printed."
 )
 s.note(
-    "OS/044 draws bias diode D1 reversed (pointing into C17), contradicting the printed −/+ marks on C17/C18 "
-    "and the −32 to −35 V rail label; D1 is drawn here pointing left to produce the negative rail. "
-    "VR4's bottom lug is left open as drawn (fail-safe rheostat via R30). No standby switch or pilot lamp is drawn."
+    "CH1 is read as 8 H; a dot before the 8 on OS/044 leaves .8 H possible. No type is printed for bias diode D1. "
+    "VR4's bottom lug is left open as drawn (fail-safe rheostat via R30). No standby switch is drawn, and no lamp but the neon."
 )
 s.note(
     "Mains selector takes fused L to the 115, 160, 205, 225 or 245 V tap (T1 primary). "
-    "Heater windings (5 V GZ34; 6.3 V 3 A and 6.3 V 2 A, both centre-tapped to chassis) are omitted from the drawing. "
-    "T2 secondary is drawn as bare 15 Ω / 8 Ω / common terminals (no speaker jack)."
+    "Heater windings (GZ34, voltage not printed; 6.3 V 3 A and 6.3 V 2 A, both centre-tapped to chassis) are omitted from the drawing. "
+    "OS/044 draws separate bare 15 Ω and 8 Ω terminals and a common (no speaker jack); one lead stands for both taps here."
 )
 
 # ================= INPUTS & V1 (12AU7, ONE HALF DRAWN) =====================
@@ -141,59 +140,8 @@ s.sym("POT", "VR2", "1M log treb", 216, 65.81, lx=6.0, ly=-6.0)
 # Treble wiper (221.08, 65.81) -> C8 (.01u) -> V3A grid at y=65.81
 s.wire(221.08, 65.81, 240, 65.81)
 
-# Treble bottom lug (216, 69.62) -> N4 at y=78 -> left to C6 (.022u) AND down to VR3 top lug!
-# Wait: keep R10/C6/C7 below y=78 and cleanly separated from VR2 wiper!
-# Route:
-#   R10 (100k slope): from (192, 78) down to N2 at (192, 98)
-#   C6 (.022u): horizontal from N2 (192, 98) to N4 column x=216, or vertical from N4 (216, 78) to N2 (216, 98)
-# Let's make the topology crystal clear with ZERO wire crossings:
-#   N2 (slope foot): R10 (100k) vertical from (192, 78) to (192, 98).
-#   From N2 (192, 98):
-#     - Horizontal C6 (.022u) to N4 at (216, 98)!
-#     - Down to y=114, then horizontal C7 (.022u) to N5 at (228, 114)!
-#   N4 at (216, 98):
-#     - Straight UP to VR2 bottom lug (216, 69.62)!
-#     - Straight RIGHT to VR3 top lug at (232, 98)!
-#   VR3 (1M log Bass) vertical at x=232, centre y=104 (top pin 1 at 100.19, wiper pin 2 at (237.08, 104), bot pin 3 at 107.81):
-#     - Top lug (232, 100.19) up to (232, 98) = N4!
-#     - Bottom lug (232, 107.81) down to GND at (232, 112)!
-#     - Wiper (237.08, 104) right to x=244, down to (244, 114) = N5!
-#   Wait: if VR3 is at x=228 with mirror="y" (wiper faces LEFT? No, keep wiper facing RIGHT, no mirror needed):
-#     Let's put C7 on the RIGHT or below:
-#     If VR3 is at x=216 (below VR2, at y=110):
-#       - VR2 bottom (216, 69.62) -> down to (216, 88) = N4!
-#       - C6 (.022u) horizontal at y=88 from (192, 88) [N2] to (216, 88) [N4]!
-#       - VR3 top (216, 100.19) up to (216, 88) [N4]!
-#       - VR3 wiper (221.08, 104) right to (234, 104) = N5!
-#       - R11 (10k) vertical at x=234 from N5 (234, 104) down to GND (234, 116)!
-#       - C7 (.022u) horizontal from N2 (192, 122) to (234, 122)... wait, R11 is grounded at y=116, so put C7 at y=104? No, VR3 is at x=216!
-#     EVEN CLEANER: flip x-order so C6 & C7 sit to the LEFT of VR3, and R11 sits to the RIGHT of VR3, ZERO crossings!
-#     Check coordinates:
-#       - R10 (100k) horizontal at y=88 from (192, 88) to N2 at (204, 88) -> wait:
-#         TS_IN (192, 78) -> down to (192, 94) -> R10 (100k) horizontal at y=94, x=200 (l=196.19, r=203.81) -> N2 at (208, 94)!
-#       - From N2 (208, 94):
-#         - UP to (208, 80) -> C6 (.022u) horizontal at y=80, x=216 (l=212.19, r=219.81) -> N4 at (226, 80)!
-#         - DOWN to (208, 106) -> C7 (.022u) horizontal at y=106, x=216 (l=212.19, r=219.81) -> N5 at (226, 106)...
-#       - Where does VR3 sit? Put VR3 at x=226 (Wait: VR3 wiper faces RIGHT at x=231.08, so put N5 on the RIGHT of VR3, or put VR3 rotated 270 / horizontal at y=80..106!!).
-#       - YES!! Check horizontal VR3 (just like OS/044 draws Bass horizontally!!):
-#         Look at how draw_dr504.py drew horizontal pot VR7:
-#           `s.sym("POT", "VR7", ..., x, y, rot=270, mirror="x")` ->
-#           Let's verify pin positions of `POT` with `rot=90` (horizontal, wiper pointing DOWN) vs `rot=0` (vertical, wiper pointing RIGHT)!
-#         Actually, keeping VR3 VERTICAL (rot=0) is even simpler and avoids any rotation guesswork:
-#           Put VR2 (Treble) at x=216, y=65.81 (top 62, bot 69.62, wiper (221.08, 65.81)).
-#           Put R10 (100k) vertical at x=192, y=88 (top 84.19, bot 91.81 -> N2 at y=96).
-#           At N2 (192, 96):
-#             - Branch 1: horizontal C6 (.022u) at y=96, x=204 -> N4 at (216, 96)!
-#               From N4 (216, 96): wire straight UP to VR2 bottom lug (216, 69.62), AND wire RIGHT to VR3 top at (228, 96)!
-#             - Branch 2: wire down from N2 (192, 96) to (192, 124), right to C7 (.022u) horizontal at y=124, x=208 -> right to x=244, UP to N5 at (244, 106)!
-#           VR3 (1M log Bass) vertical at x=228, y=106 (top lug (228, 102.19) up to (228, 96) = N4; bottom lug (228, 109.81) down to (228, 114) -> GND; wiper (233.08, 106) right to (244, 106) = N5!).
-#           R11 (10k) vertical at x=244 from N5 (244, 106) down to (244, 118) -> Wait: C7 wire comes up from y=124 to (244, 106) — so put R11 at x=254 from N5 (254, 106) down to GND at (254, 118), while C7 enters N5 from below at (244, 106)!!
-#           CHECK EVERY COORDINATE OF THAT!
-#             - VR3 body at x=228, y=102..110; GND at (228, 114) (bottom of GND symbol at y=116.6).
-#             - C7 wire runs along y=124 (7.4 mm BELOW VR3's GND symbol — ZERO collision!!), goes right to x=244, turns UP to (244, 106)!
-#             - N5 horizontal wire runs from VR3 wiper (233.08, 106) to (244, 106) [junction] to (254, 106)!
-#             - R11 (10k) hangs vertically at x=254 from (254, 106) to (254, 113.62) -> GND at (254, 116)!
-#           OMG!! NOT A SINGLE WIRE CROSSING IN THE ENTIRE TONE STACK!!
+# N2 (slope foot, (192, 96)): R10, C6, C7.  N4 (216, 96): C6, VR2 bottom, VR3 top.
+# N5 (244, 106): C7, VR3 wiper, R11 to ground.  VR3 bottom to ground.
 s.wire(TS_IN, 78, TS_IN, 84.19)
 s.sym("R", "R10", "100k", TS_IN, 88.0, lx=-10.0)
 s.wire(TS_IN, 91.81, TS_IN, 96)
@@ -442,8 +390,8 @@ s.wire(276.0, BY, pl1["hi"][0], pl1["hi"][1])
 s.wire(pl1["lo"][0], pl1["lo"][1], 276.0, BY + 15.0)
 s.gnd(276.0, BY + 15.0)
 
-# D1 (silicon diode, oriented cathode left / anode right = rot=180 for negative rail)
-s.sym("DIODE_SS", "D1", "silicon diode", 290.0, BY, rot=180, lx=-4.0, ly=-5.0, label_rot=0)
+# D1: cathode left (neon side), anode right (C17), as OS/044 draws it = rot=180
+s.sym("DIODE_SS", "D1", "diode", 290.0, BY, rot=180, lx=-4.0, ly=-5.0, label_rot=0)
 s.wire(276.0, BY, 284.92, BY)
 s.wire(295.08, BY, 304.0, BY)
 s.junction(304.0, BY)

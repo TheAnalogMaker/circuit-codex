@@ -16,7 +16,7 @@
 # mildly affected through the ~3.4 V choke drop.
 source: "JMI drawing OS/044 ('AC 50 AMPLIFIER CIRCUIT') prints no valve-pin voltage chart and no HT rail voltages — only '-32 TO -35 v' on the fixed-bias rail. In the simulation, NBIAS is driven at the midpoint (−33.5 V) and reservoir BP1 is driven at an assumed 440 V estimated from the 375–0–375 V secondary and GZ34 rectifier; all figures below are simulated."
 nodes:
-  BP2:   { chart: null, note: "Main smoothed HT rail after the 8 H · 100 mA choke (CH1, assumed 150 Ω DCR from an assumed 440 V reservoir BP1; carries screen and preamp current only, not EL34 anode current)" }
+  BP2:   { chart: null, note: "Main smoothed HT rail after the 100 mA choke (CH1, read as 8 H; assumed 150 Ω DCR from an assumed 440 V reservoir BP1; carries screen and preamp current only, not EL34 anode current)" }
   BPSCR: { chart: null, note: "Screen-grid junction after the shared 800 Ω · 5 W dropper (R25) from BP2" }
   S4:    { chart: null, note: "V4 (upper EL34) screen grid after its 100 Ω stopper (R23); V5 (S5) is identical. EL34 model predicts ~6.3 mA per screen (see header note)" }
   BPPI:  { chart: null, note: "Phase-inverter supply rail (B+3), after R14 (22 kΩ) from BP2, smoothed by 16 µF (C16)" }

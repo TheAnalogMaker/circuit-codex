@@ -1,9 +1,10 @@
 # AC50 — Vox AC50 Mark 1-style
 
-The AC50 Mark 1 is Jennings Musical Industries' first 50-watt guitar head,
-designed in 1963 so the Beatles could be heard over larger audiences. This page
-documents the single-channel, valve-rectified circuit from JMI drawing
-**OS/044** (*"AC 50 AMPLIFIER CIRCUIT"*).
+The AC50 is Jennings Musical Industries' 50-watt guitar head, designed in 1963,
+according to the Vox AC50 archive, so the Beatles could be heard over larger
+audiences. This page documents the single-channel, valve-rectified circuit from
+JMI drawing **OS/044** (*"AC 50 AMPLIFIER CIRCUIT"*). "Mark 1" is that
+archive's name for it and is not on the drawing.
 
 Where the AC15 and AC30 run cathode-biased EL84s with no tone stack and a Top
 Cut after the inverter, the AC50 breaks with that pattern in the power amp and
@@ -34,7 +35,7 @@ anode couples directly to the grid of **V2B**, a cathode follower whose anode
 connects straight to the V2 supply rail and whose cathode sits over a **56 kΩ**
 load (**R9**).
 
-The treble and bass controls hang off V2B's cathode: a **47 pF** treble
+The treble and bass controls (unnamed on OS/044) hang off V2B's cathode: a **47 pF** treble
 capacitor feeds the hot lug of the **1 MΩ log** Treble pot (**VR2**), while a
 **100 kΩ** slope resistor (**R10**) feeds two **0.022 µF** capacitors (**C6**
 and **C7**). One detail sets this Top Boost network apart from a Fender or
@@ -66,11 +67,14 @@ from the reservoir ahead of the choke, and bare **15 Ω**, **8 Ω** and grounded
 **Power supply and neon-clamped fixed bias.** Mains live and neutral pass
 through a two-pole switch; live continues through a **3 A anti-surge fuse** and
 a five-position voltage selector (**115 / 160 / 205 / 225 / 245 V**) to the
-power transformer primary. The **375–0–375 V** HT secondary returns its centre
+power transformer primary. The incoming earth goes to the chassis line, which
+our sheet leaves out. (The L, N and E letters on the archived copy were added
+later.) The **375–0–375 V** HT secondary returns its centre
 tap to chassis through a **750 mA HT fuse** and feeds a **GZ34** rectifier
 heated by its own transformer winding. Two separate centre-tapped heater
-windings — **6.3 V · 3 A** for the EL34s and **6.3 V · 2 A** for the preamp
-valves — are drawn on the secondary side.
+windings, **6.3 V · 3 A** and **6.3 V · 2 A**, are drawn on the secondary side.
+OS/044 does not say which valves each one feeds; two EL34 heaters at 1.5 A each
+would account for the 3 A winding.
 
 After the GZ34 cathode, a **22 Ω · 6 W** surge resistor (**R26**) feeds the
 first **32 µF** reservoir capacitor (**C12**) and the output-transformer primary
@@ -82,8 +86,8 @@ centre tap. An **8 H · 100 mA** choke (**CH1**) and a second **32 µF** capacit
 
 Fixed bias is tapped from one **375 V** end of the HT secondary through a
 **330 kΩ** series resistor (**R28**) into a **neon lamp** (**PL1**) shunted to
-ground, which clamps the AC swing before half-wave rectification by a silicon
-diode (**D1**). Two **8 µF** electrolytic capacitors (**C17** and **C18**,
+ground, which clamps the AC swing before half-wave rectification by a diode
+(**D1**, type not printed) whose cathode faces the neon. Two **8 µF** electrolytic capacitors (**C17** and **C18**,
 positive leads to ground) and a **220 kΩ** resistor (**R29**) smooth the
 resulting negative supply, labelled **−32 to −35 V** on OS/044. A **250 kΩ
 linear** trim pot (**VR4**) sits from that rail through its wiper and a
@@ -98,26 +102,27 @@ than lifting it toward zero.
   **150 Ω** choke resistance used below are estimates from the 375–0–375 V
   secondary, GZ34 rectifier, 22 Ω surge resistor and 32 µF reservoir — not
   factory measurements.
-- **Bias diode polarity slip.** OS/044 draws the bias diode (**D1**) pointing
-  into **C17**, which would rectify a positive voltage and contradicts both the
-  printed minus/plus markings on **C17** and **C18** and the printed **−32 to
-  −35 V** rail label. Our schematic turns **D1** around so the supply produces
-  the stated negative voltage.
+- **Choke inductance.** The choke is lettered with a dot between "100mA" and
+  "8H". We read **8 H**, a usual size for a 100 mA smoothing choke, but the
+  lettering alone cannot rule out 0.8 H. The DC figures below do not depend on it.
 - **Second half of the 12AU7.** Only one triode section of V1 is drawn on
   OS/044; the other half is not shown, so this page does not claim how it is
   terminated on the chassis.
 - **Clipped scan edges.** The available scan clips the first letter of the
   company name at the left margin and clips the far right edge where the
-  post-choke HT bus runs up to join the top preamp rail. Both wires run straight
-  to that edge, and all three preamp droppers require that return path.
-- **Unprinted ratings and designators.** Only **R1–R20** and **VR1** carry
-  designators on OS/044; all other references here are ours. No valve pin
+  post-choke HT bus and the top preamp rail meet. Both wires run straight to
+  that edge, and the preamp has no other possible supply, so we join them
+  directly; a part drawn in the missing strip could not be seen.
+- **Unprinted ratings and designators.** **R1–R20** and **VR1** are written on
+  the archived copy by hand, not in the draughtsman's lettering; all other
+  references here are ours. No valve pin
   numbers are printed, so the pin numbering and triode-half order follow
   standard basing. No taper is printed for **VR1**, no capacitor voltage ratings
   appear, and only **R25** (800 Ω · 5 W) and **R26** (22 Ω · 6 W) carry wattage
   ratings. Construction types in the parts list are generic rather than read
   from the drawing.
-- **Not drawn on OS/044:** standby switch, pilot lamp, heater wiring to the
+- **Not drawn on OS/044:** standby switch, any lamp besides the bias-supply
+  neon (whether that one shows on the panel is not stated), heater wiring to the
   valves, speaker jack, and drawing date. The 1963–1965 production bracket and
   50 W advertised rating come from the Vox AC50 archive rather than the
   schematic itself. No factory board layout was located for OS/044.

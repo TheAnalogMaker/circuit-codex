@@ -1567,10 +1567,10 @@ stages:
   grid_supply_v: -33.5
   grid_supply_basis: source
   grid_supply_note: null
-  ot_primary_z: null
+  ot_primary_z: 3500.0
   ot_primary_approx: false
-  ot_primary_note: 3.5 kΩ a-a · 8 Ω / 15 Ω — Push-pull output transformer ("A.A LOAD 3.5 K"); primary
-    centre tap off reservoir B+1; bare 15 Ω, 8 Ω and grounded common terminals
+  ot_primary_note: '3.5 kΩ : 8 / 15 Ω — Push-pull output transformer, 3.5 kΩ anode to anode ("A.A LOAD
+    3.5 K"); primary centre tap off reservoir B+1; bare 15 Ω, 8 Ω and grounded common terminals'
   sim_ip_ma: 92.1989
   sim_ig2_ma: 6.3256
 - amp: 'b15n'

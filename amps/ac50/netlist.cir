@@ -12,7 +12,7 @@
 *     GZ34 full-wave rectifier, 22 Ohm surge resistor and 32 uF reservoir under
 *     quiescent load, NOT a factory reading.
 *   - NBIAS is DRIVEN at -33.5 V, the midpoint of the printed -32 to -35 V range.
-*   - RCHOKE (150 Ohm) is an estimated winding DCR for the 100 mA / 8 H choke
+*   - RCHOKE (150 Ohm) is an estimated winding DCR for the 100 mA choke, read as 8 H
 *     (mapped to CH1 in sch_map.yaml); because the EL34 anode current leaves at
 *     BP1 ahead of the choke, CH1 carries only the screen and preamp currents
 *     (~23 mA), so its exact DCR shifts BP2 by only a few volts.

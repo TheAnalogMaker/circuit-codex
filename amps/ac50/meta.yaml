@@ -13,15 +13,15 @@ topology:
   phase_inverter: long-tailed-pair
   tone_stack: cathode-follower-tb
 lineage:
-  derived_from: ["ac30"]   # builds on JMI's AC30 Top Boost preamp and
+  derived_from: ["ac30-top"]   # builds on JMI's AC30 Top Boost preamp and
                            # long-tailed-pair inverter (still with no negative
                            # feedback), moving the output stage to a fixed-bias
                            # pair of EL34s behind a GZ34 rectifier.
   influenced: []
 conventions:
-  designators: sequential  # OS/044 numbers R1–R20 and VR1 sequentially; unnumbered parts continue that sequence
+  designators: sequential  # the archived copy of OS/044 has R1–R20 and VR1 written in by hand; unnumbered parts continue that sequence
 sources:
-  - desc: "JMI (Jennings Musical Industries), \"AC 50 AMPLIFIER CIRCUIT\" (drawing OS/044; the left margin of the scan clips the first letter of \"ENNINGS MUSICAL INDUSTRIES LTD.\"). Supplies the complete single-channel valve-rectified circuit: two switched inputs into one half of a 12AU7, a 12AX7 Top Boost gain stage and cathode follower driving a treble/bass tone stack, a 12AX7 long-tailed-pair phase inverter with no negative feedback, two fixed-bias EL34s on a 3.5 kΩ anode-to-anode output transformer with 8 Ω and 15 Ω terminals, a GZ34 rectifier off a 375–0–375 V secondary with a 22 Ω · 6 W surge resistor and 8 H · 100 mA choke, and a neon-clamped fixed-bias supply labelled \"-32 TO -35 v\". The drawing prints no date, no valve pin numbers, no tabulated voltage chart, no capacitor voltage ratings, no taper for VR1, no resistor wattages beyond 22 Ω · 6 W and 800 Ω · 5 W, and no standby switch or pilot lamp. Only one half of the 12AU7 is drawn. The bias diode is drawn pointing into the first 8 µF capacitor, opposite to the printed minus/plus capacitor polarity marks and the negative rail label, and the right edge of the scan clips the vertical return from the post-choke HT bus to the top preamp rail. Not reproduced here; archived at the Vox AC50 website."
+  - desc: "JMI (Jennings Musical Industries), \"AC 50 AMPLIFIER CIRCUIT\" (drawing OS/044; the left margin of the scan clips the first letter of \"ENNINGS MUSICAL INDUSTRIES LTD.\"). Supplies the complete single-channel valve-rectified circuit: two switched inputs into one half of a 12AU7, a 12AX7 Top Boost gain stage and cathode follower driving a treble/bass tone stack, a 12AX7 long-tailed-pair phase inverter with no negative feedback, two fixed-bias EL34s on a 3.5 kΩ anode-to-anode output transformer with 8 Ω and 15 Ω terminals, a GZ34 rectifier off a 375–0–375 V secondary with a 22 Ω · 6 W surge resistor and 100 mA choke read as 8 H (a dot before the 8 leaves .8 H possible), and a neon-clamped fixed-bias supply labelled \"-32 TO -35 v\". The drawing prints no date, no valve pin numbers, no tabulated voltage chart, no capacitor voltage ratings, no taper for VR1, no resistor wattages beyond 22 Ω · 6 W and 800 Ω · 5 W, and no standby switch or lamp other than the bias-supply neon. Only one half of the 12AU7 is drawn. The right edge of the scan clips the vertical return from the post-choke HT bus to the top preamp rail. Not reproduced here; archived at the Vox AC50 website."
     url: "https://www.voxac50.org.uk/ac50_schematics.htm"
   - desc: "Vox AC50 archive, \"The Vox AC50 Amplifier - introduction\". Supplies the model's history (designed in 1963 for the Beatles, in use by December 1963), the identity of drawing OS/044 as the first single-channel circuit, and JMI's 1963 advertised rating of 50 W."
     url: "https://www.voxac50.org.uk/ac50_introduction.htm"
@@ -41,9 +41,8 @@ verification:
                   # no HT rail voltage and no valve-pin voltage chart are printed,
                   # so the 440 V reservoir and 150 Ohm choke DCR are modelling
                   # assumptions and every simulated node is informational only.
-                  # (2) The bias rectifier diode is drawn reversed on OS/044
-                  # relative to the printed -/+ capacitor marks and the negative
-                  # rail label; our redraw orients it for a negative supply.
+                  # (2) The choke label has a dot before the 8: read as 8 H,
+                  # though .8 H cannot be ruled out from the lettering.
                   # (3) At -33.5 V bias and ~426 V screens, the single-anchor EL34
                   # model (fitted at Vg2 = 250 V) predicts ~92 mA per valve
                   # (~40.6 W dissipation against the 25 W design-centre limit) —
