@@ -330,6 +330,11 @@ UNCHECKED_NETWORKS = {
              "350 kOhm / 70 kOhm tap Treble pot, 0.003 uF cold-lug bleed, 0.1 uF to "
              "tap, 0.02 uF to 6.8 kOhm Bass foot, 250 kOhm-A Bass rheostat; K-FJ). "
              "Same topology as 6G6-B Normal; no corpus.js preset yet.",
+    "ac50-mk3": "Two identical Vox-style cathode-follower Treble/Bass networks (one per "
+                "channel, off V2B and V6B cathodes): 47 pF silver mica to 1 MOhm linear "
+                "Treble, 100 kOhm slope resistor into two 0.022 uF capacitors (one to the "
+                "Treble cold / Bass hot junction, one to the 1 MOhm log Bass wiper over a "
+                "10 kOhm foot resistor to ground; JMI OS/072). No lab preset yet.",
 }
 
 

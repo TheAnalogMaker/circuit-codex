@@ -176,7 +176,7 @@ BANDS = {                    # farads or ohms
     "electro": (Decimal("1E-7"), Decimal("1E-2")),             # 0.1 µF … 10 000 µF
 }
 VOLT_BANDS = {
-    "film":    (Decimal("100"), Decimal("1000")),
+    "film":    (Decimal("100"), Decimal("2000")),  # up to 1500–2000 V HT snubbers (e.g. OS/072 C26)
     "mica":    (Decimal("100"), Decimal("1000")),
     "electro": (Decimal("3"), Decimal("700")),
 }

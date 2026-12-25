@@ -1,0 +1,136 @@
+# Parts list for the Vox AC50/4 Mark III, JMI drawing OS/072 (Issue 3, 1-12-65).
+#
+# Designators follow the factory drawing (R1–R47, C1–C28, RV1–RV8, V1–V6,
+# T1–T2, L1, SW1). Three house adjustments are documented explicitly:
+#   1. OS/072 prints R36 on both V1b's 100 kΩ anode load and its 1.5 kΩ cathode
+#      resistor; they are numbered R36a and R36b here so every designator is unique.
+#   2. Unnumbered factory parts carry sequential designators (R48 for the CZ4
+#      Brimistor, D1–D5 for the five BY100 diodes, F1–F2 for F.S.1 / F.S.2,
+#      SW2 for the Brilliant switch, SEL1 for V.S.P., J1–J4 for the four input
+#      jacks, SPK1 for the loudspeaker terminals).
+#   3. OS/072 general notes specify all resistors 1 W 10% unless shown (only
+#      R29 and R32 carry explicit 3 W ratings; R15 and R18 are specified as
+#      high stability) and all non-electrolytic/non-mica capacitors 400 V
+#      polystyrene unless shown (C8, C15, C17, C21 are marked S/M for silver
+#      mica; C26 is 1500 V).
+notes: "Default ratings from the drawing's lower-left notes: resistors are 1 W, 10% unless marked otherwise (R29 and R32 are 3 W; R15 and R18 are specified high stability), and unrated film capacitors are 400 V polystyrene unless marked otherwise (C8, C15, C17 and C21 are marked silver mica; C26 is 1500 V). The drawing duplicates designator R36 on both V1b's 100 kΩ anode load and its 1.5 kΩ cathode resistor; they are listed as R36a and R36b here. The bias diode D5 (BY100) is drawn reversed on OS/072 relative to its printed −200 V and −50 V rails and every bias electrolytic's polarity mark, and is drawn in working polarity on our schematic. Pencilled shop notes (\".01uf .005uf\") beside C11 and C13 on the archived colour scan are absent from the clean B&W copy and are not part of the drawing. No pilot lamp or cabinet speaker is drawn on OS/072."
+items:
+  # --- Normal channel inputs & V1a (ECC82) ---
+  - { ref: J1, part: "Switched jack socket", value: "1/4 in", role: "Normal channel input 1 (shunt grounded to sleeve)" }
+  - { ref: J2, part: "Switched jack socket", value: "1/4 in", role: "Normal channel input 2 (shunt grounded to sleeve)" }
+  - { ref: R1, part: "Resistor", value: "68 kΩ · 1 W", role: "Normal input 1 grid stopper" }
+  - { ref: R2, part: "Resistor", value: "68 kΩ · 1 W", role: "Normal input 2 grid stopper" }
+  - { ref: R3, part: "Resistor", value: "1 MΩ · 1 W", role: "Normal grid leak at J2 tip, jack side of R2" }
+  - { ref: R4, part: "Resistor", value: "4.7 kΩ · 1 W", role: "V1a cathode bias resistor (printed 12 V)" }
+  - { ref: C2, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1a cathode bypass (+ to pin 3)" }
+  - { ref: R5, part: "Resistor", value: "47 kΩ · 1 W", role: "V1a anode load off 300 V rail (printed 200 V at anode)" }
+  - { ref: C1, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "V1a anode coupler to Normal Volume RV1" }
+  - { ref: RV1, part: "Log potentiometer", value: "470 kΩ", role: "Normal channel Volume" }
+  # --- Normal channel V2a/V2b (ECC83) & cathode-follower tone stack ---
+  - { ref: R7, part: "Resistor", value: "100 kΩ · 1 W", role: "V2a anode load off 390 V rail (printed 250 V at anode, direct-coupled to V2b grid)" }
+  - { ref: R8, part: "Resistor", value: "1.5 kΩ · 1 W", role: "V2a cathode bias resistor (printed 2 V)" }
+  - { ref: C5, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V2a cathode bypass (+ to pin 3)" }
+  - { ref: R9, part: "Resistor", value: "56 kΩ · 1 W", role: "V2b cathode follower load" }
+  - { ref: C8, part: "Silver mica capacitor", value: "47 pF", role: "Normal tone stack treble capacitor (printed 47pF S/M)" }
+  - { ref: R10, part: "Resistor", value: "100 kΩ · 1 W", role: "Normal tone stack slope resistor" }
+  - { ref: C6, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Normal tone stack slope foot to Bass wiper and R11" }
+  - { ref: C7, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Normal tone stack slope foot to Treble cold lug and Bass hot lug" }
+  - { ref: R11, part: "Resistor", value: "10 kΩ · 1 W", role: "Normal tone stack bass foot resistor to ground" }
+  - { ref: RV2, part: "Log potentiometer", value: "1 MΩ", role: "Normal channel Bass" }
+  - { ref: RV3, part: "Linear potentiometer", value: "1 MΩ", role: "Normal channel Treble" }
+  - { ref: R12, part: "Resistor", value: "470 kΩ · 1 W", role: "Normal channel mixing resistor, RV3 wiper to V3a grid" }
+  # --- Brilliant channel inputs & V1b (ECC82) ---
+  - { ref: J3, part: "Switched jack socket", value: "1/4 in", role: "Brilliant channel input 1 (shunt grounded to sleeve)" }
+  - { ref: J4, part: "Switched jack socket", value: "1/4 in", role: "Brilliant channel input 2 (shunt grounded to sleeve)" }
+  - { ref: R33, part: "Resistor", value: "68 kΩ · 1 W", role: "Brilliant input 1 grid stopper" }
+  - { ref: R34, part: "Resistor", value: "68 kΩ · 1 W", role: "Brilliant input 2 grid stopper" }
+  - { ref: R35, part: "Resistor", value: "1 MΩ · 1 W", role: "Brilliant grid leak at J4 tip, jack side of R34" }
+  - { ref: R36a, part: "Resistor", value: "100 kΩ · 1 W", role: "V1b anode load off 300 V rail (printed 100 V at anode; duplicated as R36 on OS/072)" }
+  - { ref: R36b, part: "Resistor", value: "1.5 kΩ · 1 W", role: "V1b cathode bias resistor (printed 3.5 V; duplicated as R36 on OS/072)" }
+  - { ref: C14, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1b cathode bypass (+ to pin 8)" }
+  - { ref: C15, part: "Silver mica capacitor", value: "500 pF", role: "V1b anode coupler to Brilliant Volume RV6 (printed 500pF S/M)" }
+  - { ref: C17, part: "Silver mica capacitor", value: "150 pF", role: "Brilliant bright capacitor across RV6 via SW2 (printed 150pF S/M; changed from 100 pF at Issue 3)" }
+  - { ref: SW2, part: "Toggle switch", value: "SPST", role: "Brilliant bright switch (printed BRILL. SW.; added at Issue 3)" }
+  - { ref: RV6, part: "Log potentiometer", value: "470 kΩ", role: "Brilliant channel Volume" }
+  # --- Brilliant channel V6a/V6b (ECC83) & cathode-follower tone stack ---
+  - { ref: R37, part: "Resistor", value: "100 kΩ · 1 W", role: "V6a anode load off Brilliant rail C16 (printed 250 V at anode, direct-coupled to V6b grid)" }
+  - { ref: R38, part: "Resistor", value: "1.5 kΩ · 1 W", role: "V6a cathode bias resistor (printed 2 V)" }
+  - { ref: C18, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V6a cathode bypass (+ to pin 3)" }
+  - { ref: R39, part: "Resistor", value: "56 kΩ · 1 W", role: "V6b cathode follower load" }
+  - { ref: C21, part: "Silver mica capacitor", value: "47 pF", role: "Brilliant tone stack treble capacitor (printed 47pF S/M)" }
+  - { ref: R40, part: "Resistor", value: "100 kΩ · 1 W", role: "Brilliant tone stack slope resistor" }
+  - { ref: C19, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Brilliant tone stack slope foot to Bass wiper and R41" }
+  - { ref: C20, part: "Polystyrene capacitor", value: "0.022 µF · 400 V", role: "Brilliant tone stack slope foot to Treble cold lug and Bass hot lug" }
+  - { ref: R41, part: "Resistor", value: "10 kΩ · 1 W", role: "Brilliant tone stack bass foot resistor to ground" }
+  - { ref: RV7, part: "Log potentiometer", value: "1 MΩ", role: "Brilliant channel Bass" }
+  - { ref: RV8, part: "Linear potentiometer", value: "1 MΩ", role: "Brilliant channel Treble" }
+  - { ref: R42, part: "Resistor", value: "470 kΩ · 1 W", role: "Brilliant channel mixing resistor, RV8 wiper to V3a grid" }
+  # --- V3 (ECC83) floating paraphase phase inverter ---
+  - { ref: R15, part: "High-stability resistor", value: "100 kΩ · 1 W", role: "V3a anode load (printed 270 V; general note specifies high stability)" }
+  - { ref: R18, part: "High-stability resistor", value: "100 kΩ · 1 W", role: "V3b anode load (printed 270 V; general note specifies high stability)" }
+  - { ref: R16, part: "Resistor", value: "1 MΩ · 1 W", role: "V3a grid leak to ground" }
+  - { ref: R19, part: "Resistor", value: "1 MΩ · 1 W", role: "V3b grid leak to ground" }
+  - { ref: R17, part: "Resistor", value: "820 Ω · 1 W", role: "V3 shared cathode resistor (pins 3 and 8 tied; printed 2.4 V)" }
+  - { ref: C9, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V3 shared cathode bypass (+ to pins 3 and 8)" }
+  - { ref: R21, part: "Resistor", value: "470 kΩ · 1 W", role: "Paraphase summing leg from V3a anode to C12" }
+  - { ref: R20, part: "Resistor", value: "470 kΩ · 1 W", role: "Paraphase summing leg from V3b anode to C12" }
+  - { ref: C12, part: "Polystyrene capacitor", value: "0.1 µF · 400 V", role: "Paraphase summing node (R20/R21) coupler to V3b grid" }
+  - { ref: C11, part: "Polystyrene capacitor", value: "0.1 µF · 400 V", role: "V3a anode coupler to V4 grid-bias junction" }
+  - { ref: C13, part: "Polystyrene capacitor", value: "0.1 µF · 400 V", role: "V3b anode coupler to V5 grid-bias junction" }
+  # --- Output stage (V4, V5 EL34) & preset bias divider ---
+  - { ref: R23, part: "Resistor", value: "12 kΩ · 1 W", role: "Bias preset ground-end tail resistor beneath RV4 and RV5 (sets range −24.5 V to −50 V)" }
+  - { ref: RV4, part: "Linear preset potentiometer", value: "25 kΩ", role: "V5 individual pre-set bias control" }
+  - { ref: RV5, part: "Linear preset potentiometer", value: "25 kΩ", role: "V4 individual pre-set bias control" }
+  - { ref: R24, part: "Resistor", value: "220 kΩ · 1 W", role: "V4 grid leak from RV5 bias wiper" }
+  - { ref: R22, part: "Resistor", value: "220 kΩ · 1 W", role: "V5 grid leak from RV4 bias wiper" }
+  - { ref: R26, part: "Resistor", value: "1 kΩ · 1 W", role: "V4 control-grid stopper" }
+  - { ref: R25, part: "Resistor", value: "1 kΩ · 1 W", role: "V5 control-grid stopper" }
+  - { ref: R27, part: "Resistor", value: "47 Ω · 1 W", role: "V4 cathode current-sensing resistor (bias target 2.2 V DC)" }
+  - { ref: R28, part: "Resistor", value: "47 Ω · 1 W", role: "V5 cathode current-sensing resistor (bias target 2.2 V DC)" }
+  - { ref: R29, part: "Power resistor", value: "750 Ω · 3 W", role: "Shared EL34 screen dropper from 460 V rail" }
+  - { ref: R31, part: "Resistor", value: "100 Ω · 1 W", role: "V4 screen-grid stopper" }
+  - { ref: R30, part: "Resistor", value: "100 Ω · 1 W", role: "V5 screen-grid stopper" }
+  - { ref: R32, part: "Power resistor", value: "470 Ω · 3 W", role: "Permanent safety load across T2 15 Ω and 0 speaker terminals" }
+  # --- Power supply, bias rectifier & decoupling ---
+  - { ref: R6, part: "Resistor", value: "22 kΩ · 1 W", role: "Preamp dropper, 390 V (C4) → 300 V (C3) for V1a and V1b" }
+  - { ref: R13, part: "Resistor", value: "10 kΩ · 1 W", role: "Normal channel rail dropper, 460 V → 390 V (C4)" }
+  - { ref: R14, part: "Resistor", value: "22 kΩ · 1 W", role: "Phase-inverter rail dropper, 460 V → V3 supply (C10)" }
+  - { ref: R43, part: "Resistor", value: "10 kΩ · 1 W", role: "Brilliant channel rail dropper, 460 V → V6 supply (C16)" }
+  - { ref: C3, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "300 V V1 rail filter (shared negative can with C4)" }
+  - { ref: C4, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "390 V Normal V2 rail filter (shared negative can with C3)" }
+  - { ref: C10, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "V3 phase-inverter rail filter" }
+  - { ref: C16, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Brilliant V6 rail filter" }
+  - { ref: C26, part: "Film capacitor", value: "0.05 µF · 1500 V", role: "HT secondary snubber across 380 V winding" }
+  - { ref: D1, part: "Silicon rectifier diode", value: "BY100", role: "HT full-wave bridge rectifier (1 of 4)" }
+  - { ref: D2, part: "Silicon rectifier diode", value: "BY100", role: "HT full-wave bridge rectifier (2 of 4)" }
+  - { ref: D3, part: "Silicon rectifier diode", value: "BY100", role: "HT full-wave bridge rectifier (3 of 4)" }
+  - { ref: D4, part: "Silicon rectifier diode", value: "BY100", role: "HT full-wave bridge rectifier (4 of 4)" }
+  - { ref: R48, part: "NTC surge limiter", value: "CZ4", role: "Brimistor CZ4 inrush limiter in HT + lead after bridge (added at Issue 2)" }
+  - { ref: C27, part: "Electrolytic capacitor", value: "32 µF · 500 V", role: "HT reservoir filter (printed 470 V, feeds T2 primary centre tap)" }
+  - { ref: L1, part: "Filter choke", value: "8 H · 100 mA", role: "HT smoothing choke between C27 (470 V) and C28 (460 V)" }
+  - { ref: C28, part: "Electrolytic capacitor", value: "32 µF · 500 V", role: "Post-choke HT filter (printed 460 V)" }
+  - { ref: C25, part: "Electrolytic capacitor", value: "4 µF · 350 V", role: "Bias capacitive dropper lower section (+ to 380 V AC leg)" }
+  - { ref: R47, part: "Resistor", value: "220 kΩ · 1 W", role: "Bias dropper equalizing resistor across C25" }
+  - { ref: C24, part: "Electrolytic capacitor", value: "4 µF · 350 V", role: "Bias capacitive dropper upper section (+ to C25−, − to −200 V)" }
+  - { ref: R46, part: "Resistor", value: "220 kΩ · 1 W", role: "Bias dropper equalizing resistor across C24" }
+  - { ref: D5, part: "Silicon rectifier diode", value: "BY100", role: "Bias clamp/rectifier diode (−200 V to ground; drawn reversed on OS/072, corrected to working polarity here)" }
+  - { ref: R45, part: "Resistor", value: "33 kΩ · 1 W", role: "Bias supply first RC filter dropper (−200 V → C23−)" }
+  - { ref: C23, part: "Electrolytic capacitor", value: "8 µF · 150 V", role: "Bias supply first filter capacitor (+ to ground)" }
+  - { ref: R44, part: "Resistor", value: "33 kΩ · 1 W", role: "Bias supply second RC filter dropper (C23− → −50 V)" }
+  - { ref: C22, part: "Electrolytic capacitor", value: "8 µF · 150 V", role: "Bias supply second filter capacitor (+ to ground, − at −50 V)" }
+  # --- Valves ---
+  - { ref: V1, part: "Preamp tube", value: "ECC82 (12AU7)", role: "Normal (V1a, pins 1/2/3) and Brilliant (V1b, pins 6/7/8) input stages" }
+  - { ref: V2, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Normal second gain stage (V2a, pins 1/2/3) and tone-stack cathode follower (V2b, pins 6/7/8)" }
+  - { ref: V6, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Brilliant second gain stage (V6a, pins 1/2/3) and tone-stack cathode follower (V6b, pins 6/7/8)" }
+  - { ref: V3, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Floating paraphase phase inverter (V3a pins 1/2/3, V3b pins 6/7/8)" }
+  - { ref: V4, part: "Power tube", value: "EL34", role: "Push-pull output pentode, upper (pins 1 & 8 tied to R27)" }
+  - { ref: V5, part: "Power tube", value: "EL34", role: "Push-pull output pentode, lower (pins 1 & 8 tied to R28)" }
+  # --- Transformers, fuses, switches, terminals ---
+  - { ref: T1, part: "Power transformer", value: "380 V · 250 mA HT secondary · 6.3 V · 4 A CT heaters · primary 0/115/160/205/225/245 V", role: "Mains/HT power transformer (core grounded)" }
+  - { ref: T2, part: "Output transformer", value: "3.5 kΩ : 8 / 15 Ω", role: "Push-pull output transformer (printed 3.5K anode to anode; 0, 8 Ω and 15 Ω loudspeaker taps)" }
+  - { ref: SW1a, part: "Toggle switch", value: "DPST", role: "Mains on/off switch, live pole (one DPST switch, two ganged poles)" }
+  - { ref: SW1b, part: "Toggle switch", value: "DPST", role: "Mains on/off switch, neutral pole — second pole of SW1a, not a second switch" }
+  - { ref: F1, part: "Fuse", value: "3 A anti-surge", role: "Mains fuse (printed F.S.1. 3A ANTI-SURGE)" }
+  - { ref: F2, part: "Fuse", value: "750 mA", role: "HT negative-return fuse between bridge − and ground (printed F.S.2. 750mA.)" }
+  - { ref: SEL1, part: "Voltage selector plug", value: "115/160/205/225/245 V", role: "Mains primary voltage selector (printed V.S.P.)" }
+  - { ref: SPK1, part: "Speaker terminals", value: "15 / 8 / 0 Ω", role: "Loudspeaker output terminals (printed L/S with 15 Ω, 8 Ω and 0 taps)" }

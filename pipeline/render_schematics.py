@@ -328,6 +328,12 @@ class Sheet:
             if (self.stack_reaches_pos(r[a], ref, gnd) and not self.stack_reaches_pos(r[b], ref, gnd)
                     and self.stack_reaches_gnd(r[b], ref, gnd) and not self.stack_reaches_gnd(r[a], ref, gnd)):
                 return a
+        # Any can in a series capacitive dropper between an AC winding and a negative
+        # clamp/bias node: + away from the negative node (toward the winding).
+        for a, b in (("1", "2"), ("2", "1")):
+            if (self.stack_reaches_neg(r[b], ref, gnd) and not self.stack_reaches_neg(r[a], ref, gnd)
+                    and self.stack_reaches_winding(r[a], ref, gnd) and not self.stack_reaches_winding(r[b], ref, gnd)):
+                return a
         return None
 
     def cans(self, root) -> set:
@@ -357,6 +363,25 @@ class Sheet:
 
     def stack_reaches_gnd(self, start, skip, gnd) -> bool:
         return self._stack_walk(start, skip, gnd, lambda u: u == gnd)
+
+    def stack_reaches_neg(self, start, skip, gnd) -> bool:
+        seen, q = {start}, [start]
+        while q:
+            u = q.pop()
+            if u == gnd:
+                continue
+            if self.can_sign(u) == -1:
+                return True
+            for o in self.cans(u) - {skip}:
+                for k in "12":
+                    v = self.G.term(f"{o}.{k}")
+                    if v != u and v not in seen:
+                        seen.add(v); q.append(v)
+        return False
+
+    def stack_reaches_winding(self, start, skip, gnd) -> bool:
+        return self._stack_walk(start, skip, gnd, lambda u: any(
+            self.G.lib.get(m.rpartition(".")[0]) == "cx:PT" for m in self.members.get(u, ())))
 
     # ---- wires, joints, labels -----------------------------------------
     def wires(self):

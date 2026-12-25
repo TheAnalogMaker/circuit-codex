@@ -1,0 +1,48 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac50-mk3"
+name_style: "Vox AC50 Mk3-style"
+family: vox
+era:
+  start: 1965
+  end: 1968
+wattage: 50
+tubes: [ECC82, ECC83, ECC83, ECC83, EL34, EL34]
+topology:
+  rectifier: { kind: solid-state, type: "4×BY100" }
+  bias: fixed
+  phase_inverter: paraphase
+  tone_stack: cathode-follower-tb
+lineage:
+  derived_from: ["ac30"]   # succeeds the valve-rectified AC50 (OS/044, OS/053)
+                           # and scales the JMI Vox AC line to a fixed-bias
+                           # EL34 pair with silicon bridge rectification and
+                           # cathode-follower Treble/Bass stacks on both
+                           # channels; linked to ac30 while earlier AC50
+                           # revisions are not yet documented on this site.
+  influenced: []
+conventions:
+  designators: sequential   # JMI factory designators (R1–R47, C1–C28, RV1–RV8, V1–V6, T1–T2, L1); R36 is duplicated on OS/072 (numbered R36a/R36b here), and unnumbered parts take sequential refs (R48, D1–D5, F1–F2, SW1–SW2, SEL1, J1–J4, SPK1)
+sources:
+  - desc: "JMI (Jennings Musical Industries), \"A.C 50/4 AMPLIFIER MK III\" (drawing OS/072, Issue 1 dated 7 January 1965, Issue 2 dated 14 October 1965 adding the Brimistor, Issue 3 dated 1 December 1965 changing C17 from 100 pF to 150 pF and adding the Brilliant switch). Supplies every component value, reference designator, valve pin number, power and output transformer rating (380 V 250 mA HT, 6.3 V 4 A heaters, 3.5 kΩ anode-to-anode output with 8 Ω and 15 Ω taps), and working DC voltages annotated beside the circuit. Three caveats on this sheet: the draughtsman duplicated R36 on both V1b's 100 kΩ anode load and its 1.5 kΩ cathode resistor (split here as R36a and R36b); the bias rectifier diode BY100 is drawn reversed relative to the printed −200 V and −50 V rails and every bias electrolytic's polarity mark (drawn in working polarity here); and this archived colour scan carries later pencilled shop notes (\".01uf .005uf\") beside C11 and C13 that are not part of the drawing. Not reproduced here; archived at the Vox AC50 website."
+    url: "https://www.voxac50.org.uk/images/schematics/closeups/os072.jpg"
+  - desc: "JMI (Jennings Musical Industries), \"A.C 50/4 AMPLIFIER MK III\" (drawing OS/072, Issue 3 dated 1 December 1965). Black-and-white copy used to cross-check legibility: confirms clean 0.1 µF markings on C11 and C13 without the pencilled shop notes, and resolves R13 as 10 kΩ where a fold crosses the first digit on the colour scan. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/voxamps/ac50_1.pdf"
+  - desc: "Vox AC50 archive, \"The Vox AC50 Amplifier - dating AC50s\". Supplies the 1965–1968 JMI production span for the silicon-rectified Mark 3, the shift from GZ34 to silicon diodes from early 1965, and production moving to Burndept Electronics in Erith."
+    url: "https://www.voxac50.org.uk/dating.htm"
+  - desc: "RCA, 12AU7-A data sheet / Receiving Tube Manual RC-19 (1959), Class A1 average characteristics. The data-sheet anchor for the site's open (CC0) 12AU7 tube model, used here for the ECC82 input valve V1: Va = 250 V and Vg = −8.5 V give Ia = 10.5 mA, gm = 2200 µmho and µ = 17. Basing 9A."
+    url: "https://frank.pocnet.net/sheets/049/1/12AU7A.pdf"
+  - desc: "RCA, 12AX7-A data sheet (October 1960), Class A1 average characteristics. The two-point anchor for the site's open (CC0) 12AX7 tube model, used here for the ECC83 valves V2, V6 and V3: Va = 250 V and Vg = −2 V give 1.2 mA at 1600 µmho; Va = 100 V and Vg = −1 V give 0.5 mA; µ = 100. Basing 9A."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+  - desc: "Mullard/Philips, EL34 data sheet, January 1969 (\"A.F. Output Pentode\"). The data-sheet anchor for the site's open (CC0) EL34 tube model and its octal basing: Va = 250 V, Vg2 = 250 V and Vg1 = −13.5 V give Ia = 100 mA, Ig2 = 14.9 mA, gm = 12.5 mA/V and µ(g1-g2) = 11."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+verification:
+  status: draft   # Working DC voltages are annotated beside the circuit on OS/072
+                  # rather than tabulated in a formal valve-voltage chart, and
+                  # V1a/V1b's printed cathode figures (12 V / 3.5 V) do not close
+                  # with Kirchhoff's law against their own printed anode drops
+                  # (300 V -> 200 V across 47 kOhm implies 10.0 V across 4.7 kOhm;
+                  # 300 V -> 100 V across 100 kOhm implies 3.0 V across 1.5 kOhm),
+                  # leaving V1a's cathode simulated at 9.21 V (-23.2% vs 12 V).
+                  # No factory board-layout drawing was read for this circuit.
+added: 2026-12-24
+contributors: [TheAnalogMaker]

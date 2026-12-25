@@ -368,17 +368,32 @@ models:
     years: { start: 1965, end: 1968 }
     wattage: null
     output: "push-pull 2×EL34"
-    tubes: null
+    tubes: [ECC82, ECC83, ECC83, ECC83, EL34, EL34]
     key_change: >
       The twin-channel AC50 with its GZ34 rectifier valve replaced by silicon
       diodes, from the start of 1965; the drawing is dated 7 January. A thermal
-      surge limiter was added to the drawing in late 1965. Production moved from Triumph
-      Electronics to Burndept in Erith during 1965. This row covers the JMI
-      years; one collector archive records the AC50 being built again under
-      later owners from 1968 to 1975. No valve list or power rating is claimed
-      for this version.
-    circuit_ref: null
+      surge limiter was added to the drawing in late 1965, followed by a
+      switchable 150 pF Brilliant bright capacitor in December 1965. Production
+      moved from Triumph Electronics to Burndept in Erith during 1965. This row
+      covers the JMI years; one collector archive records the AC50 being built
+      again under later owners from 1968 to 1975. No measured power rating is
+      claimed for this version.
+    circuit_ref: "ac50-mk3"
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries), "A.C 50/4 AMPLIFIER MK III"
+          (drawing OS/072, Issue 1 dated 7 January 1965, Issue 2 dated 14
+          October 1965 adding the Brimistor, Issue 3 dated 1 December 1965
+          changing C17 to 150 pF and adding the Brilliant switch). Supplies the
+          valve complement (ECC82, three ECC83s, two EL34s), silicon bridge
+          rectifier and complete circuit. Not reproduced here; archived at the
+          Vox AC50 website.
+        url: "https://www.voxac50.org.uk/images/schematics/closeups/os072.jpg"
+      - desc: >-
+          JMI (Jennings Musical Industries), "A.C 50/4 AMPLIFIER MK III"
+          (drawing OS/072, Issue 3). Black-and-white copy archived at Schematic
+          Heaven, used to cross-check legibility.
+        url: "https://schematicheaven.net/voxamps/ac50_1.pdf"
       - desc: >-
           Vox AC50 archive, "The Vox AC50 Amplifier - dating AC50s". Supplies the
           move to silicon rectification from early 1965 (drawing dated 7

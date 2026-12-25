@@ -1,0 +1,141 @@
+* Vox AC50/4 Mk III (JMI OS/072, Issue 3) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
+* printed on JMI drawing OS/072 ("A.C 50/4 AMPLIFIER MK III", Issue 1 dated
+* 7-1-65, Issue 2 14-10-65 Brimistor added, Issue 3 1-12-65 C17 changed to
+* 150 pF and Brilliant switch added); no drawing reproduced.
+*
+* Architecture: two twin-input channels ("Normal" on V1a/V2 and "Brilliant" on
+* V1b/V6), each starting on one half of an ECC82 (12AU7) feeding a 470 k volume
+* pot, an ECC83 gain stage direct-coupled to an ECC83 cathode follower, and a
+* cathode-follower Treble/Bass tone stack. Both channels mix through 470 k
+* resistors (R12, R42) into an ECC83 floating (self-balancing) paraphase phase
+* inverter (V3), driving a fixed-bias EL34 push-pull pair (V4, V5) with
+* individual 25 k bias presets (RV5, RV4) and individual 47 Ohm cathode
+* current-sensing resistors (R27, R28).
+*
+* DC conventions:
+*   - BP1 (C27 reservoir, OT centre tap) is driven at the printed +470 V.
+*   - L1 (8 H 100 mA choke) prints no winding resistance. RCHOKE (550 Ohm) is
+*     an ESTIMATE sized to the printed 10 V drop (470 V -> 460 V at BP2) at the
+*     simulated current (~18.1 mA; note that at -41.4 V grid bias the single-
+*     anchor EL34 model's screen term sits at 0 mA idle, so a physical choke
+*     carrying real idle screen current has lower DCR). BP2 agrees with 460 V
+*     by construction and is not an independent check.
+*   - T2 (3.5 k anode-to-anode OT) prints +450 V at both EL34 anodes, 20 V
+*     below the +470 V centre tap, and no winding resistance. ROT (213 Ohm) is
+*     an ESTIMATE sized to that 20 V drop with both half-primaries lumped into
+*     one resistor carrying both plate currents (93.6 mA total), so V4 and V5
+*     plates share node PL and agree with 450 V by construction.
+*   - NBIAS (C22-, after R44/R45 from -200 V) is driven at the printed -50 V.
+*     The drawing's preset bias divider (RV4 and RV5, 25 k lin each, in
+*     parallel above R23 12 k to ground) gives an adjustment window of -24.5 V
+*     to -50.0 V. Each pot is split here as 16.55 k (BTOP to wiper) + 8.45 k
+*     (wiper to -50 V), placing both wipers at -41.38 V so each EL34 develops
+*     the factory-specified 2.20 V DC across its 47 Ohm cathode resistor
+*     (46.8 mA per valve).
+*   - Input jacks J1-J4 are switched grounding-tip jacks, holding V1a and V1b
+*     grids at ground when unplugged (shorting R3 and R35); modelled as node 0.
+*   - Volume controls (RV1, RV6) and tone stacks carry no DC grid current;
+*     V2a and V6a grids take stand-in 470 k ground returns (RGV2A, RGV6A).
+*   - OS/072 duplicates the designator R36 on both V1b's 100 k anode load and
+*     its 1.5 k cathode resistor; they are written R36a and R36b here.
+.include models/12au7.inc
+.include models/12ax7.inc
+.include models/el34.inc
+
+VBP1 BP1 0 DC 470
+VBIAS NBIAS 0 DC -50
+
+* --- HT filter and dropper rails ---
+C27 BP1 0 32u
+RCHOKE BP1 BP2 550
+C28 BP2 0 32u
+* Output transformer half-primaries lumped (DCR estimate for printed 470 -> 450 V)
+ROT BP1 PL 213
+
+* Shared EL34 screen supply off BP2 (+460 V)
+R29 BP2 SG 750
+R31 SG SG4 100
+R30 SG SG5 100
+
+* Preamp dropper branches off BP2 (+460 V):
+*   Normal V2 rail: R13 10k -> BPN (C4, printed 390 V) -> R6 22k -> BPV1 (C3, printed 300 V)
+*   Brilliant V6 rail: R43 10k -> BPB (C16)
+*   Phase-inverter V3 rail: R14 22k -> BPPI (C10)
+R13 BP2 BPN 10k
+C4 BPN 0 16u
+R6 BPN BPV1 22k
+C3 BPV1 0 16u
+R43 BP2 BPB 10k
+C16 BPB 0 16u
+R14 BP2 BPPI 22k
+C10 BPPI 0 16u
+
+* --- V1 (ECC82 / 12AU7) input stages: Normal (V1a) and Brilliant (V1b) ---
+* Both halves feed from BPV1 (300 V printed); grids grounded via switched input jacks.
+R5 BPV1 PV1A 47k
+XV1A PV1A 0 KV1A 12AU7
+R4 KV1A 0 4.7k
+C2 KV1A 0 25u
+
+R36a BPV1 PV1B 100k
+XV1B PV1B 0 KV1B 12AU7
+R36b KV1B 0 1.5k
+C14 KV1B 0 25u
+
+* --- V2 (ECC83 / 12AX7) Normal 2nd gain stage (V2a) + cathode follower (V2b) ---
+RGV2A GV2A 0 470k
+R7 BPN PV2A 100k
+XV2A PV2A GV2A KV2A 12AX7
+R8 KV2A 0 1.5k
+C5 KV2A 0 25u
+
+XV2B BPN PV2A KV2B 12AX7
+R9 KV2B 0 56k
+
+* --- V6 (ECC83 / 12AX7) Brilliant 2nd gain stage (V6a) + cathode follower (V6b) ---
+RGV6A GV6A 0 470k
+R37 BPB PV6A 100k
+XV6A PV6A GV6A KV6A 12AX7
+R38 KV6A 0 1.5k
+C18 KV6A 0 25u
+
+XV6B BPB PV6A KV6B 12AX7
+R39 KV6B 0 56k
+
+* --- V3 (ECC83 / 12AX7) floating (self-balancing) paraphase phase inverter ---
+* Shared bypassed cathode (R17 820 || C9 25u). R21/R20 (470k/470k) sum both
+* anodes at PFB and couple via C12 (0.1u) to V3b grid (GPIB).
+R15 BPPI PPIA 100k
+R18 BPPI PPIB 100k
+XV3A PPIA GPIA KPI 12AX7
+XV3B PPIB GPIB KPI 12AX7
+R16 GPIA 0 1meg
+R19 GPIB 0 1meg
+R17 KPI 0 820
+C9 KPI 0 25u
+R21 PPIA PFB 470k
+R20 PPIB PFB 470k
+C12 PFB GPIB 0.1u
+
+* --- Bias preset divider: -50 V -> RV5 || RV4 (25k lin each) -> BTOP -> R23 12k -> GND ---
+* Trimmed to 16.55k / 8.45k (wiper at -41.38 V) to hit the printed 2.2 V DC
+* across each 47 Ohm EL34 cathode resistor (R27, R28).
+R23 BTOP 0 12k
+RV5A BTOP W5 16.55k
+RV5B W5 NBIAS 8.45k
+RV4A BTOP W4 16.55k
+RV4B W4 NBIAS 8.45k
+
+* --- V4, V5 (EL34) push-pull output, fixed bias with 47 Ohm cathode sensing resistors ---
+C11 PPIA NG4 0.1u
+R24 W5 NG4 220k
+R26 NG4 G4 1k
+XV4 PL SG4 G4 KV4 EL34
+R27 KV4 0 47
+
+C13 PPIB NG5 0.1u
+R22 W4 NG5 220k
+R25 NG5 G5 1k
+XV5 PL SG5 G5 KV5 EL34
+R28 KV5 0 47

@@ -1,0 +1,43 @@
+# amps/ac50-mk3/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: PL                 # OT primary, V4 plate end; both plate ends share one modelled node
+  T2.2: BP1                # OT primary centre tap, on <B+1> (reservoir C27+)
+  T2.3: PL                 # OT primary, V5 plate end (equal currents, equal volts)
+
+symbols:
+  # netlist RCHOKE BP1 BP2 550 Ohm is the filter choke's estimated winding
+  # resistance; the sheet draws the choke itself as L1.
+  RCHOKE: L1
+
+series_bridge:
+  # 68 kΩ input grid stoppers: with nothing plugged into J1–J4, the switched
+  # jacks ground both tips and netlist node 0 runs through the stoppers to V1's grids.
+  R1: "68 kΩ Normal input 1 grid stopper — netlist node 0 runs through it"
+  R2: "68 kΩ Normal input 2 grid stopper — netlist node 0 runs through it"
+  R33: "68 kΩ Brilliant input 1 grid stopper — netlist node 0 runs through it"
+  R34: "68 kΩ Brilliant input 2 grid stopper — netlist node 0 runs through it"
+
+element_pins:
+  # netlist ROT is both OT half-primaries lumped into one estimated resistor;
+  # the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+  # RV4 and RV5 are 25 kOhm linear bias presets split in the netlist into upper
+  # (BTOP to wiper) and lower (wiper to NBIAS) halves to hit the 2.2 V cathode target.
+  RV5A: [RV5.1, RV5.2]
+  RV5B: [RV5.2, RV5.3]
+  RV4A: [RV4.1, RV4.2]
+  RV4B: [RV4.2, RV4.3]
+
+# Input jacks J1-J4 are switched grounding-tip jacks (cx:JACK_SW), closed with
+# nothing plugged in: they ground both tips (shorting R3 and R35) and hold V1a
+# and V1b grids at ground through the 68 kOhm stoppers, as netlist.cir has them.
+
+netlist_undrawn:
+  RGV2A: "V2a grid DC return through Normal volume pot RV1 (470 kΩ log); the sheet draws RV1, not a discrete resistor."
+  RGV6A: "V6a grid DC return through Brilliant volume pot RV6 (470 kΩ log); the sheet draws RV6, not a discrete resistor."
+
+# Draft landing: leave unclaimed until reviewed by a maintainer.
+# schematic_claim: verified
