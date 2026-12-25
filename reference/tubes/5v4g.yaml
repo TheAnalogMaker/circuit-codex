@@ -1,0 +1,77 @@
+tube: 5v4g
+name: 5V4G
+also_known_as: ["5V4", 5V4GA]
+role: >-
+  Indirectly-heated octal full-wave rectifier — a slower-warming, lower-drop
+  alternative to the directly-heated 5Y3GT and 5U4G, rated 175 mA DC. Used in
+  Gibson's GA-77 Vanguard (and earlier GA-40 circuits), it sits between the
+  5U4G and the GZ34 in forward voltage drop.
+model:
+  file: models/5v4g.inc
+  anchor: "Va=20 V → Ia=145 mA per plate (read from the solid portion of RCA chart 92C-6110)"
+  anchor_source: "RCA 5V4-G data sheet, Sept. 2, 1941 (Full-Wave High-Vacuum Rectifier), average plate characteristic 92C-6110"
+  anchor_source_url: https://frank.pocnet.net/sheets/049/5/5V4G.pdf
+  note: >-
+    Child's-law diode (I = PERV·V^1.5); one plate unit, instantiate twice. The
+    anchor is READ FROM A GRAPH, not from a table: the RCA 5V4-G sheet prints
+    no tabulated per-plate voltage-drop number, only chart 92C-6110 ("ONE PLATE
+    ONLY", Ef = 5.0 V) and whole-rectifier operation curves (92C-6090R1). The
+    20 V / 145 mA point sits on the solid, measured portion of 92C-6110, below
+    the dashed extension above ~22 V. Across the rest of the chart (16 V to
+    48 V) the 3/2-power law tracks the drawn curve within roughly ±3% (104 mA
+    vs ~105 mA at 16 V, 240 mA vs ~240 mA at 28 V, 410 mA vs ~400 mA at 40 V,
+    539 mA vs ~525 mA at 48 V).
+  known_limitation: >-
+    No amp netlist on this site simulates its own rectifier supply — each
+    drives its printed B+ rail — so this model is anchor-checked in
+    pipeline/test_models.py and is not load-bearing for any operating-point
+    check.
+basing:
+  code: 5L
+  base: octal
+  view: bottom
+  source: >-
+    RCA 5V4-G data sheet (Sept. 2, 1941) — "Base: Medium Shell Octal 5-Pin",
+    "BOTTOM VIEW (G-5L)" (EIA 5L): Pin 1 No Connection, Pin 2 Heater, Pin 4
+    Plate #2, Pin 6 Plate #1, Pin 8 Heater & Cathode; pins 3, 5 and 7 are
+    omitted on the 5-pin octal shell and marked nc here. Indirectly heated,
+    with the unipotential cathode tied internally to the pin-8 heater leg so
+    the whole 5 V winding floats at B+.
+  pins:
+    1: { element: nc }
+    2: { element: heater, hv: true, note: "this heater end sits at B+ too — pin 8, the winding's other end, is tied to the cathode and carries the rectified B+ output, so the whole 5 V winding floats at B+ and both leads are lethal" }
+    3: { element: nc }
+    4: { element: diode-plate, unit: 2, hv: true }
+    5: { element: nc }
+    6: { element: diode-plate, unit: 1, hv: true }
+    7: { element: nc }
+    8: { element: cathode, hv: true, note: "the heater's other end is brought out here too — the coated unipotential cathode is strapped to it inside the envelope, and the rectified B+ leaves on this pin" }
+# Pin 8 carries both the cathode and one end of the 5 V heater, identically to
+# the GZ34. The basing labels pin 8 `cathode` for the DC netlist and schematic
+# role mapping; `heater.shared_pins` declares the shared heater leg so pin
+# checks know pins 2 and 8 are the two 5 V supply terminals.
+heater:
+  shared_pins:
+    8: cathode
+  supplies:
+    - volts: 5.0
+      current_a: 2.0
+      legs: [[2], [8]]
+      note: >-
+        Its own 5 V rectifier-heater secondary — never the 6.3 V chain. The
+        cathode is tied to the heater at pin 8 and sits at the rectified B+, so
+        neither leg may be grounded: the winding floats at B+ with the cathode,
+        and the B+ lead leaves the rectifier socket on pin 8 alongside one leg
+        of the winding.
+  source: >-
+    RCA 5V4-G data sheet (Sept. 2, 1941), page 1 — "Heater: Coated Unipotential
+    Cathode, Voltage 5.0 a-c volts, Current 2.0 amp."; bottom-view G-5L basing
+    diagram lists "Pin 2 — Heater" and "Pin 8 — Heater & Cathode", with the
+    cathode sleeve joined to the pin-8 heater leg inside the envelope.
+  source_url: https://frank.pocnet.net/sheets/049/5/5V4G.pdf
+used_in: ["ga77"]
+datasheets:
+  - publisher: RCA
+    designation: 5V4-G
+    url: https://frank.pocnet.net/sheets/049/5/5V4G.pdf
+    confidence: high

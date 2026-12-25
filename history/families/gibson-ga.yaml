@@ -106,18 +106,28 @@ models:
     name: "GA-77 Vanguard"
     years: { start: 1954, end: 1961 }
     wattage: 25
-    output: "push-pull 2×6L6"
-    tubes: [12AX7, 12AY7, 12AU7, 6L6, 6L6, 5V4]
+    output: "push-pull 2×5881"
+    tubes: [12AY7, 12AX7, 12AU7, 5881, 5881, 5V4G]
     key_change: >-
       Gibson's bigger combo of the 1950s, and an exception to the house style:
-      a 15-inch Jensen, a pair of 6L6s for 25 W, and nine-pin twin triodes
-      (a 12AX7, a 12AY7 and a 12AU7) rather than a pentode at the input. It
-      had separate bass and treble controls, and from 1958 a "fidelity"
-      control as well. Its tone circuit has a place in British amplifier
-      history too: the Vox archive records Dick Denney's 1961 Top Boost
-      circuit for the AC30 as borrowed from the GA-77.
-    circuit_ref: null
+      a 15-inch Jensen, a fixed-bias pair of 5881s (listed as 6L6s in the Blue
+      Book) for 25 W behind a 5V4G rectifier, a 12AU7 driver and split-load
+      cathodyne inverter, and nine-pin twin triodes (12AY7 and 12AX7) rather
+      than a pentode at the input. It had separate bass and treble controls off
+      a direct-coupled cathode follower, and from 1958 a "fidelity" presence
+      control on the driver cathode as well. Its tone circuit has a place in
+      British amplifier history too: the Vox archive records Dick Denney's 1961
+      Top Boost circuit for the AC30 as borrowed from the GA-77.
+    circuit_ref: "ga77"
     sources:
+      - desc: >-
+          Gibson, "Gibson GA-77 Vanguard" schematic (undated). Supplies the
+          12AY7, 12AX7, 12AU7, two 5881 and 5V4G tube complement, the
+          cathode-follower Treble/Bass stack, the 12AU7 driver/cathodyne stage,
+          the three-position power/standby switch (S1A/S1B), the −50 V fixed-bias
+          supply and heater centre-tap elevation, and annotated working
+          voltages. Archived at Schematic Heaven.
+        url: "https://schematicheaven.net/gibsonamps/ga77_vanguard.pdf"
       - desc: >-
           Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA
           (GA-55 - GA-79) Series". Supplies the GA-77 Vanguard's 25 W rating, its

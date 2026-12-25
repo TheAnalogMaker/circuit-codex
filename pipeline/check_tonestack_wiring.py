@@ -406,6 +406,12 @@ UNCHECKED_NETWORKS = {
             "two 0.022 uF caps C7/C8, and a 1 MOhm log Bass pot RV3 wired as a "
             "three-terminal divider to ground across the 10 kOhm foot resistor R12 "
             "rather than as a strapped rheostat). No lab model.",
+    "ga77": "Cathode-follower-driven Treble/Bass network (Gibson GA-77 Vanguard: "
+            "100 kOhm slope, 50 pF treble cap, 1 MOhm Treble pot, two 0.02 uF "
+            "caps, and a 1 MOhm Bass pot wired as a three-terminal divider to "
+            "ground across the 10 kOhm foot resistor — the predecessor of the "
+            "AC30 Top Boost stack), plus Channel 2's 2 MOhm single-knob blend "
+            "(500 pF treble bypass and 0.005 uF cut). No lab model.",
 }
 
 

@@ -178,3 +178,17 @@ Fixed:
 Open: the first digit of R50 cannot be read (we give 4.7K) and R4 is blurred (1.5K fits the printed
 voltages). The two printed second-stage plate voltages cannot hold with the resistors as drawn, so the
 sheet shows our simulated figure there.
+
+### GA-77 Vanguard (Gibson schematic, one page, no layout)
+
+The connections and part values match the factory drawing.
+
+Fixed:
+
+- Turning up the Bass control cut the bass. By calculation the grounded end gives the most bass, so
+  that end is now clockwise. The drawing marks no direction, so this is our reading.
+- The output plates were simulated at the 425 V screen supply. The drawing prints 420 V at the plates.
+- Three values the drawing leaves blank are labelled as our estimates.
+
+Open: two printed cathode voltages (1.70 V and 12.5 V) cannot be right for those stages, so the sheet
+shows our simulated figures. A 50 Ω control is clearly printed but would do almost nothing.
