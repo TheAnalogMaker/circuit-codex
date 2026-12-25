@@ -1,0 +1,119 @@
+* GA-40T (Gibson GA-40T Les Paul-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently constructed from the component
+* values of Gibson's undated factory "GA-40T" drawing (see meta.yaml). No
+* drawing reproduced.
+*
+* SCOPE — models both preamp channels (V1A/V2A, V1B/V2B), the DC-coupled plate
+* mixer (R12/R24/R52), the 12AU7 mixer/driver (V3B), the 6EU7 cathodyne phase
+* inverter (V4A), and the fixed-bias push-pull 7591 output pair (V5/V6).
+*
+* EXCLUDED (declared in meta.yaml sections:):
+*   - V4B (6EU7, pins 7-9): tremolo phase-shift oscillator. The figures
+*     printed for it are averages while it runs, which a DC solution does not
+*     give; its plate load R37
+*     (150 kOhm off +305 V) is omitted, leaving BP3 (~+12 V) slightly high.
+*   - V3A (12AU7, pins 1-3): tremolo incandescent-bulb driver off +155 V
+*     (R45 25 kOhm / C27a 20 uF). Neither the RE-LDR-430G bulb's hot resistance
+*     nor the R44 (500 Ohm WW / 200 Ohm min.) internal trim setting is printed,
+*     and it sits on its own branch directly off BP1 (+430 V), so excluding it
+*     leaves every modelled rail unaffected.
+*
+* RAILS. The GZ34 rectifier, 20 uF reservoir C26a (+435 V) and choke L1
+* (TF-3021H, unprinted DCR, 5 V drop) are not simulated. BP1 (+430 V, post-
+* choke OT centre tap / C26b) and NBIAS (-20 V, bias rail) are DRIVEN. Every
+* other rail (PL, BP2, BP3, BP4) is DERIVED through the drawing's own droppers
+* (ROT, R48 1k, R47 15k, R46 22k). S1c standby switch is closed (play mode).
+*
+* OUTPUT TRANSFORMER DCR. T2 (TF-P-6417) prints no winding resistance, while
+* the sheet prints +430 V at the centre tap and +425 V at both 7591 plates
+* (a 5 V drop). ROT (63 Ohm) is OUR ESTIMATE — two equal half-primaries
+* (~126 Ohm each) in parallel — sized to that 5 V drop at the pair's simulated
+* quiescent plate current (~79 mA).
+.include models/6eu7.inc
+.include models/12au7.inc
+.include models/7591.inc
+
+VBP1   BP1   0 DC 430
+VNBIAS NBIAS 0 DC -20
+
+* --- Supply filter chain (C26b/C26c, C27b/C27c; S1c closed) -----------------
+R48  BP1 BP2 1k
+R47  BP2 BP3 15k
+R46  BP3 BP4 22k
+C26b BP1 0 10u
+C26c BP2 0 10u
+C27b BP3 0 10u
+C27c BP4 0 10u
+
+* --- Channel I preamp: V1A (6EU7, pins 4-6) & V2A (6EU7, pins 4-6) ---------
+* Both jacks empty: contacts J1a and J2a, in series and separate from the tips,
+* tie V1A's grid straight to ground, so its grid is node 0. TJ1 and TJ2 are the
+* two empty jack tips; no current flows in R1, R2 or R3.
+R1   TJ1 0 1meg
+R2   TJ1 0 68k
+R3   TJ2 0 68k
+R5   BP4 P1A 100k
+R4   K1A 0 1.5k
+C1   K1A 0 20u
+XV1A P1A 0 K1A 6EU7
+
+* V2A grid returns through R10 (100k) and Channel I Volume pot R8 (500k-A;
+* modelled mid-rotation as 250k to ground — zero grid current).
+R10  G2A W1 100k
+R8   W1  0  250k
+R11  BP4 P2A 100k
+R9   K2A 0 1.5k
+C5   K2A 0 0.1u
+XV2A P2A G2A K2A 6EU7
+
+* --- Channel II preamp: V1B (6EU7, pins 7-9) & V2B (6EU7, pins 7-9) --------
+* Contacts J3a and J4a ground V1B's grid in the same way.
+R13  TJ3 0 1meg
+R14  TJ3 0 68k
+R15  TJ4 0 68k
+R17  BP4 P1B 100k
+R16  K1B 0 1.5k
+C6   K1B 0 20u
+XV1B P1B 0 K1B 6EU7
+
+* V2B grid returns through R22 (100k) and Channel II Volume pot R20 (500k-A).
+R22  G2B W2 100k
+R20  W2  0  250k
+R23  BP4 P2B 100k
+R21  K2B 0 1.5k
+C10  K2B 0 20u
+XV2B P2B G2B K2B 6EU7
+
+* --- Direct-coupled plate mixer (no blocking caps ahead of R12 / R24) ------
+R12  P2A MIX 220k
+R24  P2B MIX 220k
+R52  MIX 0   68k
+C13  MIX 0   750p
+C14  MIX G3B 0.005u
+
+* --- Mixer / driver: V3B (12AU7, pins 6-8) ---------------------------------
+R26  G3B 0   470k
+R28  BP3 P3B 100k
+R27  K3B 0   1.5k
+C15  K3B 0   0.1u
+XV3B P3B G3B K3B 12AU7
+C16  P3B G4A 0.005u
+
+* --- Cathodyne phase inverter: V4A (6EU7, pins 4-6) ------------------------
+R29  G4A K4J 470k
+R32  BP3 P4A 100k
+R30  K4A K4J 3.3k
+R31  K4J 0   100k
+XV4A P4A G4A K4A 6EU7
+C17  P4A G5A 0.02u
+C18  K4J G6A 0.02u
+
+* --- Push-pull output stage: V5 & V6 (2x 7591, fixed bias -20 V) -----------
+* ROT (63 Ohm, our estimate) models the two OT half-primaries in parallel.
+ROT  BP1 PL  63
+R33  G5A NBIAS 220k
+R34  G6A NBIAS 220k
+R35  G5A G5  1.5k
+R36  G6A G6  1.5k
+XV5  PL  BP2 G5 0 7591
+XV6  PL  BP2 G6 0 7591

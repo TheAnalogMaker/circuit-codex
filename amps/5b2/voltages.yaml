@@ -1,0 +1,21 @@
+# The Fender "FENDER PRINCETON AMP" schematic (indexed as 5B2) prints NO DC
+# voltages — no voltage table and no working voltages beside the circuit.
+# Every node below is therefore informational (chart: null), derived by
+# simulation only, and output_plate_chart is left unset so no unprinted
+# factory voltages appear on the rendered schematic sheet.
+#
+# BP1 is driven at an assumed 340 V reservoir supply, matching the printed
+# +340 V reservoir figure on sibling single-ended 5Y3GT / 6V6GT tweed sheets
+# (Champ 5C1 and Princeton 5D2, which use the same 5Y3GT rectifier and 8 µF ·
+# 450 V filter capacitors). Because the 5B2 uses a #6500 power transformer
+# whose HT secondary voltage is not printed, this 340 V figure is an input
+# assumption only and not a factory reading for this model.
+source: "No DC voltages are printed on the Fender \"FENDER PRINCETON AMP\" schematic (indexed as 5B2). All figures below are simulated only from an assumed 340 V reservoir supply (BP1), matching the printed +340 V reservoir on sibling single-ended 5Y3GT/6V6GT tweed sheets (5C1 and 5D2). They are not factory chart figures."
+nodes:
+  BP2: { chart: null, note: "informational — supply end of output transformer #7765 primary, after the 500 Ω dropper (R9). Primary DCR is not printed and is omitted, so the 6V6GT plate sits at this node in simulation" }
+  BP3: { chart: null, note: "informational — shared 6V6GT screen and 6SL7GT preamp rail, after the 50 kΩ dropper (R10). The large 50 kΩ dropper pulls both the screen and preamp rails down below 200 V under the 340 V assumption, holding 6V6GT idle current to ~22.6 mA" }
+  P1A: { chart: null, note: "informational — V1A 6SL7GT input plate (250 kΩ load, grounded cathode, 5 MΩ grid leak). Reads artificially low because the clean-room 6SL7GT model has no grid-current / contact-potential bias path (see notes)" }
+  G1A: { chart: null, note: "informational — V1A 6SL7GT input grid behind 0.01 µF coupler and 5 MΩ leak; settles at 0 V in simulation with no grid-current model" }
+  P1B: { chart: null, note: "informational — V1B 6SL7GT driver plate (250 kΩ load off BP3)" }
+  K1B: { chart: null, note: "informational — V1B 6SL7GT driver cathode across unbypassed 5 kΩ (no negative feedback)" }
+  K2:  { chart: null, note: "informational — V2 6V6GT cathode across 500 Ω bypassed by 25 µF · 25 V" }

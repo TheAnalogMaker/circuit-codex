@@ -1,0 +1,28 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5c2"
+name_style: "Wide-panel Tweed Princeton-style"
+family: tweed
+era:                 # not printed on G-DH; approximate from Wikipedia and Princeton family history
+  start: 1953
+  end: 1955
+wattage: 5           # nominal single-ended 6V6 rating; not printed on G-DH
+tubes: [6SC7, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: none
+  tone_stack: single-knob
+lineage:
+  derived_from: ["5b2"]
+  influenced: ["5d2"]
+conventions:
+  designators: sequential   # numbering is this site's own; the source sheet prints no designators
+sources:
+  - desc: "Fender, \"Princeton\" Model 5C2 schematic (drawing code G-DH). Supplies every component value and wiring connection, including the common-cathode 6SC7 preamp, the 250 kΩ / 75 kΩ interstage divider, the post-preamp Volume and Tone blend controls, the single-ended 6V6 output stage, the 5Y3 full-wave rectifier, the 500 Ω and 25 kΩ rail droppers, the 0.05 µF · 600 V mains line capacitor on the transformer side of the 2 A fuse and the single-leg-grounded 6.3 V heater winding. The drawing prints no voltage chart, no date, no output power, no resistor wattages, no potentiometer tapers, function labels or direction of rotation, no tube pin numbers, no voltage rating on the 500 pF tone capacitor, no transformer part numbers or impedances, no speaker size or impedance and no pilot lamp. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/princeton_5c2_schem.pdf"
+  - desc: "Wikipedia, \"Fender Princeton\". Places the wide-panel 5C2 in the early-1950s octal-preamp single-ended 6V6 Princeton lineage preceding the 12AX7-based 5D2."
+    url: "https://en.wikipedia.org/wiki/Fender_Princeton"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

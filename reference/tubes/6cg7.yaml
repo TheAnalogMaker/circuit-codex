@@ -26,8 +26,8 @@ model:
 max_ratings:
   note: >-
     Design-maximum values, Class A1 amplifier, each unit. Two of them matter to the
-    circuits in this corpus. The 330 V plate ceiling is low for a bottle sitting in an
-    amplifier whose rectifier stack makes 480 V, so every 6CG7 socket in the Silvertone
+    circuits in this corpus. The 330 V plate ceiling is low for a bottle sitting in the
+    Silvertone 1484, whose rectifier stack makes 480 V, so every 6CG7 socket in that
     chassis is fed through a dropper and idles well under it. And the 1 MΩ grid-circuit
     limit for fixed-bias operation is exactly the value that chassis returns its
     inverter grid through — the drawing sits on the rating, not inside it.
@@ -75,7 +75,7 @@ heater:
   source: >-
     Tung-Sol 6CG7 data sheet — "HEATER 6.3 ± 10% VOLTS 0.6 AMP. AC OR DC", with\n    the bottom-view 9AJ basing diagram lettering the two heater pins "H". Unlike\n    the 12A_7 family on the neighbouring 9A basing, this valve has no heater\n    centre tap: its pin 9 is an internal shield. The sheet's note about a\n    "single series-connected heater string" describes a television set's chain\n    of different valves, not a tapped heater.
   source_url: https://frank.pocnet.net/sheets/127/6/6CG7.pdf
-used_in: ["g12", "s1484", "s1485"]
+used_in: ["b12xt", "g12", "s1483", "s1484", "s1485"]
 datasheets:
   - publisher: RCA
     designation: 6CG7
