@@ -1,0 +1,41 @@
+# Parts list — reference designators match schematic.kicad_sch exactly.
+# Fender's "FENDER PRINCETON AMP" sheet assigns shared item numbers (1–17)
+# rather than unique reference designators; sequential designators (R1–R10,
+# C1–C9, VR1–VR2, V1–V3, T1–T2, F1, SW1, J1–J2) are this site's own, with each
+# part's factory item number recorded in its role below.
+# The sheet prints no tube pin numbers, no resistor wattages, no potentiometer
+# tapers, no HT winding voltage, no output-transformer impedances, and no
+# speaker size or impedance, so none are invented.
+notes: "The factory sheet uses shared item numbers 1–17 (for example, item 1 covers both 50 kΩ input resistors, item 3 both 250 kΩ plate loads, item 8 both 500 Ω resistors, item 10 all four 0.01 µF · 600 V capacitors, and item 13 all three 8 µF · 450 V filter capacitors). The two input jacks and three tubes carry no item numbers; tube types are lettered directly on the drawing as 6SL7, 6V6 and 5Y3 with no pin numbers printed. Pin numbers in our basing notes follow standard octal basings (6SL7GT 8BD, 6V6GT 7AC, 5Y3GT 5T), and our choice of which 6SL7GT half is V1A vs V1B is our own. Item 7 literally prints \"1½ Meg.\" (1.5 MΩ) on the 6V6 grid leak, exceeding the 0.5 MΩ cathode-bias datasheet limit (possible factory parts-list misprint for ½ Meg.). Resistor wattages, pot tapers, capacitor voltage rating on item 11, HT secondary voltage, output-transformer impedance, and speaker size/impedance are not printed. Part types (carbon comp, film, electrolytic) and the 1/4 in jack size are this site's description, not the sheet's. The speaker is drawn hardwired to the output-transformer secondary with no speaker jack and no secondary ground drawn."
+items:
+  - { ref: J1,  part: "Jack socket, switched", value: "1/4 in",         role: "Input 1 (unnumbered on sheet); normalling contact grounds tip when nothing is plugged in" }
+  - { ref: J2,  part: "Jack socket, switched", value: "1/4 in",         role: "Input 2 (unnumbered on sheet); normalling contact grounds tip when nothing is plugged in" }
+  - { ref: R1,  part: "Carbon comp resistor", value: "50 kΩ",           role: "Factory item 1 (50,000 ohm): input 1 series mixing resistor, J1 tip to C1 junction (wattage not printed)" }
+  - { ref: R2,  part: "Carbon comp resistor", value: "50 kΩ",           role: "Factory item 1 (50,000 ohm): input 2 series mixing resistor, J2 tip to C1 junction (wattage not printed)" }
+  - { ref: R3,  part: "Carbon comp resistor", value: "5 MΩ",            role: "Factory item 2 (5 Meg.): V1A grid-leak bias resistor, grid to ground over directly grounded cathode (wattage not printed)" }
+  - { ref: R4,  part: "Carbon comp resistor", value: "250 kΩ",          role: "Factory item 3 (¼ Meg.): V1A plate load to B+3 (wattage not printed)" }
+  - { ref: R5,  part: "Carbon comp resistor", value: "250 kΩ",          role: "Factory item 3 (¼ Meg.): V1B plate load to B+3 (wattage not printed)" }
+  - { ref: R6,  part: "Carbon comp resistor", value: "5 kΩ",            role: "Factory item 4 (5,000 ohm): V1B cathode bias resistor, unbypassed, no negative feedback (wattage not printed)" }
+  - { ref: R7,  part: "Carbon comp resistor", value: "1.5 MΩ",          role: "Factory item 7 (literally printed 1½ Meg.): 6V6GT grid-leak resistor to ground; exceeds typical 0.5 MΩ cathode-bias 6V6GT rating and may be a parts-list misprint for ½ Meg. (wattage not printed)" }
+  - { ref: R8,  part: "Resistor",             value: "500 Ω",           role: "Factory item 8 (500 ohm): 6V6GT cathode bias resistor, bypassed by C6 (wattage not printed)" }
+  - { ref: R9,  part: "Resistor",             value: "500 Ω",           role: "Factory item 8 (500 ohm): power-supply rail dropper, B+1 reservoir to B+2 plate rail (wattage not printed)" }
+  - { ref: R10, part: "Resistor",             value: "50 kΩ",           role: "Factory item 9 (50,000 ohm): power-supply rail dropper, B+2 plate rail to B+3 shared 6V6GT screen and 6SL7GT preamp rail (wattage not printed)" }
+  - { ref: VR1, part: "Potentiometer",        value: "1 MΩ",            role: "Factory item 5 (1 Meg. control): Volume control — top lug from C2, bottom lug grounded, wiper to V1B grid and C3, supplying V1B's DC grid return (taper not printed)" }
+  - { ref: VR2, part: "Potentiometer",        value: "1 MΩ",            role: "Factory item 5 (1 Meg. control): Tone control, with integral AC mains switch SW1 (item 6) on back — wiper tied to C2/VR1 top lug, one end through C3 (500 pF) to V1B grid, other end through C4 (0.01 µF) to ground (taper not printed)" }
+  - { ref: C1,  part: "Coupling capacitor",   value: "0.01 µF · 600 V", role: "Factory item 10 (.01 Mfd. 600 V.): input coupling capacitor, R1/R2 junction to V1A grid (DC-isolates grid-leak bias)" }
+  - { ref: C2,  part: "Coupling capacitor",   value: "0.01 µF · 600 V", role: "Factory item 10 (.01 Mfd. 600 V.): first interstage coupler, V1A plate to VR1 top lug and VR2 wiper" }
+  - { ref: C3,  part: "Capacitor",            value: "500 pF",          role: "Factory item 11 (.0005 Mfd.): tone treble-bypass path, VR2 bright end lug to V1B grid / VR1 wiper (voltage rating not printed)" }
+  - { ref: C4,  part: "Coupling capacitor",   value: "0.01 µF · 600 V", role: "Factory item 10 (.01 Mfd. 600 V.): tone treble-cut shunt, VR2 dark end lug to ground" }
+  - { ref: C5,  part: "Coupling capacitor",   value: "0.01 µF · 600 V", role: "Factory item 10 (.01 Mfd. 600 V.): second interstage coupler, V1B plate to 6V6GT grid" }
+  - { ref: C6,  part: "Electrolytic capacitor", value: "25 µF · 25 V",  role: "Factory item 12 (25 Mfd. x 25 Volt.): 6V6GT cathode bypass across R8" }
+  - { ref: C7,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Factory item 13 (8 Mfd. x 450 Volt.): power-supply filter, B+1 reservoir" }
+  - { ref: C8,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Factory item 13 (8 Mfd. x 450 Volt.): power-supply filter, B+2 output-transformer primary rail" }
+  - { ref: C9,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Factory item 13 (8 Mfd. x 450 Volt.): power-supply filter, B+3 shared 6V6GT screen and 6SL7GT preamp rail" }
+  - { ref: V1,  part: "Preamp tube",          value: "6SL7GT",          role: "Lettered 6SL7 on sheet with two separate cathodes (pin numbers not printed; assigned per RCA 8BD basing: V1A input stage unit 1 pins 4-5-6, V1B driver stage unit 2 pins 1-2-3 — choice of which half is first is ours)" }
+  - { ref: V2,  part: "Power tube",           value: "6V6GT",           role: "Lettered 6V6 on sheet: single-ended beam-power output tetrode (pin numbers not printed; standard 7AC basing)" }
+  - { ref: V3,  part: "Rectifier tube",       value: "5Y3GT",           role: "Lettered 5Y3 on sheet: directly heated full-wave rectifier, V3A/V3B (pin numbers not printed; standard 5T basing)" }
+  - { ref: T1,  part: "Power transformer",    value: "Fender #6500",    role: "Factory item 17 (#6500): 110 V AC primary, centre-tapped HT secondary (CT grounded), 5 V rectifier filament winding, and 6.3 V heater winding with one leg grounded (HT winding voltage not printed)" }
+  - { ref: T2,  part: "Output transformer",   value: "Fender #7765",    role: "Factory item 14 (#7765): single-ended output transformer, primary between 6V6GT plate and B+2, secondary wired directly to speaker voice coil (impedances and primary DCR not printed)" }
+  - { ref: F1,  part: "Fuse",                 value: "2 A",             role: "Factory item 15 (2 amp fuse): mains fuse in series with upper 110 V AC primary lead" }
+  - { ref: SW1, part: "Switch",               value: "SPST",            role: "Factory item 6 (AC switch on tone control): mains switch in series with lower 110 V AC primary lead, mechanically ganged with VR2" }
+  - { ref: "—", part: "Speaker",              value: "not printed",     role: "Factory item 16 (Speaker): permanent-magnet loudspeaker hardwired directly to T2 secondary with no speaker jack, no secondary ground, and no size or impedance printed" }

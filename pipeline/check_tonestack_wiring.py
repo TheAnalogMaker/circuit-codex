@@ -168,6 +168,11 @@ UNCHECKED_NETWORKS = {
     # --- single-knob blends: the pot divides between a treble path and a cut
     # path, so its wiper sits on a third live net. tonestack.js models the cut
     # (trebleCutElements) but not the blend, and the two are different networks.
+    "5b2": "Single-knob blend, the early Fender topology later reused on the 5F2-A "
+           "and 5F10: the 1 M tone pot's wiper sits on the 1 M volume pot's top lug "
+           "at the 0.01 uF coupler node, one end bleeds to ground through 0.01 uF "
+           "and the other reaches the volume wiper / V1B grid through 500 pF "
+           "(undated Fender Princeton Amp sheet, items 5/10/11). No lab model.",
     "5c5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
            "tone pot runs from Channel 1's coupler node through 500 pF to one end and "
            "through 0.005 uF to ground from the other, with its wiper on the shared "
