@@ -1546,6 +1546,33 @@ stages:
   ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer
   sim_ip_ma: 47.9413
   sim_ig2_ma: 5.1832
+- amp: 'ac50'
+  name_style: Vox AC50 Mark 1-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BP1
+  plate_v: 440.0
+  screen_node: S4
+  screen_v: 425.834
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G4
+  grid_v: -33.5
+  grid_supply_node: NBIAS
+  grid_supply_v: -33.5
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 3.5 kΩ a-a · 8 Ω / 15 Ω — Push-pull output transformer ("A.A LOAD 3.5 K"); primary
+    centre tap off reservoir B+1; bare 15 Ω, 8 Ω and grounded common terminals
+  sim_ip_ma: 92.1989
+  sim_ig2_ma: 6.3256
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style
   tube: '6L6GC'
