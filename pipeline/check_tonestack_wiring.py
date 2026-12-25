@@ -309,6 +309,13 @@ UNCHECKED_NETWORKS = {
                 "ground across the 10 kOhm foot resistor rather than as a strapped "
                 "rheostat), plus the post-inverter differential Cut (250 kOhm, "
                 "0.0047 uF). No lab model.",
+    "s1483": "One passive Treble + Bass + Volume network per channel, drawn twice "
+             "between V1 and V2A (factory sheet 185.11030): two series 220 kOhm "
+             "resistors (R13/R14, R17/R18) with two 0.0022 uF shunt caps into a "
+             "1 MOhm Treble rheostat (R15, R16, pin 1 open), followed by a 1 MOhm "
+             "Bass pot (R22, R19) bridged by 0.0015 uF and 0.006 uF over a 100 kOhm "
+             "foot resistor (R21, R20) into a 1 MOhm Volume pot (R26, R27) and "
+             "330 kOhm mixing resistor (R28, R29). No lab model.",
     "s1484": "One Bass + Treble network per channel, the same network drawn twice between "
              "V1 and V2: 100 kOhm into a 1 MOhm Bass pot bridged by 0.0015 uF and 0.02 uF "
              "with a 68 kOhm foot, 100 kOhm from the Bass wiper to the top of the Volume "

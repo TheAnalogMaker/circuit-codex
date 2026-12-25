@@ -1,0 +1,116 @@
+* s1483 (Silvertone 1483-style, Chassis 185.11030) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values and printed DC node voltages of Sears, Roebuck & Co. schematic
+* "SILVERTONE MUSICAL INSTRUMENT AMPLIFIER MODEL 1483 (CH. 185.11030)"
+* (see meta.yaml). No drawing reproduced.
+*
+* Sequential designators follow the factory schematic (R1–R41, C1–C20, with
+* triple filter can C15A/B/C written lowercase C15a/C15b/C15c to match bom.yaml
+* and schematic.kicad_sch). Socket designators V1–V6 are assigned in signal
+* order (V1, V2 12AX7; V3 6CG7; V4, V5 6L6GC; V6 5Y3GT).
+*
+* SCOPE: solves every signal stage from the single printed 360 V reservoir rail
+* (B1, at C16): both preamp channels (V1A, V1B), the post-tone mixer stage
+* (V2A), the cathodyne split-load phase inverter (V2B), the 6CG7 push-pull
+* driver (V3A, V3B), and the cathode-biased 6L6GC output pair (V4, V5). Every
+* dropper in the filter chain (R37 1.5 kOhm, R36 15 kOhm, R35 68 kOhm) is
+* derived rather than driven.
+*
+* OUTPUT TRANSFORMER T1 PRIMARY RESISTANCE: Sears prints the exact DC
+* resistance of each primary half directly beside T1 — 230 Ohm upper and
+* 230 Ohm lower. ROT1 (230 Ohm) and ROT2 (230 Ohm) model both half-primaries
+* between reservoir B1 and the shared push-pull plate node PL (equal idle
+* currents yield the exact same 11 V drop as two separate plate nodes, while
+* keeping V4 and V5 grouped on one plate node for load-line extraction).
+*
+* SIMPLIFICATIONS:
+*   - Power transformer T2, 5Y3GT rectifier V6, mains switch SW1, 2 A fuse F1,
+*     line capacitor C19, heater wiring and pilot lamp PL1 are omitted; B1
+*     (reservoir C16) is driven at the printed 360 V.
+*   - Input jacks J1a/J1b and J2a/J2b are drawn as open two-contact jacks with
+*     no switching contacts, so input stoppers R1–R4 carry no DC and are
+*     omitted; grid leaks R5 and R6 (1 MOhm each) reference V1A and V1B grids
+*     to chassis.
+*   - Each channel's passive tone network sits behind a plate coupling
+*     capacitor (C7, C2) and carries no DC. V2A's grid gets its DC ground
+*     return through mixing resistors R28/R29 (330 kOhm) into volume pots
+*     R26/R27 (1 MOhm), represented at mid-position (500 kOhm to ground) as
+*     RVW1 and RVW2 (reconciled in sch_map.yaml).
+*   - Mute/standby switch SW2 bridges the two 6L6GC grids across C17/C18; open
+*     in play mode, omitted at DC. Shunt output choke CH1 sits on T1's
+*     secondary and carries no DC.
+.include models/12ax7.inc
+.include models/6cg7.inc
+.include models/6l6gc.inc
+
+* --- power supply chain: B1 (360 V driven) -> B2 -> B3 -> B4 -----------------
+VB1  B1   0 DC 360
+C16  B1   0 16u
+R37  B1   B2 1.5k
+C15c B2   0 20u
+R36  B2   B3 15k
+C15b B3   0 10u
+R35  B3   B4 68k
+C15a B4   0 5u
+
+* --- V1A, channel 1 preamp (12AX7 pins 6/7/8) --------------------------------
+R10  B4   P1A 100k
+XV1A P1A  G1A K1A 12AX7
+R5   G1A  0 1meg
+R7   K1A  0 2.2k
+C1   K1A  0 25u
+
+* --- V1B, channel 2 preamp (12AX7 pins 1/2/3) --------------------------------
+R11  B4   P1B 100k
+XV1B P1B  G1B K1B 12AX7
+R6   G1B  0 1meg
+R8   K1B  0 2.2k
+C20  K1B  0 25u
+
+* --- V2A, mixer amplifier (12AX7 pins 6/7/8, unbypassed cathode R41) ---------
+* No dedicated grid-leak resistor: DC ground returns through R28/R29 (330 kOhm)
+* and the channel Volume potentiometers R26/R27 (modelled at mid-rotation).
+R28  G2A  VW1 330k
+RVW1 VW1  0 500k
+R29  G2A  VW2 330k
+RVW2 VW2  0 500k
+R9   B4   P2A 68k
+XV2A P2A  G2A K2A 12AX7
+R41  K2A  0 2.2k
+
+* --- V2B, cathodyne split-load phase inverter (12AX7 pins 1/2/3) -------------
+* R25 (68 kOhm) plate load matched against R23 (68 kOhm) cathode load, with
+* R24 (2.2 kOhm) setting self-bias and R12 (1 MOhm) returning the grid to the
+* R24/R23 tap (K2BTAP, printed 30 V).
+C8   P2A  G2B 0.01u
+R25  B4   P2B 68k
+XV2B P2B  G2B K2B 12AX7
+R12  G2B  K2BTAP 1meg
+R24  K2B  K2BTAP 2.2k
+R23  K2BTAP 0 68k
+
+* --- V3, 6CG7 push-pull driver (V3A pins 1/2/3, V3B pins 6/7/8) --------------
+* Driven differentially from V2B plate (C13) and cathodyne tap (C14); shared
+* unbypassed cathode resistor R32 (2.2 kOhm, printed 7.3 V).
+C13  P2B  G3A 0.01u
+C14  K2BTAP G3B 0.01u
+R30  G3A  0 1meg
+R31  G3B  0 1meg
+R33  B3   P3A 100k
+R34  B3   P3B 100k
+XV3A P3A  G3A K3 6CG7
+XV3B P3B  G3B K3 6CG7
+R32  K3   0 2.2k
+
+* --- V4 / V5, 6L6GC push-pull output pair, unbypassed cathode bias -----------
+* T1 primary half-windings printed 230 Ohm each (ROT1, ROT2); shared unbypassed
+* cathode resistor R40 (270 Ohm, rating read as 5 W, printed 29 V); screens directly on B2.
+C17  P3A  G4 0.01u
+C18  P3B  G5 0.01u
+R38  G4   0 560k
+R39  G5   0 560k
+ROT1 B1   PL 230
+ROT2 B1   PL 230
+XV4  PL   B2 G4 KOUT 6L6GC
+XV5  PL   B2 G5 KOUT 6L6GC
+R40  KOUT 0 270

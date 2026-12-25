@@ -117,3 +117,18 @@ Fixed:
 - The Princeton history gave the wrong preamp change from the 5B2 (the 6SL7 became a 6SC7).
 
 Open: the drawing prints no voltages. Ours are simulated from an assumed 340 V supply.
+
+### Silvertone 1483 (Sears schematic for chassis 185.11030; schematic with a tube-position sketch)
+
+The connections and part values match the factory drawing.
+
+Fixed:
+
+- The output transformer was listed with a 230 Ω primary impedance. The drawing letters 230 Ω beside
+  each half of the winding, which is its DC resistance. No impedance is printed, so we now give none.
+- A speaker plug and a grid-resistor limit with no source were removed.
+- Control direction, the job of the switch across the output grids and the 5 W rating of the cathode
+  resistor are labelled as our reading.
+
+Open: the printed preamp and driver voltages do not agree with the printed resistors, so the simulated
+figures differ from them by up to 19 %. The choke across the speaker has no printed value.
