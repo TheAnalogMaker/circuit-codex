@@ -2188,10 +2188,11 @@ stages:
   grid_supply_v: null
   grid_supply_basis: cathode-bias
   grid_supply_note: null
-  ot_primary_z: 230.0
+  ot_primary_z: null
   ot_primary_approx: false
-  ot_primary_note: '230+230 Ω : 8 Ω — Push-pull output transformer, centre-tapped primary printed 230
-    Ω per half (primary impedance not printed), 8 Ω secondary (''V.C. 8Ω'')'
+  ot_primary_note: Primary impedance not printed — Push-pull output transformer, centre-tapped primary
+    with 230 Ω DC winding resistance printed beside each half; the secondary feeds an 8 Ω voice coil ('V.C.
+    8Ω')
   sim_ip_ma: 47.7897
   sim_ig2_ma: 2.9714
 - amp: 's1484'

@@ -8,7 +8,7 @@ courtesy of Sears, Roebuck & Co. (see amps/s1483/meta.yaml).
 Redrawn from circuit facts — never a trace of a factory drawing.
 
 RAILS:
-  B1 = 360 V (5Y3GT cathode, C16 16 uF reservoir, T1 primary centre tap)
+  B1 = 360 V (5Y3GT filament pin 2, C16 16 uF reservoir, T1 primary centre tap)
   B2 = 345 V (C15c 20 uF, below R37 1.5 kOhm 1 W; V4/V5 6L6GC screens)
   B3 = unprinted (~276 V sim; C15b 10 uF, below R36 15 kOhm; V3 6CG7 plates)
   B4 = unprinted (~148 V sim; C15a 5 uF, below R35 68 kOhm; V1/V2 plates)
@@ -365,7 +365,7 @@ s.gnd(XOUTT, G5_Y + 21.62)
 
 # Output transformer T1 (230+230 Ohm primary, 8 Ohm secondary) & shunt choke CH1
 XOT = 492.0
-ot = s.ot_pp("T1", "230+230", XOT, YMID_O, lx=-7.0, ly=-13.2)
+ot = s.ot_pp("T1", "DCR 230+230", XOT, YMID_O, lx=-7.0, ly=-13.2)
 XOP = 470.0
 s.wire(XOUTT, v4["p"][1], XOUTT, 38)
 s.wire(XOUTT, 38, XOP, 38)
@@ -508,16 +508,19 @@ s.note(
     "J1a/J1b, J2a/J2b, F1 and PL1."
 )
 s.note(
-    "Rails: B1 = 360 V (5Y3GT cathode, C16 16 uF reservoir and T1 centre tap; 6L6GC plates printed 350 V across "
-    "230 Ohm per half-primary), B2 = 345 V (C15c 20 uF and 6L6GC screens), B3 (C15b 10 uF, unprinted, V3 6CG7 plates), "
-    "B4 (C15a 5 uF, unprinted, V1/V2 plates). R15 and R16 (Treble rheostats) leave pin 1 bare per the factory drawing. "
+    "Rails: B1 = 360 V (taken from 5Y3GT filament pin 2; the 5 V filament winding is not drawn here; C16 16 uF reservoir and T1 centre tap; 6L6GC plates printed 350 V across "
+    "230 Ohm winding resistance per half-primary), B2 = 345 V (C15c 20 uF and 6L6GC screens), B3 (C15b 10 uF, unprinted, V3 6CG7 plates), "
+    "B4 (C15a 5 uF, unprinted, V1/V2 plates). R15 and R16 (Treble rheostats) leave pin 1 bare per the factory drawing."
+)
+s.note(
+    "Controls: the drawing marks no rotation; clockwise (pin 1) on every control is our reading. "
     "C19 (0.05 uF line-to-chassis cap) is period practice and is never fitted in a modern three-wire build."
 )
 s.note(
-    "Output stage: V4/V5 (6L6GC) share unbypassed R40 (270 Ohm 5 W, printed 29 V) with no negative feedback. "
-    "SW2 shorts the two output grids together to mute push-pull drive while leaving DC voltages up. Shunt choke CH1 "
+    "Output stage: V4/V5 (6L6GC) share unbypassed R40 (270 Ohm, printed 29 V; rating looks like 'SW', read as 5 W) with no negative feedback. "
+    "SW2 (our name: mute/standby) shorts the two output grids together to mute push-pull drive while leaving DC voltages up. Shunt choke CH1 "
     "sits directly across T1's 8 Ohm secondary with neither inductance nor DC resistance printed. T2's second 70 Ohm "
-    "winding-resistance label is drafted beside the 5 V winding rather than the lower 360 V HV half. Redrawn from facts."
+    "winding-resistance label is lettered beside the 5 V winding; reading it as the lower 360 V half is ours. Redrawn from facts."
 )
 
 s.write(OUT)

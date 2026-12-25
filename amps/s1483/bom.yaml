@@ -8,10 +8,11 @@
 # V1–V6, J1a/J1b, J2a/J2b, F1 and PL1.
 #
 # Per the sheet's general notes, all capacitor values are in microfarads and
-# all fixed resistors are ½ W unless noted (R37 1 W, R40 5 W). Resistor
+# all fixed resistors are ½ W unless noted (R37 1 W; R40 prints "SW", read here
+# as 5 W). Resistor
 # tolerances, potentiometer tapers and film-capacitor working voltages are not
 # printed and are not invented here.
-notes: "Read directly from the Sears, Roebuck & Co. Model 1483 (Ch. 185.11030) schematic. All fixed resistors are ½ W unless noted (R37 1 W, R40 5 W); resistor tolerances, potentiometer tapers and film-capacitor voltage ratings are not printed. Output transformer T1 prints 230 Ω for each half-primary and an 8 Ω speaker voice coil; primary impedance is not printed. Shunt output choke CH1 sits across the 8 Ω secondary with neither inductance nor DC resistance printed. Power transformer T2 prints 3.5 Ω primary and 70 Ω per 360 V high-voltage secondary half (the second '70 Ω' is drafted beside the 5 V winding). Minor scan smudges partially close the '8' in R18 and the 'E' in R19's '1MEG' label."
+notes: "Read directly from the Sears, Roebuck & Co. Model 1483 (Ch. 185.11030) schematic. All fixed resistors are ½ W unless noted. R37 prints 1 W; the letters under R40's 270 Ω look like 'SW' and are read here as 5 W. C1 and C20 print '25' and '25' with no unit on the second figure (read as 25 V) and no polarity marks. Jack size is not printed. Resistor tolerances, potentiometer tapers and film-capacitor voltage ratings are not printed. Output transformer T1 prints 230 Ω for each half-primary and an 8 Ω speaker voice coil; primary impedance is not printed. Shunt output choke CH1 sits across the 8 Ω secondary with neither inductance nor DC resistance printed. Power transformer T2 prints 3.5 Ω primary and 70 Ω per 360 V high-voltage secondary half (the second '70 Ω' is lettered beside the rectifier heater winding; giving it to the lower high-voltage half is our reading). No heater-winding voltage is printed; 5 V and 6.3 V follow from the tube types. Minor scan smudges partially close the '8' in R18 and the 'E' in R19's '1MEG' label."
 items:
   # --- bottles (unlettered on factory sheet; V1–V6 assigned in signal order) ---
   - { ref: V1, part: "Tube", value: "12AX7", role: "Dual preamp input stage: V1A (pins 6/7/8) Channel One, V1B (pins 1/2/3) Channel Two, independent cathodes" }
@@ -19,11 +20,11 @@ items:
   - { ref: V3, part: "Tube", value: "6CG7", role: "Push-pull driver stage (V3A pins 1/2/3, V3B pins 6/7/8) on shared cathode resistor R32; lettered '6FQ7 OR 6CG7' on the schematic" }
   - { ref: V4, part: "Tube", value: "6L6GC", role: "Upper push-pull beam-power output tube, cathode-biased on shared R40" }
   - { ref: V5, part: "Tube", value: "6L6GC", role: "Lower push-pull beam-power output tube, cathode-biased on shared R40" }
-  - { ref: V6, part: "Tube", value: "5Y3GT", role: "Full-wave rectifier tube (plate pins 4 and 6; filament pins 2 and 8 supplying 360 V B+)" }
+  - { ref: V6, part: "Tube", value: "5Y3GT", role: "Full-wave rectifier tube (plate pins 4 and 6; filament pins 2 and 8; the 360 V supply is taken from pin 2)" }
   # --- iron ---
-  - { ref: T1, part: "Output transformer", value: "230+230 Ω : 8 Ω", role: "Push-pull output transformer, centre-tapped primary printed 230 Ω per half (primary impedance not printed), 8 Ω secondary ('V.C. 8Ω')" }
+  - { ref: T1, part: "Output transformer", value: "Primary impedance not printed", role: "Push-pull output transformer, centre-tapped primary with 230 Ω DC winding resistance printed beside each half; the secondary feeds an 8 Ω voice coil ('V.C. 8Ω')" }
   - { ref: CH1, part: "Choke", value: "Shunt output choke", role: "Iron-core inductor wired directly in parallel across T1's 8 Ω secondary (inductance and DC resistance not printed on the factory drawing)" }
-  - { ref: T2, part: "Power transformer", value: "360-0-360 V", role: "Mains transformer (117 V AC, 60 Hz, 95 W, 0.95 A): primary 3.5 Ω; HV secondary 360-0-360 V AC (70 Ω per half, second '70 Ω' drafted beside the 5 V winding); 5 V rectifier filament winding; centre-tapped 6.3 V heater winding grounded to chassis" }
+  - { ref: T2, part: "Power transformer", value: "360-0-360 V", role: "Mains transformer (117 V AC, 60 Hz, 95 W, 0.95 A): primary 3.5 Ω; HV secondary 360-0-360 V AC (70 Ω per half, the second '70 Ω' is lettered beside the 5 V winding and assigned here by our reading); 5 V rectifier filament winding; centre-tapped 6.3 V heater winding grounded to chassis" }
   # --- inputs (open two-contact 1/4-in jacks, no switching contacts drawn) -----
   - { ref: J1a, part: "Jack socket", value: "1/4 in", role: "Channel One first input jack (open two-contact; sleeve grounded)" }
   - { ref: J1b, part: "Jack socket", value: "1/4 in", role: "Channel One second input jack (open two-contact; sleeve grounded)" }
@@ -51,7 +52,7 @@ items:
   - { ref: R15, part: "Potentiometer", value: "1 MΩ", role: "Channel One TREBLE rheostat (wiper on C5/C6 junction, one end grounded, other end open)" }
   - { ref: C9, part: "Capacitor", value: "0.0015 µF", role: "Channel One bass-section upper bridging capacitor (R14 output to R22 wiper / volume top)" }
   - { ref: C10, part: "Capacitor", value: "0.006 µF", role: "Channel One bass-section lower bridging capacitor (volume top to R22 cold lug / R21)" }
-  - { ref: R22, part: "Potentiometer", value: "1 MΩ", role: "Channel One BASS control (across C9/C10 divider over R21)" }
+  - { ref: R22, part: "Potentiometer", value: "1 MΩ", role: "Channel One BASS control (across C9/C10 divider over R21; rotation not marked on the drawing)" }
   - { ref: R21, part: "Resistor", value: "100 kΩ · ½ W", role: "Channel One bass-network foot resistor to ground" }
   - { ref: R26, part: "Potentiometer", value: "1 MΩ", role: "Channel One VOL control (bottom grounded, wiper into R28)" }
   - { ref: R28, part: "Resistor", value: "330 kΩ · ½ W", role: "Channel One mixing resistor from R26 wiper to V2A grid" }
@@ -87,11 +88,11 @@ items:
   - { ref: C17, part: "Capacitor", value: "0.01 µF", role: "V3A plate coupling capacitor to V4 (6L6GC) grid" }
   - { ref: C18, part: "Capacitor", value: "0.01 µF", role: "V3B plate coupling capacitor to V5 (6L6GC) grid" }
   # --- V4 / V5 output stage & standby mute switch ------------------------------
-  - { ref: SW2, part: "Switch", value: "SPST", role: "Signal-mute standby switch bridging V4 and V5 control grids across C17/C18; closed, it cancels antiphase drive while leaving DC voltages up" }
-  - { ref: R38, part: "Resistor", value: "560 kΩ · ½ W", role: "V4 (6L6GC) control-grid leak to ground (slightly above the 500 kΩ RCA cathode-bias rating)" }
+  - { ref: SW2, part: "Switch", value: "SPST", role: "Switch bridging the V4 and V5 control grids after C17/C18 (the drawing prints only 'SW2'; 'mute/standby' is our name for it); closed, it cancels antiphase drive while leaving DC voltages up" }
+  - { ref: R38, part: "Resistor", value: "560 kΩ · ½ W", role: "V4 (6L6GC) control-grid leak to ground" }
   - { ref: R39, part: "Resistor", value: "560 kΩ · ½ W", role: "V5 (6L6GC) control-grid leak to ground" }
-  - { ref: R40, part: "Resistor", value: "270 Ω · 5 W", role: "Shared unbypassed cathode bias resistor for both 6L6GCs (printed 29 V)" }
-  - { ref: "—", part: "Loudspeaker", value: "8 Ω", role: "Speaker voice coil ('V.C. 8Ω') connected across T1 secondary and CH1 via two-pin plug (annotation only)" }
+  - { ref: R40, part: "Resistor", value: "270 Ω · 5 W", role: "Shared unbypassed cathode bias resistor for both 6L6GCs (printed 29 V); the drawing's rating looks like 'SW' and is read as 5 W" }
+  - { ref: "—", part: "Loudspeaker", value: "8 Ω", role: "Speaker voice coil ('V.C. 8Ω') connected across T1 secondary and CH1; no speaker jack or plug is drawn (annotation only)" }
   # --- power supply & mains ----------------------------------------------------
   - { ref: C16, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter capacitor on 5Y3GT output and T1 centre tap (printed 360 V)" }
   - { ref: R37, part: "Resistor", value: "1.5 kΩ · 1 W", role: "Supply dropper from C16 (360 V) to C15c screen node (345 V)" }

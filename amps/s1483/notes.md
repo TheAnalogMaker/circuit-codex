@@ -2,17 +2,18 @@
 
 Sears sold the Model 1483 from 1963 to 1967 — listed simply as "The Bass
 Amplifier" in the Spring/Summer 1965 catalogue and paired with the Silvertone
-1444 bass — and Danelectro built it under chassis number **185.11030**. Unlike
+1444 bass. The dates and catalogue name come from the Silvertone World archive.
+The factory drawing gives chassis number **185.11030** and names only Sears; it
+does not name the company that built the amplifier. Unlike
 its bigger solid-state-rectified siblings (the 1484 Twin Twelve and the 1485),
 the 1483 keeps a conventional tube power supply around a **5Y3GT** rectifier,
 runs its push-pull **6L6GC** pair on a single unbypassed cathode resistor, and
 places a **6CG7** push-pull driver stage between a 12AX7 cathodyne phase
 inverter and the output grids.
 
-## What sets this chassis apart
+## The main circuit choices
 
-Four circuit choices distinguish the 1483 from both Fender bass amplifiers of
-the same years and the larger Danelectro-built Silvertones:
+Four choices shape the 1483:
 
 - **Per-channel passive Treble and Bass ahead of the mixer.** Each channel
   passes from one half of V1 (12AX7) through a two-pole passive treble-cut
@@ -21,30 +22,37 @@ the same years and the larger Danelectro-built Silvertones:
   divider (0.0015 µF and 0.006 µF across a 1 MΩ pot over a 100 kΩ foot) and a
   1 MΩ Volume control. Both channels then sum through 330 kΩ resistors (R28 and
   R29) straight onto V2A's grid with no dedicated grid-leak resistor — V2A gets
-  its DC ground path through the two volume pots.
+  its DC ground path through the two volume pots. One end of each Treble pot is
+  left bare. The drawing marks no direction of rotation and has no wiring
+  layout, so clockwise is our reading: brighter towards the bare end of Treble,
+  more bass towards the R14 or R18 end of Bass, louder towards the signal end
+  of Volume.
 - **Cathodyne inverter followed by a 6CG7 push-pull driver.** The second half
   of V2 (12AX7, pins 1/2/3) is a classic split-load cathodyne: matched 68 kΩ
   plate (R25) and cathode (R23) loads, a 2.2 kΩ self-bias resistor (R24), and a
   1 MΩ grid return (R12) bootstrapped to the 30 V junction of R24 and R23.
-  Because a cathodyne has unity gain, its plate and cathode outputs feed both
-  halves of V3 (lettered "6FQ7 OR 6CG7") running as a balanced push-pull driver
-  stage over a shared unbypassed 2.2 kΩ cathode resistor (R32).
+  A cathodyne's two outputs have slightly less than unity gain, so the 6CG7
+  after it supplies the extra voltage gain: V2B's plate and its 30 V tap each
+  drive one half of V3 (lettered "6FQ7 OR 6CG7"), a push-pull stage over a shared unbypassed 2.2 kΩ cathode resistor (R32).
 - **Grid-shorting mute switch (SW2).** Like the 1484 and 1485, the 1483 does
   not break the high-voltage supply for standby. Switch SW2 bridges the two
   6L6GC control grids directly after coupling capacitors C17 and C18: closing
-  SW2 cancels the antiphase push-pull drive while leaving all DC voltages up.
+  SW2 cancels the antiphase push-pull drive while leaving the DC voltages up. The drawing prints only "SW2";
+  "mute" and "standby" are our words for what it does.
 - **Unbypassed output cathode, no negative feedback, and a shunt output choke.**
-  Both 6L6GC cathodes share a single unbypassed 270 Ω · 5 W resistor (R40) with
-  no bypass capacitor and no feedback loop from the output transformer. Across
+  Both 6L6GC cathodes share one unbypassed 270 Ω resistor (R40), and there is no
+  feedback loop from the output transformer. Across
   the 8 Ω speaker secondary sits CH1, an iron-core choke wired directly in
-  parallel with the speaker voice coil — a subsonic shunt and low-frequency
-  load whose inductance and resistance are not printed on the factory sheet.
+  parallel with the speaker voice coil. The sheet prints neither its inductance
+  nor its resistance and does not say what it is for; a coil in that place
+  takes more current as frequency falls.
 
 ## Power supply and output-transformer arithmetic
 
 The power supply is a straightforward tube-rectified RC ladder off a
 360-0-360 V AC secondary (T2, rated 117 V AC, 60 Hz, 95 W, 0.95 A; primary
-3.5 Ω). A 5Y3GT (V6, plate pins 4 and 6; filament pins 2 and 8) charges a
+3.5 Ω). A 5Y3GT (V6, plate pins 4 and 6; filament pins 2 and 8, with the supply taken
+from pin 2) charges a
 16 µF · 450 V reservoir (C16, printed 360 V), which feeds the output
 transformer centre tap directly and steps down through a three-section 450 V
 can (C15):
@@ -65,12 +73,11 @@ printed, −5.5%). Effective plate-to-cathode voltage is 321.6 V and
 screen-to-cathode voltage is 316.8 V (345 − 29 = 316 V by the printed figures),
 putting plate dissipation at **15.4 W** per tube — 51% of the 6L6GC's 30 W
 design-maximum ceiling — and R40 dissipation at 2.8 W (3.1 W at the printed
-29 V, inside its 5 W rating). Screen-dropper R37 carries 10.5 mA (0.17 W in a
+29 V, inside the 5 W we read as its rating). Screen-dropper R37 carries 10.5 mA (0.17 W in a
 1 W part) and drops B2 to **344.2 V** against **345 V** printed (−0.2%).
 
 Both 6L6GC control grids return to chassis through 560 kΩ resistors (R38 and
-R39), slightly above the 500 kΩ cathode-bias grid-circuit limit on RCA's 6L6GC
-data sheet.
+R39).
 
 ## Operating-point comparison and Ohm's-law closure
 
@@ -92,9 +99,8 @@ cathode sit between 11% and 19% below the factory figures:
 | P1A / P1B | V1 Ch. 1 & Ch. 2 plates (pins 6 & 1) | 115 V | 100.8 V | −12.4% |
 | K1A / K1B | V1 Ch. 1 & Ch. 2 cathodes (pins 8 & 3) | 1 V | 1.03 V | +3.5% |
 
-An Ohm's-law check on the factory sheet's own numbers shows why the preamp and
-driver plates run lower in simulation than printed, even though every 12AX7
-cathode agrees within 3.5%:
+The sheet's own numbers do not agree with one another by Ohm's law, so no
+simulation of its printed parts can match every preamp and driver voltage:
 
 1. **Printed cathode currents vs. the RC dropper chain.** Taking the printed
    cathode figures at face value gives 0.455 mA each in V1A and V1B (1 V /
@@ -110,33 +116,39 @@ cathode agrees within 3.5%:
    (140 V + 30 V) — roughly 20 V higher than the dropper chain allows at
    nominal resistor values — while V3's printed 160 V plates at 1.66 mA per
    section imply B3 = 326 V, roughly 50–58 V above B2 − I × R36.
-3. **Meter loading and tolerances.** The sheet specifies measurements to
-   chassis with a 20,000 Ω/V voltmeter. On a 250 V or 500 V scale (5 MΩ or
-   10 MΩ input resistance), meter loading pulls a 68–100 kΩ plate node slightly
-   *downward* (by roughly 1–3 V), not upward, so meter loading cannot explain
-   printed plate readings above nominal dropper arithmetic. Normal ±20%
-   carbon-composition tolerances on R35 (68 kΩ) and R36 (15 kΩ), bench line
-   voltage above 117 V, and the single-anchor 6CG7 model's known low-voltage
-   current under-prediction (which drives K3's −19.3% residual: 5.9 V vs. 7.3 V
-   printed) together account for the gap.
+3. **What could explain it.** The sheet specifies a 20,000 Ω/V meter. Such a
+   meter pulls a plate reading slightly *down*, so it cannot explain printed
+   plates that sit above the dropper arithmetic. The drawing gives no tolerances
+   and no reason, so the question stays open. The 6CG7 model may add to K3's
+   −19.3%: it reads about 16% low against the one low-voltage row of RCA's data
+   sheet it was checked with.
 
 ## Notes on the factory drawing and missing figures
 
 - **Power rating vs. mains draw.** The Sears schematic prints no output-power
-  rating anywhere on the page; its only wattage figure is the mains draw
+  rating anywhere on the page; its only figure for the whole amplifier is the mains draw
   ("117 VAC. 60C. 95 WATT .95 AMP"). The **23 W** rating and the **1963–1967**
   catalogue years come from the Silvertone World archive.
 - **Unprinted ratings and values.** The drawing prints no date, no resistor
   tolerances, no potentiometer tapers, no film-capacitor working voltages, no
   output-transformer primary impedance, and neither inductance nor DC
   resistance for output shunt choke CH1. General notes on the sheet specify
-  capacitance in microfarads, ½ W resistors unless marked otherwise (R37 1 W,
-  R40 5 W), and chassis-referenced 20,000 Ω/V meter readings.
+  capacitance in microfarads, ½ W resistors unless marked otherwise (R37 1 W),
+  and chassis-referenced 20,000 Ω/V meter readings.
+- **R40's rating.** The two characters under "270 Ω" look like "SW", with the
+  same "S" as in SW1 and SW2. We read them as 5 W, which suits the 3.1 W the
+  resistor dissipates at the printed 29 V.
+- **C1 and C20.** Each prints "25" twice, with no unit on the second figure and
+  no polarity marks. We read 25 µF, 25 V, with the positive end at the cathode.
+- **One drawing only.** The sheet holds the schematic and a sketch of the tube
+  positions. There is no wiring layout to check it against.
 - **Drafting offset on T2.** Beside T2's 360-0-360 V high-voltage secondary,
   "70 Ω" is lettered next to the upper half-winding, while the matching second
   "70 Ω" sits lower beside the 5 V rectifier filament winding. A 5 V, 2 A
-  filament winding cannot have 70 Ω DC resistance; the label belongs to the
-  lower high-voltage half-winding.
+  filament winding cannot have 70 Ω DC resistance, so we take the label to
+  belong to the lower high-voltage half-winding.
+- **Heater voltages.** The drawing prints no voltage for either heater winding.
+  5 V and 6.3 V here follow from the tube types.
 - **Minor scan smudges.** Ink slightly closes the upper loop of the "8" in
   Channel Two's R18 (220 kΩ, unambiguously R18 between R17 and R19) and drops
   the bottom stroke of the "E" in R19's "1MEG" label (matching Channel One's
