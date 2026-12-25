@@ -1,0 +1,21 @@
+# amps/ga5-skylark/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+#
+# Input jack J1 is drawn with its normalling (shunt) contact (cx:JACK_SW).
+# verify_schematic_nets.py closes J1.1 (tip) to J1.3 (normalling contact,
+# wired to GND) for the unplugged DC state, so R1 (47 kΩ) directly spans G1A
+# and node 0 without needing a symbols redirect.
+
+anchors:
+  T2.1: PL                 # OT primary, 6V6 plate end
+  T2.2: BP1                # OT primary, B+1 reservoir end (the <B+1> rail)
+  T2.3: "0"                # OT secondary hot — secondary DCR folded into ground
+                           # (R7's 47 kΩ negative-feedback return)
+
+element_pins:
+  # netlist ROT is the primary's winding resistance, B+1 to plate (an estimate);
+  # the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+  R5: [R5.2, R5.3]         # V1B's grid returns to ground through volume pot R5:
+                           # wiper (pin 2) -> track -> grounded bottom lug (pin 3)

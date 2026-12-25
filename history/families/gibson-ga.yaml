@@ -167,15 +167,34 @@ models:
     years: { start: 1958, end: 1962 }
     wattage: 4.5
     output: "single-ended 6V6"
-    tubes: [7025, 6V6, 5Y3]
+    tubes: [7025, 6V6GT, 5Y3GT]
     key_change: >-
       Gibson's student amplifier: three valves, one 8-inch Jensen, two inputs
-      and one volume control. A 7025 (a low-noise 12AX7) drives a single 6V6.
-      It sold in large numbers, more than sixteen thousand shipped in five
-      years, and a GA-5T version with tremolo joined it from 1960. Its 4.5 W
-      rating is the reference's.
-    circuit_ref: null
+      and one linear-taper volume control. A 12AX7 (catalogued as a low-noise
+      7025) drives a single cathode-biased 6V6 with 220 kΩ preamp plate loads,
+      2.2 kΩ cathode resistors and a 47 kΩ negative-feedback loop from the 8 Ω
+      speaker winding to the driver's unbypassed cathode. Input 1's shorting
+      contact grounds the grid through its 47 kΩ resistor when unplugged, with
+      no 1 MΩ input grid leak. It sold in large numbers, more than sixteen
+      thousand shipped in five years, and a GA-5T version with tremolo joined
+      it from 1960. Its 4.5 W rating and 1958–1962 dates come from the Blue
+      Book reference; Gibson's undated "GA-5" drawing prints neither.
+    circuit_ref: "ga5-skylark"
     sources:
+      - desc: >-
+          Gibson, "GA-5" factory schematic and parts list (undated) — 12AX7
+          (halves lettered V1 and V2), 6V6 (V3) and 5Y3 (V4); switched #1 and
+          open #2 input jacks through 47 kΩ resistors (R1, R2) with no 1 MΩ
+          grid leak; 220 kΩ plate loads (R4, R8) and 2.2 kΩ cathodes (R3
+          bypassed by 20 µF C1; R6 unbypassed with 47 kΩ NFB R7 from the 8 Ω
+          speaker); 1 MΩ linear volume control (R5); 6V6 on 470 Ω · 1 W (R11)
+          bypassed by 20 µF (C4) and 220 kΩ grid leak (R9); transformers
+          #GA5P and #GA5-O, speaker SP1 8 in 8 Ω Type 8J11; supply 20 µF
+          reservoir (C7), 10 kΩ (R12) and 22 kΩ (R10) droppers with 10 µF
+          filters (C6, C5); DC VTVM (11 MΩ) voltage table (380 V rectifier
+          cathode, 375 V plate, 350 V screen, 20 V cathode, 165 V / 1.5 V on
+          both 12AX7 halves).
+        url: "https://images.gibson.com/Lifestyle/Support/Files/Schematics/GA-5.pdf"
       - desc: >-
           Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA (GA-5
           - GA-20) Series". Supplies the GA-5 Skylark's 4.5 W rating, its valves

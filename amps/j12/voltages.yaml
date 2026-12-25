@@ -1,0 +1,29 @@
+# Printed DC voltages read from page 1 only of the Ampeg PDF:
+#   "MODEL NO. J-12  JULY 1961"
+# Page 2 is the later 7591 / 12AX7 revision and is not mixed in.
+# The sheet prints an 11-entry "VOLTAGE MEASUREMENTS" table at lower right
+# and prints no meter-loading or signal-condition note.
+#
+# RAILS. The table prints no separate voltage for rail A (reservoir / OT centre
+# tap) or rail C. Rail A is DRIVEN at 310 V (the printed 6V6 plate voltage Ep,
+# omitting the 5Y3GT rectifier, power transformer and OT primary DCR). Rail B
+# (6V6 screens, printed Es = 300 V) and rail C (unprinted, informational) are
+# DERIVED through the sheet's own droppers R26 (1 kΩ · 10 W) and R27 (22 kΩ · 1 W).
+# The tremolo oscillator V1B is excluded (meta.yaml sections:), so its 270 kΩ
+# plate load (R7) is absent from rail B (~0.7 mA, <1 V across R26).
+#
+# OUTPUT PLATES. output_plate_chart letters 310 V at both 6V6GT plates on the
+# rendered sheet (where the plates share driven rail A).
+output_plate_chart: 310   # printed 6V6 Ep = 310v in VOLTAGE MEASUREMENTS; see docs/schema.md
+source: "Ampeg MODEL NO. J-12 schematic (July 1961, page 1 only), VOLTAGE MEASUREMENTS table (no meter-loading or signal-condition note): 6V6 Ep = 310 V, Es = 300 V, Ek = 18 V; 6SL7 PHASE INV. (V2) Ep2 = 140 V, Ek3 = 1.6 V, Ep5 = 135 V, Ek6 = 1.4 V; 6SL7 TREMOLO & PREAMP (V1) Ep2 = 110 V, Ek3 = 1.2 V (V1B tremolo oscillator, excluded from DC simulation), Ep5 = 140 V, Ek6 = 1.8 V (V1A preamp). No separate voltages are printed for rails A or C."
+nodes:
+  B:    { chart: 300, tol_pct: 8,  note: "6V6GT screen rail (printed Es = 300 V) below the 1 kΩ · 10 W dropper from rail A; also feeds V1B tremolo oscillator" }
+  KOUT: { chart: 18,  tol_pct: 20, note: "shared 6V6GT cathode (printed Ek = 18 V) over 250 Ω · 10 W bypassed by 20 µF" }
+  P1A:  { chart: 140, tol_pct: 20, note: "V1A 6SL7 preamp plate (printed Ep5 = 140 V), 120 kΩ load off rail C" }
+  K1A:  { chart: 1.8, tol_pct: 20, note: "V1A 6SL7 preamp cathode (printed Ek6 = 1.8 V), 2.2 kΩ bypassed by 100 µF" }
+  P2A:  { chart: 140, tol_pct: 20, note: "V2A 6SL7 paraphase inverter plate (printed Ep2 = 140 V), 120 kΩ load off rail C" }
+  K2A:  { chart: 1.6, tol_pct: 20, note: "V2A 6SL7 cathode (printed Ek3 = 1.6 V) above the 220 Ω NFB resistor (6–10 kΩ NFB from 8 Ω secondary)" }
+  P2B:  { chart: 135, tol_pct: 20, note: "V2B 6SL7 paraphase inverter plate (printed Ep5 = 135 V), 120 kΩ load off rail C" }
+  K2:   { chart: 1.4, tol_pct: 20, note: "shared V2 cathode junction (printed Ek6 = 1.4 V) over 1 kΩ bypassed by 100 µF" }
+  C:    { chart: null, note: "informational — preamp and phase-inverter rail below the 22 kΩ · 1 W dropper from rail B (not printed in the table)" }
+  PM:   { chart: null, note: "informational — floating-paraphase divider midpoint (R17 470 kΩ / R18 510 kΩ)" }

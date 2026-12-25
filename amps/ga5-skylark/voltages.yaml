@@ -1,0 +1,53 @@
+# Gibson "GA-5" factory schematic, voltage table: DC to chassis, read with an
+# 11 MΩ VTVM. Read from both published scans of the one drawing: Gibson's own
+# (738 x 991 px, 100 dpi) and EL34World's (6302 x 4651 px). They agree:
+#
+#   TUBE           USE                PLATE    SCREEN  CATHODE
+#   V1  1/2 12AX7  VOLTAGE AMPLIFIER  165      —       1.5
+#   V2  "          "       "          165      —       1.5
+#   V3  6V3 [sic]  POWER   "          375      350     20
+#   V4  5Y3        RECTIFIER          300V AC  —       380
+#
+# Note on V3 row: the hand-lettered voltage table prints "6V3" right above
+# "5Y3" — a drafting typo for "6V6" (the TUBE LOCATION chassis diagram on the
+# same sheet clearly reads "6V6", and 6V3 is an unrelated TV damper diode).
+#
+# ONE RAIL IS DRIVEN, not derived: BP1 = +380 V (V4 5Y3 cathode / C7
+# reservoir). Driven inputs prove nothing, so BP1 is not listed below; every
+# derived node is. The printed +375 V plate sits 5 V below it across T2's
+# primary. T2's winding resistance is not printed; netlist.cir estimates it
+# (ROT, 120 Ω) from this drop, so the plate agrees by construction.
+#
+# METER LOADING. An 11 MΩ VTVM loads even a 220 kΩ plate stage (output
+# impedance ~55 kΩ) by well under 1%, so no meter-loading correction is needed.
+#
+# CLOSURE TEST.
+#  * Preamp: V1 cathode +1.5 V / 2.2 kΩ = 0.68 mA; V2 cathode +1.5 V /
+#    (2.2 kΩ || 47 kΩ) = 0.71 mA; combined preamp current = 1.40 mA. Over the
+#    220 kΩ plate loads, 0.68 mA drops 150 V above +165 V → preamp rail (BP3)
+#    ≈ +315 V. Over R10 (22 kΩ), 1.40 mA drops 31 V → screen rail (BP2)
+#    ≈ +346 V, closing to within 1% of the printed +350 V!
+#  * Screen dropper R12 (10 kΩ): printed +380 V → +350 V is 30 V = 3.0 mA
+#    total (1.4 mA preamp + ~1.6 mA 6V6 screen current). The 6V6GT model draws
+#    ~3.5 mA screen current here (4.8 mA total through R12), landing BP2 at
+#    332.0 V (−5.2%), which in turn pulls BP3 to 302.7 V and the 12AX7 plates
+#    to 157.9 V / 155.2 V (4.3% and 6.0% under the printed table).
+#  * Output cathode: +20 V / 470 Ω = 42.6 mA; simulation gives 21.0 V
+#    (44.7 mA, +5.0%).
+#
+# TOLERANCES. The Gibson sheet prints no tolerance band. Following the corpus
+# convention for single-ended 6V6 circuits with a 10 kΩ screen dropper (5F2-A,
+# 6G10), BP2 (6V6 screen behind R12 10 kΩ) uses ±10% and the tube-pin entries
+# use the era ±20% convention. Every charted node agrees within about 6%.
+source: "Gibson \"GA-5\" factory schematic, voltage table (DC to chassis, 11 MΩ VTVM): V1 1/2 12AX7 plate 165 V, cathode 1.5 V; V2 1/2 12AX7 plate 165 V, cathode 1.5 V; V3 6V6 (misprinted \"6V3\" in the table) plate 375 V, screen 350 V, cathode 20 V; V4 5Y3 plate 300 V AC, cathode 380 V. The link is under Sources."
+nodes:
+  PL:  { chart: 375, tol_pct: 20, note: "6V6 plate (sheet V3), printed 5 V under the 380 V reservoir. The output transformer's winding resistance is not printed; the model's 120 Ω is estimated from this drop, so agreement here is by construction" }
+  BP2: { chart: 350, tol_pct: 10, note: "6V6 screen node (C6), after R12 (10 kΩ · 1 W). Simulation draws ~3.5 mA screen current vs ~1.6 mA implied by the chart's 30 V drop across R12, putting BP2 near 332 V" }
+  BP3: { chart: null, note: "informational — preamp rail (C5), after R10 (22 kΩ · 1 W), feeding R4 and R8; the factory table prints no rail figure here" }
+  P1A: { chart: 165, tol_pct: 20, note: "first 12AX7 plate (sheet V1), 220 kΩ load R4 off C5" }
+  P1B: { chart: 165, tol_pct: 20, note: "second 12AX7 plate (sheet V2), 220 kΩ load R8 off C5" }
+  K1A: { chart: 1.5, tol_pct: 20, note: "first 12AX7 cathode (sheet V1), 2.2 kΩ R3 bypassed by 20 µF C1" }
+  K1B: { chart: 1.5, tol_pct: 20, note: "second 12AX7 cathode (sheet V2), unbypassed 2.2 kΩ R6 paralleled at DC by 47 kΩ NFB resistor R7" }
+  K2:  { chart: 20,  tol_pct: 20, note: "6V6GT cathode (sheet V3), 470 Ω · 1 W R11 bypassed by 20 µF C4" }
+  G1A: { chart: null, note: "informational — first 12AX7 grid, returned to ground through R1 (47 kΩ) via J1's unplugged normalling contact" }
+  G2:  { chart: null, note: "informational — 6V6GT control grid, behind 0.02 µF coupler C3 with 220 kΩ leak R9 to ground" }
