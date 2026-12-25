@@ -177,7 +177,7 @@ BANDS = {                    # farads or ohms
     "electro": (Decimal("1E-7"), Decimal("1E-2")),             # 0.1 µF … 10 000 µF
 }
 VOLT_BANDS = {
-    "film":    (Decimal("100"), Decimal("1000")),
+    "film":    (Decimal("100"), Decimal("1500")),  # 1500 V: C26 across the AC50 Mk3 HT winding
     "mica":    (Decimal("100"), Decimal("1000")),
     "electro": (Decimal("3"), Decimal("700")),
 }

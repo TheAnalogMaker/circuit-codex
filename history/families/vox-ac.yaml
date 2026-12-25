@@ -25,8 +25,8 @@ models:
     key_change: >
       JMI's first guitar amplifier, designed by Dick Denney: a 15-watt EL84 combo
       with two channels and a chassis its own archive calls cramped and
-      inconvenient. It introduced the long-tailed-pair phase inverter that every
-      later Vox in this line uses. Sources disagree on exactly when it appeared —
+      inconvenient. It introduced the long-tailed-pair phase inverter that
+      several later amplifiers in this line also use. Sources disagree on exactly when it appeared —
       the Vox history archive dates the first circuit from late 1957, while the
       encyclopaedia account gives an early-1958 release — so it is bracketed here
       rather than pinned.
@@ -295,8 +295,16 @@ models:
       early 1965. The 50 W figure is JMI's own,
       from its 1963 advertising; one collector archive measures the Mark 2 at
       about 45 W RMS.
-    circuit_ref: null
+    circuit_ref: ac50
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries), "AC 50 AMPLIFIER CIRCUIT" (drawing
+          OS/044). Supplies the valve-rectified single-channel Mark 1 circuit
+          documented on this site (12AU7 single-section first stage, 12AX7 Top
+          Boost stage and cathode-follower tone stack, 12AX7 LTP inverter, two
+          fixed-bias EL34s, GZ34 rectifier and neon-clamped fixed-bias supply).
+          Not reproduced here; archived at the Vox AC50 website.
+        url: "https://www.voxac50.org.uk/ac50_schematics.htm"
       - desc: >-
           Vox AC50 archive, "The Vox AC50 Amplifier - introduction". Supplies the
           design history (begun summer 1963, for the Beatles), the first drawing
@@ -378,17 +386,33 @@ models:
     years: { start: 1965, end: 1968 }
     wattage: null
     output: "push-pull 2×EL34"
-    tubes: null
+    tubes: [ECC82, ECC83, ECC83, ECC83, EL34, EL34]
     key_change: >
       The twin-channel AC50 with its GZ34 rectifier valve replaced by silicon
       diodes, from the start of 1965; the drawing is dated 7 January. A thermal
-      surge limiter was added to the drawing in late 1965. Production moved from Triumph
-      Electronics to Burndept in Erith during 1965. This row covers the JMI
-      years; one collector archive records the AC50 being built again under
-      later owners from 1968 to 1975. No valve list or power rating is claimed
-      for this version.
-    circuit_ref: null
+      surge limiter was added to the drawing in October 1965; in December the
+      Brilliant channel's bright capacitor went from 100 pF to 150 pF and gained
+      a switch. Production
+      moved from Triumph Electronics to Burndept in Erith during 1965. This row
+      covers the JMI years; one collector archive records the AC50 being built
+      again under later owners from 1968 to 1975. No measured power rating is
+      claimed for this version.
+    circuit_ref: "ac50-mk3"
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries), "A.C 50/4 AMPLIFIER MK III"
+          (drawing OS/072, Issue 1 dated 7 January 1965, Issue 2 dated 14
+          October 1965 adding the Brimistor, Issue 3 dated 1 December 1965
+          changing C17 to 150 pF and adding the Brilliant switch). Supplies the
+          valve complement (ECC82, three ECC83s, two EL34s), silicon bridge
+          rectifier and complete circuit. Not reproduced here; archived at the
+          Vox AC50 website.
+        url: "https://www.voxac50.org.uk/images/schematics/closeups/os072.jpg"
+      - desc: >-
+          JMI (Jennings Musical Industries), "A.C 50/4 AMPLIFIER MK III"
+          (drawing OS/072, Issue 3). Black-and-white copy archived at Schematic
+          Heaven, used to cross-check legibility.
+        url: "https://schematicheaven.net/voxamps/ac50_1.pdf"
       - desc: >-
           Vox AC50 archive, "The Vox AC50 Amplifier - dating AC50s". Supplies the
           move to silicon rectification from early 1965 (drawing dated 7
@@ -405,7 +429,7 @@ models:
     years: { start: 1965, end: 1967 }
     wattage: 100
     output: "push-pull 4×EL34"
-    tubes: null
+    tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
     key_change: >
       The AC100 redesigned to survive the road. The four EL34s move from cathode
       bias to fixed bias, which runs cooler and gives more power. The first
@@ -413,8 +437,15 @@ models:
       AC100 Mark 2 followed later that year. Its
       partner was a 4×12 cabinet with two horns on a swivelling stand. The
       100 W figure is the model's own name; no measured rating is claimed.
-    circuit_ref: null
+    circuit_ref: ac100
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries Ltd), "AC 100/2 AMPLIFIER" (drawing
+          OS/036, Issue 4, 3 September 1965). Supplies the fixed-bias circuit,
+          valve complement (ECC82, ECC83, ECC82 and four EL34s), silicon bridge
+          rectifier and capacitive Zener-regulated bias supply. Not reproduced
+          here; archived at Schematic Heaven.
+        url: "https://schematicheaven.net/voxamps/ac100.pdf"
       - desc: >-
           Vox AC100 archive, "The Vox 100W Amplifier - the earliest fixed bias
           AC100s". Supplies the first fixed-bias heads and their serial-number
@@ -446,10 +477,9 @@ notes: >
   AC15's introduction is given as late 1957 by the Vox history archive and early
   1958 by the general reference used here, and no drawing has been read that
   settles it. And accounts of the earliest AC30 output stage disagree, so the
-  1959-60 AC30 row above claims wattage and years but no valve complement. Three
-  circuits in this line now have documented pages on this site — the third
-  AC15 circuit, the post-1961 AC30/6 "Normal" and the AC30/6 Top Boost — and
-  every other row is a timeline entry until one is built.
+  1959-60 AC30 row above claims wattage and years but no valve complement. Rows
+  that link to a page have a documented circuit on this site; every other row is
+  a timeline entry until one is built.
 
   The smaller and larger amplifiers added to this page rest on two collector
   archives that sometimes disagree, and where they do the page says so rather

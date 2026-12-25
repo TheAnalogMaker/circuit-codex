@@ -381,6 +381,24 @@ def grid_supply_rail(rows: list[list[str]], stage: dict,
         # raw supply, and it is the one the stage actually sits on.
         candidates.append((max(h[node] for h in hops),
                            sum(h[node] for h in hops), node, kind))
+    # Individual per-tube bias presets (e.g. RV4/RV5 in the AC50 Mk3) put each
+    # bottle's wiper on its own node rather than one shared rail. When every
+    # grid reaches a common negative source but the first grid sits on a closer
+    # divider wiper standing between that source and a grounded divider node,
+    # report that wiper as the derived network rail.
+    if candidates and all(c[3] == "source" for c in candidates):
+        g0_hops = hops[0]
+        src_dist = min(g0_hops[c[2]] for c in candidates)
+        for node, dist in sorted(g0_hops.items(), key=lambda kv: (kv[1], kv[0])):
+            if dist >= src_dist or node in electrodes or node == "0":
+                continue
+            near = adj.get(node, set())
+            if not (near & negative):
+                continue
+            other = near - negative
+            if "0" in other or any("0" in adj.get(nb, ()) for nb in other):
+                candidates.append((dist, dist * len(hops), node, "network"))
+                break
     if not candidates:
         named = ", ".join(f"{n} ({supplies[n]:.1f} V)" for n in sorted(negative))
         return {"node": None, "basis": "unresolved", "volts": None,
@@ -499,10 +517,18 @@ def build() -> dict:
 
         supplies = dc_sources(rows)
         rk_total, rk_per_tube = stage_cathode_resistors(rows, stage)
-        if rk_per_tube is not None:
+        n = stage["n"]
+        has_neg = any(v < 0 for v in supplies.values())
+        neg_rail = grid_supply_rail(rows, stage, supplies) if has_neg else None
+        if neg_rail and neg_rail["basis"] in ("source", "network"):
+            rail = neg_rail
+            is_fixed = True
+        elif rk_per_tube is not None:
             rail = {"node": None, "basis": "cathode-bias", "volts": None, "note": None}
+            is_fixed = False
         else:
-            rail = grid_supply_rail(rows, stage, supplies)
+            rail = neg_rail or grid_supply_rail(rows, stage, supplies)
+            is_fixed = True
 
         # Nodes worth reading: plate, every distinct screen node, cathode, first grid —
         # plus the bias rail itself where the netlist derives it rather than stating it.
@@ -531,7 +557,7 @@ def build() -> dict:
             "tube_lettered": QStr(lettered_output_tube(bom) or stage["model"]),
             "output_tubes": n,
             "config": config,
-            "bias": "cathode" if rk_per_tube is not None else "fixed",
+            "bias": "fixed" if is_fixed else "cathode",
             "plate_node": stage["plate"],
             "plate_v": volts(stage["plate"]),
             "screen_node": screens[0],

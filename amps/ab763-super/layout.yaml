@@ -255,8 +255,8 @@ runs:
   - { from: V5.pin8, to: RKTO2.a, via: [[25.85, 2.07], [25.85, 2.33], [19.5, 2.33], [19.5, 0.3]] }
   - { from: V5.pin6, to: RTO10.a, via: [[24.93, 1.52], [21.5, 1.52], [21.5, 0.3]] }
   - { from: V5.pin1, to: RTO2.b, via: [[22.7, 2.19], [22.7, 1.1], [25, 1.1]] }
-  - { from: VRSPD.lug2, to: CTO2.a }
-  - { from: VRSPD.lug3, to: VRSPD.lug2 }
+  - { from: VRSPD.lug3, to: CTO2.a }
+  - { from: VRSPD.lug2, to: VRSPD.lug1 }
   - { from: V5.pin7, to: CTO2.b, via: [[26.5, 1.93], [26.5, 0.3]] }
   - { from: V5.pin2, to: RTOG2.a, via: [[23, 2.07], [23, 1.7], [26, 1.7]] }
   - { from: RTOG2.b, to: RTOG1.b }
