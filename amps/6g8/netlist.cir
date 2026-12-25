@@ -103,6 +103,8 @@ XV4B PS GS KS1 12AX7
 RKS1 KS1 KS2 1.5k
 RKS2 KS2 0 56k
 RGS GS KS2 1meg
+* CPS2 and CSP2 leave the cathode KS1 as on the layout page. The schematic
+* page takes both from the junction KS2. DC is the same either way.
 CPS1 PS 0 0.1u
 CPS2 KS1 0 0.1u
 CSP1 PS XSP1 0.05u

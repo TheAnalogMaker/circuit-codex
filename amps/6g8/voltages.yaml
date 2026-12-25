@@ -14,8 +14,8 @@ nodes:
   BP1:  { chart: 430, tol_pct: 8, note: "node [A], post-choke screen supply rail feeding the four 470 Ω · 1 W screen stoppers and both dropper chains (+430 V printed on both pages; driven directly because choke winding resistance is not printed). Neither page prints a voltage at the 6L6GC screen pins (pin 4)" }
   BC:   { chart: 400, tol_pct: 8, note: "phase-inverter supply after 4.7 kΩ dropper RD1 from BP1 (+430 V); printed on both pages" }
   BA:   { chart: 250, tol_pct: 10, note: "rail B after 56 kΩ dropper RD2 from BC (+400 V), feeding V1 and V2 plate loads; printed on both pages" }
-  BV:   { chart: 350, tol_pct: 10, note: "rail C after 27 kΩ · 1 W dropper RD3 from BP1 (+430 V), feeding V5 and V4B; printed on both pages. Simulates high by ~26 V because V3's running draw (~0.7 mA) is excluded" }
-  BL:   { chart: 330, tol_pct: 12, note: "oscillator/cathode-follower supply after 27 kΩ · 1 W dropper RD4 from BV (+350 V). Unloaded in DC simulation because V3 is excluded (no static oscillator point), so it sits at BV" }
+  BV:   { chart: 350, tol_pct: 10, note: "rail C after 27 kΩ · 1 W dropper RD3 from BP1 (+430 V), feeding V5 and V4B; printed on both pages. Simulates high by ~26 V because V3's draw (~0.7 mA) is left out; with V3 included at rest this rail simulates about 359 V" }
+  BL:   { chart: 330, tol_pct: 12, note: "oscillator/cathode-follower supply after 27 kΩ · 1 W dropper RD4 from BV (+350 V). Unloaded in the DC simulation because V3 is excluded, so it sits at BV; with V3 included at rest it simulates about 339 V" }
   P1A:  { chart: 170, tol_pct: 20, note: "Normal first-stage plate (V1A, 100 kΩ load off rail B)" }
   K1A:  { chart: 1.7, tol_pct: 20, note: "Normal first-stage cathode (2.7 kΩ || 50 µF · 25 V)" }
   P1B:  { chart: 150, tol_pct: 20, note: "Normal second-stage plate (V1B, 100 kΩ load off rail B)" }
@@ -25,7 +25,7 @@ nodes:
   KD:   { chart: 1.3, tol_pct: 20, note: "shared cathode [D] of V1B and V2B (820 Ω || 25 µF · 25 V)" }
   PS:   { chart: 290, tol_pct: 20, note: "vibrato cathodyne splitter plate (V4B, 56 kΩ load off rail C)" }
   KS1:  { chart: 72,  tol_pct: 20, note: "vibrato cathodyne splitter cathode (V4B, above 1.5 kΩ + 56 kΩ)" }
-  KS2:  { chart: 70,  tol_pct: 20, note: "vibrato cathodyne splitter cathode junction (1.5 kΩ / 56 kΩ)" }
+  KS2:  { chart: 70,  tol_pct: 20, note: "vibrato cathodyne splitter cathode junction (1.5 kΩ / 56 kΩ). The schematic page takes the lower output capacitors CPS2 and CSP2 from here; the layout page, followed here, takes them from the cathode" }
   PV1:  { chart: 310, tol_pct: 20, note: "harmonic vibrato mixer, high-pass section plate (V5B, pin 6, 100 kΩ · 5% off rail C)" }
   PV2:  { chart: 310, tol_pct: 20, note: "harmonic vibrato mixer, low-pass section plate (V5A, pin 1, 100 kΩ · 5% off rail C)" }
   KV:   { chart: 3.8, tol_pct: 20, note: "harmonic vibrato mixer joined cathodes (4.7 kΩ || 4 µF · 25 V)" }

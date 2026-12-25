@@ -408,7 +408,9 @@ s.wire(p1r, p4b_tee, r1l, p4b_tee)
 s.wire(r1r, p4b_tee, 228, p4b_tee)
 s.glabel("LFO_A", 228, p4b_tee, 0)
 
-# Cathode-phase LFO output: CPS2 .1u to GND, CSP2 .05u -> RSP2 1M -> LFO_B
+# Cathode-phase LFO output: CPS2 .1u to GND, CSP2 .05u -> RSP2 1M -> LFO_B.
+# Taken from the cathode as on the layout page; the schematic page takes both
+# from the 1.5k / 56k junction KS2.
 s.wire(V4X, OY + 10, 194, OY + 10)
 s.junction(194, OY + 10)
 s.sym("C", "CPS2", ".1u", 194, OY + 10 + 3.81, lx=2.6, ly=0.0)
@@ -571,13 +573,13 @@ s.gnd(OX + 33, jext["sleeve"][1], 270)
 
 # ==================== POWER SUPPLY, RECTIFIER & BIAS ========================
 PY = 244.0
-s.caption("Power supply — TR1 67233…, 3+3 silicon rectifier, standby, TR2 125C1… choke, droppers, and −55 V fixed bias", 246, 204, 1.45)
+s.caption("Power supply — TR1 6723…, 3+3 silicon rectifier, standby, TR2 125C… choke, droppers, and −55 V fixed bias", 246, 204, 1.45)
 
 # Mains side (both F-FJ pages): AC switch in one lead, 3 A fuse in the other;
 # ground switch takes .05-600 from chassis to either lead on the cord side of
 # both (drawn resting on the switched lead's contact, as on the schematic page).
 PTX, PTY = 304.0, 244.0
-pt = s.pt("TR1", "67233…", PTX, PTY, lx=-6.35, ly=-12.0, tap=True)
+pt = s.pt("TR1", "6723…", PTX, PTY, lx=-6.35, ly=-12.0, tap=True)
 s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 3, pt["tap"][1])
 s.glabel("HT_TAP", pt["tap"][0] + 3, pt["tap"][1], 0)
 s.glabel("MAINS A", 250, PTY - 5.08, 180)
@@ -632,7 +634,7 @@ s.junction(RX + 36, PY - 6)
 
 # Reservoir CF1, CF2 (two parallel 20u 600V cans ahead of SW2 Standby) ->
 # SW2 Standby -> BR (+432 V, OT CT & choke input — no cap here) ->
-# TR2 choke (125C1…) -> BP1 ([A] +430 V, CF3 20u 600V)
+# TR2 choke (125C…) -> BP1 ([A] +430 V, CF3 20u 600V)
 s.wire(RX + 36, PY, 398, PY)
 for x, cref in ((382, "CF1"), (392, "CF2")):
     s.junction(x, PY)
@@ -644,7 +646,7 @@ s.wire(sw2r, PY, 416, PY)
 s.junction(416, PY)
 s.wire(416, PY, 416, PY - 5)
 s.glabel("BR", 416, PY - 5, 90)
-cl, cr = s.choke("TR2", "125C1…", 430, PY, lx=-5.0, ly=-7.2)
+cl, cr = s.choke("TR2", "125C…", 430, PY, lx=-5.0, ly=-7.2)
 s.wire(416, PY, cl, PY)
 s.wire(cr, PY, 444, PY)
 # Rail chain 1: BP1 ([A], CF3) -> RD1 4.7k -> BC (+400, CF4) -> RD2 56k -> BA ([B] +250, CF5)
@@ -701,8 +703,8 @@ s.glabel("NBIAS", 394, YBI, 0)
 # Notes band
 s.note("Drawn from facts on the Fender \"Twin-Amp\" Model 6G8 (F-FJ) two-page drawing — not traced. "
        "Resistors default to ½ W 10% and capacitors to at least 400 V unless marked; voltages read ±20% to ground.")
-s.note("Right edge of page 1 clips the transformer/choke numbers (TR1-67233…, TR2-125C1…, TR3-4554…); page 2 prints none. "
-       "V4A (pins 1–3) is unused. Each 6L6GC pair has one 1.5 kΩ stopper bridging from the directly fed tube's pin 5 to its partner's pin 5. "
+s.note("Right edge of page 1 clips the transformer/choke numbers (TR1-6723…, TR2-125C…, TR3-4554…); page 2 prints none. "
+       "V4A (pins 1–3) is unused. V4B's cathode capacitors CPS2 and CSP2 follow page 2; page 1 takes both from the 1.5 kΩ / 56 kΩ junction. Each 6L6GC pair has one 1.5 kΩ stopper bridging from the directly fed tube's pin 5 to its partner's pin 5. "
        "Omitted: the heater winding (centre-tapped to ground), tube heaters, and the two parallel speakers (clipped on page 1; size and impedance not printed). Jacks are drawn with nothing plugged in.")
 
 s.write(OUT)

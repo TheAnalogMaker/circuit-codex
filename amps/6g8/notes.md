@@ -19,7 +19,8 @@ every preamp socket is lettered `7025` and every output socket is lettered `6L6G
   node `[D]` (820 Ω bypassed by 25 µF · 25 V, printed +1.3 V).
 - **V3 (7025):** Vibrato phase-shift oscillator (pins 1–3) and a direct-coupled
   cathode follower (pins 6–8). Both sections are excluded from the DC operating-point
-  model because the running oscillator has no static DC point.
+  model: a running oscillator swings around its printed pin voltages (+160 V plate,
+  +1.7 V cathode, and +165 V at the follower's cathode).
 - **V4 (7025):** Vibrato cathodyne phase splitter (pins 6–8). Pins 1–3 carry no
   connections on either factory page.
 - **V5 (7025):** Harmonic vibrato band-split mixer pair — low-pass half on pins 1–3,
@@ -56,6 +57,8 @@ Only the two 27 kΩ droppers carry a `1 W` rating on the schematic; the 4.7 kΩ 
 56 kΩ droppers carry no wattage marking and fall under the drawing's ½ W default.
 Because V3 is excluded from the DC simulation, the +330 V rail has no DC load and
 sits at rail `[C]`, which in turn simulates roughly 26 V above the printed +350 V.
+With V3 added at rest, `[C]` simulates about 359 V, the +330 V rail about 339 V, and
+V3 about 162 V at the plate and 164 V at the follower's cathode, close to the print.
 
 The fixed-bias supply taps the upper half of the high-voltage secondary through one
 silicon diode (cathode `+` toward the transformer tap, anode `−` toward the filter),
@@ -99,8 +102,8 @@ between the two 0.01 µF capacitors to ground.
 ## What the drawing leaves open
 
 - **Clipped right edge on page 1 (schematic):** The scan cuts through the right side
-  of the transformer box, leaving only `TR1-67233…` (with the start of a further
-  character clipped), `TR2-125C1…`, and `TR3-4554…`. Page 2 prints no transformer or
+  of the transformer box, leaving `TR1-6723…` (a fifth digit is cut, and may be a 3),
+  `TR2-125C…` (one slanted stroke of the next character survives) and `TR3-4554…`. Page 2 prints no transformer or
   choke part numbers, so the trailing characters are not recovered here. The same
   right-edge crop clips the `"P."` on the rightmost `20-600 P.` reservoir capacitor
   and cuts through the two parallel speaker coils.
@@ -116,9 +119,14 @@ between the two 0.01 µF capacitors to ground.
 
 ## Factory page differences
 
-The two pages agree on every component value, pin connection and printed voltage that
-both carry. They differ only in what each page shows and how it letters it:
+The two pages agree on the component values and printed voltages that both carry. They
+differ on one connection, and in what each page shows and how it letters it:
 
+- **Vibrato splitter, lower output:** Page 2 connects the 0.1 µF shunt (`CPS2`) and the
+  0.05 µF coupler (`CSP2`) to V4B's cathode, the point marked +72 V. Page 1 connects
+  both to the junction of the 1.5 kΩ and 56 kΩ resistors, marked +70 V. The schematic
+  here follows page 2, which shows the wiring on the board. The DC voltages are the
+  same either way, and the drawing does not say which was intended.
 - **Standby switch:** Page 1 draws the SPST standby switch between the +432 V
   reservoir and the output-transformer centre tap without a text label; page 2 labels
   it `"STANDBY SWITCH"` on the rear apron.
@@ -127,14 +135,14 @@ both carry. They differ only in what each page shows and how it letters it:
   main board through chassis grommets marked `"TO FILTER PACK"`.
 - **Transformer box, pilot light, heaters, and speaker jacks:** Page 1 carries the
   clipped transformer box and two parallel speaker coils, omits the pilot lamp drawing
-  (noting the heater winding feeds all heaters and the pilot light), and leaves the
-  two speaker jacks unlabelled. Page 2 omits transformer part numbers and speaker
+  (noting the heater winding feeds all heaters and the pilot light), and draws a
+  single, unlabelled speaker jack. Page 2 omits transformer part numbers and speaker
   cones, draws the pilot light across the green heater leads with lead colours marked,
-  shows pins 4 and 5 strapped on every `7025` socket, and labels the rear speaker
-  jacks `"SPKR."` and `"EXT. SPKR."`.
+  shows pins 4 and 5 strapped on every `7025` socket, and draws two rear speaker
+  jacks, labelled `"SPKR."` and `"EXT. SPKR."`.
 - **Pots and tolerance lettering:** Page 2 shows exact lug wiring for the Speed and
-  Presence rheostats (wiper strapped to CCW lug), mounts the 1.5 kΩ phase-inverter
-  foot resistor directly across the Presence pot, and letters the Treble pots
+  Presence rheostats (wiper strapped to CCW lug), runs the 1.5 kΩ phase-inverter
+  foot resistor from the Presence pot's hot lug to ground, and letters the Treble pots
   `"350K- 70K TAP"` (`"350K- TAP AT 70K"` on page 1) and the band-splitter high-pass
   capacitor `"250 MMF"` (`".00025"` on page 1). Page 1 marks `5%` on V5's two 100 kΩ
   plate resistors; page 2 omits the `5%`.
