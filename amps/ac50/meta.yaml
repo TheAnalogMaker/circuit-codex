@@ -1,0 +1,55 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac50"
+name_style: "Vox AC50 Mark 1-style"
+family: vox
+era:
+  start: 1963
+  end: 1965
+wattage: 50
+tubes: [12AU7, 12AX7, 12AX7, EL34, EL34, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: cathode-follower-tb
+lineage:
+  derived_from: ["ac30-top"]   # builds on JMI's AC30 Top Boost preamp and
+                           # long-tailed-pair inverter (still with no negative
+                           # feedback), moving the output stage to a fixed-bias
+                           # pair of EL34s behind a GZ34 rectifier.
+  influenced: []
+conventions:
+  designators: sequential  # the archived copy of OS/044 has R1–R20 and VR1 written in by hand; unnumbered parts continue that sequence
+sources:
+  - desc: "JMI (Jennings Musical Industries), \"AC 50 AMPLIFIER CIRCUIT\" (drawing OS/044; the left margin of the scan clips the first letter of \"ENNINGS MUSICAL INDUSTRIES LTD.\"). Supplies the complete single-channel valve-rectified circuit: two switched inputs into one half of a 12AU7, a 12AX7 Top Boost gain stage and cathode follower driving a treble/bass tone stack, a 12AX7 long-tailed-pair phase inverter with no negative feedback, two fixed-bias EL34s on a 3.5 kΩ anode-to-anode output transformer with 8 Ω and 15 Ω terminals, a GZ34 rectifier off a 375–0–375 V secondary with a 22 Ω · 6 W surge resistor and 100 mA choke read as 8 H (a dot before the 8 leaves .8 H possible), and a neon-clamped fixed-bias supply labelled \"-32 TO -35 v\". The drawing prints no date, no valve pin numbers, no tabulated voltage chart, no capacitor voltage ratings, no taper for VR1, no resistor wattages beyond 22 Ω · 6 W and 800 Ω · 5 W, and no standby switch or lamp other than the bias-supply neon. Only one half of the 12AU7 is drawn. The right edge of the scan clips the vertical return from the post-choke HT bus to the top preamp rail. Not reproduced here; archived at the Vox AC50 website."
+    url: "https://www.voxac50.org.uk/ac50_schematics.htm"
+  - desc: "Vox AC50 archive, \"The Vox AC50 Amplifier - introduction\". Supplies the model's history (designed in 1963 for the Beatles, in use by December 1963), the identity of drawing OS/044 as the first single-channel circuit, and JMI's 1963 advertised rating of 50 W."
+    url: "https://www.voxac50.org.uk/ac50_introduction.htm"
+  - desc: "Vox AC50 archive, \"The Vox AC50 Amplifier - dating AC50s\". Supplies the 1963–1965 production bracket for valve-rectified AC50 heads (Mark 1 single-channel through Mark 2 twin-channel) before the move to silicon rectification on drawing OS/072 from early 1965."
+    url: "https://www.voxac50.org.uk/dating.htm"
+  - desc: "RCA, 12AU7-A data sheet (DATA 1, 7-61). Supplies the noval 9A basing and the Class A1 operating point anchoring the site's open (CC0) 12AU7 model: Va = 250 V and Vg = −8.5 V give Ia = 10.5 mA, gm = 2200 µmho and µ = 17."
+    url: "https://frank.pocnet.net/sheets/049/1/12AU7A.pdf"
+  - desc: "RCA, 12AX7-A data sheet (October 1960), \"Characteristics, Class A1 Amplifier\". Supplies the noval 9A basing and the two average-characteristic points anchoring the site's open (CC0) 12AX7 model: Va = 250 V, Vg = −2 V gives 1.2 mA at 1600 µmho, and Va = 100 V, Vg = −1 V gives 0.5 mA; µ = 100."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+  - desc: "Mullard/Philips, EL34 data sheet, January 1969 (\"A.F. Output Pentode\"). Supplies the octal K8A basing and the single-anchor Class A point behind the site's open (CC0) EL34 model: Va = 250 V, Vg2 = 250 V and Vg1 = −13.5 V give Ia = 100 mA, Ig2 = 14.9 mA, gm = 12.5 mA/V and µ(g1-g2) = 11."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+  - desc: "Mullard, GZ34 data sheet, Issue 2. Supplies the octal 5DA basing and full-wave capacitor-input rectification curves used to estimate the reservoir supply voltage from the 375–0–375 V secondary and 32 µF reservoir."
+    url: "https://frank.pocnet.net/sheets/129/g/GZ34_Mullard.pdf"
+verification:
+  status: draft   # What OS/044 leaves open:
+                  # (1) Only the bias rail carries a printed voltage ("-32 TO -35 v");
+                  # no HT rail voltage and no valve-pin voltage chart are printed,
+                  # so the 440 V reservoir and 150 Ohm choke DCR are modelling
+                  # assumptions and every simulated node is informational only.
+                  # (2) The choke label has a dot before the 8: read as 8 H,
+                  # though .8 H cannot be ruled out from the lettering.
+                  # (3) At -33.5 V bias and ~426 V screens, the single-anchor EL34
+                  # model (fitted at Vg2 = 250 V) predicts ~92 mA per valve
+                  # (~40.6 W dissipation against the 25 W design-centre limit) —
+                  # an extrapolation artefact of the model, not the amplifier.
+                  # (4) No factory board-layout drawing was located for OS/044.
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V1B: "not drawn — JMI drawing OS/044 draws only one triode section of the 12AU7 input valve"

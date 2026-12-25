@@ -321,13 +321,13 @@ s.wire(12, YO, t3a["g"][0], YO)
 # hangs from, so the control is the variable resistance the drawing's arrow
 # across the element means.
 s.wire(44, LAD, 44, LAD - 5.09)
-s.sym("POT", "VRSPD", "4M-RA", 44, LAD - 8.9, lx=6.4, ly=-2.0)
-s.wire(49.08, LAD - 8.9, 49.08, LAD - 12.71)
-s.wire(49.08, LAD - 12.71, 44, LAD - 12.71)
+s.sym("POT", "VRSPD", "4M-RA", 44, LAD - 8.9, rot=180, lx=3.4, ly=-2.0)   # pin 1 (CW) on node A, as the layout page wires it
+s.wire(38.92, LAD - 8.9, 38.92, LAD - 12.71)
+s.wire(38.92, LAD - 12.71, 44, LAD - 12.71)
 s.junction(44, LAD - 12.71)
 s.sym("R", "RSPD", "100k", 44, LAD - 16.52, lx=3.0, ly=0.0)
 s.gnd(44, LAD - 20.33, 90)
-s.text("Speed", 34.5, LAD - 9.5, 1.2)
+s.text("Speed", 31.5, LAD - 9.5, 1.2)
 # node B: 1M to the cathode, and the vibrato-pedal jack
 s.sym("R", "RTOG1", "1M", 28, LAD + 3.81, lx=-9.0, ly=0.0)
 s.wire(28, LAD + 7.62, 28, YO + 11)

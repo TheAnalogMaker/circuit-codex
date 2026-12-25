@@ -544,12 +544,12 @@ s.wire(XA, tee5, cl, tee5)
 s.wire(cr, tee5, XA + 18, tee5)                 # S
 s.junction(XA + 18, tee5)
 # Speed control: a 3 MOhm-RA pot used as a RHEOSTAT, wiper strapped back to
-# its hot lug (the idiom the AA1164's own speed control is drawn with).
+# its counter-clockwise lug, which the 100k hangs from, as the layout page wires it.
 s.sym("POT", "VRSPD", "3M-RA speed", XA + 26, tee5, rot=90, lx=-4.6, ly=6.4)
 s.wire(XA + 18, tee5, XA + 22.19, tee5)
-s.wire(XA + 26, tee5 - 5.08, XA + 22.19, tee5 - 5.08)
-s.wire(XA + 22.19, tee5 - 5.08, XA + 22.19, tee5)
-s.junction(XA + 22.19, tee5)
+s.wire(XA + 26, tee5 - 5.08, XA + 29.81, tee5 - 5.08)
+s.wire(XA + 29.81, tee5 - 5.08, XA + 29.81, tee5)
+s.junction(XA + 29.81, tee5)
 sl, sr = s.series_h("R", "RTO1", "100k", XA + 36, tee5)
 s.wire(XA + 29.81, tee5, sl, tee5)
 s.wire(sr, tee5, XA + 42, tee5)
