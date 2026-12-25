@@ -1,0 +1,27 @@
+# The Valco Model 6400 drawing prints NO DC voltages — no tube-voltage
+# chart and no annotated working voltages beside the circuit. Every node below
+# is therefore informational (chart: null), derived by simulation only, and
+# output_plate_chart is left unset so no unprinted factory voltages appear on
+# the drawn schematic sheet.
+#
+# BP1 is driven at 369 V as an input assumption borrowed from a published
+# measurement set on a surviving 1965 Supro 1624T, where it was read at the 6973
+# plates. That amplifier has the same 5Y3 rectifier, 20 uF / 1 kOhm / 10 uF /
+# 15 kOhm / 10 uF supply chain, and 2x6973 pair on a shared 250 Ohm cathode
+# resistor. The published 1624T redraw prints no power transformer number.
+# Because the S6400 omits the 1624T's second channel and tremolo (one fewer
+# 12AX7, ~1 mA less draw on BP3), BP1 and BP3 in a real S6400 may sit a few
+# volts higher than in a 1624T.
+source: "No DC voltages are printed on the Valco Model 6400 schematic. All figures below are simulated only, from an assumed 369 V supply. That figure was measured at the 6973 plates of a different amplifier, a 1965 Supro 1624T with the same rectifier type, supply dropper values and 2×6973 output pair. They are not factory chart figures."
+reference_circuit: "1965 Supro 1624T"
+nodes:
+  BP2:  { chart: null, note: "informational — 6973 screen rail after the 1 kΩ dropper (10 µF smoothed); screens sit on their own node rather than output-transformer primary taps" }
+  BP3:  { chart: null, note: "informational — preamp and inverter supply rail after the 15 kΩ dropper (10 µF smoothed)" }
+  B1A:  { chart: null, note: "informational — V1A local decoupled supply node after the 100 kΩ dropper (0.05 µF to ground)" }
+  P1A:  { chart: null, note: "informational — V1A plate (270 kΩ load, grounded cathode, 6.8 MΩ grid leak). Reads artificially low because the clean-room 12AX7 model has no grid-current / contact-potential bias term (see notes)" }
+  P2A:  { chart: null, note: "informational — paraphase driver plate (270 kΩ load, 500 pF shunt to ground), driving V4's grid through 0.005 µF and 2.2 kΩ" }
+  K2A:  { chart: null, note: "informational — paraphase driver cathode across 6.8 kΩ (bypassed by 0.05 µF)" }
+  P2B:  { chart: null, note: "informational — paraphase inverted-side plate (270 kΩ load), driving V3's grid through 0.01 µF" }
+  K2B:  { chart: null, note: "informational — paraphase inverted-side cathode across 3.9 kΩ left unbypassed; that degeneration trims this half's gain down to match the 270 kΩ / 12 kΩ divider" }
+  G2B:  { chart: null, note: "informational — paraphase divider tap (270 kΩ from N4 meeting 12 kΩ to ground); idles at 0 V with no grid-current model" }
+  KOUT: { chart: null, note: "informational — shared V3/V4 (6973) cathode across the unbypassed 250 Ω · 7 W resistor, the output stage's entire bias arrangement" }

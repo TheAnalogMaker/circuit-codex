@@ -34,11 +34,12 @@ report a single voltage.
 
 ## Circuit walkthrough (short form)
 
-**Brilliant and Normal channels.** Two jacks a channel, each through its own
-68 kΩ resistor. Each channel's 1 MΩ leak sits on the jack the drawing numbers 2,
-on the jack side of its 68 kΩ, and is switched in by that jack's contact only
-while nothing is plugged into it. The jack numbered 1 grounds its own tip the
-same way, so input 2 alone works into a 68 kΩ divider and gives less gain. Both
+**Brilliant and Normal channels.** Two switched jacks a channel, each through its
+own 68 kΩ resistor. Each channel's 1 MΩ leak sits on the tip of the jack the
+drawing numbers 1. With nothing plugged in, that jack's contact grounds its tip.
+The contact on jack 2 rests on jack 1's tip, so a guitar in jack 1 reaches the
+grid through both 68 kΩ resistors in parallel, while a guitar in jack 2 works into
+a 68 kΩ divider and gives less gain. Both
 pairs feed **V1 (ECC83)**, one half each, both on 220 kΩ anode loads and that shared
 1.5 kΩ / 25 µF cathode. The channels differ in one part: the Normal side couples
 out through 0.047 µF, the Brilliant side through **500 pF**, a capacitor small
@@ -46,10 +47,17 @@ enough that only the top of the band crosses it. That single component is the
 whole of the "Brilliant" voicing on this circuit — there is no extra stage and no
 tone stack behind it.
 
-**Vibrato/Tremolo channel.** Its own ECC83 first stage (V7), a switched voicing
-network, a phase-shift ladder, an **ECC82** modulator (V8) and an **ECC83**
-phase-shift oscillator (V9) with Speed and Depth and a footswitch — the Vibravox
-arrangement the AC15 carries, at the same scale.
+**Vibrato/Tremolo channel.** V7A (ECC83) amplifies the input and V7B splits it
+into two opposite phases. Two resistor-capacitor networks turn those into two
+signals with different phase shifts, one for each half of V8 (**ECC82**). V9A is a
+slow oscillator, and V9B splits its output so that one half of V8 turns up as the
+other turns down. The mixed output therefore swings between the two phase shifts,
+which is the vibrato. Closing SW3 grounds one of the two signals through C38, so
+only the level moves: tremolo. A ladder of four 0.0047 µF capacitors and three
+1 MΩ resistors strips out the slow oscillator signal ahead of the channel's
+volume, VR4. SW1 sets one of three speeds, SW2 is the foot switch and VR5 is a
+preset for depth. The channel's supply comes off the +320 V line through R42
+(22 kΩ) into C19 (32 µF).
 
 **Phase inverter.** A **long-tailed pair** (V2, ECC83): 100 kΩ anode loads, a
 1.2 kΩ shared cathode resistor over a 47 kΩ tail, both 1 MΩ grid leaks returned
@@ -68,7 +76,9 @@ darkens all three channels at once, downstream of everything that makes the
 amplifier distort.
 
 **Output.** Four **EL84s** in parallel push-pull, two per phase, each with its own
-1.5 kΩ grid stopper and 100 Ω screen stopper off the same rail as the anodes.
+1.5 kΩ grid stopper and 100 Ω screen stopper. The two grid lines return to
+ground through 220 kΩ each (R21 and R20). R20's second digit is heavy on the
+drawing and could be taken for an 8, but it has the flat foot of a 2.
 Bias is one shared **50 Ω** cathode resistor with a 250 µF bypass — one resistor
 for four valves, no bias supply and no adjustment. The drawing annotates it
 directly: *quiescent 10 V*, rising to *12.5 V at 30 watts*. Ten volts across
@@ -78,9 +88,11 @@ transformer is 4 kΩ anode to anode, with 8 Ω and 15 Ω taps, and there is no
 feedback loop around any of it.
 
 **Power.** A **GZ34** off a 280-0-280 V, 160 mA secondary feeds a 16 µF
-reservoir, a 10–20 H choke and a second 16 µF can. Two 22 kΩ droppers hang off
-the resulting +320 V rail, one to the front end (annotated +290 V) and one to the
-phase inverter. Mains taps run 115 through 245 V.
+reservoir, a 10–20 H choke and a second 16 µF can. Three 22 kΩ droppers hang
+off the resulting +320 V rail: one to the front end (annotated +290 V), one to the
+phase inverter and one to the Vibrato/Tremolo channel. The output transformer's
+centre tap is taken from the reservoir, ahead of the choke. Mains taps run 115
+through 245 V.
 
 ## Why it sounds the way it does
 
@@ -90,9 +102,9 @@ feedback loop and no bias adjustment, idling at 50 mA each, which puts the whole
 stage close to its limit before a note is played. The Cut control sits at the
 inverter rather than in the preamp, so the top end is trimmed *after* the
 amplifier has done its distorting — a rolled-off AC30 still sounds bright-edged
-rather than muffled. And the front end is deliberately plain: one triode stage
-per channel, no tone stack, nothing between the guitar and the inverter but a
-volume control and a coupling capacitor. What the amplifier does to a signal, it
+rather than muffled. And the Brilliant and Normal front ends are deliberately
+plain: one triode stage each, no tone stack, nothing between the guitar and the
+inverter but a volume control and coupling capacitors. What the amplifier does to a signal, it
 does in the power amp.
 
 Top Boost, when it arrived in 1961, was a factory retrofit that added a whole
@@ -100,30 +112,44 @@ extra valve stage with treble and bass controls; this sheet points at it in the
 corner — *"NOTE: FOR TOP BOOST AMPLIFIER SEE DRG. Nº OS/010"* — but does not
 contain it. What is documented here is the AC30 without it.
 
-## A note on verification
+## Voltages
 
-The factory drawing annotates its working voltages beside the circuit — +320 V at
-the rail, +290 V at the front-end anode supply, +170 V at each V1 anode, +1.6 V
-at V1's shared cathode, +230 V at each inverter anode, 56.5 V at the inverter's
-joined cathodes (lettered "565v", its decimal point not visible), +55 V at the
-inverter tail junction, and the output stage's quiescent 10 V — but it prints no tabulated
-valve-voltage chart of the kind Fender printed, and states no measurement
-convention. There is therefore no per-pin reference to compare with, as
-on its sibling the AC15.
+The factory drawing annotates its working voltages beside the circuit. It prints
+no tabulated valve-voltage chart of the kind Fender printed and states no
+measurement convention, so there is no per-pin reference to compare with, as on
+its sibling the AC15. With the +320 V rail held at its printed value, the
+simulation gives:
 
-The agreement is nonetheless close. Simulated from the redrawn netlist with the
-+320 V rail driven at its printed value, the front-end supply lands at 295 V
-against a printed 290, the V1 anodes at 172 V against 170, V1's shared cathode at
-1.68 V against 1.6, the inverter anodes at 227 V against 230, its joined
-cathodes at 62 V against 56.5, and the output stage at 10.6 V of cathode bias
-against a printed 10. The worst gated node is the
-inverter's tail junction, 61 V against a printed 55 — about 10%. The
-modifications box also records a voltage change at Issue 3 of 11 October 1963,
-lettered "2?0V WAS 285V": the middle digit of the new figure is overwritten on
-this copy and could be a 3 or an 8, and the entry does not say which point on
-the circuit it refers to. It is not used here. The figures used are the ones
-printed beside the circuit, because they are the ones the sheet as amended
-carries.
+- **Front end:** the supply lands at 295 V against a printed 290, the V1 anodes at
+  172 V against 170 and V1's shared cathode at 1.68 V against 1.6.
+- **Phase inverter:** the anodes land at 227 V against 230, the joined cathodes at
+  62 V against 56.5 (lettered "565v", its decimal point not visible) and the tail
+  junction at 61 V against 55, about 10% high.
+- **Output stage:** 10.6 V of cathode bias against a printed 10.
+- **Vibrato/Tremolo channel:** V7A's anode lands at 135.8 V against 140 and its
+  cathode at 1.29 V against 1.2. V7B's land at 205.2 V against 200 and 17.1 V
+  against 18. V8's anodes land at 78.1 V against 75 and its joined cathodes at
+  3.22 V against 3. V9B's land at 201.0 V against 195 and 22.5 V against 26, which
+  at 13.6% low is the widest gap on the page.
+
+**The oscillator is left out of the simulation.** V9A has no steady working point
+while it runs. The current it would draw, about 0.36 mA, is missing from the
+channel's supply, so that supply simulates about 6 V high, at 222 V. The drawing
+prints a figure at V9A's cathode that reads 17 V. With its anode at the printed
+120 V, the current through the 270 kΩ load gives only about 1.4 V across the
+3.9 kΩ cathode resistor, so 1.7 V with a lost decimal point is likely.
+
+**The output transformer feed.** The drawing takes the primary centre tap from the
+reservoir, ahead of the choke, and the schematic and the board diagram show it
+there. It prints neither a reservoir voltage nor the choke's resistance, so the
+simulation holds the EL84 anodes at +320 V. The real figure would be a little
+higher.
+
+The modifications box also records a voltage change at Issue 3 of 11 October 1963,
+lettered "2?0V WAS 2?5V". The middle digit of each figure is filled in on this
+copy, and the entry does not say which point on the circuit it refers to. It is
+not used here. The figures used are the ones printed beside the circuit, because
+they are the ones the sheet as amended carries.
 
 R19, the second phase-inverter anode load, is lettered "100K" on OS/065. A
 paper crease runs through its multiplier, which fills the letter in, but the
@@ -135,34 +161,30 @@ and 100 kΩ, and the arithmetic agrees: 55 V across the 47 kΩ tail is 1.17 mA,
 which through two 100 kΩ loads from the inverter's supply lands both anodes
 where the drawing says they sit.
 
-The DC netlist covers the Brilliant and Normal channels, the phase inverter and
-the output stage. The Vibrato/Tremolo channel is documented in the parts list but
-left out of the simulation: its oscillator has no static operating point to solve
-for, and reporting a partial answer for that side of the amp would be worse than
-reporting none.
-
 ## A note on the drawings
 
-The redrawn schematic asserts every connection the published drawing resolves:
-the two front-end channels, the phase inverter, the Cut control, the output stage
-and the power supply. The Vibrato/Tremolo channel's voicing, phase-shift,
-modulator and oscillator networks are inventoried in the parts list, but the
-available scan does not resolve their interconnection well enough to assert it,
-so the schematic names the interfaces each valve works into and asserts nothing
-further.
+The schematic shows the switched contacts on the six input jacks and both poles of
+the mains switch. The voltage selector is drawn as one switch with its five taps
+lettered. The factory drawing ends the output in three speaker terminals (15 Ω, 8 Ω
+and a grounded common); the schematic stands one jack in for them. The three-way
+speed switch is drawn as three contacts, only one of which is closed at a time.
+C31's value is lost on this copy and comes from the later **OS/013**, and C41
+(0.005 µF) and R69 (750 kΩ) are the likely readings of unclear figures.
 
 The board layout is **derived**. JMI published no board-layout sheet for the
 AC30/6, and none has been located, so the diagram lays this circuit's own parts
 out in signal order along the chassis on the house eyelet grid — a builder's
 reference for the circuit rather than a record of the factory's tag-strip
-construction, which is what the amplifier actually used. Its point-to-point
-wiring is nonetheless machine-checked: every part the operating-point netlist
-models is checked automatically, terminal for terminal, to sit on the same nets the
-simulation solves. Two details of the drawing are worth naming, because both are
-the factory's own choices rather than the archive's: the designators are OS/065's
-throughout, which means **T2 is the mains transformer and T1 the output
-transformer**; and the GZ34 does not sit on the 6.3 V heater chain with the other
-nine valves, because the mains transformer carries a separate 5 V winding for it.
+construction, which is what the amplifier actually used. The parts of the
+Vibrato/Tremolo channel are left off it: only that channel's valve sockets, their
+heaters and its volume control appear, and the schematic carries the rest. It also
+leaves out the switching contacts on the input jacks. The wiring it does draw is
+checked automatically against the netlist the simulation solves. Two details of
+the drawing are worth naming, because both are the factory's own choices rather
+than the archive's: the designators are OS/065's throughout, which means **T2 is
+the mains transformer and T1 the output transformer**; and the GZ34 does not sit
+on the 6.3 V heater chain with the other nine valves, because the mains
+transformer carries a separate 5 V winding for it.
 
 This copy of OS/065 also carries a **later hand addition**: a blue-ink negative
 feedback loop, drawn in by some previous owner from the output transformer back

@@ -1,0 +1,84 @@
+# Parts list for the Ampeg J-12 Jet, July 1961 schematic
+# (page 1 only of the two-page Ampeg PDF; see meta.yaml).
+#
+# DESIGNATORS. The factory drawing prints no reference designators, so all
+# sequential refs (V1–V5, R1–R27, C1–C20, VR1–VR3, J1–J2, SW1–SW2, F1, T1,
+# T2) are assigned here.
+#
+# RATINGS. The sheet prints no general tolerance/voltage/wattage note, no
+# capacitor voltage ratings, no dielectrics, no pot tapers and no transformer
+# part numbers. Only the wattages printed beside individual resistors are
+# carried here. Capacitors marked with era "M" shorthand (100M, 25M, 20M) are
+# drawn with curved negative plates and no "+" or voltage marks on the sheet.
+notes: "No reference designators, capacitor voltage ratings, dielectrics, pot tapers or transformer part numbers are printed on the July 1961 sheet. Only resistors carrying an explicit wattage marking on the sheet list a wattage."
+items:
+  # --- bottles ---
+  - { ref: V1, part: "Tube", value: "6SL7GT", role: "Input gain stage (V1A, pins 4/5/6) and tremolo phase-shift oscillator (V1B, pins 1/2/3). Sheet prints 6SL7" }
+  - { ref: V2, part: "Tube", value: "6SL7GT", role: "Floating-paraphase phase inverter (V2A pins 1/2/3, V2B pins 4/5/6). Sheet prints 6SL7" }
+  - { ref: V3, part: "Tube", value: "6V6GT", role: "Output beam power tube, upper on the sheet. Sheet prints 6V6" }
+  - { ref: V4, part: "Tube", value: "6V6GT", role: "Output beam power tube, lower on the sheet. Sheet prints 6V6" }
+  - { ref: V5, part: "Tube", value: "5Y3GT", role: "Full-wave vacuum rectifier. Sheet prints 5Y3 with no pin numbers" }
+  # --- iron, mains and switches ---
+  - { ref: T1, part: "Power transformer", value: "Unmarked", role: "Mains transformer (117 V AC primary) with 5 V rectifier, centre-tapped HV and 6.3 V heater secondaries, the heater winding with a grounded tap; no part number or HV voltage printed" }
+  - { ref: T2, part: "Output transformer", value: "Unmarked", role: "Push-pull output transformer, primary centre tap on rail A, 8 Ω secondary; no part number or primary impedance printed" }
+  - { ref: "—", part: "Speaker", value: "8 Ω", role: "Loudspeaker across T2 secondary (annotation only; sheet prints 8 Ω, no diameter or model)" }
+  - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse in the top primary leg; printed 3 AMP." }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Power switch in the bottom mains primary leg; C17 joins its transformer side to chassis" }
+  - { ref: SW2, part: "Switch", value: "SPST", role: "Tremolo switch (printed TREMOLO SW.) between R11 (1 kΩ) and ground; the sheet does not say whether it is on the panel or a foot switch" }
+  # --- inputs and V1A preamp ---
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Input jack 1 (upper on sheet), tip and sleeve only; R2 sits from tip to ground" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Input jack 2 (lower on sheet), tip and sleeve only" }
+  - { ref: R1, part: "Resistor", value: "47 kΩ", role: "J1 series grid-mixing resistor" }
+  - { ref: R2, part: "Resistor", value: "47 kΩ", role: "J1 tip-to-ground shunt resistor on the jack side of R1; lowers input resistance of J1" }
+  - { ref: R3, part: "Resistor", value: "47 kΩ", role: "J2 series grid-mixing resistor" }
+  - { ref: R4, part: "Resistor", value: "5.6 MΩ", role: "V1A grid leak" }
+  - { ref: R5, part: "Resistor", value: "120 kΩ", role: "V1A plate load, off rail C" }
+  - { ref: R6, part: "Resistor", value: "2.2 kΩ", role: "V1A cathode resistor" }
+  - { ref: C1, part: "Electrolytic capacitor", value: "100 µF", role: "V1A cathode bypass; printed 100 M, no voltage rating" }
+  - { ref: C2, part: "Capacitor", value: "0.02 µF", role: "V1A plate coupling capacitor to Volume top and Tone wiper" }
+  - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Volume control (VOLUME 1MΩ); no taper printed on the sheet" }
+  - { ref: C3, part: "Capacitor", value: "0.002 µF", role: "Volume wiper to Tone top (treble path of blend)" }
+  - { ref: VR2, part: "Potentiometer", value: "500 kΩ", role: "Tone blend control (TONE .5M); wiper on Volume top, no taper printed" }
+  - { ref: C4, part: "Capacitor", value: "0.01 µF", role: "Tone bottom to ground (cut path of blend)" }
+  # --- V1B tremolo oscillator ---
+  - { ref: R7, part: "Resistor", value: "270 kΩ", role: "V1B tremolo oscillator plate load, off rail B" }
+  - { ref: C5, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 1 (from V1B plate to R8/C6 node)" }
+  - { ref: R8, part: "Resistor", value: "120 kΩ", role: "Phase-shift network shunt resistor 1 (C5/C6 node to ground)" }
+  - { ref: C6, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 2 (C5/R8 node to R9/C7 node)" }
+  - { ref: R9, part: "Resistor", value: "120 kΩ", role: "Phase-shift network series resistor 2 (C6/C7 node to Speed wiper)" }
+  - { ref: VR3, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Speed rheostat (SPEED .5M); top lug unused, foot grounded, no taper printed" }
+  - { ref: C7, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 3 (C6/R9 node to V1B grid)" }
+  - { ref: R10, part: "Resistor", value: "270 kΩ", role: "V1B grid leak" }
+  - { ref: R11, part: "Resistor", value: "1 kΩ", role: "V1B cathode resistor, grounded through SW2 (TREMOLO SW.)" }
+  - { ref: C8, part: "Electrolytic capacitor", value: "25 µF", role: "V1B cathode bypass; printed 25 M, no voltage rating" }
+  - { ref: C9, part: "Capacitor", value: "0.1 µF", role: "V1B plate coupling capacitor to tremolo output node and R12" }
+  - { ref: R12, part: "Resistor", value: "1 MΩ", role: "Tremolo output load to ground; also the shared DC return for output grid leaks R22 and R24" }
+  # --- V2 floating-paraphase phase inverter ---
+  - { ref: R13, part: "Resistor", value: "120 kΩ", role: "V2A plate load, off rail C" }
+  - { ref: R14, part: "Resistor", value: "120 kΩ", role: "V2B plate load, off rail C" }
+  - { ref: C10, part: "Capacitor", value: "500 pF", role: "V2A plate to ground; printed 500 without unit suffix (matching 500 MM on V2B grid)" }
+  - { ref: R15, part: "Resistor", value: "220 Ω", role: "V2A unbypassed cathode resistor (negative-feedback injection)" }
+  - { ref: R16, part: "Resistor", value: "1 kΩ", role: "Shared V2A/V2B cathode resistor to ground; its line stops just short of the cathode wire on the sheet and is read as joined" }
+  - { ref: C11, part: "Electrolytic capacitor", value: "100 µF", role: "Shared V2 cathode bypass; printed 100 M, no voltage rating" }
+  - { ref: R17, part: "Resistor", value: "470 kΩ", role: "Floating-paraphase divider upper half (from V2A plate)" }
+  - { ref: R18, part: "Resistor", value: "510 kΩ", role: "Floating-paraphase divider lower half (from V2B plate)" }
+  - { ref: C12, part: "Capacitor", value: "0.02 µF", role: "Paraphase divider midpoint coupling capacitor to V2B grid" }
+  - { ref: R19, part: "Resistor", value: "470 kΩ", role: "V2B grid leak" }
+  - { ref: C13, part: "Capacitor", value: "500 pF", role: "V2B grid to ground; printed 500 MM" }
+  - { ref: R20, part: "Resistor", value: "6–10 kΩ", role: "Negative-feedback resistor from T2 8 Ω secondary hot to V2A cathode; printed F.B. 6-10K, a range with no explanation; the 6 is broken in the scan" }
+  - { ref: C14, part: "Capacitor", value: "0.02 µF", role: "V2A plate coupling capacitor to V3 grid network" }
+  - { ref: C15, part: "Capacitor", value: "0.02 µF", role: "V2B plate coupling capacitor to V4 grid network" }
+  # --- V3 / V4 output stage ---
+  - { ref: R21, part: "Resistor", value: "1 kΩ", role: "V3 grid stopper" }
+  - { ref: R22, part: "Resistor", value: "270 kΩ", role: "V3 grid leak, to tremolo output bus (grounded via R12)" }
+  - { ref: R23, part: "Resistor", value: "1 kΩ", role: "V4 grid stopper" }
+  - { ref: R24, part: "Resistor", value: "270 kΩ", role: "V4 grid leak, to tremolo output bus (grounded via R12)" }
+  - { ref: R25, part: "Power resistor", value: "250 Ω · 10 W", role: "Shared V3/V4 cathode bias resistor" }
+  - { ref: C16, part: "Electrolytic capacitor", value: "20 µF", role: "Shared V3/V4 cathode bypass; printed 20 M, no voltage rating" }
+  # --- power supply ---
+  - { ref: C17, part: "Capacitor", value: "0.1 µF", role: "From the transformer side of SW1 to chassis; no safety rating or voltage printed" }
+  - { ref: C18, part: "Electrolytic capacitor", value: "20 µF", role: "Rail A reservoir filter; printed 20 M, no voltage rating" }
+  - { ref: C19, part: "Electrolytic capacitor", value: "20 µF", role: "Rail B filter; printed 20 M, no voltage rating" }
+  - { ref: C20, part: "Electrolytic capacitor", value: "20 µF", role: "Rail C filter; printed 20 M, no voltage rating" }
+  - { ref: R26, part: "Power resistor", value: "1 kΩ · 10 W", role: "Rail A to rail B dropper" }
+  - { ref: R27, part: "Power resistor", value: "22 kΩ · 1 W", role: "Rail B to rail C dropper" }
