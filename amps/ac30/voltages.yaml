@@ -6,25 +6,18 @@
 # here as chart values at the era's ±20% tube-pin convention; every other node is
 # reported informationally (simulated only, never gated).
 #
-# Seven of the printed figures fall inside this netlist's scope: +320 V at the
-# rail, +290 V at the front-end anode supply, +170 V at each V1 anode, +1.6 V at
-# V1's shared cathode, +230 V at each phase-inverter anode, +55 V at the inverter
-# tail junction, and the output stage's "QUIESCENT 10v" beside the shared 50 Ω
-# cathode resistor (the same note reads "12.5v AT 30 WATTS" at full output — the
-# 30-watt figure the model is named for). The +320 V rail is DRIVEN at its
-# printed value, so comparing it would prove nothing; only DERIVED nodes appear
-# below. The drawing prints no EL84 anode figure, which is just as well: the
-# corpus omits output-transformer primary DCR, so all four anodes collapse onto
-# the driven rail.
+# The +320 V rail is DRIVEN at its printed value, so comparing it would prove
+# nothing; only DERIVED nodes appear below. The drawing prints no EL84 anode
+# figure: it takes that supply ahead of the choke and prints no voltage there.
+# V9A, the Vibrato/Tremolo oscillator, is not modelled.
 #
 # The sheet's modifications box records, at ISS.3 of 11-10-63, a voltage
-# change lettered "2?0V WAS 285V". The middle digit of the new figure is
-# overwritten on this copy (a 3 or an 8 — crop (3060,935,3360,975) of the
-# 3600 x 2492 scan), and the entry names no node, so it is not tied to any
-# annotation here. The figures carried are the ones printed beside the circuit.
-source: "JMI drawing OS/065, 'VOX A.C.30.36 AMPLIFIER CIRCUIT / NORMAL', title-block date 29-4-60, modifications through ISS.4 of 11-9-64 — working voltages annotated beside the circuit: +320 V rail, +290 V front-end anode supply, +170 V V1 anodes, +1.6 V V1 cathode, +230 V phase-inverter anodes, '565v' (56.5 V; the decimal point is not visible) at the inverter's joined cathodes, +55 V inverter tail junction, and 'QUIESCENT 10v / 12.5v AT 30 WATTS' at the shared EL84 cathode resistor. No tabulated valve-voltage chart is printed and no measurement convention is stated."
+# change lettered "2?0V WAS 2?5V". The middle digits of both figures are
+# clotted on this copy (crop (3060,935,3360,975) of the 3600 x 2492 scan), and
+# the entry names no node, so it is not tied to any annotation here. The figures carried are the ones printed beside the circuit.
+source: "JMI drawing OS/065, 'VOX A.C.30.36 AMPLIFIER CIRCUIT / NORMAL', title-block date 29-4-60, modifications through ISS.4 of 11-9-64 — working voltages annotated beside the circuit: +320 V rail, +290 V front-end anode supply, +170 V V1 anodes, +1.6 V V1 cathode, +230 V phase-inverter anodes, '565v' (56.5 V; the decimal point is not visible) at the inverter's joined cathodes, +55 V inverter tail junction, 'QUIESCENT 10v / 12.5v AT 30 WATTS' at the shared EL84 cathode resistor, and in the Vibrato/Tremolo channel +140 V and +1.2 V at V7A, +200 V and +18 V at V7B, +75 V on both V8 anodes, +3 V on the V8 cathodes, +195 V and +26 V at V9B. The figures beside the oscillator V9A (+120 V at pin 1, and one that reads 17 V at pin 3) are not used: a running oscillator has no static point, and 17 V across 3.9 kΩ would need 4.4 mA, twelve times the current its 270 kΩ anode load passes. No tabulated valve-voltage chart is printed and no measurement convention is stated."
 nodes:
-  BPN:  { chart: 290, tol_pct: 20, note: "front-end anode supply, after the 22 kΩ dropper R10 from the +320 V rail (8 µF C4). Simulated slightly high by construction: any current the excluded Vibrato/Tremolo chain draws from this side of the supply is not modelled" }
+  BPN:  { chart: 290, tol_pct: 20, note: "front-end anode supply, after the 22 kΩ dropper R10 from the +320 V rail (8 µF C4)." }
   PV1A: { chart: 170, tol_pct: 20, note: "V1 Brilliant-channel anode (pin 1), 220 kΩ load R5" }
   PV1B: { chart: 170, tol_pct: 20, note: "V1 Normal-channel anode (pin 6), 220 kΩ load R6 — the drawing prints the same figure at both anodes" }
   KV1:  { chart: 1.6, tol_pct: 20, note: "V1's SHARED cathode (pins 3 and 8 tied), 1.5 kΩ R4 with a 25 µF bypass — one bias network for both channels' first stages, which is why neither half can be solved alone" }
@@ -33,10 +26,20 @@ nodes:
   PPIB: { chart: 230, tol_pct: 20, note: "phase-inverter anode, Vibrato/Tremolo side (100 kΩ load R19) — the drawing prints one figure for the pair" }
   KPI:  { chart: 56.5, tol_pct: 20, note: "phase-inverter joined cathodes (V2 pins 3/8), above the 1.2 kΩ R16 — OS/065 letters '565v' there with no decimal point visible; 565 V would stand above the +320 V rail, so the figure is 56.5 V, a volt and a half above the +55 V the sheet prints at the tail junction below R16" }
   JPI:  { chart: 55, tol_pct: 20, note: "tail junction over the 47 kΩ R15 — the return for both 1 MΩ grid leaks, and the drawing's one annotated figure inside the inverter's cathode circuit" }
-  NGA:  { chart: null, note: "EL84 grid-drive line, side A (V3 + V5), returned to ground through R20 220 kΩ — 0 V by construction" }
-  NGB:  { chart: null, note: "EL84 grid-drive line, side B (V4 + V6), returned to ground through R21 280 kΩ — the drawing's asymmetric partner to R20" }
+  NGA:  { chart: null, note: "EL84 grid-drive line, side A (V3 + V5), returned to ground through R21 220 kΩ — 0 V by construction" }
+  NGB:  { chart: null, note: "EL84 grid-drive line, side B (V4 + V6), returned to ground through R20 220 kΩ — 0 V by construction (R20's second digit is heavy on OS/065 and could be taken for an 8)" }
   S3:   { chart: null, note: "EL84 screen grid (V3), through its 100 Ω stopper R25 from the rail" }
   S4:   { chart: null, note: "EL84 screen grid (V4), through its 100 Ω stopper R26" }
   S5:   { chart: null, note: "EL84 screen grid (V5), through its 100 Ω stopper R29" }
   S6:   { chart: null, note: "EL84 screen grid (V6), through its 100 Ω stopper R30" }
   KOUT: { chart: 10, tol_pct: 20, note: "shared EL84 cathode over the single 50 Ω R24 (250 µF bypass) — the amp's entire bias arrangement for four valves. The drawing's 'QUIESCENT 10v' works out at 200 mA of cathode current for the quad, 50 mA a valve" }
+  HTV: { chart: null, note: "Vibrato/Tremolo supply after 22 kΩ dropper R42 from +320 V (32 µF C19) — unprinted on OS/065. V9A's current, about 0.36 mA, is not modelled; it would lower this node by about 6 V" }
+  PV7A: { chart: 140,  tol_pct: 20, note: "V7A anode (pin 1), R38 47 kΩ and R39 100 kΩ in series (OS/065)" }
+  KV7A: { chart: 1.2,  tol_pct: 20, note: "V7A cathode (pin 3), 2.2 kΩ R34 bypassed by 25 µF C17 (OS/065)" }
+  PV7B: { chart: 200,  tol_pct: 20, note: "V7B anode (pin 6), 22 kΩ load R48 (OS/065)" }
+  KV7B: { chart: 18,   tol_pct: 20, note: "V7B cathode (pin 8), 2.2 kΩ R47 above the 22 kΩ tail R46 (OS/065)" }
+  PV8A: { chart: 75,   tol_pct: 20, note: "V8A anode (pin 6), 10 kΩ R43 into the shared 47 kΩ R41 and 15 kΩ R40 (OS/065)" }
+  PV8B: { chart: 75,   tol_pct: 20, note: "V8B anode (pin 1), 10 kΩ R44 into the shared R41 and R40 (OS/065)" }
+  KV8: { chart: 3,    tol_pct: 20, note: "V8 joined cathodes (pins 3 and 8) over 1.5 kΩ R51 (OS/065)" }
+  PV9B: { chart: 195,  tol_pct: 20, note: "V9B anode (pin 6), 22 kΩ load R62 (OS/065)" }
+  KV9B: { chart: 26,   tol_pct: 20, note: "V9B cathode (pin 8), 1.5 kΩ R70 above the 22 kΩ tail R72. OS/065 is damaged after the figures 26; the later OS/013 letters 26 V" }
