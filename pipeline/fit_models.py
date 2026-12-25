@@ -438,6 +438,40 @@ def main() -> None:
         emit_triode(at7, {"cgk": 2.2, "cgp": 1.5, "cpk": 0.5}, "") + "\n"
     (MODELS_DIR / "12at7.inc").write_text(txt)
 
+    # ---- 6SC7: high-mu common-cathode octal twin triode (mu=70), the wide-panel
+    #      tweed Princeton 5C2 preamp bottle. General Electric ET-T1370 (11-56)
+    #      and Tung-Sol (Plate 1345-1, Oct. 25, 1943) print the identical Class A1
+    #      characteristics block, values for each section: Va=250 V, Vg=-2.0 V ->
+    #      Ia=2.0 mA, gm=1325 umho, rp=53000 ohm (approx.), mu=70. gm*rp = 70.2
+    #      confirms the printed mu. Single-anchor fit at that point (KP, KG1
+    #      solved to Ia+gm), matching the 6SL7GT/6SN7GT/12AY7/12AT7 treatment;
+    #      MU=70, EX=1.5, KVB=300 V^2 fixed per METHODOLOGY.md.
+    #
+    #      Neither sheet tabulates plate current at a second plate voltage at the
+    #      same grid voltage, so nothing in the tabulated data constrains KVB;
+    #      the plate-characteristic families are not fitted to, per the 12AX7
+    #      calibration study (reference/studies/12ax7-calibration.md).
+    sc7 = fit_triode("6SC7", mu=70.0, vp=250.0, vg=-2.0, ia=2.0e-3, gm=1325e-6)
+    sc7_src = ("General Electric 6SC7/12SC7 data sheet ET-T1370, 11-56 "
+               "(https://frank.pocnet.net/sheets/093/6/6SC7.pdf), corroborated "
+               "by Tung-Sol 6SC7/6SC7GT Plate 1345-1, Oct. 25, 1943 "
+               "(https://frank.pocnet.net/sheets/127/6/6SC7.pdf)")
+    txt = common_header("6SC7 high-mu common-cathode twin triode (one section)",
+                        "Va=250 V, Vg=-2.0 V -> Ia=2.0 mA, gm=1325 umho, mu=70",
+                        ["Capacitances are GE ET-T1370 approximate figures with metal",
+                         "shell (pin 1) connected to common cathode (pin 6): Cgp=2.0 pF,",
+                         "Cin=2.0 pF, Cout=3.0 pF.",
+                         "Known residual: plate resistance at the anchor reads ~44.4 kohm",
+                         "here against the sheet's printed 53 kohm (16% low), so effective",
+                         "mu at the anchor is 58.8 rather than 70 — the same single-exponent",
+                         "Koren limit documented on the 6SL7GT model.",
+                         "Both triode sections share a single cathode (pin 6) inside the",
+                         "envelope; wire both instances' K nodes together in any circuit.",
+                         "Node order: P G K. Basing 8S (reference/tubes/6sc7.yaml)."],
+                        source=sc7_src) + "\n" + \
+        emit_triode(sc7, {"cgk": 2.0, "cgp": 2.0, "cpk": 3.0}, "") + "\n"
+    (MODELS_DIR / "6sc7.inc").write_text(txt)
+
     # ---- 6SL7GT: high-mu octal twin triode (mu=70), the octal counterpart of the
     #      12AX7 and the preamp/phase-inverter bottle of the Ampeg circuits. RCA
     #      6SL7-GT data sheet (November 5, 1954) prints ONE characteristics block,
@@ -615,6 +649,43 @@ Cak A K 4p
                                 "characteristics; https://frank.pocnet.net/sheets/049/6/6L6GC.pdf")) \
         + "\n" + emit_pentode(g6l6gc, {"cin": 10.0, "cgp": 0.6, "cout": 6.5}) + "\n"
     (MODELS_DIR / "6l6gc.inc").write_text(txt)
+
+    # ---- 7027A (RCA beam power tube, Ampeg B-12-XT / B-18-X output): the RCA
+    #      7027-A data sheet (8-59, DATA 1) prints one Class A1 amplifier
+    #      characteristics block: Va=250, Vg2=250, Vg1=-14 -> Ia=72 mA,
+    #      Ig2=5 mA, gm=6000 umho, rp=22500 ohm approx. Like the RCA 6L6-GC
+    #      sheet, it prints no grid-No.1-to-grid-No.2 amplification factor;
+    #      MU=8 is the 6L6-family factor from RCA RC-19, directly corroborated
+    #      by the 7027-A sheet's own triode-connection plate family (92CM-9568,
+    #      p. 9: at Ib=60 mA, Ec1=0/-10/-20/-30/-40 V land near Eb=110/200/280/
+    #      355/430 V, an average dEb/dEc1 of 8.0).
+    #
+    #      The Class A1 anchor coincides with 6L6GC because the 7027-A shares
+    #      the 6L6GC gun geometry; it is carried as a separate model because
+    #      its maximum ratings (35 W plate, 600 V plate, 500 V screen vs 6L6GC
+    #      30 W / 500 V / 450 V), its interelectrode capacitances (Cg1-p=1.5,
+    #      Cin=10, Cout=7.5 pF without external shield) and its 8HY octal
+    #      basing (pins 1&4 screen, 5&6 grid) are all distinct from 6L6GC.
+    p7027a = fit_pentode("7027A", mu=8.0, vp=250.0, vg2=250.0, vg1=-14.0,
+                         ia=72e-3, ig2=5e-3, gm=6000e-6)
+    src_7027a = ("RCA 7027-A data sheet, DATA 1, 8-59, Class A1 characteristics; "
+                 "https://frank.pocnet.net/sheets/049/7/7027A.pdf")
+    txt = common_header("7027A beam power tube",
+                        "Va=250 V, Vg2=250 V, Vg1=-14 V -> Ia=72 mA, Ig2=5 mA, gm=6000 umho",
+                        ["mu=8 is the 6L6-family grid-No.1-to-grid-No.2 amplification factor",
+                         "(RCA RC-19); the 7027-A sheet prints none, and its own triode-connection",
+                         "plate curves (92CM-9568) give an average dEb/dEc1 of 8.0.",
+                         "Separate from models/6l6gc.inc because maximum ratings (35 W / 600 V /",
+                         "500 V screen), interelectrode capacitances (Cg1-p=1.5 pF, Cin=10 pF,",
+                         "Cout=7.5 pF without external shield), and 8HY octal basing differ.",
+                         "Unfitted checks on the sheet's fixed-bias push-pull rows (halved):",
+                         "  400/300/-25 V -> 49.2 mA plate (-3.6% vs 51), 3.08 mA screen (+2.8%);",
+                         "  540/400/-38 V -> 52.3 mA plate (+4.5% vs 50), 2.90 mA screen (+16%);",
+                         "  450/350/-30 V -> 57.9 mA plate (+21.9% vs 47.5), 3.56 mA screen (+109%).",
+                         "Node order: P G2 G1 K. Basing 8HY (reference/tubes/7027a.yaml)."],
+                        source=src_7027a) + "\n" + \
+        emit_pentode(p7027a, {"cin": 10.0, "cgp": 1.5, "cout": 7.5}) + "\n"
+    (MODELS_DIR / "7027a.inc").write_text(txt)
 
     # ---- KT66 (GEC beam power tube, JTM45 output): plate/gm anchor at the
     #      GEC datasheet's gm test point Va=250, Vg2=250, Vg1=-15 -> Ia=85 mA,
@@ -1037,12 +1108,14 @@ Cak A K 4p
     print(f"  12AU7: MU={au7.mu:g} KP={au7.kp:.6g} KG1={au7.kg1:.6g} EX={au7.ex:g} KVB={au7.kvb:g}")
     print(f"  12AT7: MU={at7.mu:g} KP={at7.kp:.6g} KG1={at7.kg1:.6g} EX={at7.ex:g} KVB={at7.kvb:g}")
     print(f"  6AT6:  MU={at6.mu:g} KP={at6.kp:.6g} KG1={at6.kg1:.6g} EX={at6.ex:g} KVB={at6.kvb:g}")
+    print(f"  6SC7:  MU={sc7.mu:g} KP={sc7.kp:.6g} KG1={sc7.kg1:.6g} EX={sc7.ex:g} KVB={sc7.kvb:g}")
     print(f"  6SL7GT: MU={sl7.mu:g} KP={sl7.kp:.6g} KG1={sl7.kg1:.6g} EX={sl7.ex:g} KVB={sl7.kvb:g}")
     print(f"  6SN7GT: MU={sn7.mu:g} KP={sn7.kp:.6g} KG1={sn7.kg1:.6g} EX={sn7.ex:g} KVB={sn7.kvb:g}")
     print(f"  6V6GT: MU={v6.mu:g} KP={v6.kp:.6g} KG1={v6.kg1:.6g} KG2={v6.kg2:.6g} KVB={v6.kvb:g}")
     print(f"  5Y3GT: PERV={perv:.6g}")
     print(f"  5881:  MU={p5881.mu:g} KP={p5881.kp:.6g} KG1={p5881.kg1:.6g} KG2={p5881.kg2:.6g}")
     print(f"  6L6GC: MU={g6l6gc.mu:g} KP={g6l6gc.kp:.6g} KG1={g6l6gc.kg1:.6g} KG2={g6l6gc.kg2:.6g}")
+    print(f"  7027A: MU={p7027a.mu:g} KP={p7027a.kp:.6g} KG1={p7027a.kg1:.6g} KG2={p7027a.kg2:.6g}")
     print(f"  KT66:  MU={kt66.mu:g} KP={kt66.kp:.6g} KG1={kt66.kg1:.6g} KG2={kt66.kg2:.6g}")
     print(f"  EL34:  MU={el34.mu:g} KP={el34.kp:.6g} KG1={el34.kg1:.6g} KG2={el34.kg2:.6g}")
     print(f"  EL84:  MU={el84.mu:g} KP={el84.kp:.6g} KG1={el84.kg1:.6g} KG2={el84.kg2:.6g}")

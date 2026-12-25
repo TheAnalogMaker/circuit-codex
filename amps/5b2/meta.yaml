@@ -1,0 +1,44 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5b2"
+name_style: "TV-front Tweed Princeton-style"
+family: tweed
+era:
+  # The factory schematic prints no model code and no date; the 1948–1953
+  # TV-front tweed span and nominal 5 W figure come from secondary history
+  # (Wikipedia, Fender Princeton).
+  start: 1948
+  end: 1953
+wattage: 5
+tubes: [6SL7GT, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: none
+  tone_stack: single-knob
+lineage:
+  derived_from: []
+  influenced: ["5c2"]
+conventions:
+  designators: sequential   # the factory sheet uses shared item numbers 1–17 rather than unique designators; sequential refs are ours
+sources:
+  - desc: 'Fender, "FENDER PRINCETON AMP" schematic (undated CBS-era Santa Ana reprint stamped "FENDER MUSICAL INSTRUMENTS / A DIVISION OF COLUMBIA RECORDS DISTRIBUTION CORP. / SANTA ANA, CALIFORNIA U.S.A.", indexed across archives as Model 5B2). Supplies every component value, the numbered parts list (items 1–17), the transformer part numbers (#6500 power transformer and #7765 output transformer), and the tube complement (6SL7 with two separate cathodes, 6V6, 5Y3). The drawing prints no "5B2" code, no date, no DC voltages, no tube pin numbers, no output power, no resistor wattages, no potentiometer tapers, no HT winding voltage, no output-transformer impedance, and no speaker diameter or impedance. Not reproduced here; archived at Schematic Heaven.'
+    url: "https://schematicheaven.net/fenderamps/princeton_5b2_schem.pdf"
+  - desc: 'Wikipedia, "Fender Princeton". Supplies the 1948–1953 TV-front tweed dating and nominal 5 W rating. Note that Wikipedia groups early octal Princetons under 6SC7, whereas Fender''s "FENDER PRINCETON AMP" schematic prints 6SL7 with two separate cathodes.'
+    url: "https://en.wikipedia.org/wiki/Fender_Princeton"
+  - desc: 'RCA, "6SL7-GT" data sheet (November 5, 1954), GE "6V6-GT" data sheet ET-T914 (March 1955), and GE "5Y3-GT" data sheet ET-T965 (October 1955). Supply standard octal basings (8BD, 7AC, 5T) because the factory sheet prints no pin numbers, plus the 6V6GT 0.5 MΩ cathode-bias grid-No. 1 resistance rating.'
+    url: "https://frank.pocnet.net/sheets/049/6/6SL7GT.pdf"
+verification:
+  status: draft   # Open points: (1) the factory sheet prints no DC voltages at all,
+                  # so every node in voltages.yaml is informational (chart: null),
+                  # simulated from an assumed 340 V reservoir supply borrowed from
+                  # sibling single-ended 5Y3GT/6V6GT tweed sheets (5C1 and 5D2);
+                  # (2) V1A is grid-leak biased (grounded cathode, 5 MΩ leak), and
+                  # the clean-room 6SL7GT model has no grid-current path;
+                  # (3) item 7 literally prints "1½ Meg." (1.5 MΩ) on the 6V6 grid
+                  # leak, above the 0.5 MΩ cathode-bias datasheet rating;
+                  # (4) the ¼ of item 3 is partly filled in, and the item number
+                  # beside the 50 kΩ dropper is blotted (both probable readings);
+                  # (5) the direction of both controls is ours. The archive copy is
+                  # the schematic alone; we have not found a factory layout page.
+added: 2026-12-25
+contributors: [TheAnalogMaker]
