@@ -1,0 +1,36 @@
+# Printed voltages read from the published Fender "Twin-Amp" Model 6G8 (F-FJ)
+# two-page drawing (schematic and layout). Both pages note electronic-voltmeter
+# readings to ground within ±20%. Tube pins therefore get 20%; B+ rails use
+# tighter internal targets.
+#
+# BR (+432 V, reservoir / OT centre tap), BP1 (+430 V, post-choke node [A]
+# feeding screens and droppers) and NBIAS (−55 V) are driven. ROT (38 Ω) is
+# our estimate sized to the printed 2 V drop from +432 V to +430 V at the four
+# 6L6GC plates. Every other node is solved through resistors printed on F-FJ.
+source: "Fender 'Twin-Amp' Model 6G8 schematic and layout (drawing code F-FJ), two pages (https://schematicheaven.net/fenderamps/twin_6g8_schem.pdf), printed voltages. Both pages print: +432 (reservoir ahead of the standby switch), +430 (post-choke screen rail [A], and both 6L6GC plate pairs), +400 (phase-inverter supply), +250 (rail B, both channels), +350 (rail C, vibrato mixer and splitter supply), +330 (vibrato oscillator and cathode-follower supply — excluded, reported for the record), +170/+1.7 (both channels' first stages), +150 (both channels' second-stage plates) and +1.3 (shared second-stage cathode [D]), +290/+72/+70 (vibrato cathodyne splitter plate, cathode and resistor junction), +160/+1.7 and +165 (vibrato oscillator and cathode follower — excluded), +310/+310 and +3.8 (harmonic vibrato mixer plates and joined cathodes), +290/+270, +27 and +25 (phase-inverter plates, cathode and tail junction), −55 (bias line feeding the two 220 kΩ grid leaks). Neither page prints a voltage at the 6L6GC screen pins (pin 4) or control-grid pins (pin 5)."
+nodes:
+  BR:   { chart: 432, tol_pct: 8, note: "reservoir ahead of the standby switch, feeding the output-transformer centre tap and choke input once standby closes (+432 V printed on both pages; driven directly)" }
+  PL:   { chart: 430, tol_pct: 20, note: "all four 6L6GC plates (pin 3), printed +430 V on both pages, 2 V under the +432 V reservoir. The output transformer's winding resistance is not printed; the model's 38 Ω (both half-primaries lumped together) is our estimate sized to this 2 V drop, so agreement here is by construction" }
+  BP1:  { chart: 430, tol_pct: 8, note: "node [A], post-choke screen supply rail feeding the four 470 Ω · 1 W screen stoppers and both dropper chains (+430 V printed on both pages; driven directly because choke winding resistance is not printed). Neither page prints a voltage at the 6L6GC screen pins (pin 4)" }
+  BC:   { chart: 400, tol_pct: 8, note: "phase-inverter supply after 4.7 kΩ dropper RD1 from BP1 (+430 V); printed on both pages" }
+  BA:   { chart: 250, tol_pct: 10, note: "rail B after 56 kΩ dropper RD2 from BC (+400 V), feeding V1 and V2 plate loads; printed on both pages" }
+  BV:   { chart: 350, tol_pct: 10, note: "rail C after 27 kΩ · 1 W dropper RD3 from BP1 (+430 V), feeding V5 and V4B; printed on both pages. Simulates high by ~26 V because V3's running draw (~0.7 mA) is excluded" }
+  BL:   { chart: 330, tol_pct: 12, note: "oscillator/cathode-follower supply after 27 kΩ · 1 W dropper RD4 from BV (+350 V). Unloaded in DC simulation because V3 is excluded (no static oscillator point), so it sits at BV" }
+  P1A:  { chart: 170, tol_pct: 20, note: "Normal first-stage plate (V1A, 100 kΩ load off rail B)" }
+  K1A:  { chart: 1.7, tol_pct: 20, note: "Normal first-stage cathode (2.7 kΩ || 50 µF · 25 V)" }
+  P1B:  { chart: 150, tol_pct: 20, note: "Normal second-stage plate (V1B, 100 kΩ load off rail B)" }
+  P2A:  { chart: 170, tol_pct: 20, note: "Vibrato first-stage plate (V2A, 100 kΩ load off rail B)" }
+  K2A:  { chart: 1.7, tol_pct: 20, note: "Vibrato first-stage cathode (2.7 kΩ || 50 µF · 25 V)" }
+  P2B:  { chart: 150, tol_pct: 20, note: "Vibrato second-stage plate (V2B, 100 kΩ + 4.7 kΩ off rail B); printed on both pages" }
+  KD:   { chart: 1.3, tol_pct: 20, note: "shared cathode [D] of V1B and V2B (820 Ω || 25 µF · 25 V)" }
+  PS:   { chart: 290, tol_pct: 20, note: "vibrato cathodyne splitter plate (V4B, 56 kΩ load off rail C)" }
+  KS1:  { chart: 72,  tol_pct: 20, note: "vibrato cathodyne splitter cathode (V4B, above 1.5 kΩ + 56 kΩ)" }
+  KS2:  { chart: 70,  tol_pct: 20, note: "vibrato cathodyne splitter cathode junction (1.5 kΩ / 56 kΩ)" }
+  PV1:  { chart: 310, tol_pct: 20, note: "harmonic vibrato mixer, high-pass section plate (V5B, pin 6, 100 kΩ · 5% off rail C)" }
+  PV2:  { chart: 310, tol_pct: 20, note: "harmonic vibrato mixer, low-pass section plate (V5A, pin 1, 100 kΩ · 5% off rail C)" }
+  KV:   { chart: 3.8, tol_pct: 20, note: "harmonic vibrato mixer joined cathodes (4.7 kΩ || 4 µF · 25 V)" }
+  PPIA: { chart: 290, tol_pct: 20, note: "phase-inverter plate, 82 kΩ · 5% hot side (V6A, pin 1)" }
+  PPIB: { chart: 270, tol_pct: 20, note: "phase-inverter plate, 100 kΩ · 5% cold side (V6B, pin 6)" }
+  KPI:  { chart: 27,  tol_pct: 20, note: "phase-inverter joined cathodes, above 820 Ω tail resistor" }
+  JPI:  { chart: 25,  tol_pct: 20, note: "phase-inverter tail junction (820 Ω / 6.8 kΩ), grid-leak return" }
+  NBIAS: { chart: -55, tol_pct: 8, note: "bias line feeding both 220 kΩ · 5% grid leaks, printed −55 V on both pages; the netlist drives this node, so it is not a test. Neither page prints a figure at the 6L6GC grid pins (pin 5)" }
