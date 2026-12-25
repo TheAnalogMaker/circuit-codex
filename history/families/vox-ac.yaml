@@ -339,7 +339,7 @@ models:
     years: { start: 1963, end: 1965 }
     wattage: 80
     output: "push-pull 4×EL34"
-    tubes: null
+    tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
     key_change: >
       The big head that followed from the same Beatles brief, first issued to
       Paul McCartney in December 1963 as a bass amplifier. It has one channel,
@@ -349,8 +349,15 @@ models:
       transformers could melt their wax, and fewer than four hundred were made
       before the fixed-bias version replaced it by mid 1965. JMI sold it as the
       "80-100 Watt Amplifier"; the figure given here is the 80 W RMS one.
-    circuit_ref: null
+    circuit_ref: ac80
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries), "80-100 WATT AMPLIFIER CIRCUIT"
+          (drawing OS/036, dated 26 September 1963, checked D.U., eng app D.D.).
+          Supplies the valve complement (ECC82, ECC83, ECC82 and four EL34s),
+          single-channel topology, cathode-biased output stage and working
+          voltages. Not reproduced here; archived at the Vox AC100 website.
+        url: "https://www.voxac100.org.uk/images/schematics/closeups/ac80_100.jpg"
       - desc: >-
           Vox AC100 archive, "Early Vox AC100 Amplifiers - the cathode biased
           AC80/100". Supplies the cathode bias on the four EL34s, the first

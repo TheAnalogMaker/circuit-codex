@@ -1,0 +1,107 @@
+# Parts list for Silvertone Model 1483 (Chassis 185.11030), read directly from
+# the Sears, Roebuck & Co. factory schematic (see meta.yaml).
+#
+# Sequential designators are the factory drawing's own: R1–R41, C1–C20 (with
+# triple filter can C15A/B/C written lowercase C15a/C15b/C15c because capital
+# suffixes are reserved for valve sections), SW1, SW2, T1, T2 and CH1.
+# Unlettered sockets, input jacks, fuse and pilot lamp take sequential refs
+# V1–V6, J1a/J1b, J2a/J2b, F1 and PL1.
+#
+# Per the sheet's general notes, all capacitor values are in microfarads and
+# all fixed resistors are ½ W unless noted (R37 1 W; R40 prints "SW", read here
+# as 5 W). Resistor
+# tolerances, potentiometer tapers and film-capacitor working voltages are not
+# printed and are not invented here.
+notes: "Read directly from the Sears, Roebuck & Co. Model 1483 (Ch. 185.11030) schematic. All fixed resistors are ½ W unless noted. R37 prints 1 W; the letters under R40's 270 Ω look like 'SW' and are read here as 5 W. C1 and C20 print '25' and '25' with no unit on the second figure (read as 25 V) and no polarity marks. Jack size is not printed. Resistor tolerances, potentiometer tapers and film-capacitor voltage ratings are not printed. Output transformer T1 prints 230 Ω for each half-primary and an 8 Ω speaker voice coil; primary impedance is not printed. Shunt output choke CH1 sits across the 8 Ω secondary with neither inductance nor DC resistance printed. Power transformer T2 prints 3.5 Ω primary and 70 Ω per 360 V high-voltage secondary half (the second '70 Ω' is lettered beside the rectifier heater winding; giving it to the lower high-voltage half is our reading). No heater-winding voltage is printed; 5 V and 6.3 V follow from the tube types. Minor scan smudges partially close the '8' in R18 and the 'E' in R19's '1MEG' label."
+items:
+  # --- bottles (unlettered on factory sheet; V1–V6 assigned in signal order) ---
+  - { ref: V1, part: "Tube", value: "12AX7", role: "Dual preamp input stage: V1A (pins 6/7/8) Channel One, V1B (pins 1/2/3) Channel Two, independent cathodes" }
+  - { ref: V2, part: "Tube", value: "12AX7", role: "Mixer amplifier (V2A, pins 6/7/8) and cathodyne split-load phase inverter (V2B, pins 1/2/3)" }
+  - { ref: V3, part: "Tube", value: "6CG7", role: "Push-pull driver stage (V3A pins 1/2/3, V3B pins 6/7/8) on shared cathode resistor R32; lettered '6FQ7 OR 6CG7' on the schematic" }
+  - { ref: V4, part: "Tube", value: "6L6GC", role: "Upper push-pull beam-power output tube, cathode-biased on shared R40" }
+  - { ref: V5, part: "Tube", value: "6L6GC", role: "Lower push-pull beam-power output tube, cathode-biased on shared R40" }
+  - { ref: V6, part: "Tube", value: "5Y3GT", role: "Full-wave rectifier tube (plate pins 4 and 6; filament pins 2 and 8; the 360 V supply is taken from pin 2)" }
+  # --- iron ---
+  - { ref: T1, part: "Output transformer", value: "Primary impedance not printed", role: "Push-pull output transformer, centre-tapped primary with 230 Ω DC winding resistance printed beside each half; the secondary feeds an 8 Ω voice coil ('V.C. 8Ω')" }
+  - { ref: CH1, part: "Choke", value: "Shunt output choke", role: "Iron-core inductor wired directly in parallel across T1's 8 Ω secondary (inductance and DC resistance not printed on the factory drawing)" }
+  - { ref: T2, part: "Power transformer", value: "360-0-360 V", role: "Mains transformer (117 V AC, 60 Hz, 95 W, 0.95 A): primary 3.5 Ω; HV secondary 360-0-360 V AC (70 Ω per half, the second '70 Ω' is lettered beside the 5 V winding and assigned here by our reading); 5 V rectifier filament winding; centre-tapped 6.3 V heater winding grounded to chassis" }
+  # --- inputs (open two-contact 1/4-in jacks, no switching contacts drawn) -----
+  - { ref: J1a, part: "Jack socket", value: "1/4 in", role: "Channel One first input jack (open two-contact; sleeve grounded)" }
+  - { ref: J1b, part: "Jack socket", value: "1/4 in", role: "Channel One second input jack (open two-contact; sleeve grounded)" }
+  - { ref: J2a, part: "Jack socket", value: "1/4 in", role: "Channel Two first input jack (open two-contact; sleeve grounded)" }
+  - { ref: J2b, part: "Jack socket", value: "1/4 in", role: "Channel Two second input jack (open two-contact; sleeve grounded)" }
+  - { ref: R1, part: "Resistor", value: "68 kΩ · ½ W", role: "Channel One first input grid stopper" }
+  - { ref: R2, part: "Resistor", value: "68 kΩ · ½ W", role: "Channel One second input grid stopper" }
+  - { ref: R3, part: "Resistor", value: "68 kΩ · ½ W", role: "Channel Two first input grid stopper" }
+  - { ref: R4, part: "Resistor", value: "68 kΩ · ½ W", role: "Channel Two second input grid stopper" }
+  - { ref: R5, part: "Resistor", value: "1 MΩ · ½ W", role: "Channel One V1A grid leak to ground" }
+  - { ref: R6, part: "Resistor", value: "1 MΩ · ½ W", role: "Channel Two V1B grid leak to ground" }
+  # --- V1 preamp stages --------------------------------------------------------
+  - { ref: R7, part: "Resistor", value: "2.2 kΩ · ½ W", role: "V1A (Channel One) cathode bias resistor" }
+  - { ref: C1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1A cathode bypass capacitor across R7" }
+  - { ref: R10, part: "Resistor", value: "100 kΩ · ½ W", role: "V1A plate load resistor off C15a rail" }
+  - { ref: R8, part: "Resistor", value: "2.2 kΩ · ½ W", role: "V1B (Channel Two) cathode bias resistor" }
+  - { ref: C20, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1B cathode bypass capacitor across R8" }
+  - { ref: R11, part: "Resistor", value: "100 kΩ · ½ W", role: "V1B plate load resistor off C15a rail" }
+  # --- Channel One tone & volume network ---------------------------------------
+  - { ref: C7, part: "Capacitor", value: "0.02 µF", role: "V1A plate coupling capacitor into Channel One tone network" }
+  - { ref: R13, part: "Resistor", value: "220 kΩ · ½ W", role: "Channel One treble-section first series resistor" }
+  - { ref: R14, part: "Resistor", value: "220 kΩ · ½ W", role: "Channel One treble-section second series resistor" }
+  - { ref: C5, part: "Capacitor", value: "0.0022 µF", role: "Channel One treble shunt capacitor from C7/R13 junction to R15 wiper" }
+  - { ref: C6, part: "Capacitor", value: "0.0022 µF", role: "Channel One treble shunt capacitor from R13/R14 junction to R15 wiper" }
+  - { ref: R15, part: "Potentiometer", value: "1 MΩ", role: "Channel One TREBLE rheostat (wiper on C5/C6 junction, one end grounded, other end open)" }
+  - { ref: C9, part: "Capacitor", value: "0.0015 µF", role: "Channel One bass-section upper bridging capacitor (R14 output to R22 wiper / volume top)" }
+  - { ref: C10, part: "Capacitor", value: "0.006 µF", role: "Channel One bass-section lower bridging capacitor (volume top to R22 cold lug / R21)" }
+  - { ref: R22, part: "Potentiometer", value: "1 MΩ", role: "Channel One BASS control (across C9/C10 divider over R21; rotation not marked on the drawing)" }
+  - { ref: R21, part: "Resistor", value: "100 kΩ · ½ W", role: "Channel One bass-network foot resistor to ground" }
+  - { ref: R26, part: "Potentiometer", value: "1 MΩ", role: "Channel One VOL control (bottom grounded, wiper into R28)" }
+  - { ref: R28, part: "Resistor", value: "330 kΩ · ½ W", role: "Channel One mixing resistor from R26 wiper to V2A grid" }
+  # --- Channel Two tone & volume network (mirror of Channel One) ---------------
+  - { ref: C2, part: "Capacitor", value: "0.02 µF", role: "V1B plate coupling capacitor into Channel Two tone network" }
+  - { ref: R17, part: "Resistor", value: "220 kΩ · ½ W", role: "Channel Two treble-section first series resistor" }
+  - { ref: R18, part: "Resistor", value: "220 kΩ · ½ W", role: "Channel Two treble-section second series resistor (minor ink smudge on '8' in scan)" }
+  - { ref: C3, part: "Capacitor", value: "0.0022 µF", role: "Channel Two treble shunt capacitor from C2/R17 junction to R16 wiper" }
+  - { ref: C4, part: "Capacitor", value: "0.0022 µF", role: "Channel Two treble shunt capacitor from R17/R18 junction to R16 wiper" }
+  - { ref: R16, part: "Potentiometer", value: "1 MΩ", role: "Channel Two TREBLE rheostat (wiper on C3/C4 junction, one end grounded, other end open)" }
+  - { ref: C11, part: "Capacitor", value: "0.0015 µF", role: "Channel Two bass-section upper bridging capacitor (R18 output to R19 wiper / volume top)" }
+  - { ref: C12, part: "Capacitor", value: "0.006 µF", role: "Channel Two bass-section lower bridging capacitor (volume top to R19 cold lug / R20)" }
+  - { ref: R19, part: "Potentiometer", value: "1 MΩ", role: "Channel Two BASS control (scan prints '1MFG' with missing bottom bar on 'E')" }
+  - { ref: R20, part: "Resistor", value: "100 kΩ · ½ W", role: "Channel Two bass-network foot resistor to ground" }
+  - { ref: R27, part: "Potentiometer", value: "1 MΩ", role: "Channel Two VOL control (bottom grounded, wiper into R29)" }
+  - { ref: R29, part: "Resistor", value: "330 kΩ · ½ W", role: "Channel Two mixing resistor from R27 wiper to V2A grid" }
+  # --- V2 mixer stage & cathodyne phase inverter -------------------------------
+  - { ref: R9, part: "Resistor", value: "68 kΩ · ½ W", role: "V2A mixer-stage plate load resistor off C15a rail" }
+  - { ref: R41, part: "Resistor", value: "2.2 kΩ · ½ W", role: "V2A unbypassed cathode bias resistor" }
+  - { ref: C8, part: "Capacitor", value: "0.01 µF", role: "Coupling capacitor from V2A plate to V2B cathodyne grid" }
+  - { ref: R12, part: "Resistor", value: "1 MΩ · ½ W", role: "V2B cathodyne grid return to the R24/R23 tap (printed 30 V)" }
+  - { ref: R24, part: "Resistor", value: "2.2 kΩ · ½ W", role: "V2B cathodyne self-bias resistor between pin 3 and the R23 tap" }
+  - { ref: R23, part: "Resistor", value: "68 kΩ · ½ W", role: "V2B cathodyne cathode load resistor, matched to R25" }
+  - { ref: R25, part: "Resistor", value: "68 kΩ · ½ W", role: "V2B cathodyne plate load resistor off C15a rail, matched to R23" }
+  - { ref: C13, part: "Capacitor", value: "0.01 µF", role: "V2B plate coupling capacitor to V3A driver grid (pin 2)" }
+  - { ref: C14, part: "Capacitor", value: "0.01 µF", role: "V2B cathode-tap coupling capacitor to V3B driver grid (pin 7)" }
+  # --- V3 push-pull driver stage -----------------------------------------------
+  - { ref: R30, part: "Resistor", value: "1 MΩ · ½ W", role: "V3A driver grid leak to ground" }
+  - { ref: R31, part: "Resistor", value: "1 MΩ · ½ W", role: "V3B driver grid leak to ground" }
+  - { ref: R32, part: "Resistor", value: "2.2 kΩ · ½ W", role: "Shared unbypassed cathode bias resistor for both V3 halves (printed 7.3 V)" }
+  - { ref: R33, part: "Resistor", value: "100 kΩ · ½ W", role: "V3A plate load resistor off C15b rail" }
+  - { ref: R34, part: "Resistor", value: "100 kΩ · ½ W", role: "V3B plate load resistor off C15b rail" }
+  - { ref: C17, part: "Capacitor", value: "0.01 µF", role: "V3A plate coupling capacitor to V4 (6L6GC) grid" }
+  - { ref: C18, part: "Capacitor", value: "0.01 µF", role: "V3B plate coupling capacitor to V5 (6L6GC) grid" }
+  # --- V4 / V5 output stage & standby mute switch ------------------------------
+  - { ref: SW2, part: "Switch", value: "SPST", role: "Switch bridging the V4 and V5 control grids after C17/C18 (the drawing prints only 'SW2'; 'mute/standby' is our name for it); closed, it cancels antiphase drive while leaving DC voltages up" }
+  - { ref: R38, part: "Resistor", value: "560 kΩ · ½ W", role: "V4 (6L6GC) control-grid leak to ground" }
+  - { ref: R39, part: "Resistor", value: "560 kΩ · ½ W", role: "V5 (6L6GC) control-grid leak to ground" }
+  - { ref: R40, part: "Resistor", value: "270 Ω · 5 W", role: "Shared unbypassed cathode bias resistor for both 6L6GCs (printed 29 V); the drawing's rating looks like 'SW' and is read as 5 W" }
+  - { ref: "—", part: "Loudspeaker", value: "8 Ω", role: "Speaker voice coil ('V.C. 8Ω') connected across T1 secondary and CH1; no speaker jack or plug is drawn (annotation only)" }
+  # --- power supply & mains ----------------------------------------------------
+  - { ref: C16, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter capacitor on 5Y3GT output and T1 centre tap (printed 360 V)" }
+  - { ref: R37, part: "Resistor", value: "1.5 kΩ · 1 W", role: "Supply dropper from C16 (360 V) to C15c screen node (345 V)" }
+  - { ref: C15c, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Section C of triple filter can C15, on the 345 V 6L6GC screen node" }
+  - { ref: R36, part: "Resistor", value: "15 kΩ · ½ W", role: "Supply dropper from C15c screen node to C15b (V3 driver rail)" }
+  - { ref: C15b, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "Section B of triple filter can C15, supplying V3 plates" }
+  - { ref: R35, part: "Resistor", value: "68 kΩ · ½ W", role: "Supply dropper from C15b to C15a (V1 and V2 preamp rail)" }
+  - { ref: C15a, part: "Electrolytic capacitor", value: "5 µF · 450 V", role: "Section A of triple filter can C15, supplying V1 and V2 plates" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Mains AC power switch on lower primary leg of T2" }
+  - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse on upper primary leg of T2 (printed '2 AMP FUSE')" }
+  - { ref: C19, part: "Capacitor", value: "0.05 µF", role: "AC line-to-chassis capacitor from transformer side of F1 to chassis ground — period practice, never fitted in a modern build" }
+  - { ref: PL1, part: "Pilot lamp", value: "No. 147", role: "Pilot lamp across the 6.3 V heater winding (printed 'PL NO. 147')" }

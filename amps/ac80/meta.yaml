@@ -1,0 +1,49 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac80"
+name_style: "Vox AC80/100-style"
+family: vox
+era:
+  start: 1963
+  end: 1965
+wattage: 80
+tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
+topology:
+  rectifier: { kind: solid-state, type: "4×BY100" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: cathode-follower-tb
+lineage:
+  derived_from: ["ac30-top"]   # single-channel head carrying the OS/010 Top Boost
+                               # ECC83 gain stage, cathode follower and Treble/Bass
+                               # network ahead of an ECC82 floating paraphase
+                               # inverter and four cathode-biased EL34s
+  influenced: []
+conventions:
+  designators: sequential      # factory OS/036 sequential numbers retained on R1–R36, C1–C19, RV1–RV3, L1 and V1–V7; punctuation-bearing/non-standard prefixes normalized to corpus sequential classes (J1/J2, T1/T2, D1–D4, F1/F2, SW1a/SW1b, PL1, SEL1, QS1)
+sources:
+  - desc: "JMI (Jennings Musical Industries), \"80-100 WATT AMPLIFIER CIRCUIT\" (drawing OS/036, dated 26 September 1963, no issue number; only initials in the drawn, checked and approval boxes). JMI used the number OS/036 again for the 1965 AC 100/2 (Issue 4), which is the ac100 circuit here.. Supplies the valve complement (ECC82 V1 with only pins 6–8 drawn, ECC83 V2, ECC82 V3, four EL34s V4–V7), component values and reference designators (R1–R36, C1–C19, RV1–RV3, L1, TR1, TR2, MR1–MR4 4×BY100, FS1 3 A, FS2 1 A, SW.1, LP.L, JK.A, JK.B), floating paraphase phase-inverter wiring, individual 270 Ω / 100 µF EL34 cathode networks, 1.7 kΩ anode-to-anode output transformer with COM / 8 Ω / 15 Ω speaker terminals, and annotated working voltages beside the circuit. Prints no tabulated valve-voltage chart, no measurement convention, no resistor wattages, and no capacitor voltage ratings except 1000 V on C17. The last figure of BY100 is clotted. Not reproduced here; archived at the Vox AC100 website."
+    url: "https://www.voxac100.org.uk/images/schematics/closeups/ac80_100.jpg"
+  - desc: "Vox AC100 archive, \"Early Vox AC100 Amplifiers - the cathode biased AC80/100\". Supplies the production span (December 1963 into the second quarter of 1965), model context (first issued to Paul McCartney in late December 1963), and the archive page hosting drawing OS/036."
+    url: "https://www.voxac100.org.uk/cathode_intro.htm"
+  - desc: "The Vox Showroom (collector archive), \"The AC-100 Mk I\". Supplies the 80 W RMS clean output rating and confirms the single-channel Volume, Treble and Bass layout with four cathode-biased EL34 output valves."
+    url: "https://www.voxshowroom.com/uk/amp/ac100mkI.html"
+  - desc: "The Vox Showroom (collector archive), \"Vox AC-100/2 Amplifier - 1965-1967\". Supplies the service history of the cathode-biased version running hot enough to melt transformer wax and its replacement by the fixed-bias AC100 in 1965."
+    url: "https://www.voxshowroom.com/uk/amp/ac100mkII.html"
+  - desc: "Philips/Mullard, EL34 data sheet (January 1969, \"A.F. Output Pentode\"). Supplies the octal basing and operating anchor behind the site's open (CC0) EL34 tube model: Va = 250 V, Vg2 = 250 V, Vg1 = −13.5 V give Ia = 100 mA, Ig2 = 14.9 mA, S = 12.5 mA/V, µ(g1-g2) = 11, and 25 W idle design-centre anode dissipation limit."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+  - desc: "RCA, 12AU7-A data sheet / Receiving Tube Manual RC-19 (1959, average characteristics). Supplies the noval 9A basing and operating anchor behind the site's open (CC0) 12AU7/ECC82 tube model: Va = 250 V, Vg = −8.5 V give Ia = 10.5 mA, gm = 2200 µmho, µ = 17."
+    url: "https://frank.pocnet.net/sheets/049/1/12AU7A.pdf"
+  - desc: "RCA, 12AX7-A data sheet (October 1960, \"Characteristics, Class A1 Amplifier\"). Supplies the noval 9A basing and average characteristics behind the site's open (CC0) 12AX7/ECC83 tube model: Va = 250 V, Vg = −2 V gives 1.2 mA at 1600 µmho, and Va = 100 V, Vg = −1 V gives 0.5 mA (µ = 100)."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+verification:
+  status: draft   # OS/036 annotates working voltages beside the circuit rather
+                  # than printing a tabulated chart or measurement convention,
+                  # and prints neither choke L1 resistance nor the post-choke
+                  # rail voltage. Every printed node lands within 16.2% of its
+                  # sheet figure (worst: EL34 cathodes K4–K7 at 29.1 V vs 25 V,
+                  # +16.2%; V3 PI anodes at 103.1 V vs 89 V, +15.8%).
+added: 2026-12-25
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V1B: "not drawn — the sheet draws only one half of V1 (pins 6, 7 and 8) and does not say what the other half does"

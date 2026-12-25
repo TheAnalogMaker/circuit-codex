@@ -1,0 +1,57 @@
+# DC voltages annotated on the Ampeg "MODEL NO. B-12-XT, B-18-X" factory
+# schematic dated 5-67. Sheet condition: 20,000 Ω/V meter, quiescent.
+#
+# DRIVEN NODES:
+#   A     = +500 V (5AR4 cathode pin 8 / C40 30 µF reservoir / OT-471 centre tap).
+#   NBIAS = −44 V  (fixed-bias rail printed at both 7027A grids, pin 5).
+# All other rails (B, C, D) and every active tube electrode are solved through
+# the drawing's own resistors.
+#
+# OUTPUT PLATES: the sheet prints 490 V at both 7027A plates (pin 3) against
+# 500 V at the 5AR4 cathode / OT-471 centre tap. Primary winding resistance is
+# not printed; ROT in netlist.cir (71 Ω, both halves lumped) is our estimate
+# from that 10 V drop.
+#
+# METER LOADING: V3B's grid (G3B) sits at the midpoint of a 10 MΩ / 3.3 MΩ
+# divider (2.48 MΩ source impedance). A 20,000 Ω/V meter loads it heavily: on a
+# 200 V range (our assumption; the sheet names no range) an unloaded 86 V reads
+# ~53 V, close to the printed 52 V;
+# G3B is therefore carried as disputed.
+source: "Ampeg \"MODEL NO. B-12-XT, B-18-X\" factory schematic dated 5-67 (20,000 Ω/V meter, quiescent): 500 V at 5AR4 cathode (pin 8), 490 V at V1/V2 7027A plates, 470 V at V1/V2 screens (rail B), −44 V at V1/V2 grids; 180 V / 2 V at V5A, V4A, V6B and V5B; 220 V / 60 V at V6A; 210 V / 63 V at V8B; 185 V / 1.6 V at V7A (excluded oscillator); 152 V / 1 V at V7B; 355 V / 11.3 V at V8A; 140 V / 1.4 V at V4B; 108 V / 46 V / 1.4 V at V3A (7199 pentode); 330 V / 52 V / 104 V at V3B (7199 triode)."
+nodes:
+  A:     { chart: 500,  tol_pct: 8,  note: "5AR4 cathode (pin 8), C40 30 µF · 600 V reservoir and OT-471 centre tap; driven in netlist.cir, so not a test" }
+  B:     { chart: 470,  tol_pct: 8,  note: "7027A screen rail below R67 1 kΩ · 10 W dropper from A; also feeds V8A (10 kΩ · 2 W), excluded V7A Intensity pot and VM-1 neon lamp" }
+  C:     { chart: null,              note: "informational — cathodyne inverter supply below R68 2.2 kΩ · 10 W dropper from B (C42 40 µF · 500 V). No voltage printed at C" }
+  D:     { chart: null,              note: "informational — preamp, vibrato-modulator, reverb and V3A pentode rail below R69 22 kΩ · 1 W dropper from C (C43 40 µF · 500 V). No voltage printed at D" }
+  PL:    { chart: 490,  tol_pct: 20, note: "both 7027A plates (pin 3). The middle digit is blotted at both tubes: 490 is the probable reading. The output transformer's winding resistance is not printed; the model's 71 Ω, both halves lumped together, is estimated from this 10 V drop, so agreement here is by construction" }
+  NBIAS: { chart: -44,  tol_pct: 8,  note: "fixed-bias supply rail at V1 and V2 control grids (pin 5); driven in netlist.cir, so not a test" }
+  P5A:   { chart: 180,  tol_pct: 20, note: "Channel 1 first 12AX7 plate (pin 1), 270 kΩ load off rail D" }
+  K5A:   { chart: 2,    tol_pct: 20, note: "Channel 1 first 12AX7 cathode (pin 3), 5.6 kΩ unbypassed" }
+  P4A:   { chart: 180,  tol_pct: 20, note: "Channel 1 second 12AX7 plate (pin 1), 150 kΩ load off rail D" }
+  K4A:   { chart: 2,    tol_pct: 20, note: "Channel 1 second 12AX7 cathode (pin 3), 3.3 kΩ bypassed by 0.1 µF" }
+  P6B:   { chart: 180,  tol_pct: 20, note: "Channel 2 first 12AX7 plate (pin 6), 270 kΩ load off rail D" }
+  K6B:   { chart: 2,    tol_pct: 20, note: "Channel 2 first 12AX7 cathode (pin 8), 5.6 kΩ unbypassed" }
+  P5B:   { chart: 180,  tol_pct: 20, note: "Channel 2 second 12AX7 plate (pin 6), 150 kΩ load off rail D" }
+  K5B:   { chart: 2,    tol_pct: 20, note: "Channel 2 second 12AX7 cathode (pin 8), 3.3 kΩ bypassed by 0.1 µF" }
+  P6A:   { chart: 220,  tol_pct: 20, note: "Vibrato first all-pass stage V6A 12AX7 plate (pin 1), 47 kΩ load off rail D" }
+  K6A:   { chart: 60,   tol_pct: 20, note: "Vibrato first all-pass stage V6A 12AX7 cathode (pin 3), 47 kΩ to ground; grid biased by 5.6 MΩ / 1.5 MΩ off rail D" }
+  P8B:   { chart: 210,  tol_pct: 20, note: "Vibrato second all-pass stage V8B 6CG7 plate (pin 6), 47 kΩ load off rail D" }
+  K8B:   { chart: 63,   tol_pct: 20, note: "Vibrato second all-pass stage V8B 6CG7 cathode (pin 8), 47 kΩ to ground; grid biased by 5.6 MΩ / 1.5 MΩ off rail D" }
+  P7B:   { chart: 152,  tol_pct: 20, note: "Reverb input V7B 12AX7 plate (pin 6), 120 kΩ load off rail D" }
+  K7B:   { chart: 1,    tol_pct: 20, note: "Reverb input V7B 12AX7 cathode (pin 8), 1 kΩ bypassed by 10 µF · 12 V" }
+  P8A:   { chart: 355,  tol_pct: 20, note: "Reverb tank driver V8A 6CG7 plate (pin 1), 10 kΩ · 2 W load off rail B" }
+  K8A:   { chart: 11.3, tol_pct: 20, note: "Reverb tank driver V8A 6CG7 cathode (pin 3), 1 kΩ to ground" }
+  P4B:   { chart: 140,  tol_pct: 20, note: "Reverb recovery V4B 12AX7 plate (pin 6), 270 kΩ load off rail D" }
+  K4B:   { chart: 1.4,  tol_pct: 20, note: "Reverb recovery V4B 12AX7 cathode (pin 8), 3.3 kΩ bypassed by 2 µF · 25 V" }
+  P3A:   { chart: 108,  tol_pct: 20, note: "Driver V3A 7199 pentode plate (pin 2), 270 kΩ load off rail D; sits above chart (+25 %) alongside SG3A because the single-anchor 7199P model runs well below its 130 V screen anchor (see reference/tubes/7199.yaml) and a 20,000 Ω/V meter loads a 270 kΩ plate node" }
+  SG3A:  { chart: 46,   tol_pct: 20, note: "Driver V3A 7199 pentode screen (pin 3), 470 kΩ from D over 150 kΩ to ground; sits above chart (+24 %) from the same low-screen 7199P model residual and 20,000 Ω/V meter loading on the 114 kΩ divider" }
+  K3A:   { chart: 1.4,  tol_pct: 20, note: "Driver V3A 7199 pentode cathode (pin 6), 150 Ω + 2.2 kΩ to interlock F in parallel with 10 kΩ NFB to OT-471 16 Ω tap" }
+  K3AM:  { chart: null,              note: "informational — V3A pentode cathode tap between R56 (150 Ω) and R57 (2.2 kΩ // C35 100 µF · 12 V)" }
+  P3B:   { chart: 330,  tol_pct: 20, note: "Cathodyne inverter V3B 7199 triode plate (pin 1), 47 kΩ load off rail C" }
+  G3B:
+    chart: 52
+    tol_pct: 20
+    disputed: true
+    dispute_note: "Meter-loading artifact, not a circuit discrepancy. G3B sits on the 10 MΩ / 3.3 MΩ divider from V3B's plate (2.48 MΩ Thevenin impedance). Unloaded, the divider holds G3B near 86 V — which is required for V3B's cathode to sit at the printed 104 V (52 V unloaded would cut the 7199 triode off completely). The sheet states a 20,000 Ω/V meter but not its range. On a 200 V range (4 MΩ, our assumption) it would pull 86 V on this 2.48 MΩ node down to 53 V, close to the printed 52 V."
+    note: "Cathodyne inverter V3B 7199 triode grid (pin 9), 10 MΩ from plate / 3.3 MΩ to ground"
+  K3B:   { chart: 104,  tol_pct: 20, note: "Cathodyne inverter V3B 7199 triode cathode (pin 8), 47 kΩ to ground" }

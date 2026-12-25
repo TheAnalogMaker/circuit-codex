@@ -1,0 +1,20 @@
+# amps/s1483/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T1.1: PL                 # OT primary, V4 plate end (230 Ω half-primary)
+  T1.2: B1                 # OT primary centre tap (C16 reservoir, 360 V)
+  T1.3: PL                 # OT primary, V5 plate end (230 Ω half-primary; equal DC currents, equal volts)
+
+element_pins:
+  # ROT1 and ROT2 are the factory-printed 230 Ω half-primary resistances of T1.
+  ROT1: [T1.1, T1.2]       # upper half-primary (V4 plate to centre tap)
+  ROT2: [T1.3, T1.2]       # lower half-primary (V5 plate to centre tap)
+  # Each channel's Volume pot (R26, R27) returns V2A's grid to ground behind
+  # mixing resistors R28/R29; modelled at mid-rotation (500 kΩ) as RVW1/RVW2.
+  RVW1: [R26.2, R26.3]     # Channel One Volume (R26), wiper -> grounded end
+  RVW2: [R27.2, R27.3]     # Channel Two Volume (R27), wiper -> grounded end
+
+# Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
+schematic_claim: verified

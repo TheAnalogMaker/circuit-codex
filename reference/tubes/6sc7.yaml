@@ -1,0 +1,104 @@
+tube: 6sc7
+name: 6SC7
+also_known_as: ["6SC7GT", "6SC7-GT", "12SC7 (12.6 V heater)"]
+role: >-
+  High-mu (µ=70) common-cathode twin triode on an octal base — the metal-shell
+  preamp bottle of early wide-panel Fender amps such as the 5C2 Princeton before
+  the 9-pin 12AX7 took over. Unlike the 6SL7GT and 12AX7, both triode sections
+  share a single cathode pin inside the envelope (pin 6), so any two stages in
+  one bottle must share the same cathode bias resistor and bypass capacitor (or
+  both sit at ground). General Electric describes it as a high-mu twin triode
+  for audio-frequency voltage amplifier applications with internal shielding to
+  reduce hum.
+model:
+  file: models/6sc7.inc
+  anchor: "Va=250 V, Vg=-2.0 V → Ia=2.0 mA, gm=1325 µmho, µ=70"
+  anchor_source: "General Electric 6SC7 / 12SC7 data sheet ET-T1370 (November 1956) — Class A1 amplifier, each section"
+  anchor_source_url: https://frank.pocnet.net/sheets/093/6/6SC7.pdf
+  note: >-
+    Single-anchor fit at the one Class A1 operating point both publishers
+    tabulate: KP and KG1 are solved so the model reproduces plate current and
+    transconductance exactly there, matching the 6SL7GT, 6SN7GT, 12AY7 and 12AT7
+    fits. µ=70 is the printed amplification factor, and the sheet's own gm·rp
+    confirms it: 1325 µmho × 53 kΩ = 70.2. EX=1.5 and KVB=300 V² are the project
+    triode defaults per METHODOLOGY.md. Neither sheet tabulates plate current at
+    a second plate voltage at the same grid voltage, so nothing in the tabulated
+    characteristics constrains KVB; GE's second table is a resistance-coupled
+    amplifier design chart rather than a static characteristic.
+  corroboration: >-
+    Two independent publishers print the Class A1 characteristics block
+    identically — General Electric (ET-T1370, November 1956) and Tung-Sol
+    (Plate 1345-1, October 25, 1943) both give 250 V, −2 V, 2.0 mA, 53 kΩ,
+    1325 µmho and µ=70 — and both set the maximum plate voltage at 250 V. GE's
+    average-characteristics curve at Eb=250 V shows µ running flat at about 70
+    through the 2.0 mA anchor.
+  known_limitation: >-
+    Plate resistance at the anchor reads about 44.4 kΩ against the sheet's
+    printed 53 kΩ — 16% low — so the model's effective amplification factor
+    there is 58.8 rather than the printed 70. Plate current and transconductance
+    are exact; it is the plate-voltage slope that falls short, the same
+    single-exponent Koren limit documented on the 6SL7GT model. The plate
+    characteristic families printed on both sheets are deliberately not fitted
+    to, following reference/studies/12ax7-calibration.md. As with every model
+    here, the fit is accurate near the datasheet operating point; large-signal
+    curve shape is approximate.
+max_ratings:
+  note: >-
+    Design-centre values, each section. Neither cited sheet prints a plate
+    dissipation rating for the 6SC7, so none is stated here. The 250 V plate
+    ceiling is 50 V lower than the 6SL7GT's and 12AX7's 300 V limit.
+  items:
+    - { label: "Plate voltage", value: "250 V" }
+    - { label: "Heater-cathode voltage, heater positive with respect to cathode", value: "90 V" }
+    - { label: "Heater-cathode voltage, heater negative with respect to cathode", value: "90 V" }
+    - { label: "Plate dissipation", value: "not printed on either cited sheet" }
+  limits:
+    plate_voltage_v: 250
+  rating_system: design-centre
+  source: "General Electric 6SC7 / 12SC7 data sheet ET-T1370 (November 1956), Maximum Ratings, design-center values, each section; maximum plate voltage 250 V corroborated by Tung-Sol Plate 1345-1 (October 25, 1943)"
+  source_url: https://frank.pocnet.net/sheets/093/6/6SC7.pdf
+basing:
+  code: 8S
+  base: octal
+  view: bottom
+  source: >-
+    General Electric 6SC7 / 12SC7 data sheet ET-T1370 (November 1956) — "BASING
+    DIAGRAM ... RETMA 8S" (bottom view), base B8-21 small wafer octal 8-pin on
+    an MT-8 metal shell, with the terminal-connections list reproduced below pin
+    for pin. Corroborated by the Tung-Sol 6SC7 / 6SC7GT sheet (Plate 1345-1,
+    October 25, 1943), which prints the same pinout for both the metal 6SC7
+    (pin 1 shell) and the glass T-9 6SC7GT (pin 1 no connection). Both triode
+    sections share pin 6 as a common cathode.
+  pins:
+    1: { element: internal-connection, note: "metal shell (6SC7) / no connection (6SC7GT) — tied to pin 6 or chassis for shielding" }
+    2: { element: plate, unit: 2, hv: true }
+    3: { element: grid, unit: 2 }
+    4: { element: grid, unit: 1 }
+    5: { element: plate, unit: 1, hv: true }
+    6: { element: cathode, note: "common cathode shared by both triode sections" }
+    7: { element: heater }
+    8: { element: heater }
+# One heater, one supply: with no centre tap the two heater pins ARE the two
+# supply legs, and a drawing has no second way to wire them.
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.3
+      legs: [[7], [8]]
+  source: >-
+    General Electric 6SC7 / 12SC7 data sheet ET-T1370 (November 1956), page 1 —
+    "Heater Voltage, AC or DC: 6.3 Volts (12SC7: 12.6 Volts), Heater Current:
+    0.3 Amperes (12SC7: 0.15 Amperes)"; terminal connections pin 7 heater,
+    pin 8 heater (RETMA 8S). Corroborated by Tung-Sol Plate 1345-1 (October 25,
+    1943).
+  source_url: https://frank.pocnet.net/sheets/093/6/6SC7.pdf
+used_in: ["5c2"]
+datasheets:
+  - publisher: General Electric
+    designation: 6SC7 / 12SC7 (ET-T1370)
+    url: https://frank.pocnet.net/sheets/093/6/6SC7.pdf
+    confidence: high
+  - publisher: Tung-Sol
+    designation: 6SC7 / 6SC7GT (plate #1345-1)
+    url: https://frank.pocnet.net/sheets/127/6/6SC7.pdf
+    confidence: high
