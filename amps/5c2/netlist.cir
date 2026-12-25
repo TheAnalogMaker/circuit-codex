@@ -5,8 +5,9 @@
 *
 * DC conventions:
 *  - G-DH prints NO DC voltage chart. B+1 is driven at an assumed 340 V,
-*    matching the printed reservoir voltage on the sibling single-ended
-*    5Y3GT / 6V6GT wide-panel tweeds (Champ 5C1 and Princeton 5D2). Every
+*    matching the printed reservoir voltage on two related single-ended
+*    5Y3GT / 6V6GT tweeds (Champ 5C1, and Princeton 5D2, where the blotted
+*    figure is a probable reading). Every
 *    downstream node is derived by simulation and recorded with chart: null.
 *  - Two resistor droppers, no choke:
 *      500 ohm B+1 -> B+2 (6V6GT plate via OT primary, DCR omitted)

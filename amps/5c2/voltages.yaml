@@ -1,11 +1,11 @@
 # Fender Princeton Model 5C2 (G-DH) prints NO DC voltage chart.
 # Every node below is therefore informational (`chart: null`), never gated.
 # B+1 is driven at an assumed 340 V reservoir voltage, matching the printed
-# B+1 on the sibling single-ended 5Y3GT / 6V6GT wide-panel tweeds (Champ 5C1
-# and Princeton 5D2); every downstream node is derived by ngspice from the
+# B+1 on the related single-ended 5Y3GT / 6V6GT tweeds (Champ 5C1, and Princeton
+# 5D2, whose blotted figure is a probable reading); every downstream node is derived by ngspice from the
 # component values printed on G-DH and this site's clean-room 6SC7 and 6V6GT
 # models.
-source: "Fender Princeton 5C2 (G-DH) prints no voltage chart; simulated from an assumed 340 V B+1 reservoir matching the sibling single-ended 5Y3GT / 6V6GT wide-panel tweeds (5C1 and 5D2)."
+source: "Fender Princeton 5C2 (G-DH) prints no voltage chart; simulated from an assumed 340 V B+1 reservoir matching the figure on two related single-ended 5Y3GT / 6V6GT tweeds (5C1, and 5D2, where it is a probable reading)."
 nodes:
   BP2: { chart: null, note: "informational — supply end of the output transformer primary, after the 500 Ω dropper from the assumed 340 V reservoir (primary DCR omitted)" }
   BP3: { chart: null, note: "informational — shared 6V6GT screen and 6SC7 preamp rail, after the 25 kΩ dropper (16 µF smoothed)" }

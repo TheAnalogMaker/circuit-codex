@@ -62,8 +62,9 @@ s.junction(74, 118)
 s.shunt_rc("R3", "2.5k", "C1", "25u", 74, 118)
 
 # ---- coupling C3 (.02u) -> Volume (VR1) and single-knob Tone blend (VR2)
-# C3 feeds VR1 top lug and VR2 wiper; VR2 upper lug -> C4 (.005u) -> gnd,
-# VR2 lower lug -> C5 (500p) -> VR1 wiper / 6V6GT grid.
+# C3 feeds VR1 top lug and VR2 wiper; VR2 upper end -> C4 (.005u) -> gnd,
+# VR2 lower end -> C5 (500p) -> VR1 wiper / 6V6GT grid. G-DH marks no direction
+# of rotation: the 500p end is pin 1 (clockwise) so the tone brightens clockwise.
 s.wire(110, 88.9, 120, 88.9)
 s.junction(110, 88.9)
 c3l, c3r = s.series_h("C", "C3", ".02u", 125.5, 88.9)
@@ -77,16 +78,16 @@ s.sym("POT", "VR1", "1M vol", 138, 100, lx=-11.8, ly=-1.2)
 s.wire(138, 103.81, 138, 108)
 s.gnd(138, 108)
 
-# Tone pot VR2 (1M; wiper mirrored left to C3/VR1 top junction)
+# Tone pot VR2 (1M; turned over: wiper left, pin 1 at the bottom on C5)
 s.wire(138, 88.9, 150, 88.9)
 s.wire(150, 88.9, 150, 83)
 s.wire(150, 83, 156.92, 83)
-s.sym("POT", "VR2", "1M tone", 162, 83, mirror="y", lx=3.2, ly=-1.2)
-# Upper lug -> C4 (.005u) -> ground (pointing up)
+s.sym("POT", "VR2", "1M tone", 162, 83, rot=180, lx=3.2, ly=-1.2, label_rot=0)
+# Upper end (pin 3) -> C4 (.005u) -> ground (pointing up)
 s.wire(162, 79.19, 162, 77.81)
 s.sym("C", "C4", ".005u", 162, 74, lx=3.2)
 s.gnd(162, 70.19, 90)
-# Lower lug -> C5 (500p) -> junction on Volume wiper / 6V6GT grid wire
+# Lower end (pin 1) -> C5 (500p) -> junction on Volume wiper / 6V6GT grid wire
 s.wire(162, 86.81, 162, 89.69)
 s.sym("C", "C5", "500p", 162, 93.5, lx=3.2)
 s.wire(162, 97.31, 162, 100)
@@ -115,14 +116,15 @@ s.wire(205.11, 86, 205.11, 87.46)        # 6V6GT plate -> PRI_P
 s.wire(205.11, 92.54, 202, 92.54)        # PRI_B -> B+2
 s.wire(202, 92.54, 202, 96)
 s.glabel("B+2", 202, 96, 270)
-# G-DH wires the OT secondary straight to the speaker (no jack), return grounded
+# G-DH wires both secondary leads straight to the voice coil (no jack) and
+# grounds the speaker symbol's body (read as its frame), not either lead
 s.wire(222.89, 87.46, 228, 87.46)
-s.glabel("SPKR", 228, 87.46, 0)
+s.glabel("SPKR A", 228, 87.46, 0)
 s.wire(222.89, 92.54, 228, 92.54)
-s.gnd(228, 92.54, 0)
+s.glabel("SPKR B", 228, 92.54, 0)
 
 # ---- power supply (5Y3GT full-wave, 8u / 8u / 16u, 500 + 25k droppers) --
-s.note("Power supply — 5Y3GT full-wave, 8 µF / 8 µF / 16 µF · 450 V filters, 500 Ω and 25 kΩ droppers. B+2 feeds the OT primary; B+3 feeds the 6V6GT screen and both 6SC7 plates. G-DH prints no voltage chart (blue figures are simulated from an assumed 340 V B+1 matching 5C1 and 5D2), no transformer part numbers or impedances, no resistor wattages, no pot tapers or labels, no tube pins and no pilot lamp. Not drawn: 5 V winding and one-leg-grounded 6.3 V heater bus.")
+s.note("Power supply — 5Y3GT full-wave, 8 µF / 8 µF / 16 µF · 450 V filters, 500 Ω and 25 kΩ droppers. B+2 feeds the OT primary; B+3 feeds the 6V6GT screen and both 6SC7 plates. G-DH prints no voltage chart (blue figures are simulated from an assumed 340 V B+1 matching 5C1 and, on a probable reading, 5D2), no transformer part numbers or impedances, no resistor wattages, no pot tapers or labels, no tube pins and no pilot lamp. No direction of rotation is marked: tone brightening clockwise is our reading. The secondary goes only to the speaker's voice coil; G-DH draws a ground on the speaker symbol's body, read here as its frame. Not drawn: that ground, the 5 V winding and the one-leg-grounded 6.3 V heater bus.")
 
 # Mains side: SPST AC switch in one lead, 2 A fuse in the other; C10 (.05u) on
 # the transformer side of the fuse per G-DH

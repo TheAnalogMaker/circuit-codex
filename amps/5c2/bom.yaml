@@ -23,18 +23,18 @@ items:
   - { ref: C1,  part: "Electrolytic capacitor", value: "25 µF · 25 V",  role: "Shared V1A/V1B cathode bypass across R3 (lettered \"25-25\")" }
   - { ref: C2,  part: "Coupling capacitor",   value: "0.02 µF · 600 V", role: "V1A plate to R5/R6 interstage divider (lettered \".02-600\")" }
   - { ref: C3,  part: "Coupling capacitor",   value: "0.02 µF · 600 V", role: "V1B plate to Volume top lug and Tone wiper (lettered \".02-600\")" }
-  - { ref: C4,  part: "Capacitor",            value: "0.005 µF · 600 V", role: "Tone treble-cut leg, Tone pot upper end lug to ground (lettered \".005-600\")" }
-  - { ref: C5,  part: "Capacitor",            value: "500 pF",          role: "Tone treble-bypass leg, Tone pot lower end lug to Volume wiper and 6V6 grid (lettered \".0005\"; voltage rating not printed)" }
+  - { ref: C4,  part: "Capacitor",            value: "0.005 µF · 600 V", role: "Tone treble-cut leg, from one end of the Tone pot to ground (drawn as its counter-clockwise end, our reading; lettered \".005-600\")" }
+  - { ref: C5,  part: "Capacitor",            value: "500 pF",          role: "Tone treble-bypass leg, from the other end of the Tone pot to Volume wiper and 6V6 grid (drawn as its clockwise end, our reading; lettered \".0005\"; voltage rating not printed)" }
   - { ref: C6,  part: "Electrolytic capacitor", value: "25 µF · 25 V",  role: "6V6 cathode bypass across R8 (lettered \"25-25\")" }
   - { ref: C7,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, B+1 reservoir (lettered \"8-450\")" }
   - { ref: C8,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, B+2 feeding output transformer primary (lettered \"8-450\")" }
   - { ref: C9,  part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+3 feeding 6V6 screen and both 6SC7 plates (lettered \"16-450\")" }
   - { ref: C10, part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Mains line capacitor, from the junction of fuse and power transformer primary (the transformer side of the fuse) to chassis (lettered \".05-600\")" }
-  - { ref: V1,  part: "Preamp tube",          value: "6SC7",            role: "Common-cathode octal twin triode: V1A input stage (pins 5-4-6) and V1B second stage (pins 2-3-6); G-DH draws one shared envelope with a common cathode bar and prints no pin numbers" }
+  - { ref: V1,  part: "Preamp tube",          value: "6SC7",            role: "Common-cathode octal twin triode: V1A input stage (pins 5-4-6) and V1B second stage (pins 2-3-6); G-DH draws one shared envelope with a common cathode bar and prints no pin numbers, so which half has which pins is our choice" }
   - { ref: V2,  part: "Power tube",           value: "6V6GT",           role: "Single-ended output (lettered \"6V6\" on G-DH)" }
   - { ref: V3,  part: "Rectifier tube",       value: "5Y3GT",           role: "Full-wave rectifier (V3A/V3B; lettered \"5Y3\" on G-DH)" }
   - { ref: T2,  part: "Output transformer",   value: "OT",              role: "Single-ended output (part number and impedances not printed on G-DH)" }
   - { ref: T1,  part: "Power transformer",    value: "HT c.t. · 6.3 V · 5 V", role: "Part number and HT winding voltage not printed; 6.3 V heater winding grounds one leg and feeds a single bus to all 6.3 V filaments" }
   - { ref: F1,  part: "Fuse",                 value: "2 A",             role: "Mains fuse, in series with one side of the power transformer primary (lettered \"2 AMP. FUSE\")" }
   - { ref: SW1, part: "Switch",               value: "SPST",            role: "Mains power switch in the other primary lead (lettered \"AC SWITCH\")" }
-  - { ref: "—", part: "Speaker",              value: "size and impedance not printed", role: "Wired directly across the output-transformer secondary (no speaker jack is drawn on G-DH); speaker return grounded" }
+  - { ref: "—", part: "Speaker",              value: "size and impedance not printed", role: "Voice coil wired directly across the output-transformer secondary (no speaker jack is drawn on G-DH). The drawing puts a ground on the body of the speaker symbol, read here as its frame, and none on either secondary lead" }
