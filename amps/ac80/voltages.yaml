@@ -1,0 +1,39 @@
+# Working voltages annotated on JMI drawing OS/036 ("80-100 WATT AMPLIFIER
+# CIRCUIT", dated 26 September 1963).
+#
+# OS/036 prints working voltages directly beside the circuit nodes rather than
+# in a tabulated chart and states no measurement convention or meter impedance.
+# Printed figures are checked here at the era's ±20% tube-pin convention; nodes
+# with no printed figure are reported informationally (simulated only).
+#
+# The +430 V reservoir / output-transformer centre-tap rail (BP1) is driven at
+# its printed figure. OS/036 prints neither choke L1 (10 H 250 mA) DC resistance
+# nor a post-choke voltage at C19, so the DC model bridges L1 onto BP1. That
+# ~8–12 V omitted choke drop, together with the single-anchor EL34 model running
+# slightly warm at high screen voltage, accounts for the downstream nodes
+# simulating 3–16% above the printed figures.
+source: "JMI drawing OS/036 ('80-100 WATT AMPLIFIER CIRCUIT', dated 26 September 1963). Annotated working voltages beside the circuit: +430 V reservoir at C18 and output-transformer primary (driven as BP1), +110 V V1A anode (pin 6), +4.1 V V1A cathode (pin 8), +360 V V2 supply / V2B anode (pin 1), +220 V V2A anode (pin 6), +1.7 V V2A cathode (pin 8), +220 V V2B cathode (pin 3), +89 V V3A and V3B anodes (pins 1 and 6), +4.2 V V3 shared cathodes (pins 3 and 8), +410 V V4/V5 screen grids (pin 4, after R32 470 Ω), and +25 V on each of the four EL34 cathodes (V4–V7 pin 8, each over 270 Ω || 100 µF). No tabulated voltage chart, meter specification, choke resistance, or post-choke rail voltage is printed."
+nodes:
+  BPV1: { chart: null, note: "V1 anode supply after 22 kΩ dropper R6 (8 µF C1) — unprinted on OS/036" }
+  PV1A: { chart: 110,  tol_pct: 20, note: "V1A (ECC82) anode (pin 6), 100 kΩ load R5 (OS/036)" }
+  KV1A: { chart: 4.1,  tol_pct: 20, note: "V1A (ECC82) cathode (pin 8), 1.5 kΩ R4 bypassed by 25 µF C2 (OS/036)" }
+  BPV2: { chart: 360,  tol_pct: 20, note: "V2 supply / V2B anode (pin 1), after 10 kΩ dropper R9 (32 µF C5; OS/036). Simulates ~13.5 V high because choke L1 DCR is unprinted and omitted" }
+  PV2A: { chart: 220,  tol_pct: 20, note: "V2A (ECC83) anode (pin 6) / V2B grid (pin 2), 100 kΩ load R7 (OS/036). Simulates +12.1% high from omitted choke drop and meter loading on the 100 kΩ node" }
+  KV2A: { chart: 1.7,  tol_pct: 20, note: "V2A (ECC83) cathode (pin 8), 1.5 kΩ R8 bypassed by 25 µF C4 (OS/036)" }
+  KV2B: { chart: 220,  tol_pct: 20, note: "V2B (ECC83) direct-coupled cathode follower (pin 3), 56 kΩ load R10 (OS/036)" }
+  BPV3: { chart: null, note: "V3 phase-inverter supply after 2.2 kΩ dropper R17 (50 µF C10) — unprinted on OS/036" }
+  PV3A: { chart: 89,   tol_pct: 20, note: "V3A (ECC82) floating-paraphase anode (pin 1), 220 kΩ load R14 (OS/036). Simulates +15.8% high because choke L1 DCR is unprinted and omitted" }
+  PV3B: { chart: 89,   tol_pct: 20, note: "V3B (ECC82) floating-paraphase anode (pin 6), 220 kΩ load R15 (OS/036)" }
+  KV3:  { chart: 4.2,  tol_pct: 20, note: "V3 (ECC82) shared cathodes (pins 3 and 8 tied), unbypassed 1.5 kΩ R16 (OS/036)" }
+  NGA:  { chart: null, note: "upper EL34 grid-drive bus (V4 + V5), returned to ground via R20 330 kΩ — 0 V at DC" }
+  NGB:  { chart: null, note: "lower EL34 grid-drive bus (V6 + V7), returned to ground via R21 330 kΩ — 0 V at DC" }
+  S45:  { chart: 410,  tol_pct: 20, note: "V4 and V5 screen grids (pin 4), fed via shared 470 Ω stopper R32 from the post-choke rail (OS/036 prints 410 V beside V4 pin 4)" }
+  S67:  { chart: null, note: "V6 and V7 screen grids (pin 4), fed via shared 470 Ω stopper R28 — unprinted on OS/036, symmetric with S45" }
+  P4:   { chart: null, note: "V4 anode (pin 3) behind 100 Ω stopper R25 from output-transformer primary (+430 V printed at transformer)" }
+  P5:   { chart: null, note: "V5 anode (pin 3) behind 100 Ω stopper R36 from output-transformer primary (+430 V printed at transformer)" }
+  P6:   { chart: null, note: "V6 anode (pin 3) behind 100 Ω stopper R24 from output-transformer primary (+430 V printed at transformer)" }
+  P7:   { chart: null, note: "V7 anode (pin 3) behind 100 Ω stopper R31 from output-transformer primary (+430 V printed at transformer)" }
+  K4:   { chart: 25,   tol_pct: 20, note: "V4 cathode (pin 8), individual 270 Ω R26 || 100 µF C13 (OS/036). Printed 25 V implies 92.6 mA cathode current; simulates +16.2% high from omitted choke DCR (~11 V higher screen) and the single-anchor EL34 fit" }
+  K5:   { chart: 25,   tol_pct: 20, note: "V5 cathode (pin 8), individual 270 Ω R33 || 100 µF C15 (OS/036)" }
+  K6:   { chart: 25,   tol_pct: 20, note: "V6 cathode (pin 8), individual 270 Ω R27 || 100 µF C14 (OS/036)" }
+  K7:   { chart: 25,   tol_pct: 20, note: "V7 cathode (pin 8), individual 270 Ω R34 || 100 µF C16 (OS/036)" }

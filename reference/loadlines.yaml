@@ -1546,6 +1546,34 @@ stages:
   ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer
   sim_ip_ma: 47.9413
   sim_ig2_ma: 5.1832
+- amp: 'ac80'
+  name_style: Vox AC80/100-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: cathode
+  plate_node: P4
+  plate_v: 420.144
+  screen_node: S45
+  screen_v: 421.49
+  cathode_node: K4
+  cathode_v: 29.057
+  rk_total: 270.0
+  rk_per_tube: 270.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 1.7 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Push-pull output transformer
+    (lettered TR2 on OS/036, 'ANODE TO ANODE 1.7KΩ, 430V'); secondary has bare COM. (grounded), 8 Ω and
+    15 Ω L/S terminals (8 Ω tap omitted on our schematic because the library symbol has no secondary tap)
+  sim_ip_ma: 98.5642
+  sim_ig2_ma: 9.0528
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style
   tube: '6L6GC'

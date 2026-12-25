@@ -1,0 +1,111 @@
+* AC80 (Vox AC80/100-style, JMI OS/036, 26-9-63) — DC netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently written from the published
+* component values of JMI drawing OS/036 ("80-100 WATT AMPLIFIER CIRCUIT",
+* dated 26 September 1963). No drawing reproduced.
+*
+* SCOPE — models the single-channel input stage V1A (ECC82, pins 6-7-8; V1B is
+* not drawn on OS/036), the ECC83 gain stage V2A (pins 6-7-8) and direct-coupled
+* cathode follower V2B (pins 1-2-3), the ECC82 floating-paraphase phase inverter
+* V3 (V3A pins 1-2-3, V3B pins 6-7-8), and the cathode-biased 4xEL34 push-pull
+* output stage (V4-V7) with individual 100 Ohm anode stoppers, pair-shared
+* 470 Ohm screen stoppers, individual 270 Ohm / 100 uF cathode networks, and the
+* 18 kOhm post-choke bleeder R35.
+*
+* DC conventions:
+*   - The +430 V reservoir / output-transformer centre-tap rail (BP1) is DRIVEN
+*     at its printed figure ("430V." at C18 and "ANODE TO ANODE 1.7KOhm, 430V"
+*     on TR2). OS/036 prints neither choke L1 (10 H 250 mA) DC resistance nor a
+*     post-choke voltage at C19, so L1 is DC-bridged onto BP1 (declared in
+*     sch_map.yaml series_bridge). Output-transformer primary DCR is omitted, so
+*     the upstream ends of the four 100 Ohm plate stoppers (R25, R36, R24, R31)
+*     sit on BP1 while each EL34 anode sits behind its own 100 Ohm stopper.
+*   - Input jacks J1 (JK.A) and J2 (JK.B) are modelled with nothing plugged in:
+*     J2's normalling contact grounds R3 (68 kOhm) directly, while J1's tip
+*     carries R1 (1 MOhm) to ground at the far end of R2 (68 kOhm).
+*   - RRV1 is not a discrete resistor: OS/036 connects RV1's wiper directly to
+*     V2A grid (pin 7) with no separate grid leak, so RV1's 500 kOhm track
+*     supplies the DC return to ground (declared in sch_map.yaml element_pins).
+*   - The cathode-follower Top Boost tone network (C6, R11, C7, C8, R12, RV2,
+*     RV3) is blocked from DC by C6, C7, C8 and C9, so it draws zero DC current
+*     and stays out of the DC deck.
+.include models/12au7.inc
+.include models/12ax7.inc
+.include models/el34.inc
+
+VBP1 BP1 0 DC 430
+
+* --- main filter cans and post-choke bleeder (L1 DCR unprinted -> BP1) --------
+C18 BP1 0 100u
+C19 BP1 0 100u
+R35 BP1 0 18k
+
+* --- rail droppers off the post-choke rail (BP1) ------------------------------
+R6  BP1 BPV1 22k
+C1  BPV1 0 8u
+R9  BP1 BPV2 10k
+C5  BPV2 0 32u
+R17 BP1 BPV3 2.2k
+C10 BPV3 0 50u
+
+* --- V1A ECC82 (pins 6-7-8; V1B pins 1-2-3 not drawn on OS/036) ---------------
+R2 GV1A J1T 68k
+R1 J1T 0 1meg
+R3 GV1A 0 68k
+R5 BPV1 PV1A 100k
+XV1A PV1A GV1A KV1A 12AU7
+R4 KV1A 0 1.5k
+C2 KV1A 0 25u
+
+* --- V2 ECC83: gain stage (V2A pins 6-7-8) + cathode follower (V2B pins 1-2-3)
+RRV1 GV2A 0 500k
+R7 BPV2 PV2A 100k
+XV2A PV2A GV2A KV2A 12AX7
+R8 KV2A 0 1.5k
+C4 KV2A 0 25u
+XV2B BPV2 PV2A KV2B 12AX7
+R10 KV2B 0 56k
+
+* --- V3 ECC82: floating paraphase phase inverter (V3A 1-2-3, V3B 6-7-8) -------
+* Shared unbypassed 1.5 kOhm cathode resistor R16; V3B grid (pin 7) driven from
+* the R18/R19 (1 MOhm / 1 MOhm) summing junction across C11 and C12 outputs.
+R13 GV3A 0 1meg
+R14 BPV3 PV3A 220k
+XV3A PV3A GV3A KV3 12AU7
+R15 BPV3 PV3B 220k
+XV3B PV3B GV3B KV3 12AU7
+R16 KV3 0 1.5k
+R18 NGA GV3B 1meg
+R19 NGB GV3B 1meg
+
+* --- V4-V7: 4xEL34 cathode-biased push-pull output stage ----------------------
+C11 PV3A NGA 0.1u
+C12 PV3B NGB 0.1u
+R20 NGA 0 330k
+R21 NGB 0 330k
+
+R22 NGA G4 47k
+R29 NGA G5 47k
+R23 NGB G6 47k
+R30 NGB G7 47k
+
+R32 BP1 S45 470
+R28 BP1 S67 470
+
+R25 BP1 P4 100
+R36 BP1 P5 100
+R24 BP1 P6 100
+R31 BP1 P7 100
+
+XV4 P4 S45 G4 K4 EL34
+XV5 P5 S45 G5 K5 EL34
+XV6 P6 S67 G6 K6 EL34
+XV7 P7 S67 G7 K7 EL34
+
+R26 K4 0 270
+C13 K4 0 100u
+R33 K5 0 270
+C15 K5 0 100u
+R27 K6 0 270
+C14 K6 0 100u
+R34 K7 0 270
+C16 K7 0 100u

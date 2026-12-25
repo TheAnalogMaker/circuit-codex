@@ -295,6 +295,11 @@ UNCHECKED_NETWORKS = {
                 "ground across the 10 kOhm foot resistor rather than as a strapped "
                 "rheostat), plus the post-inverter differential Cut (250 kOhm, "
                 "0.0047 uF). No lab model.",
+    "ac80": "Cathode-follower-driven Top Boost Treble/Bass network (JMI OS/036: "
+            "100 kOhm slope R11, 50 pF treble cap C6, 1 MOhm log Treble pot RV2, "
+            "two 0.022 uF caps C7/C8, and a 1 MOhm log Bass pot RV3 wired as a "
+            "three-terminal divider to ground across the 10 kOhm foot resistor R12 "
+            "rather than as a strapped rheostat). No lab model.",
     "s1484": "One Bass + Treble network per channel, the same network drawn twice between "
              "V1 and V2: 100 kOhm into a 1 MOhm Bass pot bridged by 0.0015 uF and 0.02 uF "
              "with a 68 kOhm foot, 100 kOhm from the Bass wiper to the top of the Volume "
