@@ -17,7 +17,7 @@ BP2 = the 6973 screen rail behind the 1 kΩ dropper (screens sit on their own
 node, not tapped on the output-transformer primary); BP3 = the preamp and
 inverter rail behind the 15 kΩ dropper; B1A = V1A's local supply behind its
 100 kΩ dropper and 0.05 µF decoupling capacitor. The Valco Model 6400 drawing
-prints NO voltages of any kind, so no factory voltage is claimed anywhere on
+prints NO DC voltages, so no factory voltage is claimed anywhere on
 this sheet.
 
 The second triode half of V1 (pins 6, 7 and 8) does not appear anywhere on the
@@ -31,10 +31,11 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "s6400" / "schematic.kic
 s = Sch()
 
 # ============================ NOTES BAND =============================
-s.note('Rails: BP1 reservoir and output-transformer centre tap — BP2 6973 screens on their own node behind 1 kΩ (not tapped on the output transformer) — BP3 preamp and inverter rail behind 15 kΩ — B1A local decoupled V1A supply behind 100 kΩ. The Valco Model 6400 drawing prints no voltages of any kind; figures in parentheses are simulated from an assumed 369 V reservoir rail (see notes).')
+s.note('Rails: BP1 reservoir and output-transformer centre tap — BP2 6973 screens on their own node behind 1 kΩ (not tapped on the output transformer) — BP3 preamp and inverter rail behind 15 kΩ — B1A local decoupled V1A supply behind 100 kΩ. The Valco Model 6400 drawing prints no DC voltages; figures in parentheses are simulated from an assumed 369 V supply, borrowed from a different amplifier (see notes).')
 s.note('V1B (pins 6, 7 and 8 of V1) is not drawn anywhere on the Valco Model 6400 schematic. V1A (pins 1, 2 and 3) runs on grid-leak bias: 6.8 MΩ grid leak with cathode pin 3 tied directly to ground.')
 s.note('Neither 500 kΩ control prints a panel label, taper or rotation direction. The tone control (VR2) is drawn as a two-terminal variable resistor on the factory sheet (shown here with wiper strapped to the hot lug so clockwise is brighter); the volume control (VR1) supplies V2A\'s DC grid return.')
 s.note('V3 and V4 share one unbypassed 250 Ω · 7 W cathode resistor with no bias supply and no negative-feedback loop. On the factory sheet only V4 carries a 2.2 kΩ grid stopper (RGS4); V3 connects directly to its 0.01 µF coupler and 270 kΩ leak. The 10-inch 8 Ω speaker (550-3, marked "+" on its hot lead) is hardwired with no speaker jack drawn.')
+s.note('The factory sheet prints only pins 3, 7, 8 and 9 on the 6973s; pins 1 and 6 here come from the RCA basing.')
 s.note('Mains side and heaters: the 5 V rectifier filament winding (to V5 pins 2 and 8) and the centre-tapped 6.3 V heater winding (centre tap grounded) are omitted here — see the parts list. The factory drawing places PL1 across the 6.3 V heater winding and letters it "NE." (see notes). Do not build the 0.01 µF line-to-chassis capacitor (CGND): it predates grounded three-wire practice.')
 s.note('Designators are this site\'s own (functional: RL plate load, RK cathode bias, RD rail dropper, CF filter/decoupling cap); the factory drawing numbers only V1–V5, F1, E-3693A and E-6487.')
 

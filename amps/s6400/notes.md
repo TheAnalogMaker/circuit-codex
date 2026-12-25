@@ -1,16 +1,20 @@
 # S6400 — Supro S6400 Supreme-style
 
-The S6400 Supreme is the stripped-down end of Valco's 6973 line. Documented
-here from the undated factory schematic titled **Valco Model 6400**, it keeps
-the same Chicago house architecture as the larger 6161 and 1624T — a pair of
-**6973** beam power tubes on one shared cathode resistor, a **5Y3GT**
-rectifier, and a **paraphase** phase inverter — and strips away the second
-channel and the tremolo. What remains is one channel, three inputs, a volume
-knob, a tone knob, and a single 10-inch 8 Ω speaker.
+This small single-channel Valco amplifier keeps the plan of the larger 6161
+and 1624T — a pair of **6973** beam power tubes on one shared cathode resistor,
+a **5Y3GT** rectifier, and a **paraphase** phase inverter — without the second
+channel or the tremolo. What remains is one channel, three inputs, a volume
+control, a tone control, and a single 10-inch 8 Ω speaker.
 
-Two quirks on the factory drawing set this chassis apart even from its Valco
-siblings. The preamp uses only **half** of its 12AX7 (pins 1, 2 and 3; the
-other half is not drawn anywhere on the sheet) and runs that single triode on
+This circuit comes from one undated factory schematic titled **Valco Model
+6400**, with no layout page to compare it against. The title
+does not name Supro. We match it to the Supro S6400 Supreme in the Blue Book of Guitar Values by its number, its
+tubes, its single channel and its 10-inch speaker. The 1964 to 1968 dates and
+the 17 W rating come from that book, not from the drawing.
+
+Two things on the drawing differ from the 6161 and 1624T drawings. The preamp
+shows only **half** of its 12AX7 (pins 1, 2 and 3; the other half is not drawn
+anywhere on the sheet) and runs that single triode on
 **grid-leak bias** with its cathode grounded directly. And the output pair's
 shared 250 Ω · 7 W cathode resistor carries **no bypass capacitor**.
 
@@ -46,8 +50,8 @@ through 0.005 µF into a 270 kΩ / 12 kΩ voltage divider and through a **2.2 k�
 grid-stopper resistor to V4's control grid. The divider passes roughly 1/23.5
 of that drive to V2B's grid (pin 7). V2B (pins 6, 7 and 8) runs a matching
 270 kΩ plate load over an **unbypassed 3.9 kΩ** cathode resistor, which holds
-its voltage gain down to roughly 23× to balance the two sides without a shared
-cathode, tail resistor or feedback loop. V2B's plate couples through 0.01 µF
+its voltage gain down to about 21× in simulation. That nearly makes up for the
+divider, leaving V3's drive about 9% below V4's. V2B's plate couples through 0.01 µF
 into a 270 kΩ grid leak and straight to V3's control grid — unlike V4, V3 has
 no series grid stopper on the sheet.
 
@@ -74,43 +78,49 @@ not build that capacitor, as it predates modern three-wire grounded practice.
 
 ## Quirks on the factory drawing
 
-- **Unused second half of V1.** V1 is a dual-triode 12AX7, yet only pins 1, 2
+- **Second half of V1 not drawn.** V1 is a dual-triode 12AX7, yet only pins 1, 2
   and 3 are drawn. Valco's two-channel 6161 uses both halves of V1; this
-  single-channel model leaves pins 6, 7 and 8 undrawn rather than switching to
-  a single-triode bottle.
+  drawing does not show pins 6, 7 and 8 or say what they connect to.
 - **Pilot lamp lettered `NE.` across 6.3 V.** The factory schematic draws the
   pilot lamp directly across the `6.3 V. ~` heater winding and letters it
-  `NE.`. A neon lamp needs roughly 65–90 V AC to strike and cannot light on
-  6.3 V AC. Either production amplifiers used a 6.3 V incandescent lamp (such
-  as a #47) while the draftsman carried over the `NE.` label from mains-wired
-  Valco drawings, or the neon lamp was wired to the mains primary in hardware.
-  The schematic here reproduces the drawing's connection and lettering and flags
+  `NE.`. A neon lamp cannot strike on 6.3 V AC, so the lettering or the
+  connection must be wrong, and nothing on the drawing settles which. The schematic here reproduces the drawing's connection and lettering and flags
   the discrepancy rather than silently rewriting it.
 - **Asymmetric output couplers and grid stopper.** V2A drives V4 through
   0.005 µF and a 2.2 kΩ grid stopper into a 282 kΩ total divider return,
   whereas V2B drives V3 through 0.01 µF with no grid stopper into a 270 kΩ grid
   leak.
 
+- **Values that are hard to read.** The scan shows the tone capacitor as `01`
+  with no visible decimal point, the point in V1's `6.8 MEG.` grid leak is
+  filled in, and the last digit of the `.05` input capacitor is blotted. We
+  read them as 0.01 µF, 6.8 MΩ and 0.05 µF. The `.05` across V2A's cathode
+  resistor is clear.
+
 ## A note on operating points
 
-The Valco Model 6400 drawing prints **no voltages at all** — no tube-voltage
-chart and no annotated rail voltages — and no date or output wattage. Every
+The Valco Model 6400 drawing prints **no DC voltages at all** — no tube-voltage
+chart and no annotated rail voltages, only the 117 V mains and 6.3 V heater
+figures — and no date or output wattage. Every
 figure in the operating-point table on this page is therefore **simulated
 only**, with no printed chart values to compare against.
 
-To anchor the simulation, the reservoir rail (`BP1`) is driven at **369 V**,
-borrowed from published bench measurements on a surviving 1965 Supro 1624T
-carrying the same **E-3693A** power transformer, 5Y3GT rectifier, 20 µF / 1 kΩ
-/ 10 µF / 15 kΩ / 10 µF supply chain, and pair of 6973s on a 250 Ω shared
-cathode resistor. Because the S6400 drops the 1624T's second channel and
+To give the simulation a starting point, the reservoir rail (`BP1`) is assumed
+to be **369 V**. That figure was measured on a different amplifier, a 1965 Supro
+1624T, at its 6973 plates; its reservoir would sit a little higher. The 1624T
+has the same rectifier type, 20 µF / 1 kΩ / 10 µF / 15 kΩ / 10 µF supply chain,
+and pair of 6973s on a 250 Ω shared cathode resistor. The published 1624T
+redraw prints no transformer number, so we cannot say it shares this one's
+**E-3693A**; the 6161 drawing does print that number. Because the S6400 drops the 1624T's second channel and
 tremolo (one fewer 12AX7), its actual rails may sit a few volts higher at idle.
 Under that 369 V assumption:
 
 - The 6973 screens sit at **361.4 V** (336.2 V cathode-to-screen, just over the
   330 V design maximum for non-tapped screens) and the shared 250 Ω cathode
   sits at **25.3 V** (~101 mA for the pair, ~2.6 W in the 7 W resistor). That
-  puts roughly **16.4 W** into each 6973 plate (rated for 12 W design maximum),
-  running the pair just as hot as in the 6161 and 1624T.
+  puts roughly **16.4 W** into each 6973 plate (rated for 12 W design maximum).
+  Those figures follow from the assumed 369 V and are not measurements of
+  this model.
 - The paraphase inverter idles at **236.7 V / 2.5 V** on V2A and
   **199.0 V / 2.0 V** on V2B off a **337.0 V** rail.
 - **V1A plate caveat:** `P1A` simulates at **62.1 V** off its **262.7 V** local

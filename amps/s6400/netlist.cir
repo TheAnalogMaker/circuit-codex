@@ -14,11 +14,12 @@
 *
 * DC CONVENTIONS AND ASSUMPTIONS:
 *  - BP1 = 369 V INPUT ASSUMPTION. The Valco Model 6400 drawing prints NO
-*    voltages of any kind. 369 V is borrowed from a published measurement set
-*    taken on a surviving 1965 Supro 1624T sibling carrying the same E-3693A
-*    power transformer, 5Y3GT rectifier, 20 uF / 1 kOhm / 10 uF / 15 kOhm /
-*    10 uF supply chain, and pair of 6973 output tubes on a shared 250 Ohm
-*    cathode resistor (see voltages.yaml and notes.md). All downstream nodes
+*    DC voltages. 369 V is borrowed from a published measurement set taken on
+*    a surviving 1965 Supro 1624T: it was read at that amplifier's 6973
+*    plates. The 1624T has the same 5Y3 rectifier, 20 uF / 1 kOhm / 10 uF /
+*    15 kOhm / 10 uF supply chain, and pair of 6973s on a shared 250 Ohm
+*    cathode resistor; the published 1624T redraw prints no transformer
+*    number (see voltages.yaml and notes.md). All downstream nodes
 *    are DERIVED by simulation and reported informational only (chart: null).
 *  - Output-transformer primary DCR is omitted, so both 6973 plates (V3, V4)
 *    sit directly on BP1.

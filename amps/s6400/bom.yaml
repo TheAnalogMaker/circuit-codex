@@ -5,10 +5,10 @@
 # bottles (V1 to V5) and mains fuse (F1), and prints transformer part numbers
 # (E-3693A, E-6487), but prints no reference designators for any passive part,
 # potentiometer, jack, switch, or pilot lamp.
-notes: "Only one resistor carries a printed wattage (RKO, printed \"250/7W\"); every other resistor prints resistance only, with no wattage or tolerance. Capacitor working voltages are printed only on the three power-supply electrolytics (\"20-450\" and \"10-450\"); none of the signal, bypass, decoupling, or mains capacitors carries a printed voltage rating or dielectric type. Neither 500 kΩ control prints a panel label, taper, or rotation direction: the left control is drawn as a two-terminal variable resistor (tone) and the right as a three-terminal potentiometer (volume). The loudspeaker is drawn hardwired to the output-transformer secondary with no speaker jack."
+notes: "Only one resistor carries a printed wattage (RKO, printed \"250/7W\"); every other resistor prints resistance only, with no wattage or tolerance. Capacitor working voltages are printed only on the three power-supply electrolytics (\"20-450\" and \"10-450\"); none of the signal, bypass, decoupling, or mains capacitors carries a printed voltage rating or dielectric type. Neither 500 kΩ control prints a panel label, taper, or rotation direction: the left control is drawn as a two-terminal variable resistor (tone) and the right as a three-terminal potentiometer (volume). Resistor composition, capacitor type and jack size are this site's description, not the drawing's. The loudspeaker is drawn hardwired to the output-transformer secondary with no speaker jack."
 items:
   # --- bottles ---
-  - { ref: V1, part: "Tube", value: "12AX7", role: "Preamp — only one triode half (V1A, pins 1, 2 and 3) is drawn on the Valco Model 6400 sheet, grid-leak biased with pin 3 directly grounded; the second half (pins 6, 7 and 8) is unused and not drawn" }
+  - { ref: V1, part: "Tube", value: "12AX7", role: "Preamp — only one triode half (V1A, pins 1, 2 and 3) is drawn on the Valco Model 6400 sheet, grid-leak biased with pin 3 directly grounded; the second half (pins 6, 7 and 8) is not drawn" }
   - { ref: V2, part: "Tube", value: "12AX7", role: "Paraphase phase inverter — V2A driver (pins 1, 2 and 3) and V2B inverting half (pins 6, 7 and 8)" }
   - { ref: V3, part: "Power tube", value: "6973", role: "Push-pull beam-power output tube (lower bottle on the factory drawing, driven by V2B with no grid stopper; pins 3, 7, 8 and 9 printed)" }
   - { ref: V4, part: "Power tube", value: "6973", role: "Push-pull beam-power output tube (upper bottle on the factory drawing, driven by V2A through RGS4; pins 3, 7, 8 and 9 printed)" }
@@ -17,23 +17,23 @@ items:
   - { ref: T1, part: "Power transformer", value: "Valco E-3693A", role: "Mains transformer — 117 V primary, centre-tapped HT secondary (centre tap grounded), 5 V rectifier filament winding to V5 pins 2 and 8, and centre-tapped 6.3 V heater winding (centre tap grounded). The drawing prints the part number and no HT winding voltage" }
   - { ref: T2, part: "Output transformer", value: "Valco E-6487", role: "Push-pull output transformer — centre-tapped primary (centre tap to BP1 reservoir, ends to V4 and V3 plates) and secondary to the 8 Ω speaker with its cold lead grounded. No impedance ratio or primary DCR is printed" }
   # --- inputs (three 2-contact open-circuit jacks — no switching contacts drawn) ---
-  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Panel-marked Treble input; drawn as a two-contact non-switching jack (tip to CIN1, sleeve grounded)" }
-  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Panel-marked Bass input (upper); drawn as a two-contact non-switching jack (tip to RMX1, sleeve grounded)" }
-  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Panel-marked Bass input (lower); drawn as a two-contact non-switching jack (tip to RMX2, sleeve grounded)" }
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Treble input (lettered on the drawing); drawn as a two-contact non-switching jack (tip to CIN1, sleeve grounded)" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Bass input, upper (lettered on the drawing); drawn as a two-contact non-switching jack (tip to RMX1, sleeve grounded)" }
+  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Bass input, lower (lettered on the drawing); drawn as a two-contact non-switching jack (tip to RMX2, sleeve grounded)" }
   - { ref: CIN1, part: "Coupling capacitor", value: "0.005 µF", role: "Treble-jack input series capacitor into the mixing node" }
   - { ref: RMX1, part: "Carbon comp resistor", value: "47 kΩ", role: "Upper Bass-jack series mixing resistor into the mixing node" }
   - { ref: RMX2, part: "Carbon comp resistor", value: "47 kΩ", role: "Lower Bass-jack series mixing resistor into the mixing node" }
   - { ref: RMXG, part: "Carbon comp resistor", value: "47 kΩ", role: "Input mixing-node shunt resistor to ground, ahead of CIN2" }
-  - { ref: CIN2, part: "Coupling capacitor", value: "0.05 µF", role: "Input mixing node → V1A grid (pin 2); DC-isolates the grid-leak bias from the input jacks" }
+  - { ref: CIN2, part: "Coupling capacitor", value: "0.05 µF", role: "Input mixing node → V1A grid (pin 2); DC-isolates the grid-leak bias from the input jacks. The printed \".05\" is blotted, so its last digit is a probable reading" }
   # --- V1A preamp (grid-leak biased; V1B not drawn) ---
-  - { ref: RG1, part: "Carbon comp resistor", value: "6.8 MΩ", role: "V1A grid-leak bias resistor (printed \"6.8 MEG.\"), pin 2 to ground over directly grounded cathode pin 3" }
+  - { ref: RG1, part: "Carbon comp resistor", value: "6.8 MΩ", role: "V1A grid-leak bias resistor (read as \"6.8 MEG.\"; the decimal point is filled in on the scan), pin 2 to ground over directly grounded cathode pin 3" }
   - { ref: RL1, part: "Carbon comp resistor", value: "270 kΩ", role: "V1A plate load resistor" }
   - { ref: RD3, part: "Carbon comp resistor", value: "100 kΩ", role: "V1A local supply decoupling resistor, BP3 → B1A" }
   - { ref: CF4, part: "Film capacitor", value: "0.05 µF", role: "V1A local supply decoupling capacitor, B1A → ground" }
   # --- tone and volume controls ---
-  - { ref: CT1, part: "Film capacitor", value: "0.01 µF", role: "Tone treble-cut series capacitor off V1A plate" }
+  - { ref: CT1, part: "Film capacitor", value: "0.01 µF", role: "Tone treble-cut series capacitor off V1A plate. The scan shows \"01\" with no visible decimal point; read as \".01\"" }
   - { ref: CT2, part: "Capacitor", value: "0.001 µF", role: "Fixed high-frequency shunt capacitor at the tone control's top node to ground (printed \".001\")" }
-  - { ref: VR2, part: "Potentiometer", value: "500 kΩ", role: "Tone control — drawn as a two-terminal 500 kΩ variable resistor from the CT1/CT2 junction to ground (no panel label, taper or rotation direction printed; drawn with wiper tied to the hot lug so clockwise is brighter)" }
+  - { ref: VR2, part: "Potentiometer", value: "500 kΩ", role: "Tone control — drawn as a two-terminal 500 kΩ variable resistor from the CT1/CT2 junction to ground (no panel label, taper or rotation direction printed; our schematic ties the wiper to the hot lug, so clockwise is brighter there)" }
   - { ref: CV1, part: "Coupling capacitor", value: "0.005 µF", role: "V1A plate → Volume control (VR1 top lug)" }
   - { ref: VR1, part: "Potentiometer", value: "500 kΩ", role: "Volume control — top lug from CV1, bottom lug grounded, wiper direct to V2A grid (pin 2), supplying V2A's DC grid return (no panel label or taper printed)" }
   # --- V2 paraphase phase inverter ---
@@ -58,8 +58,8 @@ items:
   - { ref: RD2, part: "Resistor", value: "15 kΩ", role: "Supply dropper, BP2 screen node → BP3 preamp and inverter rail (printed \"15K\", no wattage printed)" }
   - { ref: CF3, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "Preamp and inverter rail filter capacitor on BP3 (printed \"10-450\")" }
   # --- mains side, pilot lamp, and speaker ---
-  - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Mains power switch (printed \"AC SWITCH\"), in series with F1 on one primary lead" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Mains power switch (printed \"AC SWITCH\"), in series with F1 on one primary lead" }
   - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse (printed \"F1\" and \"2 AMP.\"), between SW1 and the power-transformer primary" }
   - { ref: CGND, part: "Capacitor", value: "0.01 µF", role: "Line-to-chassis capacitor from the switched, fused primary lead to ground (printed \".01\", no voltage rating printed). Do not build this: it predates grounded three-wire practice" }
-  - { ref: PL1, part: "Pilot lamp", value: "NE.", role: "Pilot lamp drawn across the 6.3 V heater winding and lettered \"NE.\" on the factory sheet — a true neon lamp cannot strike at 6.3 V AC, so either a 6.3 V incandescent lamp (such as a #47) was fitted or \"NE.\" is a drafting carry-over from mains-wired Valco sheets (see notes)" }
+  - { ref: PL1, part: "Pilot lamp", value: "NE.", role: "Pilot lamp drawn across the 6.3 V heater winding and lettered \"NE.\" on the factory sheet — a true neon lamp cannot strike at 6.3 V AC, so the lettering or the connection must be wrong, and the drawing does not settle which (see notes)" }
   - { ref: "—", part: "Speaker", value: "10 in · 8 Ω · 550-3", role: "Single 10-inch 8 Ω loudspeaker hardwired to the output-transformer secondary (printed \"1-10 IN. 8 OHM SPKR. 550-3\", with a \"+\" mark at the hot terminal and no speaker jack drawn)" }
