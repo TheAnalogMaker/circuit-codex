@@ -469,3 +469,11 @@ Open: OS/065 prints no voltage at the first filter capacitor, so the simulation 
 anodes at the 320 V line. C31's value is lost on OS/065 and comes from the later OS/013. C41 and
 R69 are likely readings. The board drawing leaves out the vibrato parts and the jacks' switching
 contacts, and says so.
+
+### Later correction, 2026-12-25: Speed control
+
+The AA763 Deluxe comparison above missed a fault. The tremolo Speed control's wiper was joined to the
+wrong end lug. Fender's layout page joins the wiper and the counter-clockwise lug to the 100 kΩ
+resistor. The sheet now follows it. Only this control was compared again on 2026-12-25; the rest of
+the comparison is from 2026-12-24. The 6G4, 6G5 and AB763 Super had the same fault, and the same
+control was checked on their layout pages.
