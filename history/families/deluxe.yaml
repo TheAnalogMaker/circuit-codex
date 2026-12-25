@@ -152,29 +152,33 @@ models:
       - desc: "Wikipedia, 'Fender Deluxe Amplifier' — blackface Deluxe (AA763) 22 W, 12AT7 phase inverter, adjustable fixed bias; and the 1963 Deluxe Reverb spin-off with integrated spring reverb"
         url: "https://en.wikipedia.org/wiki/Fender_Deluxe_Amp"
   - designation: "AB763"
-    name: "Blackface Deluxe AB763 (non-reverb) and the Deluxe Reverb split"
+    name: "Blackface Deluxe AB763 (non-reverb)"
     years: { start: 1964, end: 1966 }
     wattage: 22
     output: "push-pull 2x6V6"
-    tubes: [12AX7, 12AX7, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+    tubes: [7025, 7025, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
     key_change: >-
-      The AB763 revision continues the bare non-reverb blackface Deluxe alongside
-      the reverb-equipped Deluxe Reverb sibling, which outlived and out-sold it.
-      The reverb branch is documented with the Deluxe Reverb line, where the AB763
-      circuit entry belongs since that drawing is specifically the Deluxe Reverb.
-      The non-reverb AB763 revision is not yet a separate documented circuit, so
-      this row is a timeline entry only.
-    circuit_ref: null
+      The second and final blackface non-reverb Deluxe revision (drawing C-FD)
+      keeps the seven-tube chassis, 22 W rating, GZ34 rectifier, and single
+      16 µF reservoir capacitor, while updating the circuit to match AB763
+      practice: both tone stacks move from 0.033 µF to 0.047 µF middle-leg
+      capacitors, the 12AT7 phase inverter adopts unbalanced 82 kΩ / 100 kΩ · 5%
+      plate loads and a 22 kΩ tail, both 6V6GT grids add 1.5 kΩ stoppers, and
+      the tremolo lamp driver taps the outer phase-shift ladder node over a
+      100 kΩ cathode resistor.
+    circuit_ref: "ab763-deluxe"
     sources:
+      - desc: "Fender, \"Deluxe-Amp AB763\" schematic and layout (drawing code C-FD). Supplies every component value, the printed voltage chart, and the transformer part numbers (125P23B / export 125P33A, 125C3A, 125A1A). Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/deluxe_ab763_schem.pdf"
       - desc: "Mojotone/Ampwares Fender field guide, 'Blackface Deluxe' (non-reverb) — AB763, 1963-1966, 22 W, two 6V6GT, GZ34, fixed bias with adjustable pot, Normal + vibrato channels"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-blackface-deluxe"
-      - desc: "Wikipedia, 'Fender Deluxe Amplifier' — blackface Deluxe (AA763) 22 W, 12AT7 phase inverter, adjustable fixed bias; and the 1963 Deluxe Reverb spin-off with integrated spring reverb"
+      - desc: "Wikipedia, 'Fender Deluxe Amplifier' — blackface Deluxe (AA763/AB763) 22 W, 12AT7 phase inverter, adjustable fixed bias; and the 1963 Deluxe Reverb spin-off with integrated spring reverb"
         url: "https://en.wikipedia.org/wiki/Fender_Deluxe_Amp"
 notes: >-
   Tweed sub-circuit dating (5A3/5B3/5C3/5D3) is approximate; the field guide brackets
   the wide-panel trio to 1953-1955 without firm per-circuit boundaries, so the ranges
   above are defensible spans. Early published power figures (~10-14 W) are loose
   factory-era ratings, not measured output; the wattage is left blank where only such
-  figures exist. The AA763 and AB763 rows deliberately cover only the non-reverb Deluxe
-  and the moment of the reverb split — the Deluxe Reverb line's own page carries the
-  reverb branch, and the AB763 circuit entry with it.
+  figures exist. The AA763 and AB763 rows cover the non-reverb Deluxe line; the
+  reverb-equipped Deluxe Reverb branch lives on its own family page alongside its
+  reverb AB763 circuit entry.

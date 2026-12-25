@@ -1,0 +1,33 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ab763-deluxe"
+name_style: "Blackface Deluxe-style"
+family: blackface
+era:
+  start: 1964
+  end: 1966
+wattage: 22
+tubes: [7025, 7025, 12AX7, 12AT7, 6V6GT, 6V6GT, GZ34]
+topology:
+  rectifier: { kind: tube, type: "GZ34" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: tb
+lineage:
+  derived_from: ["aa763-deluxe"]
+  influenced: []
+conventions:
+  designators: functional
+  notation: us
+sources:
+  - desc: "Fender, \"Deluxe-Amp AB763\" schematic and layout (drawing code C-FD). Supplies every component value, the printed voltage chart, the socket pinouts and pot wiring, and the transformer and choke part numbers (power transformer 125P23B, export 125P33A; choke 125C3A; output transformer 125A1A). Neither page prints a date or an output power; the sheet notes specify voltages measured to ground with an electronic voltmeter within ±20%, ½ W 10% resistors, and capacitors rated at least 400 V unless marked otherwise. Both channel tubes are labelled 7025 (a low-noise 12AX7 equivalent), and boxed node [C] joins the Normal and Vibrato second-stage cathodes onto a single 820 Ω resistor and 25 µF capacitor. Differences between the two pages: the schematic prints +88.5 V at the phase-inverter tail junction while the layout omits it; the schematic draws both Bass pots as two-terminal variable resistors while the layout shows their lugs and leaves the clockwise lug bare; the schematic letters +420 V after the standby switch while the layout letters it ahead of the switch; the layout adds part code 2-35 on the 50 kΩ-RA Intensity pot, labels Speed 3.0 M RA with the counter-clockwise lug and wiper strapped, omits the filter capacitors, supply droppers and transformer numbers, and adds wire colours and 117 V AC at the mains cord. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/deluxe_ab763_schem.pdf"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Blackface Deluxe\" (non-reverb). Supplies the 1963–1966 blackface non-reverb Deluxe production span (with 1964–1966 for the AB763 revision after AA763) and the 22 W nominal power rating."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-blackface-deluxe"
+  - desc: "RCA, 12AT7 data sheet (March 1, 1954). Supplies the tabulated Class A1 characteristics for the site's open (CC0) 12AT7 tube model used for the phase inverter."
+    url: "https://frank.pocnet.net/sheets/049/1/12AT7.pdf"
+verification:
+  status: draft
+added: 2026-12-24
+sections:
+  V3: "excluded — the tremolo bottle: a running phase-shift oscillator and its optocoupler lamp driver; neither has a static operating point, and their plate loads return to node [A], the driven screen node BP1, so no gated node moves"
+contributors: [TheAnalogMaker]
