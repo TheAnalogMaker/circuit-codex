@@ -1,0 +1,35 @@
+# Printed DC voltages read directly from Sears, Roebuck & Co. schematic
+# "SILVERTONE MUSICAL INSTRUMENT AMPLIFIER MODEL 1483 (CH. 185.11030)" (see
+# meta.yaml). Voltages are lettered directly beside the circuit nodes rather
+# than in a table; the sheet's third note specifies chassis-referenced readings
+# taken with a 20,000 Ω/V voltmeter. No tolerance is printed, so the corpus's
+# ±20% convention applies to every gated node below.
+#
+# RAILS. Reservoir node B1 (C16) is DRIVEN at the printed 360 V; B2 (screens at
+# C15c, printed 345 V), B3 (V3 driver rail at C15b, unprinted) and B4 (V1/V2
+# preamp rail at C15a, unprinted) are DERIVED through R37 (1.5 kΩ · 1 W), R36
+# (15 kΩ) and R35 (68 kΩ).
+#
+# OUTPUT PLATES. Sears prints 230 Ω beside each half-primary of output
+# transformer T1. Modelling both 230 Ω halves (ROT1, ROT2) drops B1 (360 V) to
+# 349.0 V at the 6L6GC plates against the printed 350 V (−0.3%).
+source: "Sears, Roebuck & Co., 'SILVERTONE MUSICAL INSTRUMENT AMPLIFIER MODEL 1483 (CH. 185.11030)' schematic (voltages lettered on the nodes, measured to chassis with a 20,000 Ω/V meter). Printed: C16 reservoir and T1 centre tap 360 V (driven here), C15C and V4/V5 screens 345 V, V4/V5 plates 350 V each, V4/V5 shared cathode 29 V, V3 6CG7 plates 160 V each and shared cathode 7.3 V, V2 pin 1 (cathodyne plate) 140 V and R24/R23 tap 30 V, V2 pin 6 (mixer plate) 135 V and pin 8 (cathode) 1.1 V, V1 pin 6 and pin 1 (Ch. 1 & Ch. 2 plates) 115 V each and pin 8 / pin 3 (cathodes) 1 V each."
+nodes:
+  B1:     { chart: null, note: "informational — DRIVEN INPUT at the printed 360 V (5Y3GT cathode, C16 16 µF reservoir and T1 output-transformer centre tap)" }
+  B2:     { chart: 345, tol_pct: 20, note: "6L6GC screen node at C15c (20 µF) after R37 (1.5 kΩ · 1 W); feeds V4 and V5 pin 4 directly with no screen stoppers" }
+  B3:     { chart: null, note: "informational — V3 6CG7 driver supply rail at C15b (10 µF) after R36 (15 kΩ); no voltage printed on the factory drawing" }
+  B4:     { chart: null, note: "informational — V1 and V2 preamp supply rail at C15a (5 µF) after R35 (68 kΩ); no voltage printed on the factory drawing" }
+  PL:     { chart: 350, tol_pct: 20, note: "both 6L6GC plates (V4 and V5 pin 3), printed 350 V each; derived from 360 V through Sears's printed 230 Ω per T1 half-primary (ROT1, ROT2)" }
+  KOUT:   { chart: 29, tol_pct: 20, note: "shared V4/V5 6L6GC cathode (pin 8) over unbypassed R40 (270 Ω · 5 W); printed 29 V implies 107.4 mA total cathode current (simulated 101.5 mA)" }
+  P3A:    { chart: 160, tol_pct: 20, note: "V3 pin 1 (upper 6CG7 push-pull driver plate), 100 kΩ load R33 off derived rail B3" }
+  P3B:    { chart: 160, tol_pct: 20, note: "V3 pin 6 (lower 6CG7 push-pull driver plate), 100 kΩ load R34 off derived rail B3" }
+  K3:     { chart: 7.3, tol_pct: 20, note: "V3 shared cathode (pins 3 and 8) over unbypassed R32 (2.2 kΩ); largest residual (−19.3%), matching the 6CG7 model's low-voltage current under-prediction and the sheet's own dropper-chain arithmetic (see notes.md)" }
+  P2B:    { chart: 140, tol_pct: 20, note: "V2 pin 1 (cathodyne split-load phase-inverter plate), 68 kΩ load R25 off derived rail B4" }
+  K2B:    { chart: null, note: "informational — V2 pin 3 (cathodyne cathode above bias resistor R24 2.2 kΩ); the drawing prints the R24/R23 tap below it, not pin 3" }
+  K2BTAP: { chart: 30, tol_pct: 20, note: "cathodyne cathode-side output tap (junction of R24 2.2 kΩ, R23 68 kΩ to chassis, R12 1 MΩ grid return and C14 0.01 µF to V3 pin 7)" }
+  P2A:    { chart: 135, tol_pct: 20, note: "V2 pin 6 (mixer amplifier plate), 68 kΩ load R9 off derived rail B4" }
+  K2A:    { chart: 1.1, tol_pct: 20, note: "V2 pin 8 (mixer amplifier cathode), unbypassed 2.2 kΩ resistor R41" }
+  P1A:    { chart: 115, tol_pct: 20, note: "V1 pin 6 (Channel One plate), 100 kΩ load R10 off derived rail B4" }
+  K1A:    { chart: 1, tol_pct: 20, note: "V1 pin 8 (Channel One cathode), 2.2 kΩ resistor R7 bypassed by C1 (25 µF · 25 V)" }
+  P1B:    { chart: 115, tol_pct: 20, note: "V1 pin 1 (Channel Two plate), 100 kΩ load R11 off derived rail B4" }
+  K1B:    { chart: 1, tol_pct: 20, note: "V1 pin 3 (Channel Two cathode), 2.2 kΩ resistor R8 bypassed by C20 (25 µF · 25 V)" }

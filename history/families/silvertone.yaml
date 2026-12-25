@@ -13,10 +13,13 @@ summary: >-
   gives each channel its own Bass and Treble instead of sharing a network; sums
   the channels through resistors into a mixer node; and, in the larger amplifiers,
   reaches for a nine-pin 6CG7 where an American maker would have reached for a
-  12AX7 or a 12AT7. Two habits are more distinctive still. The supplies are
-  solid-state early and unusually — a stacked capacitor multiplier building a high rail out of low-voltage electrolytics. And the tremolo is optical: a neon lamp facing a
-  photocell inside a sealed module, which is what gives these amplifiers their
-  slow, soft modulation instead of the era's usual chop. Sears sold them by
+  12AX7 or a 12AT7. Two habits are more distinctive still in the big piggyback
+  heads. Their supplies are solid-state early and unusually — a stacked
+  capacitor multiplier building a high rail out of low-voltage electrolytics
+  (the smaller combos and the 1483 bass head keep rectifier valves). And the
+  tremolo is optical: a neon lamp facing a photocell inside a sealed module,
+  which is what gives these amplifiers their slow, soft modulation instead of
+  the era's usual chop. Sears sold them by
   catalogue, cheaply, in enormous numbers, which is the other reason they matter —
   more players learned on one of these than on anything with a nameplate.
 models:
@@ -113,21 +116,34 @@ models:
           the Fall/Winter 1968 catalogue.
         url: "https://www.silvertoneworld.net/amplifiers/1481/1481.html"
 
-  - designation: "Model 1483"
+  - designation: "185.11030"
     name: "Model 1483 bass amplifier"
     years: { start: 1963, end: 1967 }
     wattage: 23
-    output: null
-    tubes: null
+    output: "push-pull 2×6L6GC"
+    tubes: [12AX7, 12AX7, 6CG7, 6L6GC, 6L6GC, 5Y3GT]
     key_change: >-
       The Danelectro-built bass amplifier of the line, listed in the
       Spring/Summer 1965 catalogue simply as "The Bass Amplifier" and for much
-      of its life paired with the Silvertone 1444 bass. It is rated at 23 W. Players have long
-      used it for guitar as well. No drawing was read for it here, so no valve
-      list or chassis number is claimed, and the row is filed under the model
-      number.
-    circuit_ref: null
+      of its life paired with the Silvertone 1444 bass. Rated at 23 W in the
+      catalogue, it uses two 12AX7s, a 6CG7 ("6FQ7 or 6CG7"), two cathode-biased
+      6L6GCs on a single unbypassed 270 Ω resistor, and — unlike the 1484 and
+      1485 — a conventional 5Y3GT rectifier valve off a 360-0-360 V secondary.
+      Each channel carries its own passive Treble, Bass and Volume network
+      ahead of the mixer; a 12AX7 cathodyne phase inverter feeds the 6CG7
+      push-pull driver; a grid-shorting switch (SW2) mutes output drive; and an
+      unmarked shunt choke (CH1) sits directly across the 8 Ω speaker secondary.
+      Players have long used it for guitar as well.
+    circuit_ref: "s1483"
     sources:
+      - desc: >-
+          Sears, Roebuck & Co., "SILVERTONE MUSICAL INSTRUMENT AMPLIFIER MODEL
+          1483 (CH. 185.11030)" schematic. Supplies the chassis number, the
+          six-tube complement (two 12AX7, 6FQ7 or 6CG7, two 6L6GC, 5Y3GT),
+          every component value, the printed node voltages and the transformer
+          winding resistances. Not reproduced here; archived at Schematic
+          Heaven.
+        url: "https://schematicheaven.net/bargainbin/silvertone1483.pdf"
       - desc: >-
           Silvertone World (collector archive), "Model 1483" page. Supplies the
           23 W rating, the Spring/Summer 1965 catalogue name "The Bass
@@ -171,15 +187,15 @@ models:
         url: "https://www.silvertoneworld.net/amplifiers/1485/1485.html"
 notes: >-
   Sears's service literature identifies each amplifier by a chassis number as
-  well as a catalogue model number. This page files its rows by chassis number where one has been read
-  off a drawing (185.11040 for the 1484, 185.11020 for the 1482), and by the
-  catalogue model number where it has not. Dates come from the Sears
-  catalogue seasons the models appeared in, as collected by the Silvertone
-  World archive.
+  well as a catalogue model number. This page files its rows by chassis number
+  where one has been read off a drawing (185.11040 for the 1484, 185.11030 for
+  the 1483, 185.11020 for the 1482), and by the catalogue model number where it
+  has not. Dates come from the Sears catalogue seasons the models appeared in,
+  as collected by the Silvertone World archive.
 
   The summary's two Danelectro habits, the stacked solid-state supply and the
-  optical tremolo, belong to the larger amplifiers. The 1484 and 1485 have no
-  rectifier valve; the small 1481 and 1482 keep a 6X4, and the 1482 runs its
-  tremolo from a 6AU6 oscillator. The 1481 and 1482 drawings read here are
-  modern redraws; the 1485 drawing is a scanned period copy without a title
-  block, not a titled factory sheet.
+  optical tremolo, belong to the big guitar piggyback heads. The 1484 and 1485
+  have no rectifier valve; the 1483 bass amplifier uses a 5Y3GT, the small 1481
+  and 1482 keep a 6X4, and the 1482 runs its tremolo from a 6AU6 oscillator.
+  The 1481 and 1482 drawings read here are modern redraws; the 1485 drawing is
+  a scanned period copy without a title block, not a titled factory sheet.

@@ -2032,6 +2032,33 @@ stages:
     or impedance printed
   sim_ip_ma: 39.5255
   sim_ig2_ma: 3.2859
+- amp: 's1483'
+  name_style: Silvertone 1483-style
+  tube: '6L6GC'
+  tube_lettered: '6L6GC'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: PL
+  plate_v: 349.008
+  screen_node: B2
+  screen_v: 344.244
+  cathode_node: KOUT
+  cathode_v: 27.411
+  rk_total: 270.0
+  rk_per_tube: 540.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 230.0
+  ot_primary_approx: false
+  ot_primary_note: '230+230 Ω : 8 Ω — Push-pull output transformer, centre-tapped primary printed 230
+    Ω per half (primary impedance not printed), 8 Ω secondary (''V.C. 8Ω'')'
+  sim_ip_ma: 47.7897
+  sim_ig2_ma: 2.9714
 - amp: 's1484'
   name_style: Silvertone Twin Twelve-style
   tube: '6L6GC'
