@@ -1,0 +1,40 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac15-second"
+name_style: "British-style AC15 Second Circuit (OS/005)"
+family: vox
+era:
+  start: 1959
+  end: 1960
+wattage: 15
+tubes: [EF86, ECF82, 12AX7, EL84, EL84, EZ81]
+topology:
+  rectifier: { kind: tube, type: "EZ81" }
+  bias: cathode
+  phase_inverter: long-tailed-pair
+  tone_stack: single-knob   # each channel carries its own passive treble-cut tone control (no shared Top Cut yet)
+lineage:
+  derived_from: []
+  influenced: ["ac15"]
+conventions:
+  notation: uk
+  designators: functional   # OS/005 prints no reference designators; functional designators carry role codes (RD1 dropper, RL1 anode load, CK1 cathode bypass)
+sources:
+  - desc: "JMI (The Jennings Organ Co.), \"AC/15 AMPLIFIER Nº 2 (CIRCUIT)\" (drawing OS/005, dated 4 December 1959). Supplies every component value, valve designation and pin number (EF86, ECF82, 12AX7, two EL84 and EZ81), the dual-channel inputs and per-channel tone controls, the Vibravox Unit No. 2 B9G plug-in tremolo circuit, the 100 Ω EL84 anode stoppers and the power-supply ratings (300-0-300 V at 120 mA, 8 H at 120 mA, 16+16 µF at 450 V, 6.3 V at 3 A, 250/230/200 V primary taps). The drawing prints no reference designators, no DC voltage figures, no transformer part numbers or output primary impedance, no film-capacitor voltage ratings and no resistor wattages other than the 130 Ω 8 W EL84 cathode resistor; on the available scan, the final digit of the Channel I tone capacitor (read as 0.022 µF) and the second zero of the fourth 0.005 µF Channel II coupling capacitor are partially broken. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/voxamps/ac151959.pdf"
+  - desc: "Vox AC30 history archive, \"Jennings Musical Industries, Vox AC15, the second circuit\". Supplies production context for drawing OS/005: built from late 1959 into 1960 in a short run of roughly two hundred amplifiers between the AC1/15 and the April 1960 third circuit (OA/031), with the Vibravox unit housed in a separate plug-in box."
+    url: "https://www.voxac30.org.uk/vox_ac15_second_circuit.html"
+  - desc: "RCA, 6U8-A data sheet (DATA 1–3, dated 1-61), \"Medium-Mu Triode—Sharp-Cutoff Pentode\". Exact EIA electrical and 9AE basing equivalent of the Mullard/Philips ECF82; supplies the anchor points and average-characteristics curves behind the site's open (CC0) ECF82P and ECF82T models."
+    url: "https://frank.pocnet.net/sheets/049/6/6U8A.pdf"
+  - desc: "Philips/Mullard, EF86 data sheet, January 1970 (\"A.F. Pentode\"). Supplies the anchor and noval basing behind the site's open (CC0) EF86 tube model."
+    url: "https://frank.pocnet.net/sheets/010/e/EF86.pdf"
+  - desc: "Philips/Mullard, EL84 data sheet, January 1969 (\"A.F. Output Pentode\"). Supplies the anchor and noval basing behind the site's open (CC0) EL84 tube model."
+    url: "https://frank.pocnet.net/sheets/010/e/EL84.pdf"
+  - desc: "Philips, EZ81 data sheet, January 1970 (\"Double Anode Rectifying Tube\"). Supplies the basing and anode characteristic behind the site's open (CC0) EZ81 tube model."
+    url: "https://frank.pocnet.net/sheets/010/e/EZ81.pdf"
+verification:
+  status: draft   # OS/005 prints no DC voltages anywhere on the drawing; operating point is simulated from an assumed +315 V post-choke rail (matching the later OA/031 AC15's printed post-choke rail on the same 300-0-300 V / EZ81 / 16+16 µF / choke supply) and cannot be compared against a factory voltage chart.
+added: 2026-12-25
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V2A: "excluded — the pentode half of the ECF82 (pins 2, 3, 6, 7), running as the three-stage RC phase-shift tremolo oscillator of the Vibravox Unit No. 2; a running oscillator has no static DC operating point"

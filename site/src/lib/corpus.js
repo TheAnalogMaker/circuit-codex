@@ -1437,6 +1437,18 @@ const TONE_STACK_GATE_EXTRAS = [
     id: '6161', kind: 'single-knob', wiring: 'treble-cut',
     refs: { tonePot: 'VR3', cutCap: 'CT2' },
   },
+  {
+    // JMI OS/005 (AC15 second circuit) carries an independent passive treble-cut
+    // control on each channel: 0.022 uF + 250 kOhm linear off the ECF82 triode
+    // anode on Channel I, and 500 kOhm linear + 0.01 uF off the EF86 grid on
+    // Channel II. Both are walked here.
+    id: 'ac15-second', kind: 'single-knob', wiring: 'treble-cut', channel: 'channel 1',
+    refs: { tonePot: 'VR4', cutCap: 'CT2' },
+  },
+  {
+    id: 'ac15-second', kind: 'single-knob', wiring: 'treble-cut', channel: 'channel 2',
+    refs: { tonePot: 'VR1', cutCap: 'CT1' },
+  },
   // Two-knob networks the wiring gate walks lug for lug but this lab has NO
   // model for as drawn (TONE_STACK_UNMODELLED_WIRINGS). Declared so the drawings
   // are compared against their factory sheets; never plotted as the blackface

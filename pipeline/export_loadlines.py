@@ -148,8 +148,9 @@ def read_deck(path: Path) -> list[list[str]]:
 
 
 def find_output_stage(rows: list[list[str]]) -> dict | None:
-    """Locate the output stage: every X-instance of a power tube, grouped by the
-    (plate, cathode) pair they share. Returns None for circuits with no power tube."""
+    """Locate the output stage: every X-instance of the output power tube model
+    (grouping by model so per-tube anode stoppers or split cathode resistors do
+    not split a push-pull pair). Returns None for circuits with no power tube."""
     tubes = []
     for t in rows:
         if not t[0].upper().startswith("X") or len(t) != 6:
@@ -161,10 +162,11 @@ def find_output_stage(rows: list[list[str]]) -> dict | None:
     if not tubes:
         return None
     first = tubes[0]
-    same = [x for x in tubes
-            if x["plate"] == first["plate"] and x["cathode"] == first["cathode"]]
+    same = [x for x in tubes if x["model"] == first["model"]]
     return {"tubes": same, "n": len(same), "model": first["model"],
             "plate": first["plate"], "cathode": first["cathode"],
+            "plates": [x["plate"] for x in same],
+            "cathodes": [x["cathode"] for x in same],
             "screens": [x["screen"] for x in same],
             "grids": [x["grid"] for x in same]}
 
@@ -329,7 +331,7 @@ def grid_supply_rail(rows: list[list[str]], stage: dict,
     # keep a grid node out. A rail that *is* a negative source stays eligible even
     # if a grid sits directly on it, so the guard can never manufacture a false
     # "unresolved" out of a netlist that omits a grid leak.
-    electrodes = ({stage["plate"], stage["cathode"]}
+    electrodes = (set(stage["plates"]) | set(stage["cathodes"])
                   | set(stage["grids"]) | set(stage["screens"])) - negative
     hops = [_resistive_hops(adj, g) for g in dict.fromkeys(stage["grids"])]
     common = set(hops[0]).intersection(*(set(h) for h in hops[1:]))

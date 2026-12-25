@@ -1494,6 +1494,33 @@ stages:
   ot_primary_note: Haddon OA 063 · push-pull EL84 primary · 8 Ω / 15 Ω secondary taps — Output transformer
   sim_ip_ma: 38.9545
   sim_ig2_ma: 4.0605
+- amp: 'ac15-second'
+  name_style: British-style AC15 Second Circuit (OS/005)
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: P4
+  plate_v: 311.1
+  screen_node: BP1
+  screen_v: 315.0
+  cathode_node: KOUT
+  cathode_v: 11.198
+  rk_total: 130.0
+  rk_per_tube: 260.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull EL84 primary · 15 Ω / 8 Ω / 0 Ω secondary taps — Output transformer (primary
+    impedance and part number not printed on OS/005)
+  sim_ip_ma: 39.0001
+  sim_ig2_ma: 4.0689
 - amp: 'ac30'
   name_style: Vox AC30/6-style
   tube: 'EL84'

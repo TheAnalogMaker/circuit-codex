@@ -1,0 +1,28 @@
+# JMI drawing OS/005 ("AC/15 AMPLIFIER No 2 (CIRCUIT)", dated 4-12-59) prints
+# NO DC operating voltages anywhere on the sheet. Every node below is therefore
+# simulated informationally (chart: null) from an assumed +315 V post-choke HT
+# rail (BP1), chosen to match the printed +315 V post-choke rail of the later
+# JMI OA/031 AC15 on the same 300-0-300 V / EZ81 / 16+16 µF / choke power
+# supply.
+#
+# Note on BPR: the excluded ECF82 pentode oscillator (V2A) takes its 220 kΩ
+# anode load and 330 kΩ / 100 kΩ screen divider from BPR through B9G pin 1.
+# With the Vibravox unit unplugged (or V2A omitted from DC simulation), BPR
+# sits higher than it would with V2A drawing quiescent current through the
+# 47 kΩ dropper RD2 (~247 V simulated here, versus ~195 V with V2A loaded).
+source: "JMI drawing OS/005, 'AC/15 AMPLIFIER No 2 (CIRCUIT)', dated 4-12-59 — no DC voltage figures are printed anywhere on the drawing. Simulated voltages below are informational only, driven from an assumed +315 V post-choke rail BP1."
+nodes:
+  BPP:  { chart: null, note: "phase-inverter supply rail, after the 47 kΩ dropper RD1 from the assumed +315 V post-choke rail (8 µF 500 V smoothed)" }
+  BPR:  { chart: null, note: "preamp and Vibravox supply rail, after the 47 kΩ dropper RD2 from the assumed +315 V post-choke rail (8 µF 500 V smoothed); runs higher here because the excluded ECF82 pentode oscillator (V2A) is not drawing current through RD2" }
+  PEF:  { chart: null, note: "EF86 (V1) anode — 470 kΩ load from BPR, Channel II preamp" }
+  SEF:  { chart: null, note: "EF86 (V1) screen grid (pin 1) — 1 MΩ / 220 kΩ divider from BPR (180 kΩ DEEP resistor open at the tremolo footswitch)" }
+  KEF:  { chart: null, note: "EF86 (V1) cathode (pin 3, with g3 pin 8 strapped) — 1.5 kΩ bypassed by 25 µF 12 V" }
+  P2B:  { chart: null, note: "ECF82 triode half (V2B, pin 1) anode — 220 kΩ load from BPR, Channel I preamp" }
+  K2B:  { chart: null, note: "ECF82 triode half (V2B, pin 8) cathode — 820 Ω bypassed by 25 µF 12 V" }
+  P3A:  { chart: null, note: "12AX7 phase-inverter (V3A) anode — 100 kΩ 5% load from BPP, Channel II side" }
+  P3B:  { chart: null, note: "12AX7 phase-inverter (V3B) anode — 100 kΩ 5% load from BPP, Channel I side" }
+  K3:   { chart: null, note: "12AX7 phase-inverter shared cathode, above the 1 kΩ cathode resistor RTAIL" }
+  J3:   { chart: null, note: "12AX7 phase-inverter tail junction over the 47 kΩ tail RT2 — DC return for both 1 MΩ grid leaks" }
+  P4:   { chart: null, note: "EL84 (V4, upper) anode (pin 7) — through its 100 Ω anode stopper RA1 from BP1 (OT primary DCR omitted)" }
+  P5:   { chart: null, note: "EL84 (V5, lower) anode (pin 7) — through its 100 Ω anode stopper RA2 from BP1 (OT primary DCR omitted)" }
+  KOUT: { chart: null, note: "shared EL84 cathode (V4/V5 pins 3) over the single 130 Ω 8 W resistor RKO (50 µF 50 V bypass)" }
