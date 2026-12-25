@@ -359,6 +359,21 @@ def main() -> int:
     failures += check("7199T", "Ia", r["ia0"], 9.0e-3, TOL_I)
     failures += check("7199T", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2100e-6, TOL_GM)
 
+    # ECF82 / 6U8A: dissimilar dual-section bottle — both subckts live in models/ecf82.inc.
+    print("ECF82P @ Va=125, Vg2=110, Vg1=-1:")
+    r = run_bench(PENTODE_BENCH.format(name="ECF82P", inc=MODELS / "ecf82.inc",
+                                       vp=125, vg2=110, vg1=-1.0,
+                                       vg_hi=-0.95, vg_lo=-1.05))
+    failures += check("ECF82P", "Ia", r["ia0"], 9.5e-3, TOL_I)
+    failures += check("ECF82P", "Ig2", r["ig2"], 3.5e-3, TOL_I)
+    failures += check("ECF82P", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 5000e-6, TOL_GM)
+
+    print("ECF82T @ Va=125, Vg=-1:")
+    r = run_bench(TRIODE_BENCH.format(name="ECF82T", inc=MODELS / "ecf82.inc",
+                                      vp=125, vg=-1.0,
+                                      vg_hi=-0.95, vg_lo=-1.05))
+    failures += check("ECF82T", "Ia", r["ia0"], 13.5e-3, TOL_I)
+    failures += check("ECF82T", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 7500e-6, TOL_GM)
     print("EZ80 @ Va=22.81 (per anode, implied by Philips 4-row system fit):")
     r = run_bench(RECT_BENCH.format(name="EZ80", inc=MODELS / "ez80.inc", va=22.81))
     failures += check("EZ80", "Ia", r["ia0"], 90e-3, TOL_I)

@@ -1121,6 +1121,70 @@ Cak A K 4p
     # emit_pentode/emit_triode use fit.name as the .subckt name (7199P / 7199T).
     (MODELS_DIR / "7199.inc").write_text(txt)
 
+    # ---- ECF82 / 6U8A (medium-mu triode + sharp-cutoff pentode, the Vox AC15
+    #      second-circuit OS/005 Channel I preamp + Vibravox oscillator bottle):
+    #      TWO dissimilar amplifying sections in one 9-pin miniature envelope
+    #      (basing 9AE). Fitted independently from the RCA 6U8-A data sheet
+    #      (DATA 1-3, 1-61; exact EIA electrical and basing equivalent of the
+    #      Mullard/Philips ECF82) and emitted as ECF82P (P G2 G1 K) and
+    #      ECF82T (P G K) in models/ecf82.inc. Never alias another tube.
+    #
+    # Triode unit: Class A1 characteristics print Va=125 V, Vg=-1 V ->
+    # Ia=13.5 mA, gm=7500 umho, mu=40, rp=5400 ohm (gm*rp = 40.5). Single-anchor
+    # fit at that point.
+    tecf82 = fit_triode("ECF82T", mu=40.0, vp=125.0, vg=-1.0, ia=13.5e-3, gm=7500e-6)
+    #
+    # Pentode unit: Class A1 characteristics print one complete operating column
+    # (Va=125 V, Vg2=110 V, Vg1=-1 V -> Ia=9.5 mA, Ig2=3.5 mA, gm=5000 umho,
+    # rp=200 kohm) and NO grid-No.1-to-grid-No.2 amplification factor. MU is
+    # solved from the sheet's own average-characteristics charts at Eb=125 V,
+    # Ec2=110 V (plate family 92CM-7869R1 and transfer curves 92CM-10902, which
+    # agree with each other and reproduce the tabulated anchor at Ec1=-1 V),
+    # reading Ib and Ic2 at Ec1=0/-2/-3 V. The tabulated anchor is reproduced
+    # exactly; curve readings are approximate and residuals are published.
+    pecf82_anchor = dict(vp=125.0, vg2=110.0, vg1=-1.0,
+                         ia=9.5e-3, ig2=3.5e-3, gm=5000e-6)
+    pecf82_ia_rows = [(125.0, 110.0, -1.0, 9.5e-3),
+                      (125.0, 110.0, 0.0, 15.2e-3),
+                      (125.0, 110.0, -2.0, 5.4e-3),
+                      (125.0, 110.0, -3.0, 2.6e-3)]
+    pecf82_ig2_rows = [(110.0, -1.0, 3.5e-3),
+                       (110.0, 0.0, 6.3e-3),
+                       (110.0, -2.0, 1.8e-3),
+                       (110.0, -3.0, 0.8e-3)]
+    muecf82 = solve_pentode_mu(**pecf82_anchor,
+                               ia_rows=pecf82_ia_rows, ig2_rows=pecf82_ig2_rows)
+    pecf82 = fit_pentode("ECF82P", mu=muecf82, **pecf82_anchor)
+    src_ecf82 = ("RCA 6U8-A data sheet, DATA 1–3, 1-61 (Medium-Mu Triode—Sharp-Cutoff "
+                 "Pentode; EIA equivalent of Mullard/Philips ECF82, identical basing 9AE); "
+                 "https://frank.pocnet.net/sheets/049/6/6U8A.pdf")
+    txt = common_header(
+        "ECF82 / 6U8A medium-mu triode / sharp-cutoff pentode (TWO sections)",
+        "triode Va=125 V, Vg=-1 V -> Ia=13.5 mA, gm=7500 umho, mu=40; "
+        "pentode Va=125 V, Vg2=110 V, Vg1=-1 V -> Ia=9.5 mA, Ig2=3.5 mA, gm=5000 umho",
+        [f"Pentode mu={muecf82:.4g} is SOLVED, not read: the data sheet prints no",
+         "grid-No.1-to-grid-No.2 amplification factor. It is fitted to the sheet's",
+         "own average-characteristics curves at Eb=125 V, Ec2=110 V (charts",
+         "92CM-7869R1 and 92CM-10902, readings at Ec1=0/-2/-3 V), which hold the",
+         "screen fixed and so measure it; the tabulated Class A1 anchor above is",
+         "still reproduced exactly. Curve readings are approximate. Residuals on",
+         "those rows: plate about -2%/-7%/-25% at 0/-2/-3 V; screen about",
+         "-12%/0%/-34%.",
+         "Triode mu=40 is the printed amplification factor on the same Class A1 row.",
+         "Unfitted check: triode rp at the anchor reads ~4.53 kohm against the",
+         "sheet's printed 5400 ohm (16% low, single-exponent Koren limit).",
+         "Capacitances from the sheet (without external shield): triode Cg-p=1.8 pF,",
+         "Cgk=2.8 pF, Cpk=1.5 pF; pentode Cg1-p=0.015 pF max, Cin=5 pF, Cout=2.6 pF.",
+         "Physical basing 9AE (bottom view): 1 triode plate, 2 pentode g1,",
+         "3 pentode g2, 4/5 heater (6.3 V / 0.45 A), 6 pentode plate,",
+         "7 pentode k+g3+internal shield, 8 triode cathode, 9 triode grid.",
+         "Suppressor/g3 is strapped to the pentode cathode inside the envelope",
+         "(pin 7), so it is not a model node.",
+         "Node orders: ECF82P P G2 G1 K ; ECF82T P G K"],
+        source=src_ecf82) + "\n" + \
+        emit_pentode(pecf82, {"cin": 5.0, "cgp": 0.015, "cout": 2.6}) + "\n" + \
+        emit_triode(tecf82, {"cgk": 2.8, "cgp": 1.8, "cpk": 1.5}, "") + "\n"
+    (MODELS_DIR / "ecf82.inc").write_text(txt)
     # ---- EZ80 (6V4): Philips EZ80 Data handbook (Dec 1969 / Jan 1969) prints
     #      NO per-anode tube drop and NO Ia-Va curve — only four tabulated
     #      whole-rectifier operating-characteristics rows as a two-phase
@@ -1324,6 +1388,8 @@ Cak A K 4p
     print(f"  5879:  MU={p5879.mu:g} KP={p5879.kp:.6g} KG1={p5879.kg1:.6g} KG2={p5879.kg2:.6g}")
     print(f"  7199P: MU={p7199.mu:.6g} KP={p7199.kp:.6g} KG1={p7199.kg1:.6g} KG2={p7199.kg2:.6g} (MU solved from Ec2=130 V family)")
     print(f"  7199T: MU={t7199.mu:g} KP={t7199.kp:.6g} KG1={t7199.kg1:.6g}")
+    print(f"  ECF82P: MU={pecf82.mu:.6g} KP={pecf82.kp:.6g} KG1={pecf82.kg1:.6g} KG2={pecf82.kg2:.6g} (MU solved from Ec2=110 V family)")
+    print(f"  ECF82T: MU={tecf82.mu:g} KP={tecf82.kp:.6g} KG1={tecf82.kg1:.6g}")
     print(f"  EZ80:  PERV={perv_ez80:.6g} (solved from 4 Philips system rows; Va@90mA={ez80_v90:.2f} V)")
     print(f"  EZ81:  PERV={perv_ez:.6g}")
     print(f"  GZ34:  PERV={perv_gz:.6g}")

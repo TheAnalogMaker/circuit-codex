@@ -1560,6 +1560,18 @@ const TONE_STACK_GATE_EXTRAS = [
     refs: { slope: 'RSB', trebleCap: 'CTB1', treblePot: 'VR5', bassCap: 'CTB2', bassPot: 'VR4', midCap: 'CTB3', trebleBleedCap: 'CTB4' },
     midLeg: { kind: 'fixed', ref: 'RBB' },
   },
+  {
+    // JMI OS/005 (AC15 second circuit) carries an independent passive treble-cut
+    // control on each channel: 0.022 uF + 250 kOhm linear off the ECF82 triode
+    // anode on Channel I, and 250 kOhm linear + 0.01 uF off the EF86 grid on
+    // Channel II. Both are walked here.
+    id: 'ac15-second', kind: 'single-knob', wiring: 'treble-cut', channel: 'channel 1',
+    refs: { tonePot: 'VR4', cutCap: 'CT2' },
+  },
+  {
+    id: 'ac15-second', kind: 'single-knob', wiring: 'treble-cut', channel: 'channel 2',
+    refs: { tonePot: 'VR1', cutCap: 'CT1' },
+  },
 ];
 
 // Wirings the gate walks that tonestack.js has no element list for: a drawing

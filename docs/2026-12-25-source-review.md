@@ -208,3 +208,16 @@ Open: the output valve's cathode resistor reads 150 or 180 Ω. We use 180, which
 The wire from the tremolo oscillator to the valve it drives is missing from this scan, and the
 printed voltages agree with our joining it. The simulated EF86 anode is 84 V against 215 V printed,
 which comes from our model of that valve.
+
+### AC15 second circuit (JMI drawing OS/005, schematic only)
+
+Fixed:
+
+- The tremolo oscillator's cathode was grounded. The drawing joins it to the cathode of the EF86, so the
+  two valves share one resistor.
+- The Channel II Tone control is read as 250K, not 500K. The figure is worn and 500K is possible.
+- A working voltage we gave for the output cathode capacitor cannot be read, so it is removed.
+
+Open: the scan is worn. We read Channel I's cathode resistor as 820 Ω, though it looks like 320, and
+three capacitor values are also uncertain. The parts list marks each one. The drawing prints no
+voltages, so ours are simulated from an assumed 315 V supply.

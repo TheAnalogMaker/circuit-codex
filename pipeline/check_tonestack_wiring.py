@@ -882,25 +882,39 @@ def check_treble_cut(amp: str, spec: dict, path=None) -> list:
         gnd = nets.at(*nets.labels["GND"][0])
         cap = [nets.pin(r["cutCap"], "1"), nets.pin(r["cutCap"], "2")]
         pot = {p: nets.pin(r["tonePot"], p) for p in ("1", "2", "3")}
-        live = [n for n in pot.values() if n in cap]
+        live = [n for n in pot.values() if n in cap and n != gnd]
         if not live:
             raise Fail(f"{amp}: tone pot {r['tonePot']} does not touch the cut capacitor "
                        f"{r['cutCap']}")
         mid = live[0]
         if gnd in cap:
-            raise Fail(f"{amp}: cut capacitor {r['cutCap']} runs to ground on its own — "
-                       f"the branch must reach ground through {r['tonePot']}")
-        node_in = next(x for x in cap if x != mid)
-        if node_in == gnd:
-            raise Fail(f"{amp}: the cut branch's signal end is grounded")
-        if gnd not in pot.values():
-            raise Fail(f"{amp}: tone pot {r['tonePot']} does not reach ground")
-        if pot[POT_WIPER] not in (mid, gnd):
+            # Pot on the signal side, capacitor to ground (e.g. OS/005 Channel II).
+            other = [n for n in dict.fromkeys(pot.values())
+                     if n != mid and len(nets.nets().get(n, ())) > 1]
+            if not other:
+                raise Fail(f"{amp}: tone pot {r['tonePot']} does not reach a signal node")
+            if gnd in other:
+                raise Fail(f"{amp}: cut capacitor {r['cutCap']} runs to ground alongside "
+                           f"a grounded {r['tonePot']} lug")
+            if len(other) > 1:
+                raise Fail(f"{amp}: tone pot {r['tonePot']} reaches more than one live "
+                           "net outside the cut branch")
+            node_in = other[0]
+            allowed = (mid, node_in)
+        else:
+            # Capacitor on the signal side, pot to ground.
+            node_in = next(x for x in cap if x != mid)
+            if node_in == gnd:
+                raise Fail(f"{amp}: the cut branch's signal end is grounded")
+            if gnd not in pot.values():
+                raise Fail(f"{amp}: tone pot {r['tonePot']} does not reach ground")
+            allowed = (mid, gnd)
+        if pot[POT_WIPER] not in allowed:
             raise Fail(f"{amp}: tone pot {r['tonePot']} wiper is on a third live net — "
                        "that is a treble/cut blend, not the cut this preset claims")
         # A third lug may be strapped to either end of the branch or left
         # unwired (a waived open pin), but never taken anywhere else.
-        stray = [p for p, n in pot.items() if n not in (mid, gnd)
+        stray = [p for p, n in pot.items() if n not in allowed
                  and len(nets.nets().get(n, ())) > 1]
         if stray:
             raise Fail(f"{amp}: tone pot {r['tonePot']} lug(s) {', '.join(sorted(stray))} "
