@@ -1,0 +1,64 @@
+# Factory drawing comparison, 2026-12-25
+
+What stands behind "Compared with the factory drawing 2026-12-25" on the circuits
+below. All were new to the archive and were compared before they were published.
+
+## How it was done
+
+1. An AI reader transcribed each amp's drawing without opening our files.
+2. The same reader then compared that transcript with our schematic, parts list,
+   netlist, voltages and text.
+3. The drawn connections were compared with the factory drawing again, separately.
+4. The findings that held were fixed, and every automatic check was run.
+
+## Limits
+
+- The readers and the reviewer are the same AI model, so they can share a blind spot.
+- None of these amps has a board layout drawing on the site yet, so none was compared.
+- Facts that are not on the drawings, such as production years and output power, come
+  from the other sources each page lists. They were not part of this comparison.
+
+## What was wrong and fixed, and what the drawing leaves open
+
+### AC50 Mark 1 (JMI OS/044; schematic only)
+
+The drawn circuit matched the drawing. Fixed in the text and data:
+
+- The page said the bias rectifier was drawn backwards. It is not: its direction agrees with the
+  printed capacitor polarity.
+- The diode was called silicon. The drawing gives no type.
+- The printed 3.5 kΩ output load was missing from the load-line data.
+
+Open: the choke reads as 8 H, but a dot before the figure leaves .8 H possible. The joint between
+the preamp supply and the rest of the supply is past the edge of the scan. The only DC voltage
+printed is the bias range, so the simulated tube voltages cannot be checked against the drawing.
+
+### AC100 Mark 2 (JMI OS/036; schematic only)
+
+The drawn circuit matched the drawing. Fixed:
+
+- The choke was read as 13 H. It is 19 H.
+- The speaker terminals were missing. The 15 Ω and common terminals are now drawn, and a note
+  gives the 8 Ω tap.
+- Statements the drawing does not print, such as what the unused half of V1 does, were removed
+  or credited to their source.
+
+Open: the V2A plate voltage is blurred and could be 180 V or 190 V. 190 V is used because the
+next cathode, joined to it, prints 190 V. R21 could be read as 330 kΩ or 350 kΩ. The drawing
+marks −37 V at the bias rectifier, and nothing on it explains that figure.
+
+Changed with this circuit: the phase inverter is classed as a self-balancing paraphase, as the same
+arrangement is elsewhere on the site. The class page, glossary and Vox history were reworded to fit.
+The load-line page no longer says a drawing prints no output impedance when we have only left it blank.
+
+### Deluxe AB763, non-reverb (Fender drawing C-FD, schematic and layout)
+
+- Fixed: the tremolo Speed control's wiper was joined to the wrong end lug, so the knob would have
+  worked backwards. It now follows the layout page.
+- Fixed: the published sheet had not been redrawn after its last data change. Its wiring labels
+  now match.
+- Text fixed: how many simulated voltages miss by more than 10 %, and two unsupported statements
+  about the model's history.
+
+Open: neither page gives a date or a power rating. The simulated phase-inverter cathode is 74 V
+against a printed 90 V, inside the ±20 % the drawing allows.

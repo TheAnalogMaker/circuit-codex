@@ -3,8 +3,7 @@ title: "Paraphase inverter, fixed bias"
 order: 7
 summary: >-
   The paraphase split with a fixed-biased output stage, which puts a negative rail
-  on a chassis whose inverter belongs to an older generation. The corpus documents
-  one circuit here, and the combination is worth showing precisely because it cuts
+  on a chassis whose inverter belongs to an older generation. The combination cuts
   across the usual pairing of inverter type with bias arrangement.
 predicate:
   phase_inverter: paraphase
@@ -18,10 +17,10 @@ sections:
     holds: "The tone control and volume."
   - id: inverter
     label: "Paraphase"
-    holds: "Two triodes, the second driven from a divider off the first."
+    holds: "Two triodes, the second driven from a divider on the output of the first, or on the outputs of both."
   - id: output
     label: "Push-pull output stage"
-    holds: "An opposed pair, cathodes grounded, into the output transformer."
+    holds: "Two opposed halves, cathodes at or close to ground, into the output transformer."
   - id: supply
     label: "Supply, HT and bias"
     holds: "Rectifier, filter chain and the separate negative grid supply."
