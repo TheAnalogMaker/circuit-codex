@@ -1,12 +1,11 @@
 tube: 7027a
 name: 7027A
-also_known_as: [7027-A, "7027"]
+also_known_as: [7027-A]
 role: >-
   High-dissipation octal beam power tube — electrically a heavy-duty cousin of
   the 6L6GC rated for 35 W of plate dissipation, 600 V on the plate and 500 V
-  on the screen. Ampeg used a pair on its 50-watt flip-tops (B-12-XT, B-18-N,
-  B-18-X and later B-15S) where a 6L6GC's 450 V screen ceiling would be
-  exceeded. Its 8HY octal base doubles up the screen and control-grid pins
+  on the screen. RCA lists it as superseding the 7027. Ampeg used a pair in the
+  B-12-XT and B-18-X, whose 470 V screens are above a 6L6GC's 450 V ceiling. Its 8HY octal base doubles up the screen and control-grid pins
   (pins 1 and 4 are both grid No.2; pins 5 and 6 are both grid No.1), so it is
   not a drop-in swap with a 6L6GC socket that uses pins 1 or 6 as tie points.
 model:
@@ -17,8 +16,8 @@ model:
   note: >-
     µ=8 is the 6L6-family grid-No.1-to-grid-No.2 amplification factor from RCA's
     RC-19 manual; the 7027-A data sheet prints no amplification factor, and its
-    own triode-connection plate family (92CM-9568) corroborates ΔEb/ΔEc1 = 8.0
-    directly (at Ib=60 mA, Ec1=0/−10/−20/−30/−40 V land at 100/180/260/340/420 V).
+    own triode-connection plate family (92CM-9568) gives an average
+    ΔEb/ΔEc1 of 8.0 (at Ib=60 mA, Ec1=0/−10/−20/−30/−40 V land near 110/200/280/355/430 V).
     The Class A1 anchor coincides with 6L6GC; the 7027A is carried as its own
     model because its maximum ratings (35 W / 600 V / 500 V screen),
     interelectrode capacitances (Cg1-p=1.5 pF, Cin=10 pF, Cout=7.5 pF without
@@ -26,7 +25,7 @@ model:
   corroboration: >-
     Against RCA's own Class A1 transfer curves at Va=Vg2=300 V (92CM-10126),
     the fit reads 145 / 75.6 / 27.4 mA at Vg1=−10 / −20 / −30 V against roughly
-    140 / 76 / 27 mA plotted. Against the sheet's fixed-bias push-pull rows
+    145 / 71 / 31 mA plotted. Against the sheet's fixed-bias push-pull rows
     (halved for one bottle), it reads 49.2 mA (−3.6 %) and 3.08 mA screen
     (+2.8 %) at 400/300/−25 V, and 52.3 mA (+4.5 %) and 2.90 mA screen (+16 %)
     at 540/400/−38 V.
@@ -69,7 +68,7 @@ basing:
     BOTTOM VIEW . . . 8HY", with the printed pin list and bottom-view diagram.
     Unlike the 6L6 family's 7AC basing (where pins 1 and 6 are no-connection),
     the 7027A brings grid No.2 out on both pins 1 and 4 and grid No.1 out on
-    both pins 5 and 6 to reduce lead inductance and aid heat dissipation.
+    both pins 5 and 6.
   pins:
     1: { element: screen-grid, hv: true, note: "g2 — internally tied to pin 4" }
     2: { element: heater }

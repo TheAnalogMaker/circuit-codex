@@ -623,8 +623,8 @@ Cak A K 4p
     #      sheet, it prints no grid-No.1-to-grid-No.2 amplification factor;
     #      MU=8 is the 6L6-family factor from RCA RC-19, directly corroborated
     #      by the 7027-A sheet's own triode-connection plate family (92CM-9568,
-    #      p. 9: at Ib=60 mA, Ec1=0/-10/-20/-30/-40 V land at Eb=100/180/260/
-    #      340/420 V, giving dEb/dEc1 = 8.0).
+    #      p. 9: at Ib=60 mA, Ec1=0/-10/-20/-30/-40 V land near Eb=110/200/280/
+    #      355/430 V, an average dEb/dEc1 of 8.0).
     #
     #      The Class A1 anchor coincides with 6L6GC because the 7027-A shares
     #      the 6L6GC gun geometry; it is carried as a separate model because
@@ -640,7 +640,7 @@ Cak A K 4p
                         "Va=250 V, Vg2=250 V, Vg1=-14 V -> Ia=72 mA, Ig2=5 mA, gm=6000 umho",
                         ["mu=8 is the 6L6-family grid-No.1-to-grid-No.2 amplification factor",
                          "(RCA RC-19); the 7027-A sheet prints none, and its own triode-connection",
-                         "plate curves (92CM-9568) corroborate dEb/dEc1 = 8.0 directly.",
+                         "plate curves (92CM-9568) give an average dEb/dEc1 of 8.0.",
                          "Separate from models/6l6gc.inc because maximum ratings (35 W / 600 V /",
                          "500 V screen), interelectrode capacitances (Cg1-p=1.5 pF, Cin=10 pF,",
                          "Cout=7.5 pF without external shield), and 8HY octal basing differ.",

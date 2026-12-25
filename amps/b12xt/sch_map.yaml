@@ -2,11 +2,16 @@
 # Data, never a guess in code. See docs/schematic-nets.md.
 
 anchors:
-  T2.1: A                  # OT-471 primary, V2 plate end — primary DCR omitted
+  T2.1: PL                 # OT-471 primary, V2 plate end; both plate ends share one modelled node
   T2.2: A                  # OT-471 primary centre tap (rail A, 500 V reservoir)
-  T2.3: A                  # OT-471 primary, V1 plate end
+  T2.3: PL                 # OT-471 primary, V1 plate end (equal currents, equal volts)
   T2.4: "0"                # OT-471 secondary 16 Ω tap — global NFB R58 returns here (0 V DC)
   T2.5: "0"                # OT-471 secondary 0 Ω black lead — grounded via speaker interlock F
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
 
 netlist_undrawn:
   RVR1: "V4A's DC grid return through the 1 MΩ Channel 1 Volume track (VR1); the sheet draws VR1, not a discrete leak."
@@ -20,6 +25,7 @@ open_switches:
   SW3:  "Vibrato foot switch drawn open; closing grounds V7A grid to stop oscillation."
   SW4a: "Echo Selector CH.2 grounding throw drawn open (center BOTH position)."
   SW4b: "Echo Selector CH.1 grounding throw drawn open (center BOTH position)."
+  J6b:  "Second contact of the extension-speaker jack J6 (tip to the 8 Ω tap), open with nothing plugged in."
   SW5:  "Echo foot switch drawn open; closing grounds the reverb tank send to mute reverb."
 
 # Left unset until a reviewer confirms the drawing against the netlist.

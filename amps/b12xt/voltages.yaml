@@ -9,20 +9,21 @@
 #
 # OUTPUT PLATES: the sheet prints 490 V at both 7027A plates (pin 3) against
 # 500 V at the 5AR4 cathode / OT-471 centre tap. Primary winding resistance is
-# not printed and is omitted from netlist.cir, so V1 and V2 plates sit on A and
-# the 490 V figure is carried via output_plate_chart below.
+# not printed; ROT in netlist.cir (71 Ω, both halves lumped) is our estimate
+# from that 10 V drop.
 #
 # METER LOADING: V3B's grid (G3B) sits at the midpoint of a 10 MΩ / 3.3 MΩ
-# divider (2.48 MΩ source impedance). A 20,000 Ω/V meter on a 200 V scale
-# (4 MΩ) pulls an unloaded 86 V down to ~53 V, explaining the printed 52 V;
+# divider (2.48 MΩ source impedance). A 20,000 Ω/V meter loads it heavily: on a
+# 200 V range (our assumption; the sheet names no range) an unloaded 86 V reads
+# ~53 V, close to the printed 52 V;
 # G3B is therefore carried as disputed.
-output_plate_chart: 490   # printed 490 V at both 7027A plates (pin 3); see docs/schema.md
 source: "Ampeg \"MODEL NO. B-12-XT, B-18-X\" factory schematic dated 5-67 (20,000 Ω/V meter, quiescent): 500 V at 5AR4 cathode (pin 8), 490 V at V1/V2 7027A plates, 470 V at V1/V2 screens (rail B), −44 V at V1/V2 grids; 180 V / 2 V at V5A, V4A, V6B and V5B; 220 V / 60 V at V6A; 210 V / 63 V at V8B; 185 V / 1.6 V at V7A (excluded oscillator); 152 V / 1 V at V7B; 355 V / 11.3 V at V8A; 140 V / 1.4 V at V4B; 108 V / 46 V / 1.4 V at V3A (7199 pentode); 330 V / 52 V / 104 V at V3B (7199 triode)."
 nodes:
   A:     { chart: 500,  tol_pct: 8,  note: "5AR4 cathode (pin 8), C40 30 µF · 600 V reservoir and OT-471 centre tap; driven in netlist.cir, so not a test" }
   B:     { chart: 470,  tol_pct: 8,  note: "7027A screen rail below R67 1 kΩ · 10 W dropper from A; also feeds V8A (10 kΩ · 2 W), excluded V7A Intensity pot and VM-1 neon lamp" }
   C:     { chart: null,              note: "informational — cathodyne inverter supply below R68 2.2 kΩ · 10 W dropper from B (C42 40 µF · 500 V). No voltage printed at C" }
   D:     { chart: null,              note: "informational — preamp, vibrato-modulator, reverb and V3A pentode rail below R69 22 kΩ · 1 W dropper from C (C43 40 µF · 500 V). No voltage printed at D" }
+  PL:    { chart: 490,  tol_pct: 20, note: "both 7027A plates (pin 3). The middle digit is blotted at both tubes: 490 is the probable reading. The output transformer's winding resistance is not printed; the model's 71 Ω, both halves lumped together, is estimated from this 10 V drop, so agreement here is by construction" }
   NBIAS: { chart: -44,  tol_pct: 8,  note: "fixed-bias supply rail at V1 and V2 control grids (pin 5); driven in netlist.cir, so not a test" }
   P5A:   { chart: 180,  tol_pct: 20, note: "Channel 1 first 12AX7 plate (pin 1), 270 kΩ load off rail D" }
   K5A:   { chart: 2,    tol_pct: 20, note: "Channel 1 first 12AX7 cathode (pin 3), 5.6 kΩ unbypassed" }
@@ -51,6 +52,6 @@ nodes:
     chart: 52
     tol_pct: 20
     disputed: true
-    dispute_note: "Meter-loading artifact, not a circuit discrepancy. G3B sits on the 10 MΩ / 3.3 MΩ divider from V3B's plate (2.48 MΩ Thevenin impedance). Unloaded, the divider holds G3B near 86 V — which is required for V3B's cathode to sit at the printed 104 V (52 V unloaded would cut the 7199 triode off completely). Loading a 2.48 MΩ node with the sheet's stated 20,000 Ω/V meter on a 200 V scale (4 MΩ) drops 86 V to 53 V, reproducing the printed 52 V."
+    dispute_note: "Meter-loading artifact, not a circuit discrepancy. G3B sits on the 10 MΩ / 3.3 MΩ divider from V3B's plate (2.48 MΩ Thevenin impedance). Unloaded, the divider holds G3B near 86 V — which is required for V3B's cathode to sit at the printed 104 V (52 V unloaded would cut the 7199 triode off completely). The sheet states a 20,000 Ω/V meter but not its range. On a 200 V range (4 MΩ, our assumption) it would pull 86 V on this 2.48 MΩ node down to 53 V, close to the printed 52 V."
     note: "Cathodyne inverter V3B 7199 triode grid (pin 9), 10 MΩ from plate / 3.3 MΩ to ground"
   K3B:   { chart: 104,  tol_pct: 20, note: "Cathodyne inverter V3B 7199 triode cathode (pin 8), 47 kΩ to ground" }

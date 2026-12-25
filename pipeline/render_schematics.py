@@ -313,9 +313,8 @@ class Sheet:
     def sheet_plus(self, ref):
         r = {k: self.G.term(f"{ref}.{k}") for k in ("1", "2")}
         gnd = self.G.term("<GND>")
-        is_gnd = lambda root: root == gnd or self.node(root) == "0"
         for a, b in (("1", "2"), ("2", "1")):
-            if is_gnd(r[b]) and not is_gnd(r[a]):
+            if r[b] == gnd and r[a] != gnd:
                 # A parts-list row that says so outranks the sign read off the net.
                 role = str((self.bom.get(ref) or {}).get("role", ""))
                 if re.search(r"(?<!\w)\+ to ground", role):

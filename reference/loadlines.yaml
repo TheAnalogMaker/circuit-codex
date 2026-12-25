@@ -1681,6 +1681,33 @@ stages:
     8 Ω and 15 Ω loudspeaker taps)'
   sim_ip_ma: 46.8896
   sim_ig2_ma: 0.0
+- amp: 'b12xt'
+  name_style: Ampeg B-12-XT Portaflex-style
+  tube: '7027A'
+  tube_lettered: '7027A'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 490.041
+  screen_node: B
+  screen_v: 470.68
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G2
+  grid_v: -44.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -44.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Ampeg OT-471 — Push-pull output transformer, centre-tapped primary (BROWN/RED/BLUE),
+    0 / 8 Ω (YELLOW) / 16 Ω (GREEN) secondary; primary impedance not printed
+  sim_ip_ma: 70.1371
+  sim_ig2_ma: 3.9877
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style
   tube: '6L6GC'

@@ -14,7 +14,7 @@ wattage: 50   # Blue Book of Guitar Values; the 5-67 factory drawing prints no p
 tubes: [7027A, 7027A, 7199, 12AX7, 12AX7, 12AX7, 12AX7, 6CG7, 5AR4]
 topology:
   rectifier: { kind: tube, type: "5AR4" }
-  bias: fixed               # half-wave F4 silicon diode off HT winding, −44 V to 100 kΩ grid leaks
+  bias: fixed               # half-wave diode (hand-lettered F4) off HT winding, −44 V to 100 kΩ grid leaks
   phase_inverter: cathodyne # V3 triode half (7199 pins 1/8/9), equal 47 kΩ plate and cathode loads
   tone_stack: per-channel-tb # each channel carries a passive James Bass + Treble network
 lineage:
@@ -29,7 +29,7 @@ conventions:
                             # C1..C45, VR1..VR10, J1..J6, SW1..SW8, D1, F1, PL1..PL2,
                             # OPTO1a/OPTO1b, TANK1)
 sources:
-  - desc: "Ampeg, \"MODEL NO. B-12-XT, B-18-X\" factory schematic dated 5-67 (Linden, New Jersey; U.S. Patent 3183305). Supplies the nine-valve tube location strip (V1–V2 7027-A, V3 7199, V4–V7 12AX7, V8 6CG7, V9 5AR4), every passive component value, all annotated DC voltages (measured with a 20,000 Ω/V meter), the PT-12-XA power transformer (800 V AC CT, 200 mA DC), OT-471 output transformer, F4 bias diode, Module VM-1 dual-LDR optical vibrato coupler, transformerless \"C\" Echo Unit reverb path, 4-pin speaker-plug interlock and B-18-X speaker-wiring inset. Prints no wattage rating, no potentiometer tapers, and no component designators beyond V1–V9. Not reproduced here."
+  - desc: "Ampeg, \"MODEL NO. B-12-XT, B-18-X\" factory schematic dated 5-67 (Linden, New Jersey; U.S. Patent 3183305). Supplies the nine-valve tube location strip (V1–V2 7027-A, V3 7199, V4–V7 12AX7, V8 6CG7, V9 5AR4), every passive component value, all annotated DC voltages (measured with a 20,000 Ω/V meter), the PT-12-XA power transformer (800 V AC CT, 200 mA DC), OT-471 output transformer, F4 bias diode, Module VM-1 two-photocell optical vibrato coupler, transformerless \"C\" Echo Unit reverb path, 4-pin speaker-plug interlock and B-18-X speaker-wiring inset. Prints no wattage rating, no potentiometer tapers, and no component designators beyond V1–V9. Not reproduced here."
     url: "https://schematicheaven.net/ampegamps/b12xt_portaflex.pdf"
   - desc: "Blue Book of Guitar Values, \"Ampeg Electric Tube Amps: Portaflex Series\". Supplies the B-12XT's 50 W rating, 2×12 speaker format and 1965–1968 production span."
     url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-portaflex-series/models"
@@ -47,4 +47,4 @@ added: 2026-12-25
 contributors: [TheAnalogMaker]
 
 sections:
-  V7A: "excluded — three-stage RC phase-shift tremolo oscillator (12AX7, pins 1–3). Running, it has no static DC operating point; its plate load is the 500 kΩ Intensity potentiometer off rail B (annotated 185 V plate, 1.6 V cathode), drawing roughly 0.5 mA from rail B."
+  V7A: "excluded — three-stage RC phase-shift vibrato oscillator (12AX7, pins 1–3). Running, it has no static DC operating point; its plate load is the 500 kΩ Intensity potentiometer off rail B (annotated 185 V plate, 1.6 V cathode), drawing roughly 0.5 mA from rail B."

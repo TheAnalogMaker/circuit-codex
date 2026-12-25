@@ -162,10 +162,14 @@ s.note(
     'Speaker interlock (F): the 4-pin cabinet plug jumpers pins 2 and 3 to '
     'chassis ground, returning both OT-471 secondary common and V3A cathode foot '
     '(R57 // C35) to ground. Main B-12-XT cabinet wires two 8 Ohm speakers in '
-    'series (16 Ohm); B-18-X inset wires two parallel speakers with a 2 uF 50 V capacitor.'
+    'series (16 Ohm); B-18-X inset wires two parallel speakers with a 2 uF 50 V capacitor. '
+    'SPEAKER is socket pin 1; pins 2 and 4 are F, pin 3 is chassis. J6 is one jack: its rest contact '
+    'joins the speaker to the 16 Ohm end, and J6b, its second contact, joins it to the 8 Ohm tap with a plug in. '
+    'SW8 throws C45 to either mains lead.'
 )
 s.note(
-    'VR8 Speed is a rheostat with its top lug left open (waived in sch_open_pins.yaml). '
+    'VR8 Speed is a rheostat with one end left open, as the source shows. The source prints no pot '
+    'rotation: clockwise ends are our reading, chosen so that each control rises clockwise. '
     '6.3 V and 5 V transformer windings and tube heaters (V1..V8 in parallel on HTR A / HTR B) '
     'are omitted from the main signal diagram.'
 )
@@ -486,24 +490,31 @@ s.wire(554, ot["pri_b"][1], ot["pri_b"][0], ot["pri_b"][1])
 s.wire(ot["ct"][0], ot["ct"][1], 558, ot["ct"][1])
 s.glabel("A", 558, ot["ct"][1], 180)
 
-# OT-471 secondary: 16 Ohm GREEN -> NFB + J6 normal; 8 Ohm YELLOW -> J6 tip; 0 Ohm BLACK -> F (interlock)
+# OT-471 secondary: 16 Ohm GREEN -> NFB + J6 rest contact; 8 Ohm YELLOW -> J6b; 0 Ohm BLACK -> F (interlock)
 s.wire(ot["sec_h"][0], ot["sec_h"][1], 600, ot["sec_h"][1])
 s.junction(594, ot["sec_h"][1])
 s.wire(594, ot["sec_h"][1], 594, ot["sec_h"][1] - 12)
 s.glabel("NFB", 594, ot["sec_h"][1] - 12, 90)
 s.text("16Ω", 584, ot["sec_h"][1] - 3.2, 1.15)
 
-s.sym("JACK_SW", "J6", "1/4 in", 624, 180, lx=3.2, ly=-10.2, mirror="x")
-jp6 = 618.92
-# J6 pins at mirror="x": T=1 (177.46), N=3 (180), S=2 (182.54)
-# Tip -> 16 Ohm GREEN (or speaker hot); Norm -> 8 Ohm YELLOW tap; Sleeve -> F interlock
-s.wire(600, ot["sec_h"][1], jp6, 177.46)
-s.wire(jp6, 180, 606, 180)
-s.glabel("T2 8Ω TAP", 606, 180, 180)
-s.wire(jp6, 182.54, 610, 182.54)
-s.wire(610, 182.54, 610, 192)
-s.glabel("F", 610, 192, 270)
-s.text("16Ω EXT. SPKR.", 614, 169, 1.15)
+# J6: sleeve = F, tip = speaker hot lead (socket pin 1), rest contact = 16 Ohm end.
+# The source's second contact (8 Ohm tap to tip with a plug in) is drawn as J6b.
+j6 = s.jack_sw("J6", "1/4 in", 640, 180, lx=3.2, ly=-10.2)
+s.wire(600, ot["sec_h"][1], 612, ot["sec_h"][1])
+s.wire(612, ot["sec_h"][1], 612, 180)
+s.wire(612, 180, j6["norm"][0], 180)
+s.wire(j6["tip"][0], j6["tip"][1], 628, j6["tip"][1])
+s.wire(628, j6["tip"][1], 628, 162)
+s.junction(628, 168)
+s.glabel("SPEAKER", 628, 162, 90)
+s.switch("J6b", "SPST", 616, 168, lx=-3.4, ly=-6.0)
+s.wire(621.08, 168, 628, 168)
+s.wire(610.92, 168, 608, 168)
+s.glabel("T2 8Ω TAP", 608, 168, 180)
+s.wire(j6["sleeve"][0], j6["sleeve"][1], 630, j6["sleeve"][1])
+s.wire(630, j6["sleeve"][1], 630, 192)
+s.glabel("F", 630, 192, 270)
+s.text("16Ω EXT. SPKR.", 632, 164, 1.15)
 
 s.wire(ot["sec_c"][0], ot["sec_c"][1], 594, ot["sec_c"][1])
 s.wire(594, ot["sec_c"][1], 594, 192)
@@ -511,7 +522,7 @@ s.glabel("F", 594, 192, 270)
 s.text("0Ω", 585, 189, 1.15)
 
 
-# ============================ ROW 3: REVERB + TREMOLO OSCILLATOR ==============
+# ============================ ROW 3: REVERB + VIBRATO OSCILLATOR ==============
 RY = 278
 s.caption(
     'Reverb — Echo Selector SW4a/SW4b, V7B (12AX7), V8A (6CG7), "C" Echo Unit, V4B (12AX7), Dimension.',
@@ -581,12 +592,12 @@ s.wire(128, RY + 12, l48, RY + 12)
 s.wire(r48, RY + 12, 158, RY + 12)
 s.glabel("V7A_G", 158, RY + 12, 0)
 
-# Direct capacitive drive C29 .47u -> C30 .2u + SW5 Echo Foot Sw -> TANK1
+# Direct capacitive drive C29 .47u -> C30 .02u + SW5 Echo Foot Sw -> TANK1
 l29, r29 = s.series_h("C", "C29", ".47u", 148, RY - 16)
 s.wire(128, RY - 16, l29, RY - 16)
 s.wire(r29, RY - 16, 166, RY - 16)
 s.junction(166, RY - 16)
-s.sym("C", "C30", ".2u", 166, RY - 12.19, lx=-8.0, ly=-0.6)
+s.sym("C", "C30", ".02u", 166, RY - 12.19, lx=-8.0, ly=-0.6)
 s.gnd(166, RY - 8.38)
 s.wire(166, RY - 16, 182, RY - 16)
 s.junction(182, RY - 16)
@@ -619,11 +630,14 @@ s.shunt_rc("R51", "3.3k", "C31", "2u 25V", 262, RY + 12)
 
 l32r, r32r = s.series_h("C", "C32", ".001u", 280, RY - 16)
 s.wire(262, RY - 16, l32r, RY - 16)
-s.wire(r32r, RY - 16, 296, RY - 16)
-s.sym("POT", "VR9", "500k", 296, RY - 12.19, lx=-11.6, ly=2.0)
-s.gnd(296, RY - 8.38)
-# Dimension wiper -> parallel R52 2.2M // C33 250p -> MIX
-s.wire(301.08, RY - 12.19, 310, RY - 12.19)
+# Dimension: C32 feeds the WIPER; the clockwise end feeds R52 // C33, the other end is grounded.
+s.wire(r32r, RY - 16, 288, RY - 16)
+s.wire(288, RY - 16, 288, RY - 8)
+s.wire(288, RY - 8, 294.92, RY - 8)
+s.sym("POT", "VR9", "500k", 300, RY - 8, lx=3.0, ly=2.0, mirror="y")
+s.gnd(300, RY - 4.19)
+s.wire(300, RY - 11.81, 300, RY - 12.19)
+s.wire(300, RY - 12.19, 310, RY - 12.19)
 s.junction(310, RY - 12.19)
 l52, r52 = s.series_h("R", "R52", "2.2M", 326, RY - 12.19)
 s.wire(310, RY - 12.19, l52, RY - 12.19)
@@ -637,10 +651,10 @@ s.junction(342, RY - 12.19)
 s.wire(342, RY - 12.19, 350, RY - 12.19)
 s.glabel("MIX", 350, RY - 12.19, 0)
 
-# ---- Tremolo oscillator (V7A 12AX7, excluded from DC simulation) -------------
+# ---- Vibrato oscillator (V7A 12AX7, excluded from DC simulation) -------------
 TY = 278
 s.caption(
-    "Tremolo oscillator (V7A, 12AX7 — excluded from DC netlist) — Intensity VR7, Speed VR8.",
+    "Vibrato oscillator (V7A, 12AX7 — excluded from DC netlist) — Intensity VR7, Speed VR8.",
     390, 232, 1.4,
 )
 v7a = s.triode("V7A", "12AX7", 424, TY, unit=2)
@@ -650,7 +664,8 @@ s.shunt_rc("R33", "3.3k", "C22", "25u 25V", 424, TY + 12)
 # Plate -> VR7 500k Intensity (full track off rail B; wiper -> C23 .1u -> R37 510k -> Z -> R38 3.3M to gnd)
 s.wire(424, v7a["p"][1], 424, TY - 14)
 s.junction(424, TY - 14)
-s.sym("POT", "VR7", "500k", 424, TY - 26, lx=-11.6, ly=-0.6)
+# Pin 1 (clockwise) at the plate: our reading, so that vibrato rises clockwise.
+s.sym("POT", "VR7", "500k", 424, TY - 26, lx=-11.6, ly=-0.6, mirror="x")
 s.wire(424, TY - 14, 424, TY - 22.19)
 s.wire(424, TY - 29.81, 424, TY - 34)
 s.glabel("B", 424, TY - 34, 90)
@@ -680,8 +695,9 @@ s.wire(464, TY - 10, l25, TY - 10)
 s.wire(r25, TY - 10, 504, TY - 10)
 s.junction(504, TY - 10)
 s.sym("R", "R35", "120k", 504, TY - 6.19, lx=-9.8, ly=-0.6)
-# VR8 Speed rheostat: wiper fed from R35, bottom grounded, top lug open
-s.sym("POT", "VR8", "500k", 504, TY + 6, lx=-11.6, ly=3.4)
+# VR8 Speed rheostat: wiper fed from R35, one end grounded, the other open
+# Pin 1 (clockwise) at ground: our reading, so that speed rises clockwise.
+s.sym("POT", "VR8", "500k", 504, TY + 6, lx=-11.6, ly=3.4, mirror="x")
 s.wire(504, TY - 2.38, 504, TY)
 s.wire(504, TY, 514, TY)
 s.wire(514, TY, 514, TY + 6)
@@ -699,6 +715,7 @@ s.wire(390, TY, 404, TY)
 s.junction(404, TY)
 s.wire(404, TY, v7a["g"][0], TY)
 # V7A_G (from R48 5.6M on V8A cathode), R34 270k to gnd, SW3 Vibrato Foot Sw to gnd
+s.junction(390, TY)
 s.wire(390, TY, 382, TY)
 s.glabel("V7A_G", 382, TY, 180)
 s.sym("R", "R34", "270k", 404, TY + 3.81, lx=-9.8, ly=-0.6)
@@ -800,10 +817,10 @@ s.gnd(368, BY + 7.62)
 s.wire(368, BY, 368, BY - 6)
 s.glabel("D", 368, BY - 6, 90)
 
-# Fixed-bias supply off HTB (pin 6 side): R70 10k 2W -> R71 56k to gnd -> D1 F4 (K left, A right) -> C44 100u 100V + R72 39k -> NBIAS
+# Fixed-bias supply off HTB (pin 6 side): R70 100k 2W -> R71 56k to gnd -> D1 F4 (K left, A right) -> C44 100u 100V + R72 39k -> NBIAS
 NBY = PY + 6
 s.glabel("HTB", 400, NBY, 180)
-l70, r70 = s.series_h("R", "R70", "10k 2W", 418, NBY)
+l70, r70 = s.series_h("R", "R70", "100k 2W", 418, NBY)
 s.wire(400, NBY, l70, NBY)
 s.wire(r70, NBY, 434, NBY)
 s.junction(434, NBY)

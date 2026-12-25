@@ -10,7 +10,7 @@
 * Heater not modeled (rated heater assumed). No grid-current model (v0).
 * mu=8 is the 6L6-family grid-No.1-to-grid-No.2 amplification factor
 * (RCA RC-19); the 7027-A sheet prints none, and its own triode-connection
-* plate curves (92CM-9568) corroborate dEb/dEc1 = 8.0 directly.
+* plate curves (92CM-9568) give an average dEb/dEc1 of 8.0.
 * Separate from models/6l6gc.inc because maximum ratings (35 W / 600 V /
 * 500 V screen), interelectrode capacitances (Cg1-p=1.5 pF, Cin=10 pF,
 * Cout=7.5 pF without external shield), and 8HY octal basing differ.

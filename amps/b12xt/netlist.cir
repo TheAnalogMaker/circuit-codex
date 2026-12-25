@@ -13,9 +13,11 @@
 *
 * DRIVEN RAILS:
 *   A     = +500 V — 5AR4 cathode (pin 8) / 30 uF 600 V reservoir / OT-471 CT.
-*                    OT-471 primary winding DCR is not printed and is omitted,
-*                    so V1 and V2 plates sit on A (sheet prints 490 V at both
-*                    plates, recorded in voltages.yaml output_plate_chart).
+*                    OT-471 winding resistance is not printed. ROT (71 Ohm) is
+*                    an ESTIMATE sized to the drop from 500 V to the 490 V read
+*                    at both plates: the two half-primaries are lumped into one
+*                    resistor carrying both plate currents, so PL agrees with
+*                    the sheet by construction and is not a check.
 *   NBIAS = -44 V  — fixed-bias line feeding the two 100 kOhm output grid leaks
 *                    (half-wave F4 rectifier off PT-12-XA HT winding is AC-fed
 *                    and not simulated here).
@@ -28,7 +30,7 @@
 * tap, which is 0 V DC through the secondary winding.
 *
 * EXCLUDED:
-*   - V7A (12AX7 pins 1–3): running three-stage RC phase-shift tremolo oscillator
+*   - V7A (12AX7 pins 1–3): running three-stage RC phase-shift vibrato oscillator
 *     (declared in meta.yaml sections:). Its static draw off rail B through the
 *     500 kOhm Intensity track (~0.5 mA) and the VM-1 neon lamp through 3.3 MOhm
 *     (~0.12 mA) total under 0.7 mA on rail B (~29 mA total), shifting B by <0.7 V.
@@ -142,12 +144,13 @@ XV3B P3B G3B K3B 7199T
 R62  K3B 0   47k
 
 * --- Output stage: V2, V1 (7027A push-pull, fixed bias) ---------------------
+ROT  A   PL  71
 C38  P3B G2N 0.05u
 R63  G2N NBIAS 100k
 R64  G2N G2    1k
-XV2  A   B   G2 0 7027A
+XV2  PL  B   G2 0 7027A
 
 C39  K3B G1N 0.05u
 R65  G1N NBIAS 100k
 R66  G1N G1    1k
-XV1  A   B   G1 0 7027A
+XV1  PL  B   G1 0 7027A
