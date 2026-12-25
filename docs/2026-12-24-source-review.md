@@ -419,3 +419,9 @@ Every connection matched. Fixed:
 - The output plates were simulated at the 352 V supply. The drawing prints 350 V there.
 - The history page treated the 1624T and the S6424 as one model. The drawing does not mention
   the 1624T, so they have separate rows.
+
+### J-12 Jet (Ampeg "Model No. J-12", July 1961; one drawing)
+
+Every connection, value and tube pin matched. Only wording changed. The drawing prints the
+feedback resistor as a range, 6–10 kΩ, and the page shows it that way. The Blue Book lists
+6SN7 preamp tubes; this drawing prints 6SL7.
