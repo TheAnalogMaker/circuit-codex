@@ -10,20 +10,21 @@
 * ISS.3 (11-10-63) and ISS.4 (11-9-64). The values below are the sheet's main
 * body as it stands after ISS.4, which is where those changes were incorporated.
 *
-* Designators ARE the factory drawing's (R1..R30, C1..C11, VR1..VR4, T1, T2,
+* Designators ARE the factory drawing's (R1..R73, C1..C41, VR1..VR5, T1, T2,
 * CH.1, V1..V10): unlike the AC15's OA/031, this scan resolves them. See bom.yaml.
 *
-* SCOPE — this netlist covers the two front-end channels, the phase inverter and
-* the power amplifier: the shared ECC83 first stage (V1, one half per channel),
-* the ECC83 long-tailed-pair inverter (V2) and the cathode-biased EL84 quad
-* (V3-V6). The whole Vibrato/Tremolo channel is EXCLUDED: its ECC83 first stage
-* (V7), ECC82 modulator (V8) and ECC83 phase-shift oscillator (V9) hang off a
-* dropper chain the available scan does not resolve back to a named rail, and the
-* oscillator has no static DC operating point (a running phase-shift oscillator
-* whose modulator grid is grid-leak detected). Solving one of those three while
-* the other two are omitted would report a rail no instrument would ever read, so
-* the channel is declared excluded rather than half-modelled — the same treatment
-* the corpus gives the AC15 vibrato and the AB763 tremolo oscillator. See notes.md.
+* SCOPE — models the Brilliant and Normal first stages (V1), the long-tailed-
+* pair phase inverter (V2), the cathode-biased EL84 quad (V3-V6) and, in the
+* Vibrato/Tremolo channel, V7 (both sections), V8 (both) and V9B. That channel
+* is fed from the +320 V line through R42 22 kOhm into C19 32 uF, node HTV.
+*
+* EXCLUDED — V9A, the Vibrato/Tremolo oscillator (pins 1-2-3). A running
+* phase-shift oscillator has no static DC point. Its anode feed R60 270 kOhm
+* hangs on HTV, so the exclusion is not free: OS/065 prints +120 V at pin 1,
+* about 0.36 mA that the model leaves out. Drawing that current would lower
+* HTV by about 6 V, from 222 V to 216 V. OS/065 prints no figure at HTV. Its
+* pin 3 figure reads 17 V; 0.36 mA through R68 3.9 kOhm gives about 1.4 V, so a
+* decimal point is probably lost (1.7 V). It is not used here.
 *
 * DC conventions (as in the sibling amps): the +320 V HT rail is DRIVEN at its
 * printed value, and every node below it is DERIVED. The GZ34 rectifier, its
@@ -31,18 +32,25 @@
 * node are not modelled (no corpus netlist simulates its supply). Output-
 * transformer primary DCR is omitted, so all four EL84 anodes sit at the rail;
 * the drawing prints no anode figure for them, only the cathode-resistor voltage,
-* which IS gated. OPEN: OS/065 itself draws the primary centre tap on the
-* reservoir, ahead of the choke, not on this rail; the anodes are held here
-* until a reservoir figure is chosen (see meta.yaml, verification).
+* which IS gated. OS/065 takes the primary centre tap ahead of the choke, from
+* the GZ34 cathode and C39, but prints no voltage there and no choke resistance,
+* so the model has no figure for that node and holds it at the rail.
+*
+* Switched input jacks (J1/J2 Brilliant, J3/J4 Normal, J5/J6 Vibrato/Tremolo) are modelled with
+* nothing plugged in: jack 1's normalling contact grounds its tip (shorting the
+* 1 MOhm leak R3 / R14 / R33) and jack 2's contact ties its tip to jack 1's, putting
+* both 68 kOhm stoppers from each V1 and V7A grid to ground.
+*
 * DC-open caps are MODELLED where BOTH leads land on a named DC
-* node (the supply smoothing cans C4/C8, the cathode-bypass cans C1/C11 and the
+* node (the supply smoothing cans C4/C8/C19, the cathode-bypass cans C1/C11/C17 and the
 * phase-inverter -> EL84 grid couplers C6/C9): open at DC they move no operating
 * point, but modelling them fixes the push-pull phase and the smoothing/bypass
 * placement in the data. Caps with a lead inside an abstracted network (the
 * channel couplers C2/C3 into the volume pots, C5 and C7 into the inverter grids,
 * the Cut capacitor C10) stay out. Grid stoppers and grid leaks carry ~0 DC.
-* Heaters and the pilot lamp are not modelled.
+* Heaters are not modelled.
 .include models/12ax7.inc
+.include models/12au7.inc
 .include models/el84.inc
 
 VBP1 BP1 0 DC 320
@@ -50,7 +58,7 @@ VBP1 BP1 0 DC 320
 * --- rail droppers ------------------------------------------------------------
 * Two 22 kOhm droppers hang off the +320 V rail: R10 to the front-end anode
 * supply (printed +290 V, smoothed by C4) and R11 to the phase-inverter supply
-* (smoothed by C8). The excluded Vibrato/Tremolo chain is not modelled.
+* (smoothed by C8). A third, R42, feeds the Vibrato/Tremolo channel (below).
 R10 BP1 BPN  22k
 C4  BPN 0 8u
 R11 BP1 BPPI 22k
@@ -60,14 +68,16 @@ C8  BPPI 0 8u
 * The valve the May-1961 list of changes put where the AC15's EF86 stands: one
 * half per channel, 220 kOhm anode loads, and — the part that matters at DC —
 * ONE shared 1.5 kOhm cathode resistor with a 25 uF bypass serving both sections,
-* so neither half can be solved alone. The 68 kOhm input resistors carry no DC;
-* each grid returns to ground through its 1 MOhm leak.
+* so neither half can be solved alone. Each grid returns to ground through its
+* two 68 kOhm input resistors and the jacks' closed contacts.
 R5 BPN PV1A 220k
 XV1A PV1A GV1A KV1 12AX7
-R3 GV1A 0 1meg
+R1 GV1A 0 68k
+R2 GV1A 0 68k
 R6 BPN PV1B 220k
 XV1B PV1B GV1B KV1 12AX7
-R14 GV1B 0 1meg
+R12 GV1B 0 68k
+R13 GV1B 0 68k
 R4 KV1 0 1.5k
 C1 KV1 0 25u
 
@@ -93,7 +103,8 @@ R15 JPI 0 47k
 * bypassed by 250 uF — there is no bias supply anywhere in the amp. Two EL84s
 * hang off each inverter anode (V3+V5 on side A, V4+V6 on side B), each through
 * its own 1.5 kOhm grid stopper; the grid-drive lines return to ground through
-* R20 220 kOhm (side A) and R21 280 kOhm (side B), the drawing's asymmetric pair.
+* R21 (side A) and R20 (side B), 220 kOhm each. R20's second digit is heavy on
+* OS/065 and can be taken for an 8; it has the flat foot of a 2.
 * Screens hang off the same +320 V rail through 100 Ohm stoppers; anodes sit at
 * the rail (OT primary DCR omitted). The 0.15 uF couplers are open at DC but
 * modelled — both leads on named nodes — so the push-pull phase is fixed in the
@@ -101,9 +112,9 @@ R15 JPI 0 47k
 * unmodelled wiring. The Cut control (VR3 250 kOhm log in series with C10
 * 0.0047 uF, bridged across the two drive lines) carries no DC and stays out.
 C6 PPIA NGA 0.15u
-R20 NGA 0 220k
+R21 NGA 0 220k
 C9 PPIB NGB 0.15u
-R21 NGB 0 280k
+R20 NGB 0 220k
 
 R22 NGA G3 1.5k
 R25 BP1 S3 100
@@ -121,3 +132,47 @@ XV6 BP1 S6 G6 KOUT EL84
 
 R24 KOUT 0 50
 C11 KOUT 0 250u
+
+* --- Vibrato/Tremolo channel supply, off the +320 V line ----------------------
+R42 BP1 HTV 22k
+C19 HTV 0 32u
+
+* --- V7 ECC83: channel first stage (pins 1-2-3) and network driver (6-7-8) ----
+* R54-R57 are the resistive parts of the two phase-shift networks. They return
+* to the driver's cathode-tail junction, so they carry a little direct current.
+R31 GV7A 0 68k
+R32 GV7A 0 68k
+R34 KV7A 0 2.2k
+C17 KV7A 0 25u
+R38 PV7A NV7A 47k
+R39 NV7A HTV 100k
+XV7A PV7A GV7A KV7A 12AX7
+R45 GV7B JV7B 1meg
+R47 KV7B JV7B 2.2k
+R46 JV7B 0 22k
+R48 PV7B HTV 22k
+XV7B PV7B GV7B KV7B 12AX7
+R55 JV7B NETA 330k
+R54 NETA 0 180k
+R57 JV7B NETB 330k
+R56 NETB 0 180k
+
+* --- V8 ECC82: modulator, joined cathodes, both anodes on one load ------------
+R49 GV8A TV8A 470k
+R50 TV8A 0 1meg
+R52 GV8B TV8B 470k
+R53 TV8B 0 1meg
+R51 KV8 0 1.5k
+R43 PV8A MOD 10k
+R44 PV8B MOD 10k
+R41 MOD VIBOUT 47k
+R40 VIBOUT HTV 15k
+XV8A PV8A GV8A KV8 12AU7
+XV8B PV8B GV8B KV8 12AU7
+
+* --- V9B ECC83: modulation phase splitter (pins 6-7-8; V9A is excluded) -------
+R71 GV9B JV9B 560k
+R70 KV9B JV9B 1.5k
+R72 JV9B 0 22k
+R62 PV9B HTV 22k
+XV9B PV9B GV9B KV9B 12AX7

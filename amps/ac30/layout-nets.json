@@ -7,26 +7,66 @@
  "heaters_established": false,
  "heater_pairs": 9,
  "coverage": {
-  "nets": 44,
-  "proved_dc": 30,
+  "nets": 45,
+  "proved_dc": 33,
   "proved_heater": 0,
-  "not_proved": 14,
-  "runs": 113,
-  "runs_with_net": 103,
-  "runs_proved": 86
+  "not_proved": 12,
+  "runs": 114,
+  "runs_with_net": 104,
+  "runs_proved": 88
  },
  "nets": {
   "0": {
    "node": "0",
-   "drawn_nets_for_node": 1,
+   "drawn_nets_for_node": 5,
    "proof": "dc",
    "why": null,
    "heater": false,
    "omits_heater_wiring": false
   },
+  "0~J1.tip": {
+   "node": "0",
+   "drawn_nets_for_node": 5,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J2.tip": {
+   "node": "0",
+   "drawn_nets_for_node": 5,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J3.tip": {
+   "node": "0",
+   "drawn_nets_for_node": 5,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J4.tip": {
+   "node": "0",
+   "drawn_nets_for_node": 5,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "BP1~C39.a": {
+   "node": "BP1",
+   "drawn_nets_for_node": 4,
+   "proof": null,
+   "why": "declared-only",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
   "BP1~C40.a": {
    "node": "BP1",
-   "drawn_nets_for_node": 3,
+   "drawn_nets_for_node": 4,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -34,7 +74,7 @@
   },
   "BP1~T1.blue": {
    "node": "BP1",
-   "drawn_nets_for_node": 3,
+   "drawn_nets_for_node": 4,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -42,7 +82,7 @@
   },
   "BP1~T1.brown": {
    "node": "BP1",
-   "drawn_nets_for_node": 3,
+   "drawn_nets_for_node": 4,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -112,49 +152,17 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "GV1A~J1.tip": {
+  "GV1A": {
    "node": "GV1A",
-   "drawn_nets_for_node": 3,
+   "drawn_nets_for_node": 1,
    "proof": "dc",
    "why": null,
    "heater": false,
    "omits_heater_wiring": false
   },
-  "GV1A~J2.tip": {
-   "node": "GV1A",
-   "drawn_nets_for_node": 3,
-   "proof": null,
-   "why": "declared-only",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GV1A~R1.a": {
-   "node": "GV1A",
-   "drawn_nets_for_node": 3,
-   "proof": "dc",
-   "why": null,
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GV1B~J3.tip": {
+  "GV1B": {
    "node": "GV1B",
-   "drawn_nets_for_node": 3,
-   "proof": "dc",
-   "why": null,
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GV1B~J4.tip": {
-   "node": "GV1B",
-   "drawn_nets_for_node": 3,
-   "proof": null,
-   "why": "declared-only",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GV1B~R12.a": {
-   "node": "GV1B",
-   "drawn_nets_for_node": 3,
+   "drawn_nets_for_node": 1,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -186,6 +194,14 @@
   },
   "KV1": {
    "node": "KV1",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "KV8": {
+   "node": "KV8",
    "drawn_nets_for_node": 1,
    "proof": "dc",
    "why": null,
@@ -289,14 +305,6 @@
    "omits_heater_wiring": false
   },
   "~C3.a": {
-   "node": null,
-   "drawn_nets_for_node": null,
-   "proof": null,
-   "why": "outside-dc",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "~C39.a": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,

@@ -1,7 +1,8 @@
 # Factory drawing comparison, 2026-12-24
 
 What stands behind "Compared with the factory drawing 2026-12-24" on the circuits
-below. All were new to the archive and were compared before they were published.
+below. All but one were new to the archive and were compared before they were published.
+The exception is the plain AC30/6, whose page was already live and was corrected.
 
 ## How it was done
 
@@ -14,7 +15,8 @@ below. All were new to the archive and were compared before they were published.
 ## Limits
 
 - The readers and the reviewer are the same AI model, so they can share a blind spot.
-- None of these amps has a board layout drawing on the site yet, so none was compared.
+- Only the plain AC30/6 has a board drawing on the site. It is our own arrangement, because
+  no factory layout was found, so no board was compared with a factory one.
 - Facts that are not on the drawings, such as production years and output power, come
   from the other sources each page lists. They were not part of this comparison.
 
@@ -447,3 +449,23 @@ Checked against later Vox Sound sheets as well. Fixed:
 Open: JMI's own sheet does not say plainly which end of the volume control the added 100 pF
 goes to. This page draws it from the input end to the wiper, as OS/013 does, and says that the
 sheets differ. OS/065 prints no voltage at the first filter capacitor.
+
+### AC30/6 Normal (JMI OS/065; schematic only)
+
+The page was already live. The same reading of OS/065 was compared with its schematic, parts
+list, netlist, voltages and text. Fixed:
+
+- The vibrato and tremolo channel was described as unreadable on the scan and left out. It can
+  be traced in full, so it is now drawn and simulated, except for the oscillator, which has no
+  steady voltages. The simulated voltages fall within 14 % of the printed ones.
+- The 1M resistor at each pair of inputs was on jack 2. It is on jack 1, and jack 2's contact
+  rests on jack 1's tip. Our correction of 2026-12-09 had this wrong.
+- One output-grid resistor was given as 280 kΩ. It is 220 kΩ, and two resistor names were swapped.
+- The output transformer's centre tap was on the wrong side of the choke.
+- Two entries from the drawing's list of changes were misread: R6 had been 100 kΩ, not 100 Ω,
+  and the 1 MΩ entry is R69, not R64.
+
+Open: OS/065 prints no voltage at the first filter capacitor, so the simulation holds the output
+anodes at the 320 V line. C31's value is lost on OS/065 and comes from the later OS/013. C41 and
+R69 are likely readings. The board drawing leaves out the vibrato parts and the jacks' switching
+contacts, and says so.
