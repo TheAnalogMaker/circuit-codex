@@ -88,6 +88,26 @@ echo M ia0=$&ia
 .end
 """
 
+# Whole-rectifier two-phase half-wave capacitor-input verification (Philips EZ80
+# operating-characteristics table: no per-anode drop or Ia-Va curve is printed).
+RECT_SYSTEM_BENCH = """* {name} full-wave system verification
+.include {inc}
+V1 s1 0 SIN(0 {vpk:.4f} 50)
+V2 s2 0 SIN(0 -{vpk:.4f} 50)
+Rt1 s1 a1 {rt}
+Rt2 s2 a2 {rt}
+X1 a1 k {name}
+X2 a2 k {name}
+Cf k 0 {cfilt} ic={vtarget}
+Rl k 0 {rload:.4f}
+.control
+tran 100u 0.4 0.3 uic
+meas tran vavg avg v(k) from=0.3 to=0.4
+echo M vavg=$&vavg
+.endc
+.end
+"""
+
 # Mercury-vapour rectifiers are anchored the way their datasheets state them: a
 # tube *drop* that is near-constant over the rated current range, not a current at
 # a stated voltage. So this bench drives the rated current and reads the drop back,
@@ -313,6 +333,18 @@ def main() -> int:
                                       vg_hi=-8.45, vg_lo=-8.55))
     failures += check("7199T", "Ia", r["ia0"], 9.0e-3, TOL_I)
     failures += check("7199T", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2100e-6, TOL_GM)
+
+    print("EZ80 @ Va=22.81 (per anode, implied by Philips 4-row system fit):")
+    r = run_bench(RECT_BENCH.format(name="EZ80", inc=MODELS / "ez80.inc", va=22.81))
+    failures += check("EZ80", "Ia", r["ia0"], 90e-3, TOL_I)
+
+    print("EZ80 Philips operating characteristics (50 Hz, 50 uF, 90 mA):")
+    for v_rms, rt, v_out in [(250, 125, 260), (275, 175, 285), (300, 215, 310), (350, 300, 360)]:
+        r = run_bench(RECT_SYSTEM_BENCH.format(
+            name="EZ80", inc=MODELS / "ez80.inc",
+            vpk=v_rms * (2 ** 0.5), rt=rt, cfilt="50u",
+            vtarget=v_out, rload=v_out / 0.09))
+        failures += check("EZ80", f"Vo @ 2x{v_rms}V/{rt}R", r["vavg"], float(v_out), TOL_I)
 
     print("EZ81 @ Va=10 (per anode):")
     r = run_bench(RECT_BENCH.format(name="EZ81", inc=MODELS / "ez81.inc", va=10))
