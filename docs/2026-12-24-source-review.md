@@ -431,3 +431,19 @@ feedback resistor as a range, 6–10 kΩ, and the page shows it that way. The Bl
 Every connection and value matched. Only wording changed. The drawing prints no voltages, so
 the simulated figures rest on a supply voltage borrowed from a related amp, and the page says
 so. The drawing is titled only "Valco Model 6400"; the link to the Supro S6400 is ours.
+
+### AC30/6 Top Boost (JMI OS/065 and OS/010; schematics only)
+
+Checked against later Vox Sound sheets as well. Fixed:
+
+- The vibrato and tremolo channel was left out as untraceable. OS/065 shows all of it, so it is
+  now drawn and simulated. Its simulated voltages fall within 14 % of the printed ones.
+- The few vibrato parts already drawn were joined to the wrong points, and Speed was listed as a
+  potentiometer. It is a three-way switch.
+- The output transformer's centre tap was on the wrong side of the choke. It joins the rectifier
+  and first filter capacitor.
+- One output-grid resistor was read as 280 kΩ. It is 220 kΩ, and two resistor names were swapped.
+
+Open: JMI's own sheet does not say plainly which end of the volume control the added 100 pF
+goes to. This page draws it from the input end to the wiper, as OS/013 does, and says that the
+sheets differ. OS/065 prints no voltage at the first filter capacitor.

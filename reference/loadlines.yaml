@@ -1520,6 +1520,32 @@ stages:
   ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer (Haddon)
   sim_ip_ma: 47.9413
   sim_ig2_ma: 5.1832
+- amp: 'ac30-top'
+  name_style: Vox AC30/6 Top Boost-style
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 4
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 320.0
+  screen_node: S3
+  screen_v: 319.482
+  cathode_node: KOUT
+  cathode_v: 10.625
+  rk_total: 50.0
+  rk_per_tube: 200.0
+  grid_node: G3
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps — Output transformer
+  sim_ip_ma: 47.9413
+  sim_ig2_ma: 5.1832
 - amp: 'b15n'
   name_style: Ampeg B-15N Portaflex-style
   tube: '6L6GC'
