@@ -1,0 +1,167 @@
+# Parts list for the Gibson GA-30RVT Invader, read from Gibson's undated factory
+# "GA-30RVT" drawing (see meta.yaml). The factory sheet prints no resistor
+# wattages (other than R66 "500 ohm wire wound") and no capacitor voltage
+# ratings, so none are invented here.
+notes: "Factory designators R1–R75 and C1–C43 (with C24–C26 and C32 unassigned on the drawing) are preserved; can, switch and diode sections are written C23a, C31a, SW1a, D2a here (capitals on the drawing). Corpus designators are used for the four input jacks and their series mute contacts (J1–J4, J1a–J4a), Monitor Jack (J5), fuse (F1), neon indicators (PL1/PL2, factory NE1/NE2), optocoupler (OPTO1, factory LDR-1) and unnumbered spring tank (TANK1). The two 8 Ω series speakers (SP1 10-inch and SP2 12-inch) are noted at T2's secondary rather than drawn as schematic symbols."
+items:
+  # --- bottles ---
+  - { ref: V1, part: "Tube", value: "6EU7", role: "Channel I (V1A, unit 2, pins 4–6) and Channel II (V1B, unit 1, pins 7–9) input preamp stages" }
+  - { ref: V2, part: "Tube", value: "6EU7", role: "Channel I (V2A, unit 2, pins 4–6) and Channel II (V2B, unit 1, pins 7–9) post-tone recovery stages" }
+  - { ref: V3, part: "Tube", value: "6EU7", role: "Cathodyne phase inverter (V3A, unit 1, pins 7–9) and reverb recovery stage (V3B, unit 2, pins 4–6)" }
+  - { ref: V4, part: "Tube", value: "12AU7", role: "Upper (V4A, unit 1, pins 6–8) and lower (V4B, unit 2, pins 1–3) push-pull driver stages" }
+  - { ref: V5, part: "Tube", value: "7591", role: "Upper fixed-bias push-pull beam power output tube" }
+  - { ref: V6, part: "Tube", value: "7591", role: "Lower fixed-bias push-pull beam power output tube" }
+  - { ref: V7, part: "Tube", value: "12AU7", role: "Reverb transformer driver (V7A, unit 1, pins 6–8) and tremolo bulb driver (V7B, unit 2, pins 1–3)" }
+  - { ref: V8, part: "Tube", value: "6EU7", role: "Reverb send preamp (V8A, unit 2, pins 4–6) and tremolo phase-shift oscillator (V8B, unit 1, pins 7–9)" }
+  - { ref: V9, part: "Tube", value: "0A2", role: "Cold-cathode glow-discharge voltage regulator holding +150 V for tremolo (pins 1/5 anode, pins 2/4/7 cathode)" }
+  # --- iron, rectifiers, switches, indicators, optocoupler, tank ---
+  - { ref: T1, part: "Power transformer", value: "TF-100P", role: "Mains transformer: 110–125 V 50–60 Hz primary, 630 V AC CT HV secondary, 6.3 V AC CT heater secondary, grounded core/shield" }
+  - { ref: T2, part: "Output transformer", value: "TF-P-6417-1", role: "Push-pull output transformer driving SP1 (10-inch 8 Ω) and SP2 (12-inch 8 Ω) in series (16 Ω total)" }
+  - { ref: T3, part: "Reverb transformer", value: "TF-E-6400", role: "Reverberation driver transformer between V7A plate and spring tank input" }
+  - { ref: TANK1, part: "Reverb tank", value: "spring tank", role: "Spring reverberation tank between T3 secondary and V3B grid (unnumbered on factory sheet)" }
+  - { ref: L1, part: "Filter choke", value: "TF-3021-H", role: "Supply filter choke between C31a (+400 V) and C30 (+390 V)" }
+  - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse in series with SW1a" }
+  - { ref: SW1a, part: "Switch section", value: "SW-78 power", role: "Mains power section of SW-78 four-position off/standby/on/on rotary switch" }
+  - { ref: SW1b, part: "Switch section", value: "SW-78 polarity", role: "Ground-cap polarity section of SW-78 switching C33 (0.022 µF) to either mains lead in the two on positions" }
+  - { ref: SW1c, part: "Switch section", value: "SW-78 indicator", role: "Neon indicator selector of SW-78 lighting PL2 (NE2) in standby and PL1 (NE1) in both on positions" }
+  - { ref: SW1d, part: "Switch section", value: "SW-78 standby", role: "B+ standby section of SW-78 connecting R53 to C31b (+300 V) in the two on positions, bridged by C27" }
+  - { ref: SW2, part: "Foot switch", value: "SW-82403", role: "Push-push reverb foot switch shorting C38/R65 reverb return to ground when closed (OFF)" }
+  - { ref: SW3, part: "Foot switch", value: "SW-82403", role: "Push-push tremolo foot switch breaking R72 to ground when open (OFF)" }
+  - { ref: PL1, part: "Neon indicator", value: "NE1", role: "Mains ON neon lamp with internal series resistor (factory NE1, switched by SW1c)" }
+  - { ref: PL2, part: "Neon indicator", value: "NE2", role: "Standby neon lamp with internal series resistor (factory NE2, switched by SW1c)" }
+  - { ref: D1, part: "Rectifier diode", value: "DI-71B", role: "Fixed-bias half-wave silicon diode (600 PIV, 250 mA; cathode toward R56/AC, anode toward C29/−18.4 V)" }
+  - { ref: D2a, part: "Rectifier diode", value: "DI-57", role: "Upper full-wave HV silicon rectifier diode (1200 PIV, 250 mA; factory D2A)" }
+  - { ref: D2b, part: "Rectifier diode", value: "DI-57", role: "Lower full-wave HV silicon rectifier diode (1200 PIV, 250 mA; factory D2B)" }
+  - { ref: OPTO1, part: "Optocoupler", value: "LDR-1", role: "Light-dependent resistor and bulb assembly (factory LDR-1): bulb between +150 V and V7B plate, photocell shunting V2B grid to ground" }
+  # --- power supply and fixed bias ---
+  - { ref: C31a, part: "Electrolytic capacitor", value: "20 µF", role: "C31 can section A, rectifier reservoir before choke L1 (+400 V)" }
+  - { ref: C30, part: "Electrolytic capacitor", value: "40 µF", role: "Post-choke filter capacitor at T2 centre tap and R31/R32 feed (+390 V)" }
+  - { ref: C31b, part: "Electrolytic capacitor", value: "20 µF", role: "C31 can section B, driver rail after R53 and SW1d (+300 V)" }
+  - { ref: C23c, part: "Electrolytic capacitor", value: "10 µF", role: "C23 can section C, cathodyne phase-inverter rail after R50 (+275 V)" }
+  - { ref: C23b, part: "Electrolytic capacitor", value: "10 µF", role: "C23 can section B, preamp and reverb-preamp rail after R49 (+250 V)" }
+  - { ref: C23a, part: "Electrolytic capacitor", value: "20 µF", role: "C23 can section A, reverb driver and 0A2 feed rail after R51 (+255 V)" }
+  - { ref: C27, part: "Capacitor", value: "0.022 µF", role: "Standby switch SW1d snubber across contacts" }
+  - { ref: C28, part: "Electrolytic capacitor", value: "20 µF", role: "Second fixed-bias filter capacitor (−18.4 V node, positive lead grounded)" }
+  - { ref: C29, part: "Electrolytic capacitor", value: "20 µF", role: "First fixed-bias filter capacitor at D1 anode (positive lead grounded)" }
+  - { ref: C33, part: "Capacitor", value: "0.022 µF", role: "Mains polarity capacitor from SW1b to chassis ground" }
+  - { ref: R53, part: "Resistor", value: "2.5 kΩ", role: "Dropper from +390 V (C30) through SW1d to +300 V (C31b)" }
+  - { ref: R50, part: "Resistor", value: "4.7 kΩ", role: "Dropper from +300 V (C31b) to +275 V (C23c)" }
+  - { ref: R49, part: "Resistor", value: "4.7 kΩ", role: "Dropper from +275 V (C23c) to +250 V (C23b)" }
+  - { ref: R51, part: "Resistor", value: "1.5 kΩ", role: "Dropper from +300 V (C31b) to +255 V (C23a)" }
+  - { ref: R52, part: "Resistor", value: "5 kΩ", role: "Series current-limiting resistor from +255 V (C23a) to V9 (0A2, +150 V)" }
+  - { ref: R56, part: "Resistor", value: "330 kΩ", role: "Fixed-bias feed resistor from lower 315 V AC HV leg to D1 cathode" }
+  - { ref: R55, part: "Resistor", value: "7.5 kΩ", role: "Fixed-bias filter resistor between C29 and C28" }
+  - { ref: R54, part: "Resistor", value: "47 kΩ", role: "Fixed-bias load/divider resistor from −18.4 V rail to ground" }
+  # --- channel I ---
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel I upper input (factory J2)" }
+  - { ref: J1a, part: "Jack contact", value: "closed when empty", role: "Isolated normalling contact of J1 in series with J2a grounding V1A grid when both jacks are empty" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Channel I lower input (factory J1)" }
+  - { ref: J2a, part: "Jack contact", value: "closed when empty", role: "Isolated normalling contact of J2 to ground" }
+  - { ref: R1, part: "Resistor", value: "68 kΩ", role: "Channel I upper input series mixing resistor" }
+  - { ref: R2, part: "Resistor", value: "68 kΩ", role: "Channel I lower input series mixing resistor" }
+  - { ref: C1, part: "Capacitor", value: "0.0047 µF", role: "Channel I input coupling capacitor into V1A grid" }
+  - { ref: R3, part: "Resistor", value: "470 kΩ", role: "V1A grid leak to ground" }
+  - { ref: R4, part: "Resistor", value: "1.5 kΩ", role: "V1A cathode bias resistor" }
+  - { ref: C2, part: "Electrolytic capacitor", value: "20 µF", role: "V1A cathode bypass" }
+  - { ref: R5, part: "Resistor", value: "100 kΩ", role: "V1A plate load off +250 V" }
+  - { ref: C3, part: "Capacitor", value: "0.01 µF", role: "V1A plate coupling capacitor into Channel I Bass network" }
+  - { ref: C4, part: "Capacitor", value: "0.001 µF", role: "Channel I high-pass bridge across Bass network into Loudness" }
+  - { ref: R6, part: "Reverse-audio potentiometer", value: "10 MΩ-RA", role: "Channel I Bass rheostat (CBA-811-3710, C3 RA; CW to C3/C4, wiper to R7/R8, CCW open)" }
+  - { ref: R7, part: "Resistor", value: "68 kΩ", role: "Channel I Bass wiper to Loudness top resistor" }
+  - { ref: R8, part: "Resistor", value: "470 kΩ", role: "Channel I Bass wiper return resistor to ground" }
+  - { ref: R9, part: "Audio-taper potentiometer", value: "500 kΩ-A", role: "Channel I Loudness control (CBA-811-3707, C2 Audio)" }
+  - { ref: C5, part: "Capacitor", value: "500 pF", role: "Channel I bridged-T Mid bypass capacitor across R10 and R11" }
+  - { ref: R10, part: "Resistor", value: "150 kΩ", role: "Channel I bridged-T Mid first series resistor" }
+  - { ref: R11, part: "Resistor", value: "150 kΩ", role: "Channel I bridged-T Mid second series resistor" }
+  - { ref: C6, part: "Capacitor", value: "0.01 µF", role: "Channel I bridged-T Mid shunt capacitor to R74 wiper" }
+  - { ref: R74, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Channel I Mid rheostat (CBA-811-3701, C2 Audio; wiper from C6, CCW to ground, CW open)" }
+  - { ref: R12, part: "Resistor", value: "1.5 kΩ", role: "V2A cathode bias resistor" }
+  - { ref: C7, part: "Capacitor", value: "0.22 µF", role: "V2A variable treble cathode-bypass capacitor to R13 CW lug" }
+  - { ref: C8, part: "Capacitor", value: "0.022 µF", role: "V2A variable treble plate-cut capacitor to R13 CCW lug" }
+  - { ref: R13, part: "Reverse-audio potentiometer", value: "1 MΩ-RA", role: "Channel I Treble blend control (CBA-813-4001, 30% RA, lettered 1M DA on drawing; wiper grounded)" }
+  - { ref: R14, part: "Resistor", value: "100 kΩ", role: "V2A plate load off +250 V" }
+  # --- channel II ---
+  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Channel II upper input (factory J2)" }
+  - { ref: J3a, part: "Jack contact", value: "closed when empty", role: "Isolated normalling contact of J3 in series with J4a grounding V1B grid when both jacks are empty" }
+  - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Channel II lower input (factory J1)" }
+  - { ref: J4a, part: "Jack contact", value: "closed when empty", role: "Isolated normalling contact of J4 to ground" }
+  - { ref: R35, part: "Resistor", value: "68 kΩ", role: "Channel II upper input series mixing resistor" }
+  - { ref: R36, part: "Resistor", value: "68 kΩ", role: "Channel II lower input series mixing resistor" }
+  - { ref: C15, part: "Capacitor", value: "0.0047 µF", role: "Channel II input coupling capacitor into V1B grid" }
+  - { ref: R37, part: "Resistor", value: "470 kΩ", role: "V1B grid leak to ground" }
+  - { ref: R38, part: "Resistor", value: "1.5 kΩ", role: "V1B cathode bias resistor" }
+  - { ref: C16, part: "Electrolytic capacitor", value: "20 µF", role: "V1B cathode bypass" }
+  - { ref: R39, part: "Resistor", value: "100 kΩ", role: "V1B plate load off +250 V" }
+  - { ref: C17, part: "Capacitor", value: "0.047 µF", role: "V1B plate coupling capacitor into Channel II Bass and reverb send network" }
+  - { ref: C18, part: "Capacitor", value: "0.001 µF", role: "Channel II high-pass bridge across Bass network into Loudness" }
+  - { ref: C43, part: "Capacitor", value: "0.001 µF", role: "Channel II high-frequency shunt to ground at Loudness R43 top" }
+  - { ref: R40, part: "Reverse-audio potentiometer", value: "10 MΩ-RA", role: "Channel II Bass control (CBA-811-3710, C3 RA; CW to C17/C18, wiper to R41/R42, CCW joined to R42 foot and Reverb R57 top)" }
+  - { ref: R41, part: "Resistor", value: "68 kΩ", role: "Channel II Bass wiper to Loudness top resistor" }
+  - { ref: R42, part: "Resistor", value: "220 kΩ", role: "Channel II Bass wiper to Reverb control R57 top (220 kΩ + 250 kΩ = 470 kΩ to ground)" }
+  - { ref: R43, part: "Audio-taper potentiometer", value: "500 kΩ-A", role: "Channel II Loudness control (CBA-811-3707, C2 Audio)" }
+  - { ref: C19, part: "Capacitor", value: "500 pF", role: "Channel II bridged-T Mid bypass capacitor across R44 and R45" }
+  - { ref: R44, part: "Resistor", value: "150 kΩ", role: "Channel II bridged-T Mid first series resistor" }
+  - { ref: R45, part: "Resistor", value: "150 kΩ", role: "Channel II bridged-T Mid second series resistor" }
+  - { ref: C20, part: "Capacitor", value: "0.01 µF", role: "Channel II bridged-T Mid shunt capacitor to R75 wiper" }
+  - { ref: R75, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Channel II Mid rheostat (CBA-811-3701, C2 Audio; wiper from C20, CCW to ground, CW open)" }
+  - { ref: R46, part: "Resistor", value: "1.5 kΩ", role: "V2B cathode bias resistor" }
+  - { ref: C21, part: "Capacitor", value: "0.22 µF", role: "V2B variable treble cathode-bypass capacitor to R47 CW lug" }
+  - { ref: C22, part: "Capacitor", value: "0.022 µF", role: "V2B variable treble plate-cut capacitor to R47 CCW lug" }
+  - { ref: R47, part: "Reverse-audio potentiometer", value: "1 MΩ-RA", role: "Channel II Treble blend control (CBA-813-4001, 30% RA, lettered 1M DA on drawing; wiper grounded)" }
+  - { ref: R48, part: "Resistor", value: "100 kΩ", role: "V2B plate load off +250 V" }
+  # --- mixer, V3A cathodyne PI, V4 driver, V5/V6 output & monitor jack ---
+  - { ref: R15, part: "Resistor", value: "330 kΩ", role: "Channel I (V2A plate) mixing resistor into C9/C10" }
+  - { ref: R16, part: "Resistor", value: "100 kΩ", role: "Channel II (V2B plate) mixing resistor into C9/C10" }
+  - { ref: C9, part: "Capacitor", value: "500 pF", role: "Mixer high-frequency shunt to ground" }
+  - { ref: C10, part: "Capacitor", value: "0.0047 µF", role: "Mixer coupling capacitor to V3A cathodyne grid" }
+  - { ref: R17, part: "Resistor", value: "470 kΩ", role: "V3A bootstrapped grid leak to R18/R19 junction" }
+  - { ref: R18, part: "Resistor", value: "3.3 kΩ", role: "V3A upper cathode self-bias resistor" }
+  - { ref: R19, part: "Resistor", value: "100 kΩ", role: "V3A lower cathode load resistor" }
+  - { ref: R20, part: "Resistor", value: "100 kΩ", role: "V3A plate load off +275 V" }
+  - { ref: C11, part: "Capacitor", value: "0.01 µF", role: "V3A plate coupler to V4A grid" }
+  - { ref: C12, part: "Capacitor", value: "0.01 µF", role: "V3A R18/R19 cathode tap coupler to V4B grid" }
+  - { ref: R21, part: "Resistor", value: "470 kΩ", role: "V4A grid leak to ground" }
+  - { ref: R22, part: "Resistor", value: "470 kΩ", role: "V4B grid leak to ground" }
+  - { ref: R23, part: "Resistor", value: "2.7 kΩ", role: "V4A unbypassed cathode bias resistor" }
+  - { ref: R24, part: "Resistor", value: "2.7 kΩ", role: "V4B unbypassed cathode bias resistor" }
+  - { ref: R25, part: "Resistor", value: "100 kΩ", role: "V4A plate load off +300 V" }
+  - { ref: R26, part: "Resistor", value: "100 kΩ", role: "V4B plate load off +300 V" }
+  - { ref: C13, part: "Capacitor", value: "0.022 µF", role: "V4A plate coupler to V5 grid circuit" }
+  - { ref: C14, part: "Capacitor", value: "0.022 µF", role: "V4B plate coupler to V6 grid circuit" }
+  - { ref: R27, part: "Resistor", value: "220 kΩ", role: "V5 grid leak to −18.4 V bias rail" }
+  - { ref: R28, part: "Resistor", value: "220 kΩ", role: "V6 grid leak to −18.4 V bias rail" }
+  - { ref: R29, part: "Resistor", value: "1.5 kΩ", role: "V5 grid stopper" }
+  - { ref: R30, part: "Resistor", value: "1.5 kΩ", role: "V6 grid stopper" }
+  - { ref: R31, part: "Resistor", value: "1 kΩ", role: "V5 screen stopper from +390 V OT centre-tap node" }
+  - { ref: R32, part: "Resistor", value: "1 kΩ", role: "V6 screen stopper from +390 V OT centre-tap node" }
+  - { ref: R33, part: "Resistor", value: "47 kΩ", role: "Monitor Jack series attenuator resistor from T2 secondary hot" }
+  - { ref: R34, part: "Resistor", value: "470 Ω", role: "Monitor Jack shunt resistor to ground (100:1 line pad)" }
+  - { ref: J5, part: "Jack socket", value: "1/4 in", role: "Monitor Jack line-level output off R33/R34 pad" }
+  # --- spring reverb (V8A, V7A, T3, TANK1, V3B, SW2) ---
+  - { ref: R57, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Reverb level control (CBA-811-3701, C2 Audio), fed from Channel II R40/R42 foot" }
+  - { ref: R58, part: "Resistor", value: "1.5 kΩ", role: "V8A cathode bias resistor" }
+  - { ref: C34, part: "Capacitor", value: "0.1 µF", role: "V8A cathode bypass" }
+  - { ref: R59, part: "Resistor", value: "100 kΩ", role: "V8A plate load off +250 V" }
+  - { ref: C35, part: "Capacitor", value: "0.0047 µF", role: "V8A plate coupler to V7A reverb driver grid" }
+  - { ref: R60, part: "Resistor", value: "220 kΩ", role: "V7A grid leak to ground" }
+  - { ref: R61, part: "Resistor", value: "1.2 kΩ", role: "V7A unbypassed cathode bias resistor" }
+  - { ref: R63, part: "Resistor", value: "220 kΩ", role: "V3B reverb recovery grid leak across tank output" }
+  - { ref: C36, part: "Capacitor", value: "0.001 µF", role: "Reverb tank output high-frequency shunt to ground" }
+  - { ref: R64, part: "Resistor", value: "1.5 kΩ", role: "V3B cathode bias resistor" }
+  - { ref: C37, part: "Electrolytic capacitor", value: "20 µF", role: "V3B cathode bypass" }
+  - { ref: R62, part: "Resistor", value: "100 kΩ", role: "V3B plate load off +250 V" }
+  - { ref: C38, part: "Capacitor", value: "0.0047 µF", role: "V3B reverb recovery plate coupler to SW2 and R65" }
+  - { ref: R65, part: "Resistor", value: "1.5 MΩ", role: "Reverb return mixing resistor into V2B grid and OPTO1 photocell" }
+  # --- optical tremolo (V8B, V7B, OPTO1, SW3) ---
+  - { ref: R69, part: "Resistor", value: "150 kΩ", role: "V8B tremolo oscillator plate load off regulated +150 V rail" }
+  - { ref: C40, part: "Capacitor", value: "0.022 µF", role: "V8B phase-shift ladder capacitor 1" }
+  - { ref: C41, part: "Capacitor", value: "0.022 µF", role: "V8B phase-shift ladder capacitor 2" }
+  - { ref: C42, part: "Capacitor", value: "0.01 µF", role: "V8B phase-shift ladder capacitor 3" }
+  - { ref: R70, part: "Resistor", value: "330 kΩ", role: "V8B phase-shift ladder shunt 1 to ground" }
+  - { ref: R71, part: "Resistor", value: "150 kΩ", role: "V8B phase-shift ladder shunt 2 into Frequency R72 wiper" }
+  - { ref: R72, part: "Reverse-audio potentiometer", value: "1.5 MΩ-RA", role: "Tremolo Frequency rheostat (CBA-811-3711, C3 RA; wiper from R71, CW to SW3/ground, CCW open)" }
+  - { ref: R73, part: "Resistor", value: "4.7 MΩ", role: "V8B grid leak to ground" }
+  - { ref: C39, part: "Capacitor", value: "0.022 µF", role: "V8B oscillator plate coupler to R68" }
+  - { ref: R68, part: "Resistor", value: "470 kΩ", role: "Series feed resistor from C39 to Depth control R67 top" }
+  - { ref: R67, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Tremolo Depth control (CBA-811-3701, C2 Audio), wiper to V7B grid" }
+  - { ref: R66, part: "Wirewound potentiometer", value: "500 Ω WW", role: "Internal tremolo lamp-bias trimpot (CB-23391; wiper from V7B cathode, CCW to ground, CW open)" }

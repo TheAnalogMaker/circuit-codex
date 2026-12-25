@@ -414,6 +414,15 @@ def main() -> int:
     failures += check("83", "Vdrop @ 22.5 mA", r["v_low"], 15.0, TOL_ARC)
     failures += check("83", "Vdrop @ 1 A peak", r["v_peak"], 15.0, TOL_ARC)
 
+    print("0A2 glow-discharge regulator (RCA DATA 1: 151 V av., 2 V reg. 5-30 mA):")
+    r = run_bench(ARC_RECT_BENCH.format(name="0A2", inc=MODELS / "0a2.inc",
+                                        i_rated="17.5m", i_low="5m", i_peak="30m",
+                                        v_guess=151))
+    failures += check("0A2", "Vreg @ 17.5 mA mid", r["v_rated"], 151.0, TOL_I)
+    failures += check("0A2", "Vreg @ 5 mA min", r["v_low"], 150.0, TOL_I)
+    failures += check("0A2", "Vreg @ 30 mA max", r["v_peak"], 152.0, TOL_I)
+    failures += check("0A2", "dV (5-30 mA)", r["v_peak"] - r["v_low"], 2.0, TOL_I)
+
     if failures:
         print(f"\n{len(failures)} anchor check(s) FAILED: {', '.join(failures)}")
         return 1

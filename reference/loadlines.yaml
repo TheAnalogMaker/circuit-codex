@@ -2033,6 +2033,33 @@ stages:
   ot_primary_note: OT 151A — Push-pull output transformer into an 8 Ω speaker
   sim_ip_ma: 46.0578
   sim_ig2_ma: 5.5023
+- amp: 'ga30rvt'
+  name_style: Gibson GA-30RVT Invader-style
+  tube: '7591'
+  tube_lettered: '7591'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 385.037
+  screen_node: S5
+  screen_v: 386.415
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -18.4
+  grid_supply_node: NBIAS
+  grid_supply_v: -18.4
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: TF-P-6417-1 — Push-pull output transformer driving SP1 (10-inch 8 Ω) and SP2 (12-inch
+    8 Ω) in series (16 Ω total)
+  sim_ip_ma: 36.4927
+  sim_ig2_ma: 3.5848
 - amp: 'ga40'
   name_style: Gibson GA-40 Les Paul-style
   tube: '6V6GT'

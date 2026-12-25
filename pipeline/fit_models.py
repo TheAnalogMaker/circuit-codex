@@ -393,6 +393,19 @@ def arc_rectifier(v_arc: float, i_ref: float, v_soft: float) -> tuple[float, flo
     return v_arc, i_ref, v_soft
 
 
+def fit_glow_regulator(v_avg: float, reg_v: float, i_min: float, i_max: float) -> tuple[float, float]:
+    """Cold-cathode glow-discharge voltage regulator (e.g. 0A2): once struck in
+    its normal glow region (i_min..i_max), anode drop rises linearly with
+    current by `reg_v` across that span around `v_avg` at midpoint:
+        r_dyn = reg_v / (i_max - i_min)
+        v0    = v_avg - r_dyn * 0.5 * (i_min + i_max)
+        I(V)  = uramp(V - v0) / r_dyn + 1e-12 * V
+    """
+    r_dyn = reg_v / (i_max - i_min)
+    v0 = v_avg - r_dyn * 0.5 * (i_min + i_max)
+    return v0, r_dyn
+
+
 def _header(lines: list[str]) -> str:
     out = ["* " + ln if ln else "*" for ln in lines]
     return "\n".join(out)
@@ -1363,6 +1376,40 @@ Cak A K 4p
 """
     (MODELS_DIR / "83.inc").write_text(txt)
 
+    # ---- 0A2: miniature cold-cathode glow-discharge voltage regulator (Gibson
+    #      GA-30RVT Invader). RCA DATA 1 (Nov. 5, 1954) tabulates: Anode Voltage
+    #      Drop 151 V av. (140 V min, 168 V max; DATA 2 typical circuit ~150 V),
+    #      Regulation (5 to 30 mA) 2 V av. (6 V max), DC Cathode Current 5-30 mA,
+    #      DC Anode-Supply Voltage 185 V min, Anode Breakdown Voltage 156 V av.
+    v0_0a2, rdyn_0a2 = fit_glow_regulator(v_avg=151.0, reg_v=2.0, i_min=5e-3, i_max=30e-3)
+    src_0a2 = ("RCA 0A2 data sheet, DATA 1, Nov. 5, 1954 "
+               "(https://frank.pocnet.net/sheets/049/0/0A2.pdf)")
+    glow_eq = [
+        "Equations: normal glow-discharge shunt clamp, NOT the Koren/Child-Langmuir",
+        "  form used by this project's vacuum tubes — a cold-cathode VR tube holds",
+        "  a nearly fixed maintaining voltage over its 5-30 mA operating span.",
+        "  I = uramp(Vak - V0)/RDYN + 1e-12*Vak; every parameter is solved directly",
+        "  from the RCA DATA 1 averages, none copied from any model collection.",
+    ]
+    txt = common_header("0A2 cold-cathode glow-discharge voltage regulator",
+                        "Anode Voltage Drop = 151 V av. (approx. 150 V), Regulation (5 to 30 mA) = 2 V av., "
+                        "DC Cathode Current 5-30 mA, min starting supply 185 V",
+                        ["Linear normal-glow law fitted directly to RCA DATA 1's two average",
+                         "figures: RDYN = 2 V / (30 mA - 5 mA) = 80 Ohm, V0 = 151 V - 80 Ohm *",
+                         "17.5 mA = 149.6 V. Gives 150.0 V at 5 mA, 151.0 V at 17.5 mA midpoint,",
+                         "and 152.0 V at 30 mA (exact 2.0 V regulation across 5-30 mA).",
+                         "Breakdown hysteresis (156 V av. / 185 V max ignition) and relaxation",
+                         "oscillation with >0.1 uF shunt capacitance are not modelled; this is a",
+                         "struck steady-state DC operating-point model. Cold cathode (no heater).",
+                         "Node order: A K (anode pins 1/5, cathode pins 2/4/7)"],
+                        source=src_0a2, equations=glow_eq) + f"""
+.subckt 0A2 A K
+* fitted: V0={v0_0a2:g} RDYN={rdyn_0a2:g}
+Bd A K I=uramp(V(A,K)-{v0_0a2:g})/{rdyn_0a2:g}+1e-12*V(A,K)
+.ends 0A2
+"""
+    (MODELS_DIR / "0a2.inc").write_text(txt)
+
     print("fitted parameters:")
     print(f"  12AX7: MU={ax7.mu:g} KP={ax7.kp:.6g} KG1={ax7.kg1:.6g} EX={ax7.ex:g} KVB={ax7.kvb:.6g} (v1 multi-point)")
     print(f"  12AY7: MU={ay7.mu:g} KP={ay7.kp:.6g} KG1={ay7.kg1:.6g} EX={ay7.ex:g} KVB={ay7.kvb:g}")
@@ -1396,6 +1443,7 @@ Cak A K 4p
     print(f"  5V4G:  PERV={perv_5v4:.6g}")
     print(f"  5U4G:  PERV={perv_5u4:.6g}")
     print(f"  83:    VARC={v_arc:g} IREF={i_arc:g} VSOFT={v_soft:g} (mercury-vapour arc)")
+    print(f"  0A2:   V0={v0_0a2:g} RDYN={rdyn_0a2:g} (glow-discharge regulator)")
     # Counted, not hard-coded: the literal here read "19" while the directory held
     # 20 .inc files, so it rotted silently every time a tube was added.
     print(f"wrote {len(list(MODELS_DIR.glob('*.inc')))} models to {MODELS_DIR}")

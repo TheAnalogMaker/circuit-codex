@@ -1,0 +1,70 @@
+tube: "0a2"
+name: "0A2"
+also_known_as: ["OA2"]
+role: >-
+  Cold-cathode, miniature 7-pin glow-discharge voltage regulator holding a
+  nominal 150 V (151 V average) across 5 to 30 mA of DC cathode current, with
+  no heater or filament. A series resistor drops the unregulated supply
+  (at least 185 V to guarantee ignition) and limits cathode current to 30 mA.
+  In the Gibson GA-30RVT Invader it clamps the +150 V supply for the tremolo
+  oscillator and optical lamp driver so B+ sag under loud playing does not
+  shift tremolo speed or depth.
+model:
+  file: models/0a2.inc
+  form: "in a linear glow-discharge form"
+  anchor: "Anode Voltage Drop = 151 V av. (approx. 150 V), Regulation (5 to 30 mA) = 2 V av."
+  anchor_source: "RCA 0A2 data sheet, DATA 1, Nov. 5, 1954 — Characteristics Range Values for Equipment Design"
+  anchor_source_url: https://frank.pocnet.net/sheets/049/0/0A2.pdf
+  note: >-
+    Normal glow-discharge shunt model (I = uramp(Vak − V0)/RDYN + 1e−12·Vak)
+    fitted directly to RCA DATA 1's two average figures: RDYN = 2 V / 25 mA =
+    80 Ω and V0 = 151 V − 80 Ω × 17.5 mA = 149.6 V. Reproduces 150.0 V at
+    5 mA, 151.0 V at the 17.5 mA midpoint, and 152.0 V at 30 mA (exact 2.0 V
+    regulation).
+  known_limitation: >-
+    Models only the struck steady-state normal-glow DC characteristic across
+    5–30 mA. Ignition breakdown (156 V average, 185 V maximum), warm-up drift
+    after starting current, and relaxation oscillation with shunt capacitances
+    above 0.1 µF are not modelled.
+max_ratings:
+  note: >-
+    Absolute maximum and minimum values (RCA DATA 1, Nov. 5, 1954). Sufficient
+    series resistance must always limit steady-state cathode current to 30 mA,
+    while the supply voltage must be at least 185 V DC to ensure ignition
+    throughout tube life. RCA's Operating Considerations limit any shunt
+    capacitor across the tube to 0.1 µF maximum to prevent oscillation.
+  items:
+    - { label: "Average starting current (10 s max.)", value: "75 mA" }
+    - { label: "DC cathode current", value: "5 mA min. · 30 mA max." }
+    - { label: "DC anode-supply voltage (to ensure starting)", value: "185 V min." }
+    - { label: "Anode breakdown voltage", value: "156 V av. · 185 V max." }
+    - { label: "Anode voltage drop (operating)", value: "140 V min. · 151 V av. · 168 V max." }
+    - { label: "Regulation (5 to 30 mA)", value: "2 V av. · 6 V max." }
+    - { label: "Shunt capacitor across tube", value: "0.1 µF max." }
+    - { label: "Ambient temperature range", value: "−55 to +90 °C" }
+  source: "RCA 0A2 data sheet, DATA 1, Nov. 5, 1954 — Maximum and Minimum Ratings, Absolute Values, and Characteristics Range Values for Equipment Design"
+  source_url: https://frank.pocnet.net/sheets/049/0/0A2.pdf
+basing:
+  code: 5BO
+  base: miniature-7pin
+  view: bottom
+  source: >-
+    RCA 0A2 data sheet, DATA 1, Nov. 5, 1954 — "Base: Small-Button Miniature
+    7-Pin (JEDEC No. E7-1)", "Basing Designation for BOTTOM VIEW ... 5BO".
+    Cold cathode (no heater). Pins 1 and 5 are internally strapped to the
+    anode, pins 2, 4 and 7 are internally strapped to the cathode, and pins 3
+    and 6 are internal connections not to be used.
+  pins:
+    1: { element: diode-plate, hv: true, note: "anode — tied internally to pin 5" }
+    2: { element: cathode, note: "cold cathode — tied internally to pins 4 and 7" }
+    3: { element: internal-connection, note: "do not use" }
+    4: { element: cathode, note: "cold cathode — tied internally to pins 2 and 7" }
+    5: { element: diode-plate, hv: true, note: "anode — tied internally to pin 1" }
+    6: { element: internal-connection, note: "do not use" }
+    7: { element: cathode, note: "cold cathode — tied internally to pins 2 and 4" }
+used_in: ["ga30rvt"]
+datasheets:
+  - publisher: RCA
+    designation: "0A2"
+    url: https://frank.pocnet.net/sheets/049/0/0A2.pdf
+    confidence: high

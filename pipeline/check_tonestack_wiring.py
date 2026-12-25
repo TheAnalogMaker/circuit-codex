@@ -252,6 +252,13 @@ UNCHECKED_NETWORKS = {
              "through C12 (0.02 uF) and the other reaching V2B's plate through C11 "
              "(0.001 uF), plus fixed bridged-T shaping ahead of each channel's volume "
              "control. No lab model.",
+    "ga30rvt": "Per-channel multi-stage voicing (Channel I and Channel II): a passive "
+               "Bass network (0.001 uF high-pass across a 10 MOhm reverse-audio Bass "
+               "pot and 68 kOhm resistor into 500 kOhm Loudness), a bridged-T Mid "
+               "notch (500 pF across twin 150 kOhm resistors shunted by 0.01 uF into "
+               "a 250 kOhm Mid rheostat), and a plate-to-cathode active Treble blend "
+               "(1 MOhm 30% RA pot with grounded wiper, 0.022 uF to plate, 0.22 uF to "
+               "cathode around V2). No lab model.",
     "s6424": "Two independent per-channel three-terminal 500 kOhm Tone dividers (R27 "
              "with C15 0.0033 uF on channel 1, R28 with C25 0.0033 uF on channel 2): "
              "each channel's Volume wiper feeds its Tone pot's top lug, the bottom lug "
