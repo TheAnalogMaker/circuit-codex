@@ -1709,6 +1709,33 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga5-skylark'
+  name_style: Gibson GA-5 Skylark-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 1
+  config: single-ended
+  bias: cathode
+  plate_node: PL
+  plate_v: 375.056
+  screen_node: BP2
+  screen_v: 331.968
+  cathode_node: K2
+  cathode_v: 20.997
+  rk_total: 470.0
+  rk_per_tube: 470.0
+  grid_node: G2
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 'Gibson GA5-O — Single-ended output transformer driving an 8 Ω speaker. Factory parts
+    list: "OUTPUT TRANSFORMER #GA5-O"; no primary impedance or winding resistance is printed'
+  sim_ip_ma: 41.2004
+  sim_ig2_ma: 3.474
 - amp: 'ga8-gibsonette'
   name_style: Gibson GA-8 Gibsonette-style
   tube: '6V6GT'
@@ -2034,3 +2061,30 @@ stages:
     three 10-inch 8 Ω speakers in parallel, lower secondary lead grounded
   sim_ip_ma: 27.648
   sim_ig2_ma: 1.088
+- amp: 's6424'
+  name_style: Supro S6424 Dual-Tone-style
+  tube: '6973'
+  tube_lettered: '6973'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: PL
+  plate_v: 350.03
+  screen_node: BP2
+  screen_v: 343.194
+  cathode_node: KOUT
+  cathode_v: 23.804
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Valco 6487 — Push-pull output transformer, centre-tapped primary fed from reservoir
+    C22c (352 V); secondary drives the 8 Ω 12-inch speaker with no ground symbol and no negative feedback
+  sim_ip_ma: 44.77
+  sim_ig2_ma: 2.838

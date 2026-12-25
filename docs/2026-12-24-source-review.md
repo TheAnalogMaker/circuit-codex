@@ -401,3 +401,27 @@ Open: the first digit of the resistor between the vibrato tube and the Intensity
 filled with ink. It looks like 8.2 MΩ on the schematic and 2.2 MΩ on the layout; the page
 draws 2.2 MΩ and says so. The vibrato tube is not simulated, so its supply simulates 12 %
 above the printed 350 V.
+
+### GA-5 Skylark (Gibson "GA-5" schematic; one drawing, two scans)
+
+Every connection and part value matched. Fixed:
+
+- The output tube's plate was simulated at the supply's 380 V. The drawing prints 375 V there.
+- The drawing prints no tube pin numbers. The page now says that the pins are the standard ones
+  and that the choice of 12AX7 half is ours.
+
+### S6424 (Supro "Model S6424" schematic; one drawing)
+
+Every connection matched. Fixed:
+
+- The tremolo oscillator's cathode was given as 1.6 V. The drawing prints .6 V.
+- The two high-voltage leads to the rectifier were labelled the wrong way round.
+- The output plates were simulated at the 352 V supply. The drawing prints 350 V there.
+- The history page treated the 1624T and the S6424 as one model. The drawing does not mention
+  the 1624T, so they have separate rows.
+
+### J-12 Jet (Ampeg "Model No. J-12", July 1961; one drawing)
+
+Every connection, value and tube pin matched. Only wording changed. The drawing prints the
+feedback resistor as a range, 6–10 kΩ, and the page shows it that way. The Blue Book lists
+6SN7 preamp tubes; this drawing prints 6SL7.
