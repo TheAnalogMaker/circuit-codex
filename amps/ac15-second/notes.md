@@ -114,7 +114,8 @@ of the ECF82 triode working into a 220 kΩ plate load.
   because its lower figure is shaped like the 4 of the Channel I Tone; 1/2 MΩ is
   possible. The Channel I cathode resistor (`RK2`) looks like 320 Ω, but this
   scan has lost the left side of other 8s too, so it is read as 820 Ω. The
-  working voltage of the EL84 cathode capacitor (`CKO`) cannot be read. The end
+  working voltage of the EL84 cathode capacitor (`CKO`) cannot be read, and its
+  50 µF could be 60 µF, though other 5s on this scan close up the same way. The end
   of `RM1` stops just short of the EF86 anode wire where the ink is worn; it is
   drawn joined. On the archived OS/005 copy, the second zero of the fourth 0.005
   µF Channel II coupling capacitor (`CHP4`) is faint (0.015 µF is possible) and

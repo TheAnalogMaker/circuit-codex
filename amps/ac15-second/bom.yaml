@@ -83,7 +83,7 @@ items:
   - { ref: RA1, part: "Resistor", value: "100 Ω", role: "EL84 (V4) anode protection stopper (pin 7 → OT primary)" }
   - { ref: RA2, part: "Resistor", value: "100 Ω", role: "EL84 (V5) anode protection stopper (pin 7 → OT primary)" }
   - { ref: RKO, part: "Power resistor", value: "130 Ω · 8 W", role: "Shared EL84 cathode bias resistor" }
-  - { ref: CKO, part: "Electrolytic capacitor", value: "50 µF", role: "Shared EL84 cathode bypass (working voltage printed but not readable in scan)" }
+  - { ref: CKO, part: "Electrolytic capacitor", value: "50 µF", role: "Shared EL84 cathode bypass (first figure soft in scan, 60 µF possible; working voltage printed but not readable)" }
 
   # --- Power supply and decoupling ---
   - { ref: CR1, part: "Electrolytic capacitor", value: "16 µF + 16 µF · 450 V", role: "Dual reservoir and post-choke HT smoothing can (16+16 MFD 450V)" }
