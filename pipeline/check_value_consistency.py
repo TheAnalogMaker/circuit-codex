@@ -315,6 +315,11 @@ _RE_HENRY_RANGE = re.compile(
 # so ambiguous value-voltage shorthands like "30-450u" remain AMBIGUOUS.
 _RE_FARAD_RANGE = re.compile(
     r"^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*([µμunp]F?)$", re.I)
+# "6–10 kΩ" (parts list, en dash) and "6-10k" (drawing, hyphen or en dash) —
+# a resistance the drawing prints as a range. Trailing unit is required so
+# dashed value-wattage pairs ("470-5") stay AMBIGUOUS.
+_RE_OHM_RANGE = re.compile(
+    r"^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*([kKM]\s*(?:Ω|ohms?)?|Ω|ohms?)$")
 
 
 def _henry_range(s: str) -> tuple[Decimal, Decimal] | None:
@@ -333,6 +338,18 @@ def _farad_range(s: str) -> tuple[Decimal, Decimal] | None:
     a = _bom_farads(m.group(1) + unit) or _sch_quantity(m.group(1) + unit, "farads")
     b = _bom_farads(m.group(2) + unit) or _sch_quantity(m.group(2) + unit, "farads")
     return None if a is None or b is None else (a, b)
+
+
+def _ohm_range(s: str) -> tuple[Decimal, Decimal] | None:
+    m = _RE_OHM_RANGE.match(str(s).strip())
+    if not m:
+        return None
+    u = m.group(3).strip()
+    mult = _OHM_MULT.get(u[0] if u and u[0] in ("k", "K", "M") else None)
+    a, b = _dec(m.group(1)), _dec(m.group(2))
+    if a is None or b is None or mult is None or a >= b:   # a range rises
+        return None
+    return (a * mult, b * mult)
 
 
 def _current(s: str) -> Decimal | None:
@@ -416,6 +433,10 @@ def read_bom(value: str, cat: str, dim=_UNSET) -> Reading:
             f"('{prim}') — it reads as one number and means two"))
 
     if dim == "ohms":
+        orng = _ohm_range(prim)
+        if orng:
+            return Reading("bom.yaml", value, "ohms", volts=volts, watts=watts,
+                           sections=orng)
         m = _RE_OHMS.match(prim)
         if m:
             n = _dec(m.group(1))
@@ -675,6 +696,12 @@ def read_sch(value: str, cat: str, dim=_UNSET) -> Reading | None:
         hr = _henry_range(head)
         if hr:
             return Reading("schematic", raw, "henries", sections=hr)
+
+    if dim == "ohms":
+        orng = _ohm_range(head)
+        if orng:
+            return Reading("schematic", raw, "ohms", volts=volts, watts=watts,
+                           sections=orng)
 
     # "100u-25" / ".01u-400" / "30-450u" — value-voltage pairs, and the last of
     # those is genuinely ambiguous (30 µF at 450 V, or a 30..450 range?).
@@ -1101,6 +1128,9 @@ _SELFTEST = [
     ("25 µF + 25 µF", "Electrolytic capacitor (dual can)", "25u+50u", False),
     ("470 Ω · 5 W", "Wirewound resistor", "470 5W", True),
     ("470 Ω · 5 W", "Wirewound resistor", "470 1W", False),       # wattage clash
+    ("6–10 kΩ", "Carbon comp resistor", "6-10k", True),           # a printed range
+    ("6–10 kΩ", "Carbon comp resistor", "6-1k", False),           # one end differs
+    ("10–6 kΩ", "Carbon comp resistor", "10-6k", False),          # a range rises
     ("12AX7", "Preamp tube", "12AX7 norm", True),                 # role note
     ("12AX7 (7025)", "Preamp tube", "7025", True),                # stated alias
     ("12AX7", "Preamp tube", "12AY7", False),                     # different tube

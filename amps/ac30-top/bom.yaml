@@ -1,0 +1,191 @@
+# Parts list for the AC30/6 Top Boost: host JMI drawing OS/065 (title-block date
+# 29-4-60, main body as amended to Issue 4 of 11-9-64) plus JMI drawing OS/010
+# ("OPTIONAL BRILLIANCE UNIT AND CONNECTIONS TO AC30/6", drawn 11-12-61,
+# Issue 3 dated 15-2-65).
+#
+# Host AC30/6 parts retain OS/065's factory designators (R1-R73, C1-C41,
+# VR1-VR5, V1-V10, T1, T2, CH1, F1, SW1-SW4, J1-J6, QS, JSPK1).
+# OS/010 prints no reference designators for its added Top Boost parts, so
+# those carry functional designators (CBRI, RDTB, CFTB, RLTB, RKTB, CKTB, RKCF,
+# CTB, RSL, CB1, CB2, RBF, VRT, VRB) and V11 follows Vox's integrated valve
+# numbering. OS/010 instructs removing R74 (150 kΩ) from A/026 when fitting the
+# unit; OS/065 Issue 3 had already deleted R74, so it is absent here.
+#
+# No resistor wattages are listed: neither OS/065 nor OS/010 prints wattages
+# for its resistors or carries a blanket wattage note.
+notes: "Coupling, tone-stack and cathode-bypass capacitors are open at DC and do not move the operating point; they are listed for completeness. Host AC30/6 parts follow JMI OS/065; Top Boost parts follow JMI OS/010 (which prints no reference designators, so functional designators are assigned to the added stage). In the Vibrato/Tremolo channel the oscillator V9A is outside the DC netlist. OS/065 has no C16. The drawings print values, not component types, so mica, film and carbon composition here are the usual choice, not a factory statement. OS/010 Issue 1 notes that a 0.022 µF capacitor was 0.03 µF before, without saying which of the two."
+items:
+  # --- inputs (three channels, six jacks) ---
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Brilliant channel input 2 (switched; normalling contact routes to J2 tip and R3 when unplugged)" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Brilliant channel input 1 (switched; normalling contact grounds tip when unplugged)" }
+  - { ref: R1, part: "Carbon comp resistor", value: "68 kΩ", role: "Brilliant channel input grid stopper (J1)" }
+  - { ref: R2, part: "Carbon comp resistor", value: "68 kΩ", role: "Brilliant channel input grid stopper (J2)" }
+  - { ref: R3, part: "Carbon comp resistor", value: "1 MΩ", role: "Brilliant channel input leak at J2 tip (shunted to ground by J2's normalling contact when nothing is plugged into J2)" }
+  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Normal channel input 2 (switched; normalling contact routes to J4 tip and R14 when unplugged)" }
+  - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Normal channel input 1 (switched; normalling contact grounds tip when unplugged)" }
+  - { ref: R12, part: "Carbon comp resistor", value: "68 kΩ", role: "Normal channel input grid stopper (J3)" }
+  - { ref: R13, part: "Carbon comp resistor", value: "68 kΩ", role: "Normal channel input grid stopper (J4)" }
+  - { ref: R14, part: "Carbon comp resistor", value: "1 MΩ", role: "Normal channel input leak at J4 tip (shunted to ground by J4's normalling contact when nothing is plugged into J4)" }
+  - { ref: J5, part: "Jack socket", value: "1/4 in", role: "Vibrato/Tremolo channel input 2 (switched; contact rests on J6 tip)" }
+  - { ref: J6, part: "Jack socket", value: "1/4 in", role: "Vibrato/Tremolo channel input 1 (switched; contact grounds the tip)" }
+  # --- V1: shared first stage (Brilliant + Normal) ---
+  - { ref: R10, part: "Power resistor", value: "22 kΩ", role: "Rail dropper, +320 V → front-end anode supply (printed +290 V)" }
+  - { ref: C4, part: "Electrolytic capacitor", value: "8 µF", role: "Front-end anode supply smoothing" }
+  - { ref: R5, part: "Carbon comp resistor", value: "220 kΩ", role: "V1 anode load, Brilliant side (pin 1)" }
+  - { ref: R6, part: "Carbon comp resistor", value: "220 kΩ", role: "V1 anode load, Normal side (pin 6)" }
+  - { ref: R4, part: "Carbon comp resistor", value: "1.5 kΩ", role: "SHARED V1 cathode bias resistor — one network for both channels' first stages (pins 3 and 8 tied)" }
+  - { ref: C1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V1 shared cathode bypass" }
+  - { ref: C3, part: "Mica capacitor", value: "500 pF", role: "V1 Brilliant anode → Brilliant volume (VR2 hot lug)" }
+  - { ref: C2, part: "Coupling capacitor", value: "0.047 µF", role: "V1 Normal anode → Normal volume (VR1)" }
+  - { ref: VR2, part: "Log potentiometer", value: "500 kΩ", role: "Brilliant channel volume — wiper breaks away from R9 at terminal (A) to feed V11A grid" }
+  - { ref: CBRI, part: "Mica capacitor", value: "100 pF", role: "VR2 wiper to its C3 end, as on the later OS/013. OS/010 letters it 'ADD 100pF' without naming the lug: its figure shows the right-hand end, and its inset, with C3 on the left, would make that the grounded end. The 1971 sheet uses the grounded end" }
+  - { ref: VR1, part: "Log potentiometer", value: "500 kΩ", role: "Normal channel volume" }
+  # --- V11: Top Boost stage and tone network (JMI drawing OS/010) ---
+  - { ref: RDTB, part: "Carbon comp resistor", value: "10 kΩ", role: "Top Boost rail dropper, +320 V rail at R10/R11 junction (terminal C) → Top Boost supply (printed +290 V)" }
+  - { ref: CFTB, part: "Electrolytic capacitor", value: "32 µF", role: "Top Boost supply smoothing capacitor (voltage rating not printed on OS/010)" }
+  - { ref: RLTB, part: "Carbon comp resistor", value: "100 kΩ", role: "V11A Top Boost gain-stage anode load (pin 1, printed +180 V)" }
+  - { ref: RKTB, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V11A Top Boost gain-stage cathode bias resistor (pin 3, printed +1.65 V)" }
+  - { ref: CKTB, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V11A Top Boost gain-stage cathode bypass" }
+  - { ref: RKCF, part: "Carbon comp resistor", value: "56 kΩ", role: "V11B direct-coupled cathode-follower load to isolated earth bus (D) (pin 8, printed +180 V)" }
+  - { ref: CTB, part: "Mica capacitor", value: "50 pF", role: "Top Boost treble capacitor, V11B cathode → Treble hot lug" }
+  - { ref: RSL, part: "Carbon comp resistor", value: "100 kΩ", role: "Top Boost tone-stack slope resistor, V11B cathode → CB1/CB2 junction" }
+  - { ref: CB1, part: "Film capacitor", value: "0.022 µF", role: "Top Boost bass capacitor, slope foot → Treble cold lug and Bass hot lug" }
+  - { ref: CB2, part: "Film capacitor", value: "0.022 µF", role: "Top Boost mid capacitor, slope foot → Bass wiper and RBF junction" }
+  - { ref: RBF, part: "Carbon comp resistor", value: "10 kΩ", role: "Top Boost tone-stack foot resistor, Bass wiper / CB2 junction → isolated earth bus (D)" }
+  - { ref: VRT, part: "Log potentiometer", value: "1 MΩ", role: "Top Boost Treble — hot lug from CTB (50 pF), cold lug to CB1 and Bass hot lug, wiper → terminal (B) OUT → R9" }
+  - { ref: VRB, part: "Log potentiometer", value: "1 MΩ", role: "Top Boost Bass — three-terminal divider on OS/010: hot lug on Treble cold / CB1, wiper on CB2 / RBF (10 kΩ), cold lug to isolated earth bus (D)" }
+  # --- channel mixing into V2 ---
+  - { ref: R9, part: "Carbon comp resistor", value: "220 kΩ", role: "Top Boost output (terminal B, Treble wiper) → phase-inverter mixing node" }
+  - { ref: R7, part: "Carbon comp resistor", value: "220 kΩ", role: "Normal volume wiper → phase-inverter mixing node" }
+  - { ref: C5, part: "Coupling capacitor", value: "0.047 µF", role: "Mixing node → phase-inverter grid, side A" }
+  # --- V2: long-tailed-pair phase inverter ---
+  - { ref: R11, part: "Power resistor", value: "22 kΩ", role: "Rail dropper, +320 V → phase-inverter supply" }
+  - { ref: C8, part: "Electrolytic capacitor", value: "8 µF", role: "Phase-inverter supply smoothing" }
+  - { ref: R18, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side A (Brilliant Top Boost + Normal)" }
+  - { ref: R19, part: "Carbon comp resistor", value: "100 kΩ", role: "Phase-inverter anode load, side B (Vibrato/Tremolo)" }
+  - { ref: R8, part: "Carbon comp resistor", value: "1 MΩ", role: "Phase-inverter grid leak, side A, returned to the tail junction" }
+  - { ref: R17, part: "Carbon comp resistor", value: "1 MΩ", role: "Phase-inverter grid leak, side B, returned to the tail junction" }
+  - { ref: R16, part: "Carbon comp resistor", value: "1.2 kΩ", role: "Phase-inverter shared cathode resistor" }
+  - { ref: R15, part: "Carbon comp resistor", value: "47 kΩ", role: "Phase-inverter tail (junction → ground)" }
+  - { ref: VR4, part: "Log potentiometer", value: "500 kΩ", role: "Vibrato/Tremolo channel volume — feeds the inverter's other grid" }
+  - { ref: C7, part: "Coupling capacitor", value: "0.047 µF", role: "Vibrato/Tremolo volume wiper → phase-inverter grid, side B" }
+  # --- Cut (post-inverter differential top cut, shared by all three channels) ---
+  - { ref: VR3, part: "Log potentiometer", value: "250 kΩ", role: "Cut — wiper strapped to one end, in series with C10 between the two EL84 grid-drive lines, after C6 and C9" }
+  - { ref: C10, part: "Film capacitor", value: "0.0047 µF", role: "Cut capacitor" }
+  # --- output stage (EL84 quad, cathode bias) ---
+  - { ref: C6, part: "Coupling capacitor", value: "0.15 µF", role: "Phase-inverter anode A → EL84 grid-drive line A (V3 + V5)" }
+  - { ref: C9, part: "Coupling capacitor", value: "0.15 µF", role: "Phase-inverter anode B → EL84 grid-drive line B (V4 + V6)" }
+  - { ref: R21, part: "Carbon comp resistor", value: "220 kΩ", role: "EL84 grid-drive line A return to ground — grid leak for V3 and V5" }
+  - { ref: R20, part: "Carbon comp resistor", value: "220 kΩ", role: "EL84 grid-drive line B return to ground — grid leak for V4 and V6. Its second digit is heavy on OS/065 and could be taken for an 8" }
+  - { ref: R22, part: "Carbon comp resistor", value: "1.5 kΩ", role: "EL84 grid stopper (V3)" }
+  - { ref: R27, part: "Carbon comp resistor", value: "1.5 kΩ", role: "EL84 grid stopper (V5)" }
+  - { ref: R23, part: "Carbon comp resistor", value: "1.5 kΩ", role: "EL84 grid stopper (V4)" }
+  - { ref: R28, part: "Carbon comp resistor", value: "1.5 kΩ", role: "EL84 grid stopper (V6)" }
+  - { ref: R25, part: "Power resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V3)" }
+  - { ref: R29, part: "Power resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V5)" }
+  - { ref: R26, part: "Power resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V4)" }
+  - { ref: R30, part: "Power resistor", value: "100 Ω", role: "EL84 screen-grid stopper (V6)" }
+  - { ref: R24, part: "Power resistor", value: "50 Ω", role: "SHARED EL84 cathode bias resistor for four valves — OS/065 annotates 'QUIESCENT 10v / 12.5v AT 30 WATTS'" }
+  - { ref: C11, part: "Electrolytic capacitor", value: "250 µF · 25 V", role: "EL84 shared cathode bypass" }
+  # --- Vibrato/Tremolo channel (OS/065) ---
+  - { ref: R42, part: "Carbon comp resistor", value: "22 kΩ", role: "Vibrato/Tremolo supply dropper, +320 V line → C19" }
+  - { ref: C19, part: "Electrolytic capacitor", value: "32 µF", role: "Vibrato/Tremolo supply smoothing, after R42" }
+  - { ref: R31, part: "Carbon comp resistor", value: "68 kΩ", role: "Input 2 grid stopper (J5)" }
+  - { ref: R32, part: "Carbon comp resistor", value: "68 kΩ", role: "Input 1 grid stopper (J6)" }
+  - { ref: R33, part: "Carbon comp resistor", value: "1 MΩ", role: "Input leak from J6's tip to ground; J6's contact shorts it with nothing plugged in" }
+  - { ref: R34, part: "Carbon comp resistor", value: "2.2 kΩ", role: "V7A cathode resistor" }
+  - { ref: C17, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V7A cathode bypass" }
+  - { ref: R38, part: "Carbon comp resistor", value: "47 kΩ", role: "V7A anode load, anode → output tap" }
+  - { ref: R39, part: "Carbon comp resistor", value: "100 kΩ", role: "V7A anode load, output tap → channel supply" }
+  - { ref: C18, part: "Coupling capacitor", value: "0.01 µF", role: "V7A output tap → V7B grid" }
+  - { ref: R45, part: "Carbon comp resistor", value: "1 MΩ", role: "V7B grid leak, returned to the R46/R47 junction" }
+  - { ref: R47, part: "Carbon comp resistor", value: "2.2 kΩ", role: "V7B cathode resistor" }
+  - { ref: R46, part: "Carbon comp resistor", value: "22 kΩ", role: "V7B tail — takes the in-phase drive for both phase-shift networks" }
+  - { ref: R48, part: "Carbon comp resistor", value: "22 kΩ", role: "V7B anode load — the opposite phase for both networks" }
+  - { ref: C26, part: "Film capacitor", value: "500 pF", role: "Network A, V7B anode → R58" }
+  - { ref: R58, part: "Carbon comp resistor", value: "68 kΩ", role: "Network A, C26 → output node" }
+  - { ref: R55, part: "Carbon comp resistor", value: "330 kΩ", role: "Network A, V7B tail → output node" }
+  - { ref: C23, part: "Film capacitor", value: "100 pF", role: "Network A, in parallel with R55" }
+  - { ref: R54, part: "Carbon comp resistor", value: "180 kΩ", role: "Network A, output node → ground" }
+  - { ref: C22, part: "Film capacitor", value: "200 pF", role: "Network A, in parallel with R54" }
+  - { ref: C27, part: "Film capacitor", value: "0.0022 µF", role: "Network B, V7B anode → R59" }
+  - { ref: R59, part: "Carbon comp resistor", value: "68 kΩ", role: "Network B, C27 → output node" }
+  - { ref: R57, part: "Carbon comp resistor", value: "330 kΩ", role: "Network B, V7B tail → output node" }
+  - { ref: C25, part: "Film capacitor", value: "500 pF", role: "Network B, in parallel with R57" }
+  - { ref: R56, part: "Carbon comp resistor", value: "180 kΩ", role: "Network B, output node → ground" }
+  - { ref: C24, part: "Film capacitor", value: "750 pF", role: "Network B, in parallel with R56" }
+  - { ref: C20, part: "Coupling capacitor", value: "0.1 µF", role: "Network A → V8A grid (pin 7)" }
+  - { ref: C21, part: "Coupling capacitor", value: "0.1 µF", role: "Network B → V8B grid (pin 2)" }
+  - { ref: C38, part: "Film capacitor", value: "0.1 µF", role: "Network B → SW3, which grounds it for tremolo" }
+  - { ref: R49, part: "Carbon comp resistor", value: "470 kΩ", role: "V8A grid → modulation tap" }
+  - { ref: R50, part: "Carbon comp resistor", value: "1 MΩ", role: "V8A modulation tap → ground" }
+  - { ref: R52, part: "Carbon comp resistor", value: "470 kΩ", role: "V8B grid → modulation tap" }
+  - { ref: R53, part: "Carbon comp resistor", value: "1 MΩ", role: "V8B modulation tap → ground" }
+  - { ref: R51, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V8 shared cathode resistor, no bypass" }
+  - { ref: R43, part: "Carbon comp resistor", value: "10 kΩ", role: "V8A anode resistor (pin 6), other end to R41 and R44" }
+  - { ref: R44, part: "Carbon comp resistor", value: "10 kΩ", role: "V8B anode resistor (pin 1), other end to R41 and R43" }
+  - { ref: R41, part: "Carbon comp resistor", value: "47 kΩ", role: "Common end of R43 and R44 → output ladder" }
+  - { ref: C41, part: "Film capacitor", value: "0.005 µF", role: "In parallel with R41 (added 7-2-61). The figure is clotted on OS/065; 0.005 is the likely reading" }
+  - { ref: R40, part: "Carbon comp resistor", value: "15 kΩ", role: "Channel supply → output ladder, R41 and C41" }
+  - { ref: C12, part: "Coupling capacitor", value: "0.0047 µF", role: "Output ladder, first series capacitor" }
+  - { ref: R35, part: "Carbon comp resistor", value: "1 MΩ", role: "Output ladder, C12/C13 → ground" }
+  - { ref: C13, part: "Coupling capacitor", value: "0.0047 µF", role: "Output ladder, second series capacitor" }
+  - { ref: R36, part: "Carbon comp resistor", value: "1 MΩ", role: "Output ladder, C13/C14 → ground" }
+  - { ref: C14, part: "Coupling capacitor", value: "0.0047 µF", role: "Output ladder, third series capacitor" }
+  - { ref: R37, part: "Carbon comp resistor", value: "1 MΩ", role: "Output ladder, C14/C15 → ground" }
+  - { ref: C15, part: "Coupling capacitor", value: "0.0047 µF", role: "Output ladder, fourth series capacitor → VR4" }
+  - { ref: R60, part: "Carbon comp resistor", value: "270 kΩ", role: "V9A oscillator anode load" }
+  - { ref: R68, part: "Carbon comp resistor", value: "3.9 kΩ", role: "V9A cathode resistor. OS/065's figure at pin 3 reads 17 V, but the valve's current through 3.9 kΩ gives about 1.4 V, so 1.7 V is likely meant" }
+  - { ref: C31, part: "Electrolytic capacitor", value: "25 µF", role: "V9A cathode bypass. The value is lost on OS/065; 25 µF comes from the later OS/013 and 1971 sheets" }
+  - { ref: C28, part: "Coupling capacitor", value: "0.01 µF", role: "Oscillator feedback, V9A anode → C29 and R66" }
+  - { ref: C29, part: "Coupling capacitor", value: "0.01 µF", role: "Oscillator feedback, C28 → C30 and SW1" }
+  - { ref: C30, part: "Coupling capacitor", value: "0.01 µF", role: "Oscillator feedback, C29 → V9A grid" }
+  - { ref: R66, part: "Carbon comp resistor", value: "1 MΩ", role: "Oscillator feedback, C28/C29 → SW2" }
+  - { ref: R67, part: "Carbon comp resistor", value: "1 MΩ", role: "V9A grid leak → SW2" }
+  - { ref: R63, part: "Carbon comp resistor", value: "330 kΩ", role: "Speed resistor, SW1 position 1 → ground" }
+  - { ref: R64, part: "Carbon comp resistor", value: "560 kΩ", role: "Speed resistor, SW1 position 2 → ground (the position OS/065 draws)" }
+  - { ref: R65, part: "Carbon comp resistor", value: "1 MΩ", role: "Speed resistor, SW1 position 3 → ground" }
+  - { ref: R61, part: "Carbon comp resistor", value: "220 kΩ", role: "Oscillator output filter, V9A anode → C32" }
+  - { ref: C32, part: "Film capacitor", value: "0.1 µF", role: "Oscillator output filter → ground" }
+  - { ref: C33, part: "Coupling capacitor", value: "0.1 µF", role: "Filtered oscillator signal → R69" }
+  - { ref: R69, part: "Carbon comp resistor", value: "750 kΩ", role: "C33 → depth network. Written sideways on OS/065; 750 is the likely reading" }
+  - { ref: C36, part: "Film capacitor", value: "0.022 µF", role: "Depth network → ground" }
+  - { ref: VR5, part: "Log potentiometer", value: "500 kΩ", role: "Depth preset, wired as a variable resistor to R73" }
+  - { ref: R73, part: "Carbon comp resistor", value: "150 kΩ", role: "Depth preset foot → ground" }
+  - { ref: C35, part: "Coupling capacitor", value: "0.1 µF", role: "Depth network → V9B grid" }
+  - { ref: R71, part: "Carbon comp resistor", value: "560 kΩ", role: "V9B grid leak, returned to the R70/R72 junction" }
+  - { ref: R70, part: "Carbon comp resistor", value: "1.5 kΩ", role: "V9B cathode resistor" }
+  - { ref: R72, part: "Carbon comp resistor", value: "22 kΩ", role: "V9B tail — modulation output, cathode side" }
+  - { ref: R62, part: "Carbon comp resistor", value: "22 kΩ", role: "V9B anode load — modulation output, anode side" }
+  - { ref: C34, part: "Coupling capacitor", value: "0.1 µF", role: "V9B anode → V8A modulation tap (R49/R50)" }
+  - { ref: C37, part: "Coupling capacitor", value: "0.1 µF", role: "V9B tail → V8B modulation tap (R52/R53)" }
+  - { ref: SW1A, part: "Rotary switch", value: "3-way", role: "Vibrato/Tremolo speed switch SW1, position 1 — connects the C29/C30 junction to R63. One switch, one position closed at a time" }
+  - { ref: SW1B, part: "Rotary switch", value: "3-way", role: "Vibrato/Tremolo speed switch SW1, position 2 — connects the C29/C30 junction to R64. One switch, one position closed at a time" }
+  - { ref: SW1C, part: "Rotary switch", value: "3-way", role: "Vibrato/Tremolo speed switch SW1, position 3 — connects the C29/C30 junction to R65. One switch, one position closed at a time" }
+  - { ref: SW2, part: "Footswitch", value: "SPST", role: "Oscillator on/off — closed, it grounds R66 and R67" }
+  - { ref: "—", part: "Pilot lamp", value: "not drawn", role: "Neither OS/065 nor OS/010 draws a pilot lamp (annotation only)" }
+  # --- valves ---
+  - { ref: V1, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Brilliant and Normal first stages — one half each, on a shared cathode network" }
+  - { ref: V11, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Top Boost gain stage (V11A, pins 1–3) and direct-coupled cathode follower (V11B, pins 6–8)" }
+  - { ref: V2, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Long-tailed-pair phase inverter — all three channels mix here" }
+  - { ref: V3, part: "Power tube", value: "EL84", role: "Push-pull output, side A (upper)" }
+  - { ref: V5, part: "Power tube", value: "EL84", role: "Push-pull output, side A (parallel with V3)" }
+  - { ref: V4, part: "Power tube", value: "EL84", role: "Push-pull output, side B (lower)" }
+  - { ref: V6, part: "Power tube", value: "EL84", role: "Push-pull output, side B (parallel with V4)" }
+  - { ref: V7, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Vibrato/Tremolo channel first stage (pins 1–3) and phase-network driver (pins 6–8)" }
+  - { ref: V8, part: "Preamp tube", value: "ECC82 (12AU7)", role: "Vibrato/Tremolo modulator" }
+  - { ref: V9, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Vibrato/Tremolo phase-shift oscillator (pins 1–3) and splitter (pins 6–8)" }
+  - { ref: V10, part: "Rectifier tube", value: "GZ34 (5AR4)", role: "Full-wave rectifier" }
+  # --- power supply, transformers, hardware ---
+  - { ref: T2, part: "Power transformer", value: "HT secondary 280-0-280 V at 160 mA · 6.3 V, 6 A heater winding · 5 V, 2 A rectifier winding · primary taps 115/160/205/225/245 V", role: "Mains/HT transformer" }
+  - { ref: T1, part: "Output transformer", value: "4 kΩ anode-to-anode primary · 8 Ω / 15 Ω secondary taps", role: "Output transformer" }
+  - { ref: CH1, part: "Filter choke", value: "10–20 H · 100 mA DC", role: "Smoothing choke between reservoir and HT rail" }
+  - { ref: C39, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter, GZ34 cathode side, which also feeds the output transformer centre tap" }
+  - { ref: C40, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Smoothing filter after the choke" }
+  - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse (live leg)" }
+  - { ref: SW4A, part: "Toggle switch", value: "DPST", role: "Mains on/off switch, live pole" }
+  - { ref: SW4B, part: "Toggle switch", value: "DPST", role: "Mains on/off switch, neutral pole" }
+  - { ref: SEL1, part: "Voltage selector", value: "115/160/205/225/245 V", role: "Mains primary tap selector" }
+  - { ref: SW3, part: "Toggle switch", value: "SPST", role: "Tremolo on/off — closed, it grounds network B through C38, so only V8A gets signal" }
+  - { ref: QS, part: "Mains socket", value: "3-pin", role: "Mains input socket (L, E, N)" }
+  - { ref: JSPK1, part: "Jack socket", value: "1/4 in", role: "Speaker output. OS/065 draws three terminals (15 Ω, 8 Ω and a grounded common), not a jack" }

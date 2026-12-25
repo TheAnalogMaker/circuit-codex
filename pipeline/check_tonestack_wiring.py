@@ -241,6 +241,11 @@ UNCHECKED_NETWORKS = {
             "treble path and 0.01 uF cut: the tone wiper sits on the 1 MOhm volume top "
             "lug, one end bleeds to ground through 0.01 uF and the other reaches the "
             "volume wiper through 0.002 uF (Ampeg R-12-R, May 1961). No lab model.",
+    "s6424": "Two independent per-channel three-terminal 500 kOhm Tone dividers (R27 "
+             "with C15 0.0033 uF on channel 1, R28 with C25 0.0033 uF on channel 2): "
+             "each channel's Volume wiper feeds its Tone pot's top lug, the bottom lug "
+             "bleeds to ground through 0.0033 uF, and the wiper feeds a 270 kOhm mixing "
+             "resistor (R29/R30) into V2A's grid with a fixed 500 pF shunt (C17). No lab model.",
     "m1974": "Per-channel tone + volume on the Normal channel: 0.005 uF from the "
              "paralleled V1 anodes straight to the top of the 500 k volume pot, and 0.1 uF "
              "from the same anodes into one end of the 500 k tone pot, whose other end "
@@ -284,6 +289,12 @@ UNCHECKED_NETWORKS = {
     "ac30": "The Cut control is a differential top cut (250 kOhm, 0.0047 uF) bridged "
             "between the two EL84 grid-drive lines, after the 0.15 uF phase-inverter "
             "coupling capacitors (C6 and C9). No lab model.",
+    "ac30-top": "Cathode-follower-driven Top Boost Treble/Bass network (JMI OS/010: "
+                "100 kOhm slope, 50 pF treble cap, 1 MOhm log Treble pot, two 0.022 uF "
+                "caps, and a 1 MOhm log Bass pot wired as a three-terminal divider to "
+                "ground across the 10 kOhm foot resistor rather than as a strapped "
+                "rheostat), plus the post-inverter differential Cut (250 kOhm, "
+                "0.0047 uF). No lab model.",
     "s1484": "One Bass + Treble network per channel, the same network drawn twice between "
              "V1 and V2: 100 kOhm into a 1 MOhm Bass pot bridged by 0.0015 uF and 0.02 uF "
              "with a 68 kOhm foot, 100 kOhm from the Bass wiper to the top of the Volume "
@@ -330,6 +341,14 @@ UNCHECKED_NETWORKS = {
              "350 kOhm / 70 kOhm tap Treble pot, 0.003 uF cold-lug bleed, 0.1 uF to "
              "tap, 0.02 uF to 6.8 kOhm Bass foot, 250 kOhm-A Bass rheostat; K-FJ). "
              "Same topology as 6G6-B Normal; no corpus.js preset yet.",
+    "j12": "Single-knob blend, the same Ampeg network as the R-12-R: the 500 kOhm tone "
+           "wiper sits on the 1 MOhm volume top lug, one end bleeds to ground through "
+           "0.01 uF and the other reaches the volume wiper through 0.002 uF (Ampeg "
+           "J-12, July 1961). No lab model.",
+    "s6400": "Single-knob treble cut with a fixed midpoint shunt off V1A's plate: "
+             "0.01 uF (CT1) from V1A's plate into the junction of a 0.001 uF fixed "
+             "capacitor to ground (CT2) and a 500 kOhm rheostat to ground (VR2) "
+             "(Valco Model 6400). No lab model.",
     "ac50-mk3": "Two identical Vox-style cathode-follower Treble/Bass networks (one per "
                 "channel, off V2B and V6B cathodes): 47 pF silver mica to 1 MOhm linear "
                 "Treble, 100 kOhm slope resistor into two 0.022 uF capacitors (one to the "

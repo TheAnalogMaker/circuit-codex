@@ -1,0 +1,77 @@
+* S6400 (Supro S6400 Supreme-style / Valco Model 6400) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
+* of the undated factory schematic titled "Valco Model 6400" (see meta.yaml).
+* No factory drawing reproduced.
+*
+* Designators are functional (this site's own). The factory drawing numbers its
+* bottles (V1..V5) and mains fuse (F1) and prints transformer part numbers
+* (E-3693A, E-6487), but prints no reference designators for passive parts.
+*
+* SCOPE — covers the single drawn preamp triode (V1A), both halves of the V2
+* paraphase phase inverter (V2A and V2B), the push-pull 6973 output pair (V3
+* and V4), and the B+ supply dropper chain. V1B (pins 6, 7 and 8) is NOT DRAWN
+* anywhere on the Valco Model 6400 sheet and is declared in meta.yaml sections:.
+*
+* DC CONVENTIONS AND ASSUMPTIONS:
+*  - BP1 = 369 V INPUT ASSUMPTION. The Valco Model 6400 drawing prints NO
+*    DC voltages. 369 V is borrowed from a published measurement set taken on
+*    a surviving 1965 Supro 1624T: it was read at that amplifier's 6973
+*    plates. The 1624T has the same 5Y3 rectifier, 20 uF / 1 kOhm / 10 uF /
+*    15 kOhm / 10 uF supply chain, and pair of 6973s on a shared 250 Ohm
+*    cathode resistor; the published 1624T redraw prints no transformer
+*    number (see voltages.yaml and notes.md). All downstream nodes
+*    are DERIVED by simulation and reported informational only (chart: null).
+*  - Output-transformer primary DCR is omitted, so both 6973 plates (V3, V4)
+*    sit directly on BP1.
+*  - V1A is grid-leak biased (6.8 MOhm grid leak, pin 3 cathode directly
+*    grounded). Because the clean-room 12AX7 model has no grid-current /
+*    contact-potential bias term (models/METHODOLOGY.md), V1A settles at
+*    Vg = 0 V and pulls P1A artificially lower than a real tube (see notes.md).
+*  - V2A's grid has no discrete grid-leak resistor on the sheet; its DC return
+*    to ground runs through the 500 kOhm volume control VR1, modelled here as
+*    RVOL (mapped to VR1 wiper/cold lugs in sch_map.yaml).
+*  - DC-open capacitors whose BOTH leads land on named DC nodes are modelled
+*    (CF1..CF4, CK2, CP2, CC1, CC2). Capacitors with a lead inside the
+*    abstracted input or tone/volume networks (CIN1, CIN2, CT1, CT2, CV1), the
+*    5Y3GT rectifier, heaters, pilot lamp, and mains-side parts stay out.
+.include models/12ax7.inc
+.include models/6973.inc
+
+VBP1 BP1 0 DC 369
+
+* --- supply chain: reservoir -> screens -> preamp/inverter rail ---------------
+RD1 BP1 BP2 1k
+CF1 BP1 0 20u
+RD2 BP2 BP3 15k
+CF2 BP2 0 10u
+CF3 BP3 0 10u
+
+* --- V1A preamp (pins 1/2/3; grid-leak bias, directly grounded cathode) -------
+RD3 BP3 B1A 100k
+CF4 B1A 0 0.05u
+RL1 B1A P1A 270k
+XV1A P1A G1A 0 12AX7
+RG1 G1A 0 6.8meg
+
+* --- V2 paraphase phase inverter (V2A driver 1/2/3, V2B inverter 6/7/8) -------
+RL2 BP3 P2A 270k
+CP2 P2A 0 500p
+XV2A P2A G2A K2A 12AX7
+RVOL G2A 0 500k
+RK2 K2A 0 6.8k
+CK2 K2A 0 0.05u
+
+RL3 BP3 P2B 270k
+XV2B P2B G2B K2B 12AX7
+RK3 K2B 0 3.9k
+RPA N4 G2B 270k
+RPB G2B 0 12k
+
+* --- 6973 push-pull output pair (unbypassed 250 Ohm / 7 W shared cathode) -----
+CC1 P2A N4 0.005u
+RGS4 N4 G4 2.2k
+CC2 P2B G3 0.01u
+RGL3 G3 0 270k
+XV4 BP1 BP2 G4 KOUT 6973
+XV3 BP1 BP2 G3 KOUT 6973
+RKO KOUT 0 250
