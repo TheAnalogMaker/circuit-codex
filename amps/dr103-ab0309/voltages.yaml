@@ -15,13 +15,11 @@
 # whereas P1A simulates 215.3 V (+34.6% vs the printed 160 V, outside 20%).
 # Physics note: with BP5 at 362.8 V, putting V1A's plate at 160 V across a 220 k
 # plate load would require 0.92 mA per V1 triode, or 1.84 mA through the shared
-# 1.5 k cathode resistor (Vk = 2.77 V) — past cutoff for an ECC83 at Va = 160 V.
-# To idle V1A at 160 V, BP5 must sit near 280-290 V (as on the earlier 4-input
-# DR103 with 47 k + 22 k droppers, which simulates 162.6 V at V1A). Lowering HT1
-# to ~400 V brings P1A to 185.2 V (+15.7%) and P2 to 142.9 V (+2.0%), but leaves
-# a 4x EL34 output stage well short of the manual's 100 W RMS minimum rating and
-# inconsistent with the series-stacked 350 V reservoir and filter capacitors.
-# Both printed figures are kept intact rather than force-fitting HT1.
+# 1.5 k cathode resistor (Vk = 2.77 V): past cutoff for an ECC83 at Va = 160 V.
+# In this model V1A idles at 160 V only with BP5 near 275-285 V. With HT1 at 400 V
+# P1A would read 185.2 V (+15.7%) and P2 142.9 V (+2.0%), but no
+# single HT1 gives both figures (160 V needs about 350 V, 140 V about 390 V). No
+# page prints HT1, so the assumption stands and the difference is left visible.
 #
 # Output-stage caveat (same EL34 model limitation as dr103 and dr504): at -38 V
 # bias and 452.1 V screens, the single-anchor EL34 model (fitted at Vg2 = 250 V)
@@ -36,7 +34,7 @@ nodes:
   BP3:   { chart: null, note: "HT3, after the 1 kΩ · 1 W dropper — feeds the V4 phase-inverter plate loads (82 kΩ and 91 kΩ)" }
   BP4:   { chart: null, note: "V2 common-plate rail, after the first 10 kΩ preamp dropper, filtered by 32 µF" }
   BP5:   { chart: null, note: "Preamp rail after the second 10 kΩ dropper, filtered by 16 µF — feeds V1A, V1B, V3A plate, V3B plate and V3B's 1 MΩ grid-divider top via the top-border rail" }
-  P1A:   { chart: 160, tol_pct: 20, note: "V1A plate (Normal, 220 kΩ load off the 16 µF rail) — printed 160 V on the Issue 4 preamp sheet. At the assumed 460 V HT1 this simulates 215.3 V (+34.6%): with BP5 at 362.8 V, 160 V at the plate would require 0.92 mA per half (2.77 V across the shared 1.5 kΩ cathode), past ECC83 cutoff. Likely a carry-over from the earlier 47 kΩ + 22 kΩ dropper chain or a lower unprinted HT1" }
+  P1A:   { chart: 160, tol_pct: 20, note: "V1A plate (Normal, 220 kΩ load off the 16 µF rail) — printed 160 V on the Issue 4 preamp sheet. At the assumed 460 V HT1 this simulates 215.3 V (+34.6%): with BP5 at 362.8 V, 160 V at the plate would require 0.92 mA per half (2.77 V across the shared 1.5 kΩ cathode), past ECC83 cutoff. No page prints HT1 or explains the gap" }
   P1B:   { chart: null, note: "V1B plate (Brilliant), 220 kΩ load off the 16 µF rail — identical DC idle to V1A (no voltage printed here)" }
   K1:    { chart: null, note: "Shared V1 cathode over 1.5 kΩ bypassed by 100 µF · 10 V (linked by the sheet's \"From V1a\" arrow)" }
   P2:    { chart: 140, tol_pct: 20, note: "V2 shared plate (V2A Normal and V2B Brilliant tied together on one 100 kΩ load) — printed 140 V on the Issue 4 preamp sheet; simulates 165.3 V (+18.1%) at the assumed 460 V HT1" }
@@ -55,5 +53,5 @@ nodes:
   NBIAS: { chart: -38, tol_pct: 5, note: "Fixed-bias rail — printed \"BIAS (-38V)\" on the Issue 3 supply sheet; driven directly in the netlist as an input, not an independent check" }
   NGA:   { chart: null, note: "V5/V6 grid line (INPUT 1), after the 0.047 µF · 400 V coupler from OUTPUT 1, held at −38 V by the 100 kΩ leak" }
   NGB:   { chart: null, note: "V7/V8 grid line (INPUT 2), after the 0.047 µF · 400 V coupler from OUTPUT 2, held at −38 V by the 100 kΩ leak" }
-  G5:    { chart: -38, tol_pct: 5, note: "V5 control grid after its 22 kΩ stopper — no DC grid current, sits at the printed −38 V fixed-bias rail (driven directly in the netlist, not an independent check)" }
+  G5:    { chart: null, note: "V5 control grid after its 22 kΩ stopper. No page prints a voltage at the EL34 grids; −38 V is lettered at the bias supply only" }
   SG5:   { chart: null, note: "V5 screen grid after the shared 470 Ω · 10 W dropper and its own 100 Ω screen stopper (model predicts 2.9 mA screen current per valve)" }

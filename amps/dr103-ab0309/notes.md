@@ -1,21 +1,28 @@
 # DR103 (S/No. AB0309) — British-style DR103 Two-Input
 
-This page documents the 1994–1995 two-input revision of the 100 W Hiwatt DR103,
-read from the Biacrown Ltd / Audio Brothers owner's manual specification page
-and its three dated factory schematics.
+This page documents the two-input revision of the 100 W Hiwatt DR103, read from
+the Biacrown Ltd / Audio Brothers owner's manual: its specification page and its
+three dated factory schematics. Pages below are numbered as in the PDF, where
+the cover is page 1.
 
-- **Power Supply** ("HIWATT DR103 POWER SUPPLY CIRCUIT DIAGRAM", Issue 3., drawn
+- **Power Supply**, page 3 ("HIWATT DR103 POWER SUPPLY CIRCUIT DIAGRAM", Issue 3., drawn
   22/11/94),
-- **Preamplifier** ("HIWATT DR103 PREAMPLIFIER CIRCUIT DIAGRAM", Issue 4.,
+- **Preamplifier**, page 4 ("HIWATT DR103 PREAMPLIFIER CIRCUIT DIAGRAM", Issue 4.,
   "S/No. AB0309 Onwards", drawn 19/05/95), and
-- **Output Stage** ("HIWATT DR103 OUTPUT STAGE CIRCUIT DIAGRAM", Issue 1., drawn
-  25/04/94).
+- **Output Stage**, page 5 ("HIWATT DR103 OUTPUT STAGE CIRCUIT DIAGRAM",
+  Issue 1., drawn 25/04/94).
+
+Only the preamplifier sheet names a serial range. The other two are taken to
+belong to the same amplifier because the manual binds them together and their
+supply, drive, bias and feedback leads carry matching names. The years 1994 and
+1995 are drawing dates; the manual gives no production dates and no last serial
+number.
 
 ## How this revision compares with the four-input DR103 and the DR504
 
 Although it shares the DR103 model number and four-EL34 output section with the
 earlier four-input head, the Issue 4 preamp is the later two-input, plate-driven
-topology also seen on the July 1979 DR504 sheet:
+topology also seen on the undated DR504 preamp sheet:
 
 - **Two inputs, no cathode follower ahead of the tone stack.** Normal (V1A) and
   Brilliant (V1B) each take a single open input terminal on the preamp sheet,
@@ -31,7 +38,7 @@ topology also seen on the July 1979 DR504 sheet:
   220 kΩ linear treble pot shunted by 220 kΩ, then down through 22 kΩ to a
   100 kΩ linear middle rheostat (shunted by 0.001 µF) and a 470 kΩ log bass
   rheostat. The treble wiper feeds 22 kΩ into a **220 kΩ linear** master volume
-  (where the July 1979 DR504 sheet letters 220 kΩ log).
+  (where the undated DR504 preamp sheet letters 220 kΩ log).
 - **Driver and DC-reference cathode follower (V3).** V3A is an unbypassed
   100 kΩ / 1.5 kΩ driver. V3B takes no audio signal: a 1 MΩ / 220 kΩ divider
   from the 16 µF preamp rail sets its grid, and its cathode (220 kΩ to ground)
@@ -44,9 +51,9 @@ topology also seen on the July 1979 DR504 sheet:
   off HT3, coupled out through 0.047 µF · 400 V capacitors. The shared cathode
   drops through 22 kΩ and 2.2 kΩ to ground. The feedback junction between 22 kΩ
   and 2.2 kΩ receives 10 kΩ negative feedback from the 16 Ω output-transformer
-  tap, a 470 Ω / 0.01 µF shunt to ground, 0.1 µF · 160 V to V4B's grid, and the
-  right end of the 100 kΩ linear presence control through 0.1 µF. The presence
-  pot's left lug connects through 0.001 µF to V3A's plate, and its wiper grounds
+  tap, a 470 Ω / 0.01 µF shunt to ground, 0.1 µF · 160 V to V4B's grid, and
+  one end of the 100 kΩ linear presence control through 0.1 µF. The presence
+  pot's other end connects through 0.001 µF to V3A's plate, and its wiper grounds
   through 470 Ω.
 - **Output stage (V5–V8).** Four matched EL34s run in parallel push-pull with
   grounded cathodes and suppressor grids. OUTPUT 1 feeds V5 and V6 through a
@@ -83,6 +90,17 @@ topology also seen on the July 1979 DR504 sheet:
   at V4 in simulation shifts the phase-inverter plates only slightly, from
   324.1 V / 318.9 V to 318.6 V / 315.3 V, and the shared cathode from 70.5 V to
   73.0 V.
+- **Pot directions and valve pins are our reading.** The manual has no
+  layout page, so nothing shows which end of a pot is clockwise. Our schematic
+  makes clockwise give more on every control, worked out from the drawn parts.
+  Treble is up at the 220 pF end. Middle and Bass are up with their full
+  resistance in circuit. Presence is up at the 0.1 µF end, where the wiper takes
+  treble out of the feedback: by our estimate about 8 dB more at 3 kHz than at
+  the 0.001 µF end, where it takes treble off V3A's plate instead. The
+  [four-input DR103](/amps/dr103/) layout on this site turns its Presence
+  control the same way. The factory sheet letters the valve
+  halves (V1a, V1b and so on) but not their pins; the pin numbers on our
+  schematic are ours.
 - **Vertical scan gap.** A narrow white scan crease runs down the Issue 4 preamp
   sheet and the Issue 1 output sheet. On the preamp sheet it clips the "p" of
   the 0.001 µF presence feed capacitor ("1000pF") and the "K" of V3B's 220 kΩ
@@ -102,9 +120,10 @@ topology also seen on the July 1979 DR504 sheet:
 ## Operating point
 
 Because the 1994 supply sheet prints no HT voltage, HT1 is driven at an assumed
-**460 V** — the figure printed on Hiwatt's July 1979 DR504 supply sheet for the
-same stacked-capacitor 100 Ω / 1 kΩ / 10 kΩ / 10 kΩ dropper chain — and the
-bias rail is driven at the printed **−38 V**.
+**460 V**, the figure printed on Hiwatt's July 1979 DR504 supply sheet. That amp
+has the same stacked-capacitor 100 Ω / 1 kΩ / 10 kΩ / 10 kΩ dropper chain but a
+different mains transformer and two EL34s. The bias rail is driven at the printed
+**−38 V**.
 
 | Node | Simulated (HT1 = 460 V) | Printed on factory sheet |
 |---|---:|---:|
@@ -129,17 +148,14 @@ At 460 V HT1, V2's shared plate sits at **165.3 V**, **18.1%** above the printed
 printed 160 V. With the 16 µF rail at 362.8 V, an ECC83 on a 220 kΩ plate load
 cannot drop 203 V to reach 160 V: that would require 0.92 mA per triode, or
 1.84 mA through the shared 1.5 kΩ cathode resistor (2.77 V bias), which is past
-cutoff at a 160 V plate. V1A reaches 160 V only when its supply rail sits near
-280–290 V — just where the earlier four-input DR103's 47 kΩ + 22 kΩ droppers
-place it (162.6 V simulated). Lowering HT1 to 400 V brings both printed preamp
-points inside ±20% (185.2 V at V1A, 142.9 V at V2), but leaves a four-EL34 stage
-short of the manual's 100 W RMS minimum specification and contradicts the
-series-stacked 350 V electrolytics, so HT1 is kept at the honest 460 V family
-assumption and the 160 V discrepancy is left visible.
+cutoff at a 160 V plate. In this simulation V1A reaches 160 V only when its
+supply rail sits near 275–285 V. With HT1 at 400 V both printed preamp points
+would fall inside ±20% (185.2 V at V1A, 142.9 V at V2), but no single supply
+gives both: in this model 160 V needs HT1 near 350 V and 140 V needs about 390 V.
+No page prints HT1, so the assumption is kept and the difference is left visible.
 
 At −38 V bias and 452.1 V screens, the site's single-anchor EL34 model (fitted
 at a 250 V screen) predicts **79.4 mA** plate current per valve (**36.5 W**
 plate dissipation against the 25 W design-centre limit) and **2.9 mA** screen
 current per valve. That is the same high-screen extrapolation artefact seen on
-the other EL34 Hiwatt pages, not a measurement of the amplifier. No factory
-board layout was read for this entry.
+the other EL34 Hiwatt pages, not a measurement of the amplifier.

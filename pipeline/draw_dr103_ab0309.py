@@ -37,9 +37,9 @@ s.note(
     "are unprinted. C23's positive lead returns to ground (Page 3 draws a generic thick-bar-up symbol)."
 )
 s.note(
-    "Not drawn here: primary tap selector (100 / 117.5 / 225 / 250 V), 4 / 8 / 16 Ω rotary selector, "
-    "twin parallel switching speaker jacks (top tip-NC to bottom sleeve-NC shorting interlock), "
-    "and 6.3 V heaters (absent from all three sheets)."
+    "Which end of each pot is clockwise and the valve pin numbers are our reading: "
+    "the manual has no layout page. Clockwise is taken as more on every control; on Presence that is the C13 end. "
+    "Heaters are not drawn (absent from all three sheets)."
 )
 
 # ====================== V1 INPUT VALVE — TWO CHANNELS ======================
@@ -310,7 +310,9 @@ s.wire(276, P3A_TEE, 276, 166.19)
 s.sym("C", "C12", "1000p", 276, 170.0, lx=-10.8)
 s.wire(276, 173.81, 276, 178)
 s.wire(276, 178, 282.19, 178)
-s.sym("POT", "VR7", "100k lin pres", 286, 178, rot=270, lx=-8.0, ly=-8.5, mirror="x")
+# Pin 1 (clockwise) at the C13 end: there the wiper shunts the feedback junction's
+# treble, about 8 dB more at 3 kHz than at the C12 end, where it shunts V3A's plate.
+s.sym("POT", "VR7", "100k lin pres", 286, 178, rot=270, lx=-8.0, ly=-8.5)
 s.wire(286, 183.08, 286, 185.19)
 s.sym("R", "RPG", "470", 286, 189.0, lx=2.6)
 s.gnd(286, 192.81)
@@ -392,11 +394,34 @@ s.wire(468, t2["pri_b"][1], t2["pri_b"][0], t2["pri_b"][1])
 # OT primary CT -> B+1; secondary -> SPKR / GND
 s.wire(t2["ct"][0], t2["ct"][1], 474, t2["ct"][1])
 s.glabel("B+1", 474, t2["ct"][1], 180)
-s.wire(t2["sec_h"][0], t2["sec_h"][1], 506, t2["sec_h"][1])
-s.glabel("SPKR", 506, t2["sec_h"][1], 0)
-s.wire(t2["sec_c"][0], t2["sec_c"][1], 506, t2["sec_c"][1])
-s.glabel("GND", 506, t2["sec_c"][1], 0)
-s.text("4 / 8 / 16 Ω selector + twin switching jacks; NFB from 16 Ω", 460, 134, 1.05)
+SY = t2["sec_h"][1]
+s.wire(t2["sec_h"][0], SY, 504, SY)
+s.junction(504, SY)
+s.wire(504, SY, 504, SY - 7)
+s.glabel("SPKR", 504, SY - 7, 90)
+s.wire(t2["sec_c"][0], t2["sec_c"][1], 504, t2["sec_c"][1])
+s.gnd(504, t2["sec_c"][1])
+# SEL1 (drawn on the 16 ohm end, as Page 5 draws it) -> JO1 and JO2 in parallel.
+# JO1's tip contact runs to JO2's sleeve contact (JO2S), so the output is shorted
+# to ground only while both jacks are empty.
+sel1l, sel1r = s.switch("SEL1", "16/8/4 Ω", 518, SY, lx=-5.0)
+s.wire(504, SY, sel1l, SY)
+jo1 = s.jack_sw("JO1", "1/4 in", 550, SY + 2.54)
+jo2 = s.jack("JO2", "1/4 in", 550, SY + 34.54)
+s.wire(sel1r, SY, jo1["tip"][0], SY)
+s.junction(530, SY)
+s.wire(530, SY, 530, jo2["tip"][1])
+s.wire(530, jo2["tip"][1], jo2["tip"][0], jo2["tip"][1])
+s.gnd(jo1["sleeve"][0], jo1["sleeve"][1])
+s.gnd(jo2["sleeve"][0], jo2["sleeve"][1])
+s.wire(jo1["norm"][0], jo1["norm"][1], 537, jo1["norm"][1])
+s.wire(537, jo1["norm"][1], 537, SY + 18)
+c2l, c2r = s.switch("JO2S", "JO2 contact", 546, SY + 18)
+s.wire(537, SY + 18, c2l, SY + 18)
+s.wire(c2r, SY + 18, 556, SY + 18)
+s.gnd(556, SY + 18)
+s.text("SEL1 picks the 16, 8 or 4 Ω tap of T2 (drawn on 16, as on the factory sheet); feedback stays on the 16 Ω end", 460, 150, 1.05)
+s.text("JO2S is JO2's sleeve contact: closed with no plug in JO2, so the output is shorted while both jacks are empty", 460, 154, 1.05)
 
 # ======================= POWER SUPPLY ======================================
 s.caption("Power — TH7548/5, 4 × 1N5408 bridge, stacked filter cans, bias −38 V (printed)", 16, 214, 1.55)
@@ -408,8 +433,9 @@ l1, r1 = s.switch("SW1A", "DPST", 30, PY - 5.08)
 s.wire(18, PY - 5.08, l1, PY - 5.08)
 f1l, f1r = s.fuse("F1", "3.15A/6.3A", 44, PY - 5.08)
 s.wire(r1, PY - 5.08, f1l, PY - 5.08)
-s.wire(f1r, PY - 5.08, 52, PY - 5.08)
-s.glabel("TO SELECTOR", 52, PY - 5.08, 0)
+sel2l, sel2r = s.switch("SEL2", "100-250V", 58, PY - 5.08, lx=-5.0)
+s.wire(f1r, PY - 5.08, sel2l, PY - 5.08)
+s.wire(sel2r, PY - 5.08, 68, PY - 5.08)
 
 t1 = s.pt("T1", "TH7548/5", 84, PY, lx=-6.0, ly=-12.0)
 s.glabel("MAINS N", 18, PY + 5.08, 180)
@@ -424,7 +450,7 @@ s.junction(68, PY - 5.08)
 s.wire(68, PY - 5.08, t1["pri1"][0], PY - 5.08)
 s.wire(68, PY - 5.08, 68, PY - 9)
 s.glabel("TAP 250V", 68, PY - 9, 90)
-s.text("Selector: 100 / 117.5 / 225 / 250 V (3.15 A at 225–250 V, 6.3 A at 100–117.5 V)", 18, PY + 14, 1.05)
+s.text("SEL2 picks the 100, 117.5, 225 or 250 V tap of T1 (drawn on 250 V). Fuse: 3.15 A at 225–250 V, 6.3 A at 100–117.5 V. The neon stays on the 250 V tap", 18, PY + 14, 1.05)
 
 # HT secondary (un-tapped; T1.4 waived in sch_open_pins.yaml) -> 4x 1N5408 bridge
 ht_a = t1["ht_a"]
