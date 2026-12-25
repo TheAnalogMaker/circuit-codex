@@ -12,7 +12,7 @@ Sheet reads left to right:
     into shared V1 (ECC83, pins 1-2-3 Brilliant, 6-7-8 Normal, shared 1.5k /
     25u cathode).
   - Top centre-left: Brilliant 500p coupler C3 -> VR2 500k log with CBRI 100p
-    bright cap -> Top Boost V11 (ECC83: V11A pins 1-2-3 gain stage, 100k load,
+    100 pF -> Top Boost V11 (ECC83: V11A pins 1-2-3 gain stage, 100k load,
     1.5k || 25u cathode; direct-coupled to V11B pins 6-7-8 cathode follower,
     56k cathode) -> Top Boost Treble/Bass network (50p CTB, 100k RSL, two
     0.022u CB1/CB2, 10k RBF, 1M log VRT, 1M log VRB three-terminal divider to
@@ -22,10 +22,11 @@ Sheet reads left to right:
     and post-inverter differential Cut (VR3 250k + C10 .0047u).
   - Top right: 4x EL84 parallel push-pull on shared 50 Ohm / 250u cathode ->
     T1 4k a-a output transformer (8/15 Ohm taps) -> JSPK1.
-  - Bottom left: Vibrato/Tremolo channel ('Vibravox', named interfaces matching
-    amps/ac30, excluded from DC netlist).
+  - Bottom left: Vibrato/Tremolo channel (excluded from the DC netlist): only
+    the supply dropper R42/C19, R40, R41/C41, R43/R44 and the valves are drawn;
+    named interfaces stand for the rest.
   - Bottom right: 3-pin mains socket QS, 3A fuse F1, DPST switch SW4A/SW4B,
-    voltage selector SEL1 (115-245 V), Haddon T2 (280-0-280 V), V10 GZ34,
+    voltage selector SEL1 (115-245 V), T2 (280-0-280 V), V10 GZ34,
     C39/CH1/C40 -> B+1 (+320 V), and three rail droppers: R10/C4 -> B+N (+290 V),
     R11/C8 -> B+P, and RDTB/CFTB (10k / 32u) -> B+TB (+290 V).
 """
@@ -97,7 +98,9 @@ def plate_load_side(ref, val, plate, rail, out, up=3.48, rise=3.28):
 s.note(
     "JMI AC30/6 Normal (OS/065, through Issue 4 of 11-9-64) with JMI Optional "
     "Brilliance Unit / Top Boost (OS/010, through Issue 3 of 15-2-65). R74 "
-    "(150 kOhm) removed per OS/010; CBRI (100 pF) added across VR2."
+    "(150 kOhm) removed per OS/010. OS/010 adds 100 pF (CBRI) from VR2's "
+    "wiper to an end lug it does not name; drawn to the C3 end, as on the "
+    "later OS/013. The 1971 sheet uses the grounded end."
 )
 s.note(
     "OS/010 earths CKTB, RKTB, RKCF, RBF and VRB's cold lug on an isolated "
@@ -108,7 +111,13 @@ s.note(
 s.note(
     "Rails: B+1 +320 V (after choke) · B+N +290 V front end · B+TB +290 V Top "
     "Boost (via RDTB 10 kOhm from R10/R11 junction) · B+P inverter · B+V "
-    "vibrato. No bias supply and no negative-feedback loop."
+    "vibrato · B+R reservoir: OS/065 prints no voltage, the model sets it equal to B+1. No bias supply and no negative-feedback loop."
+)
+
+s.note(
+    "Vibrato/Tremolo: B+V is fed by R42 from B+1. Not drawn: R31-R33, the "
+    "second halves of V7 and V9, the phase-shift, oscillator, speed and depth "
+    "parts, C38, and the ladder C12-C15 / R35-R37 between LADDER IN and LADDER OUT."
 )
 
 # ===================== BRILLIANT + NORMAL CHANNELS — V1 ====================
@@ -317,9 +326,9 @@ s.text("Output — four EL84s, cathode-biased on 50 Ohm / 250 uF. No bias "
 CATH = 322.0 + DX
 TUBE_X = 282.0 + DX
 for tee, cref, gcol, stx, glref, glval, pairs in [
-        (TEE_A, "C6", 252.0 + DX, 262.0 + DX, "R20", "220k",
+        (TEE_A, "C6", 252.0 + DX, 262.0 + DX, "R21", "220k",
          [(46, "V3", "R22", "R25"), (82, "V5", "R27", "R29")]),
-        (TEE_B, "C9", 256.0 + DX, 266.0 + DX, "R21", "280k",
+        (TEE_B, "C9", 256.0 + DX, 266.0 + DX, "R20", "220k",
          [(118, "V4", "R23", "R26"), (154, "V6", "R28", "R30")])]:
     gys = [g for g, _, _, _ in pairs]
     top, bot = min(gys + [tee]), max(gys + [tee])
@@ -383,25 +392,34 @@ s.junction(336 + DX, 110.08)
 s.wire(336 + DX, 110.08, 343.11 + DX, 110.08)
 s.wire(343.11 + DX, 105, 340 + DX, 105)
 s.wire(340 + DX, 105, 340 + DX, 88)
-s.glabel("B+1", 340 + DX, 88, 90)
+s.glabel("B+R", 340 + DX, 88, 90)   # OS/065: ahead of the choke
 s.wire(360.89 + DX, 102.46, 374.92 + DX, 102.46)
 s.wire(360.89 + DX, 107.54, 374.92 + DX, 107.54)
 s.jack("JSPK1", "1/4 in", 380 + DX, 105, lx=3.0, ly=6.6)
 s.junction(368 + DX, 107.54)
 s.wire(368 + DX, 107.54, 368 + DX, 116)
 s.gnd(368 + DX, 116)
-s.text("4 kOhm a-a; 8 & 15 Ohm taps", 340 + DX, 148, 1.1)
+s.text("T1: 4 kOhm a-a. Speaker terminals 15 Ohm, 8 Ohm and grounded common; one tap drawn", 340 + DX, 148, 1.1)
 
 # ================== VIBRATO / TREMOLO CHANNEL (not asserted) ===============
-s.text("Vibrato/Tremolo channel — 'Vibravox' (excluded from DC model)",
+s.text("Vibrato/Tremolo channel — part drawn, not in the DC model",
        16, 136, 1.6)
-for jref, jy in [("J5", 148), ("J6", 162)]:
-    j = s.jack(jref, "1/4 in", 20, jy + 2.54, mirror=True)
+# OS/065: each tip has its own 68k (R31, R32, not drawn) to V7's grid. J5's
+# contact rests on J6's tip, J6's on ground.
+for jref, jy, norm in [("J5", 148, "J6 TIP"), ("J6", 162, None)]:
+    j = s.jack_sw(jref, "1/4 in", 20, jy + 2.54, mirror=True)
     s.wire(j["tip"][0], jy, 44, jy)
-    s.glabel("VIB-IN NET", 44, jy, 0)
+    s.glabel(f"{jref} TIP", 44, jy, 0)
     s.wire(j["sleeve"][0], jy + 5.08, 30, jy + 5.08)
     s.wire(30, jy + 5.08, 30, jy + 8.08)
     s.gnd(30, jy + 8.08)
+    if norm:
+        s.wire(j["norm"][0], jy + 2.54, 44, jy + 2.54)
+        s.glabel(norm, 44, jy + 2.54, 0)
+    else:
+        s.wire(j["norm"][0], jy + 2.54, 30, jy + 2.54)
+        s.wire(30, jy + 2.54, 30, jy + 5.08)
+        s.junction(30, jy + 5.08)
 
 v7 = s.triode("V7", "ECC83", 84, 155)
 s.glabel("VIB-IN NET", 64, 155, 180)
@@ -419,16 +437,18 @@ s.glabel("OSC-NET a", 136, 142, 90)
 s.wire(136, 162.62, 136, 168)
 s.glabel("OSC-NET k", 136, 168, 270)
 
-s.glabel("OSC-NET s1", 164, 155, 180)
+# SW3 grounds C38 (.1u, not drawn), which hangs on the network feeding V8 pin 2
+s.glabel("C38", 164, 155, 180)
 s.wire(164, 155, 174.92, 155)
 sl2, sr2 = s.switch("SW3", "SPST", 180, 155, lx=-3.4, ly=6.4)
 s.wire(sr2, 155, 192, 155)
-s.glabel("OSC-NET s2", 192, 155, 0)
+s.wire(192, 155, 192, 159)
+s.gnd(192, 159)
 
-# Supply dropper R40/C19
-s.glabel("V-SUPPLY", 20, 184, 180)
+# Supply: R42 22k off the +320 V line, C19 at its lower end
+s.glabel("B+1", 20, 184, 180)
 s.wire(20, 184, 32.19, 184)
-l, r = s.series_h("R", "R40", "15k", 36, 184)
+l, r = s.series_h("R", "R42", "22k", 36, 184)
 s.wire(r, 184, 60, 184)
 s.junction(50, 184)
 s.sym("C", "C19", "32u", 50, 187.81, lx=2.6)
@@ -445,41 +465,43 @@ s.wire(29.08, 211.81, 40, 211.81)
 s.glabel("VIB VOL", 40, 211.81, 0)
 
 # V8 ECC82 modulator
-for x, vref, lref, gl, kl in [(100, "V8A", "R43", "MOD-NET g1", "MOD-NET k1"),
-                              (160, "V8B", "R44", "MOD-NET g2", "MOD-NET k2")]:
+for x, vref, lref, gl, kl in [(100, "V8A", "R43", "MOD-NET g1", "MOD-NET k"),
+                              (160, "V8B", "R44", "MOD-NET g2", "MOD-NET k")]:
     v8 = s.triode(vref, "ECC82", x, 234)
     s.wire(x, 226.38, x, 222.9)
     s.sym("R", lref, "10k", x, 219.09)
     s.wire(x, 215.28, x, 212.74)
-    s.glabel("B+V", x, 212.74, 90)
+    s.glabel("MOD TOP", x, 212.74, 90)
     s.wire(v8["g"][0], 234, x - 22, 234)
     s.glabel(gl, x - 22, 234, 180)
     s.wire(x, 241.62, x, 246)
     s.glabel(kl, x, 246, 270)
 
-# R41 / C41 / R42 modulator network
+# R40 from the channel supply to the ladder input; R41 || C41 on to the common
+# end of R43 and R44
 s.glabel("B+V", 16, 266, 180)
-s.wire(16, 266, 22, 266)
-l, r = s.series_h("R", "R41", "47k", 32, 266)
-s.wire(22, 266, l, 266)
-s.junction(22, 266)
-s.wire(22, 266, 22, 274)
-cl2, cr2 = s.series_h("C", "C41", ".005u", 32, 274)
-s.wire(22, 274, cl2, 274)
-s.wire(cr2, 274, 44, 274)
-s.wire(44, 274, 44, 266)
-s.wire(r, 266, 56, 266)
-s.junction(44, 266)
-l, r = s.series_h("R", "R42", "22k", 66, 266)
-s.wire(56, 266, l, 266)
-s.wire(r, 266, 80, 266)
-s.glabel("MOD-NET", 80, 266, 0)
+l, r = s.series_h("R", "R40", "15k", 26, 266)
+s.wire(16, 266, l, 266)
+s.wire(r, 266, 42, 266)
+s.junction(42, 266)
+s.wire(42, 266, 42, 260)
+s.glabel("LADDER IN", 42, 260, 90)
+l, r = s.series_h("R", "R41", "47k", 54, 266)
+s.wire(42, 266, l, 266)
+s.wire(42, 266, 42, 274)
+cl2, cr2 = s.series_h("C", "C41", ".005u", 54, 274)
+s.wire(42, 274, cl2, 274)
+s.wire(cr2, 274, 66, 274)
+s.wire(66, 274, 66, 266)
+s.wire(r, 266, 76, 266)
+s.junction(66, 266)
+s.glabel("MOD TOP", 76, 266, 0)
 
 # ======================= POWER SUPPLY — GZ34 rectifier =====================
 PX = 228.0
 PY = 238.0
-s.text("Power — Haddon T2 (280-0-280 V, 160 mA), GZ34, Radiospares choke, "
-       "three rail droppers", PX, 206, 1.6)
+s.text("Power — T2 (280-0-280 V, 160 mA), GZ34, choke, "
+       "rail droppers", PX, 206, 1.6)
 
 # 3-pin mains inlet QS (rot=180: pins point down at y=PY+5.08;
 # pin 1 right = L, pin 2 middle = E -> GND, pin 3 left = N)
@@ -520,6 +542,9 @@ for x, ref, ht in [(RX, "V10A", "HT_A"), (RX + 18, "V10B", "HT_B")]:
     s.wire(x, 238.62, x, 244)
 s.wire(RX, 244, RX + 36.38, 244)
 s.junction(RX + 18, 244)
+s.wire(RX + 24, 244, RX + 24, 238)
+s.junction(RX + 24, 244)
+s.glabel("B+R", RX + 24, 238, 90)
 s.junction(RX + 28, 244)
 s.sym("C", "C39", "16u", RX + 28, 247.81, lx=2.6)
 s.gnd(RX + 28, 251.62)

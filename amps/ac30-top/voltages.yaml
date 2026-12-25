@@ -11,8 +11,9 @@
 # (simulated only, never gated). The +320 V rail (BP1, also lettered "H.T. 320v"
 # at OS/010 terminal C) is driven at its printed value; only derived nodes are
 # listed below. Neither sheet prints an EL84 anode voltage, so output_plate_chart
-# is omitted.
-source: "JMI drawings OS/065 ('VOX A.C.30.36 AMPLIFIER CIRCUIT / NORMAL', through Issue 4 of 11-9-64) and OS/010 ('OPTIONAL BRILLIANCE UNIT AND CONNECTIONS TO AC30/6', through Issue 3 of 15-2-65). Annotated working voltages beside the circuit: +320 V rail (driven), +290 V front-end supply (BPN), +170 V V1 anodes, +1.6 V V1 shared cathode, +290 V Top Boost supply (BPTB), +180 V V11A anode / V11B grid, +1.65 V V11A cathode, +180 V V11B cathode, +230 V phase-inverter anodes, '565v' (56.5 V) phase-inverter joined cathodes, +55 V phase-inverter tail junction, and 'QUIESCENT 10v / 12.5v AT 30 WATTS' at the shared EL84 cathode resistor. Neither sheet prints a tabulated chart or states a measurement convention."
+# is omitted. OS/065 takes the EL84 anode supply ahead of the choke and prints no
+# voltage there either.
+source: "JMI drawings OS/065 ('VOX A.C.30.36 AMPLIFIER CIRCUIT / NORMAL', through Issue 4 of 11-9-64) and OS/010 ('OPTIONAL BRILLIANCE UNIT AND CONNECTIONS TO AC30/6', through Issue 3 of 15-2-65). Annotated working voltages beside the circuit: +320 V rail (driven), +290 V front-end supply (BPN), +170 V V1 anodes, +1.6 V V1 shared cathode, +290 V Top Boost supply (BPTB), +180 V V11A anode / V11B grid, +1.65 V V11A cathode, +180 V V11B cathode, +230 V phase-inverter anodes, '565v' (read as 56.5 V) phase-inverter joined cathodes, +55 V phase-inverter tail junction, and 'QUIESCENT 10v / 12.5v AT 30 WATTS' at the shared EL84 cathode resistor. Neither sheet prints a tabulated chart or states a measurement convention."
 nodes:
   BPN:   { chart: 290,  tol_pct: 20, note: "front-end anode supply after 22 kΩ dropper R10 from +320 V (8 µF C4; OS/065)" }
   PV1A:  { chart: 170,  tol_pct: 20, note: "V1 Brilliant-channel anode (pin 1), 220 kΩ load R5 (OS/065)" }
@@ -25,10 +26,10 @@ nodes:
   BPPI:  { chart: null, note: "phase-inverter supply node after 22 kΩ dropper R11 from +320 V (8 µF C8) — unprinted on OS/065" }
   PPIA:  { chart: 230,  tol_pct: 20, note: "phase-inverter anode, Brilliant/Normal side (100 kΩ load R18; OS/065)" }
   PPIB:  { chart: 230,  tol_pct: 20, note: "phase-inverter anode, Vibrato/Tremolo side (100 kΩ load R19; OS/065)" }
-  KPI:   { chart: 56.5, tol_pct: 20, note: "phase-inverter joined cathodes (V2 pins 3/8) above 1.2 kΩ R16 — lettered '565v' on OS/065 with no decimal point visible" }
+  KPI:   { chart: 56.5, tol_pct: 20, note: "phase-inverter joined cathodes (V2 pins 3/8) above 1.2 kΩ R16 — OS/065 letters '565v' with any decimal point run into the 6; 56.5 V fits the +55 V printed at the other end of R16" }
   JPI:   { chart: 55,   tol_pct: 20, note: "phase-inverter tail junction over 47 kΩ R15 (OS/065)" }
-  NGA:   { chart: null, note: "EL84 grid-drive line, side A (V3 + V5), returned to ground through R20 220 kΩ — 0 V at DC" }
-  NGB:   { chart: null, note: "EL84 grid-drive line, side B (V4 + V6), returned to ground through R21 280 kΩ — asymmetric partner to R20" }
+  NGA:   { chart: null, note: "EL84 grid-drive line, side A (V3 + V5), returned to ground through R21 220 kΩ — 0 V at DC" }
+  NGB:   { chart: null, note: "EL84 grid-drive line, side B (V4 + V6), returned to ground through R20 220 kΩ — 0 V at DC (R20's second digit is heavy on OS/065 and could be taken for an 8)" }
   S3:    { chart: null, note: "EL84 screen grid (V3), through 100 Ω stopper R25 from +320 V" }
   S4:    { chart: null, note: "EL84 screen grid (V4), through 100 Ω stopper R26 from +320 V" }
   S5:    { chart: null, note: "EL84 screen grid (V5), through 100 Ω stopper R29 from +320 V" }

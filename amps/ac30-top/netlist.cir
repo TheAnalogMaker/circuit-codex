@@ -8,14 +8,16 @@
 * SCOPE — models the Brilliant and Normal first stages (V1), the Top Boost
 * ECC83 gain stage and direct-coupled cathode follower (V11), the long-tailed-
 * pair phase inverter (V2) and the cathode-biased EL84 quad (V3-V6). The
-* Vibrato/Tremolo channel (V7, V8, V9) is excluded for the same reasons as on
-* amps/ac30/netlist.cir (declared in meta.yaml sections:).
+* Vibrato/Tremolo channel (V7, V8, V9) is left out of this model (declared in
+* meta.yaml sections:). OS/065 does show its supply: R42 22 kOhm from the +320 V
+* line to C19 32 uF.
 *
 * DC conventions: the +320 V HT rail (BP1 — OS/010 terminal C, "CONNECT TO
 * JUNCTION OF R10, R11") is driven at its printed value, and every node below
 * it is derived. Output-transformer primary DCR is omitted, so all four EL84
-* anodes sit on BP1 (OS/065 prints no EL84 anode voltage; see meta.yaml for the
-* open note on OS/065 taking the OT centre tap ahead of the choke).
+* anodes sit on BP1. OS/065 takes the centre tap ahead of the choke, from the
+* GZ34 cathode and C39, but prints no voltage there, no EL84 anode voltage and
+* no choke resistance, so the model has no figure for that node.
 *
 * Switched input jacks (J1/J2 Brilliant, J3/J4 Normal) are modelled with
 * nothing plugged in: jack 1's normalling contact grounds its tip (shorting the
@@ -77,9 +79,11 @@ R15 JPI 0 47k
 
 * --- V3-V6: EL84 quad, cathode-biased push-pull -------------------------------
 C6 PPIA NGA 0.15u
-R20 NGA 0 220k
+* OS/065 letters R21 on the C6 side and R20 on the C9 side. R20's second digit
+* is heavy and can be taken for an 8; it has the flat foot of a 2.
+R21 NGA 0 220k
 C9 PPIB NGB 0.15u
-R21 NGB 0 280k
+R20 NGB 0 220k
 
 R22 NGA G3 1.5k
 R25 BP1 S3 100

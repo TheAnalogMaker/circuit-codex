@@ -4,7 +4,8 @@
 
 anchors:
   T1.1: BP1                # OT primary, V3/V5 plate end — primary DCR omitted
-  T1.2: BP1                # OT primary centre tap (the <B+1> rail)
+  T1.2: BP1                # OT primary centre tap — drawn on the reservoir (<B+R>, ahead of CH1) as on
+                           # OS/065, which prints no voltage there; the netlist holds it at +320 V
   T1.3: BP1                # OT primary, V4/V6 plate end
 
 # Input jacks J1/J2 (Brilliant) and J3/J4 (Normal) draw their normalling
@@ -12,6 +13,9 @@ anchors:
 # grounds its tip (shorting the 1 MΩ leak R3 / R14) and jack 2's contact ties
 # its tip to jack 1's, putting both 68 kΩ stoppers from each V1 grid to ground
 # exactly as netlist.cir models them.
+
+series_bridge:
+  CH1: "choke between the reservoir, which feeds the OT centre tap, and the +320 V line — OS/065 prints neither its resistance nor a reservoir voltage, so the netlist treats both ends as one node"
 
 element_pins:
   # OS/010 connects VR2's wiper directly to V11A's grid (pin 2) with no
