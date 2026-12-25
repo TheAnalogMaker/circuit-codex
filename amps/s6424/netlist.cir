@@ -21,16 +21,18 @@
 * the DC netlist and declared in meta.yaml sections:. A running phase-shift
 * oscillator is shifted by grid-leak detection and has no single static DC
 * operating point. Because its 270 kΩ plate load (R19) taps the derived 290 V
-* rail (B1), omitting its ~0.5 mA average draw leaves B1 reading ~6 V high
-* (296.2 V vs 290 V printed), well within ±20%.
+* rail (B1), omitting it leaves B1 reading high (296.2 V vs 290 V printed). The
+* printed 290 V and 140 V put its draw at about 0.56 mA, or 8 V across R39.
 *
 * SIMPLIFICATIONS:
 *   - Power transformer T2 (3693) and 5Y3 rectifier V6 are omitted; reservoir
 *     node BP1 (C22c) is DRIVEN at the printed 352 V, and BP2 (screens) and B1
 *     (preamp/inverter rail) are DERIVED through R40 (1 kΩ) and R39 (15 kΩ).
-*   - Output transformer T1 (6487) primary DCR is omitted, so both 6973 plates
-*     sit on BP1 (352 V vs 350 V printed at the plates — a 2 V winding drop;
-*     voltages.yaml sets output_plate_chart: 350).
+*   - Output transformer T1 (6487): no winding resistance is printed. ROT (22 Ω)
+*     is an ESTIMATE sized to the 2 V between the printed 352 V reservoir and the
+*     350 V printed at both plates. Both half-primaries are lumped into one
+*     resistor carrying both plate currents, so the plates share node PL and
+*     agree with the drawing by construction.
 *   - Volume (R25, R26), Tone (R27, R28) and Intensity (R22) pots are grounded
 *     DC paths; R22 is represented at mid-position (250 kΩ) as RINT, and each
 *     channel's Volume+Tone wiper path into R29/R30 is represented at
@@ -105,7 +107,8 @@ R36  G2B 0 12k
 C19  P2A G4 0.01u
 C20  P2B G5 0.01u
 R37  G5 0 470k
-XV4  BP1 BP2 G4 KOUT 6973
-XV5  BP1 BP2 G5 KOUT 6973
+ROT  BP1 PL 22
+XV4  PL BP2 G4 KOUT 6973
+XV5  PL BP2 G5 KOUT 6973
 R38  KOUT 0 250
 C21  KOUT 0 35u

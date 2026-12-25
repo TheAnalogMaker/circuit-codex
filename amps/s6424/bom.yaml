@@ -19,13 +19,13 @@
 # ("35/50"), C22a ("10/450"), C22b ("10/450") and C22c ("20/450"). No pot
 # tapers, resistor tolerances, dielectrics or film/ceramic voltage ratings are
 # printed on the sheet.
-notes: "Only ratings explicitly printed on the factory 'Supro Model S6424' drawing are recorded here: wattages on R38 (7 W) and R40 (1 W), and working voltages on the three electrolytics (C4 and C21 at 50 V; C22a, C22b and C22c at 450 V). The sheet prints no pot tapers, no resistor tolerances and no film or ceramic voltage ratings. Notice that the factory sheet numbers the output transformer T1 (6487) and the power transformer T2 (3693), and carries two independent per-channel tone controls (R27 with C15 0.0033 µF on channel 1, R28 with C25 0.0033 µF on channel 2). A widely circulated third-party redraw of the Supro 1624T misprints R38 as '250K 7W', draws one shared tone control (0.005 µF), omits R3 and letters C9 as 0.05 µF; every value here follows the factory S6424 sheet."
+notes: "Only ratings explicitly printed on the factory 'Supro Model S6424' drawing are recorded here: wattages on R38 (7 W) and R40 (1 W), and working voltages on the three electrolytics (C4 and C21 at 50 V; C22a, C22b and C22c at 450 V). The sheet prints no pot tapers, no resistor tolerances and no film or ceramic voltage ratings. Notice that the factory sheet numbers the output transformer T1 (6487) and the power transformer T2 (3693), and carries two independent per-channel tone controls (R27 with C15 0.0033 µF on channel 1, R28 with C25 0.0033 µF on channel 2). A third-party redraw of the Supro 1624T misprints R38 as '250K 7W', draws one shared tone control (0.005 µF), omits R3 and letters C9 as 0.05 µF; every value here follows the factory S6424 sheet."
 items:
   # --- bottles ---
   - { ref: V1, part: "Tube", value: "12AX7", role: "Dual preamp — channel 1 on pins 6/7/8 (V1A) and tremolo-modulated channel 2 on pins 1/2/3 (V1B)" }
   - { ref: V2, part: "Tube", value: "12AX7", role: "Paraphase phase inverter — driver on pins 1/2/3 (V2A) and inverting half on pins 6/7/8 (V2B)" }
   - { ref: V3, part: "Tube", value: "12AX7", role: "Tremolo — phase-shift oscillator on pins 6/7/8 (V3A, excluded from DC netlist) and cathode-follower modulator on pins 1/2/3 (V3B)" }
-  - { ref: V4, part: "Tube", value: "6973", role: "Upper output beam power tube (plate pin 9, screens pins 1-8, grids pins 6-3, cathode pin 7)" }
+  - { ref: V4, part: "Tube", value: "6973", role: "Upper output beam power tube (plate pin 9 — the drawing's numeral here looks like a 3, but 3 is already lettered at the grid and V5's plate is a clear 9; screens pins 1-8, grids pins 6-3, cathode pin 7)" }
   - { ref: V5, part: "Tube", value: "6973", role: "Lower output beam power tube (plate pin 9, screens pins 1-8, grids pins 6-3, cathode pin 7)" }
   - { ref: V6, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave vacuum rectifier (plates pins 4 and 6, filament pins 2 and 8; printed 5Y3)" }
   # --- iron, mains, switches and jacks ---
@@ -36,7 +36,7 @@ items:
   - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse (printed 'FUSE 2 AMP', unmarked designator) in the lower primary lead" }
   - { ref: PL1, part: "Pilot lamp", value: "neon", role: "Mains-side neon pilot lamp (printed 'NEON', unmarked designator) across T2 primary behind SW1 and F1" }
   - { ref: C23, part: "Capacitor", value: "0.01 µF", role: "AC line-to-chassis capacitor from the transformer side of F1 to ground (printed '.01'; no safety rating or voltage printed)" }
-  - { ref: SW2, part: "Toggle switch", value: "SPST", role: "Tremolo on/off switch (printed SW-2), in series between the insulated footswitch jack J5 tip and R23" }
+  - { ref: SW2, part: "Toggle switch", value: "SPST", role: "Tremolo on/off switch (printed SW-2), in series between the insulated footswitch jack J5 tip and R23; the drawing shows its other position as a bare contact with nothing wired to it" }
   - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel 1 HIGH input jack (unswitched, sleeve grounded); feeds C1" }
   - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Channel 1 LOW input jack (switched, shunt tied to grounded sleeve); grounds R1 when unplugged" }
   - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Channel 2 HIGH input jack (unswitched, sleeve grounded); feeds C5" }

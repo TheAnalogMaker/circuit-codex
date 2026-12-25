@@ -2014,12 +2014,12 @@ stages:
   output_tubes: 2
   config: push-pull
   bias: cathode
-  plate_node: BP1
-  plate_v: 352.0
+  plate_node: PL
+  plate_v: 350.03
   screen_node: BP2
-  screen_v: 343.196
+  screen_v: 343.194
   cathode_node: KOUT
-  cathode_v: 23.806
+  cathode_v: 23.804
   rk_total: 250.0
   rk_per_tube: 500.0
   grid_node: G4
@@ -2032,5 +2032,5 @@ stages:
   ot_primary_approx: false
   ot_primary_note: Valco 6487 — Push-pull output transformer, centre-tapped primary fed from reservoir
     C22c (352 V); secondary drives the 8 Ω 12-inch speaker with no ground symbol and no negative feedback
-  sim_ip_ma: 44.7759
-  sim_ig2_ma: 2.8369
+  sim_ip_ma: 44.77
+  sim_ig2_ma: 2.838

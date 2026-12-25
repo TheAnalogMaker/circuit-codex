@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate amps/s6424/schematic.kicad_sch from the stage-template library.
 
-Values, reference designators, pin numbers and DC voltages per the authentic
+Values, reference designators, pin numbers and DC voltages per the
 factory drawing titled "Supro Model S6424" (see amps/s6424/meta.yaml).
 
 Redrawn from circuit facts — never a trace of a factory drawing.
@@ -123,14 +123,14 @@ p1a = Y1 - 14
 s.wire(74, v1a["p"][1], 74, p1a)
 s.junction(74, p1a)
 s.sym("R", "R5", "270k", 74, p1a - 3.81, lx=-9.6, ly=-0.6)
-s.wire(74, p1a - 7.62, 74, p1a - 10)
-s.junction(74, p1a - 10)
-s.sym("R", "R6", "100k", 74, p1a - 13.81, lx=-9.6, ly=-0.6)
-s.wire(74, p1a - 17.62, 74, p1a - 20)
+s.wire(74, p1a - 7.62, 74, p1a - 12)
+s.junction(74, p1a - 12)
+s.sym("R", "R6", "100k", 74, p1a - 15.81, lx=-9.6, ly=-0.6)
+s.wire(74, p1a - 19.62, 74, p1a - 20)
 s.glabel("B1", 74, p1a - 20, 90)
-s.wire(74, p1a - 10, 88, p1a - 10)
-s.sym("C", "C2", ".05u", 88, p1a - 6.19, lx=2.4, ly=-0.8)
-s.gnd(88, p1a - 2.38)
+s.wire(74, p1a - 12, 88, p1a - 12)
+s.sym("C", "C2", ".05u", 88, p1a - 8.19, lx=2.4, ly=-0.8)
+s.gnd(88, p1a - 4.38)
 
 # V1A cathode (unbypassed R4 2.2k)
 s.wire(74, v1a["k"][1], 74, Y1 + 10)
@@ -163,14 +163,14 @@ p1b = Y2 - 14
 s.wire(74, v1b["p"][1], 74, p1b)
 s.junction(74, p1b)
 s.sym("R", "R7", "270k", 74, p1b - 3.81, lx=-9.6, ly=-0.6)
-s.wire(74, p1b - 7.62, 74, p1b - 10)
-s.junction(74, p1b - 10)
-s.sym("R", "R8", "100k", 74, p1b - 13.81, lx=-9.6, ly=-0.6)
-s.wire(74, p1b - 17.62, 74, p1b - 20)
+s.wire(74, p1b - 7.62, 74, p1b - 12)
+s.junction(74, p1b - 12)
+s.sym("R", "R8", "100k", 74, p1b - 15.81, lx=-9.6, ly=-0.6)
+s.wire(74, p1b - 19.62, 74, p1b - 20)
 s.glabel("B1", 74, p1b - 20, 90)
-s.wire(74, p1b - 10, 88, p1b - 10)
-s.sym("C", "C3", ".05u", 88, p1b - 6.19, lx=2.4, ly=-0.8)
-s.gnd(88, p1b - 2.38)
+s.wire(74, p1b - 12, 88, p1b - 12)
+s.sym("C", "C3", ".05u", 88, p1b - 8.19, lx=2.4, ly=-0.8)
+s.gnd(88, p1b - 4.38)
 
 # V1B cathode: shared node C with V3B cathode, R9 (1.5k) || C4 (35u)
 k1b = Y2 + 12
@@ -467,10 +467,10 @@ s.gnd(350, pt["ht_ct"][1], 0)
 s.wire(pt["ht_b"][0], pt["ht_b"][1], 350, pt["ht_b"][1])
 s.glabel("HT_B", 350, pt["ht_b"][1], 0)
 
-s.glabel("HT_A", 374, 198, 90)
+s.glabel("HT_B", 374, 198, 90)
 s.wire(374, 198, 374, 204.76)
 s.diode_tube("V6A", "5Y3GT", 374, 212.38, lx=-13.6)
-s.glabel("HT_B", 390, 198, 90)
+s.glabel("HT_A", 390, 198, 90)
 s.wire(390, 198, 390, 204.76)
 s.diode_tube("V6B", "5Y3GT", 390, 212.38, lx=6.4)
 s.wire(374, 220, 374, 228)
@@ -521,9 +521,10 @@ s.note(
     "leads are not wired here."
 )
 s.note(
-    "Tremolo: V3A (pins 6/7/8, printed 140 V plate / 1.6 V cathode) is a running "
+    "Tremolo: V3A (pins 6/7/8, printed 140 V plate / 0.6 V cathode) is a running "
     "phase-shift oscillator excluded from DC simulation. V3B (pins 1/2/3) is DC-coupled "
     "onto V1B's cathode (node C, R9 1.5 kOhm || C4 35 uF, printed 2.4 V) and is simulated. "
+    "SW2's other position is a bare contact on the factory drawing. "
     "Redrawn from circuit facts — never a trace."
 )
 
