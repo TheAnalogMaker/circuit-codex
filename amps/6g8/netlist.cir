@@ -10,7 +10,8 @@
 *   V2 (7025): Vibrato channel — V2A (pins 1-3, 1st stage), V2B (pins 6-8, 2nd)
 *     V1B and V2B share cathode node KD ([D], 820 Ohm || 25 uF / 25 V).
 *   V3 (7025): Vibrato oscillator (V3A, pins 1-3) + direct-coupled cathode
-*     follower (V3B, pins 6-8) — EXCLUDED: no static DC operating point.
+*     follower (V3B, pins 6-8) — EXCLUDED: a running oscillator swings around its
+*     printed pin voltages; leaving it out lets rails BV and BL sit high.
 *   V4 (7025): V4A (pins 1-3) UNUSED; V4B (pins 6-8) cathodyne phase splitter
 *     for the vibrato — MODELLED (ordinary cathode-biased stage with printed
 *     +290 V plate, +72 V cathode, +70 V tail junction).
