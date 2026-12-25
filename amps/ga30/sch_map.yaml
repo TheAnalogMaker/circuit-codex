@@ -1,0 +1,21 @@
+# amps/ga30/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/ga30/schematic.kicad_sch and netlist.cir. See docs/schematic-nets.md.
+#
+# J1 draws its normalling contact closed with nothing plugged in, grounding
+# V1's control grid directly (shorting R1 1 MΩ to ground), as netlist.cir has it.
+
+anchors:
+  T2.1: BP1                # OT primary, V4 plate end — primary DCR omitted, so
+                           # both plates and the center tap sit on BP1
+  T2.2: BP1                # OT primary center tap (the B+1 rail)
+  T2.3: BP1                # OT primary, V5 plate end
+
+netlist_undrawn:
+  RG3A: "DC-return placeholder for V3A's grid — the GA-30 schematic connects only C6 (0.05 µF) and C7 (250 pF) to V3A's grid with no drawn grid-leak resistor; RG3A supplies a DC reference for ngspice so V3A idles at 0 V grid"
+
+open_switches:
+  SW2: "Negative-feedback capacitor bypass switch across C10 (700 pF) — drawn open on the factory schematic (as two ganged poles wired in parallel)"
+
+# Leave unclaimed until maintainer review.
+# schematic_claim: verified

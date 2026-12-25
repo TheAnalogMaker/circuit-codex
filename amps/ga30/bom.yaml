@@ -1,0 +1,66 @@
+# Parts list — reference designators match schematic.kicad_sch exactly.
+# Gibson's undated "GA-30" factory schematic prints no reference designators;
+# numbering is this site's own, following the schematic left to right. The
+# drawing prints no resistor wattages, no capacitor voltage ratings, no
+# potentiometer tapers, function labels or rotation direction, no tube pin
+# numbers, no fuse amperage, no choke inductance, no transformer part numbers
+# or impedances, and no speaker sizes or impedances, so none are invented.
+notes: "The GA-30 pairs two 6SJ7 pentode input channels into a passive 100 kΩ mixer, a 2 MΩ Tone rheostat with 0.05 µF and 250 pF capacitors, a common-cathode 6SC7 paraphase phase inverter (100 kΩ plate loads, unbypassed 1 kΩ cathode, 220 kΩ / 4.7 kΩ divider) and a cathode-biased pair of 6V6GT output tubes on a shared unbypassed 250 Ω cathode resistor whose high side also elevates the 6.3 V heater center tap. Channel 1 has one switched shorting input jack direct to V1's grid, a 470 kΩ plate load and a bypassed 2.2 kΩ cathode; Channel 2 sums three non-shorting jacks through 47 kΩ series resistors, uses a 220 kΩ plate load, and leaves its 2.2 kΩ cathode unbypassed to accept negative feedback from the output transformer secondary through 470 kΩ and 700 pF (bridged by SW2, drawn as a double-pole switch with both poles wired in parallel). The drawing omits a DC grid-return resistor on V3A's grid (only 0.05 µF and 250 pF connect there). Resistor wattages, capacitor voltage ratings, pot tapers and labels, fuse rating, choke inductance, transformer part numbers/impedances, and speaker sizes/impedances are not printed on the drawing; part types (carbon comp, film, electrolytic) and the 1/4 in jack size are this page's choice."
+items:
+  - { ref: J1,   part: "Jack socket, switched", value: "1/4 in", role: "Channel 1 input; normalling contact grounds V1 grid with nothing plugged in" }
+  - { ref: J2,   part: "Jack socket",           value: "1/4 in", role: "Channel 2 input 1, feeding R5 (47 kΩ); open-circuit jack" }
+  - { ref: J3,   part: "Jack socket",           value: "1/4 in", role: "Channel 2 input 2, feeding R6 (47 kΩ); open-circuit jack" }
+  - { ref: J4,   part: "Jack socket",           value: "1/4 in", role: "Channel 2 input 3, feeding R7 (47 kΩ); open-circuit jack" }
+  - { ref: R1,   part: "Carbon comp resistor",  value: "1 MΩ",   role: "V1 grid leak to ground (lettered \"1 meg.\"; shorted by J1 when unplugged; wattage not printed)" }
+  - { ref: R2,   part: "Carbon comp resistor",  value: "2.2 kΩ", role: "V1 cathode bias resistor, bypassed by C1 (lettered \"2200\"; wattage not printed)" }
+  - { ref: R3,   part: "Carbon comp resistor",  value: "2.2 MΩ", role: "V1 screen dropping resistor from B+3 (lettered \"2.2 meg\"; wattage not printed)" }
+  - { ref: R4,   part: "Carbon comp resistor",  value: "470 kΩ", role: "V1 plate load to B+3 (lettered \"470K\"; wattage not printed)" }
+  - { ref: R5,   part: "Carbon comp resistor",  value: "47 kΩ",  role: "Channel 2 input 1 series mixing resistor, J2 tip to V2 grid (lettered \"47K\"; wattage not printed)" }
+  - { ref: R6,   part: "Carbon comp resistor",  value: "47 kΩ",  role: "Channel 2 input 2 series mixing resistor, J3 tip to V2 grid (lettered \"47K\"; wattage not printed)" }
+  - { ref: R7,   part: "Carbon comp resistor",  value: "47 kΩ",  role: "Channel 2 input 3 series mixing resistor, J4 tip to V2 grid (lettered \"47K\"; wattage not printed)" }
+  - { ref: R8,   part: "Carbon comp resistor",  value: "470 kΩ", role: "V2 grid leak to ground (lettered \"470K\"; wattage not printed)" }
+  - { ref: R9,   part: "Carbon comp resistor",  value: "2.2 kΩ", role: "V2 unbypassed cathode bias resistor and NFB return node (lettered \"2200\"; wattage not printed)" }
+  - { ref: R10,  part: "Carbon comp resistor",  value: "2.2 MΩ", role: "V2 screen dropping resistor from B+3 (decimal point faint/lost in scan so it reads \"22 meg\"; read as 2.2 MΩ matching R3; wattage not printed)" }
+  - { ref: R11,  part: "Carbon comp resistor",  value: "220 kΩ", role: "V2 plate load to B+3 (lettered \"220K\"; wattage not printed)" }
+  - { ref: R12,  part: "Carbon comp resistor",  value: "100 kΩ", role: "Channel 1 passive mixing resistor, VR1 wiper to mixer node (lettered \"100K\"; wattage not printed)" }
+  - { ref: R13,  part: "Carbon comp resistor",  value: "100 kΩ", role: "Channel 2 passive mixing resistor, VR2 wiper to mixer node (lettered \"100K\"; wattage not printed)" }
+  - { ref: R14,  part: "Carbon comp resistor",  value: "1 kΩ",   role: "Shared V3A/V3B 6SC7 common-cathode bias resistor on pin 6, unbypassed (lettered \"1000\"; wattage not printed)" }
+  - { ref: R15,  part: "Carbon comp resistor",  value: "100 kΩ", role: "V3A plate load to B+2 (lettered \".1 meg\"; wattage not printed)" }
+  - { ref: R16,  part: "Carbon comp resistor",  value: "100 kΩ", role: "V3B plate load to B+2 (lettered \".1 meg\", decimal point across the vertical B+ line; wattage not printed)" }
+  - { ref: R17,  part: "Carbon comp resistor",  value: "220 kΩ", role: "Paraphase divider upper resistor and V4 grid return, V4 grid to V3B grid tap (lettered \"220K\"; wattage not printed)" }
+  - { ref: R18,  part: "Carbon comp resistor",  value: "4.7 kΩ", role: "Paraphase divider lower resistor, V3B grid tap to ground (lettered \"4.7K\"; wattage not printed)" }
+  - { ref: R19,  part: "Carbon comp resistor",  value: "220 kΩ", role: "V5 grid leak to ground (lettered \"220K\"; wattage not printed)" }
+  - { ref: R20,  part: "Resistor",              value: "250 Ω",  role: "Shared V4/V5 cathode bias resistor, unbypassed; cathode end also feeds the 6.3 V heater center tap (lettered \"250\"; wattage not printed)" }
+  - { ref: R21,  part: "Carbon comp resistor",  value: "470 kΩ", role: "Negative-feedback series resistor from C10/SW2 to V2 cathode (lettered \"470K\"; wattage not printed)" }
+  - { ref: R22,  part: "Resistor",              value: "10 kΩ",  role: "Rail dropper B+1→B+2 feeding V3 plates (lettered \"10K\"; wattage not printed)" }
+  - { ref: R23,  part: "Resistor",              value: "47 kΩ",  role: "Rail dropper B+2→B+3 feeding V1 and V2 plates and screens (lettered \"47K\"; wattage not printed)" }
+  - { ref: VR1,  part: "Potentiometer",         value: "500 kΩ", role: "Channel 1 Volume, after C3 (lettered \".5 meg.\"; function label and taper not printed)" }
+  - { ref: VR2,  part: "Potentiometer",         value: "500 kΩ", role: "Channel 2 Volume, after C5 (lettered \".5 meg.\"; function label and taper not printed)" }
+  - { ref: VR3,  part: "Potentiometer",         value: "2 MΩ",   role: "Tone control wired as a rheostat: wiper on mixer node, CCW lug to C6 (0.05 µF), CW lug open (lettered \"2 meg\"; function label, taper and direction not printed)" }
+  - { ref: C1,   part: "Electrolytic capacitor", value: "20 µF", role: "V1 cathode bypass across R2 (lettered \"20\"; voltage rating not printed)" }
+  - { ref: C2,   part: "Capacitor",             value: "0.05 µF", role: "V1 screen bypass to ground (lettered \".05\"; voltage rating not printed)" }
+  - { ref: C3,   part: "Coupling capacitor",    value: "0.01 µF", role: "V1 plate to VR1 Volume top lug (lettered \".01\"; voltage rating not printed)" }
+  - { ref: C4,   part: "Capacitor",             value: "0.05 µF", role: "V2 screen bypass to ground (lettered \".05\"; voltage rating not printed)" }
+  - { ref: C5,   part: "Coupling capacitor",    value: "0.02 µF", role: "V2 plate to VR2 Volume top lug (lettered \".02\"; voltage rating not printed)" }
+  - { ref: C6,   part: "Capacitor",             value: "0.05 µF", role: "Tone main coupling capacitor, VR3 CCW lug to V3A grid (lettered \".05\"; voltage rating not printed)" }
+  - { ref: C7,   part: "Capacitor",             value: "250 pF",  role: "Tone fixed treble-bypass capacitor, mixer node to V3A grid (lettered \".00025\"; voltage rating not printed)" }
+  - { ref: C8,   part: "Coupling capacitor",    value: "0.05 µF", role: "V3A plate to V4 grid (lettered \".05\"; voltage rating not printed)" }
+  - { ref: C9,   part: "Coupling capacitor",    value: "0.05 µF", role: "V3B plate to V5 grid (lettered \".05\"; voltage rating not printed)" }
+  - { ref: C10,  part: "Capacitor",             value: "700 pF",  role: "Negative-feedback frequency-shaping capacitor in series with R21, bridged by SW2 (lettered \".0007\"; voltage rating not printed)" }
+  - { ref: C11,  part: "Electrolytic capacitor", value: "10 µF", role: "Filter, B+0 reservoir at 5Y3GT cathode ahead of choke L1 (lettered \"10\"; voltage rating not printed)" }
+  - { ref: C12,  part: "Electrolytic capacitor", value: "10 µF", role: "Filter, B+1 post-choke node feeding OT center tap and both 6V6GT screens (lettered \"10\"; voltage rating not printed)" }
+  - { ref: C13,  part: "Electrolytic capacitor", value: "10 µF", role: "Filter, B+2 feeding V3 6SC7 plates (lettered \"10\"; voltage rating not printed)" }
+  - { ref: C14,  part: "Electrolytic capacitor", value: "10 µF", role: "Filter, B+3 feeding V1 and V2 6SJ7 plates and screens (lettered \"10\"; voltage rating not printed)" }
+  - { ref: L1,   part: "Filter choke",          value: "filter choke", role: "Power-supply choke between B+0 reservoir C11 and B+1 filter C12 (inductance, DCR and part number not printed)" }
+  - { ref: V1,   part: "Preamp tube",           value: "6SJ7",    role: "Channel 1 sharp-cutoff pentode preamp (basing 8N, suppressor pin 3 strapped to cathode pin 5; pin numbers not printed)" }
+  - { ref: V2,   part: "Preamp tube",           value: "6SJ7",    role: "Channel 2 sharp-cutoff pentode preamp (basing 8N, suppressor pin 3 strapped to cathode pin 5; pin numbers not printed)" }
+  - { ref: V3,   part: "Preamp / PI tube",      value: "6SC7",    role: "Common-cathode octal twin triode: V3A driver (pins 5-4-6) and V3B paraphase inverter (pins 2-3-6), sharing pin 6 cathode; pin numbers not printed, so half assignment is our choice" }
+  - { ref: V4,   part: "Power tube",            value: "6V6GT",   role: "Push-pull output, upper half (lettered \"6V6GT\" on schematic, \"6V6\" on tube layout)" }
+  - { ref: V5,   part: "Power tube",            value: "6V6GT",   role: "Push-pull output, lower half (lettered \"6V6GT\" on schematic, \"6V6\" on tube layout)" }
+  - { ref: V6,   part: "Rectifier tube",        value: "5Y3GT",   role: "Full-wave rectifier (V6A/V6B; lettered \"5Y3GT\" on schematic, \"5Y3\" on tube layout)" }
+  - { ref: T1,   part: "Power transformer",     value: "HT c.t. · 6.3 V c.t. · 5 V", role: "Part number and winding voltages not printed; grounded electrostatic shield; 6.3 V heater center tap connects to V4/V5 cathode node KOUT" }
+  - { ref: T2,   part: "Output transformer",    value: "OT",      role: "Push-pull output (part number and impedances not printed); upper secondary lead grounded, lower lead feeds parallel speakers and NFB loop" }
+  - { ref: F1,   part: "Fuse",                  value: "fuse",    role: "Mains fuse in one primary lead (amperage rating not printed)" }
+  - { ref: SW1,  part: "Switch",                value: "SPST",    role: "Mains power switch in the other primary lead" }
+  - { ref: SW2,  part: "Switch",                value: "DPST (paralleled)", role: "Negative-feedback bypass switch across C10 (700 pF); drawn as two ganged poles wired in parallel across C10 (electrically SPST; no label printed on schematic)" }
+  - { ref: "—",  part: "Speakers",              value: "2× speakers in parallel (sizes and impedances not printed)", role: "Two speakers wired directly in parallel across T2 secondary (no speaker jacks drawn; Blue Book notes 12 in and 8 in)" }

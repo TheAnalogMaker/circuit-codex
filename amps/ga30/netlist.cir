@@ -1,0 +1,87 @@
+* GA-30 (Gibson GA-30-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of Gibson's undated "GA-30" factory schematic (see meta.yaml sources);
+* no factory drawing reproduced.
+*
+* DC conventions:
+*  - Gibson's undated "GA-30" schematic prints NO DC voltage chart, no choke
+*    inductance/DCR, and no transformer winding resistance. Post-choke rail BP1
+*    (C12, feeding the output-transformer center tap and both 6V6GT screens
+*    directly) is driven at an assumed 310 V, matching the printed post-choke
+*    B+ rail on Gibson's sibling GA-40 (which shares the same 5Y3GT rectifier,
+*    choke-filtered supply, and cathode-biased 2x6V6GT output stage with
+*    screens tied directly to the OT center tap). Every downstream node is
+*    derived by ngspice and recorded with chart: null.
+*  - Power-rail droppers from BP1:
+*      R22 (10 kOhm) BP1 -> BP2 (6SC7 paraphase plates via R15/R16 100 kOhm)
+*      R23 (47 kOhm) BP2 -> BP3 (both 6SJ7 plates and screens)
+*  - Channel 1 (V1, 6SJ7): J1 is a switched shorting jack wired straight to
+*    V1's grid with no series stopper. With nothing plugged in, J1's closed
+*    normalling contact grounds V1's control grid directly (node 0), shorting
+*    R1 (1 MOhm) to ground; R1 therefore stays outside the DC netlist.
+*  - Channel 2 (V2, 6SJ7): J2, J3 and J4 are non-shorting open-circuit jacks,
+*    so R5, R6 and R7 (47 kOhm each) are open at DC with nothing plugged in and
+*    stay outside the DC netlist. V2's grid returns to ground through R8 (470k).
+*  - Negative feedback loop: SW2 is drawn resting open across C10 (700 pF) in
+*    the 470 kOhm (R21) feedback path from T2's secondary to V2's cathode (K2).
+*    With SW2 open, C10 blocks DC so R21 carries no DC current and stays outside
+*    the DC netlist (closing SW2 would place 470 kOhm across K2's 2.2 kOhm
+*    resistor via T2's secondary, shifting K2 by under 0.5%).
+*  - V3A grid DC return (drafting omission on factory sheet): the GA-30 drawing
+*    connects only C6 (0.05 uF) and C7 (250 pF) to V3A's grid with no drawn DC
+*    grid-leak resistor. RG3A (1 MOhm, declared in sch_map.yaml netlist_undrawn)
+*    supplies a DC reference to ground so ngspice solves V3A at 0 V grid (with
+*    zero grid current in the v0 6SC7 model, any finite return gives 0 V).
+*  - Both halves of the 6SC7 (V3A, V3B) share common cathode pin 6 (node K3)
+*    over unbypassed R14 (1 kOhm).
+*  - Output-transformer primary DCR is omitted, so both 6V6GT plates and screens
+*    sit on BP1. Both 6V6GT cathodes share unbypassed R20 (250 Ohm -> KOUT),
+*    which also elevates the 6.3 V heater center tap (not modelled at DC).
+*  - DC-open caps are modelled where BOTH leads land on named DC nodes
+*    (C1, C2, C4, C8, C9); control-network caps (C3, C5, C6, C7), feedback cap
+*    C10, and supply filter cans (C11–C14) stay outside the DC node graph.
+.include models/6sj7.inc
+.include models/6sc7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 310
+
+* power-rail droppers (after the unmodelled 5Y3GT + C11 + L1 choke front end)
+R22 BP1 BP2 10k
+R23 BP2 BP3 47k
+
+* V1 Channel 1 preamp (6SJ7 pentode; J1 shorting contact grounds grid at rest)
+R2   K1  0   2.2k
+R3   BP3 SG1 2.2meg
+R4   BP3 P1  470k
+XV1  P1  SG1 0   K1 6SJ7
+
+* V2 Channel 2 preamp (6SJ7 pentode; unbypassed 2.2k cathode for NFB return)
+R8   G2  0   470k
+R9   K2  0   2.2k
+R10  BP3 SG2 2.2meg
+R11  BP3 P2  220k
+XV2  P2  SG2 G2  K2 6SJ7
+
+* V3 6SC7 paraphase phase inverter (common cathode K3 across unbypassed 1k)
+RG3A G3A 0   1meg
+R14  K3  0   1k
+R15  BP2 P3A 100k
+R16  BP2 P3B 100k
+XV3A P3A G3A   K3 6SC7
+XV3B P3B NPARA K3 6SC7
+
+* Output couplers, paraphase divider (220k / 4.7k), and 2x6V6GT output pair
+C8   P3A G4    0.05u
+C9   P3B G5    0.05u
+R17  G4  NPARA 220k
+R18  NPARA 0   4.7k
+R19  G5  0     220k
+R20  KOUT 0    250
+XV4  BP1 BP1 G4 KOUT 6V6GT
+XV5  BP1 BP1 G5 KOUT 6V6GT
+
+* DC-open bypass capacitors on named DC nodes
+C1   K1  0 20u
+C2   SG1 0 0.05u
+C4   SG2 0 0.05u
