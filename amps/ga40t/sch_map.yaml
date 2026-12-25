@@ -1,0 +1,28 @@
+# amps/ga40t/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/ga40t/schematic.kicad_sch and amps/ga40t/netlist.cir.
+
+anchors:
+  T2.1: PL                 # OT primary, V5 plate end; both plate ends share one modelled node
+  T2.2: BP1                # OT primary centre tap (+430 V, post-choke C26B)
+  T2.3: PL                 # OT primary, V6 plate end (equal currents, equal volts)
+
+series_bridge:
+  S1C: "standby switch section — closed in play mode, joining R47 (15 kΩ) to BP3 (+305 V)"
+
+element_pins:
+  # netlist ROT (63 Ω, estimated) lumps both OT half-primaries in parallel,
+  # centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+  # V2A and V2B grids return through 100 kΩ stoppers (R10, R22) to the wipers
+  # of the 500 kΩ-A Volume pots (R8, R20), whose cold lugs are grounded.
+  R8:  [R8.2, R8.3]
+  R20: [R20.2, R20.3]
+
+# Input jacks J1/J2 (Channel I) and J3/J4 (Channel II) draw normalling contacts
+# (cx:JACK_SW), closed with nothing plugged in: both 68 kΩ resistors per channel
+# sit from grid to ground (matching netlist.cir) and the 1 MΩ leaks (R1, R13)
+# are shorted across ground at rest.
+#
+# V3A (12AU7 tremolo bulb driver) and V4B (6EU7 tremolo oscillator) are excluded
+# in meta.yaml sections: and omitted from netlist.cir.

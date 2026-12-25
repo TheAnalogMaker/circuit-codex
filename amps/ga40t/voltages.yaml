@@ -1,0 +1,36 @@
+# Printed DC voltages read from Gibson's undated factory "GA-40T" drawing
+# (see meta.yaml). The sheet prints no voltmeter type and no tolerance band;
+# standard ±20% tube-pin and tighter rail tolerances are applied here.
+#
+# Only BP1 (+430 V, post-choke OT centre tap) and NBIAS (−20 V, bias rail) are
+# driven. Every other rail and electrode voltage is solved through the drawing's
+# own resistors (plus our estimated 63 Ω ROT for T2's primary DCR).
+#
+# Excluded from the DC deck (declared in meta.yaml sections:) and therefore not
+# listed as nodes below:
+#   - V7 pin 8 reservoir C26A: +435 V (5 V above BP1 across choke L1 TF-3021H)
+#   - C27A / R45 tremolo bulb rail: +155 V (feeds excluded V3A / LDR R53 bulb)
+#   - V3A plate (pin 1): +150 V (excluded tremolo bulb driver)
+#   - V4B plate (pin 7): +115 V and grid (pin 8): −5 V (excluded oscillator)
+source: "Gibson undated factory drawing titled 'GA-40T' (https://schematicheaven.net/gibsonamps/ga40t_crestline.pdf), DC voltages annotated beside the circuit (no meter specification or tolerance printed). Supply nodes: +435 V (V7 pin 8 / C26A), +430 V (C26B / T2 CT), +410 V (C26C / 7591 screens), +305 V (C27B), +225 V (C27C), +155 V (C27A, excluded with V3A), −20 V (bias rail). Tubes: V5/V6 plates +425 V, screens +410 V; V4A plate +245 V, cathode +58 V, R30/R31 junction +56 V; V3B plate +87 V, cathode +3.8 V; V2A plate +155 V, cathode +1.15 V; V2B plate +145 V, cathode +1.15 V; V1A plate +150 V, cathode +1.15 V; V1B plate +155 V, cathode +1.1 V; excluded V3A plate +150 V; excluded V4B plate +115 V, grid −5 V."
+nodes:
+  BP1:   { chart: 430,  tol_pct: 8,  note: "post-choke OT centre tap and C26B (+430 V printed; driven directly because choke L1 DCR is unprinted)" }
+  PL:    { chart: 425,  tol_pct: 8,  note: "V5 and V6 7591 plates (pin 3, +425 V printed on both); 5 V below BP1 across estimated 63 Ω ROT" }
+  BP2:   { chart: 410,  tol_pct: 8,  note: "7591 screen rail and C26C after R48 (1 kΩ); simulates ~6 V high because the 7591 model under-predicts fixed-bias screen current and V4B is excluded" }
+  BP3:   { chart: 305,  tol_pct: 10, note: "C27B rail after R47 (15 kΩ) and S1C; simulates ~12 V high because excluded tremolo oscillator V4B (~1.27 mA via R37) is omitted" }
+  BP4:   { chart: 225,  tol_pct: 10, note: "C27C preamp rail after R46 (22 kΩ); the 83 V simulated drop matches the printed 80 V drop because R12/R24/R52 DC loading is included" }
+  P4A:   { chart: 245,  tol_pct: 20, note: "V4A cathodyne phase-inverter plate (pin 6, R32 100 kΩ off BP3)" }
+  K4A:   { chart: 58,   tol_pct: 20, note: "V4A cathodyne cathode (pin 4, above R30 3.3 kΩ + R31 100 kΩ)" }
+  K4J:   { chart: 56,   tol_pct: 20, note: "V4A R30/R31 junction (bootstrapped return for R29 470 kΩ and C18 feed)" }
+  P3B:   { chart: 87,   tol_pct: 20, note: "V3B 12AU7 mixer/driver plate (pin 6, R28 100 kΩ off BP3); reads ~10% high mainly from BP3's +12 V offset" }
+  K3B:   { chart: 3.8,  tol_pct: 20, note: "V3B 12AU7 cathode (pin 8, R27 1.5 kΩ || C15 0.1 µF); simulated 3.32 V matches the chart's own plate-load current (2.18 mA × 1.5 kΩ = 3.27 V) while the chart's 3.8 V implies 2.53 mA" }
+  P2A:   { chart: 155,  tol_pct: 20, note: "V2A plate (pin 6, R11 100 kΩ off BP4); reads ~18% low because direct-coupled R12 (220 kΩ) into grounded R52 (68 kΩ) draws ~0.35 mA DC from the plate — see notes.md" }
+  K2A:   { chart: 1.15, tol_pct: 20, note: "V2A cathode (pin 4, R9 1.5 kΩ || C5 0.1 µF)" }
+  P2B:   { chart: 145,  tol_pct: 20, note: "V2B plate (pin 7, R23 100 kΩ off BP4); reads ~13% low from the same direct-coupled R24/R52 DC load as V2A" }
+  K2B:   { chart: 1.15, tol_pct: 20, note: "V2B cathode (pin 9, R21 1.5 kΩ || C10 20 µF)" }
+  MIX:   { chart: null, note: "informational — direct-coupled mixer node (R12/R24/R52/C13/C14 junction); no voltage printed on the factory drawing" }
+  P1A:   { chart: 150,  tol_pct: 20, note: "V1A Channel I first-stage plate (pin 6, R5 100 kΩ off BP4)" }
+  K1A:   { chart: 1.15, tol_pct: 20, note: "V1A cathode (pin 4, R4 1.5 kΩ || C1 20 µF)" }
+  P1B:   { chart: 155,  tol_pct: 20, note: "V1B Channel II first-stage plate (pin 7, R17 100 kΩ off BP4)" }
+  K1B:   { chart: 1.1,  tol_pct: 20, note: "V1B cathode (pin 9, R16 1.5 kΩ || C6 20 µF); electrically identical to V1A in DC simulation" }
+  NBIAS: { chart: -20,  tol_pct: 8,  note: "fixed-bias rail feeding R33 and R34 (220 kΩ); driven directly" }
