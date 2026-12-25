@@ -1,0 +1,101 @@
+tube: "ecf82"
+name: "ECF82"
+also_known_as: ["6U8A", "6U8"]
+role: >-
+  Medium-mu triode and sharp-cutoff pentode in one 9-pin miniature envelope —
+  the European counterpart of the EIA 6U8A, with identical electrical ratings
+  and 9AE basing. JMI used one ECF82 on the second-circuit AC15 (drawing
+  OS/005): the triode half runs as the Channel I preamp stage while the pentode
+  half drives the Vibravox tremolo phase-shift oscillator. Because the two
+  sections are electrically dissimilar, this site fits each independently
+  (ECF82P and ECF82T) rather than aliasing another valve.
+model:
+  file: models/ecf82.inc
+  anchor: >-
+    triode Va=125 V, Vg=−1 V → Ia=13.5 mA, gm=7500 µmho, µ=40;
+    pentode Va=125 V, Vg2=110 V, Vg1=−1 V → Ia=9.5 mA, Ig2=3.5 mA, gm=5000 µmho
+  anchor_source: >-
+    RCA 6U8-A data sheet, DATA 1–3, 1-61, Class A1 amplifier characteristics
+    (EIA equivalent of Mullard/Philips ECF82)
+  anchor_source_url: https://frank.pocnet.net/sheets/049/6/6U8A.pdf
+  sections:
+    - subckt: ECF82P
+      kind: pentode
+      anchor: "Va=125 V, Vg2=110 V, Vg1=−1 V → Ia=9.5 mA, Ig2=3.5 mA, gm=5000 µmho"
+    - subckt: ECF82T
+      kind: triode
+      anchor: "Va=125 V, Vg=−1 V → Ia=13.5 mA, gm=7500 µmho, µ=40"
+  note: >-
+    Triode µ=40 is the printed amplification factor on the Class A1 row.
+    Pentode µ is solved: the sheet prints no grid-No.1-to-grid-No.2 factor.
+    It is fitted to the sheet's own average-characteristics curves at Eb=125 V,
+    Ec2=110 V (charts 92CM-7869R1 and 92CM-10902, readings at Ec1=0/−2/−3 V),
+    with the tabulated Class A1 anchor still reproduced exactly. EX=1.5 and KVB
+    stay at the project defaults per models/METHODOLOGY.md.
+  known_limitation: >-
+    Single-anchor fits at the Class A1 points. On the triode, plate resistance
+    at the anchor reads 4.53 kΩ against the sheet's printed 5.4 kΩ (16% low, a
+    single-exponent Koren limit). On the pentode, curve residuals at Eb=125 V,
+    Ec2=110 V are about −2% and −7% at Ec1=0 and −2 V, growing to −25% at −3 V.
+    No grid-current model; heater not modelled.
+max_ratings:
+  note: >-
+    Design-maximum values, Class A1 amplifier, each unit (RCA 6U8-A DATA 2,
+    1-61). Plate dissipation is 2.5 W for the triode and 3 W for the pentode;
+    grid-No.2 input is 0.55 W up to 165 V. The sheet prints a maximum
+    grid-No.1-circuit resistance only for the pentode (0.5 MΩ fixed bias,
+    1 MΩ cathode bias); for the pentode heater-cathode voltage, the DC
+    component must not exceed 100 V.
+  items:
+    - { label: "Plate voltage, either unit", value: "330 V" }
+    - { label: "Grid-No.2 supply voltage", value: "330 V" }
+    - { label: "Plate dissipation, triode unit", value: "2.5 W" }
+    - { label: "Plate dissipation, pentode unit", value: "3 W" }
+    - { label: "Grid-No.2 input (up to 165 V)", value: "0.55 W" }
+    - { label: "Grid-No.1-circuit resistance, pentode (fixed bias)", value: "0.5 MΩ" }
+    - { label: "Grid-No.1-circuit resistance, pentode (cathode bias)", value: "1 MΩ" }
+    - { label: "Peak heater-cathode voltage, each unit", value: "200 V either polarity (pentode DC ≤ 100 V)" }
+  limits:
+    plate_dissipation_w: 3
+    screen_dissipation_w: 0.55
+    plate_voltage_v: 330
+    screen_voltage_v: 330
+  rating_system: design-maximum
+  source: "RCA 6U8-A data sheet, DATA 2, 1-61 — Maximum Ratings (Design-Maximum Values)"
+  source_url: https://frank.pocnet.net/sheets/049/6/6U8A.pdf
+basing:
+  code: 9AE
+  base: noval-b9a
+  view: bottom
+  source: >-
+    RCA 6U8-A data sheet — "Base . . . Small-Button Noval 9-Pin (JEDEC No. E9-1),
+    Basing Designation for BOTTOM VIEW . . . 9AE", with the printed pin list.
+    Every pin number matches the ECF82 printed on JMI drawing OS/005 (1 triode
+    plate, 2 pentode g1, 3 pentode g2, 4/5 heater, 6 pentode plate, 7 pentode
+    cathode + g3 + internal shield, 8 triode cathode, 9 triode grid).
+  pins:
+    1: { element: plate, unit: 2, hv: true, note: "triode plate" }
+    2: { element: grid, unit: 1, note: "pentode g1" }
+    3: { element: screen-grid, unit: 1, hv: true, note: "pentode g2" }
+    4: { element: heater }
+    5: { element: heater }
+    6: { element: plate, unit: 1, hv: true, note: "pentode plate" }
+    7: { element: cathode, unit: 1, note: "pentode cathode, g3 and internal shield — strapped in the envelope" }
+    8: { element: cathode, unit: 2, note: "triode cathode" }
+    9: { element: grid, unit: 2, note: "triode grid" }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.45
+      legs: [[4], [5]]
+  source: >-
+    RCA 6U8-A data sheet — heater 6.3 V (AC or DC), 0.45 ± 6% A, controlled
+    warm-up time 11 s average. No heater centre tap: pins 4 and 5 are the two
+    supply legs.
+  source_url: https://frank.pocnet.net/sheets/049/6/6U8A.pdf
+used_in: ["ac15-second"]
+datasheets:
+  - publisher: RCA
+    designation: 6U8-A (EIA equivalent of ECF82)
+    url: https://frank.pocnet.net/sheets/049/6/6U8A.pdf
+    confidence: high

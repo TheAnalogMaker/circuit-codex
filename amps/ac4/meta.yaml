@@ -1,0 +1,50 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac4"
+name_style: "Vox AC4-style"
+family: vox
+era:
+  start: 1961
+  end: 1965
+wattage: 4
+tubes: [EF86, 12AX7, EL84, EZ80]
+topology:
+  rectifier: { kind: tube, type: "EZ80" }
+  bias: cathode
+  phase_inverter: none
+  tone_stack: single-knob
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: sequential   # R1–R17, C1–C12, VR1, RV2, RV3, V1–V4 directly from JMI OS/051
+sources:
+  - desc: "JMI (Jennings Musical Industries), \"AC4 AMPLIFIER & DOMINO NORMAL\" schematic (drawing OS/051, Issue 2, marked as redrawn; the date reads 25/9 and the year is damaged on this scan). Supplies every component value and reference designator (R1–R17, C1–C12, VR1, RV2, RV3, V1–V4), the valve pin numbers, the transformer winding figures (250-0-250 V HT, 6.5 V 2 A heaters, 5 kΩ output primary into a 3 Ω 8-inch speaker) and the annotated working voltages (270 V, 260 V, 215 V, 2.7 V, 163 V, 145–165 V, 1.7 V and 8.5 V). No voltage is printed at the EL84 plate or at the C10 reservoir, no mains fuse is drawn, the taper below VR1 is smudged, the final digit of C11 touches the micro symbol (read as 0.001 µF), the middle digit of R17 is filled in (150 Ω or 180 Ω), no control has its clockwise end marked, and the short vertical line joining V2B's plate to V2A's grid has dropped out between two horizontal stubs that end at the same column. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/voxamps/ac4.pdf"
+  - desc: "Vox AC30 history archive, \"The Vox AC4 - late 1961-summer 1963\". Supplies the AC4's introduction as the renamed AC2, JMI's October 1961 price list, and the 4 W rating."
+    url: "https://www.voxac30.org.uk/vox_ac4_early.html"
+  - desc: "Vox AC30 history archive, \"The Vox AC4 - late 1963-1965\". Supplies the late-1964/1965 production span, export to Thomas Organ, the phase-out in 1965, and drawing OS/051."
+    url: "https://www.voxac30.org.uk/vox_ac4_later.html"
+  - desc: "Vox AC30 history archive, \"Notes on the Vox AC2 and AC4 circuit - 1960-1965\". Supplies the earlier drawing OS/009 (December 1961) and circuit continuity across AC2 and AC4."
+    url: "https://www.voxac30.org.uk/vox_ac2_ac4_circuit.html"
+  - desc: "Philips/Mullard, EF86 data sheet (January 1970, \"A.F. Pentode\"). Supplies the basing and anchor for the site's open (CC0) EF86 model: Va = 250 V, Vg2 = 140 V, Vg1 = −2.2 V give Ia = 3.0 mA, Ig2 = 0.6 mA, S = 2.2 mA/V and µ(g1-g2) = 38."
+    url: "https://frank.pocnet.net/sheets/010/e/EF86.pdf"
+  - desc: "RCA, 12AX7-A data sheet (October 1960, \"Characteristics, Class A1 Amplifier\"). Readable reference for the two tabulated operating points behind the site's open (CC0) 12AX7 model (250 V / −2 V → 1.2 mA, 1600 µmho; 100 V / −1 V → 0.5 mA; µ = 100) and the 9A noval basing."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+  - desc: "Philips/Mullard, EL84 data sheet (January 1969, \"A.F. Output Pentode\"). Supplies the 9CV basing, design-centre ratings (12 W anode dissipation, 300 V anode/screen) and anchor for the site's open (CC0) EL84 model: Va = 250 V, Vg2 = 250 V, Vg1 = −7.3 V give Ia = 48 mA, Ig2 = 5.5 mA, S = 11.3 mA/V and µ(g1-g2) = 19."
+    url: "https://frank.pocnet.net/sheets/010/e/EL84.pdf"
+  - desc: "Philips, EZ80 data sheet (December 1969 / January 1969, \"Double Anode Rectifying Tube\"). Supplies the noval basing (figure 7Z06116.1: anodes on pins 1 and 7, cathode on pin 3, 6.3 V / 0.6 A heater on pins 4 and 5) and the four whole-rectifier operating-characteristics rows behind the site's open (CC0) EZ80 model."
+    url: "https://frank.pocnet.net/sheets/010/e/EZ80.pdf"
+verification:
+  status: draft   # Two independent reasons:
+                  # (1) OS/051 annotates working voltages beside the circuit
+                  # rather than printing a tabulated valve-voltage chart with
+                  # a stated meter convention, and prints no figure at V4's
+                  # plate.
+                  # (2) V1's EF86 anode (84.5 V vs 215 V printed) and cathode
+                  # (3.54 V vs 2.7 V printed) diverge by a 0.56 mA excess plate
+                  # current caused by the EF86 model's hard-cutoff screen
+                  # term interacting with the unusually high 5.5 MOhm screen
+                  # resistor R4 (see voltages.yaml). BP2, V2A cathode, V2B
+                  # cathode and V4 cathode all land within 0.5–3.8%.
+added: 2026-12-25
+contributors: [TheAnalogMaker]

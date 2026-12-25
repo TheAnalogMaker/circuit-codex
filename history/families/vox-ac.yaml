@@ -52,8 +52,10 @@ models:
       amplifier: the Vibravox circuitry lived in a separate box on the back
       panel, and each channel still had its own tone control rather than the
       single Top Cut that followed.
-    circuit_ref: null
+    circuit_ref: ac15-second
     sources:
+      - desc: "JMI (The Jennings Organ Co.), \"AC/15 AMPLIFIER Nº 2 (CIRCUIT)\" (drawing OS/005, dated 4 December 1959). Supplies the full circuit, valve complement (EF86, ECF82, 12AX7, two EL84 and EZ81), 300-0-300 V / 120 mA secondary, 8 H / 120 mA choke, 100 Ω EL84 anode stoppers, 130 Ω 8 W shared cathode resistor, per-channel tone controls and B9G plug-in Vibravox Unit No. 2 tremolo. Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/voxamps/ac151959.pdf"
       - desc: "Vox AC30 history archive, \"Jennings Musical Industries, Vox AC15, the second circuit\" — drawing OS/005 dated 4 December 1959, complement EF86 / ECF82 / ECC83 / EZ81 / 2×EL84, roughly 200 built, 300-0-300 V secondary, 100 Ω EL84 anode resistors, 130 Ω 8 W common cathode resistor, dual tone controls, external tremolo unit"
         url: "https://www.voxac30.org.uk/vox_ac15_second_circuit.html"
 
@@ -249,8 +251,15 @@ models:
       batch went to Thomas Organ in the USA in late 1964 and 1965, and the model
       was phased out in mid to late 1965. JMI rated it at 4 W; one collector
       archive gives 3.5 W RMS.
-    circuit_ref: null
+    circuit_ref: ac4
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries), "AC4 AMPLIFIER & DOMINO NORMAL"
+          schematic (drawing OS/051, Issue 2; the year in its date is damaged on
+          this scan). Supplies the component values, valve complement (EF86, 12AX7, EL84, EZ80), and
+          annotated working voltages. Not reproduced here; archived at
+          Schematic Heaven.
+        url: "https://schematicheaven.net/voxamps/ac4.pdf"
       - desc: >-
           Vox AC30 history archive, "The Vox AC4 - late 1961-summer 1963".
           Supplies the AC4 as the AC2 renamed, the 4 W rating, the October 1961
@@ -339,7 +348,7 @@ models:
     years: { start: 1963, end: 1965 }
     wattage: 80
     output: "push-pull 4×EL34"
-    tubes: null
+    tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
     key_change: >
       The big head that followed from the same Beatles brief, first issued to
       Paul McCartney in December 1963 as a bass amplifier. It has one channel,
@@ -349,8 +358,15 @@ models:
       transformers could melt their wax, and fewer than four hundred were made
       before the fixed-bias version replaced it by mid 1965. JMI sold it as the
       "80-100 Watt Amplifier"; the figure given here is the 80 W RMS one.
-    circuit_ref: null
+    circuit_ref: ac80
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries), "80-100 WATT AMPLIFIER CIRCUIT"
+          (drawing OS/036, dated 26 September 1963, checked D.U., eng app D.D.).
+          Supplies the valve complement (ECC82, ECC83, ECC82 and four EL34s),
+          single-channel topology, cathode-biased output stage and working
+          voltages. Not reproduced here; archived at the Vox AC100 website.
+        url: "https://www.voxac100.org.uk/images/schematics/closeups/ac80_100.jpg"
       - desc: >-
           Vox AC100 archive, "Early Vox AC100 Amplifiers - the cathode biased
           AC80/100". Supplies the cathode bias on the four EL34s, the first

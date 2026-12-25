@@ -1,0 +1,13 @@
+# amps/ac4/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT primary, V4 plate end — primary DCR omitted
+  T2.2: BP1                # OT primary B+ end (the <B+1> 270 V rail)
+
+netlist_undrawn:
+  RVOL: "abstracted 1 MΩ DC grid return representing volume pot RV3 ahead of grid stopper R16"
+
+# Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
+schematic_claim: verified
