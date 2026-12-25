@@ -207,3 +207,9 @@ amps:
     - pin: VRBV.1
       reason: "The Vibrato-channel Bass control is a rheostat: the J-FC layout page wires only its wiper (to Treble CCW and the 0.1 µF cap) and its counter-clockwise end lug (to 0.033 µF and 6.8 kΩ), leaving the clockwise end lug bare."
       added: 2026-12-24
+
+
+  ac100:
+    - pin: T1.4
+      reason: "The factory 360 V HT winding has two leads into the 4x BY100 bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
+      added: 2026-12-24

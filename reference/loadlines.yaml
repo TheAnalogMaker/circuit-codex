@@ -1468,6 +1468,33 @@ stages:
     speakers; its hot end also feeds the 820 Ω feedback resistor
   sim_ip_ma: 29.6255
   sim_ig2_ma: 0.8279
+- amp: 'ac100'
+  name_style: Vox AC100 Mark 2-style
+  tube: 'EL34'
+  tube_lettered: 'EL34'
+  output_tubes: 4
+  config: push-pull
+  bias: fixed
+  plate_node: BPP
+  plate_v: 470.0
+  screen_node: BPS
+  screen_v: 450.0
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: GV4
+  grid_v: -35.0
+  grid_supply_node: BIAS
+  grid_supply_v: -35.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 1.75 kΩ a-a · 8 / 15 Ω — Push-pull output transformer for the four EL34s (factory drawing
+    states 1.75 kΩ anode-to-anode impedance, 8 Ω and 15 Ω taps, common grounded)
+  sim_ip_ma: 104.3824
+  sim_ig2_ma: 7.6359
 - amp: 'ac15'
   name_style: Vox AC15-style
   tube: 'EL84'

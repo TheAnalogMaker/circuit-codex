@@ -395,7 +395,7 @@ models:
     years: { start: 1965, end: 1967 }
     wattage: 100
     output: "push-pull 4×EL34"
-    tubes: null
+    tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
     key_change: >
       The AC100 redesigned to survive the road. The four EL34s move from cathode
       bias to fixed bias, which runs cooler and gives more power. The first
@@ -403,8 +403,15 @@ models:
       AC100 Mark 2 followed later that year. Its
       partner was a 4×12 cabinet with two horns on a swivelling stand. The
       100 W figure is the model's own name; no measured rating is claimed.
-    circuit_ref: null
+    circuit_ref: ac100
     sources:
+      - desc: >-
+          JMI (Jennings Musical Industries Ltd), "AC 100/2 AMPLIFIER" (drawing
+          OS/036, Issue 4, 3 September 1965). Supplies the fixed-bias circuit,
+          valve complement (ECC82, ECC83, ECC82 and four EL34s), silicon bridge
+          rectifier and capacitive Zener-regulated bias supply. Not reproduced
+          here; archived at Schematic Heaven.
+        url: "https://schematicheaven.net/voxamps/ac100.pdf"
       - desc: >-
           Vox AC100 archive, "The Vox 100W Amplifier - the earliest fixed bias
           AC100s". Supplies the first fixed-bias heads and their serial-number

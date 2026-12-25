@@ -1,0 +1,112 @@
+* AC100 (Vox AC100 Mark 2-style, JMI drawing OS/036 Iss. 4) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
+* read off JMI factory drawing OS/036 ("AC 100/2 AMPLIFIER", Issue 4, 3-9-65).
+* No drawing reproduced.
+*
+* Designators follow the factory drawing sequentially (R1..R33, C1..C18,
+* RV1..RV3, V1..V7, T1, T2). Because OS/036 prints R32 on two separate parts,
+* the speaker secondary resistor is labelled R32a (470 Ohm) and the bias Zener
+* feed resistor R32b (10 kOhm). The unnumbered Brimistor CZ4 is R34, the
+* unnumbered 13 H choke is L1, the mains/HT fuses are F1/F2, the diodes D1..D7,
+* the voltage selector SEL1, and the input jacks J1/J2.
+*
+* DC conventions:
+*   - BPP (470 V reservoir / OT primary centre tap) is DRIVEN at its printed
+*     470 V figure.
+*   - BPS (450 V post-choke rail feeding EL34 screens, bleeder R23, and the
+*     preamp/PI droppers) is DRIVEN at its printed 450 V figure (OS/036 gives
+*     no choke DC resistance).
+*   - BIAS (-35 V Zener-regulated output-grid bias rail) is DRIVEN at -35 V.
+*   - BPPI (+430 V), BPV2 (+310 V) and BPV1 (+270 V) are DERIVED through the
+*     drawn dropper chain (R17 2.2k, R7 22k 2W, R6 22k).
+*   - OT primary DCR and the four 100 Ohm EL34 anode stoppers (R26-R29) are
+*     omitted from the DC netlist so all four EL34 anodes share node BPP
+*     (required by export_loadlines.py stage grouping; R26-R29 are declared as
+*     series_bridge in sch_map.yaml). OS/036 prints 466 V at each EL34 anode
+*     (4 V across 100 Ohm = 40 mA idle per valve), carried as output_plate_chart.
+*   - With nothing plugged in, J1's switching contact grounds R1 (68k) and J2's
+*     switching contact connects R2 (68k) to R3 (1M) to ground, placing V1A's
+*     grid cleanly at 0 V.
+*   - RRV1 models V2A's DC grid return through the 500 kOhm Volume track (RV1);
+*     bound to RV1.2/RV1.1 in sch_map.yaml.
+*   - DC-open capacitors whose leads both land on named DC nodes (C1, C3, C4,
+*     C9, C10, C11, C12, C13) are included to fix bypass, filter, push-pull
+*     phase and self-balancing inverter feedback in the data.
+*   - Heaters, pilot lamp, mains primary, bridge rectifier, Brimistor CZ4 and
+*     the AC-coupled capacitive bias rectifier ahead of the -35 V Zener rail are
+*     not simulated.
+*
+* High-screen EL34 caveat: at Va = 470 V, Vg2 = 450 V and Vg1 = -35 V, the
+* single-anchor clean-room EL34 model (fitted at Vg2 = 250 V) predicts ~105 mA
+* plate current per valve (~49 W plate dissipation vs the 25 W limit), versus
+* the 40 mA implied by the sheet's 4 V drop across R26-R29. Preamp and inverter
+* rails hang off BPS (driven) and are unaffected by EL34 current.
+.include models/12au7.inc
+.include models/12ax7.inc
+.include models/el34.inc
+
+VBPP  BPP  0 DC 470
+VBPS  BPS  0 DC 450
+VBIAS BIAS 0 DC -35
+
+* --- Post-choke bleeder and rail dropper chain ------------------------------
+R23 BPS  0    18k
+R17 BPS  BPPI 2.2k
+C10 BPPI 0    32u
+R7  BPS  BPV2 22k
+C9  BPV2 0    32u
+R6  BPV2 BPV1 22k
+C1  BPV1 0    16u
+
+* --- V1a (ECC82, unit 1: pins 6/7/8) input stage ----------------------------
+* Only one half of V1 is drawn on OS/036; V1b is declared not drawn in meta.yaml.
+R1  GV1A 0    68k
+R2  GV1A NJB  68k
+R3  NJB  0    1meg
+R5  BPV1 PV1A 100k
+XV1A PV1A GV1A KV1A 12AU7
+R4  KV1A 0    1.5k
+C3  KV1A 0    25u
+
+* --- V2 (ECC83) voltage amplifier (V2a, pins 6/7/8) + cathode follower (V2b, pins 1/2/3)
+RRV1 GV2A 0   500k
+R8  BPV2 PV2A 100k
+XV2A PV2A GV2A KV2A 12AX7
+R9  KV2A 0    1.5k
+C4  KV2A 0    25u
+
+XV2B BPV2 PV2A KV2B 12AX7
+R10 KV2B 0    56k
+
+* --- V3 (ECC82) self-balancing long-tailed-pair phase inverter --------------
+* Factory pinout: V3a (signal input, pins 1/2/3 = unit 2), V3b (balancing
+* feedback grid, pins 6/7/8 = unit 1).
+R13 GV3A 0    1meg
+R15 GV3B 0    1meg
+R16 BPPI PV3A 47k
+R18 BPPI PV3B 47k
+XV3A PV3A GV3A KV3 12AU7
+XV3B PV3B GV3B KV3 12AU7
+R14 KV3  0    1.5k
+
+* --- PI coupling capacitors, self-balancing divider (R19/R20/C13) and bias leaks
+C11 PV3A NGA  0.1u
+C12 PV3B NGB  0.1u
+R19 NGA  NBAL 1meg
+R20 NGB  NBAL 1meg
+C13 NBAL GV3B 0.1u
+R21 NGA  BIAS 330k
+R22 NGB  BIAS 330k
+
+* --- Output stage: 4x EL34 parallel push-pull, fixed bias -------------------
+* Screens tie straight to the 450 V post-choke rail (no screen stoppers).
+* Anode stoppers R26-R29 (100 Ohm) are declared as series_bridge in sch_map.yaml.
+R24 NGA  GV4  47k
+R30 NGA  GV5  47k
+R25 NGB  GV6  47k
+R31 NGB  GV7  47k
+
+XV4 BPP  BPS  GV4  0 EL34
+XV5 BPP  BPS  GV5  0 EL34
+XV6 BPP  BPS  GV6  0 EL34
+XV7 BPP  BPS  GV7  0 EL34

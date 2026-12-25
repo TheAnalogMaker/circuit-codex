@@ -1,0 +1,24 @@
+# amps/ac100/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  # Output-transformer primary DCR is omitted from the DC netlist, so both ends
+  # and the centre tap collapse onto the 470 V reservoir node BPP.
+  T2.1: BPP                # OT primary, upper pair (V4/V5) end
+  T2.2: BPP                # OT primary centre tap
+  T2.3: BPP                # OT primary, lower pair (V6/V7) end
+
+series_bridge:
+  R26: "100 Ohm EL34 anode stopper (V6) — omitted from DC netlist so all four EL34 anodes share BPP (export_loadlines grouping); OS/036 prints 466 V on pin 3"
+  R27: "100 Ohm EL34 anode stopper (V7) — as R26"
+  R28: "100 Ohm EL34 anode stopper (V4) — as R26"
+  R29: "100 Ohm EL34 anode stopper (V5) — as R26"
+  R34: "Brimistor CZ4 NTC surge limiter — low hot resistance, collapsed onto reservoir node BPP"
+
+element_pins:
+  RRV1: [RV1.2, RV1.3]     # V2a DC grid return through the 500 kOhm Volume track (wiper pin 2 to grounded cold end pin 3)
+
+# Leave unclaimed while the sheet is open to review; verify_schematic_nets.py is
+# report-only without schematic_claim.
+# schematic_claim: verified

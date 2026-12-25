@@ -1,0 +1,41 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac100"
+name_style: "Vox AC100 Mark 2-style"
+family: vox
+era:
+  start: 1965
+  end: 1967
+wattage: 100
+tubes: [ECC82, ECC83, ECC82, EL34, EL34, EL34, EL34]
+topology:
+  rectifier: { kind: solid-state, type: "4×BY100" }
+  bias: fixed
+  phase_inverter: long-tailed-pair
+  tone_stack: cathode-follower-tb
+lineage:
+  derived_from: ["ac30"]   # JMI's high-power evolution of the AC line: Top Boost cathode-follower tone stack paired with four fixed-bias EL34s
+  influenced: []
+conventions:
+  designators: sequential   # factory sheet OS/036 numbers parts R1-R33, C1-C18, RV1-RV3, V1-V7
+sources:
+  - desc: "JMI (Jennings Musical Industries Ltd, Dartford, Kent), \"AC 100/2 AMPLIFIER\" (drawing OS/036, Issue 4, 3 September 1965, drawn by A.E.H.). Supplies the valve complement (ECC82, ECC83, ECC82 and four EL34s), every component value and reference designator, the power-transformer winding and tap ratings, the 13 H · 100 mA filter choke, the 1.75 kΩ anode-to-anode output transformer with 8 Ω and 15 Ω taps, and the DC working voltages printed beside the circuit. The drawing uses R32 twice (for the 470 Ω speaker-load resistor and for the 10 kΩ bias-supply resistor), leaves out the second half of V1, states no measurement convention, and omits working voltages for film and cathode-bypass capacitors and most resistor wattages. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/voxamps/ac100.pdf"
+  - desc: "Vox AC100 archive, \"The AC100 Mark 2 - 1965-1967\". Supplies the production years (1965 to 1967) and serial-number range of the fixed-bias AC100 Mark 2."
+    url: "https://www.voxac100.org.uk/index_ac100_mark2.htm"
+  - desc: "RCA, 12AU7-A data sheet (July 1961), \"Class A1 Amplifier\". Supplies the noval 9A basing and operating-point anchor behind this site's open (CC0) 12AU7/ECC82 tube model used for V1a and V3."
+    url: "https://frank.pocnet.net/sheets/049/1/12AU7A.pdf"
+  - desc: "RCA, 12AX7-A data sheet (October 1960), \"Characteristics, Class A1 Amplifier\". Supplies the noval 9A basing and operating points behind this site's open (CC0) 12AX7/ECC83 tube model used for V2."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+  - desc: "Philips/Mullard, EL34 data sheet (January 1969), \"A.F. Output Pentode\". Supplies the octal basing and anchor behind this site's open (CC0) EL34 tube model used for V4 through V7."
+    url: "https://frank.pocnet.net/sheets/010/e/EL34.pdf"
+verification:
+  status: draft   # OS/036 prints working voltages beside the circuit rather than
+                  # a tabulated valve-voltage chart and states no measurement
+                  # convention; no factory board-layout drawing is included, and
+                  # at a 450 V screen and -35 V bias the single-anchor EL34
+                  # model extrapolates high on idle plate current.
+added: 2026-12-24
+contributors: [TheAnalogMaker]
+
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V1B: "not drawn — JMI drawing OS/036 draws only one half of V1 (ECC82, pins 6, 7 and 8, labelled V1a)"

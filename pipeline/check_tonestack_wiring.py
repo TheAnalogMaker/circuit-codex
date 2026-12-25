@@ -284,6 +284,11 @@ UNCHECKED_NETWORKS = {
     "ac30": "The Cut control is a differential top cut (250 kOhm, 0.0047 uF) bridged "
             "between the two EL84 grid-drive lines, after the 0.15 uF phase-inverter "
             "coupling capacitors (C6 and C9). No lab model.",
+    "ac100": "Vox Top Boost cathode-follower two-knob tone network (JMI OS/036): "
+             "50 pF treble cap (C7) to 1 MOhm log Treble (RV2), 100 kOhm slope (R12) "
+             "into two 0.022 uF caps (C5, C6), and 1 MOhm log Bass (RV3) wired as a "
+             "three-terminal divider from RV2 cold / C6 to ground with its wiper on "
+             "the C5 / 10 kOhm (R11) junction. No lab model.",
     "s1484": "One Bass + Treble network per channel, the same network drawn twice between "
              "V1 and V2: 100 kOhm into a 1 MOhm Bass pot bridged by 0.0015 uF and 0.02 uF "
              "with a 68 kOhm foot, 100 kOhm from the Bass wiper to the top of the Volume "
