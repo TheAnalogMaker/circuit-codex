@@ -1,0 +1,18 @@
+# amps/5c3/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against this sheet and against netlist.cir. See docs/schematic-nets.md.
+
+anchors:
+  # Primary DCR omitted: both 6V6GT plates and the centre tap share node BP1.
+  T2.1: BP1                # OT primary, V3 plate end
+  T2.2: BP1                # OT primary centre tap (<B+1> rail)
+  T2.3: BP1                # OT primary, V4 plate end
+  # Secondary DCR omitted (and JSPK's normalling contact grounds the tip when
+  # unplugged): the hot lead feeds RFB back to V3's grid, and at DC both ends
+  # of the secondary sit at ground (node 0).
+  T2.4: "0"                # OT secondary, hot end (SPKR / RFB return)
+  T2.5: "0"                # OT secondary, grounded end
+
+element_pins:
+  RV1: [VR1.1, VR1.3]      # Channel 1 volume track: pin 1 (CW, V2A grid bus) to pin 3 (CCW, ground)
+  RV2: [VR2.1, VR2.3]      # Channel 2 volume track: pin 1 (CW, V2A grid bus) to pin 3 (CCW, ground)

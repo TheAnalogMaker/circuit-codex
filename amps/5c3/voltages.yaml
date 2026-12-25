@@ -1,0 +1,44 @@
+# Page 1 (schematic) of the Fender "Deluxe" Model 5C3 PDF prints no voltages.
+# Page 2 (layout) prints thirteen DC voltages directly beside the board turrets
+# and 6V6GT sockets under the notice:
+#   "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN +OR- 20%"
+#
+#   +360 V   reservoir eyelet (CF1, 16 µF · 450 V; same node as OT centre tap) — driven as BP1
+#   +350 V   both 6V6GT plates (pin 3, ×2) — carried as output_plate_chart (OT primary DCR omitted)
+#   +308 V   screen rail (B+2, CF2, between the two 10 kΩ droppers)
+#   +280 V   preamp/inverter rail (B+3, CF3, after the second 10 kΩ dropper)
+#    +18 V   shared 6V6GT cathode (250 Ω · 5 W || 25 µF · 25 V)
+#   +157 V   both V2 6SC7 phase-inverter plates (pins 5 and 2, ×2, 250 kΩ loads)
+#   +1.9 V   shared V2 6SC7 cathode (pin 6, 2.5 kΩ || 25 µF · 25 V)
+#    +85 V   both V1 6SC7 preamp plates (pins 2 and 5, ×2, 250 kΩ loads)
+#   −0.8 V   both V1 6SC7 preamp grids (pins 3 and 4, ×2, contact-potential bias across 5 MΩ leaks)
+#
+# CLOSURE CHECK on page 2's printed figures:
+#  * V1 plates: (280 − 85) / 250 kΩ = 0.78 mA each × 2 = 1.56 mA.
+#  * V2 plates: (280 − 157) / 250 kΩ = 0.492 mA each × 2 = 0.984 mA.
+#  * Preamp dropper RD2 (10 kΩ): (1.56 + 0.984) mA = 2.54 mA → 25.4 V drop
+#    (308 − 25.4 = 282.6 V vs +280 V printed).
+#  * Screen dropper RD1 (10 kΩ): (360 − 308) / 10 kΩ = 5.2 mA total (~2.5 mA
+#    preamp + ~2.7 mA screens).
+#
+# Grid-leak bias model note: V1 has a directly grounded common cathode (pin 6)
+# and 5 MΩ grid leaks. The clean-room 6SC7 model has no grid-current path, so
+# G1A and G1B sit at 0 V instead of −0.8 V and pull P1A/P1B to ~66.3 V instead
+# of +85 V. Those four nodes are reported with chart: null rather than gated.
+source: "Fender, \"Deluxe\" Model 5C3 layout (page 2, https://schematicheaven.net/fenderamps/deluxe_5c3_schem.pdf), thirteen DC voltages under the ±20 % electronic-voltmeter notice: +360 V at the B+1 reservoir, +350 V at both 6V6GT plates, +308 V at B+2 (screens), +280 V at B+3 (preamp/inverter), +18 V at the shared 6V6GT cathode, +157 V at both V2 plates, +1.9 V at V2's shared cathode, +85 V at both V1 plates, and −0.8 V at both V1 grids. Page 1 (schematic) prints no voltages. B+1 is driven at 360 V; all downstream nodes are derived."
+output_plate_chart: 350   # printed +350 V at both 6V6GT pin 3 plates on page 2
+nodes:
+  BP1:  { chart: 360, tol_pct: 8,  note: "reservoir (16 µF · 450 V) and output-transformer primary centre tap — driven directly at +360 V in netlist.cir, so not a test. Page 2 prints +350 V at each 6V6GT plate (10 V across the primary half, whose DCR this netlist omits)" }
+  BP2:  { chart: 308, tol_pct: 20, note: "6V6GT screen rail (B+2) after the first 10 kΩ dropper (16 µF · 450 V). Simulates ~27 V lower than printed because the 6V6GT model draws higher screen current (~2.8 mA per tube) through the 10 kΩ dropper; still inside Fender's ±20 % notice" }
+  BP3:  { chart: 280, tol_pct: 20, note: "preamp and phase-inverter rail (B+3) after the second 10 kΩ dropper (16 µF · 450 V); tracks the B+2 offset inside Fender's ±20 % notice" }
+  KOUT: { chart: 18,  tol_pct: 20, note: "shared 6V6GT cathode across 250 Ω · 5 W (bypassed by 25 µF · 25 V)" }
+  P2A:  { chart: 157, tol_pct: 20, note: "V2A (6SC7, pin 5) driven phase-inverter plate, 250 kΩ load" }
+  P2B:  { chart: 157, tol_pct: 20, note: "V2B (6SC7, pin 2) inverting paraphase plate, 250 kΩ load" }
+  K2:   { chart: 1.9, tol_pct: 20, note: "shared V2 (6SC7, pin 6) common cathode across 2.5 kΩ (bypassed by 25 µF · 25 V)" }
+  P1A:  { chart: null, note: "V1A (6SC7, pin 2) channel 1 plate (250 kΩ load) — page 2 prints +85 V here. Reported, not gated: V1 is grid-leak biased (pin 6 grounded, 5 MΩ grid leak), and the site's 6SC7 model has no grid-current path, so G1A sits at 0 V instead of −0.8 V and pulls the plate down to ~66.3 V" }
+  P1B:  { chart: null, note: "V1B (6SC7, pin 5) channel 2 plate (250 kΩ load) — page 2 prints +85 V here. Reported, not gated for the same grid-leak bias model limit as P1A" }
+  G1A:  { chart: null, note: "V1A (6SC7, pin 3) channel 1 grid — page 2 prints −0.8 V here (contact-potential bias across the 5 MΩ leak). Reported, not gated: with no grid-current path in the 6SC7 model, nothing in this DC deck pulls the grid below 0 V" }
+  G1B:  { chart: null, note: "V1B (6SC7, pin 4) channel 2 grid — page 2 prints −0.8 V here. Reported, not gated for the same reason as G1A" }
+  G2B:  { chart: null, note: "informational — V2B (6SC7, pin 3) paraphase divider tap (1 MΩ from V3 grid meeting 25 kΩ to ground); idles at 0 V with no grid-current model" }
+  G3:   { chart: null, note: "informational — V3 (6V6GT) control grid (DC return is 1 MΩ NFB in parallel with 1 MΩ + 25 kΩ paraphase string); idles at 0 V with no grid-current model" }
+  G4:   { chart: null, note: "informational — V4 (6V6GT) control grid (DC return is 250 kΩ leak to ground); idles at 0 V with no grid-current model" }

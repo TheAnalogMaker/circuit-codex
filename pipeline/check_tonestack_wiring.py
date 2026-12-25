@@ -177,6 +177,10 @@ UNCHECKED_NETWORKS = {
            "tone pot runs from Channel 1's coupler node through 500 pF to one end and "
            "through 0.005 uF to ground from the other, with its wiper on the shared "
            "V3A grid mixing node (both pages). No lab model.",
+    "5c3": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot divides between a 500 pF treble bypass from Channel 1's coupler "
+           "node (CW lug) and a 0.005 uF · 600 V cut to ground (CCW lug), with its "
+           "wiper on the shared V2A grid bus (both pages). No lab model.",
     "5c4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "from the channel 1 coupler and a 0.005 uF cut path to ground, with its wiper "
            "feeding the mixed V3A grid. No lab model.",
