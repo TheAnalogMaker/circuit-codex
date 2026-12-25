@@ -7,10 +7,10 @@
  "heaters_established": false,
  "heater_pairs": 9,
  "coverage": {
-  "nets": 71,
+  "nets": 72,
   "proved_dc": 41,
   "proved_heater": 0,
-  "not_proved": 30,
+  "not_proved": 31,
   "runs": 163,
   "runs_with_net": 153,
   "runs_proved": 112
@@ -561,6 +561,14 @@
    "omits_heater_wiring": false
   },
   "~T1.yellow2": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~VRSPD.lug1": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,
