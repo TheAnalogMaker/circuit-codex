@@ -8,11 +8,14 @@
 # and node 0 without needing a symbols redirect.
 
 anchors:
-  T2.1: BP1                # OT primary, 6V6 plate end — primary DCR omitted
+  T2.1: PL                 # OT primary, 6V6 plate end
   T2.2: BP1                # OT primary, B+1 reservoir end (the <B+1> rail)
   T2.3: "0"                # OT secondary hot — secondary DCR folded into ground
                            # (R7's 47 kΩ negative-feedback return)
 
 element_pins:
+  # netlist ROT is the primary's winding resistance, B+1 to plate (an estimate);
+  # the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
   R5: [R5.2, R5.3]         # V1B's grid returns to ground through volume pot R5:
                            # wiper (pin 2) -> track -> grounded bottom lug (pin 3)

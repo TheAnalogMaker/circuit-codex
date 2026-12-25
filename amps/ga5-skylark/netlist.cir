@@ -14,9 +14,10 @@
 *    voltage table prints at V4 (5Y3) cathode. Every downstream rail and tube
 *    pin is DERIVED through the sheet's own resistors (R12 10 kΩ, R10 22 kΩ).
 *  - OUTPUT TRANSFORMER: T2 (#GA5-O) prints no primary impedance or winding
-*    resistance. Primary DCR is omitted, so V2's plate sits at BP1 (+380 V);
-*    the factory table prints +375 V at the 6V6 plate (a 5 V winding drop),
-*    recorded as output_plate_chart in voltages.yaml.
+*    resistance. The factory table prints +375 V at the 6V6 plate, 5 V under
+*    the reservoir. ROT is an ESTIMATE (120 R) sized to that drop at the
+*    modelled plate current: the plate node PL agrees with the chart by
+*    construction and is not an independent check.
 *  - INPUT JACKS (UNPLUGGED STATE): J1 is a switched (shorting) jack whose
 *    normalling contact grounds its tip when unplugged, so V1A's grid returns
 *    to ground through R1 (47 kΩ). There is no 1 MΩ input grid leak on this
@@ -57,9 +58,10 @@ R6   K1B 0 2.2k
 R7   K1B 0 47k
 
 * --- V2 (sheet V3), single-ended 6V6GT output ------------------------------
-* Plate on BP1 (OT primary DCR omitted; printed plate is 375 V = 5 V drop).
+* Plate below BP1 across ROT (estimated winding resistance), screen at BP2.
+ROT  BP1 PL 120
 C3   P1B G2 0.02u
 R9   G2  0 220k
-XV2  BP1 BP2 G2 K2 6V6GT
+XV2  PL BP2 G2 K2 6V6GT
 R11  K2  0 470
 C4   K2  0 20u

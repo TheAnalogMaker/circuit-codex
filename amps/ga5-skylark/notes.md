@@ -4,11 +4,13 @@ Gibson's student amplifier of the late 1950s: one 12AX7 twin triode, one
 single-ended 6V6 output tube, one 5Y3 rectifier, two input jacks, and a single
 volume control with no tone control.
 
-Look past the three-bottle layout shared with the tweed Champ (5F1), though,
-and Gibson solves nearly every detail differently — a linear-taper volume
-control, 220 kΩ preamp plate loads, 2.2 kΩ cathode resistors with a bypassed
-first stage, negative feedback through 47 kΩ, and an input stage with no 1 MΩ
-grid leak at all.
+It shares much with Fender's tweed Champ (5F1). Both run the same three
+tubes, with 0.02 µF couplers, a 220 kΩ grid leak and 470 Ω cathode resistor on
+the 6V6, 10 kΩ and 22 kΩ supply droppers, and feedback to an unbypassed second
+cathode. The preamp is where they part: Gibson uses 220 kΩ plate loads where
+the 5F1 has 100 kΩ, 2.2 kΩ cathode resistors for 1.5 kΩ, a bypass capacitor on
+the first cathode, a 47 kΩ feedback resistor for 22 kΩ, a linear volume control,
+and no 1 MΩ grid leak at the input.
 
 ## Which GA-5 this is
 
@@ -25,16 +27,19 @@ more than the model badge.
   tubes working in push-pull and a 6X4 rectifier. Nothing on this page comes
   from it.
 
-Gibson's single-ended "GA-5" sheet prints no date, no drawing number and no
-output wattage. The 1958–1962 production span and 4.5 W rating on this page
-come from the Blue Book of Guitar Values entry for the first-version GA-5
-Skylark (which lists the preamp valve as a 7025, a low-noise 12AX7).
+Gibson's single-ended sheet is headed only "GA-5". It does not print the name
+Skylark, a date or an output wattage. On Gibson's own scan a number from the
+back of the page shows through faintly at the foot, too faint to read. The
+Skylark name, 1958–1962 production span and 4.5 W rating on this page come from
+the Blue Book of Guitar Values entry for the first-version GA-5 Skylark (which
+lists the preamp valve as a 7025, a low-noise 12AX7).
 
 ## Input jacks and grid return
 
 The front end has no 1 MΩ grid-leak resistor. Instead, each input jack feeds
 the first triode's grid through a 47 kΩ resistor (R1 and R2), and the two
-jacks are wired differently:
+jacks are wired differently. The sheet does not number them on the drawing; we
+take the upper one, on R1, as input 1:
 
 - **Input 1** is a switched (shorting) jack whose normalling contact connects
   its tip to ground when nothing is plugged in. With the amplifier idle and
@@ -42,13 +47,12 @@ jacks are wired differently:
 - **Input 2** is an ordinary open-circuit jack with no switching contact, wired
   through R2 (47 kΩ) to the same grid.
 
-That wiring explains the typed notice at the bottom left of Gibson's sheet:
-"When only one instrument is used plug into #1 input jack." Plugging into
-input 1 lifts the shorting contact off ground so the instrument drives the grid
-at full level through R1 (and supplies the grid's DC return to ground through
-the guitar pickup and volume pot). Plugging a lone instrument into input 2
-leaves input 1's shorting contact closed, so R1 and R2 form a 47 kΩ / 47 kΩ
-divider to ground that cuts the signal in half.
+That wiring explains the note on Gibson's sheet telling a lone player to use
+input 1. Plugging into input 1 lifts the shorting contact off ground so the
+instrument drives the grid at full level through R1 (and supplies the grid's DC
+return to ground through the guitar pickup and volume pot). Plugging a lone
+instrument into input 2 leaves input 1's shorting contact closed, so R1 and R2
+form a 47 kΩ / 47 kΩ divider to ground that cuts the signal in half.
 
 ## Preamp, linear volume and negative feedback
 
@@ -72,11 +76,12 @@ triode's unbypassed 2.2 kΩ cathode resistor.
 
 ## Output stage
 
-A single 6V6 runs cathode-biased over R11 (470 Ω · 1 W), bypassed by 20 µF ·
-25 V (C4). Its plate drives the single-ended output transformer (`#GA5-O`),
-whose primary impedance and winding resistance are not printed on the factory
-sheet. The secondary drives an 8-inch, 8 Ω speaker (`SP1`, "Type 8J11"), with
-one side of the secondary grounded.
+A single 6V6 runs cathode-biased over R11 (470 Ω · 1 W), bypassed by
+20 µF · 25 V (C4). Its plate drives the single-ended output transformer (`#GA5-O`), whose
+primary impedance and winding resistance are not printed on the factory sheet.
+The simulation gives the winding 120 Ω, our estimate, sized to the 5 V between
+the printed supply and plate voltages. The secondary drives an 8-inch, 8 Ω
+speaker (`SP1`, "Type 8J11"), with one side of the secondary grounded.
 
 At the factory table's 20 V across the 470 Ω cathode resistor, the 6V6 passes
 about 42.6 mA of combined plate and screen current and R11 dissipates about
@@ -97,13 +102,14 @@ supply down:
   plate loads (R4 and R8). No voltage is printed for this rail.
 
 There is no filter choke and no standby switch. The factory schematic draws a
-dashed electrostatic shield and the transformer core grounded at chassis.
+dashed line beside the power transformer's core, taken to ground: the usual
+sign for an electrostatic shield, though the drawing does not label it.
 
 ## What the printed voltages say
 
-Gibson's voltage table is headed "DC VOLTAGES TO CHASSIS USING VTVM (11 MEG
-INPUT)". An 11 MΩ meter loads even the 220 kΩ preamp plates by well under 1%,
-so no meter-loading correction is needed.
+Gibson's table gives DC voltages to chassis, read with an 11 MΩ VTVM. An 11 MΩ
+meter loads even the 220 kΩ preamp plates by well under 1%, so no meter-loading
+correction is needed.
 
 - **One hand-lettering typo:** the V3 row of the factory voltage table reads
   "6V3" right above "5Y3", where the tube-location chassis diagram on the same
@@ -115,13 +121,12 @@ so no meter-loading correction is needed.
   (roughly 315 V at C5) and 31 V across R10 (22 kΩ), predicting 346 V at the
   screen node against the printed 350 V.
 - **Simulation comparison:** starting from the printed 380 V at the C7
-  reservoir (and omitting the output transformer's primary resistance, which
-  the sheet does not print — the printed 375 V plate sits 5 V below the
-  reservoir), every charted voltage lands within 3–6% of Gibson's table. The
-  largest gap is on the 6V6 screen node behind the 10 kΩ dropper (simulated
-  near 332 V against the printed 350 V), because the 6V6 model draws roughly
-  3.5 mA of screen current here where the chart's 30 V drop across R12 implies
-  about 1.6 mA.
+  reservoir, each charted voltage lands within about 6% of Gibson's table. The
+  6V6 plate is not a test: its 375 V sets our winding-resistance estimate. The
+  second triode's plate and cathode are furthest off, both 6% low. The largest
+  gap in volts is at the 6V6 screen (simulated near 332 V against the printed
+  350 V), because the 6V6 model draws roughly 3.5 mA of screen current here
+  where the chart's 30 V drop across R12 implies about 1.6 mA.
 
 ## Designators, pin numbers and heaters
 
@@ -133,19 +138,21 @@ and the 5Y3 as `V4`. On this site's redrawn schematic and parts list, the three
 physical sockets are `V1` (`V1A`/`V1B`, 12AX7), `V2` (6V6GT) and `V3`
 (`V3A`/`V3B`, 5Y3GT).
 
-The factory sheet omits tube pin numbers altogether, so no socket pin mapping
-is claimed from the drawing. The power transformer's heater winding leaves as
-two arrowed leads lettered "HTRS" with a pilot lamp across them (neither the
-winding voltage nor the lamp number is printed). Inside the first triode
-symbol, a heater filament is drawn with one leg grounded to chassis; no
-separate heater wiring or board layout is published, so this page carries no
-board-layout drawing and no checked heater declaration.
+The factory sheet omits tube pin numbers altogether. The pins on this site's
+schematic are the tubes' standard ones, and which half of the 12AX7 serves as
+the first stage is our choice; the drawing does not say. The power
+transformer's heater winding leaves as two arrowed leads lettered "HTRS" with a
+pilot lamp across them (neither the winding voltage nor the lamp number is
+printed). Inside the first triode symbol, a heater filament is drawn with one
+leg grounded to chassis, which suggests that one side of the heater line is
+grounded; it does not say which side. The sheet shows no other heater wiring
+and no board layout, so this page carries no board-layout drawing and no
+checked heater declaration.
 
 ## Mains
 
-The factory schematic shows a two-prong 117 V 50–60 Hz plug (the typed note
-reads "105-125 volt, 50-60 cycle current") with a toggle on/off switch in one
-leg and a fuse in the other ("Do not use higher rating fuse than one ampere,
-type 3 A.G."). Unlike several contemporary Gibson drawings, no capacitor is
-drawn from either mains leg to chassis. A modern build should still use a
-grounded three-wire mains cord with the fuse and switch on the hot side.
+The factory schematic shows a two-prong 117 V 50–60 Hz plug (a typed note
+allows 105–125 V) with a toggle on/off switch in one leg and a fuse in the
+other, 1 A type 3AG at most. No capacitor is drawn from either mains leg to
+chassis. A modern build should still use a grounded three-wire mains cord with
+the fuse and switch on the hot side.

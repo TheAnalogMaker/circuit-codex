@@ -34,12 +34,13 @@ s.note("Passive and transformer designators (R1–R12, C1–C7, T1, T2) follow "
        "1 MΩ linear-taper volume control. The factory sheet letters the two "
        "12AX7 halves V1 and V2, the 6V6 V3 (misprinted \"6V3\" in its voltage "
        "table) and the 5Y3 V4; here the three sockets are V1 (V1A/V1B), V2 "
-       "and V3. Tube pin numbers are omitted on the factory drawing.")
+       "and V3. The factory drawing prints no tube pin numbers: the pins here "
+       "are the tubes' standard ones, and which 12AX7 half comes first is our "
+       "choice.")
 s.note("Inputs: J1 is a switched jack whose normalling contact grounds its "
        "tip when unplugged, giving V1A's grid a 47 kΩ DC return through R1 "
        "(no 1 MΩ grid leak is fitted). J2 is an open-circuit jack with no "
-       "shunt contact. Gibson's sheet instructs players to use input #1 when "
-       "only one instrument is connected.")
+       "shunt contact. Gibson's sheet tells a lone player to use input 1.")
 s.note("Power supply and voltages: B+1 is the 20 µF reservoir C7 (printed "
        "380 V at the 5Y3 cathode; 375 V at the 6V6 plate across T2 primary); "
        "B+2 is the 6V6 screen node C6 after R12 10 kΩ (printed 350 V); B+3 "
@@ -47,12 +48,13 @@ s.note("Power supply and voltages: B+1 is the 20 µF reservoir C7 (printed "
        "165 V plate / 1.5 V cathode on both 12AX7 halves and 20 V at the 6V6 "
        "cathode, measured with an 11 MΩ VTVM.")
 s.note("Heaters (\"HTRS\" winding + pilot lamp, no voltage or bulb type "
-       "printed), the 5Y3 filament winding and the 8 in 8 Ω speaker (SP1, "
+       "printed; one lead of the first triode's heater is drawn to ground), "
+       "the 5Y3 filament winding and the 8 in 8 Ω speaker (SP1, "
        "Type 8J11) are omitted from the drawn symbols — see the parts list. "
        "The 5Y3 is directly heated and drawn as two diodes with one cathode.")
 s.note("Mains: factory sheet shows a two-prong 117 V 50–60 Hz plug with SW1 "
        "(SPST) in one leg, F1 (1 A, type 3AG) in the other, a grounded shield "
-       "in T1, and no mains-to-chassis capacitor. Use grounded three-wire "
+       "in T1 (dashed, unlabelled), and no mains-to-chassis capacitor. Use grounded three-wire "
        "mains wiring on a modern build.")
 
 # ============================ INPUTS + V1A ===========================
