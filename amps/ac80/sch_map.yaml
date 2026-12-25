@@ -1,0 +1,20 @@
+# amps/ac80/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/ac80/schematic.kicad_sch and netlist.cir.
+
+anchors:
+  T2.1: BP1                # OT primary, V4/V5 side (upstream of R25/R36 100 Ω plate stoppers) — primary DCR omitted
+  T2.2: BP1                # OT primary centre tap — +430 V reservoir ahead of L1
+  T2.3: BP1                # OT primary, V6/V7 side (upstream of R24/R31 100 Ω plate stoppers) — primary DCR omitted
+
+series_bridge:
+  L1: "10 H 250 mA smoothing choke between C18 (+430 V reservoir / OT centre tap) and C19 (post-choke screen/preamp rail) — OS/036 prints neither choke resistance nor a post-choke voltage, so the netlist treats both ends as BP1"
+
+element_pins:
+  # OS/036 connects RV1's wiper directly to V2A's grid (pin 7) with no separate
+  # grid-leak resistor; RRV1 in netlist.cir represents RV1's 500 kΩ track
+  # returning the grid to ground (wiper pin 2 -> grounded cold lug pin 3).
+  RRV1: [RV1.2, RV1.3]
+
+# Leave unclaimed until maintainer review.
+# schematic_claim: verified

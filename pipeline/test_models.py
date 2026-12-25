@@ -176,6 +176,12 @@ def main() -> int:
     failures += check("6AT6", "Ia", r["ia0"], 1.0e-3, TOL_I)
     failures += check("6AT6", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1200e-6, TOL_GM)
 
+    print("6SC7 @ Va=250, Vg=-2:")
+    r = run_bench(TRIODE_BENCH.format(name="6SC7", inc=MODELS / "6sc7.inc",
+                                      vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
+    failures += check("6SC7", "Ia", r["ia0"], 2.0e-3, TOL_I)
+    failures += check("6SC7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1325e-6, TOL_GM)
+
     print("6SL7GT @ Va=250, Vg=-2:")
     r = run_bench(TRIODE_BENCH.format(name="6SL7GT", inc=MODELS / "6sl7gt.inc",
                                       vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
@@ -193,6 +199,17 @@ def main() -> int:
                                       vp=250, vg=-8, vg_hi=-7.95, vg_lo=-8.05))
     failures += check("6CG7", "Ia", r["ia0"], 9.0e-3, TOL_I)
     failures += check("6CG7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2600e-6, TOL_GM)
+
+    print("6EU7 @ Va=250, Vg=-2 (primary Class A1 anchor):")
+    r = run_bench(TRIODE_BENCH.format(name="6EU7", inc=MODELS / "6eu7.inc",
+                                      vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
+    failures += check("6EU7", "Ia", r["ia0"], 1.2e-3, TOL_I)
+    failures += check("6EU7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1600e-6, TOL_GM)
+
+    print("6EU7 @ Va=100, Vg=-1 (second tabulated Class A1 point):")
+    r = run_bench(TRIODE_BENCH.format(name="6EU7", inc=MODELS / "6eu7.inc",
+                                      vp=100, vg=-1, vg_hi=-0.95, vg_lo=-1.05))
+    failures += check("6EU7", "Ia @ Va=100", r["ia0"], 0.5e-3, TOL_I)
 
     print("6V6GT @ Va=250, Vg2=250, Vg1=-12.5:")
     r = run_bench(PENTODE_BENCH.format(name="6V6GT", inc=MODELS / "6v6gt.inc",
@@ -217,6 +234,14 @@ def main() -> int:
     failures += check("6L6GC", "Ia", r["ia0"], 72e-3, TOL_I)
     failures += check("6L6GC", "Ig2", r["ig2"], 5e-3, TOL_I)
     failures += check("6L6GC", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 6000e-6, TOL_GM)
+
+    print("7027A @ Va=250, Vg2=250, Vg1=-14:")
+    r = run_bench(PENTODE_BENCH.format(name="7027A", inc=MODELS / "7027a.inc",
+                                       vp=250, vg2=250, vg1=-14,
+                                       vg_hi=-13.95, vg_lo=-14.05))
+    failures += check("7027A", "Ia", r["ia0"], 72e-3, TOL_I)
+    failures += check("7027A", "Ig2", r["ig2"], 5e-3, TOL_I)
+    failures += check("7027A", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 6000e-6, TOL_GM)
 
     print("KT66 @ Va=250, Vg2=250, Vg1=-15 (plate/gm anchor):")
     r = run_bench(PENTODE_BENCH.format(name="KT66", inc=MODELS / "kt66.inc",

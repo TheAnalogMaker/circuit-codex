@@ -72,7 +72,7 @@ OUT = ROOT / "reference" / "loadlines.yaml"
 # pentodes it saw if one does not. That gate is what caught the EL84 missing here
 # when the Vox AC15 joined the corpus; a frozen list that silently drops a circuit is
 # the failure mode this file is most exposed to.
-POWER_TUBES = {"6V6GT", "5881", "6L6GC", "KT66", "EL34", "EL84", "6973", "7591"}
+POWER_TUBES = {"6V6GT", "5881", "6L6GC", "7027A", "KT66", "EL34", "EL84", "6973", "7591"}
 
 class QStr(str):
     """A string that must survive both YAML loaders. Circuit ids like 5e1 and tube
@@ -148,8 +148,14 @@ def read_deck(path: Path) -> list[list[str]]:
 
 
 def find_output_stage(rows: list[list[str]]) -> dict | None:
-    """Locate the output stage: every X-instance of a power tube, grouped by the
-    (plate, cathode) pair they share. Returns None for circuits with no power tube."""
+    """Locate the output stage: every X-instance of a power tube of the stage's
+    tube model. Returns None for circuits with no power tube.
+
+    Grouping by model rather than by shared (plate, cathode) handles stages whose
+    tubes sit behind individual plate stoppers or individual cathode resistors
+    (the Vox AC80/100's 4×EL34 quad, where each bottle has its own 100 Ω plate
+    stopper and its own 270 Ω cathode resistor) while returning the identical tube
+    list for every shared-plate / shared-cathode circuit."""
     tubes = []
     for t in rows:
         if not t[0].upper().startswith("X") or len(t) != 6:
@@ -161,19 +167,10 @@ def find_output_stage(rows: list[list[str]]) -> dict | None:
     if not tubes:
         return None
     first = tubes[0]
-    same = [x for x in tubes
-            if x["plate"] == first["plate"] and x["cathode"] == first["cathode"]]
-    # Fixed-bias push-pull stages with individual cathode sensing resistors
-    # (e.g. 47 Ohm per EL34 in the Vox AC50 Mk3) put each bottle on its own
-    # cathode node while sharing the output plate node.
-    if len(same) == 1:
-        by_plate = [x for x in tubes
-                    if x["model"] == first["model"] and x["plate"] == first["plate"]]
-        if len(by_plate) > 1:
-            same = by_plate
+    same = [x for x in tubes if x["model"] == first["model"]]
     return {"tubes": same, "n": len(same), "model": first["model"],
-            "plate": first["plate"], "cathode": first["cathode"],
-            "cathodes": [x["cathode"] for x in same],
+            "plate": first["plate"], "plates": [x["plate"] for x in same],
+            "cathode": first["cathode"], "cathodes": [x["cathode"] for x in same],
             "screens": [x["screen"] for x in same],
             "grids": [x["grid"] for x in same]}
 
@@ -243,6 +240,33 @@ def cathode_resistor(rows: list[list[str]], node: str) -> float | None:
             conductance += 1.0 / val
             found = True
     return (1.0 / conductance) if found else None
+
+
+def stage_cathode_resistors(rows: list[list[str]], stage: dict) -> tuple[float | None, float | None]:
+    """Return (rk_total, rk_per_tube) for an output stage.
+
+    Shared cathode node (one resistor carrying all n tubes' current):
+      rk_total is that resistor; rk_per_tube is n * rk_total.
+    Individual per-tube cathode nodes (each bottle on its own cathode resistor,
+    e.g. the Vox AC80/100's four 270 Ω resistors):
+      both rk_per_tube and rk_total carry the per-bottle resistor value when all
+      bottles match, so the load-line solver uses the true per-tube resistance
+      and callers can distinguish per-tube resistors (rk_total == rk_per_tube
+      with n > 1) from a shared resistor (rk_total * n == rk_per_tube).
+    """
+    n = stage["n"]
+    cathodes = stage.get("cathodes") or [stage["cathode"]]
+    uniq = list(dict.fromkeys(cathodes))
+    if len(uniq) == 1:
+        rk = cathode_resistor(rows, uniq[0])
+        if rk is None:
+            return None, None
+        return round(rk, 4), round(rk * n, 4)
+    rks = [cathode_resistor(rows, k) for k in cathodes]
+    if all(r is not None for r in rks) and max(rks) - min(rks) < 1e-6:
+        val = round(rks[0], 4)
+        return val, val
+    return None, None
 
 
 def dc_sources(rows: list[list[str]]) -> dict[str, float]:
@@ -338,7 +362,8 @@ def grid_supply_rail(rows: list[list[str]], stage: dict,
     # keep a grid node out. A rail that *is* a negative source stays eligible even
     # if a grid sits directly on it, so the guard can never manufacture a false
     # "unresolved" out of a netlist that omits a grid leak.
-    electrodes = ({stage["plate"], stage["cathode"]}
+    electrodes = (set(stage.get("plates", [stage["plate"]]))
+                  | set(stage.get("cathodes", [stage["cathode"]]))
                   | set(stage["grids"]) | set(stage["screens"])) - negative
     hops = [_resistive_hops(adj, g) for g in dict.fromkeys(stage["grids"])]
     common = set(hops[0]).intersection(*(set(h) for h in hops[1:]))
@@ -491,16 +516,14 @@ def build() -> dict:
         bom = yaml.safe_load(bom_path.read_text()) if bom_path.exists() else None
 
         supplies = dc_sources(rows)
-        rk_raw = cathode_resistor(rows, stage["cathode"])
+        rk_total, rk_per_tube = stage_cathode_resistors(rows, stage)
         n = stage["n"]
-        distinct_k = len(set(stage.get("cathodes") or [stage["cathode"]])) == n and n > 1
-        rk_total = (rk_raw / n) if (distinct_k and rk_raw is not None) else rk_raw
         has_neg = any(v < 0 for v in supplies.values())
         neg_rail = grid_supply_rail(rows, stage, supplies) if has_neg else None
         if neg_rail and neg_rail["basis"] in ("source", "network"):
             rail = neg_rail
             is_fixed = True
-        elif rk_total is not None:
+        elif rk_per_tube is not None:
             rail = {"node": None, "basis": "cathode-bias", "volts": None, "note": None}
             is_fixed = False
         else:
@@ -542,9 +565,10 @@ def build() -> dict:
             "cathode_node": stage["cathode"],
             "cathode_v": volts(stage["cathode"]),
             # Per-tube cathode resistor: a shared resistor carries every bottle's
-            # current, so one tube "sees" n times its value.
-            "rk_total": None if rk_total is None else round(rk_total, 4),
-            "rk_per_tube": None if rk_total is None else round(rk_total * n, 4),
+            # current, so one tube "sees" n times its value; individual per-tube
+            # cathode resistors report that per-bottle value directly.
+            "rk_total": rk_total,
+            "rk_per_tube": rk_per_tube,
             "grid_node": stage["grids"][0],
             # The grid's own simulated voltage — what the tube actually sees. It equals
             # the bias supply while grid current is zero (the v0 models carry no grid-
@@ -729,6 +753,31 @@ def selftest() -> int:
         got = grids_strapped(rows_of(deck), grids)
         print(f"  {'caught' if got == want else 'MISSED'}  {label}")
         ok = ok and got == want
+
+    # Per-tube cathode resistors + per-tube plate stoppers (4xEL34 quad):
+    # find_output_stage must group all 4 bottles and report rk_per_tube=270.
+    indiv_rows = rows_of("""
+        R25 BP1 P4 100
+        R36 BP1 P5 100
+        R24 BP1 P6 100
+        R31 BP1 P7 100
+        XV4 P4 S45 G4 K4 EL34
+        XV5 P5 S45 G5 K5 EL34
+        XV6 P6 S67 G6 K6 EL34
+        XV7 P7 S67 G7 K7 EL34
+        R26 K4 0 270
+        R33 K5 0 270
+        R27 K6 0 270
+        R34 K7 0 270
+    """)
+    st = find_output_stage(indiv_rows)
+    rk_t, rk_p = stage_cathode_resistors(indiv_rows, st) if st else (None, None)
+    indiv_ok = (st is not None and st["n"] == 4
+                and stage_config(indiv_rows, st) == "push-pull"
+                and rk_t == 270.0 and rk_p == 270.0)
+    print(f"  {'caught' if indiv_ok else 'MISSED'}  "
+          "4xEL34 with individual plate stoppers and 270 Ohm cathode resistors")
+    ok = ok and indiv_ok
     if not ok:
         print("FAIL export_loadlines --selftest: the consistency gate missed a "
               "planted fault")
