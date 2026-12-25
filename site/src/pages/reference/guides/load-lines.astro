@@ -751,7 +751,7 @@ function applyPreset(id) {
     a.setAttribute('aria-current', a.dataset.preset === id ? 'true' : 'false'));
   const note = st.otZ
     ? `${st.display}: ${st.otNote}`
-    : `${st.display}: the drawing prints no primary impedance — ${st.otNote || 'enter one to draw the AC load line'}.`;
+    : `${st.display}: no primary impedance is filled in, so enter one to draw the AC load line.${st.otNote ? ` Parts list: ${st.otNote}` : ''}`;
   // Two tubes in parallel share one primary, so each works into twice the
   // transformer's impedance. The explorer draws ONE tube; say so rather than
   // let a reader type the transformer's figure in as one tube's load.

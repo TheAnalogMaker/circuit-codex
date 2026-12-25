@@ -1509,6 +1509,18 @@ const TONE_STACK_GATE_EXTRAS = [
     midLeg: { kind: 'fixed', ref: 'RSLV' },
   },
   {
+    // The non-reverb AB763 Deluxe (C-FD) draws the same two-knob ladder as
+    // ab763 (0.047 µF middle-leg capacitor) on both channels.
+    id: 'ab763-deluxe', kind: 'tb', wiring: 'ladder', channel: 'normal',
+    refs: { slope: 'RSN', trebleCap: 'CTN', treblePot: 'VRTN', bassCap: 'CBN', bassPot: 'VRBN', midCap: 'CBN2' },
+    midLeg: { kind: 'fixed', ref: 'RSLN' },
+  },
+  {
+    id: 'ab763-deluxe', kind: 'tb', wiring: 'ladder', channel: 'vibrato',
+    refs: { slope: 'RSV', trebleCap: 'CTV', treblePot: 'VRTV', bassCap: 'CBV', bassPot: 'VRBV', midCap: 'CBV2' },
+    midLeg: { kind: 'fixed', ref: 'RSLV' },
+  },
+  {
     // The 6G9 Bright and Normal channels: the same tapped-ladder network as
     // 6G6-B Normal, with a 0.003 µF cold-lug bleed cap instead of 0.005 µF.
     id: '6g9', kind: 'tb', wiring: 'tapped-ladder', channel: 'bright',

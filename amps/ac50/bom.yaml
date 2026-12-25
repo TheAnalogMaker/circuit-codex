@@ -1,0 +1,96 @@
+# Parts list for the Vox AC50 Mark 1 (valve-rectified, single channel),
+# read from JMI drawing OS/044 ("AC 50 AMPLIFIER CIRCUIT").
+#
+# Designators R1–R20 and VR1 are handwritten on the archived copy of OS/044, in
+# a different hand from its lettering. All other parts are unnumbered, so our list continues the same sequential
+# numbering (R21–R30, C1–C18, VR2–VR4, V1–V6, D1, PL1, CH1, T1, T2, F1, F2,
+# SW1a/SW1b, J1–J2).
+#
+# OS/044 prints resistor wattages only for the 22 Ω · 6 W surge resistor and
+# the 800 Ω · 5 W screen dropper, prints no capacitor voltage ratings, and
+# specifies no resistor or capacitor construction types. Only ratings printed
+# on OS/044 appear below; part types are generic functional descriptions.
+notes: "Values are read from JMI drawing OS/044. R1–R20 and VR1 are handwritten on the archived copy, in a different hand from its lettering; every other designator below is ours. OS/044 prints no resistor wattages except 22 Ω · 6 W (R26) and 800 Ω · 5 W (R25), prints no capacitor voltage ratings, prints no taper for VR1, and specifies no resistor or capacitor construction materials — generic part categories below are ours. Valve pin numbers are not printed on OS/044; the pin assignments and which half of each double triode comes first follow standard basing and are ours. Only one half of the 12AU7 (V1) is drawn on OS/044. The choke label has a dot before the 8 (\"100mA.8H.\"): we read 8 H, but .8 H cannot be ruled out from the lettering. The mains voltage selector and the bare 15 Ω / 8 Ω / common speaker terminals are listed without designators and noted on the schematic. Coupling and bypass capacitors carry no DC current and do not move the simulated operating point."
+items:
+  # --- inputs and V1 (12AU7, single triode half drawn) ---
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Input 1 — switched tip-to-ground contact; feeds R1 (68 kΩ) to V1A grid" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Input 2 — switched tip-to-ground contact; feeds the R2 (68 kΩ) / R3 (1 MΩ) junction" }
+  - { ref: R1, part: "Resistor", value: "68 kΩ", role: "Input 1 grid stopper (J1 tip → V1A grid)" }
+  - { ref: R2, part: "Resistor", value: "68 kΩ", role: "Input 2 grid stopper (J2 tip / R3 junction → V1A grid)" }
+  - { ref: R3, part: "Resistor", value: "1 MΩ", role: "Input grid leak (J2 tip / R2 junction → ground)" }
+  - { ref: R4, part: "Resistor", value: "1.5 kΩ", role: "V1A cathode bias resistor" }
+  - { ref: C1, part: "Electrolytic capacitor", value: "25 µF", role: "V1A cathode bypass" }
+  - { ref: R5, part: "Resistor", value: "100 kΩ", role: "V1A anode load to B+5" }
+  - { ref: C2, part: "Coupling capacitor", value: "0.022 µF", role: "V1A anode → Volume (VR1) top lug (\".022\")" }
+  - { ref: VR1, part: "Potentiometer", value: "500 kΩ", role: "Volume (\".5 M\" — taper not printed on OS/044)" }
+  - { ref: C3, part: "Capacitor", value: "100 pF", role: "Volume bright capacitor across VR1 top lug and wiper (\"100 pF\")" }
+  # --- V2 (12AX7): Top Boost voltage amplifier and cathode follower ---
+  - { ref: R6, part: "Resistor", value: "1.5 kΩ", role: "V2A cathode bias resistor" }
+  - { ref: C4, part: "Electrolytic capacitor", value: "25 µF", role: "V2A cathode bypass" }
+  - { ref: R7, part: "Resistor", value: "100 kΩ", role: "V2A anode load to B+4 (anode direct-coupled to V2B grid)" }
+  - { ref: R8, part: "Resistor", value: "10 kΩ", role: "Supply dropper, main smoothed HT (B+2) → V2 supply (B+4)" }
+  - { ref: R9, part: "Resistor", value: "56 kΩ", role: "V2B cathode-follower load to ground (feeds tone stack)" }
+  # --- Top Boost treble / bass tone stack ---
+  - { ref: C5, part: "Capacitor", value: "47 pF", role: "Tone-stack treble capacitor, V2B cathode → VR2 hot lug (\"47 pF\")" }
+  - { ref: VR2, part: "Log potentiometer", value: "1 MΩ", role: "Treble (\"1 M LOG\"); wiper feeds C8 to phase inverter" }
+  - { ref: R10, part: "Resistor", value: "100 kΩ", role: "Tone-stack slope resistor, V2B cathode → C6/C7 junction" }
+  - { ref: C6, part: "Capacitor", value: "0.022 µF", role: "Tone-stack bass capacitor, VR2 cold / VR3 hot lug → slope foot (\".022\")" }
+  - { ref: C7, part: "Capacitor", value: "0.022 µF", role: "Tone-stack mid/low capacitor, slope foot → VR3 wiper / R11 junction (\".022\")" }
+  - { ref: VR3, part: "Log potentiometer", value: "1 MΩ", role: "Bass (\"1 M LOG\") — wired as a 3-terminal divider (hot lug on VR2 cold / C6, cold lug grounded, wiper on C7 and R11)" }
+  - { ref: R11, part: "Resistor", value: "10 kΩ", role: "Tone-stack bass-foot shunt resistor, VR3 wiper / C7 junction → ground" }
+  # --- V3 (12AX7): long-tailed-pair phase inverter ---
+  - { ref: C8, part: "Coupling capacitor", value: "0.01 µF", role: "Treble wiper → V3A grid (\".01\")" }
+  - { ref: R12, part: "Resistor", value: "1 MΩ", role: "V3A grid leak to tail junction" }
+  - { ref: R13, part: "Resistor", value: "100 kΩ", role: "V3A anode load to B+3" }
+  - { ref: R14, part: "Resistor", value: "22 kΩ", role: "Supply dropper, main smoothed HT (B+2) → phase-inverter supply (B+3)" }
+  - { ref: R15, part: "Resistor", value: "47 kΩ", role: "Phase-inverter tail resistor (tail junction → ground)" }
+  - { ref: R16, part: "Resistor", value: "1.2 kΩ", role: "Phase-inverter shared cathode bias resistor (cathodes → tail junction)" }
+  - { ref: R17, part: "Resistor", value: "100 kΩ", role: "V3B anode load to B+3" }
+  - { ref: R18, part: "Resistor", value: "1 MΩ", role: "V3B grid leak to tail junction" }
+  - { ref: C9, part: "Capacitor", value: "0.1 µF", role: "V3B grid AC ground bypass (\".1\"; no negative feedback loop)" }
+  # --- output stage (V4, V5: 2 × EL34, fixed bias) ---
+  - { ref: C10, part: "Coupling capacitor", value: "0.1 µF", role: "V3A anode → R19 / lower EL34 (V5) grid-drive line (\".1\")" }
+  - { ref: C11, part: "Coupling capacitor", value: "0.1 µF", role: "V3B anode → R20 / upper EL34 (V4) grid-drive line (\".1\")" }
+  - { ref: R19, part: "Resistor", value: "220 kΩ", role: "Output grid leak, lower EL34 (V5) drive line → fixed bias rail" }
+  - { ref: R20, part: "Resistor", value: "220 kΩ", role: "Output grid leak, upper EL34 (V4) drive line → fixed bias rail" }
+  - { ref: R21, part: "Resistor", value: "47 kΩ", role: "V4 (upper EL34) control-grid stopper" }
+  - { ref: R22, part: "Resistor", value: "47 kΩ", role: "V5 (lower EL34) control-grid stopper" }
+  - { ref: R23, part: "Resistor", value: "100 Ω", role: "V4 (upper EL34) screen-grid stopper" }
+  - { ref: R24, part: "Resistor", value: "100 Ω", role: "V5 (lower EL34) screen-grid stopper" }
+  - { ref: R25, part: "Power resistor", value: "800 Ω · 5 W", role: "Screen-grid rail dropper, main smoothed HT (B+2) → R23/R24 junction (\"800Ω 5w.\")" }
+  # --- HT power supply and preamp decoupling ---
+  - { ref: R26, part: "Power resistor", value: "22 Ω · 6 W", role: "Rectifier surge-limiting resistor, GZ34 cathode → reservoir B+1 (\"22Ω 6w.\")" }
+  - { ref: C12, part: "Electrolytic capacitor", value: "32 µF", role: "Reservoir smoothing capacitor, B+1 → ground" }
+  - { ref: CH1, part: "Filter choke", value: "8 H · 100 mA", role: "HT smoothing choke, reservoir B+1 → main smoothed HT B+2 (\"100mA.8H.\" — the dot may belong to mA or to the 8; read as 8 H)" }
+  - { ref: C13, part: "Electrolytic capacitor", value: "32 µF", role: "Main HT smoothing capacitor, B+2 → ground" }
+  - { ref: R27, part: "Resistor", value: "22 kΩ", role: "Supply dropper, main smoothed HT (B+2) → V1 supply (B+5)" }
+  - { ref: C14, part: "Electrolytic capacitor", value: "16 µF", role: "V1 supply smoothing capacitor, B+5 → ground" }
+  - { ref: C15, part: "Electrolytic capacitor", value: "32 µF", role: "V2 supply smoothing capacitor, B+4 → ground" }
+  - { ref: C16, part: "Electrolytic capacitor", value: "16 µF", role: "Phase-inverter supply smoothing capacitor, B+3 → ground" }
+  # --- fixed-bias supply (neon-clamped off one 375 V HT winding leg) ---
+  - { ref: R28, part: "Resistor", value: "330 kΩ", role: "Bias-supply series resistor off one 375 V HT secondary leg" }
+  - { ref: PL1, part: "Neon lamp", value: "neon", role: "Bias-supply neon shunt regulator/clamp (\"NEON\") from R28/D1 junction to ground" }
+  - { ref: D1, part: "Rectifier (bias)", value: "not printed", role: "Bias-supply half-wave rectifier, cathode toward R28 and the neon, anode on C17's negative end" }
+  - { ref: C17, part: "Electrolytic capacitor", value: "8 µF", role: "Bias-supply first filter capacitor (+ to ground, as marked on OS/044)" }
+  - { ref: R29, part: "Resistor", value: "220 kΩ", role: "Bias-supply RC filter series resistor" }
+  - { ref: C18, part: "Electrolytic capacitor", value: "8 µF", role: "Bias-supply second filter capacitor (+ to ground, as marked on OS/044)" }
+  - { ref: VR4, part: "Linear potentiometer", value: "250 kΩ", role: "Bias trim (\".25 M LIN.\") — top lug on the bias rail, wiper through R30 to ground, bottom lug left open on OS/044" }
+  - { ref: R30, part: "Resistor", value: "100 kΩ", role: "Bias-trim minimum-resistance / safety resistor (VR4 wiper → ground)" }
+  # --- valves ---
+  - { ref: V1, part: "Preamp tube", value: "12AU7 (ECC82)", role: "First preamp stage — only one triode section (V1A) is drawn on OS/044" }
+  - { ref: V2, part: "Preamp tube", value: "12AX7 (ECC83)", role: "Second gain stage (V2A) and direct-coupled tone-stack cathode follower (V2B)" }
+  - { ref: V3, part: "Preamp tube", value: "12AX7 (ECC83)", role: "Long-tailed-pair phase inverter" }
+  - { ref: V4, part: "Power tube", value: "EL34", role: "Push-pull output valve, upper (driven from V3B / R20 line; g3 tied to cathode and ground)" }
+  - { ref: V5, part: "Power tube", value: "EL34", role: "Push-pull output valve, lower (driven from V3A / R19 line; g3 tied to cathode and ground)" }
+  - { ref: V6, part: "Rectifier tube", value: "GZ34 (5AR4)", role: "Full-wave HT rectifier (indirectly heated off its own transformer winding)" }
+  # --- transformers, fuses, switches, terminals ---
+  - { ref: T1, part: "Power transformer", value: "375-0-375 V HT · rectifier heater · 6.3 V 3 A · 6.3 V 2 A", role: "Mains/HT transformer; primary tapped at 0 / 115 / 160 / 205 / 225 / 245 V; both 6.3 V heater windings centre-tapped to chassis. No voltage is printed for the GZ34's heater winding" }
+  - { ref: T2, part: "Output transformer", value: "3.5 kΩ : 8 / 15 Ω", role: "Push-pull output transformer, 3.5 kΩ anode to anode (\"A.A LOAD 3.5 K\"); primary centre tap off reservoir B+1; bare 15 Ω, 8 Ω and grounded common terminals" }
+  - { ref: F1, part: "Fuse", value: "3 A anti-surge", role: "Mains fuse (\"3A FUSE ANTI-SURGE\"), live leg between mains switch and voltage selector" }
+  - { ref: F2, part: "Fuse", value: "750 mA", role: "HT fuse (\"HT FUSE 750 mA\"), HT secondary centre tap to chassis ground" }
+  - { ref: SW1a, part: "Toggle switch", value: "DPST", role: "Mains power switch, live pole (breaks live ahead of F1)" }
+  - { ref: SW1b, part: "Toggle switch", value: "DPST", role: "Mains power switch, neutral pole (breaks neutral ahead of primary 0 tap)" }
+  - { ref: "—", part: "Voltage selector", value: "115 / 160 / 205 / 225 / 245 V", role: "Five-position rotary mains tap selector (annotation on schematic; library transformer has two primary leads)" }
+  - { ref: "—", part: "Speaker terminals", value: "15 Ω / 8 Ω / common", role: "Bare labelled output terminals on OS/044 (no speaker jack drawn)" }
+  - { ref: "—", part: "Pilot lamp", value: "not drawn", role: "No lamp drawn on OS/044 besides the bias-supply neon (annotation only)" }
+  - { ref: "—", part: "Standby switch", value: "not drawn", role: "None drawn on OS/044 (annotation only)" }
