@@ -168,7 +168,7 @@ the mains switch. The voltage selector is drawn as one switch with its five taps
 lettered. The factory drawing ends the output in three speaker terminals (15 Ω, 8 Ω
 and a grounded common); the schematic stands one jack in for them. The three-way
 speed switch is drawn as three contacts, only one of which is closed at a time.
-C31's value is lost on this copy and comes from the later Vox Sound sheets, and C41
+C31's value is lost on this copy and comes from the later **OS/013**, and C41
 (0.005 µF) and R69 (750 kΩ) are the likely readings of unclear figures.
 
 The board layout is **derived**. JMI published no board-layout sheet for the

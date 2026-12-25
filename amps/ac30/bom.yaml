@@ -116,7 +116,7 @@ items:
   - { ref: C15, part: "Coupling capacitor", value: "0.0047 µF", role: "Output ladder, fourth series capacitor → VR4" }
   - { ref: R60, part: "Carbon comp resistor", value: "270 kΩ", role: "V9A oscillator anode load" }
   - { ref: R68, part: "Carbon comp resistor", value: "3.9 kΩ", role: "V9A cathode resistor. OS/065's figure at pin 3 reads 17 V, but the valve's current through 3.9 kΩ gives about 1.4 V, so 1.7 V is likely meant" }
-  - { ref: C31, part: "Electrolytic capacitor", value: "25 µF", role: "V9A cathode bypass. The value is lost on OS/065; 25 µF comes from the later OS/013 and 1971 sheets" }
+  - { ref: C31, part: "Electrolytic capacitor", value: "25 µF", role: "V9A cathode bypass. The value is lost on OS/065; 25 µF comes from the later OS/013" }
   - { ref: C28, part: "Coupling capacitor", value: "0.01 µF", role: "Oscillator feedback, V9A anode → C29 and R66" }
   - { ref: C29, part: "Coupling capacitor", value: "0.01 µF", role: "Oscillator feedback, C28 → C30 and SW1" }
   - { ref: C30, part: "Coupling capacitor", value: "0.01 µF", role: "Oscillator feedback, C29 → V9A grid" }
