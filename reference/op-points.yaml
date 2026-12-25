@@ -14,6 +14,14 @@
 # reads a bare 5e1 as the number 50, and YAML 1.1 reads a bare node called ON or
 # NO as a boolean. A key that changes type between loaders is a wrong voltage.
 amps:
+  '5b2':
+    'BP2': 328.282
+    'BP3': 191.825
+    'G1A': 0.0
+    'K1B': 1.47
+    'K2': 11.285
+    'P1A': 48.703
+    'P1B': 118.323
   '5c1':
     'BP2': 324.383
     'BP3': 249.775
@@ -21,6 +29,13 @@ amps:
     'K2': 15.356
     'P1': 149.277
     'SG1': 12.062
+  '5c2':
+    'BP2': 324.587
+    'BP3': 245.279
+    'K1': 1.888
+    'K2': 15.036
+    'P1A': 150.882
+    'P1B': 150.882
   '5c4':
     'BP2': 306.177
     'BP3': 278.272
