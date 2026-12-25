@@ -1,0 +1,96 @@
+tube: 7027a
+name: 7027A
+also_known_as: [7027-A]
+role: >-
+  High-dissipation octal beam power tube — electrically a heavy-duty cousin of
+  the 6L6GC rated for 35 W of plate dissipation, 600 V on the plate and 500 V
+  on the screen. RCA lists it as superseding the 7027. Ampeg used a pair in the
+  B-12-XT and B-18-X, whose 470 V screens are above a 6L6GC's 450 V ceiling. Its 8HY octal base doubles up the screen and control-grid pins
+  (pins 1 and 4 are both grid No.2; pins 5 and 6 are both grid No.1), so it is
+  not a drop-in swap with a 6L6GC socket that uses pins 1 or 6 as tie points.
+model:
+  file: models/7027a.inc
+  anchor: "Va=250 V, Vg2=250 V, Vg1=−14 V → Ia=72 mA, Ig2=5 mA, gm=6000 µmho"
+  anchor_source: "RCA 7027-A data sheet, DATA 1, 8-59, Class A1 amplifier characteristics"
+  anchor_source_url: https://frank.pocnet.net/sheets/049/7/7027A.pdf
+  note: >-
+    µ=8 is the 6L6-family grid-No.1-to-grid-No.2 amplification factor from RCA's
+    RC-19 manual; the 7027-A data sheet prints no amplification factor, and its
+    own triode-connection plate family (92CM-9568) gives an average
+    ΔEb/ΔEc1 of 8.0 (at Ib=60 mA, Ec1=0/−10/−20/−30/−40 V land near 110/200/280/355/430 V).
+    The Class A1 anchor coincides with 6L6GC; the 7027A is carried as its own
+    model because its maximum ratings (35 W / 600 V / 500 V screen),
+    interelectrode capacitances (Cg1-p=1.5 pF, Cin=10 pF, Cout=7.5 pF without
+    external shield) and 8HY basing are all distinct from 6L6GC.
+  corroboration: >-
+    Against RCA's own Class A1 transfer curves at Va=Vg2=300 V (92CM-10126),
+    the fit reads 145 / 75.6 / 27.4 mA at Vg1=−10 / −20 / −30 V against roughly
+    145 / 71 / 31 mA plotted. Against the sheet's fixed-bias push-pull rows
+    (halved for one bottle), it reads 49.2 mA (−3.6 %) and 3.08 mA screen
+    (+2.8 %) at 400/300/−25 V, and 52.3 mA (+4.5 %) and 2.90 mA screen (+16 %)
+    at 540/400/−38 V.
+  known_limitation: >-
+    The sheet's middle fixed-bias push-pull row (450/350/−30 V → 47.5 mA plate,
+    1.7 mA screen per tube) sits off the model (+21.9 % plate, +109 % screen),
+    where the published screen current dips below both neighbouring rows.
+    Published plate resistance at the anchor is approximately 22.5 kΩ; on the
+    project default KVB=30 V this model reads higher.
+max_ratings:
+  note: >-
+    Design-maximum values from the RCA 7027-A data sheet's Class AB1 push-pull
+    AF power-amplifier table (pentode/tetrode connection; ultralinear tap
+    service caps screen input at 4.5 W and combined supply at 600 V). The 500 V
+    screen ceiling and 35 W plate dissipation are what distinguish the 7027A
+    from the 6L6GC (450 V / 30 W).
+  items:
+    - { label: "Plate dissipation", value: "35 W" }
+    - { label: "Plate voltage", value: "600 V" }
+    - { label: "Screen (grid No.2) voltage", value: "500 V" }
+    - { label: "Screen (grid No.2) input", value: "5 W" }
+    - { label: "Grid-No.1 circuit resistance", value: "0.1 MΩ fixed bias · 0.5 MΩ cathode bias" }
+    - { label: "Peak heater-cathode voltage, heater negative", value: "200 V" }
+    - { label: "Peak heater-cathode voltage, heater positive", value: "200 V peak · 100 V DC" }
+  limits:
+    plate_dissipation_w: 35
+    screen_dissipation_w: 5
+    plate_voltage_v: 600
+    screen_voltage_v: 500
+  rating_system: design-maximum
+  source: "RCA 7027-A data sheet, DATA 1, 8-59 (design-maximum values, push-pull Class AB1)"
+  source_url: https://frank.pocnet.net/sheets/049/7/7027A.pdf
+basing:
+  code: 8HY
+  base: octal
+  view: bottom
+  source: >-
+    RCA 7027-A data sheet, DATA 1, 8-59 — "Base . . . Small-Wafer Octal 8-Pin
+    with '950' Sleeve (JEDEC Group 1, No. B8-191), Basing Designation for
+    BOTTOM VIEW . . . 8HY", with the printed pin list and bottom-view diagram.
+    Unlike the 6L6 family's 7AC basing (where pins 1 and 6 are no-connection),
+    the 7027A brings grid No.2 out on both pins 1 and 4 and grid No.1 out on
+    both pins 5 and 6.
+  pins:
+    1: { element: screen-grid, hv: true, note: "g2 — internally tied to pin 4" }
+    2: { element: heater }
+    3: { element: plate, hv: true }
+    4: { element: screen-grid, hv: true, note: "g2 — internally tied to pin 1" }
+    5: { element: grid, note: "g1 — internally tied to pin 6" }
+    6: { element: grid, note: "g1 — internally tied to pin 5" }
+    7: { element: heater }
+    8: { element: cathode, note: "internally tied to grid No.3 (beam-forming plates)" }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.9
+      legs: [[2], [7]]
+  source: >-
+    RCA 7027-A data sheet, DATA 1, 8-59 — "Heater, for Unipotential Cathode:
+    Voltage (AC or DC) 6.3 volts, Current 0.9 amp", with the 8HY bottom-view
+    basing diagram and pin list assigning pins 2 and 7 to Heater.
+  source_url: https://frank.pocnet.net/sheets/049/7/7027A.pdf
+used_in: ["b12xt"]
+datasheets:
+  - publisher: RCA
+    designation: 7027-A
+    url: https://frank.pocnet.net/sheets/049/7/7027A.pdf
+    confidence: high

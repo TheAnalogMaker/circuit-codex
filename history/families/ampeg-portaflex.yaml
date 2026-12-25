@@ -315,8 +315,18 @@ models:
       a 7199 in front of a 7027A pair, with two 12-inch speakers, vibrato and
       reverb. It is the first Portaflex on this page whose preamp leaves the
       octal 6SL7 behind.
-    circuit_ref: null
+    circuit_ref: "b12xt"
     sources:
+      - desc: >-
+          Ampeg, "MODEL NO. B-12-XT, B-18-X" factory schematic dated 5-67
+          (Linden, New Jersey; U.S. Patent 3183305). Supplies the nine-valve
+          tube location strip (V1–V2 7027-A, V3 7199, V4–V7 12AX7, V8 6CG7,
+          V9 5AR4), all component values and annotated DC voltages (20,000 Ω/V
+          meter), Module VM-1 optical phase-shift vibrato, transformerless "C"
+          Echo Unit reverb, PT-12-XA power transformer, OT-471 output
+          transformer and B-18-X speaker-wiring inset. Documented on the b12xt
+          circuit page. Not reproduced here.
+        url: "https://schematicheaven.net/ampegamps/b12xt_portaflex.pdf"
       - desc: >-
           Blue Book of Guitar Values, "Ampeg Electric Tube Amps: Portaflex
           Series". Supplies the B-12XT as a 50 W 2×12 Portaflex with four 12AX7s,
@@ -393,10 +403,11 @@ notes: >
   is the small SB-12, which the Blue Book lists with 7868 or 7591A output
   valves in early examples; no Ampeg drawing read for this page confirms it.
 
-  The rows for the other Portaflexes (B-12N, B-12X, B-18N, B-12XT, SB-12) and
+  The rows for the other Portaflexes (B-12N, B-12X, B-18N, SB-12) and
   for the guitar combos rest on the Blue Book of Guitar Values, a magazine
   history and a collector's archive, not on factory drawings, and their dates
-  are those references' production ranges.
+  are those references' production ranges. The B-12XT's valves are read from
+  Ampeg's drawing dated 5-67, but its years and wattage are the Blue Book's.
 
   Two gaps are left open rather than filled. The first B-15 of 1960 and the
   solid-state-rectifier B-15NB of 1962 have no factory drawing read here, so

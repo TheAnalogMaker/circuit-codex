@@ -1,0 +1,40 @@
+# Parts list — reference designators match schematic.kicad_sch exactly.
+# Fender drawing G-DH assigns no designators; numbering is this site's own,
+# following the schematic left to right. G-DH prints no resistor wattages, no
+# potentiometer tapers or function labels, no tube pin numbers, no voltage
+# rating on the 500 pF capacitor, no transformer part numbers or impedances,
+# and no speaker size or impedance, so none are invented.
+notes: "The 5C2 has one channel across two switched input jacks, each feeding a 75 kΩ series resistor directly into V1A's grid with no separate grid-leak resistor; with one instrument plugged in, the unused jack's shorting contact provides a 75 kΩ DC return to ground. Both halves of the 6SC7 share a single cathode (pin 6) biased by 2.5 kΩ bypassed by 25 µF · 25 V. V1A couples into V1B through a 0.02 µF · 600 V capacitor and a fixed 250 kΩ / 75 kΩ divider. Volume and Tone (both lettered \"1 MEG.\" without function labels) sit after V1B ahead of the 6V6 grid. B+2 feeds the output transformer primary and B+3 feeds both the 6V6 screen and both 6SC7 plates. Resistor wattages, pot tapers, tube pin numbers, transformer part numbers and impedances, and speaker size and impedance are not printed on G-DH. Part types (carbon comp, film, electrolytic) and the jack size are this page's choice; the drawing does not print them, and it does not number the input jacks."
+items:
+  - { ref: J1,  part: "Jack socket, switched", value: "1/4 in",         role: "Input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: J2,  part: "Jack socket, switched", value: "1/4 in",         role: "Input 2; its contact grounds the tip with nothing plugged in" }
+  - { ref: R1,  part: "Carbon comp resistor", value: "75 kΩ",           role: "Input 1 series resistor, jack 1 tip to V1A grid (wattage not printed)" }
+  - { ref: R2,  part: "Carbon comp resistor", value: "75 kΩ",           role: "Input 2 series resistor, jack 2 tip to V1A grid (wattage not printed)" }
+  - { ref: R3,  part: "Carbon comp resistor", value: "2.5 kΩ",          role: "Shared V1A/V1B cathode bias resistor on 6SC7 common pin 6 (lettered \"2500\"; wattage not printed)" }
+  - { ref: R4,  part: "Carbon comp resistor", value: "250 kΩ",          role: "V1A plate load to B+3 (wattage not printed)" }
+  - { ref: R5,  part: "Carbon comp resistor", value: "250 kΩ",          role: "Interstage divider series resistor, C2 output to V1B grid (wattage not printed)" }
+  - { ref: R6,  part: "Carbon comp resistor", value: "75 kΩ",           role: "Interstage divider shunt and V1B grid leak to ground (wattage not printed)" }
+  - { ref: R7,  part: "Carbon comp resistor", value: "250 kΩ",          role: "V1B plate load to B+3 (wattage not printed)" }
+  - { ref: R8,  part: "Resistor",             value: "500 Ω",           role: "6V6 cathode bias (wattage not printed)" }
+  - { ref: R9,  part: "Resistor",             value: "500 Ω",           role: "Rail dropper B+1→B+2 (wattage not printed)" }
+  - { ref: R10, part: "Resistor",             value: "25 kΩ",           role: "Rail dropper B+2→B+3 (wattage not printed)" }
+  - { ref: VR1, part: "Potentiometer",        value: "1 MΩ",            role: "Volume, between V1B coupler and 6V6 grid (function label and taper not printed)" }
+  - { ref: VR2, part: "Potentiometer",        value: "1 MΩ",            role: "Tone blend, wiper on Volume top lug between 0.005 µF cut and 500 pF treble bypass (function label and taper not printed)" }
+  - { ref: C1,  part: "Electrolytic capacitor", value: "25 µF · 25 V",  role: "Shared V1A/V1B cathode bypass across R3 (lettered \"25-25\")" }
+  - { ref: C2,  part: "Coupling capacitor",   value: "0.02 µF · 600 V", role: "V1A plate to R5/R6 interstage divider (lettered \".02-600\")" }
+  - { ref: C3,  part: "Coupling capacitor",   value: "0.02 µF · 600 V", role: "V1B plate to Volume top lug and Tone wiper (lettered \".02-600\")" }
+  - { ref: C4,  part: "Capacitor",            value: "0.005 µF · 600 V", role: "Tone treble-cut leg, from one end of the Tone pot to ground (drawn as its counter-clockwise end, our reading; lettered \".005-600\")" }
+  - { ref: C5,  part: "Capacitor",            value: "500 pF",          role: "Tone treble-bypass leg, from the other end of the Tone pot to Volume wiper and 6V6 grid (drawn as its clockwise end, our reading; lettered \".0005\"; voltage rating not printed)" }
+  - { ref: C6,  part: "Electrolytic capacitor", value: "25 µF · 25 V",  role: "6V6 cathode bypass across R8 (lettered \"25-25\")" }
+  - { ref: C7,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, B+1 reservoir (lettered \"8-450\")" }
+  - { ref: C8,  part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, B+2 feeding output transformer primary (lettered \"8-450\")" }
+  - { ref: C9,  part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+3 feeding 6V6 screen and both 6SC7 plates (lettered \"16-450\")" }
+  - { ref: C10, part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Mains line capacitor, from the junction of fuse and power transformer primary (the transformer side of the fuse) to chassis (lettered \".05-600\")" }
+  - { ref: V1,  part: "Preamp tube",          value: "6SC7",            role: "Common-cathode octal twin triode: V1A input stage (pins 5-4-6) and V1B second stage (pins 2-3-6); G-DH draws one shared envelope with a common cathode bar and prints no pin numbers, so which half has which pins is our choice" }
+  - { ref: V2,  part: "Power tube",           value: "6V6GT",           role: "Single-ended output (lettered \"6V6\" on G-DH)" }
+  - { ref: V3,  part: "Rectifier tube",       value: "5Y3GT",           role: "Full-wave rectifier (V3A/V3B; lettered \"5Y3\" on G-DH)" }
+  - { ref: T2,  part: "Output transformer",   value: "OT",              role: "Single-ended output (part number and impedances not printed on G-DH)" }
+  - { ref: T1,  part: "Power transformer",    value: "HT c.t. · 6.3 V · 5 V", role: "Part number and HT winding voltage not printed; 6.3 V heater winding grounds one leg and feeds a single bus to all 6.3 V filaments" }
+  - { ref: F1,  part: "Fuse",                 value: "2 A",             role: "Mains fuse, in series with one side of the power transformer primary (lettered \"2 AMP. FUSE\")" }
+  - { ref: SW1, part: "Switch",               value: "SPST",            role: "Mains power switch in the other primary lead (lettered \"AC SWITCH\")" }
+  - { ref: "—", part: "Speaker",              value: "size and impedance not printed", role: "Voice coil wired directly across the output-transformer secondary (no speaker jack is drawn on G-DH). The drawing puts a ground on the body of the speaker symbol, read here as its frame, and none on either secondary lead" }

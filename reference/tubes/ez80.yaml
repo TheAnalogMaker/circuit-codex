@@ -1,0 +1,88 @@
+tube: ez80
+name: EZ80
+also_known_as: [6V4, "6V4 (US equivalent)"]
+role: >-
+  Philips/Mullard indirectly-heated full-wave rectifier in a noval bottle — the
+  rectifier of the Vox AC4. Rated 90 mA DC with a 0.6 A heater, it is the
+  smaller, lower-current sibling of the EZ81 (150 mA / 1.0 A), sized for a
+  single-ended EL84 output stage and warming up indirectly with the rest of the
+  amplifier.
+model:
+  file: models/ez80.inc
+  anchor: "2×250/275/300/350 V_RMS, Rt=2×125/175/215/300 Ω, Cfilt=50 µF, Io=90 mA → Vo=260/285/310/360 V (implied per-anode forward drop 22.8 V at 90 mA)"
+  anchor_source: "Philips EZ80 data sheet, December 1969 (Double Anode Rectifying Tube), operating characteristics as two-phase half-wave rectifier"
+  anchor_source_url: https://frank.pocnet.net/sheets/010/e/EZ80.pdf
+  note: >-
+    Child's-law diode (I = PERV·V^1.5); one anode unit, instantiate twice. The
+    Philips EZ80 sheet publishes neither a per-anode tube drop nor an Ia–Va
+    anode characteristic curve — only four tabulated whole-rectifier system rows
+    (transformer RMS voltage, protecting resistance, filter capacitor, DC load
+    current and DC output voltage). PERV is solved deterministically against all
+    four tabulated rows in 50 Hz full-wave capacitor-input rectification
+    (pipeline/fit_models.py) and reproduces every row within 0.7% in ngspice
+    transient simulation.
+  known_limitation: >-
+    A single 3/2-power law fitted to four 90 mA operating rows cannot separately
+    constrain low-current curvature or peak-current saturation beyond the
+    system-row fit (+0.7% at 2×250 V to −0.6% at 2×350 V). No circuit netlist
+    here simulates its own supply — every one drives its printed HT rail — so
+    this model is verified directly in pipeline/test_models.py and is not yet
+    load-bearing for any operating-point check.
+max_ratings:
+  note: >-
+    Limiting values under the design-centre rating system (Philips EZ80 data
+    sheet, page 2, January 1969). Minimum protecting resistance per anode scales
+    with transformer voltage from 125 Ω at 2×250 V_RMS to 300 Ω at 2×350 V_RMS;
+    the AC4's 250-0-250 V secondary and 32 µF reservoir sit comfortably inside
+    both the 2×350 V_RMS and 50 µF ceilings.
+  items:
+    - { label: "Transformer voltage", value: "2 × 350 V_RMS" }
+    - { label: "D.C. output current", value: "90 mA" }
+    - { label: "Cathode-to-heater voltage, peak (k positive)", value: "500 V" }
+    - { label: "Input capacitor of smoothing filter", value: "50 µF" }
+    - { label: "Minimum protecting resistance per anode", value: "125 Ω at 2×250 V · 175 Ω at 2×275 V · 215 Ω at 2×300 V · 300 Ω at 2×350 V" }
+  rating_system: design-centre
+  source: "Philips EZ80 data sheet, January 1969, page 2 — limiting values (design-centre rating system)"
+  source_url: https://frank.pocnet.net/sheets/010/e/EZ80.pdf
+basing:
+  code: "—"
+  base: noval-b9a
+  view: bottom
+  source: >-
+    Philips EZ80 data sheet, December 1969 — "DIMENSIONS AND CONNECTIONS", Base:
+    Noval, bottom-view base diagram (figure 7Z06116.1): both anodes on pins 1
+    ("a") and 7 ("a'"), one shared cathode on pin 3 ("k"), heater on pins 4 and
+    5 ("f"), and pins 2, 6, 8 and 9 marked "i.c." (internal connections). The
+    Philips sheet prints no RETMA basing code and no US 6V4 sheet was consulted
+    here, so no code is claimed.
+  pins:
+    1: { element: diode-plate, unit: 1, hv: true }
+    2: { element: internal-connection }
+    3: { element: cathode, hv: true, note: "shared by both anode units; sits at B+" }
+    4: { element: heater }
+    5: { element: heater }
+    6: { element: internal-connection }
+    7: { element: diode-plate, unit: 2, hv: true }
+    8: { element: internal-connection }
+    9: { element: internal-connection }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.6
+      legs: [[4], [5]]
+      note: >-
+        Shares the amplifier's 6.3 V heater chain. The cathode is a separate
+        electrode, so neither heater leg carries B+ and the drawing's own
+        supply decides which leg (or centre tap) is grounded.
+  source: >-
+    Philips EZ80 data sheet, December 1969, page 1 — "HEATING: Indirect by
+    A.C.; parallel supply", heater voltage Vf 6.3 V, heater current If 600 mA;
+    the bottom-view connections diagram (figure 7Z06116.1) letters pins 4 and 5
+    "f".
+  source_url: https://frank.pocnet.net/sheets/010/e/EZ80.pdf
+used_in: ["ac4"]
+datasheets:
+  - publisher: Philips
+    designation: EZ80
+    url: https://frank.pocnet.net/sheets/010/e/EZ80.pdf
+    confidence: high

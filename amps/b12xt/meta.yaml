@@ -1,0 +1,50 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: b12xt
+name_style: "Ampeg B-12-XT Portaflex-style"
+family: other
+era:
+  # The factory sheet documented here is dated 5-67 in the lower-right corner.
+  # The 1965–1968 production bracket comes from the Blue Book of Guitar Values
+  # (listed under Sources); the sheet itself prints no production range, no
+  # wattage, and covers both the B-12-XT (2×12) and the B-18-X (with a boxed
+  # speaker-wiring inset for the B-18-X).
+  start: 1965
+  end: 1968
+wattage: 50   # Blue Book of Guitar Values; the 5-67 factory drawing prints no power rating
+tubes: [7027A, 7027A, 7199, 12AX7, 12AX7, 12AX7, 12AX7, 6CG7, 5AR4]
+topology:
+  rectifier: { kind: tube, type: "5AR4" }
+  bias: fixed               # half-wave diode (hand-lettered F4) off HT winding, −44 V to 100 kΩ grid leaks
+  phase_inverter: cathodyne # V3 triode half (7199 pins 1/8/9), equal 47 kΩ plate and cathode loads
+  tone_stack: per-channel-tb # each channel carries a passive James Bass + Treble network
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: us
+  designators: sequential   # the 5-67 factory drawing prints only valve designators
+                            # V1–V9, transformers PT-12-XA and OT-471, diode F4,
+                            # lamps P.L. 1847, Module VM-1 and "C" ECHO UNIT; all
+                            # passive parts carry sequential designators (R1..R72,
+                            # C1..C45, VR1..VR10, J1..J6, SW1..SW8, D1, F1, PL1..PL2,
+                            # OPTO1a/OPTO1b, TANK1)
+sources:
+  - desc: "Ampeg, \"MODEL NO. B-12-XT, B-18-X\" factory schematic dated 5-67 (Linden, New Jersey; U.S. Patent 3183305). Supplies the nine-valve tube location strip (V1–V2 7027-A, V3 7199, V4–V7 12AX7, V8 6CG7, V9 5AR4), every passive component value, all annotated DC voltages (measured with a 20,000 Ω/V meter), the PT-12-XA power transformer (800 V AC CT, 200 mA DC), OT-471 output transformer, F4 bias diode, Module VM-1 two-photocell optical vibrato coupler, transformerless \"C\" Echo Unit reverb path, 4-pin speaker-plug interlock and B-18-X speaker-wiring inset. Prints no wattage rating, no potentiometer tapers, and no component designators beyond V1–V9. Not reproduced here."
+    url: "https://schematicheaven.net/ampegamps/b12xt_portaflex.pdf"
+  - desc: "Blue Book of Guitar Values, \"Ampeg Electric Tube Amps: Portaflex Series\". Supplies the B-12XT's 50 W rating, 2×12 speaker format and 1965–1968 production span."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/ampeg/category/ampeg-electric-tube-amps-portaflex-series/models"
+  - desc: "RCA, 7027-A data sheet (DATA 1–2, 8-59), \"Beam Power Tube\". Supplies the Class A1 anchor (Va=250 V, Vg2=250 V, Vg1=−14 V → Ia=72 mA, Ig2=5 mA, gm=6000 µmho), 8HY octal basing, interelectrode capacitances and design-maximum ratings (35 W plate, 600 V plate, 500 V screen, 5 W screen) for models/7027a.inc."
+    url: "https://frank.pocnet.net/sheets/049/7/7027A.pdf"
+  - desc: "RCA, 7199 data sheet (DATA 1–2, 7-63), \"Medium-Mu Triode—Sharp-Cutoff Pentode\". Supplies the anchors and 9JT basing for the V3 pentode driver and cathodyne phase inverter (models/7199.inc)."
+    url: "https://frank.pocnet.net/sheets/049/7/7199.pdf"
+  - desc: "RCA, 6CG7 data sheet (DATA 1, 8-59). Supplies the anchor and 9AJ basing for V8 (reverb tank driver and second vibrato all-pass stage; models/6cg7.inc)."
+    url: "http://www.tubebooks.org/tubedata/hb-3/receiving_tubes_part_1/6CG7.PDF"
+  - desc: "General Electric, 5AR4 data sheet. Confirms the 5AR4 shares the 5DA octal basing and 5.0 V / 1.9 A heater ratings of the GZ34 reference entry."
+    url: "https://frank.pocnet.net/sheets/093/5/5AR4.pdf"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]
+
+sections:
+  V7A: "excluded — three-stage RC phase-shift vibrato oscillator (12AX7, pins 1–3). Running, it has no static DC operating point; its plate load is the 500 kΩ Intensity potentiometer off rail B (annotated 185 V plate, 1.6 V cathode), drawing roughly 0.5 mA from rail B."
