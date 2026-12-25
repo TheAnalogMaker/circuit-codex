@@ -1,0 +1,61 @@
+* 5B2 (TV-front Tweed Princeton-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published
+* "FENDER PRINCETON AMP" schematic (indexed as 5B2; see meta.yaml sources);
+* no factory drawing reproduced.
+*
+* DC conventions:
+*  - The factory sheet prints NO DC voltages at all. B+1 (first 8 uF · 450 V
+*    reservoir) is driven at an ASSUMED 340 V, matching the printed +340 V
+*    reservoir on sibling single-ended 5Y3GT / 6V6GT tweed sheets (5C1 and
+*    5D2). Every downstream node is DERIVED by ngspice and is informational
+*    only — none is a factory chart figure.
+*  - Two resistor droppers, no choke:
+*      R9  500 ohm  B+1 -> B+2 (6V6GT plate via OT #7765 primary, DCR omitted)
+*      R10 50k      B+2 -> B+3 (6V6GT screen AND both 6SL7GT plate loads)
+*  - V1A (6SL7GT) is grid-leak (contact) biased: cathode grounded directly,
+*    5 MOhm leak (R3) from grid to ground behind the 0.01 uF input coupling
+*    cap (C1). The site's clean-room 6SL7GT model carries no grid-current
+*    path (models/METHODOLOGY.md), so G1A settles at 0 V instead of a real
+*    tube's contact bias and P1A simulates artificially low (~48.7 V).
+*  - V1B (6SL7GT) is cathode-biased through an unbypassed 5 kOhm resistor
+*    (R6) with no negative feedback. Its grid returns to ground through the
+*    1 MOhm Volume pot (VR1) at DC (C2, C3 and C4 DC-isolate the Tone pot).
+*  - V2 (6V6GT) grid leak R7 is modelled at 1.5 MOhm as literally printed on
+*    factory item 7 ("1½ Meg."); with no grid current in the tube model, its
+*    DC grid voltage is 0 V regardless of leak resistance.
+*  - INPUTS are modelled with nothing plugged in: each switched jack grounds
+*    its own tip, so R1 and R2 (50 kOhm each) both run from C1's input side
+*    (MIX) to ground. C1 blocks DC, so this moves no operating point.
+*  - DC-open caps (C1, C5, C6) are modelled where both leads land on named
+*    DC nodes.
+.include models/6sl7gt.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 340
+
+* power-rail droppers (500 ohm then 50k; three 8 uF 450 V filter caps)
+R9  BP1 BP2 500
+R10 BP2 BP3 50k
+
+* V1A input stage (6SL7GT, grid-leak bias, cathode grounded directly)
+R1  MIX 0 50k
+R2  MIX 0 50k
+R4  BP3 P1A 250k
+XV1A P1A G1A 0 6SL7GT
+R3  G1A 0 5meg
+
+* V1B driver stage (6SL7GT, grid returned to ground through 1M volume pot at DC)
+R5  BP3 P1B 250k
+XV1B P1B G1B K1B 6SL7GT
+RVOL G1B 0 1meg
+R6  K1B 0 5k
+
+* 6V6GT output stage (plate at B+2 via OT primary, screen at B+3)
+XV2 BP2 BP3 G2 K2 6V6GT
+R7  G2 0 1.5meg
+R8  K2 0 500
+
+* DC-open caps (both leads on named DC nodes)
+C6  K2  0 25u
+C5  P1B G2 0.01u
+C1  MIX G1A 0.01u
