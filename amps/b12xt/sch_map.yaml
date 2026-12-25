@@ -1,0 +1,26 @@
+# amps/b12xt/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: A                  # OT-471 primary, V2 plate end — primary DCR omitted
+  T2.2: A                  # OT-471 primary centre tap (rail A, 500 V reservoir)
+  T2.3: A                  # OT-471 primary, V1 plate end
+  T2.4: "0"                # OT-471 secondary 16 Ω tap — global NFB R58 returns here (0 V DC)
+  T2.5: "0"                # OT-471 secondary 0 Ω black lead — grounded via speaker interlock F
+
+netlist_undrawn:
+  RVR1: "V4A's DC grid return through the 1 MΩ Channel 1 Volume track (VR1); the sheet draws VR1, not a discrete leak."
+  RVR4: "V5B's DC grid return through the 1 MΩ Channel 2 Volume track (VR4); the sheet draws VR4, not a discrete leak."
+  RG7B: "V7B's DC grid return through the Echo Selector 470 kΩ network and channel tone-network Bass foot resistors (R10, R21); the sheet draws those parts, not a discrete leak."
+  RG3A: "V3A's DC grid return through Ch2 mixer R23 (470 kΩ) + tone network and R52 (2.2 MΩ) + Dimension pot VR9; the sheet draws those parts, not a discrete leak."
+
+open_switches:
+  SW1:  "Channel 1 Ultra High bright switch drawn open."
+  SW2:  "Channel 2 Ultra High bright switch drawn open."
+  SW3:  "Vibrato foot switch drawn open; closing grounds V7A grid to stop oscillation."
+  SW4a: "Echo Selector CH.2 grounding throw drawn open (center BOTH position)."
+  SW4b: "Echo Selector CH.1 grounding throw drawn open (center BOTH position)."
+  SW5:  "Echo foot switch drawn open; closing grounds the reverb tank send to mute reverb."
+
+# Left unset until a reviewer confirms the drawing against the netlist.
+# schematic_claim: verified

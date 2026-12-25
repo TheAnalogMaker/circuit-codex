@@ -349,6 +349,11 @@ UNCHECKED_NETWORKS = {
              "0.01 uF (CT1) from V1A's plate into the junction of a 0.001 uF fixed "
              "capacitor to ground (CT2) and a 500 kOhm rheostat to ground (VR2) "
              "(Valco Model 6400). No lab model.",
+    "b12xt": "Two identical passive James Bass + Treble networks (one per channel, "
+             "between V4A/V5B and the vibrato/mix outputs: 220 kOhm into 1 MOhm Bass "
+             "bridged by 0.001 uF and 0.01 uF over 22 kOhm, 470 pF into 1 MOhm Treble "
+             "over 0.0047 uF, 120 kOhm wiper link; Ampeg 5-67 sheet). Not yet added "
+             "to the site's James lab preset table in site/src/lib/corpus.js.",
 }
 
 

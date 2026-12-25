@@ -1,0 +1,153 @@
+* b12xt (Ampeg B-12-XT Portaflex-style, factory sheet 5-67) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently written from the published component
+* values of the Ampeg factory drawing "MODEL NO. B-12-XT, B-18-X" dated 5-67
+* (see meta.yaml). No drawing is reproduced.
+*
+* Sequential designators (R1..R72, C1..C45, VR1..VR10, J1..J6, SW1..SW8) match
+* amps/b12xt/bom.yaml and schematic.kicad_sch; tube numbers V1..V9 are the
+* factory drawing's own.
+*
+* TEST CONDITION on the 5-67 sheet: 20,000 Ohm/volt meter, quiescent (no signal).
+* Meter loading is significant on the 10 MOhm / 3.3 MOhm V3B grid divider (see
+* voltages.yaml).
+*
+* DRIVEN RAILS:
+*   A     = +500 V — 5AR4 cathode (pin 8) / 30 uF 600 V reservoir / OT-471 CT.
+*                    OT-471 primary winding DCR is not printed and is omitted,
+*                    so V1 and V2 plates sit on A (sheet prints 490 V at both
+*                    plates, recorded in voltages.yaml output_plate_chart).
+*   NBIAS = -44 V  — fixed-bias line feeding the two 100 kOhm output grid leaks
+*                    (half-wave F4 rectifier off PT-12-XA HT winding is AC-fed
+*                    and not simulated here).
+* Rails B, C and D are DERIVED through R67 (1 kOhm), R68 (2.2 kOhm) and R69 (22 kOhm).
+*
+* SPEAKER INTERLOCK (F): with the 4-pin cabinet plug inserted, pins 2 and 3
+* jumper (F) to chassis ground, grounding both the OT-471 secondary black lead
+* and the foot of V3A's 2.2 kOhm cathode resistor R57 (and 100 uF bypass C35).
+* Global NFB resistor R58 (10 kOhm) returns V3A cathode to the 16 Ohm secondary
+* tap, which is 0 V DC through the secondary winding.
+*
+* EXCLUDED:
+*   - V7A (12AX7 pins 1–3): running three-stage RC phase-shift tremolo oscillator
+*     (declared in meta.yaml sections:). Its static draw off rail B through the
+*     500 kOhm Intensity track (~0.5 mA) and the VM-1 neon lamp through 3.3 MOhm
+*     (~0.12 mA) total under 0.7 mA on rail B (~29 mA total), shifting B by <0.7 V.
+*   - Module VM-1 photocells: AC-coupled via C18/C19 and C20/C21; zero DC current
+*     flows through either photocell, so V6A and V8B are simulated directly.
+*   - Tone networks, Volume/Dimension/Speed/Intensity pots, switches, jacks,
+*     "C" Echo Unit tank, mains/PT-12-XA/V9 rectifier/heaters: AC or non-DC paths.
+.include models/12ax7.inc
+.include models/6cg7.inc
+.include models/7199.inc
+.include models/7027a.inc
+
+VA    A     0 DC 500
+VBIAS NBIAS 0 DC -44
+
+* --- HV supply droppers and filter capacitors -------------------------------
+C40 A 0 30u
+R67 A B 1k
+C41 B 0 40u
+R68 B C 2.2k
+C42 C 0 40u
+R69 C D 22k
+C43 D 0 40u
+
+* --- Channel 1: V5A (12AX7 pins 1/2/3) -> V4A (12AX7 pins 1/2/3) ------------
+* At rest J2's normalling contact connects R2 (120k) to R3 (470k) to ground.
+R2   G5A J2N 120k
+R3   J2N 0   470k
+R4   G5A 0   5.6meg
+R5   D   P5A 270k
+XV5A P5A G5A K5A 12AX7
+R6   K5A 0   5.6k
+* V4A grid returns to ground through the 1 MOhm Volume pot track (VR1).
+RVR1 G4A 0   1meg
+R7   D   P4A 150k
+XV4A P4A G4A K4A 12AX7
+R8   K4A 0   3.3k
+C3   K4A 0   0.1u
+
+* --- Channel 2: V6B (12AX7 pins 6/7/8) -> V5B (12AX7 pins 6/7/8) ------------
+R13  G6B J4N 120k
+R14  J4N 0   470k
+R15  G6B 0   5.6meg
+R16  D   P6B 270k
+XV6B P6B G6B K6B 12AX7
+R17  K6B 0   5.6k
+* V5B grid returns to ground through the 1 MOhm Volume pot track (VR4).
+RVR4 G5B 0   1meg
+R18  D   P5B 150k
+XV5B P5B G5B K5B 12AX7
+R19  K5B 0   3.3k
+C11  K5B 0   0.1u
+
+* --- Vibrato phase-shifters: V6A (12AX7 pins 1/2/3), V8B (6CG7 pins 6/7/8) --
+* Both halves are split-load stages biased by 5.6 MOhm / 1.5 MOhm dividers off
+* rail D. Module VM-1's two photocells are AC-coupled through C18/C19 and
+* C20/C21, so neither carries DC current.
+R24  D   G6A 5.6meg
+R25  G6A 0   1.5meg
+R26  D   P6A 47k
+XV6A P6A G6A K6A 12AX7
+R27  K6A 0   47k
+
+R28  D   G8B 5.6meg
+R29  G8B 0   1.5meg
+R30  D   P8B 47k
+XV8B P8B G8B K8B 6CG7
+R31  K8B 0   47k
+
+* --- Reverb: V7B (12AX7 6/7/8) -> V8A (6CG7 1/2/3) -> tank -> V4B (12AX7 6/7/8)
+* V7B grid returns to ground through the Echo Selector 470 kOhm network and
+* channel tone-network Bass foot resistors (22 kOhm).
+RG7B G7B 0   1meg
+R43  D   P7B 120k
+XV7B P7B G7B K7B 12AX7
+R44  K7B 0   1k
+C27  K7B 0   10u
+
+C28  P7B G8A 0.005u
+R45  G8A 0   220k
+R46  B   P8A 10k
+XV8A P8A G8A K8A 6CG7
+R47  K8A 0   1k
+
+R49  G4B 0   22k
+R50  D   P4B 270k
+XV4B P4B G4B K4B 12AX7
+R51  K4B 0   3.3k
+C31  K4B 0   2u
+
+* --- Driver & phase inverter: V3A (7199P 2/3/6/7) -> V3B (7199T 1/8/9) ------
+* V3A grid returns to ground through Ch2 R23 (470k) + tone network and R52 (2.2M)
+* + Dimension pot VR9.
+RG3A G3A 0   470k
+R53  D   P3A 270k
+R54  D   SG3A 470k
+R55  SG3A 0   150k
+C34  SG3A K3A 0.1u
+XV3A P3A SG3A G3A K3A 7199P
+R56  K3A  K3AM 150
+R57  K3AM 0    2.2k
+C35  K3AM 0    100u
+* Global NFB from OT-471 16 Ohm tap (0 V DC via secondary and interlock F)
+R58  K3A  0    10k
+
+C37  P3A G3B 0.02u
+R59  P3B G3B 10meg
+R60  G3B 0   3.3meg
+R61  C   P3B 47k
+XV3B P3B G3B K3B 7199T
+R62  K3B 0   47k
+
+* --- Output stage: V2, V1 (7027A push-pull, fixed bias) ---------------------
+C38  P3B G2N 0.05u
+R63  G2N NBIAS 100k
+R64  G2N G2    1k
+XV2  A   B   G2 0 7027A
+
+C39  K3B G1N 0.05u
+R65  G1N NBIAS 100k
+R66  G1N G1    1k
+XV1  A   B   G1 0 7027A

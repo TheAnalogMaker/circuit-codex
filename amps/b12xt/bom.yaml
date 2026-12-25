@@ -1,0 +1,196 @@
+# Parts list — read from the Ampeg "MODEL NO. B-12-XT, B-18-X" factory
+# schematic dated 5-67 (see meta.yaml). The factory sheet prints valve
+# designators V1–V9, transformers PT-12-XA and OT-471, bias diode F4, pilot
+# lamps P.L. 1847, Module VM-1 and "C" ECHO UNIT, and no passive designators;
+# sequential refs (R1–R72, C1–C45, VR1–VR10, J1–J6, SW1–SW8, D1, F1, PL1–PL2,
+# OPTO1a/OPTO1b, TANK1) match the redrawn schematic. Only ratings printed on
+# the 5-67 sheet are listed.
+notes: >-
+  The 5-67 factory schematic prints no reference designators for resistors,
+  capacitors, pots, jacks or switches; sequential refs here match the redrawn
+  schematic. Resistor wattages are printed only for R46 (10 kΩ · 2 W), R67
+  (1 kΩ · 10 W), R68 (2.2 kΩ · 10 W), R69 (22 kΩ · 1 W) and R70 (10 kΩ · 2 W).
+  Capacitor voltage ratings are printed only for the electrolytics (C22, C27,
+  C31, C35, C40–C44), the mains polarity capacitor (C45, 0.047 µF · 1000 V) and
+  the B-18-X speaker-inset crossover capacitor (2 µF · 50 V). No potentiometer
+  tapers are printed. Module VM-1 is a sealed dual-LDR + single neon lamp
+  factory assembly, drawn as OPTO1a and OPTO1b sharing the rail-B-to-Z lamp.
+  The 3-position Echo Selector switch (CH.2 / BOTH / CH.1) grounds the
+  unselected channel's send and leaves both open in BOTH; it is drawn as the
+  two grounding throws SW4a and SW4b. The 5AR4 rectifier maps to the site's
+  GZ34 reference entry.
+items:
+  # --- Valves (factory V1–V9) ---
+  - { ref: V1, part: "Power tube",     value: "7027A", role: "Output beam power tube, lower push-pull half (pins 3/4/5/8; 8HY octal)" }
+  - { ref: V2, part: "Power tube",     value: "7027A", role: "Output beam power tube, upper push-pull half (pins 3/4/5/8; 8HY octal)" }
+  - { ref: V3, part: "Tube",           value: "7199",  role: "Pentode mixer/driver (V3A pins 2/3/6/7) and triode cathodyne phase inverter (V3B pins 1/8/9)" }
+  - { ref: V4, part: "Tube",           value: "12AX7", role: "Channel 1 second stage (V4A pins 1/2/3) and reverb recovery stage (V4B pins 6/7/8)" }
+  - { ref: V5, part: "Tube",           value: "12AX7", role: "Channel 1 first stage (V5A pins 1/2/3) and Channel 2 second stage (V5B pins 6/7/8)" }
+  - { ref: V6, part: "Tube",           value: "12AX7", role: "Vibrato first all-pass stage (V6A pins 1/2/3) and Channel 2 first stage (V6B pins 6/7/8)" }
+  - { ref: V7, part: "Tube",           value: "12AX7", role: "Tremolo phase-shift oscillator (V7A pins 1/2/3, excluded from DC simulation) and reverb input stage (V7B pins 6/7/8)" }
+  - { ref: V8, part: "Tube",           value: "6CG7",  role: "Reverb tank driver (V8A pins 1/2/3) and vibrato second all-pass stage (V8B pins 6/7/8)" }
+  - { ref: V9, part: "Rectifier tube", value: "5AR4",  role: "Full-wave rectifier (mapped to site's GZ34 reference entry; pins 2/4/6/8)" }
+
+  # --- Channel 1 (V5A -> VR1/SW1 -> V4A -> James tone network) ---
+  - { ref: J1,  part: "Jack socket",         value: "1/4 in",    role: "Channel 1 upper input jack (unswitched)" }
+  - { ref: J2,  part: "Jack socket",         value: "1/4 in",    role: "Channel 1 lower input jack, switched: shunt contact returns to ground through R3 470 kΩ" }
+  - { ref: R1,  part: "Carbon comp resistor", value: "120 kΩ",   role: "Channel 1 upper input series resistor to V5A grid" }
+  - { ref: R2,  part: "Carbon comp resistor", value: "120 kΩ",   role: "Channel 1 lower input series resistor to V5A grid" }
+  - { ref: R3,  part: "Carbon comp resistor", value: "470 kΩ",   role: "Channel 1 lower jack shunt-contact resistor to ground" }
+  - { ref: R4,  part: "Carbon comp resistor", value: "5.6 MΩ",   role: "V5A grid leak (pin 2)" }
+  - { ref: R5,  part: "Carbon comp resistor", value: "270 kΩ",   role: "V5A plate load (pin 1) to rail D" }
+  - { ref: R6,  part: "Carbon comp resistor", value: "5.6 kΩ",   role: "V5A cathode bias (pin 3), unbypassed" }
+  - { ref: C1,  part: "Capacitor",            value: "0.005 µF", role: "V5A plate coupler to Channel 1 Volume pot top" }
+  - { ref: VR1, part: "Potentiometer",        value: "1 MΩ",     role: "Channel 1 Volume control" }
+  - { ref: C2,  part: "Capacitor",            value: "500 pF",   role: "Channel 1 Ultra High bright capacitor (sheet prints \".0005\")" }
+  - { ref: SW1, part: "Toggle switch",        value: "SPST",     role: "Channel 1 Ultra High switch; closes C2 across Volume upper track" }
+  - { ref: R7,  part: "Carbon comp resistor", value: "150 kΩ",   role: "V4A plate load (pin 1) to rail D" }
+  - { ref: R8,  part: "Carbon comp resistor", value: "3.3 kΩ",   role: "V4A cathode bias (pin 3)" }
+  - { ref: C3,  part: "Capacitor",            value: "0.1 µF",   role: "V4A cathode bypass across R8 (non-polar symbol on sheet)" }
+  - { ref: C4,  part: "Capacitor",            value: "0.01 µF",  role: "V4A plate coupler into Channel 1 tone network" }
+  - { ref: R9,  part: "Carbon comp resistor", value: "220 kΩ",   role: "Channel 1 tone network: Bass series resistor" }
+  - { ref: VR2, part: "Potentiometer",        value: "1 MΩ",     role: "Channel 1 Bass control" }
+  - { ref: C5,  part: "Capacitor",            value: "0.001 µF", role: "Channel 1 tone network: Bass top lug to wiper" }
+  - { ref: C6,  part: "Capacitor",            value: "0.01 µF",  role: "Channel 1 tone network: Bass wiper to bottom lug" }
+  - { ref: R10, part: "Carbon comp resistor", value: "22 kΩ",    role: "Channel 1 tone network: Bass foot to ground" }
+  - { ref: R11, part: "Carbon comp resistor", value: "120 kΩ",   role: "Channel 1 tone network: Bass wiper to Treble wiper link" }
+  - { ref: C7,  part: "Capacitor",            value: "470 pF",   role: "Channel 1 tone network: Treble input cap (sheet prints \".00047\")" }
+  - { ref: VR3, part: "Potentiometer",        value: "1 MΩ",     role: "Channel 1 Treble control; wiper feeds vibrato chain (C17) and Echo send (R39)" }
+  - { ref: C8,  part: "Capacitor",            value: "0.0047 µF", role: "Channel 1 tone network: Treble foot to ground" }
+
+  # --- Channel 2 (V6B -> VR4/SW2 -> V5B -> James tone network -> R23) ---
+  - { ref: J3,  part: "Jack socket",         value: "1/4 in",    role: "Channel 2 upper input jack (unswitched)" }
+  - { ref: J4,  part: "Jack socket",         value: "1/4 in",    role: "Channel 2 lower input jack, switched: shunt contact returns to ground through R14 470 kΩ" }
+  - { ref: R12, part: "Carbon comp resistor", value: "120 kΩ",   role: "Channel 2 upper input series resistor to V6B grid" }
+  - { ref: R13, part: "Carbon comp resistor", value: "120 kΩ",   role: "Channel 2 lower input series resistor to V6B grid" }
+  - { ref: R14, part: "Carbon comp resistor", value: "470 kΩ",   role: "Channel 2 lower jack shunt-contact resistor to ground" }
+  - { ref: R15, part: "Carbon comp resistor", value: "5.6 MΩ",   role: "V6B grid leak (pin 7)" }
+  - { ref: R16, part: "Carbon comp resistor", value: "270 kΩ",   role: "V6B plate load (pin 6) to rail D" }
+  - { ref: R17, part: "Carbon comp resistor", value: "5.6 kΩ",   role: "V6B cathode bias (pin 8), unbypassed" }
+  - { ref: C9,  part: "Capacitor",            value: "0.005 µF", role: "V6B plate coupler to Channel 2 Volume pot top" }
+  - { ref: VR4, part: "Potentiometer",        value: "1 MΩ",     role: "Channel 2 Volume control" }
+  - { ref: C10, part: "Capacitor",            value: "500 pF",   role: "Channel 2 Ultra High bright capacitor (sheet prints \".0005\")" }
+  - { ref: SW2, part: "Toggle switch",        value: "SPST",     role: "Channel 2 Ultra High switch; closes C10 across Volume upper track" }
+  - { ref: R18, part: "Carbon comp resistor", value: "150 kΩ",   role: "V5B plate load (pin 6) to rail D" }
+  - { ref: R19, part: "Carbon comp resistor", value: "3.3 kΩ",   role: "V5B cathode bias (pin 8)" }
+  - { ref: C11, part: "Capacitor",            value: "0.1 µF",   role: "V5B cathode bypass across R19 (non-polar symbol on sheet)" }
+  - { ref: C12, part: "Capacitor",            value: "0.01 µF",  role: "V5B plate coupler into Channel 2 tone network" }
+  - { ref: R20, part: "Carbon comp resistor", value: "220 kΩ",   role: "Channel 2 tone network: Bass series resistor" }
+  - { ref: VR5, part: "Potentiometer",        value: "1 MΩ",     role: "Channel 2 Bass control" }
+  - { ref: C13, part: "Capacitor",            value: "0.001 µF", role: "Channel 2 tone network: Bass top lug to wiper" }
+  - { ref: C14, part: "Capacitor",            value: "0.01 µF",  role: "Channel 2 tone network: Bass wiper to bottom lug" }
+  - { ref: R21, part: "Carbon comp resistor", value: "22 kΩ",    role: "Channel 2 tone network: Bass foot to ground" }
+  - { ref: R22, part: "Carbon comp resistor", value: "120 kΩ",   role: "Channel 2 tone network: Bass wiper to Treble wiper link" }
+  - { ref: C15, part: "Capacitor",            value: "470 pF",   role: "Channel 2 tone network: Treble input cap (sheet prints \".00047\")" }
+  - { ref: VR6, part: "Potentiometer",        value: "1 MΩ",     role: "Channel 2 Treble control; wiper feeds mix resistor R23 and Echo send (R42)" }
+  - { ref: C16, part: "Capacitor",            value: "0.0047 µF", role: "Channel 2 tone network: Treble foot to ground" }
+  - { ref: R23, part: "Carbon comp resistor", value: "470 kΩ",   role: "Channel 2 mixing resistor into V3A pentode grid and EXT. AMP. jack J5" }
+
+  # --- Vibrato all-pass phase-shift chain (V6A, Module VM-1, V8B) & oscillator (V7A) ---
+  - { ref: C17,    part: "Capacitor",            value: "0.005 µF",    role: "Channel 1 Treble wiper coupler into V6A grid (pin 2)" }
+  - { ref: R24,    part: "Carbon comp resistor", value: "5.6 MΩ",      role: "V6A grid upper bias resistor from rail D" }
+  - { ref: R25,    part: "Carbon comp resistor", value: "1.5 MΩ",      role: "V6A grid lower bias resistor to ground" }
+  - { ref: R26,    part: "Carbon comp resistor", value: "47 kΩ",       role: "V6A plate load (pin 1) to rail D" }
+  - { ref: R27,    part: "Carbon comp resistor", value: "47 kΩ",       role: "V6A cathode load (pin 3) to ground" }
+  - { ref: C18,    part: "Capacitor",            value: "0.001 µF",    role: "V6A plate to Module VM-1 first photocell / V8B grid" }
+  - { ref: C19,    part: "Capacitor",            value: "0.05 µF",     role: "V6A cathode to Module VM-1 first photocell" }
+  - { ref: OPTO1a, part: "Optical module",       value: "Module VM-1", role: "Module VM-1 first photocell and shared neon lamp (rail B to node Z; factory replacement assembly)" }
+  - { ref: OPTO1b, part: "Optical module",       value: "Module VM-1", role: "Module VM-1 second photocell (shares the single VM-1 neon lamp between rail B and node Z)" }
+  - { ref: R28,    part: "Carbon comp resistor", value: "5.6 MΩ",      role: "V8B grid upper bias resistor from rail D" }
+  - { ref: R29,    part: "Carbon comp resistor", value: "1.5 MΩ",      role: "V8B grid lower bias resistor to ground" }
+  - { ref: R30,    part: "Carbon comp resistor", value: "47 kΩ",       role: "V8B plate load (pin 6) to rail D" }
+  - { ref: R31,    part: "Carbon comp resistor", value: "47 kΩ",       role: "V8B cathode load (pin 8) to ground" }
+  - { ref: C20,    part: "Capacitor",            value: "0.002 µF",    role: "V8B plate to Module VM-1 second photocell / R32 output" }
+  - { ref: C21,    part: "Capacitor",            value: "0.05 µF",     role: "V8B cathode to Module VM-1 second photocell" }
+  - { ref: R32,    part: "Carbon comp resistor", value: "470 kΩ",      role: "Channel 1 / vibrato output mixing resistor into V3A pentode grid" }
+  - { ref: VR7,    part: "Potentiometer",        value: "500 kΩ",      role: "Vibrato Intensity control; full track forms V7A plate load off rail B, wiper drives VM-1 lamp node Z via C23/R37" }
+  - { ref: R33,    part: "Carbon comp resistor", value: "3.3 kΩ",      role: "V7A tremolo oscillator cathode resistor (pin 3)" }
+  - { ref: C22,    part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V7A cathode bypass across R33" }
+  - { ref: SW3,    part: "Foot switch",          value: "SPST",        role: "Vibrato foot switch; closing grounds V7A grid (pin 2) to stop oscillation" }
+  - { ref: R34,    part: "Carbon comp resistor", value: "270 kΩ",      role: "V7A oscillator grid leak (pin 2) to ground" }
+  - { ref: C23,    part: "Capacitor",            value: "0.1 µF",      role: "Coupler from VR7 Intensity wiper to R37" }
+  - { ref: R37,    part: "Carbon comp resistor", value: "510 kΩ",      role: "Series feed from C23 to VM-1 lamp modulation node Z" }
+  - { ref: R38,    part: "Carbon comp resistor", value: "3.3 MΩ",      role: "DC return resistor from VM-1 neon lamp node Z to ground" }
+  - { ref: C24,    part: "Capacitor",            value: "0.05 µF",     role: "V7A phase-shift network capacitor 1 (plate to R36)" }
+  - { ref: C25,    part: "Capacitor",            value: "0.05 µF",     role: "V7A phase-shift network capacitor 2 (R36 to R35)" }
+  - { ref: C26,    part: "Capacitor",            value: "0.05 µF",     role: "V7A phase-shift network capacitor 3 (R35 to V7A grid)" }
+  - { ref: R36,    part: "Carbon comp resistor", value: "120 kΩ",      role: "V7A phase-shift network shunt 1 to ground" }
+  - { ref: R35,    part: "Carbon comp resistor", value: "120 kΩ",      role: "V7A phase-shift network leg 2 into VR8 Speed wiper" }
+  - { ref: VR8,    part: "Potentiometer",        value: "500 kΩ",      role: "Vibrato Speed rheostat (wiper to R35, bottom grounded, top lug left open)" }
+
+  # --- Reverb / Echo (Echo Selector, V7B, V8A, "C" Echo Unit, V4B, Dimension) ---
+  - { ref: R39,   part: "Carbon comp resistor",   value: "470 kΩ",       role: "Channel 1 echo send resistor to Echo Selector CH.2 lug (grounding this lug mutes Ch1, leaving Ch2)" }
+  - { ref: R40,   part: "Carbon comp resistor",   value: "470 kΩ",       role: "Echo Selector CH.2 lug to V7B grid (pin 7)" }
+  - { ref: R41,   part: "Carbon comp resistor",   value: "470 kΩ",       role: "Echo Selector CH.1 lug to V7B grid (pin 7)" }
+  - { ref: R42,   part: "Carbon comp resistor",   value: "470 kΩ",       role: "Channel 2 echo send resistor to Echo Selector CH.1 lug (grounding this lug mutes Ch2, leaving Ch1)" }
+  - { ref: SW4a,  part: "Selector switch",        value: "SPST",         role: "Echo Selector switch CH.2 grounding throw (grounds R39/R40 junction to mute Channel 1 echo; open in BOTH)" }
+  - { ref: SW4b,  part: "Selector switch",        value: "SPST",         role: "Echo Selector switch CH.1 grounding throw (grounds R41/R42 junction to mute Channel 2 echo; open in BOTH)" }
+  - { ref: R43,   part: "Carbon comp resistor",   value: "120 kΩ",       role: "V7B reverb input plate load (pin 6) to rail D" }
+  - { ref: R44,   part: "Carbon comp resistor",   value: "1 kΩ",         role: "V7B cathode bias (pin 8)" }
+  - { ref: C27,   part: "Electrolytic capacitor", value: "10 µF · 12 V", role: "V7B cathode bypass across R44" }
+  - { ref: C28,   part: "Capacitor",              value: "0.005 µF",     role: "V7B plate coupler to V8A grid (pin 2)" }
+  - { ref: R45,   part: "Carbon comp resistor",   value: "220 kΩ",       role: "V8A grid leak (pin 2)" }
+  - { ref: R46,   part: "Power resistor",         value: "10 kΩ · 2 W",  role: "V8A reverb driver plate load (pin 1) to rail B" }
+  - { ref: R47,   part: "Carbon comp resistor",   value: "1 kΩ",         role: "V8A cathode bias (pin 3)" }
+  - { ref: R48,   part: "Carbon comp resistor",   value: "5.6 MΩ",       role: "Resistor from V8A cathode (pin 3) to V7A oscillator grid (pin 2)" }
+  - { ref: C29,   part: "Capacitor",              value: "0.47 µF",      role: "V8A plate direct capacitive drive into \"C\" Echo Unit" }
+  - { ref: C30,   part: "Capacitor",              value: "0.2 µF",       role: "Reverb tank send shunt capacitor to ground" }
+  - { ref: SW5,   part: "Foot switch",            value: "SPST",         role: "Echo foot switch; closing grounds reverb tank send to mute reverb" }
+  - { ref: TANK1, part: "Reverb tank",            value: "\"C\" ECHO UNIT", role: "Transformerless spring reverb tank (IN and OUT terminals)" }
+  - { ref: R49,   part: "Carbon comp resistor",   value: "22 kΩ",        role: "Reverb tank output load / V4B grid return (pin 7) to ground" }
+  - { ref: R50,   part: "Carbon comp resistor",   value: "270 kΩ",       role: "V4B reverb recovery plate load (pin 6) to rail D" }
+  - { ref: R51,   part: "Carbon comp resistor",   value: "3.3 kΩ",       role: "V4B cathode bias (pin 8)" }
+  - { ref: C31,   part: "Electrolytic capacitor", value: "2 µF · 25 V",  role: "V4B cathode bypass across R51" }
+  - { ref: C32,   part: "Capacitor",              value: "0.001 µF",     role: "V4B plate coupler to VR9 Dimension control top" }
+  - { ref: VR9,   part: "Potentiometer",          value: "500 kΩ",       role: "Reverb Dimension (level) control" }
+  - { ref: C33,   part: "Capacitor",              value: "250 pF",       role: "Reverb return treble-bypass capacitor in parallel with R52 (sheet prints \"250 µµf\")" }
+  - { ref: R52,   part: "Carbon comp resistor",   value: "2.2 MΩ",       role: "Reverb return mixing resistor from VR9 wiper to V3A pentode grid" }
+
+  # --- Driver / Cathodyne PI (V3 7199) & Output Stage (V1, V2 7027A, OT-471) ---
+  - { ref: J5,  part: "Jack socket",            value: "1/4 in",         role: "EXT. AMP. output jack tapping the V3A pentode grid mixing bus" }
+  - { ref: R53, part: "Carbon comp resistor",   value: "270 kΩ",         role: "V3A pentode plate load (pin 2) to rail D" }
+  - { ref: R54, part: "Carbon comp resistor",   value: "470 kΩ",         role: "V3A pentode screen upper divider (pin 3) from rail D" }
+  - { ref: R55, part: "Carbon comp resistor",   value: "150 kΩ",         role: "V3A pentode screen lower divider (pin 3) to ground" }
+  - { ref: C34, part: "Capacitor",              value: "0.1 µF",         role: "V3A pentode screen bypass from pin 3 to cathode pin 6" }
+  - { ref: R56, part: "Carbon comp resistor",   value: "150 Ω",          role: "V3A pentode upper cathode resistor (pin 6); receives global NFB R58" }
+  - { ref: R57, part: "Carbon comp resistor",   value: "2.2 kΩ",         role: "V3A pentode lower cathode resistor to speaker-plug interlock F" }
+  - { ref: C35, part: "Electrolytic capacitor", value: "100 µF · 12 V",  role: "V3A lower cathode bypass across R57" }
+  - { ref: C36, part: "Capacitor",              value: "0.05 µF",        role: "Bypass capacitor from interlock node F to chassis ground" }
+  - { ref: R58, part: "Carbon comp resistor",   value: "10 kΩ",          role: "Global negative feedback resistor from OT-471 16 Ω tap to V3A cathode (pin 6)" }
+  - { ref: C37, part: "Capacitor",              value: "0.02 µF",        role: "V3A pentode plate coupler to V3B triode grid (pin 9)" }
+  - { ref: R59, part: "Carbon comp resistor",   value: "10 MΩ",          role: "V3B triode grid upper bias resistor from V3B plate (pin 1)" }
+  - { ref: R60, part: "Carbon comp resistor",   value: "3.3 MΩ",         role: "V3B triode grid lower bias resistor to ground" }
+  - { ref: R61, part: "Carbon comp resistor",   value: "47 kΩ",          role: "V3B cathodyne plate load (pin 1) to rail C" }
+  - { ref: R62, part: "Carbon comp resistor",   value: "47 kΩ",          role: "V3B cathodyne cathode load (pin 8) to ground" }
+  - { ref: C38, part: "Capacitor",              value: "0.05 µF",        role: "V3B plate coupler to V2 output grid network" }
+  - { ref: R63, part: "Carbon comp resistor",   value: "100 kΩ",         role: "V2 grid leak to −44 V bias rail" }
+  - { ref: R64, part: "Carbon comp resistor",   value: "1 kΩ",           role: "V2 grid stopper (pin 5)" }
+  - { ref: C39, part: "Capacitor",              value: "0.05 µF",        role: "V3B cathode coupler to V1 output grid network" }
+  - { ref: R65, part: "Carbon comp resistor",   value: "100 kΩ",         role: "V1 grid leak to −44 V bias rail" }
+  - { ref: R66, part: "Carbon comp resistor",   value: "1 kΩ",           role: "V1 grid stopper (pin 5)" }
+  - { ref: T2,  part: "Output transformer",     value: "Ampeg OT-471",   role: "Push-pull output transformer, centre-tapped primary (BROWN/RED/BLUE), 0 / 8 Ω (YELLOW) / 16 Ω (GREEN) secondary; primary impedance not printed" }
+  - { ref: J6,  part: "Jack socket",            value: "1/4 in",         role: "16 Ω EXT. SPEAKER switching jack: connects internal 16 Ω speaker load to 16 Ω GREEN tap when empty, or switches both to 8 Ω YELLOW tap when a 16 Ω extension cabinet is plugged in" }
+  - { ref: "—", part: "Speakers",               value: "2 × 8 Ω in series (16 Ω)", role: "Internal B-12-XT cabinet speakers across 4-pin plug pins 1 and 4; plug pins 2 and 3 jumper interlock F to chassis ground. Boxed B-18-X inset shows two parallel speakers with a 2 µF · 50 V crossover capacitor on the second driver" }
+
+  # --- Power & Bias Supply, Heaters, Mains ---
+  - { ref: T1,   part: "Power transformer",      value: "Ampeg PT-12-XA", role: "Mains transformer: 117 V AC 50/60 Hz primary, 800 V AC CT (200 mA DC) HV secondary, 5 V AC rectifier winding, 6.3 V AC heater winding" }
+  - { ref: C40,  part: "Electrolytic capacitor", value: "30 µF · 600 V",  role: "Reservoir filter at V9 5AR4 cathode / OT-471 centre tap (rail A)" }
+  - { ref: R67,  part: "Wirewound resistor",     value: "1 kΩ · 10 W",    role: "Dropper from reservoir A to screen rail B" }
+  - { ref: C41,  part: "Electrolytic capacitor", value: "40 µF · 500 V",  role: "Rail B filter (7027A screens, V8A reverb driver, V7A oscillator, VM-1 lamp)" }
+  - { ref: R68,  part: "Wirewound resistor",     value: "2.2 kΩ · 10 W",  role: "Dropper from rail B to cathodyne rail C" }
+  - { ref: C42,  part: "Electrolytic capacitor", value: "40 µF · 500 V",  role: "Rail C filter (V3B cathodyne inverter)" }
+  - { ref: R69,  part: "Power resistor",         value: "22 kΩ · 1 W",    role: "Dropper from rail C to preamp/reverb/vibrato rail D" }
+  - { ref: C43,  part: "Electrolytic capacitor", value: "40 µF · 500 V",  role: "Rail D filter" }
+  - { ref: R70,  part: "Power resistor",         value: "10 kΩ · 2 W",    role: "Fixed-bias series feed from PT-12-XA HT secondary (V9 pin 6 side)" }
+  - { ref: R71,  part: "Carbon comp resistor",   value: "56 kΩ",          role: "Fixed-bias shunt resistor before D1 to ground" }
+  - { ref: D1,   part: "Silicon diode",          value: "F4",             role: "Fixed-bias half-wave rectifier (cathode toward AC feed R70/R71, anode toward −44 V rail)" }
+  - { ref: C44,  part: "Electrolytic capacitor", value: "100 µF · 100 V", role: "Fixed-bias filter (+ to ground, − to −44 V rail)" }
+  - { ref: R72,  part: "Carbon comp resistor",   value: "39 kΩ",          role: "Fixed-bias load/bleeder resistor from −44 V rail to ground" }
+  - { ref: SW6,  part: "Toggle switch",          value: "SPST",           role: "Standby switch in PT-12-XA HV centre-tap ground return" }
+  - { ref: F1,   part: "Fuse",                   value: "4 A",            role: "Mains fuse in primary hot lead" }
+  - { ref: SW7,  part: "Toggle switch",          value: "SPST",           role: "Mains On-Off power switch" }
+  - { ref: SW8,  part: "Toggle switch",          value: "SPDT",           role: "Mains polarity (Ground) switch connecting C45 to either mains lead" }
+  - { ref: C45,  part: "Capacitor",              value: "0.047 µF · 1000 V", role: "Mains polarity capacitor from SW8 to chassis ground" }
+  - { ref: VR10, part: "Potentiometer",          value: "100 Ω",          role: "Heater hum balance across 6.3 V AC winding, wiper to chassis ground" }
+  - { ref: PL1,  part: "Pilot lamp",             value: "#1847",          role: "Panel pilot lamp 1 across 6.3 V AC winding" }
+  - { ref: PL2,  part: "Pilot lamp",             value: "#1847",          role: "Panel pilot lamp 2 in parallel with PL1 across 6.3 V AC winding" }

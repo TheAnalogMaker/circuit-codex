@@ -183,6 +183,11 @@ amps:
       reason: "Tremolo Speed is a rheostat: R61 feeds the wiper, the foot lug is grounded, and the unused top lug is left open."
       added: 2026-12-19
 
+  b12xt:
+    - pin: VR8.1
+      reason: "Vibrato Speed is drawn as a rheostat on the 5-67 sheet: R35 feeds the wiper, the foot lug is grounded, and the unused top lug is left open."
+      added: 2026-12-25
+
   r12r:
     - pin: VR3.1
       reason: "Tremolo Speed is drawn as a rheostat on the May 1961 sheet: the wiper feeds the junction of C6 and C7, the foot lug is grounded, and the top lug is left unconnected."
