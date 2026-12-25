@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: vox-bass-direction-2026-12-25
+    date: '2026-12-25'
+    amps: ['ac30-top', 'ac50', 'ac50-mk3', 'ac100']
+    title: 'Bass control direction reversed on four Vox amps'
+    description: 'The AC30/6 Top Boost page said bass is cut with the Bass control at its earthed end. It is strongest there. On all four amps the KiCad file numbered the lugs so that clockwise gave less bass. Clockwise now gives more. The factory drawings do not print a direction, so this is our reading. The connections have not changed.'
+    commit: 27c29e2d8a86e0b9fd7bb125c8867f132e4b511d
   - id: speed-control-direction-2026-12-25
     date: '2026-12-25'
     amps: ['aa763-deluxe', '6g4', '6g5', 'ab763-super']

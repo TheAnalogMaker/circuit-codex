@@ -91,3 +91,10 @@ No part or wire on the sheet was wrong. Fixed:
 Open: one supply point simulates at 376 V against a printed 330 V, mainly because the vibrato
 oscillator is left out of the simulation. The two tone stacks have no automatic check and were
 compared by hand.
+
+### Later correction, 2026-12-25: Vox Bass control
+
+The comparison above missed that the lugs of the Bass control were numbered so that clockwise gave
+less bass. The factory drawings print no direction. We calculated the response: at 50 Hz, bass is
+about 19 dB stronger with the wiper at the earthed end, so that end is now clockwise. The connections
+are the same as before. This applies to the AC50 Mark I, AC50/4 Mark III and AC100. Only this control was looked at again.
