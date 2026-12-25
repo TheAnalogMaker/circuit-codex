@@ -91,3 +91,15 @@ No part or wire on the sheet was wrong. Fixed:
 Open: one supply point simulates at 376 V against a printed 330 V, mainly because the vibrato
 oscillator is left out of the simulation. The two tone stacks have no automatic check and were
 compared by hand.
+
+### Princeton 5B2 (undated Fender sheet, schematic with a parts legend)
+
+Every value and connection matched. Fixed:
+
+- The Tone control was drawn so that clockwise was darker. The sheet prints no direction. Clockwise
+  is now the bright end, and the page says that the direction of both controls is our reading.
+- Text the sheet does not support is gone: a "misprint" theory about one resistor, the speaker type,
+  and a claimed link to a later amp.
+
+Open: the ¼ Meg plate resistors and one item number are blotted, so both are probable readings.
+The sheet prints no voltages. Ours are simulated from an assumed 340 V supply.
