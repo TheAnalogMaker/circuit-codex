@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: speed-control-direction-2026-12-25
+    date: '2026-12-25'
+    amps: ['aa763-deluxe', '6g4', '6g5', 'ab763-super']
+    title: 'Speed control drawn the wrong way round on four amps'
+    description: 'The schematics joined the Speed control''s wiper to the wrong end lug, which would make the knob work backwards. On Fender''s layout pages the wiper and the counter-clockwise lug go to the 100 kΩ resistor, and the clockwise lug goes to the capacitors. The AB763 Super board drawing had the same fault. The 6G4 and 6G5 board drawings were already right.'
+    commit: 463fd45878fa97afafe614f012cd0a957b89006a
   - id: ac30-inputs-vibrato-2026-12-24
     date: '2026-12-24'
     amps: ['ac30']

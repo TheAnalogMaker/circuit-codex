@@ -1,0 +1,66 @@
+# Working DC voltages annotated beside the circuit on JMI drawing OS/072
+# ("A.C 50/4 AMPLIFIER MK III", Issue 3 dated 1-12-65). Like OS/065 (AC30/6),
+# OS/072 prints working voltages directly on the schematic rather than in a
+# formal tabulated valve-voltage chart, and states no voltmeter impedance or
+# tolerance convention. Figures are compared here at the era's ±20% convention.
+#
+# BP1 (+470 V) and NBIAS (−50 V) are driven directly in netlist.cir. BP2
+# (+460 V) matches its printed value by construction through an estimated choke
+# resistance RCHOKE (550 Ω); KV4 and
+# KV5 (+2.2 V) match the factory bias target by setting the RV4/RV5 presets to
+# −41.38 V. All remaining figures are independent checks of the preamp and
+# phase-inverter network.
+#
+# Kirchhoff closure note on V1 (ECC82 / 12AU7): the sheet prints +300 V at C3,
+# +200 V at V1a's anode (47 kΩ load R5 → 2.13 mA) and +12 V at V1a's cathode
+# (4.7 kΩ R4 → 2.55 mA), which differ (2.13 mA across 4.7 kΩ gives
+# 10.0 V at nominal values). Similarly V1b prints +100 V at its anode (100 kΩ R36a → 2.00 mA)
+# and +3.5 V at its cathode (1.5 kΩ R36b → 2.33 mA; 2.00 mA gives 3.0 V). The
+# simulated cathodes (9.21 V and 2.91 V) sit close to the Kirchhoff values. Two
+# 1 W 10% resistors at opposite ends of their tolerance would account for either
+# gap, so neither figure is marked disputed.
+#
+# "450V" is printed beside each EL34, just under pin 4 and its 100 Ω resistor,
+# with no leader line. It is read here as the screen (g2) voltage: 460 V less the
+# drop in 750 Ω and 100 Ω at about 6 mA of screen current per valve. OS/072
+# prints no figure at either anode.
+source: >-
+  JMI drawing OS/072 ("A.C 50/4 AMPLIFIER MK III", Issue 3 dated 1-12-65) —
+  working voltages annotated beside the circuit: +470 V reservoir (C27), +460 V
+  post-choke (C28), +450 V beside pin 4 of both EL34s (read as the screens), +390 V at C4, +300 V at C3,
+  +200 V / +12 V on V1a, +100 V / +3.5 V on V1b, +250 V / +2 V on both V2a and
+  V6a, +270 V on both V3 anodes and +2.4 V on V3's shared cathode, +2.2 V on
+  both EL34 cathodes across 47 Ω, and −200 V / −50 V on the bias supply. No
+  formal valve-voltage table or meter convention is stated.
+nodes:
+  BP1:  { chart: 470,  tol_pct: 20, note: "HT reservoir (C27+) and T2 primary centre tap; driven directly in the netlist. The EL34 anodes share this node because no winding resistance or anode voltage is printed" }
+  BP2:  { chart: 460,  tol_pct: 20, note: "Post-choke rail (C28+) after L1 (8 H, 100 mA); RCHOKE (550 Ω) is estimated for this 10 V drop at simulated current, so agreement is by construction" }
+  SG:   { chart: null, note: "Shared screen node after R29 (750 Ω · 3 W) from BP2; the single-anchor EL34 model's screen term sits at 0 mA at −41.4 V grid bias, so SG equals BP2 here" }
+  SG4:  { chart: 450,  tol_pct: 20, note: "V4 screen grid (pin 4) after R31 (100 Ω). 450 V is printed beside this pin with no leader line; read as the screen figure" }
+  SG5:  { chart: 450,  tol_pct: 20, note: "V5 screen grid (pin 4) after R30 (100 Ω). 450 V is printed beside this pin with no leader line; read as the screen figure" }
+  BPN:  { chart: 390,  tol_pct: 20, note: "Normal channel V2 supply (C4+), after R13 (10 kΩ) from BP2" }
+  BPV1: { chart: 300,  tol_pct: 20, note: "Shared V1 (ECC82) input supply (C3+), after R6 (22 kΩ) from BPN" }
+  BPB:  { chart: null, note: "Brilliant channel V6 supply (C16+), after R43 (10 kΩ) from BP2 — no voltage printed on OS/072" }
+  BPPI: { chart: null, note: "Phase-inverter V3 supply (C10+), after R14 (22 kΩ) from BP2 — no voltage printed on OS/072" }
+  PV1A: { chart: 200,  tol_pct: 20, note: "V1a Normal input anode (ECC82 pin 1), 47 kΩ load R5 off BPV1" }
+  KV1A: { chart: 12,   tol_pct: 20, note: "V1a cathode (pin 3) over R4 (4.7 kΩ). Printed 12 V against printed 300 V -> 200 V across R5 (47 kΩ), which implies 10.0 V at nominal values; simulated 9.21 V is within 8% of that KCL figure" }
+  PV1B: { chart: 100,  tol_pct: 20, note: "V1b Brilliant input anode (ECC82 pin 6), 100 kΩ load R36a off BPV1" }
+  KV1B: { chart: 3.5,  tol_pct: 20, note: "V1b cathode (pin 8) over R36b (1.5 kΩ). Printed 3.5 V exceeds the 3.0 V implied by printed 300 V -> 100 V across R36a (100 kΩ); simulated 2.91 V lands right on the KCL value" }
+  PV2A: { chart: 250,  tol_pct: 20, note: "V2a Normal second-stage anode (ECC83 pin 1), 100 kΩ load R7, direct-coupled to V2b grid (pin 7)" }
+  KV2A: { chart: 2,    tol_pct: 20, note: "V2a cathode (pin 3) over R8 (1.5 kΩ)" }
+  KV2B: { chart: null, note: "V2b cathode follower (pin 8) over R9 (56 kΩ) — feeds Normal tone stack" }
+  PV6A: { chart: 250,  tol_pct: 20, note: "V6a Brilliant second-stage anode (ECC83 pin 1), 100 kΩ load R37, direct-coupled to V6b grid (pin 7)" }
+  KV6A: { chart: 2,    tol_pct: 20, note: "V6a cathode (pin 3) over R38 (1.5 kΩ)" }
+  KV6B: { chart: null, note: "V6b cathode follower (pin 8) over R39 (56 kΩ) — feeds Brilliant tone stack" }
+  PPIA: { chart: 270,  tol_pct: 20, note: "V3a phase-inverter anode (ECC83 pin 1), 100 kΩ high-stability load R15" }
+  PPIB: { chart: 270,  tol_pct: 20, note: "V3b phase-inverter anode (ECC83 pin 6), 100 kΩ high-stability load R18" }
+  KPI:  { chart: 2.4,  tol_pct: 20, note: "V3 shared cathode (pins 3 and 8 tied) over R17 (820 Ω || C9 25 µF)" }
+  PFB:  { chart: null, note: "Paraphase summing junction between R21 (470 kΩ) and R20 (470 kΩ), ahead of C12 (0.1 µF)" }
+  NBIAS: { chart: -50, tol_pct: 20, note: "Filtered negative bias supply (C22−, after R44/R45 from −200 V); driven directly in the netlist" }
+  BTOP: { chart: null, note: "Ground-side end of preset bias pots RV4 and RV5, held at −24.49 V above R23 (12 kΩ)" }
+  W5:   { chart: null, note: "RV5 preset bias wiper feeding V4 through R24 (220 kΩ); trimmed to −41.38 V to hit 2.20 V at KV4" }
+  W4:   { chart: null, note: "RV4 preset bias wiper feeding V5 through R22 (220 kΩ); trimmed to −41.38 V to hit 2.20 V at KV5" }
+  G4:   { chart: null, note: "V4 control grid (pin 5) after R26 (1 kΩ)" }
+  G5:   { chart: null, note: "V5 control grid (pin 5) after R25 (1 kΩ)" }
+  KV4:  { chart: 2.2,  tol_pct: 20, note: "V4 cathode (pins 1 and 8 tied) over R27 (47 Ω) — set by RV5 to match the factory 2.2 V DC bias target (46.8 mA)" }
+  KV5:  { chart: 2.2,  tol_pct: 20, note: "V5 cathode (pins 1 and 8 tied) over R28 (47 Ω) — set by RV4 to match the factory 2.2 V DC bias target (46.8 mA)" }
