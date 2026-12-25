@@ -1762,6 +1762,34 @@ stages:
     list: "OUTPUT TRANSFORMER #GA5-O"; no primary impedance or winding resistance is printed'
   sim_ip_ma: 41.2004
   sim_ig2_ma: 3.474
+- amp: 'ga77'
+  name_style: Gibson GA-77 Vanguard-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: BPA
+  plate_v: 425.563
+  screen_node: BPA
+  screen_v: 425.563
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G4
+  grid_v: -50.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -50.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: PP OT (8 Ω sec) — Push-pull output transformer (no part number or primary impedance
+    printed; centre tap on post-choke node "A" with the screens; 8 Ω secondary feeds the 15-inch speaker,
+    extension jacks and 100 kΩ negative feedback loop)
+  sim_ip_ma: 22.0316
+  sim_ig2_ma: 0.3986
 - amp: 'ga8-gibsonette'
   name_style: Gibson GA-8 Gibsonette-style
   tube: '6V6GT'

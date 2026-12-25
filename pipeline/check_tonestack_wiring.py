@@ -295,6 +295,12 @@ UNCHECKED_NETWORKS = {
                 "ground across the 10 kOhm foot resistor rather than as a strapped "
                 "rheostat), plus the post-inverter differential Cut (250 kOhm, "
                 "0.0047 uF). No lab model.",
+    "ga77": "Cathode-follower-driven Treble/Bass network (Gibson GA-77 Vanguard: "
+            "100 kOhm slope, 50 pF treble cap, 1 MOhm Treble pot, two 0.02 uF "
+            "caps, and a 1 MOhm Bass pot wired as a three-terminal divider to "
+            "ground across the 10 kOhm foot resistor — the predecessor of the "
+            "AC30 Top Boost stack), plus Channel 2's 2 MOhm single-knob blend "
+            "(500 pF treble bypass and 0.005 uF cut). No lab model.",
     "s1484": "One Bass + Treble network per channel, the same network drawn twice between "
              "V1 and V2: 100 kOhm into a 1 MOhm Bass pot bridged by 0.0015 uF and 0.02 uF "
              "with a 68 kOhm foot, 100 kOhm from the Bass wiper to the top of the Volume "

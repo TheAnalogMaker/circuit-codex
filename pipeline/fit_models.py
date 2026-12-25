@@ -973,6 +973,42 @@ Cak A K 4p
 """
     (MODELS_DIR / "gz34.inc").write_text(txt)
 
+    # ---- 5V4G: indirectly-heated full-wave octal rectifier (Gibson GA-77
+    #      Vanguard). The RCA 5V4-G data sheet (Sept. 2, 1941) tabulates no
+    #      single per-plate voltage-drop number — only whole-rectifier operation
+    #      curves (92C-6090R1) and the per-plate AVERAGE PLATE CHARACTERISTIC
+    #      (92C-6110, "ONE PLATE ONLY", Ef = 5.0 V). The anchor below is READ
+    #      from the solid (measured) portion of chart 92C-6110 at the 20 V grid
+    #      line (below the dashed extension above ~22 V), and is recorded as a
+    #      graph-read anchor in reference/tubes/5v4g.yaml. Cross-curve checks
+    #      against the same chart: 16 V -> 104 mA vs ~105 mA (-1%), 28 V ->
+    #      240 mA vs ~240 mA (+0.1%), 40 V -> 410 mA vs ~400 mA (+2.5%),
+    #      48 V -> 539 mA vs ~525 mA (+2.7%).
+    perv_5v4 = fit_rectifier_perveance(v_drop=20.0, i_at_drop=145e-3)
+    src_5v4 = ("RCA 5V4-G data sheet, Sept. 2, 1941 (Full-Wave High-Vacuum "
+               "Rectifier), average plate characteristic 92C-6110; "
+               "https://frank.pocnet.net/sheets/049/5/5V4G.pdf")
+    txt = common_header("5V4G full-wave rectifier (ONE plate unit — instantiate twice)",
+                        "Va=20 V -> Ia=145 mA per plate (read from the solid portion of "
+                        "average plate characteristic 92C-6110)",
+                        ["Child's-law diode: I = PERV * V^1.5; PERV fitted to the curve anchor.",
+                         "GRAPH-READ anchor, not a tabulated point: the RCA 5V4-G sheet prints",
+                         "no per-plate drop table, only chart 92C-6110 and whole-rectifier",
+                         "operation curves (92C-6090R1). Read on the 20 V grid line from the",
+                         "solid (measured) curve, below the dashed extension. Fits the rest",
+                         "of 92C-6110 (16..48 V) within about +/-3%.",
+                         "Indirectly heated octal rectifier (basing 5L, 5.0 V / 2.0 A heater",
+                         "with cathode tied internally to pin 8).",
+                         "Node order: A K (anode, cathode)"],
+                        source=src_5v4) + f"""
+.subckt 5V4G A K
+* fitted: PERV={perv_5v4:.6g} EX=1.5
+Bd A K I=pow(uramp(V(A,K)),1.5)*{perv_5v4:.6g}
+Cak A K 4p
+.ends 5V4G
+"""
+    (MODELS_DIR / "5v4g.inc").write_text(txt)
+
     # ---- 5U4G: tube drop ~50 V at 200 mA per plate (RC-19 average characteristic)
     perv_5u4 = fit_rectifier_perveance(v_drop=50.0, i_at_drop=200e-3)
     txt = common_header("5U4G full-wave rectifier (ONE plate unit — instantiate twice)",
@@ -1055,6 +1091,7 @@ Cak A K 4p
     print(f"  7199T: MU={t7199.mu:g} KP={t7199.kp:.6g} KG1={t7199.kg1:.6g}")
     print(f"  EZ81:  PERV={perv_ez:.6g}")
     print(f"  GZ34:  PERV={perv_gz:.6g}")
+    print(f"  5V4G:  PERV={perv_5v4:.6g}")
     print(f"  5U4G:  PERV={perv_5u4:.6g}")
     print(f"  83:    VARC={v_arc:g} IREF={i_arc:g} VSOFT={v_soft:g} (mercury-vapour arc)")
     # Counted, not hard-coded: the literal here read "19" while the directory held

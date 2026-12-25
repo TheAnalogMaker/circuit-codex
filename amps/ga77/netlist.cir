@@ -1,0 +1,106 @@
+* GA-77 (Gibson GA-77 Vanguard-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
+* values of the undated Gibson drawing titled "Gibson GA-77 Vanguard" (see
+* meta.yaml). No drawing reproduced.
+*
+* Designators are functional (the corpus's own) for passive parts; bottle names
+* (V1–V6) and rotary switch sections (S1A/S1B) match the drawing.
+*
+* DC conventions:
+*   - Reservoir node BP0 (V6 5V4G cathode) is driven at its printed +430 V, and
+*     the negative bias rail NBIAS ("-50V SOURCE") is driven at its printed
+*     -50 V. Every downstream rail ("A", "B", "C") and every stage node is
+*     DERIVED from those two sources.
+*   - Filter choke L1 (3 H, DCR not printed) is modelled as RCHOKE = 80 Ohm
+*     (estimate, matching the printed 430 -> 425 V drop at ~55 mA total draw).
+*   - Output-transformer primary DCR is omitted, so both 5881 plates sit on BPA
+*     (the drawing prints 425 V on the screens/CT and 420 V on the plates; that
+*     5 V half-primary drop is carried as output_plate_chart: 420 in
+*     voltages.yaml).
+*   - Switched input jacks J1–J4 are modelled with nothing plugged in: J2/J4's
+*     normalling contacts ground their tips (shorting the 1 MOhm leaks RG1/RG2)
+*     and J1/J3's normalling contacts tie their tips to J2/J4, placing both
+*     68 kOhm stoppers per channel from grid to ground.
+*   - Unprinted resistor values on V3B (split-load cathodyne): the archived
+*     drawing leaves both V3B's self-bias cathode resistor (RKA) and its grid
+*     leak (RGPI) unlabeled. RKA is entered at a 1.5 kOhm estimate (matching
+*     V2A/V3A's 1.5 kOhm cathodes and reproducing V3B's printed 205 V plate to
+*     0.2%); RGPI is entered at 1 MOhm (zero DC grid current in v0 models, so
+*     its value moves no operating point).
+*   - V2A's cathode bypass electrolytic (CK2) carries no printed value on the
+*     drawing and is DC-open, so it is omitted from the DC deck.
+*   - RG3 (V2A grid return via RM1/RM2 and VR1/VR3) and RG4 (V3A grid return
+*     via Treble VR4 and Bass VR5) stand in for the passive control paths to
+*     ground; no DC grid current flows, so neither value moves the operating
+*     point. Standby mute switch S1B is open in Position 3 (ON).
+.include models/12ay7.inc
+.include models/12ax7.inc
+.include models/12au7.inc
+.include models/5881.inc
+
+VBP0 BP0 0 DC 430
+VBIAS NBIAS 0 DC -50
+
+* --- B+ filter ladder: 430 V reservoir -> 3 H choke -> A -> 10k -> B -> 10k -> C
+RCHOKE BP0 BPA 80
+RD1 BPA BPB 10k
+RD2 BPB BPC 10k
+
+* --- V1 12AY7: two channels, shared 820 Ohm / 20 uF cathode -----------------
+* Unplugged switched input jacks put both 68 kOhm stoppers per channel to GND.
+R1s G1A 0 68k
+R2s G1A 0 68k
+RL1 BPC P1A 100k
+XV1A P1A G1A K1 12AY7
+
+R3s G1B 0 68k
+R4s G1B 0 68k
+RL2 BPC P1B 100k
+XV1B P1B G1B K1 12AY7
+
+RK1 K1 0 820
+CK1 K1 0 20u
+
+* --- V2 12AX7: mixing gain stage (V2A) + direct-coupled cathode follower (V2B)
+* V2A cathode bypass CK2 has no printed value on the drawing and is DC-open.
+* V2B cathode feeds the tone stack through 50 pF (CT3) and 100 kOhm (RS1) into
+* two 0.02 uF blocking caps (CB1, CB2), drawing zero DC current.
+RG3 G2A 0 270k
+RL3 BPC P2A 100k
+XV2A P2A G2A K2A 12AX7
+RK2 K2A 0 1.5k
+
+XV2B BPC P2A K2B 12AX7
+RKCF K2B 0 56k
+
+* --- V3A 12AU7: post-tone-stack driver + 100 kOhm speaker NFB ----------------
+* Grid returns to 0 V DC through Treble VR4 and Bass VR5; 50 Ohm presence pot
+* VR6 + 0.1 uF CP1 are DC-open. RNF (100 kOhm) returns to the grounded 8 Ohm OT
+* secondary, sitting in DC parallel with RK3 (1.5 kOhm).
+RG4 G3A 0 1meg
+RL4 BPB P3A 100k
+XV3A P3A G3A K3A 12AU7
+RK3 K3A 0 1.5k
+RNF K3A 0 100k
+
+* --- V3B 12AU7: split-load cathodyne phase inverter --------------------------
+* RKA and RGPI are drawn without printed values on the factory sheet: RKA is
+* estimated at 1.5 kOhm (matches V3B's printed 205 V plate) and RGPI at 1 MOhm.
+CC3 P3A G3B 0.02u
+RL5 BPB P3B 56k
+XV3B P3B G3B K3B 12AU7
+RKA K3B J3B 1.5k
+RKB J3B 0 56k
+RGPI G3B J3B 1meg
+
+* --- V4, V5 5881: fixed-bias push-pull output pair ---------------------------
+* Screens sit directly on node "A" (BPA) with the OT centre tap; plates sit on
+* BPA (OT primary DCR omitted). Cathodes grounded directly.
+CC4 P3B NG4 0.1u
+CC5 K3B NG5 0.1u
+RGL4 NG4 NBIAS 220k
+RGL5 NG5 NBIAS 220k
+RS4 NG4 G4 1.5k
+RS5 NG5 G5 1.5k
+XV4 BPA BPA G4 0 5881
+XV5 BPA BPA G5 0 5881
