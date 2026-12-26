@@ -35,7 +35,7 @@ heaters_unsourced: >-
   and letters the 12AX7 and 12AU7 heaters 4,5 and 9, but it does not draw which
   leg reaches which pin at the other valves.
 
-caption: "A derived layout: JMI published no board-layout drawing for the AC15, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's tag-strip construction. Every value comes from the parts list, which is read from JMI drawing OA/031. The Vibrato/Tremolo channel is left off this board: only its three valve sockets, their heaters and its volume control appear here, and the schematic draws the rest. The Brilliance switch and its 250 pF cap and the mains wiring are not drawn. Each input jack has a contact that this board cannot show: with nothing plugged in, input 1's grounds its tip and input 2's rests on input 1's tip. The 6.3 V heater chain (green twisted pair — mains transformer, EZ81, the two EL84s, the phase inverter, the three vibrato valves, the EF86) runs in the order a builder would wire it; the EZ81 is indirectly heated and sits on the same 6.3 V winding as the rest. Not a trace or a reproduction of any drawing."
+caption: "A derived layout: JMI published no board-layout drawing for the AC15, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's tag-strip construction. Every value comes from the parts list, which is read from JMI drawing OA/031. The Vibrato/Tremolo channel is left off this board: only its three valve sockets, their heaters and its volume control appear here, and the schematic draws the rest. The Brilliance switch and its 250 pF cap and the mains wiring are not drawn. Each input jack has a contact that this board cannot show: with nothing plugged in, input 1's grounds its tip and input 2's rests on input 1's tip. OA/031 prints no wire colours, so the leads are drawn plain and the transformer leads are named by function. The 6.3 V heater chain (twisted pair, drawn green as on this site's other boards — mains transformer, EZ81, the two EL84s, the phase inverter, the three vibrato valves, the EF86) runs in the order a builder would wire it; the EZ81 is indirectly heated and sits on the same 6.3 V winding as the rest. Not a trace or a reproduction of any drawing."
 source:
   desc: "JMI drawing OA/031, \"VOX AC.15 amplifier circuit No. 3\" (29-4-60) — layout DERIVED from that circuit drawing; JMI published no board-layout sheet for the AC15 and none was located"
   url: "https://www.voxac30.org.uk/vox_ac15_third_circuit.html"
@@ -116,14 +116,15 @@ bus:
 runs:
   # === PT secondary → EZ81 → reservoir → choke → the +315 V rail ==============
   # The four PT pigtails stack ~14 px apart, so each leaves on its own row and
-  # drops in its own column before diving — no two read as one wire.
-  - { from: T1.red1, to: V8.pin1, via: [[-1.7, 0.169], [-1.7, 2.52], [1.7, 2.52]] }
-  - { from: T1.red2, to: V8.pin7, via: [[-1.4, 0.29], [-1.4, 3.05], [3.9, 3.05], [3.9, 2.25]] }
-  - { from: T1.red-yellow, to: [1.45, 0.2], via: [[-1.1, 0.41], [-1.1, 1.2], [0.2, 1.2]] }
-  - { from: V8.pin3, to: CR1.a, color: red, via: [[1.55, 1.62], [0.42, 1.62], [0.42, 0.34]] }
+  # drops in its own column before diving — no two read as one wire. Every lead
+  # is named by its function: OA/031 prints no wire colours.
+  - { from: T1.ha, to: V8.pin1, via: [[-1.7, 0.169], [-1.7, 2.52], [1.7, 2.52]] }
+  - { from: T1.hb, to: V8.pin7, via: [[-1.4, 0.29], [-1.4, 3.05], [3.9, 3.05], [3.9, 2.25]] }
+  - { from: T1.ct, to: [1.45, 0.2], via: [[-1.1, 0.41], [-1.1, 1.2], [0.2, 1.2]] }
+  - { from: V8.pin3, to: CR1.a, via: [[1.55, 1.62], [0.42, 1.62], [0.42, 0.34]] }
   - { from: CR1.b, to: [1.45, 1] }
   - { from: CR1.a, to: CH1.hi, via: [[1.3, -0.42], [5.9, -0.42]] }
-  - { from: CH1.lo, to: CR2.a, color: red, via: [[6.9, -0.52], [2.3, -0.52]] }
+  - { from: CH1.lo, to: CR2.a, via: [[6.9, -0.52], [2.3, -0.52]] }
   - { from: CR2.b, to: [1.45, 2] }
   - { from: CF1.b, to: [1.45, 5] }
   - { from: CF2.b, to: [1.45, 8] }
@@ -131,11 +132,11 @@ runs:
   # === +315 V rail (BP1): filter can, OT centre tap, both screen stoppers, and
   # the two droppers. The backbone rides the top lane at row -0.30; each tap
   # leaves its shared eyelet on its own bearing. ==============================
-  - { from: T2.red, to: CR2.a, color: red, via: [[23.42, -0.62], [2, -0.62]] }
-  - { from: CR2.a, to: RD1.a, color: red, via: [[2.36, -0.3], [3.7, -0.3]] }
-  - { from: RD1.a, to: RD2.a, color: red, via: [[4.3, -0.3], [6.7, -0.3]] }
-  - { from: RD2.a, to: RSC1.a, color: red, via: [[7.35, -0.3], [10.65, -0.3]] }
-  - { from: RSC1.a, to: RSC2.a, color: red, via: [[11.35, 0.28], [13.65, 0.28]] }
+  - { from: T2.ct, to: CR2.a, via: [[23.42, -0.62], [2, -0.62]] }
+  - { from: CR2.a, to: RD1.a, via: [[2.36, -0.3], [3.7, -0.3]] }
+  - { from: RD1.a, to: RD2.a, via: [[4.3, -0.3], [6.7, -0.3]] }
+  - { from: RD2.a, to: RSC1.a, via: [[7.35, -0.3], [10.65, -0.3]] }
+  - { from: RSC1.a, to: RSC2.a, via: [[11.35, 0.28], [13.65, 0.28]] }
 
   # === channel rails: BPN and BPPI run in the sub-board corridor, each in its
   # own lane, so they clear the output-transformer pigtails and the pot lugs ===
@@ -151,14 +152,14 @@ runs:
   - { from: RST2.b, to: V4.pin2, via: [[23.4, 0.55], [23.4, 2.95], [19, 2.44]] }
   - { from: RGL1.b, to: [1.45, 18] }
   - { from: RGL2.b, to: [1.45, 23] }
-  - { from: V3.pin7, to: T2.blue, via: [[13.1, 1.6], [13.1, -0.44], [23.6, -0.44]] }
-  - { from: V4.pin7, to: T2.brown, via: [[21.6, 1.55], [21.6, -0.9], [23.8, -0.9]] }
+  - { from: V3.pin7, to: T2.pa, via: [[13.1, 1.6], [13.1, -0.44], [23.6, -0.44]] }
+  - { from: V4.pin7, to: T2.pb, via: [[21.6, 1.55], [21.6, -0.9], [23.8, -0.9]] }
   - { from: V3.pin3, to: R22.a, via: [[10.3, 1.62], [25.05, 1.62], [25.05, 0.4]] }
   - { from: V4.pin3, to: R22.a, via: [[18.85, 1.7], [18.85, 3.15], [25.4, 3.15], [25.4, 0.45]] }
   - { from: R22.a, to: CKO.a }
   - { from: R22.b, to: [1.45, 26] }
   - { from: CKO.b, to: [1.45, 27] }
-  - { from: T2.green, to: JSPK1.tip, via: [[24.19, -0.52], [26.387, -0.52], [26.2, 1.9], [24.171, 1.9]] }
+  - { from: T2.sec, to: JSPK1.tip, via: [[24.19, -0.52], [26.387, -0.52], [26.2, 1.9], [24.171, 1.9]] }
   - { from: JSPK1.sleeve, to: [1.45, 22.4], via: [[23.75, 1.9]] }
 
   # === phase inverter: anodes → couplers, grids, the tail ======================
@@ -223,7 +224,7 @@ runs:
   # The EZ81 is indirectly heated and sits on the same 6.3 V winding as the rest
   # (unlike the directly-heated American rectifiers elsewhere in this corpus).
   # Twisted runs land only on heater pins (noval 4/5) — validated by the render.
-  - { from: T1.green, to: V8.pin4, style: twisted, via: [[-1.2, 4], [2.6, 4]] }
+  - { from: T1.fil, to: V8.pin4, style: twisted, via: [[-1.2, 4], [2.6, 4]] }
   - { from: V8.pin5, to: V3.pin4, style: twisted, via: [[2.6, 4.02], [11.5, 4.02]] }
   - { from: V3.pin5, to: V4.pin4, style: twisted, via: [[11.5, 4.04], [20, 4.04]] }
   - { from: V4.pin5, to: V2.pin4, style: twisted, via: [[20, 4.06], [34, 4.06]] }
@@ -250,9 +251,9 @@ net_map:
   anchors:
     # The netlist omits output-transformer primary DCR, so both EL84 anode nodes
     # and the primary centre tap collapse onto the +315 V rail.
-    T2.blue:  BP1    # OT primary, V3 anode lead
-    T2.brown: BP1    # OT primary, V4 anode lead
-    T2.red:   BP1    # OT primary centre tap → the rail
+    T2.pa:  BP1    # OT primary, V3 anode lead
+    T2.pb: BP1    # OT primary, V4 anode lead
+    T2.ct:   BP1    # OT primary centre tap → the rail
     JSPK1: "0"       # speaker jack — OT-secondary DCR folded into ground
     # With nothing plugged in, input 1's contact grounds its tip and input 2's
     # contact ties its tip to input 1's. The board has no terminal for a contact,

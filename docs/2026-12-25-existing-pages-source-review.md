@@ -55,6 +55,7 @@ Our page had taken many details from a later redraw of this circuit and presente
 - Speed is a three-position switch, not a control. Depth is 500 kΩ with 150 kΩ to earth. The two-position tone
   switch does not exist.
 - The drawing shows no standby switch, pilot lamp or second speaker jack. They have been removed.
+- The board drawing gave colours to the transformer leads. The drawing prints none, so they are now plain.
 - The mains fuse is 3 A, not 2 A. The high-tension winding is 120 mA, not 130 mA. Several capacitors had
   modern values: 33 µF for 32 µF, 0.0047 µF for 0.005 µF, 0.0022 µF for 0.002 µF and 0.022 µF for 0.02 µF.
 
