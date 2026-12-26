@@ -1,0 +1,83 @@
+* 5B5 (TV-front Tweed Pro-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "PRO-AMP" schematic (indexed as Model 5B5; see meta.yaml sources);
+* no factory drawing reproduced.
+*
+* DC conventions and assumptions:
+*  - B+1 = 370 V INPUT ASSUMPTION. The 5B5 schematic prints no DC voltages or
+*    power-transformer secondary voltage. 370 V is the reservoir voltage
+*    printed on the later cathode-biased 5D5 Pro layout (5U4G rectifier, no
+*    choke, two 10 kOhm droppers, 250 Ohm 10 W shared cathode resistor) and on
+*    the 5D4 Super. Neither prints a power-transformer number, so a real 5B5
+*    (transformer #6516) may differ. All downstream
+*    nodes are DERIVED by simulation and recorded for reference only.
+*  - Output-transformer primary DCR is omitted (V4 and V5 plates sit on BP1).
+*  - V1 and V2 are octal 6SC7 dual triodes with paralleled plates and directly
+*    grounded common cathodes, grid-leak biased through 5 MOhm leaks. Because
+*    the clean-room 6SC7 model carries no grid-current path
+*    (models/METHODOLOGY.md), G1A/G1B/G2A/G2B settle at 0 V instead of a real
+*    tube's small negative contact bias, pulling P1 and P2 artificially low
+*    (~45.7 V) and slightly raising current through RD2 (see notes.md).
+*  - V3 is a common-cathode 6SC7 paraphase phase inverter (shared 2.5 kOhm
+*    cathode resistor, 250 kOhm plates bridged by 100 pF, 250 kOhm / 7 kOhm
+*    paraphase divider feeding V3B grid).
+*  - V4 and V5 (lettered 6L6 on the factory sheet) use models/5881.inc per
+*    reference/tubes/6l6g.yaml.
+*  - Both 1 MOhm volume pots (VR1, VR2) connect directly between mixing node
+*    G3A and ground at DC (their wipers are capacitor-isolated by CC1/CC2, and
+*    VR3 is DC-isolated on both ends by CT2 and CT1), so RV1 and RV2 represent
+*    their full tracks.
+*  - DC-open caps are modeled where both leads land on a named DC node.
+*    Input couplers (C1–C4), preamp couplers (CC1–CC2), tone caps (CT1–CT2),
+*    and power-supply filter cans (CF1–CF4) stay out.
+*  - Heaters, mains fuse/switch, line cap, and loudspeaker are not modeled.
+.include models/6sc7.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 370
+
+* Power rail — two 10 kOhm droppers, no choke (CF1||CF2 = 40 uF reservoir)
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+
+* V1 6SC7 — paralleled plates, grounded common cathode, 5 MOhm grid leaks
+RL1 BP3 P1 250k
+XV1A P1 G1A 0 6SC7
+XV1B P1 G1B 0 6SC7
+RG1 G1A 0 5meg
+RG2 G1B 0 5meg
+
+* V2 6SC7 — paralleled plates, grounded common cathode, 5 MOhm grid leaks
+RL2 BP3 P2 250k
+XV2A P2 G2A 0 6SC7
+XV2B P2 G2B 0 6SC7
+RG3 G2A 0 5meg
+RG4 G2B 0 5meg
+
+* Volume-pot tracks returning mixing node G3A to ground at DC
+RV1 G3A 0 1meg
+RV2 G3A 0 1meg
+
+* V3 6SC7 — common-cathode paraphase phase inverter
+RL3 BP3 P3A 250k
+RL4 BP3 P3B 250k
+XV3A P3A G3A K3 6SC7
+XV3B P3B G3B K3 6SC7
+RK3 K3 0 2.5k
+
+* Paraphase voltage divider (250k / 7k from V4 grid; 250k leak from V5 grid)
+RPA G4 G3B 250k
+RPT G3B 0 7k
+RPB G5 0 250k
+
+* V4 and V5 6L6G (printed 6L6) push-pull output pair (shared 250 R 10 W cathode)
+XV4 BP1 BP2 G4 K66 5881
+XV5 BP1 BP2 G5 K66 5881
+RKO K66 0 250
+
+* DC-open caps with both leads on named DC nodes
+CK3 K3 0 25u
+CKO K66 0 25u
+CFP P3A P3B 100p
+CC3 P3A G4 0.05u
+CC4 P3B G5 0.05u

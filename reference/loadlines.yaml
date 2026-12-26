@@ -92,6 +92,34 @@ stages:
     or impedance printed)
   sim_ip_ma: 31.4823
   sim_ig2_ma: 2.6947
+- amp: '5b5'
+  name_style: TV-front Tweed Pro-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 370.0
+  screen_node: BP2
+  screen_v: 291.102
+  cathode_node: K66
+  cathode_v: 22.288
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: '2587 — Factory item 14 (Output transformer #2587): push-pull center-tapped primary
+    to V4/V5 plates and B+1; secondary wired directly to the speaker voice coil with neither secondary
+    lead grounded. No impedance ratio or primary DCR is printed'
+  sim_ip_ma: 41.9195
+  sim_ig2_ma: 2.6559
 - amp: '5c1'
   name_style: Wide-panel Champ-style
   tube: '6V6GT'
