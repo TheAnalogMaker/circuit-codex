@@ -1,0 +1,44 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ga30rvt"
+name_style: "Gibson GA-30RVT Invader-style"
+family: other
+era:
+  # The factory "GA-30RVT" drawing prints no date and no revision code; the
+  # 1962-1967 production span and "Invader" model name come from the Blue Book
+  # of Guitar Values (cited below). That reference dates separate bass and
+  # treble for each channel from late 1963, and this drawing has them.
+  start: 1962
+  end: 1967
+wattage: 25
+tubes: [6EU7, 6EU7, 6EU7, 12AU7, 7591, 7591, 12AU7, 6EU7, 0A2]
+topology:
+  rectifier: { kind: solid-state, type: "2×DI-57" }
+  bias: fixed
+  phase_inverter: cathodyne
+  tone_stack: per-channel-tb   # each channel carries Bass (10 MΩ-RA), bridged-T Mid (250 kΩ-A), Loudness (500 kΩ-A) and a plate-to-cathode Treble control (1 MΩ 30% RA) around V2
+sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
+  V7B: "excluded — tremolo lamp driver (12AU7, pins 1–3): drives the LDR-1 incandescent bulb off the regulated +150 V rail through an adjustable 500 Ω wirewound control (R66); neither the bulb's hot resistance nor the trim setting is printed, and its grid is driven by the excluded oscillator"
+  V8B: "excluded — tremolo phase-shift oscillator (6EU7, pins 7–9): the figures printed for a running three-stage RC phase-shift oscillator (C40–C42, R70–R73, foot switch SW3) are averages (110 V plate, −0.2 V grid) that a static DC operating point does not give"
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: sequential   # the drawing numbers its parts R1–R75 and C1–C43 (skipping C24–C26 and C32); can/switch/diode sections are written C23a, SW1a, D2a here
+  notation: us
+sources:
+  - desc: "Gibson, factory schematic titled \"GA-30RVT\" (undated). Supplies the component values and designators (R1–R75, C1–C43 skipping C24–C26 and C32, SW-1A–1D, SW-2/SW-3, T1–T3, L1, D1, D2A/D2B, NE1/NE2, LDR-1, SP1 10-inch 8 Ω, SP2 12-inch 8 Ω, Monitor Jack), the chassis tube-location inset (V1–V3 and V8 6EU7, V4 and V7 12AU7, V5 and V6 7591, V9 0A2), printed pin numbers on every valve, the parts legend (SW-78 rotary switch, SW-82403 push-push foot switches, TF-100P power transformer, TF-P-6417-1 output transformer, TF-E-6400 reverb transformer, TF-3021-H filter choke, DI-71B 600 PIV 250 mA bias diode, DI-57 1200 PIV 250 mA HV rectifiers, CBA-811-3701 250 kΩ C2 Audio, CBA-811-3707 500 kΩ C2 Audio, CBA-811-3710 10 MΩ C3 RA, CBA-811-3711 1.5 MΩ C3 RA, CBA-813-4001 1 MΩ 30% RA, CB-23391 500 Ω WW), 110–125 V 50–60 Hz mains with a 2 A fuse, 630 V AC CT HT and 6.3 V AC CT heater windings, and DC voltage annotations across the circuit (+400 to −18.4 V). Prints no date, no output wattage, no resistor wattages, no capacitor voltage ratings, no transformer or choke winding resistances or impedances, and no meter specification. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/gibsonamps/ga30rvt.pdf"
+  - desc: "Blue Book of Guitar Values, \"Gibson Electric Tube Amplifiers: GA (GA-25 - GA-50) Series\". Supplies the GA-30RVT Invader model name, 25 W output rating, 1962–1967 production span, 12-inch and 10-inch speakers, and late-1963 control revision."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-25-ga-50-series/models"
+  - desc: "RCA, 0A2 data sheet (DATA 1, Nov. 5, 1954; DATA 2, Dec. 30, 1947), \"Voltage Regulator, Miniature Glow-Discharge Type\". Supplies the 5BO 7-pin miniature basing (pins 1/5 anode, pins 2/4/7 cathode, pins 3/6 internal connection), 151 V average operating drop, 2 V average regulation across 5–30 mA, and 185 V minimum starting supply behind the site's CC0 0A2 model."
+    url: "https://frank.pocnet.net/sheets/049/0/0A2.pdf"
+  - desc: "RCA, 6EU7 data sheet (DATA 1–2, 8-60), \"High-Mu Twin Triode\". Supplies the Class A1 operating points and 9LS basing for V1, V2, V3 and V8."
+    url: "https://frank.pocnet.net/sheets/049/6/6EU7.pdf"
+  - desc: "RCA, 12AU7A data sheet (DATA 1, 7-61). Supplies the operating-point anchor and 9A basing for V4 and V7."
+    url: "https://frank.pocnet.net/sheets/049/1/12AU7A.pdf"
+  - desc: "Tung-Sol, 7591 data sheet (March 1, 1961, plate #6125). Supplies the operating-point anchor and 8KG basing for V5 and V6."
+    url: "https://frank.pocnet.net/sheets/127/7/7591.pdf"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

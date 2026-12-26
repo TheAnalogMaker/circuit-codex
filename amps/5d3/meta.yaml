@@ -13,7 +13,7 @@ topology:
   phase_inverter: paraphase
   tone_stack: single-knob
 lineage:
-  derived_from: []   # 5C3 is the direct ancestor — edge added when amps/5c3 lands
+  derived_from: ["5c3"]
   influenced: ["5e3"]   # the narrow-panel 5E3 replaces this circuit's paraphase with a cathodyne
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)

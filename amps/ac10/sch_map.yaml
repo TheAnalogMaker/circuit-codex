@@ -1,0 +1,13 @@
+# amps/ac10/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code. See docs/schematic-nets.md.
+
+anchors:
+  T2.1: BP1                # OT primary, V4 anode-stopper end — primary DCR omitted
+  T2.2: BP1                # OT primary centre tap (post-choke rail B+1)
+  T2.3: BP1                # OT primary, V5 anode-stopper end
+
+element_pins:
+  RAMP: [VR1.1, VR1.3]     # Tremolo Amplitude 500 kOhm linear rheostat (SBOT -> GND)
+
+open_switches:
+  SW2: "OS/008 draws the external On-Off Tremolo Footswitch open (tremolo off); closing it grounds RP2 to complete the three-stage phase-shift ladder."

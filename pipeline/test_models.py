@@ -202,6 +202,12 @@ def main() -> int:
     failures += check("6SC7", "Ia", r["ia0"], 2.0e-3, TOL_I)
     failures += check("6SC7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1325e-6, TOL_GM)
 
+    print("6J5 @ Va=250, Vg=-8:")
+    r = run_bench(TRIODE_BENCH.format(name="6J5", inc=MODELS / "6j5.inc",
+                                      vp=250, vg=-8, vg_hi=-7.95, vg_lo=-8.05))
+    failures += check("6J5", "Ia", r["ia0"], 9.0e-3, TOL_I)
+    failures += check("6J5", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2600e-6, TOL_GM)
+
     print("6SL7GT @ Va=250, Vg=-2:")
     r = run_bench(TRIODE_BENCH.format(name="6SL7GT", inc=MODELS / "6sl7gt.inc",
                                       vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
@@ -374,6 +380,27 @@ def main() -> int:
                                       vg_hi=-0.95, vg_lo=-1.05))
     failures += check("ECF82T", "Ia", r["ia0"], 13.5e-3, TOL_I)
     failures += check("ECF82T", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 7500e-6, TOL_GM)
+
+    # 12DW7 / 7247: dissimilar dual-triode bottle — both subckts live in models/12dw7.inc.
+    print("12DW7A @ Va=250, Vg=-2 (Section #1, high-mu, pins 6/7/8):")
+    r = run_bench(TRIODE_BENCH.format(name="12DW7A", inc=MODELS / "12dw7.inc",
+                                      vp=250, vg=-2.0,
+                                      vg_hi=-1.95, vg_lo=-2.05))
+    failures += check("12DW7A", "Ia", r["ia0"], 1.2e-3, TOL_I)
+    failures += check("12DW7A", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1600e-6, TOL_GM)
+
+    print("12DW7A @ Va=100, Vg=-1 (second tabulated Class A1 point):")
+    r = run_bench(TRIODE_BENCH.format(name="12DW7A", inc=MODELS / "12dw7.inc",
+                                      vp=100, vg=-1.0,
+                                      vg_hi=-0.95, vg_lo=-1.05))
+    failures += check("12DW7A", "Ia @ 100V/-1V", r["ia0"], 0.5e-3, TOL_I)
+
+    print("12DW7B @ Va=250, Vg=-8.5 (Section #2, medium-mu, pins 1/2/3):")
+    r = run_bench(TRIODE_BENCH.format(name="12DW7B", inc=MODELS / "12dw7.inc",
+                                      vp=250, vg=-8.5,
+                                      vg_hi=-8.45, vg_lo=-8.55))
+    failures += check("12DW7B", "Ia", r["ia0"], 10.5e-3, TOL_I)
+    failures += check("12DW7B", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2200e-6, TOL_GM)
     print("EZ80 @ Va=22.81 (per anode, implied by Philips 4-row system fit):")
     r = run_bench(RECT_BENCH.format(name="EZ80", inc=MODELS / "ez80.inc", va=22.81))
     failures += check("EZ80", "Ia", r["ia0"], 90e-3, TOL_I)
@@ -413,6 +440,15 @@ def main() -> int:
     failures += check("83", "Vdrop @ 225 mA rated", r["v_rated"], 15.0, TOL_I)
     failures += check("83", "Vdrop @ 22.5 mA", r["v_low"], 15.0, TOL_ARC)
     failures += check("83", "Vdrop @ 1 A peak", r["v_peak"], 15.0, TOL_ARC)
+
+    print("0A2 glow-discharge regulator (RCA DATA 1: 151 V av., 2 V reg. 5-30 mA):")
+    r = run_bench(ARC_RECT_BENCH.format(name="0A2", inc=MODELS / "0a2.inc",
+                                        i_rated="17.5m", i_low="5m", i_peak="30m",
+                                        v_guess=151))
+    failures += check("0A2", "Vreg @ 17.5 mA mid", r["v_rated"], 151.0, TOL_I)
+    failures += check("0A2", "Vreg @ 5 mA min", r["v_low"], 150.0, TOL_I)
+    failures += check("0A2", "Vreg @ 30 mA max", r["v_peak"], 152.0, TOL_I)
+    failures += check("0A2", "dV (5-30 mA)", r["v_peak"] - r["v_low"], 2.0, TOL_I)
 
     if failures:
         print(f"\n{len(failures)} anchor check(s) FAILED: {', '.join(failures)}")

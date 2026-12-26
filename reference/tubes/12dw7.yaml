@@ -1,0 +1,112 @@
+tube: "12dw7"
+name: "12DW7"
+also_known_as: ["7247", "ECC832"]
+role: >-
+  Dissimilar nine-pin miniature double triode on the standard 9A base: Section #1
+  (pins 6, 7 and 8) is a high-mu (µ=100) 12AX7-class triode, while Section #2
+  (pins 1, 2 and 3) is a medium-mu (µ=17) 12AU7-class triode. Ampeg used a
+  12DW7 as V3 in the B-15S Portaflex, pairing the medium-mu half as a
+  bootstrapped mixer cathode follower feeding the external-amp jack with the
+  high-mu half as the feedback-loop voltage driver ahead of the 12AU7 phase
+  inverter. Because the two sections are electrically dissimilar, this corpus
+  fits each independently (12DW7A and 12DW7B) rather than aliasing another tube.
+model:
+  file: models/12dw7.inc
+  anchor: >-
+    Section #1 (12DW7A, high-µ, pins 6/7/8): Va=250 V, Vg=−2 V → Ia=1.2 mA,
+    gm=1600 µmho AND Va=100 V, Vg=−1 V → Ia=0.5 mA (µ=100);
+    Section #2 (12DW7B, medium-µ, pins 1/2/3): Va=250 V, Vg=−8.5 V →
+    Ia=10.5 mA, gm=2200 µmho (µ=17)
+  anchor_source: >-
+    Tung-Sol 12DW7 Tentative Data, July 1, 1960, Plate #5907, Class A1 amplifier
+    typical operating conditions and characteristics
+  anchor_source_url: https://frank.pocnet.net/sheets/127/1/12DW7.pdf
+  sections:
+    - subckt: 12DW7A
+      kind: triode
+      anchor: "Va=250 V, Vg=−2 V → Ia=1.2 mA, gm=1600 µmho AND Va=100 V, Vg=−1 V → Ia=0.5 mA (µ=100)"
+    - subckt: 12DW7B
+      kind: triode
+      anchor: "Va=250 V, Vg=−8.5 V → Ia=10.5 mA, gm=2200 µmho (µ=17)"
+  note: >-
+    Section #1 (12DW7A, pins 6/7/8) uses the two-point Koren fit holding both
+    tabulated Class A1 operating points (250 V/−2 V and 100 V/−1 V) with µ=100
+    and EX=1.5 fixed. Section #2 (12DW7B, pins 1/2/3) uses a single-anchor fit
+    at the 250 V/−8.5 V Class A1 point with µ=17, EX=1.5 and KVB=300 fixed,
+    matching the 12AU7 treatment. Direct interelectrode capacitances (without
+    shield) are taken directly from the Tung-Sol sheet: Section #1 Cgp=1.7 pF,
+    Cin=1.6 pF, Cout=0.44 pF; Section #2 Cgp=1.5 pF, Cin=1.7 pF, Cout=0.4 pF.
+  known_limitation: >-
+    On Section #1 (12DW7A), unfitted transconductance at the 100 V/−1 V column
+    reads ~800 µmho against 1250 µmho printed. On Section #2 (12DW7B), the
+    unfitted 100 V/0 V column reads 9.08 mA against 11.8 mA printed (−23%,
+    where the sheet's printed amplification factor rises from 17 to 20), and
+    cutoff at 250 V/−24 V reads 16.9 µA against 10 µA printed. No grid-current
+    model; heater not modelled.
+max_ratings:
+  note: >-
+    Design-maximum ratings from the Tung-Sol 12DW7 Tentative Data sheet (July 1,
+    1960, Plate #5907). Plate dissipation is 1.2 W for Section #1 (high-mu,
+    pins 6/7/8) and 3.3 W for Section #2 (medium-mu, pins 1/2/3). The sheet
+    prints a 22 mA cathode-current ceiling and grid-circuit resistance limits
+    only for Section #2 (0.25 MΩ fixed bias, 1.0 MΩ self bias), and DC grid
+    voltage ceilings (0 V positive, −55 V negative) only for Section #1.
+  items:
+    - { label: "Plate voltage, either section", value: "330 V" }
+    - { label: "Plate dissipation, Section #1 (high-µ)", value: "1.2 W" }
+    - { label: "Plate dissipation, Section #2 (medium-µ)", value: "3.3 W" }
+    - { label: "Cathode current, Section #2", value: "22 mA" }
+    - { label: "DC grid voltage, Section #1", value: "0 V positive · −55 V negative" }
+    - { label: "Grid circuit resistance, Section #2", value: "0.25 MΩ fixed bias · 1.0 MΩ self bias" }
+    - { label: "Heater-cathode voltage, heater negative", value: "200 V DC and peak" }
+    - { label: "Heater-cathode voltage, heater positive", value: "100 V DC · 200 V total DC and peak" }
+  limits:
+    plate_dissipation_w: 3.3
+    plate_voltage_v: 330
+  rating_system: design-maximum
+  source: "Tung-Sol 12DW7 Tentative Data, July 1, 1960, Plate #5907 — Ratings (Design Maximum System)"
+  source_url: https://frank.pocnet.net/sheets/127/1/12DW7.pdf
+basing:
+  code: 9A
+  base: noval-b9a
+  view: bottom
+  source: >-
+    Tung-Sol 12DW7 Tentative Data, July 1, 1960, Plate #5907 — "Small Button
+    9 Pin Base · 9A" bottom view and Footnote A: "Section #1 connects to pins
+    6, 7, and 8. Section #2 connects to pins 1, 2, and 3." Identical pinout to
+    12AX7/12AU7, but the two halves are not interchangeable: pins 6/7/8 are the
+    high-µ section and pins 1/2/3 are the medium-µ section.
+  pins:
+    1: { element: plate, unit: 2, hv: true, note: "Section #2 (medium-µ) plate" }
+    2: { element: grid, unit: 2, note: "Section #2 (medium-µ) grid" }
+    3: { element: cathode, unit: 2, note: "Section #2 (medium-µ) cathode" }
+    4: { element: heater }
+    5: { element: heater }
+    6: { element: plate, unit: 1, hv: true, note: "Section #1 (high-µ) plate" }
+    7: { element: grid, unit: 1, note: "Section #1 (high-µ) grid" }
+    8: { element: cathode, unit: 1, note: "Section #1 (high-µ) cathode" }
+    9: { element: heater-ct }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.3
+      legs: [[4, 5], [9]]
+      note: >-
+        Parallel: pins 4 and 5 strapped together as one leg and pin 9 (heater
+        centre tap) as the other, 6.3 V at 0.30 A.
+    - volts: 12.6
+      current_a: 0.15
+      legs: [[4], [5]]
+      unused: [9]
+      note: >-
+        Series: pins 4 and 5 across 12.6 V at 0.15 A with pin 9 unused.
+  source: >-
+    Tung-Sol 12DW7 Tentative Data, July 1, 1960, Plate #5907 — Heater Series
+    12.6 V / 0.15 A, Parallel 6.3 V / 0.30 A, AC or DC; RETMA 9A basing.
+  source_url: https://frank.pocnet.net/sheets/127/1/12DW7.pdf
+used_in: ["b15s"]
+datasheets:
+  - publisher: Tung-Sol
+    designation: 12DW7
+    url: https://frank.pocnet.net/sheets/127/1/12DW7.pdf
+    confidence: high

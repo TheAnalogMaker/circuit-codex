@@ -1,0 +1,74 @@
+* 5C3 (Wide-panel Tweed Deluxe-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Fender
+* "Deluxe" Model 5C3 schematic (page 1) and layout (page 2) (see meta.yaml);
+* no factory drawing reproduced.
+*
+* DC conventions:
+*  - B+1 is driven at +360 V, read from the page 2 layout sheet at the first
+*    16 µF · 450 V reservoir capacitor. All downstream nodes are derived by
+*    simulation.
+*  - Output-transformer primary DCR is omitted, so both 6V6GT plates sit at
+*    B+1 in this netlist (page 2 prints +350 V at both 6V6GT pin 3 plates,
+*    10 V below the reservoir, carried via output_plate_chart in voltages.yaml).
+*    The 5Y3GT rectifier and power transformer are not simulated.
+*  - V1 (6SC7) has its common cathode (pin 6) wired directly to ground with
+*    5 MΩ grid leaks (RG1A, RG1B) behind 0.1 µF · 200 V input couplers
+*    (contact-potential / grid-leak bias; page 2 prints −0.8 V on both grids
+*    and +85 V on both plates). Because the clean-room 6SC7 model has no
+*    grid-current path, G1A and G1B idle at 0 V and pull P1A/P1B down to ~66 V
+*    (reported, not gated — see voltages.yaml and notes.md).
+*  - RV1 and RV2 (1 MΩ each) are the DC tracks of the two wiper-fed volume
+*    controls between V2A's grid (G2A, CW lug) and ground (CCW lug).
+*  - RFB (1 MΩ) returns from the output transformer secondary hot lead to V3's
+*    grid (G3); at DC the grounded secondary (and main speaker jack shunt
+*    contact) holds that end at node 0.
+*  - DC-open capacitors (filter cans, cathode bypasses, output couplers) are
+*    modelled where both leads land on named DC nodes; open at DC, they move
+*    no operating point.
+.include models/6sc7.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 360
+
+* Power-supply filter cans (three 16 µF · 450 V) and two 10 kΩ rail droppers
+CF1  BP1 0 16u
+RD1  BP1 BP2 10k
+CF2  BP2 0 16u
+RD2  BP2 BP3 10k
+CF3  BP3 0 16u
+
+* V1 6SC7 preamp — two channels, common cathode (pin 6) directly grounded
+* V1A (unit 2, pins 2-3-6): two 75 kΩ inputs through 0.1 µF into 5 MΩ leak
+* V1B (unit 1, pins 5-4-6): one direct input through 0.1 µF into 5 MΩ leak
+RL1  BP3 P1A 250k
+RL2  BP3 P1B 250k
+XV1A P1A G1A 0 6SC7
+XV1B P1B G1B 0 6SC7
+RG1A G1A 0 5meg
+RG1B G1B 0 5meg
+
+* V2 6SC7 paraphase phase inverter — shared 2.5 kΩ cathode bypassed by 25 µF
+* V2A (unit 1, pins 5-4-6): driven half; grid returns via VR1 || VR2 tracks
+* V2B (unit 2, pins 2-3-6): inverting half; grid fed by 1 MΩ / 25 kΩ divider
+RL3  BP3 P2A 250k
+RL4  BP3 P2B 250k
+XV2A P2A G2A K2 6SC7
+XV2B P2B G2B K2 6SC7
+RV1  G2A 0 1meg
+RV2  G2A 0 1meg
+RK2  K2 0 2.5k
+CK2  K2 0 25u
+
+* Output couplers, 1 MΩ negative-feedback return, paraphase divider & grid leak
+CC3  P2A G3 0.05u
+CC4  P2B G4 0.05u
+RFB  G3 0 1meg
+RPP1 G3 G2B 1meg
+RPP2 G2B 0 25k
+RGL2 G4 0 250k
+
+* Output stage — 2x 6V6GT push-pull, shared 250 Ω · 5 W cathode bypassed by 25 µF
+XV3   BP1 BP2 G3 KOUT 6V6GT
+XV4   BP1 BP2 G4 KOUT 6V6GT
+RKOUT KOUT 0 250
+CKOUT KOUT 0 25u

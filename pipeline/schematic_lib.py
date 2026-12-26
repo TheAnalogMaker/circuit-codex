@@ -450,6 +450,15 @@ _LIB_TEMPLATE = f"""  (lib_symbols
 # for: verify_schematic_nets.py treats T-N as one DC node (closed, nothing
 # plugged in — the state netlist.cir models), so a grid return drawn through
 # it is checked, not captioned.
+#
+# cx:SP3T and cx:SPDT — one pole of a multi-position switch with every throw
+# drawn, for a source whose switch does more than open and close: the B-15S's
+# six-pole Bass/Flat/Guitar rotary, its 8/4/2 ohm selector and its polarity
+# switch. Pin 1 is the pole; the throws are pins 2, 3(, 4) from top to bottom.
+# The blade rests on the middle throw (SP3T) or the top one (SPDT), so place
+# the throw the source draws selected there. They are not cx:SWITCH: no DC,
+# polarity or winding walk crosses them, and `open_switches` does not take
+# them. An unused throw is an open pin and needs its sch_open_pins.yaml line.
 _LIB_EXTENSIONS = {
     "POT_TAP": f"""    (symbol "cx:POT_TAP" (pin_numbers hide) (pin_names hide) (in_bom yes) (on_board yes)
       (property "Reference" "VR" (at 2.54 1.27 0) {FONT})
@@ -478,6 +487,33 @@ _LIB_EXTENSIONS = {
         {_pin("passive", -5.08, 2.54, 0, 2.54, "T", "1")}
         {_pin("passive", -5.08, -2.54, 0, 2.54, "S", "2")}
         {_pin("passive", -5.08, 0, 0, 2.54, "N", "3")}))""",
+    "SP3T": f"""    (symbol "cx:SP3T" (pin_numbers hide) (pin_names hide) (in_bom yes) (on_board yes)
+      (property "Reference" "SW" (at 0 9.525 0) {FONT})
+      (property "Value" "SW" (at 0 7.62 0) {FONT})
+      (symbol "SP3T_0_1"
+        (circle (center -2.54 0) (radius 0.635) {_STROKE})
+        (circle (center 2.54 5.08) (radius 0.635) {_STROKE})
+        (circle (center 2.54 0) (radius 0.635) {_STROKE})
+        (circle (center 2.54 -5.08) (radius 0.635) {_STROKE})
+        {_poly("(xy -1.905 0) (xy 1.905 0)")}
+        {_poly("(xy 0.889 0.635) (xy 1.905 0) (xy 0.889 -0.635)")})
+      (symbol "SP3T_1_1"
+        {_pin("passive", -5.08, 0, 0, 1.905, "P", "1")}
+        {_pin("passive", 5.08, 5.08, 180, 1.905, "T1", "2")}
+        {_pin("passive", 5.08, 0, 180, 1.905, "T2", "3")}
+        {_pin("passive", 5.08, -5.08, 180, 1.905, "T3", "4")}))""",
+    "SPDT": f"""    (symbol "cx:SPDT" (pin_numbers hide) (pin_names hide) (in_bom yes) (on_board yes)
+      (property "Reference" "SW" (at 0 6.985 0) {FONT})
+      (property "Value" "SW" (at 0 5.08 0) {FONT})
+      (symbol "SPDT_0_1"
+        (circle (center -2.54 0) (radius 0.635) {_STROKE})
+        (circle (center 2.54 2.54) (radius 0.635) {_STROKE})
+        (circle (center 2.54 -2.54) (radius 0.635) {_STROKE})
+        {_poly("(xy -2.091 0.449) (xy 2.091 2.091)")})
+      (symbol "SPDT_1_1"
+        {_pin("passive", -5.08, 0, 0, 1.905, "P", "1")}
+        {_pin("passive", 5.08, 2.54, 180, 1.905, "T1", "2")}
+        {_pin("passive", 5.08, -2.54, 180, 1.905, "T2", "3")}))""",
 }
 
 
@@ -696,6 +732,8 @@ LABEL_DEFAULT = {
     "DIODE_TUBE": (6.0, -6.4),
     "PENTODE": (6.2, -7.6),
     "SWITCH": (-3.4, -6.0),
+    "SP3T": (-3.4, -10.6),
+    "SPDT": (-3.4, -8.0),
     "FUSE": (-3.4, -6.0),
 }
 LABEL_FALLBACK = (2.2, -3.2)
@@ -1345,6 +1383,18 @@ class Sch:
         """Horizontal switch centred at (x, y); returns its (left, right) pin x."""
         self.sym("SWITCH", ref, val, x, y, lx=lx, ly=ly)
         return (x - 5.08, x + 5.08)
+
+    def switch_throws(self, ref: str, val: str, x: float, y: float, throws: int = 3,
+                      lx: float | None = None, ly: float | None = None,
+                      mirror: bool = False) -> dict:
+        """One switch pole with all its throws (cx:SP3T, or cx:SPDT for two).
+        Pole on the left, throws on the right, top to bottom; `mirror=True`
+        puts the pole on the right. The blade rests on the middle throw of
+        three, the top one of two."""
+        lib, dys = ("SP3T", (-5.08, 0.0, 5.08)) if throws == 3 else ("SPDT", (-2.54, 2.54))
+        self.sym(lib, ref, val, x, y, lx=lx, ly=ly, mirror="y" if mirror else "")
+        d = -1 if mirror else 1
+        return {"pole": (x - 5.08 * d, y), "throws": [(x + 5.08 * d, y + dy) for dy in dys]}
 
     def fuse(self, ref: str, val: str, x: float, y: float,
              lx: float = -3.4, ly: float = -6.0) -> tuple:

@@ -92,6 +92,9 @@ def tube_table(root: Path) -> dict[str, tuple[str, int | None]]:
         names = {designation_token(tube.get("name")), designation_token(tube.get("tube")),
                  designation_token(path.stem)}
         names |= {designation_token(a) for a in (tube.get("also_known_as") or [])}
+        for sec in ((tube.get("model") or {}).get("sections") or []):
+            if isinstance(sec, dict) and sec.get("subckt"):
+                names.add(designation_token(sec["subckt"]))
         for n in names - {""}:
             table.setdefault(n, (canon, sections))
     return table

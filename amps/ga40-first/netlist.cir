@@ -1,0 +1,108 @@
+* GA-40 First Circuit (1954, 6SJ7 / 6SN7GT / 3x6V6GT / 5V4G) — DC netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently constructed from the component
+* values and parts legend of Gibson's factory drawing captioned "GA40 1954"
+* (see meta.yaml). No drawing reproduced.
+*
+* SCOPE — models the complete audio signal path: Microphone preamp V1 (6SJ7),
+* Instrument preamp V2 (6SJ7), Driver V3 (6SJ7) with global NFB return R29,
+* split-load cathodyne phase inverter V4A (1/2 6SN7GT), and cathode-biased
+* push-pull output pair V5/V6 (2x 6V6GT) with screen choke L2 (modelled by its
+* estimated DC resistance RL2) and tank capacitor C20.
+*
+* EXCLUDED (declared in meta.yaml sections:):
+*   - V4B (1/2 6SN7GT, pins 1-3): tremolo oscillator triode. Forms a running
+*     two-stage LC-tank oscillator with V7, L2 || C20, C18/C19 and stepped
+*     divider R31-R36 (S3a/S3b), fed from V7's plate through C18. Its plate load R38 (51 kOhm) taps BP1
+*     directly, so excluding it does not move any downstream audio rail.
+*   - V7 (6V6GT, triode-strapped): tremolo screen-choke modulator. Excluded
+*     with V4B from the static audio-path netlist (when S2 is open in OFF, V7
+*     still pulls ~11 mA quiescent through L2 and R30=1 kOhm into K56, which
+*     in the physical amp lowers SG56 by ~7-8 V and lifts K56 slightly; see
+*     notes.md for the quantified sensitivity).
+*
+* RAILS. No DC voltages are printed anywhere on the 1954 drawing. BP1 (post-L1
+* main filter node C16) is DRIVEN at an assumed 320 V. T1 is
+* rated 650 V C.T.; read between the curves of RCA's 5V4-G chart, 325 V per
+* plate gives roughly 370 V at C17 at 120 mA, before the unprinted resistance
+* of L1, so a real amp may sit higher than 320 V. All downstream
+* rails (SG56, BP2, BP3) and every stage node are DERIVED through the drawing's
+* own resistors plus RL2 (700 Ohm, our estimate for the unprinted DCR of L2
+* E1896 30 H at 30 mA). OT primary DCR (T2 Z3533) is omitted, so V5 and V6
+* plates sit on BP1.
+*
+* INPUT JACKS (unplugged quiescent state): J1-J4 are shorting jacks whose
+* normalling contacts ground their tips when empty. On J1 that grounds V1's
+* control grid directly (node 0, shorting R1); on J2-J4 it returns R5, R6 and
+* R7 (100 kOhm each) from V2's grid to ground.
+.include models/6sj7.inc
+.include models/6sn7gt.inc
+.include models/6v6gt.inc
+
+VBP1 BP1 0 DC 320
+
+* --- Supply filter chain (C16, L2/C20, R27/C11, R18/C10) --------------------
+C16  BP1 0    20u
+* RL2 (700 Ohm, our estimate) models the unprinted DC resistance of L2 (30 H
+* at 30 mA); C20 (40 uF / 150 V) shunts L2 (+ on BP1, - on SG56).
+RL2  BP1 SG56 700
+C20  BP1 SG56 40u
+R27  BP1 BP2  10k
+C11  BP2 0    10u
+R18  BP2 BP3  47k
+C10  BP3 0    10u
+
+* --- V1 (6SJ7): Microphone channel preamp -----------------------------------
+* J1 normalling contact grounds V1's grid when empty (shorting R1 1M).
+R2   BP3 P1   270k
+R3   BP3 SG1  1meg
+C2   SG1 0    0.05u
+R4   K1  0    1k
+C1   K1  0    20u
+XV1  P1  SG1  0  K1 6SJ7
+
+* --- V2 (6SJ7): Instrument channel preamp -----------------------------------
+* J2-J4 normalling contacts ground the cold ends of R5, R6, R7 when empty.
+R5   G2  0    100k
+R6   G2  0    100k
+R7   G2  0    100k
+R8   BP3 P2   270k
+R9   BP3 SG2  1meg
+C5   SG2 0    0.05u
+R10  K2  0    1k
+C4   K2  0    20u
+XV2  P2  SG2  G2 K2 6SJ7
+
+* --- V3 (6SJ7): Driver stage + global NFB return ----------------------------
+* RG3 stands in for V3's passive DC grid return through the 2 MOhm Tone pot
+* R16, R17 (470 kOhm to ground) and R15 / R13 / R14 / R11 / R12; zero DC grid
+* current flows in v0 models, so its value moves no operating point.
+* R29 (470 kOhm) returns from T2's grounded speaker secondary to V3's
+* unbypassed cathode (R19 1 kOhm).
+RG3  G3  0    470k
+R20  BP2 P3   270k
+R21  BP2 SG3  1meg
+C9   SG3 0    0.05u
+R19  K3  0    1k
+R29  K3  0    470k
+XV3  P3  SG3  G3 K3 6SJ7
+C12  P3  G4A  0.02u
+
+* --- V4A (1/2 6SN7GT): Split-load cathodyne phase inverter ------------------
+* R22 (1 MOhm) returns straight to ground on the 1954 sheet (not bootstrapped
+* to the cathode), so V4A self-biases at low current across R23 (47 kOhm).
+R22  G4A 0    1meg
+R24  BP2 P4A  47k
+R23  K4A 0    47k
+XV4A P4A G4A  K4A 6SN7GT
+C13  P4A G5   0.05u
+C14  K4A G6   0.05u
+
+* --- V5, V6 (2x 6V6GT): Cathode-biased push-pull output stage ---------------
+* OT primary DCR omitted (plates on BP1); screens fed through L2 (SG56).
+* Shared cathode resistor R28 (150 Ohm, 10 W) bypassed by C15 (20 uF).
+R25  G5  0    470k
+R26  G6  0    470k
+R28  K56 0    150
+C15  K56 0    20u
+XV5  BP1 SG56 G5 K56 6V6GT
+XV6  BP1 SG56 G6 K56 6V6GT
