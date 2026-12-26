@@ -1,0 +1,42 @@
+# DC voltages annotated on the Ampeg "MODEL B15S" factory schematic
+# (DWG. NO. 06400, PART NO. 40102580, REV. C, dated 3-71).
+# Sheet condition: "D.C. VOLTAGE READINGS WITH NO SIGNAL APPLIED USING A
+# 20,000 OHM PER VOLT VOLTMETER."
+#
+# DRIVEN NODES:
+#   A     = +582 V (F-10 bridge output / C30+C31 reservoir / OT 8950029 CT).
+#   NBIAS = -58 V  (fixed-bias rail printed at the R44/R45 bias junction).
+#
+# OUTPUT PLATES: DWG. NO. 06400 prints 575 V at both 7027A plates (pin 3)
+# against 582 V at the OT centre tap. Primary winding resistance is not printed
+# and is omitted from netlist.cir; 575 V is carried via output_plate_chart.
+source: "Ampeg \"MODEL B15S\" factory schematic (DWG. NO. 06400, PART NO. 40102580, REV. C, 3-71; 20,000 Ω/V voltmeter, no signal): 582 V at bridge/C30 reservoir, 580 V at screen bus above R56, 575 V at both V5/V6 7027A plates, 490 V after R55, 405 V after R53, 390 V after R52, −58 V bias line; 185 V / 1.72 V and 280 V / 2.43 V at both V1 and V2 12AX7 channels; 240 V at V3A cathode (pin 3), 220 V / 2.4 V at V3B plate and cathode (pins 6 and 8); 240 V / 240 V / 10.5 V at V4 12AU7 plates and shared cathodes."
+output_plate_chart: 575   # printed at both V5 and V6 7027A plates (pin 3); see docs/schema.md
+nodes:
+  A:     { chart: 582,  tol_pct: 8,  note: "F-10 (4) bridge output, C30/C31 stacked reservoir and OT 8950029 primary centre tap (RED); driven in netlist.cir, so not a test" }
+  B:     { chart: 580,  tol_pct: 8,  note: "7027A screen supply bus above R56 (1 kΩ · 10 W) off A, filtered by stacked C29 (40 µF · 450 V) + C28C (40 µF · 500 V)" }
+  C:     { chart: 490,  tol_pct: 8,  note: "Intermediate B+ node after R55 (4.7 kΩ · 2 W) off A, filtered by C28B (40 µF · 500 V); simulates slightly high (+3.1%) because standby neon PL2 off rail D is omitted" }
+  D:     { chart: 405,  tol_pct: 8,  note: "Phase-inverter B+ rail after R53 (4.7 kΩ · 2 W) off C, filtered by C28A (40 µF · 500 V); feeds V4 plates (R40/R39) and standby neon PL2 via R54 (120 kΩ)" }
+  E:     { chart: 390,  tol_pct: 8,  note: "Preamp and V3 driver rail after R52 (2.2 kΩ) off D, filtered by C27 (40 µF · 450 V)" }
+  NBIAS: { chart: -58,  tol_pct: 8,  note: "Fixed-bias rail from half-wave F-8 diode D6 feeding R44/R45 (100 kΩ · 5%) and VR7 hum-balance wiper (X); driven in netlist.cir, so not a test" }
+  SG5:   { chart: null,              note: "informational — V5 7027A screen grid (pin 4) behind R48 (470 Ω · 2 W) off rail B" }
+  SG6:   { chart: null,              note: "informational — V6 7027A screen grid (pin 4) behind R49 (470 Ω · 2 W) off rail B" }
+  P1A:   { chart: 185,  tol_pct: 20, note: "Channel 1 first 12AX7 plate (V1 pin 1), R6 390 kΩ load off rail E" }
+  K1A:   { chart: 1.72, tol_pct: 20, note: "Channel 1 first 12AX7 cathode (V1 pin 3), R4 3.3 kΩ to ground (SW1 in FLAT)" }
+  P1B:   { chart: 280,  tol_pct: 20, note: "Channel 1 second 12AX7 plate (V1 pin 6), R11 150 kΩ load off rail E" }
+  K1B:   { chart: 2.43, tol_pct: 20, note: "Channel 1 second 12AX7 cathode (V1 pin 8), R12 3.3 kΩ to ground (SW1 in FLAT)" }
+  C12P:  { chart: null,              note: "informational — V1B Bass cathode-bypass capacitor C12 (6.8 µF · 20 V) positive plate behind R14 (47 kΩ) off K1B" }
+  AMID:  { chart: null,              note: "informational — stacked HV reservoir midpoint between C30/R57 and C31/R58 (~291 V)" }
+  P2A:   { chart: 185,  tol_pct: 20, note: "Channel 2 first 12AX7 plate (V2 pin 1), R19 390 kΩ load off rail E" }
+  K2A:   { chart: 1.72, tol_pct: 20, note: "Channel 2 first 12AX7 cathode (V2 pin 3), R20 3.3 kΩ unbypassed" }
+  P2B:   { chart: 280,  tol_pct: 20, note: "Channel 2 second 12AX7 plate (V2 pin 6), R21 150 kΩ load off rail E" }
+  K2B:   { chart: 2.43, tol_pct: 20, note: "Channel 2 second 12AX7 cathode (V2 pin 8), R22 3.3 kΩ unbypassed" }
+  K3A:   { chart: 240,  tol_pct: 20, note: "Mixer cathode follower V3 Section #2 cathode (12DW7 pin 3, medium-µ half) over R28 1 kΩ + R29 47 kΩ · 1 W; plate pin 1 sits directly on rail E" }
+  K3AM:  { chart: null,              note: "informational — V3A cathode bootstrap tap between R28 (1 kΩ) and R29 (47 kΩ · 1 W), returning grid leak R27 (1 MΩ)" }
+  P3B:   { chart: 220,  tol_pct: 20, note: "Driver V3 Section #1 plate (12DW7 pin 6, high-µ half), R33 220 kΩ load off rail E; simulates 15% above chart: rail E itself runs 19 V high without PL2's load, and a 20,000 Ω/V meter on a 300 V range (our assumption) would pull this node down by about 6 V" }
+  K3B:   { chart: 2.4,  tol_pct: 20, note: "Driver V3 Section #1 cathode (12DW7 pin 8, high-µ half), R34 3.3 kΩ + R35 33 Ω to ground" }
+  K3BM:  { chart: null,              note: "informational — V3B feedback injection tap between R34 (3.3 kΩ) and R35 (33 Ω), where R43 (4.7 kΩ) // C24 (500 pF) returns from OT 8 Ω WHITE tap" }
+  P4A:   { chart: 240,  tol_pct: 20, note: "Floating paraphase V4A plate (12AU7 pin 1), R40 47 kΩ · 1 W · 5% load off rail D" }
+  P4B:   { chart: 240,  tol_pct: 20, note: "Floating paraphase V4B plate (12AU7 pin 6), R39 47 kΩ · 1 W · 5% load off rail D" }
+  K4:    { chart: 10.5, tol_pct: 20, note: "Floating paraphase V4 shared cathodes (12AU7 pins 3 and 8) over unbypassed R37 1.5 kΩ to ground" }
+  NPP:   { chart: null,              note: "informational — floating paraphase summing tap between R41 (820 kΩ · 5%) and R42 (1 MΩ · 5%), driving V4B grid (pin 7) via C22 (0.1 µF)" }

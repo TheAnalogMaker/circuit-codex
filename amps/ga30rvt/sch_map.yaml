@@ -1,0 +1,35 @@
+# amps/ga30rvt/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/ga30rvt/schematic.kicad_sch and amps/ga30rvt/netlist.cir.
+
+anchors:
+  T2.1: PL                 # OT primary, V5 plate end; both plate ends share one modelled node
+  T2.2: BP1                # OT primary centre tap (+390 V, post-choke C30)
+  T2.3: PL                 # OT primary, V6 plate end (equal currents, equal volts)
+  T3.1: P7A                # Reverb driver transformer T3 primary, V7A plate end (+242 V)
+  T3.2: BP5                # Reverb driver transformer T3 primary, +255 V supply end (C23a)
+
+series_bridge:
+  SW1d: "standby switch section — closed in play mode, joining R53 (2.5 kΩ) to BP2 (+300 V)"
+
+open_switches:
+  J1a: "Channel I upper jack mute contact — open when an instrument plug is inserted (the active state netlist.cir models)"
+  J2a: "Channel I lower jack mute contact — open when an instrument plug is inserted"
+  J3a: "Channel II upper jack mute contact — open when an instrument plug is inserted"
+  J4a: "Channel II lower jack mute contact — open when an instrument plug is inserted"
+  SW2: "Reverb foot switch — open in playing mode (closing SW2 grounds C38/R65 to mute reverb)"
+
+element_pins:
+  # netlist ROT (68 Ω, estimated) lumps both T2 half-primaries in parallel;
+  # RT3 (1.7 kΩ, estimated) models T3 primary DCR.
+  ROT: [T2.1, T2.2]
+  RT3: [T3.1, T3.2]
+  # V2A, V2B and V8A grids return through the wipers and grounded CCW lugs of
+  # Loudness pots R9 / R43 (500 kΩ-A) and Reverb pot R57 (250 kΩ-A).
+  R9:  [R9.2, R9.3]
+  R43: [R43.2, R43.3]
+  R57: [R57.2, R57.3]
+
+# V7B (12AU7 tremolo bulb driver) and V8B (6EU7 tremolo phase-shift oscillator)
+# are excluded in meta.yaml sections: and omitted from netlist.cir. V9 (0A2)
+# IS instantiated in netlist.cir as XV9 and anchored directly to V9 (cx:DIODE_TUBE).

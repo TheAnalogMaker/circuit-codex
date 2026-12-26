@@ -1,0 +1,154 @@
+* GA-30RVT (Gibson GA-30RVT Invader-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently constructed from the component
+* values of Gibson's undated factory "GA-30RVT" drawing (see meta.yaml). No
+* drawing reproduced.
+*
+* SCOPE — models both preamp channels (V1A/V2A, V1B/V2B), the plate mixer
+* (R15/R16/C9/C10), the 6EU7 cathodyne phase inverter (V3A), the 12AU7
+* push-pull driver pair (V4A/V4B), the fixed-bias push-pull 7591 output stage
+* (V5/V6), all three reverb stages (V8A send, V7A driver through T3, V3B
+* recovery), and the 0A2 glow-discharge shunt regulator (V9) holding the +150 V
+* tremolo supply rail.
+*
+* EXCLUDED (declared in meta.yaml sections:):
+*   - V8B (6EU7, pins 7-9): tremolo phase-shift oscillator. Printed figures
+*     (110 V plate, -0.2 V grid) are running averages that a static DC operating
+*     point does not give.
+*   - V7B (12AU7, pins 1-3): tremolo LDR-1 bulb driver off +150 V on a 500 Ohm
+*     wirewound trimpot (R66). Neither the bulb's hot resistance nor the trim
+*     setting is printed, and its grid is driven by V8B. Because V9 (0A2) is a
+*     shunt regulator, omitting V7B and V8B shifts their ~6.7 mA idle draw into
+*     V9 itself (the 6.4 mA lamp share is a minimum: 3.2 V across all of R66;
+*     total ~20.6 mA, well within 0A2's 5-30 mA rating) and leaves
+*     the upstream +255 V (BP5) and +300 V (BP2) rails practically unchanged.
+*
+* RAILS. The silicon full-wave rectifier (D2a/D2b DI-57), 20 uF reservoir C31a
+* (+400 V) and choke L1 (TF-3021-H, unprinted DCR, 10 V drop) are omitted.
+* BP1 (+390 V, post-choke C30 / T2 CT) and NBIAS (-18.4 V, fixed-bias rail) are
+* DRIVEN. Every other rail (PL, S5, S6, BP2, BP3, BP4, BP5, VR150) is DERIVED
+* through the drawing's own resistors and V9 (0A2). SW1d standby is closed.
+*
+* TRANSFORMER WINDING DCR. Neither T2 (TF-P-6417-1) nor T3 (TF-E-6400) prints a
+* winding resistance. ROT (68 Ohm, our estimate — two ~136 Ohm half-primaries in
+* parallel) is sized to give T2's printed 5 V drop (390 V CT to 385 V plates)
+* at the model's own ~73 mA pair current. RT3 (1.7 kOhm, our estimate) is sized
+* to give T3's printed 13 V drop (255 V rail to 242 V V7A plate at ~7.4 mA).
+* Neither match is evidence for the model.
+.include models/6eu7.inc
+.include models/12au7.inc
+.include models/7591.inc
+.include models/0a2.inc
+
+VBP1   BP1   0 DC 390
+VNBIAS NBIAS 0 DC -18.4
+
+* --- Supply filter chain (C30, C31b, C23a-c; SW1d closed; V9 0A2 clamp) -----
+R53  BP1 BP2   2.5k
+R50  BP2 BP3   4.7k
+R49  BP3 BP4   4.7k
+R51  BP2 BP5   1.5k
+R52  BP5 VR150 5k
+C30  BP1 0     40u
+C31b BP2 0     20u
+C23c BP3 0     10u
+C23b BP4 0     10u
+C23a BP5 0     20u
+XV9  VR150 0   0A2
+
+* --- Channel I preamp: V1A & V2A (6EU7, pins 4-6) ---------------------------
+* Active (plug-inserted) state: isolated jack-mute contacts J1a/J2a are open,
+* so V1A grid returns to ground through R3 (470 kOhm).
+R3   G1A 0   470k
+R5   BP4 P1A 100k
+R4   K1A 0   1.5k
+C2   K1A 0   20u
+XV1A P1A G1A K1A 6EU7
+
+* V2A grid returns through bridged-T R11 (150k) + R10 (150k) and Channel I
+* Loudness pot R9 (500k-A, modelled mid-rotation as 250k to ground).
+R11  G2A N10 150k
+R10  N10 W9  150k
+R9   W9  0   250k
+R14  BP4 P2A 100k
+R12  K2A 0   1.5k
+XV2A P2A G2A K2A 6EU7
+
+* --- Channel II preamp: V1B & V2B (6EU7, pins 7-9) --------------------------
+* Active (plug-inserted) state: mute contacts J3a/J4a are open; R37 (470 kOhm)
+* provides the grid leak.
+R37  G1B 0   470k
+R39  BP4 P1B 100k
+R38  K1B 0   1.5k
+C16  K1B 0   20u
+XV1B P1B G1B K1B 6EU7
+
+* V2B grid returns through R45 (150k) + R44 (150k) and Loudness pot R43
+* (500k-A, 250k to ground); OPTO1 photocell shunts the same zero-volt grid.
+R45  G2B N44 150k
+R44  N44 W43 150k
+R43  W43 0   250k
+R48  BP4 P2B 100k
+R46  K2B 0   1.5k
+XV2B P2B G2B K2B 6EU7
+
+* --- Plate mixer (R15/R16/C9/C10) -------------------------------------------
+R15  P2A MIX 330k
+R16  P2B MIX 100k
+C9   MIX 0   500p
+C10  MIX G3A 0.0047u
+
+* --- Cathodyne phase inverter: V3A (6EU7, pins 7-9) -------------------------
+R17  G3A K3J 470k
+R20  BP3 P3A 100k
+R18  K3A K3J 3.3k
+R19  K3J 0   100k
+XV3A P3A G3A K3A 6EU7
+C11  P3A G4A 0.01u
+C12  K3J G4B 0.01u
+
+* --- Push-pull driver: V4A (pins 6-8) & V4B (pins 1-3) (12AU7) --------------
+R21  G4A 0   470k
+R25  BP2 P4A 100k
+R23  K4A 0   2.7k
+XV4A P4A G4A K4A 12AU7
+C13  P4A G5A 0.022u
+
+R22  G4B 0   470k
+R26  BP2 P4B 100k
+R24  K4B 0   2.7k
+XV4B P4B G4B K4B 12AU7
+C14  P4B G6A 0.022u
+
+* --- Push-pull output stage: V5 & V6 (2x 7591, fixed bias -18.4 V) ----------
+* ROT (68 Ohm, our estimate) lumps T2's two primary halves in parallel.
+ROT  BP1 PL    68
+R31  BP1 S5    1k
+R32  BP1 S6    1k
+R27  G5A NBIAS 220k
+R28  G6A NBIAS 220k
+R29  G5A G5    1.5k
+R30  G6A G6    1.5k
+XV5  PL  S5 G5 0 7591
+XV6  PL  S6 G6 0 7591
+
+* --- Spring reverb: V8A (6EU7), V7A (12AU7) + T3, V3B (6EU7) ----------------
+* R57 (250k-A Reverb pot, 125k mid-rotation to ground) provides V8A grid leak.
+R57  G8A 0   125k
+R59  BP4 P8A 100k
+R58  K8A 0   1.5k
+C34  K8A 0   0.1u
+XV8A P8A G8A K8A 6EU7
+C35  P8A G7A 0.0047u
+
+R60  G7A 0   220k
+* RT3 (1.7 kOhm, our estimate) models T3 (TF-E-6400) primary DCR.
+RT3  BP5 P7A 1.7k
+R61  K7A 0   1.2k
+XV7A P7A G7A K7A 12AU7
+
+R63  G3B 0   220k
+C36  G3B 0   0.001u
+R62  BP4 P3B 100k
+R64  K3B 0   1.5k
+C37  K3B 0   20u
+XV3B P3B G3B K3B 6EU7

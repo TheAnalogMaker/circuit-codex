@@ -1,0 +1,44 @@
+# amps/ga79/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code: every line below is a claim a reviewer can check
+# against amps/ga79/schematic.kicad_sch and amps/ga79/netlist.cir.
+
+anchors:
+  T2.1: PL1                # Channel 1 OT primary, V4 plate end
+  T2.2: BP1                # Channel 1 OT primary centre tap (+324 V post-choke)
+  T2.3: PL1                # Channel 1 OT primary, V5 plate end
+  T3.1: PL2                # Channel 2 OT primary, V7 plate end
+  T3.2: BP1                # Channel 2 OT primary centre tap (+324 V post-choke)
+  T3.3: PL2                # Channel 2 OT primary, V8 plate end
+
+symbols:
+  # netlist RCHOKE BP0 BP1 82 Ω models the unprinted DCR of filter choke L1.
+  RCHOKE: L1
+
+series_bridge:
+  J1a: "Channel 1 upper input jack's isolated NC contact — closed while empty, the state netlist.cir models"
+  J2a: "Channel 1 lower input jack's isolated NC contact — closed while empty"
+  J4a: "Channel 2 upper input jack's isolated NC contact — closed while empty"
+  J5a: "Channel 2 lower input jack's isolated NC contact — closed while empty"
+
+open_switches:
+  SW3: "Stereo / Mono switch between V6A and V6B grids — open in Stereo mode, the state netlist.cir models"
+
+element_pins:
+  # ROT1 and ROT2 (32 Ω each, estimated) lump each OT's two half-primaries in
+  # parallel from centre tap to plates; the sheet draws T2 and T3.
+  ROT1:  [T2.1, T2.2]
+  ROT2:  [T3.1, T3.2]
+  # V2A and V2B grids return to ground through the 1 MΩ Volume pots VR2 and VR4.
+  RVOL1: [VR2.2, VR2.3]
+  RVOL2: [VR4.2, VR4.3]
+  # Channel 1 output grid leaks (RGL4, RGL5) return to ground through the 250 kΩ
+  # tremolo Depth pot VR6 (wiper to grounded CCW lug).
+  RDEP:  [VR6.2, VR6.3]
+
+# Note on empty input jacks: J3a and J3b (the two sections of the Stereo TRS
+# jack) are cx:JACK_SW whose T-N contacts close to ground when empty. With
+# J1a/J2a and J4a/J5a bridged above, V1A and V1B grids land on ground (0),
+# matching netlist.cir, while J1/J2/J4/J5 tips remain TJ1..TJ4 behind RIN1..RIN4.
+#
+# V3A (unused triode half) and V3B (running tremolo oscillator) are declared in
+# meta.yaml sections: and omitted from netlist.cir.

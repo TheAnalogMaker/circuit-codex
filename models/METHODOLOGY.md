@@ -120,6 +120,28 @@ condensed-mercury), ionisation/deionisation time, and the switching transients
 that make these tubes noisy neighbours in practice. This is a d-c
 operating-point model, like the rest of `models/`.
 
+## Glow-discharge regulators (type 0A2)
+
+The 0A2 is a cold-cathode gas tube that holds a nearly constant voltage. RCA
+prints averages, not a curve: a 151 V drop, and 2 V of change from 5 to 30 mA.
+The model is a straight line through those two figures:
+
+```
+I = max(0, Va − V0) / RDYN
+```
+
+- `RDYN = 2 V / 25 mA = 80 Ω`.
+- `V0 = 151 V − 80 Ω × 17.5 mA = 149.6 V`. The sheet gives no current for the
+  151 V figure; placing it at the middle of the range is our choice.
+
+`test_models.py` drives 5, 17.5 and 30 mA, reads the drop back, and checks the
+2 V change by itself.
+
+Not modelled: starting. A real 0A2 stays dark until it strikes (156 V average,
+185 V maximum), while the model conducts from 149.6 V up. It also leaves out
+warm-up drift and the oscillation caused by more than 0.1 µF across the tube.
+The model is only for a lit tube carrying 5 to 30 mA.
+
 ## Known limitations (v0)
 
 - **Anchor-point fits, not full curve fits.** The models are accurate in the
