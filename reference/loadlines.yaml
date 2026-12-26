@@ -588,10 +588,10 @@ stages:
   output_tubes: 2
   config: push-pull
   bias: fixed
-  plate_node: BP1
-  plate_v: 390.0
+  plate_node: PL
+  plate_v: 379.874
   screen_node: BP2
-  screen_v: 388.164
+  screen_v: 384.892
   cathode_node: '0'
   cathode_v: 0.0
   rk_total: null
@@ -604,9 +604,9 @@ stages:
   grid_supply_note: null
   ot_primary_z: 4300.0
   ot_primary_approx: true
-  ot_primary_note: '~4.3 kΩ : 8 Ω (est. for 2x6L6GB into one 15" speaker) — Push-pull output'
-  sim_ip_ma: 74.2315
-  sim_ig2_ma: 4.6862
+  ot_primary_note: '~4.3 kΩ : 8 Ω (est.; no figure printed) — Push-pull output'
+  sim_ip_ma: 71.6771
+  sim_ig2_ma: 4.5133
 - amp: '5e6a'
   name_style: Tweed Bassman-style
   tube: '5881'

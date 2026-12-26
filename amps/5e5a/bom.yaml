@@ -1,6 +1,6 @@
 # Parts list — reference designators match netlist.cir and schematic.kicad_sch,
 # so pipeline/validate.py cross-checks the two in both directions.
-notes: "Both pages draw two input jacks per channel (1 and 2), each with its own 68 kΩ stopper into the channel's grid (R1s/R3s Instrument, R2s/R4s Mic), and hang the channel's one 1 MΩ leak from jack 1's tip; jack 2's contact rests on jack 1's tip. The interstage coupler C1 is the one part the schematic page leaves unlettered: the layout page prints 0.02 µF · 600 V on the coupler whose eyelet carries the driver plate's +190 V. Dropper wattages are not marked on the drawing. Parts on the mains side of the power transformer (fuse, switches, AC-line caps) are listed without designators."
+notes: "Both pages draw two input jacks per channel (1 and 2), each with its own 68 kΩ stopper into the channel's grid (R1s/R3s Instrument, R2s/R4s Mic), and hang the channel's one 1 MΩ leak from jack 1's tip; jack 2's contact rests on jack 1's tip and jack 1's contact on ground, so an empty channel is grounded. The interstage coupler C1 is the one part the schematic page leaves unlettered: the layout page prints 0.02 µF · 600 V on the coupler whose eyelet carries the driver plate's +190 V. Neither page prints resistor wattages, control tapers, part construction, speaker size or transformer numbers; the wattages and part types here are ours."
 items:
   - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Instrument-channel grid stopper (jack 1)" }
   - { ref: R3s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Instrument-channel grid stopper (jack 2)" }
@@ -11,12 +11,12 @@ items:
   - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1A (instrument) plate load" }
   - { ref: RL2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1B (mic) plate load" }
   - { ref: RK1, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Shared V1 cathode bias" }
-  - { ref: C4,  part: "Electrolytic capacitor (dual can)", value: "25 µF + 25 µF · 25 V", role: "Shared V1 cathode bypass" }
+  - { ref: C4,  part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared V1 cathode bypass (printed 25-25 on the schematic page: 25 µF, 25 V)" }
   - { ref: C5, part: "Coupling capacitor", value: "0.02 µF · 600 V", role: "V1A → instrument volume" }
   - { ref: C6, part: "Coupling capacitor", value: "0.02 µF · 600 V", role: "V1B → mic volume" }
-  - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Instrument volume (100 pF bright cap across it)" }
+  - { ref: VR1, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ",    role: "Instrument volume (100 pF bright cap across it)" }
   - { ref: C16, part: "Capacitor", value: "100 pF", role: "Bright cap, the Instrument volume's hot lug to its wiper (printed .0001; the Mic volume has none)" }
-  - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Mic volume" }
+  - { ref: VR2, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ",    role: "Mic volume" }
   - { ref: RMX1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Instrument-channel mixing resistor" }
   - { ref: RMX2, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Mic-channel mixing resistor" }
   - { ref: RL3, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V2A plate load — the layout page solders it across the V2 socket, from the follower's plate (pin 6, on the +250 V rail) to V2A's plate (pin 1)" }
@@ -24,16 +24,16 @@ items:
   - { ref: C4b, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V2A cathode bypass" }
   - { ref: RF1, part: "Carbon comp resistor", value: "5 MΩ · ½ W", role: "V2A grid reference, returned to the tone network's bass-branch node on the far side of the 0.1 µF coupler, which its own 220 kΩ leak holds at 0 V DC" }
   - { ref: RKCF, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Cathode-follower (V2B) load — the follower's cathode is the tone network's source" }
-  - { ref: C8, part: "Capacitor", value: "250 pF", role: "Treble cap, the follower's cathode to the Treble pot's end lug (printed .00025 on the schematic page, 250 MMFD. on the layout page)" }
-  - { ref: VR4, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Treble — its wiper is the tone network's output, straight to the driver's grid" }
-  - { ref: C7, part: "Film capacitor", value: "0.01 µF · 400 V", role: "Treble shunt cap, the Treble pot's cold end lug to ground" }
+  - { ref: C8, part: "Capacitor", value: "250 pF", role: "Treble cap, the follower's cathode to the Treble pot's clockwise lug (printed .00025 on the schematic page, 250 MMFD. on the layout page)" }
+  - { ref: VR4, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ",    role: "Treble — its wiper is the tone network's output, straight to the driver's grid" }
+  - { ref: C7, part: "Film capacitor", value: "0.01 µF · 400 V", role: "Treble shunt cap, the Treble pot's counter-clockwise lug to ground" }
   - { ref: C14, part: "Coupling capacitor", value: "0.1 µF · 200 V", role: "Bass-branch coupler, from the follower's cathode" }
   - { ref: RSH, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Bass-branch leak to ground" }
   - { ref: RSL, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Bass-branch series resistor, into the Bass pot's wiper" }
-  - { ref: VR3, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Bass — the bass branch lands on its wiper; one end lug is grounded, the other returns to ground through 0.005 µF" }
-  - { ref: C15, part: "Film capacitor", value: "0.005 µF · 600 V", role: "Bass leg cap, the Bass pot's far end lug to ground" }
+  - { ref: VR3, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ",    role: "Bass — the bass branch lands on its wiper; its counter-clockwise lug is grounded, the clockwise one returns to ground through 0.005 µF" }
+  - { ref: C15, part: "Film capacitor", value: "0.005 µF · 600 V", role: "Bass leg cap, the Bass pot's clockwise lug to ground" }
   - { ref: RSR, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Bass wiper → driver (V3A) grid, recombining the two branches — the layout page mounts it between the Bass and Treble pots' wiper lugs" }
-  - { ref: VR5, part: "Audio-taper potentiometer", value: "5 kΩ",    role: "Presence — a rheostat from the driver's cathode to the presence cap (the layout page straps its wiper to its free end lug)" }
+  - { ref: VR5, part: "Potentiometer (taper not marked on the drawing)", value: "5 kΩ",    role: "Presence — a rheostat from the driver's cathode to the presence cap (the layout page straps its wiper to its free end lug)" }
   - { ref: RNF, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Negative-feedback resistor, speaker to the driver's (V3A) cathode" }
   - { ref: C9, part: "Coupling capacitor", value: "0.1 µF · 200 V", role: "Presence cap, the Presence pot's wiper to ground" }
   - { ref: RL4, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3A (driver) plate load" }
@@ -51,9 +51,9 @@ items:
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V5 fixed-bias grid leak" }
   - { ref: RD1, part: "Power resistor", value: "10 kΩ", role: "Rail dropper BP2 → BP3 (+385 V → +300 V)" }
   - { ref: RD2, part: "Power resistor", value: "10 kΩ", role: "Rail dropper BP3 → BP4 (+300 V → +250 V)" }
-  - { ref: RCHOKE, part: "Filter choke", value: "~110 Ω DCR (est.)", role: "BP1 → BP2, screens supply" }
-  - { ref: C17, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, BP1 (+390 V: the rectifier output and the output transformer's centre tap, ahead of the choke)" }
-  - { ref: C10, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, BP2 (screens)" }
+  - { ref: RCHOKE, part: "Filter choke", value: "~32 Ω DCR (est.)", role: "BP1 → BP2 (+390 V → +385 V); the output transformer's centre tap and both screens sit after it. Its resistance is not printed: estimated from the 5 V drop" }
+  - { ref: C17, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, BP1 (+390 V: the rectifier output, after the standby switch and ahead of the choke)" }
+  - { ref: C10, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, BP2 (+385 V: both screens and the output transformer's centre tap)" }
   - { ref: C11, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, BP3 (driver/PI)" }
   - { ref: C12, part: "Electrolytic capacitor", value: "8 µF · 450 V",  role: "Filter, BP4 (preamp)" }
   - { ref: RB1, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "Bias supply series resistor, from the transformer's bias tap into the selenium cell" }
@@ -63,15 +63,22 @@ items:
   - { ref: V1,  part: "Preamp tube",     value: "12AY7",  role: "Instrument + mic first stage (V1A/V1B)" }
   - { ref: V2,  part: "Preamp tube",     value: "12AY7",  role: "Gain stage + cathode follower (V2A/V2B)" }
   - { ref: V3,  part: "Preamp tube",     value: "12AX7",  role: "Driver + cathodyne PI (V3A/V3B)" }
-  - { ref: V4,  part: "Power tube",      value: "6L6GB",  role: "Push-pull output (upper)" }
-  - { ref: V5,  part: "Power tube",      value: "6L6GB",  role: "Push-pull output (lower)" }
+  - { ref: V4,  part: "Power tube",      value: "6L6GB",  role: "Push-pull output, driven from the inverter's plate (the right-hand 6L6GB on the board)" }
+  - { ref: V5,  part: "Power tube",      value: "6L6GB",  role: "Push-pull output, driven from the inverter's cathode (the left-hand 6L6GB on the board)" }
   - { ref: V6,  part: "Rectifier tube",  value: "5U4GA",  role: "Full-wave rectifier" }
   - { ref: T1,  part: "Power transformer", value: "~330-0-330 V · 6.3 V · 5 V (est.)", role: "HT winding with a centre tap and a bias tap between one end and the centre tap (the layout letters that lead red-blue), 5 V rectifier-filament and 6.3 V heater windings; the bias rectifier is fed through 10 kΩ from the tap, not from a rectifier plate" }
-  - { ref: T2,  part: "Output transformer", value: "~4.3 kΩ : 8 Ω (est. for 2x6L6GB into one 15\" speaker)", role: "Push-pull output" }
-  - { ref: SPKR, part: "Speaker", value: "15\" · 8 Ω", role: "Fixed speaker + external speaker jack" }
+  - { ref: T2,  part: "Output transformer", value: "~4.3 kΩ : 8 Ω (est.; no figure printed)", role: "Push-pull output" }
+  - { ref: JI, part: "Jack socket, switched", value: "1/4 in", role: "Instrument input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: JI2, part: "Jack socket, switched", value: "1/4 in", role: "Instrument input 2; its contact rests on jack 1's tip" }
+  - { ref: JM, part: "Jack socket, switched", value: "1/4 in", role: "Mic input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: JM2, part: "Jack socket, switched", value: "1/4 in", role: "Mic input 2; its contact rests on jack 1's tip" }
+  - { ref: JSPK, part: "Jack socket, switched", value: "1/4 in", role: "Main speaker jack; its contact shorts the output winding with nothing plugged in" }
+  - { ref: JEXT, part: "Jack socket", value: "1/4 in", role: "Extra speaker jack, in parallel with the main one, no contact (the schematic page prints 8 Ω beside it)" }
+  - { ref: "—", part: "Speaker", value: "15-inch", role: "Loudspeaker on the main speaker jack (size from the Fender Field Guide; the drawing prints neither size nor impedance)" }
   - { ref: PL1, part: "Pilot lamp assembly", value: "pilot lamp", role: "Panel pilot lamp, on the 6.3 V heater chain (\"TO ALL 6.3 VOLT FILAMENTS AND PILOT LITE\", printed on the schematic's rectifier note; layout page also shows a PILOT LITE stub)" }
-  - { ref: "—", part: "Fuse",           value: "3 A",   role: "Mains fuse, in one conductor of the line cord (annotation only)" }
-  - { ref: "—", part: "Switch",         value: "SPST",  role: "AC (power) switch, in the other conductor (annotation only)" }
-  - { ref: "—", part: "Switch",         value: "SPDT",  role: "Ground switch — throws a 0.05 µF · 600 V cap from chassis to either mains conductor (annotation only)" }
-  - { ref: "—", part: "Switch",         value: "SPST",  role: "Standby switch — drawn on the layout page only (annotation only)" }
-  - { ref: "—", part: "Film capacitor", value: "0.05 µF · 600 V (×2)", role: "AC-line caps: the schematic page draws the ground switch's; the layout page draws a second beside the switches (annotation only)" }
+  - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse, in one conductor of the line cord" }
+  - { ref: SW1, part: "Switch", value: "SPST", role: "AC switch, in the other conductor" }
+  - { ref: SW3, part: "Switch", value: "SPDT", role: "Ground switch: takes CGND to either mains conductor, on the cord side of the AC switch and fuse" }
+  - { ref: CGND, part: "Film capacitor", value: "0.05 µF · 600 V", role: "Line bypass, chassis to the ground switch" }
+  - { ref: SW2, part: "Switch", value: "SPST", role: "Standby switch, between the rectifier and the first 16 µF can (drawn on the layout page only)" }
+  - { ref: CSB, part: "Film capacitor", value: "0.05 µF · 600 V", role: "High-tension bypass, the rectifier side of the standby switch to ground (drawn on the layout page only)" }

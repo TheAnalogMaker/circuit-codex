@@ -1,7 +1,7 @@
 # Printed voltages from the published 5E5-A (J-EE) sheet set. The schematic
 # page prints its figures beside the nodes; the layout page prints the same
-# figures at the board eyelets plus three the schematic page leaves unlettered
-# (V1's plates, the driver's plate, the cathodyne's plate). Both pages carry
+# figures at the board eyelets plus four the schematic page leaves unlettered
+# (V1's plates, the driver's plate, the cathodyne's plate, the 6L6GB plates). Both pages carry
 # Fender's notice: "VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER, VALUES
 # SHOWN + OR - 20%". Rails get a tighter 10% house tolerance (this corpus's
 # convention on 5e3/5f4); tube pins keep Fender's own 20%.
@@ -15,10 +15,11 @@
 # printed +125 V on the layout page; the schematic page prints no V1 plate
 # figure at all. The driver's and cathodyne's plates, previously uncharted, are
 # the layout page's +190 V and +245 V.
-source: "Fender 5E5-A (J-EE) sheet set, printed voltages. Schematic page: rails +390/+385/+300/+250, bias -32; V1 (12AY7) shared cathode +1.9; V2A (12AY7 gain stage) cathode +1.9; V2B (cathode follower) cathode +130; V3A (12AX7 driver) cathode +1.6; V3B (cathodyne) cathode +58 over the 1.5k/56k junction at +56.5. Layout page, at the board eyelets: the same figures plus V1's two plates +125, the driver's plate +190 and the cathodyne's plate +245"
+source: "Fender 5E5-A (J-EE) sheet set, printed voltages. Schematic page: rails +390/+385/+300/+250, bias -32; V1 (12AY7) shared cathode +1.9; V2A (12AY7 gain stage) cathode +1.9; V2B (cathode follower) cathode +130; V3A (12AX7 driver) cathode +1.6; V3B (cathodyne) cathode +58 over the 1.5k/56k junction at +56.5. Layout page, at the board eyelets: the same figures plus V1's two plates +125, the driver's plate +190, the cathodyne's plate +245 and +380 at pin 3 of each 6L6GB"
 nodes:
-  BP1: { chart: 390, tol_pct: 10, note: "rectifier output and power-tube plate node, ahead of the choke — the simulation drives this node at the printed figure, so it matches by construction" }
-  BP2: { chart: 385, tol_pct: 10, note: "screens node, after the choke (DCR estimated at 110 Ω)" }
+  BP1: { chart: 390, tol_pct: 10, note: "rectifier output, after the standby switch and ahead of the choke — the simulation drives this node at the printed figure, so it matches by construction" }
+  BP2: { chart: 385, tol_pct: 10, note: "after the choke: both screens and the output transformer's centre tap. The choke's resistance is not printed; the model's 32 Ω is estimated from this 5 V drop, so agreement here is by construction" }
+  PL: { chart: 380, tol_pct: 20, note: "both 6L6GB plates (pin 3), printed on the layout page only, 5 V under the centre tap. The output transformer's winding resistance is not printed; the model's 35 Ω, both halves lumped together, is estimated from this drop, so agreement here is by construction" }
   BP3: { chart: 300, tol_pct: 10, note: "driver/phase-inverter node, after the first 10 kΩ dropper" }
   BP4: { chart: 250, tol_pct: 10, note: "preamp node, after the second 10 kΩ dropper" }
   PAY1: { chart: 125, tol_pct: 20, note: "V1A (instrument channel) plate — printed on the layout page at this plate's eyelet; the schematic page prints no V1 plate figure" }
