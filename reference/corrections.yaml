@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: dr504-presence-2026-12-25
+    date: '2026-12-25'
+    amps: ['dr504']
+    title: 'DR504 Presence control direction reversed'
+    description: 'The schematic numbered the lugs of the Presence control so that clockwise gave less presence. Clockwise now gives more. The factory pages do not print a direction, so this is our reading. The connections have not changed.'
+    commit: 2b89441bc65d9bfaa65ae62e09f1e0d66ebe8838
   - id: ac15-oa031-2026-12-25
     date: '2026-12-25'
     amps: ['ac15']
