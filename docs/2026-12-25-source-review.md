@@ -244,3 +244,91 @@ Fixed:
 Open: the sheets print no main supply voltage, and we assume 460 V. The simulated first-stage plate is
 215 V against 160 V printed, and the second 165 V against 140 V. No single supply voltage fits both.
 The manual names V4 as ECC83 on the schematic and ECC81 on the specification page; we follow the schematic.
+
+### Pro 5B5 (undated Fender sheet, schematic with a parts legend)
+
+The connections and part values match the drawing. Fixed:
+
+- The output tubes were listed as 6L6GC. The sheet letters plain 6L6, and the 6L6GC came much later.
+- We said that turning up the Tone control brightens the whole amp. It does so for the channel it is
+  wired to. On the other channel the sound mostly gets duller.
+- The page now says how far the assumed 370 V supply can be trusted.
+
+Open: the sheet prints no voltages, control names or directions, so every voltage on the page is
+simulated and the control directions are our reading.
+
+### Deluxe 5B3 (undated Fender sheets, schematic and layout)
+
+The connections and part values match both pages. Fixed:
+
+- The voltage at the first tube's plates is simulated at 65 V, and the page now says that the layout
+  prints +92 V there. Our 6SC7 model has no grid current, which explains the direction of the gap.
+- Small wording errors about the pilot lamp wiring, the transformer's lettering and the board.
+
+Open: the first figure of that +92 V could be an 8. On the layout two wires brush the middle lugs of the
+controls; the schematic shows that they do not join.
+
+### Bassman 5B6 (undated Fender sheets, schematic and layout)
+
+The drawn circuit matches the schematic page. Fixed:
+
+- Three pins of the plug between the control panel and the chassis were listed in the wrong order.
+- We gave the output tubes' cathode voltage as 37 V and called it a factory error. The first digit is
+  blotted and reads as 2 or 3. The page now gives both readings, and 27 V fits the circuit better.
+
+Open: the pages do not agree about the Volume control. The schematic feeds the end of the track and takes
+the signal from the wiper; the layout and its control panel sketch do the opposite. We follow the
+schematic. The mains capacitor is 0.05 µF on one page and 0.1 µF on the other, and the layout has one
+extra 0.1 µF capacitor that the schematic leaves out.
+
+### Deluxe 5C3 (undated Fender sheets, schematic and layout)
+
+The connections and part values match both pages. Fixed:
+
+- The notes claimed more agreement with the printed voltages than there is. The printed figures around
+  the second tube disagree with each other by about 30 %, and the page now says so.
+- The Tone control brightens one channel and slightly dulls the other near the end of its turn. The page
+  now says so.
+
+Open: the figure 8 is filled with ink wherever it appears in the voltages. Arithmetic supports 280 V and
+18 V; nothing on the page checks the last digit of 308 V.
+
+### GA-30 (Gibson schematic, one page, no layout)
+
+Fixed:
+
+- The output transformer's secondary was drawn the wrong way round. As drawn, the feedback from the
+  speaker added to the signal instead of opposing it.
+- The feedback switch has two contacts in parallel. We drew one.
+- We described the two halves of the phase inverter as balanced. By our simulation the second output tube
+  gets about three quarters of the drive of the first.
+
+Open: the drawing shows no DC path to ground for one grid of the 6SC7, and the Tone control cuts little
+bass without one. V2's screen resistor reads "22 meg" with no visible decimal point; we use 2.2 MΩ. The
+sheet prints no voltages, so ours are simulated from an assumed 310 V supply.
+
+### Twin 5C8 (undated Fender sheets, schematic and layout)
+
+The drawn circuit and the part values match both pages. Fixed:
+
+- The parts list gave the two output tubes each other's transformer lead. The tube that takes the
+  feedback has the yellow lead, the other the blue.
+- The pilot lamp is fed from the other output tube's socket.
+- Several explanations of the voltages used wrong arithmetic.
+
+Open: the layout prints +160 V at the 6J5's plate. That does not fit the other printed figures or the
+tube's published curves, and the drawing does not explain it. We simulate 81 V. The new 6J5 model was
+checked against RCA's data sheet; it reads slightly low at small currents.
+
+### AC10 (JMI OS/008, Issue 3; schematic only)
+
+The connections and part values match the drawing. Fixed:
+
+- The simulation left out the tremolo oscillator. The drawing shows its foot switch open, and in that
+  state the valve draws a steady current that also shifts the EF86. With it included, the EF86 anode is
+  56 V, not 34 V, and the oscillator's printed voltages can be compared.
+- A second, later drawing of the same amp was described wrongly in four places.
+
+Open: the year of Issue 2 reads as 1962 or 1964. The printed 65 V at the phase inverter's cathode does not
+quite fit the 280 V and 230 V beside it. The drawing does not say whether the tremolo was running when the
+voltages were taken.

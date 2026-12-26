@@ -1,0 +1,37 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5b5"
+name_style: "TV-front Tweed Pro-style"
+family: tweed
+era:
+  start: 1950
+  end: 1951
+wattage: 20   # nominal figure inside the field guide's 18-25 W TV-front Pro span; the schematic prints none
+tubes: [6SC7, 6SC7, 6SC7, 6L6G, 6L6G, 5U4G]   # the sheet letters the output pair 6L6 and the rectifier 5U4
+topology:
+  rectifier: { kind: tube, type: "5U4G" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # 5A5 has no circuit page yet — see history/families/pro.yaml
+  influenced: ["5c5"]
+conventions:
+  designators: functional   # factory sheet uses shared item numbers 1–19; functional refs are ours
+  notation: us
+sources:
+  - desc: 'Fender, "PRO-AMP" schematic (undated, indexed across archives as Model 5B5). Supplies every component value via its numbered parts legend (items 1–19), the transformer part numbers (power transformer #6516, output transformer #2587), the octal tube complement (lettered 6SC7, 6L6 and 5U4), the grid-leak-biased paralleled-plate input stages, the wiper-fed volume mixer and single-knob tone blend, the voltage-divider paraphase phase inverter with 100 pF plate-to-plate capacitor, the cathode-biased output pair wired straight to the loudspeaker with no secondary ground or speaker jack, and the chokeless four-capacitor 5U4 supply with two 10 kΩ droppers and a 0.01 µF · 600 V mains line capacitor on the transformer side of the 2 A fuse. Prints no "5B5" code, no date, no DC voltages, no tube pin numbers, no control names, tapers or rotation direction, no resistor wattages other than 10 W on the 250 Ω output cathode resistor, no speaker size or impedance, no pilot lamp, and no output power. Not reproduced here; archived at Schematic Heaven.'
+    url: "https://schematicheaven.net/fenderamps/pro_5b5_schem.pdf"
+  - desc: 'Mojotone, Fender Field Guide, "Fender TV Front Pro". Supplies the 1947–1953 TV-front Pro span (from which 1950–1951 is subdivided for the 5B5 revision), the 18–25 W output range (20 W nominal here), and the single 15-inch speaker format. None of those figures appear on the factory 5B5 sheet.'
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-tv-front-pro"
+  - desc: 'Fender, "Pro-Amp" Model 5D5 layout (drawing code I-ED, page 2). Supplies only the 370 V reservoir input assumption for the operating-point simulation, because the 5B5 sheet prints no high-tension voltage or voltage chart. The 5D5 is a later circuit with a similar supply (5U4G rectifier, no choke, two 10 kΩ droppers) and the same 250 Ω · 10 W cathode resistor, but it prints no power-transformer number, so the 5B5 may have run at a different voltage.'
+    url: "https://schematicheaven.net/fenderamps/pro_5d5_schem.pdf"
+  - desc: 'General Electric, "6SC7 / 12SC7" data sheet ET-T1370 (November 1956). Supplies the 6SC7 pin numbers (8S basing), because the factory sheet prints none, and the plate curves used to judge the simulated input-stage voltages.'
+    url: "https://frank.pocnet.net/sheets/093/6/6SC7.pdf"
+  - desc: 'RCA, "6L6 / 6L6-G" data sheet. Supplies the output tube pin numbers (7AC basing). The simulation uses this site''s 5881 model from the same family.'
+    url: "https://frank.pocnet.net/sheets/049/6/6L6.pdf"
+  - desc: 'RCA, "5U4-GB" data sheet (November 5, 1954). Supplies the rectifier pin numbers (5T basing) and its 5 V filament rating.'
+    url: "https://frank.pocnet.net/sheets/049/5/5U4GB.pdf"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

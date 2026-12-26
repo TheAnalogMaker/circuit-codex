@@ -584,6 +584,41 @@ def main() -> None:
         emit_triode(sl7, {"cgk": 3.0, "cgp": 2.8, "cpk": 3.8}, "") + "\n"
     (MODELS_DIR / "6sl7gt.inc").write_text(txt)
 
+    # ---- 6J5: medium-mu octal single triode (mu=20) — electrically one half
+    #      of a 6SN7GT, used as the mixer / tone-driver bottle of the wide-panel
+    #      tweed Twin-Amp 5C8. RCA 6J5 / 6J5-GT data sheet (Sept. 1, 1950)
+    #      prints TWO Class-A1 columns:
+    #        Va=90 V,  Vg=0 V  -> Ia=10 mA, gm=3000 umho, rp=6700 ohm, mu=20
+    #        Va=250 V, Vg=-8 V -> Ia=9 mA,  gm=2600 umho, rp=7700 ohm, mu=20
+    #      gm*rp = 20.02 at 250 V and 20.10 at 90 V confirm mu=20.
+    #
+    #      Single-anchor fit at the 250 V column (KP, KG1 solved to Ia+gm),
+    #      matching the 6SN7GT/6CG7/6SC7 treatment; MU=20, EX=1.5 fixed.
+    #      KVB stays the project triode default (300 V^2): RCA's two columns
+    #      move the grid voltage alongside the plate voltage, so nothing in the
+    #      tabulated data constrains KVB (METHODOLOGY.md). The 90 V column is
+    #      recorded as an unfitted check rather than tuned.
+    j5 = fit_triode("6J5", mu=20.0, vp=250.0, vg=-8.0, ia=9.0e-3, gm=2600e-6)
+    j5_src = ("RCA 6J5 / 6J5-GT data sheet, Sept. 1, 1950, Class A1 "
+              "characteristics; https://frank.pocnet.net/sheets/049/6/6J5.pdf")
+    txt = common_header("6J5 medium-mu octal single triode",
+                        "Va=250 V, Vg=-8 V -> Ia=9 mA, gm=2600 umho, mu=20",
+                        ["Electrically equivalent to one section of a 6SN7GT, fitted",
+                         "independently from RCA's 6J5 / 6J5-GT sheet. Capacitances are",
+                         "metal-shell 6J5 figures (Cgp=3.4 pF, Cgk=3.4 pF, Cpk=3.6 pF);",
+                         "the glass 6J5-GT reads 3.8 / 4.2 / 5.0 pF with a No.308 shield",
+                         "tied to cathode.",
+                         "Unfitted checks against the sheet's other published figures, left",
+                         "as residuals rather than tuned away (single-anchor v0):",
+                         "  Va=90 V, Vg=0 V -> 8.42 mA here vs 10 mA printed (16% low),",
+                         "                     gm 2749 vs 3000 umho (8% low);",
+                         "  rp at the anchor 7.31 kohm vs the sheet's 7700 ohm (5% low),",
+                         "  so effective mu at the anchor is 19.0 rather than 20.",
+                         "Node order: P G K. Basing 6Q (reference/tubes/6j5.yaml)."],
+                        source=j5_src) + "\n" + \
+        emit_triode(j5, {"cgk": 3.4, "cgp": 3.4, "cpk": 3.6}, "") + "\n"
+    (MODELS_DIR / "6j5.inc").write_text(txt)
+
     # ---- 6SN7GT: medium-mu octal twin triode (mu=20), the octal counterpart of
     #      the 9-pin 6CG7 and the reverb/mixer bottle of the May 1961 Ampeg
     #      R-12-R. Tung-Sol 6SN7GT data sheet (Plate 1584, July 31, 1945) prints
@@ -1370,6 +1405,7 @@ Cak A K 4p
     print(f"  12AT7: MU={at7.mu:g} KP={at7.kp:.6g} KG1={at7.kg1:.6g} EX={at7.ex:g} KVB={at7.kvb:g}")
     print(f"  6AT6:  MU={at6.mu:g} KP={at6.kp:.6g} KG1={at6.kg1:.6g} EX={at6.ex:g} KVB={at6.kvb:g}")
     print(f"  6SC7:  MU={sc7.mu:g} KP={sc7.kp:.6g} KG1={sc7.kg1:.6g} EX={sc7.ex:g} KVB={sc7.kvb:g}")
+    print(f"  6J5:   MU={j5.mu:g} KP={j5.kp:.6g} KG1={j5.kg1:.6g} EX={j5.ex:g} KVB={j5.kvb:g}")
     print(f"  6SL7GT: MU={sl7.mu:g} KP={sl7.kp:.6g} KG1={sl7.kg1:.6g} EX={sl7.ex:g} KVB={sl7.kvb:g}")
     print(f"  6SN7GT: MU={sn7.mu:g} KP={sn7.kp:.6g} KG1={sn7.kg1:.6g} EX={sn7.ex:g} KVB={sn7.kvb:g}")
     print(f"  6EU7:  MU={eu7.mu:g} KP={eu7.kp:.6g} KG1={eu7.kg1:.6g} EX={eu7.ex:g} KVB={eu7.kvb:.6g} (two-point)")

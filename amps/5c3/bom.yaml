@@ -1,0 +1,63 @@
+# Parts list for the Fender "Deluxe" Model 5C3 (wide-panel tweed).
+# Reference designators match schematic.kicad_sch and netlist.cir.
+# Neither page prints part designators, so every designator below is functional
+# (this site's own).
+notes: "Every electrical component value agrees between page 1 (schematic) and page 2 (layout) of the Fender \"Deluxe\" Model 5C3 drawing (cited under Sources). Page 2 adds the 600 V rating on CT2 (page 1 prints \".005\" without a voltage), the pilot lamp PL1 on the 6.3 V heater bus, all octal tube pin numbers and heater wiring, the potentiometer lug wiring, transformer lead colours, and thirteen DC voltages. Page 1 adds the \"EXTRA 8-Ω SPKR.\" label on the extension jack, the internal speaker symbol, and the grounded output-transformer secondary return. Neither page prints resistor wattages (apart from 5 W on RKOUT), resistor construction, capacitor dielectrics, a voltage rating on CT1, potentiometer tapers or CW/CCW markings, jack size, pilot-lamp bulb type, transformer part numbers or primary impedance, or speaker size; part types, jack size, and CW/CCW assignments (taking the grounded volume lug as CCW) are this site's reading."
+items:
+  # --- tubes ---
+  - { ref: V1, part: "Preamp tube", value: "6SC7", role: "Common-cathode octal twin triode (cathode pin 6 directly grounded, pin 1 shell tied to pin 8 heater ground). V1A (unit 2, pins 2-3-6) is the two-input 75 kΩ channel; V1B (unit 1, pins 5-4-6) is the single direct-input channel" }
+  - { ref: V2, part: "Preamp tube", value: "6SC7", role: "Common-cathode octal twin triode phase inverter (shared cathode pin 6 on RK2 || CK2, pin 1 shell tied to pin 8 heater ground). V2A (unit 1, pins 5-4-6) is the driven half; V2B (unit 2, pins 2-3-6) is the inverting paraphase half" }
+  - { ref: V3, part: "Power tube", value: "6V6GT", role: "Push-pull output beam-power tetrode, upper (right-hand 6V6GT socket on page 2; driven by V2A with 1 MΩ feedback return and 1 MΩ paraphase tap; green OT primary lead; pins 1+2 grounded, pin 7 heater hot)" }
+  - { ref: V4, part: "Power tube", value: "6V6GT", role: "Push-pull output beam-power tetrode, lower (left-hand 6V6GT socket on page 2; driven by V2B with 250 kΩ grid leak; yellow OT primary lead; pins 1+2 grounded, pin 7 heater hot)" }
+  - { ref: V5, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave vacuum rectifier (V5A/V5B, plates pins 4 and 6, 5 V filament pins 2 and 8; B+1 and red OT centre tap leave from pin 8)" }
+  # --- transformers ---
+  - { ref: T1, part: "Power transformer", value: "centre-tapped HT · 6.3 V · 5 V (voltages not marked)", role: "Mains transformer — black primary leads, red HV plate leads, red-yellow grounded HV centre tap, yellow 5 V rectifier filament, green 6.3 V heater winding (one leg grounded). Part number and secondary voltages not printed" }
+  - { ref: T2, part: "Output transformer", value: "push-pull : 8 Ω (primary impedance not marked)", role: "Push-pull output transformer (primary leads red CT, green to V3 plate, yellow to V4 plate on page 2); 8 Ω secondary implied by page 1's \"EXTRA 8-Ω SPKR.\" label. Part number and primary impedance not printed" }
+  # --- inputs & V1 preamp (6SC7, grid-leak biased) ---
+  - { ref: J1, part: "Jack socket, switched", value: "1/4 in", role: "Channel 1 input 1 (upper of the 75 kΩ pair; shunt contact grounds tip when unplugged)" }
+  - { ref: J2, part: "Jack socket, switched", value: "1/4 in", role: "Channel 1 input 2 (lower of the 75 kΩ pair; shunt contact grounds tip when unplugged)" }
+  - { ref: J3, part: "Jack socket, switched", value: "1/4 in", role: "Channel 2 direct input (single jack, no 75 kΩ series resistor; shunt contact grounds tip when unplugged)" }
+  - { ref: RIN1, part: "Resistor", value: "75 kΩ", role: "Channel 1 input 1 mixing resistor, J1 tip to CIN1 (wattage not printed)" }
+  - { ref: RIN2, part: "Resistor", value: "75 kΩ", role: "Channel 1 input 2 mixing resistor, J2 tip to CIN1 (wattage not printed)" }
+  - { ref: CIN1, part: "Capacitor", value: "0.1 µF · 200 V", role: "Channel 1 input coupling capacitor, RIN1/RIN2 junction to V1A grid (pin 3; lettered \".1-200\" on page 1, \".1 MFD. 200 VOLTS\" on page 2)" }
+  - { ref: CIN2, part: "Capacitor", value: "0.1 µF · 200 V", role: "Channel 2 input coupling capacitor, J3 tip to V1B grid (pin 4; lettered \".1-200\" on page 1, \".1 MFD. 200 VOLTS\" on page 2)" }
+  - { ref: RG1A, part: "Resistor", value: "5 MΩ", role: "V1A grid leak to ground (pin 3; provides contact-potential bias with cathode pin 6 grounded; wattage not printed)" }
+  - { ref: RG1B, part: "Resistor", value: "5 MΩ", role: "V1B grid leak to ground (pin 4; provides contact-potential bias with cathode pin 6 grounded; wattage not printed)" }
+  - { ref: RL1, part: "Resistor", value: "250 kΩ", role: "V1A plate load to B+3 (pin 2; wattage not printed)" }
+  - { ref: RL2, part: "Resistor", value: "250 kΩ", role: "V1B plate load to B+3 (pin 5; wattage not printed)" }
+  - { ref: CC1, part: "Capacitor", value: "0.05 µF · 600 V", role: "V1A plate (pin 2) → Channel 1 volume wiper (VR1) and treble capacitor CT1" }
+  - { ref: CC2, part: "Capacitor", value: "0.05 µF · 600 V", role: "V1B plate (pin 5) → Channel 2 volume wiper (VR2)" }
+  # --- volume & single-knob tone controls ---
+  - { ref: VR1, part: "Potentiometer (taper not marked)", value: "1 MΩ", role: "Channel 1 Volume — wiper fed by CC1 and CT1, CW end (pin 1) to V2A grid bus, CCW end (pin 3) grounded" }
+  - { ref: VR2, part: "Potentiometer (taper not marked)", value: "1 MΩ", role: "Channel 2 Volume — wiper fed by CC2, CW end (pin 1) to V2A grid bus, CCW end (pin 3) grounded" }
+  - { ref: VR3, part: "Potentiometer (taper not marked)", value: "1 MΩ", role: "Tone blend — wiper on V2A grid bus, CW end (pin 1) via CT1 to CC1/VR1 wiper node, CCW end (pin 3) via CT2 to ground" }
+  - { ref: CT1, part: "Capacitor", value: "500 pF", role: "Tone treble-bypass capacitor from CC1/VR1 wiper node to VR3 CW lug (lettered \".0005\" on both pages; voltage rating and dielectric not printed)" }
+  - { ref: CT2, part: "Capacitor", value: "0.005 µF · 600 V", role: "Tone treble-cut capacitor from VR3 CCW lug to ground (lettered \".005\" on page 1, \".005 600 V.\" on page 2)" }
+  # --- V2 phase inverter (6SC7, paraphase) & feedback divider ---
+  - { ref: RL3, part: "Resistor", value: "250 kΩ", role: "V2A driven-half plate load to B+3 (pin 5; wattage not printed)" }
+  - { ref: RL4, part: "Resistor", value: "250 kΩ", role: "V2B inverting-half plate load to B+3 (pin 2; wattage not printed)" }
+  - { ref: RK2, part: "Resistor", value: "2.5 kΩ", role: "Shared V2 cathode bias resistor on pin 6 (lettered \"2500\" on page 1, \"2500 Ω\" on page 2; wattage not printed)" }
+  - { ref: CK2, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared V2 cathode bypass across RK2 (+ to pin 6, − to ground)" }
+  - { ref: CC3, part: "Capacitor", value: "0.05 µF · 600 V", role: "V2A plate (pin 5) → V3 control grid (pin 5)" }
+  - { ref: CC4, part: "Capacitor", value: "0.05 µF · 600 V", role: "V2B plate (pin 2) → V4 control grid (pin 5)" }
+  - { ref: RFB, part: "Resistor", value: "1 MΩ", role: "Negative feedback — output transformer secondary hot lead (speaker jack tips) back to V3 control grid (wattage and secondary phase not printed)" }
+  - { ref: RPP1, part: "Resistor", value: "1 MΩ", role: "Upper paraphase divider resistor, V3 control grid to V2B grid (pin 3; wattage not printed)" }
+  - { ref: RPP2, part: "Resistor", value: "25 kΩ", role: "Lower paraphase divider resistor, V2B grid (pin 3) to ground (clearly \"25 K\" on both pages; wattage not printed)" }
+  - { ref: RGL2, part: "Resistor", value: "250 kΩ", role: "V4 control grid leak to ground (wattage not printed)" }
+  # --- output stage & speaker jacks ---
+  - { ref: RKOUT, part: "Power resistor", value: "250 Ω · 5 W", role: "Shared V3/V4 cathode bias resistor (lettered \"250 Ω - 5W\" on page 1, \"250 Ω 5 W.\" on page 2)" }
+  - { ref: CKOUT, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Shared V3/V4 cathode bypass across RKOUT (+ to cathodes, − to ground)" }
+  - { ref: JSPK, part: "Jack socket, switched", value: "1/4 in", role: "Main speaker jack — shunt contact grounds output secondary hot lead when unplugged" }
+  - { ref: JEXT, part: "Jack socket", value: "1/4 in", role: "Extension speaker jack in parallel with JSPK, unswitched (lettered \"EXTRA 8-Ω SPKR.\" on page 1, \"SPKR. JACK\" on page 2)" }
+  # --- power supply, mains & pilot lamp ---
+  - { ref: SW1, part: "Switch", value: "SPST", role: "Mains power switch in one primary lead (lettered \"AC SWITCH\" on both pages)" }
+  - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse in the other primary lead (lettered \"2 AMP. FUSE\" on both pages)" }
+  - { ref: CGND, part: "Capacitor", value: "0.05 µF · 600 V", role: "Fixed mains line-to-chassis suppression capacitor from the transformer side of F1 to chassis ground. Do not build this as drawn under modern grounded three-wire mains wiring" }
+  - { ref: CF1, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Reservoir filter capacitor at B+1 (+ to B+1, − to ground)" }
+  - { ref: RD1, part: "Resistor", value: "10 kΩ", role: "Screen-rail dropper, B+1 → B+2 (wattage not printed)" }
+  - { ref: CF2, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Screen-rail filter capacitor at B+2 (+ to B+2, − to ground)" }
+  - { ref: RD2, part: "Resistor", value: "10 kΩ", role: "Preamp and phase-inverter rail dropper, B+2 → B+3 (wattage not printed)" }
+  - { ref: CF3, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Preamp and phase-inverter filter capacitor at B+3 (+ to B+3, − to ground)" }
+  - { ref: PL1, part: "Pilot lamp", value: "6.3 V (bulb type not marked)", role: "Pilot lamp (\"PILOT LITE\") on page 2 only, wired to the ungrounded green 6.3 V heater bus with a chassis-grounded lamp body (one lead drawn on page 2; chassis return is this site's reading)" }
+  # --- annotation only ---
+  - { ref: "—", part: "Speaker", value: "8 Ω (size not marked)", role: "Internal loudspeaker plugged into JSPK (drawn as a speaker symbol on page 1 only; 8 Ω nominal impedance implied by \"EXTRA 8-Ω SPKR.\"; annotation only)" }

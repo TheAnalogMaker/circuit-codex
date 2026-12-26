@@ -1,0 +1,37 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5c8"
+name_style: "Wide-panel Tweed Twin-style"
+family: tweed
+era:                 # not printed on either factory page; approximate from Twin family history and field guide
+  start: 1952
+  end: 1954
+wattage: 25          # nominal rating from secondary sources; not printed on either factory page
+tubes: [6SC7, 6SC7, 6J5, 6SC7, 5881, 5881, 5U4G]
+topology:
+  rectifier: { kind: tube, type: "5U4G" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: tb
+lineage:
+  derived_from: []
+  influenced: ["5d8"]
+conventions:
+  designators: functional   # neither page prints part designators; corpus assigns role codes
+  notation: us
+sources:
+  - desc: "Fender, \"Twin-Amp\" Model 5C8 schematic (page 1) and layout (page 2), two pages, no drawing code and no date. Page 1 supplies every component value, the circuit topology, channel labels (\"INSTRUMENT\", \"MICROPHONE\"), \"EXTENSION SPEAKER\" and the two parallel internal speakers plugged into the shorting main speaker jack, and the output pair lettered \"6L6 / 5881\". Page 2 confirms every component value and wiring connection, supplies the octal socket pinouts and shell grounding (6SC7 8S, 6J5 6Q, 6L6/5881 7AC, 5U4G 5T), pot function labels and clockwise rotation (\"TREB. CONT. 1 MEG.\", \"BASS CONT. 2 MEG.\", two \"VOL. CONT. 1 MEG.\"), the pilot lamp (\"PILOT LITE\"), the one-leg-grounded 6.3 V heater bus, transformer lead colours, and the printed DC voltage chart under Fender's notice \"ALL VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER. VALUES SHOWN + OR - 20%\". The +160 V printed on page 2 at the 6J5 plate is disputed (see voltages.yaml and notes.md). Neither page prints a date, output power rating, transformer part numbers or impedances, speaker sizes or impedance, potentiometer tapers, resistor or non-polar capacitor construction types, voltage ratings on the 100 pF or 250 pF capacitors, or resistor wattages other than 250 Ω · 10 W. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/twin_5c8_schem.pdf"
+  - desc: "RCA, 6J5 / 6J5-GT data sheet (Sept. 1, 1950). Supplies the Class A1 operating-point anchor, maximum ratings, interelectrode capacitances and RETMA 6Q octal basing for this site's clean-room CC0 6J5 model."
+    url: "https://frank.pocnet.net/sheets/049/6/6J5.pdf"
+  - desc: "General Electric, 6SC7 / 12SC7 data sheet ET-T1370 (November 1956), corroborated by Tung-Sol Plate 1345-1 (October 25, 1943). Supplies the Class A1 operating-point anchor and RETMA 8S common-cathode octal basing for this site's clean-room CC0 6SC7 model."
+    url: "https://frank.pocnet.net/sheets/093/6/6SC7.pdf"
+  - desc: "Tung-Sol, 5881 data sheet. Supplies the 7AC basing, design-centre ratings (23 W / 400 V) and model context for the output pair lettered \"6L6 / 5881\" on both factory pages."
+    url: "https://frank.pocnet.net/sheets/127/5/5881.pdf"
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Wide Panel Tweed Twin\". Supplies the nominal 25 W output rating and 2 × 12-inch speaker format (neither printed on the factory drawing). Note: the field guide lists a 6J7 and omits one 6SC7; both pages of the factory 5C8 drawing print three 6SC7s and one 6J5."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-twin"
+  - desc: "Wikipedia, \"Fender Twin\". Places the original Twin's introduction in 1952 as a 25 W dual-12-inch 2×6L6 combo."
+    url: "https://en.wikipedia.org/wiki/Fender_Twin"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]
