@@ -104,8 +104,8 @@ s.gnd(116.84, 127.12)
 #   treble: A -> 250 pF -> treble pot; its far end -> .01 -> ground; the
 #           wiper is the output;
 #   bass:   A -> .1-200 -> node B (220k to ground, 4.7M feedback return)
-#           -> 100k -> the BASS POT'S WIPER (one end lug -> .005 -> ground,
-#           the other grounded outright) -> 220k -> the output node.
+#           -> 100k -> the BASS POT'S WIPER (clockwise lug -> .005 -> ground,
+#           counter-clockwise lug grounded outright) -> 220k -> the output node.
 # No coupling capacitor follows: the output node IS the PI grid.
 s.wire(116.84, 119.5, 124.46, 119.5)
 s.junction(124.46, 119.5)
@@ -131,9 +131,11 @@ s.wire(137, 119.5, sl, 119.5)
 s.wire(sr, 119.5, 149, 119.5)
 s.junction(149, 119.5)                  # node W: injected at the bass wiper
 s.wire(149, 119.5, 149, 132.5)
-s.sym("POT", "VR4", "1M bass", 143.92, 132.5)
-s.gnd(143.92, 128.69, 90)               # one end lug grounded outright
-s.sym("C", "C7", ".005u", 143.92, 140.12)  # the other end lug -> .005 -> gnd
+# Mirrored, so pin 1 (clockwise) is the lower end: the layout page grounds the
+# Bass control's left lug, as on both volumes, and takes the right one to .005.
+s.sym("POT", "VR4", "1M bass", 143.92, 132.5, mirror="x")
+s.gnd(143.92, 128.69, 90)               # counter-clockwise lug grounded outright
+s.sym("C", "C7", ".005u", 143.92, 140.12)  # clockwise lug -> .005 -> gnd
 s.gnd(143.92, 143.93)
 # W -> 220k -> the output node
 rsl2, rsr2 = s.series_h("R", "RSR", "220k", 156, 119.5)
