@@ -27,7 +27,7 @@ Sheet layout (left to right, top to bottom):
   * Bottom right: Mains transformer (245/225/205/160/115 V taps, DPDT mains
                  switch, 300-0-300 V 120 mA HT, 6.3 V 3 A heaters, earthed
                  shield), EZ81 rectifier, 16+16 uF 450 V dual can flanking the
-                 8 H 120 mA choke, and two parallel 22k droppers with 8 uF
+                 8 H 120 mA choke, and two separate 22k droppers with 8 uF
                  500 V decoupling cans (B+2 and B+3).
 """
 from pathlib import Path
@@ -62,7 +62,8 @@ def switched_inputs(jrefs, rrefs, ys, leakref, gbx):
 
 # ============================== NOTES ======================================
 s.note("JMI drawing OS/008 (9-9-60, Issue 3 of 14-9-64) prints no reference designators; designators here are functional. No bias supply and no negative feedback; both channels mix at opposite grids of the 12AX7 long-tailed pair.")
-s.note("OS/008 prints 320 V at the EZ81 reservoir, 305 V on the post-choke rail (B+1) and EL84 screens, 60-160 V at V1 anode, 40-80 V at V1 screen (across Tremolo Amplitude), and 150 V / 45 V on the excluded V2A oscillator anode/screen. Heaters (6.3 V · 3 A) and electrostatic shield are not drawn; no mains fuse or pilot lamp appears on OS/008.")
+s.note("OS/008 prints 320 V at the EZ81 reservoir, 305 V on the post-choke rail (B+1) and EL84 screens, 60-160 V at V1 anode, 40-80 V at V1 screen (across Tremolo Amplitude), and 150 V / 45 V on the excluded V2A oscillator anode/screen. Heaters (6.3 V · 3 A) are not drawn; OS/008 earths one side of the heater line at ECF82 pin 4. No mains fuse or pilot lamp appears on OS/008.")
+s.note("OS/008 letters the mains switch D.P.D.T. but draws two poles with one throw each, and does not mark which side is live. The mains earth pin goes to chassis. T1 also has a 6.3 V 3 A heater winding and an earthed shield (not drawn).")
 s.note("OS/008 marks no clockwise end on any control. Clockwise here is our reading: louder on Volumes, brighter (less cut) on Tone, faster on Speed, and deeper (lower EF86 screen voltage) on Tremolo Amplitude.")
 
 # ====================== CHANNEL 1 — TREMOLO (EF86) =========================
@@ -375,7 +376,7 @@ s.gnd(418, t2["sec_c"][1] + 5.0)
 s.text("8 ohm mid-tap also brought out; 0 ohm tap earthed on OS/008", 378, 90, 1.05)
 
 # ======================= POWER SUPPLY — EZ81 + 8H CHOKE ====================
-s.caption("Power — 300-0-300 V 120 mA HT, EZ81 rectifier, 8 H choke, parallel 22k droppers",
+s.caption("Power — 300-0-300 V 120 mA HT, EZ81 rectifier, 8 H choke, two 22k droppers",
           212, 173, 1.6)
 
 # Mains primary: DPDT mains switch (SW1A/SW1B) + voltage tap selector SEL1 (245/225/205/160/115 V)
@@ -390,7 +391,7 @@ s.glabel("MAINS N", 212, 207.08, 180)
 sw1bl, sw1br = s.switch("SW1B", "mains B", 224, 207.08, lx=-4.4, ly=5.2)
 s.wire(212, 207.08, sw1bl, 207.08)
 s.wire(sw1br, 207.08, t1["pri2"][0], 207.08)
-s.text("SW1A/SW1B: ganged DPDT mains switch; SEL1 selects 245 / 225 / 205 / 160 / 115 V taps (shown at 225 V). T1 carries 6.3 V 3 A heaters and an earthed shield.", 212, 224, 1.1)
+s.text("SW1A/SW1B: ganged mains switch. SEL1 selects 245 / 225 / 205 / 160 / 115 V taps (shown at 225 V).", 212, 224, 1.1)
 
 for pin, label in [("ht_a", "HT_A"), ("ht_ct", "GND"), ("ht_b", "HT_B")]:
     x, y = t1[pin]
@@ -426,7 +427,7 @@ s.junction(366, 208)
 s.wire(366, 208, 366, 198)
 s.glabel("B+1", 366, 198, 90)
 
-# Two parallel 22k droppers off post-choke B+1 -> B+2 (PI, 280V) and B+3 (preamp/osc, 255V)
+# Two separate 22k droppers off post-choke B+1 -> B+2 (PI, 280V) and B+3 (preamp/osc, 255V)
 s.wire(366, 208, 376, 208)
 s.wire(376, 208, 376, 226)
 s.junction(376, 208)

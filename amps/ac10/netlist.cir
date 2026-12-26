@@ -30,7 +30,7 @@
 *
 * DRIVEN RAIL: BP1 is driven at the +305 V post-choke rail printed on OS/008
 * Issue 3 (16 uF smoothing side of the 16+16 uF 450 V can, feeding the output-
-* transformer centre tap, both EL84 screens, and the two parallel 22 kOhm
+* transformer centre tap, both EL84 screens, and the two separate 22 kOhm
 * droppers RD1 and RD2). Every node below BP1 is derived. Output-transformer
 * primary DCR is omitted, so the two 100 Ohm anode stoppers RA1/RA2 drop
 * directly from BP1 to the EL84 anodes P4 and P5. Heaters are not modelled.
@@ -41,7 +41,7 @@
 
 VBP1 BP1 0 DC 305
 
-* --- HT distribution: two parallel 22 kOhm droppers off post-choke BP1 -------
+* --- HT distribution: two separate 22 kOhm droppers off post-choke BP1 -------
 * RD1 feeds the 12AX7 phase inverter (CF1 8 uF 500 V, printed 280 V).
 * RD2 feeds both preamps and the tremolo oscillator (CF2 8 uF 500 V, 255 V).
 RD1 BP1 BPP 22k

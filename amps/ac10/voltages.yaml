@@ -41,7 +41,7 @@ nodes:
   K2B:  { chart: 1, tol_pct: 20, note: "ECF82 triode half (V2B, pin 8) cathode — 820 Ω (RK2) bypassed by 25 µF 12 V" }
   P3A:  { chart: 230, tol_pct: 20, note: "12AX7 phase-inverter (V3A, pin 6) anode — 100 kΩ 5% load RLA from BPP, Tremolo channel side" }
   P3B:  { chart: 230, tol_pct: 20, note: "12AX7 phase-inverter (V3B, pin 1) anode — 100 kΩ 5% load RLB from BPP, Normal channel side" }
-  K3:   { chart: 65, tol_pct: 20, note: "12AX7 phase-inverter shared cathode (pins 8 and 3) above the 1.2 kΩ bias resistor RTAIL" }
+  K3:   { chart: 65, tol_pct: 20, note: "12AX7 phase-inverter shared cathode (pins 8 and 3) above the 1.2 kΩ bias resistor RTAIL. The printed 65 V does not fit the sheet's own 280 V and 230 V figures, which put about 48 V here" }
   J3:   { chart: null, note: "12AX7 phase-inverter tail junction over the 47 kΩ tail RT2 — DC return for both 1 MΩ grid leaks (no figure printed on OS/008)" }
   P4:   { chart: 305, tol_pct: 20, note: "EL84 (V4, upper) anode (pin 7) — through its 100 Ω anode stopper RA1 from BP1 (OT primary DCR omitted)" }
   P5:   { chart: 305, tol_pct: 20, note: "EL84 (V5, lower) anode (pin 7) — through its 100 Ω anode stopper RA2 from BP1 (OT primary DCR omitted)" }

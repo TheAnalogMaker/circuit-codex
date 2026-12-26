@@ -3,13 +3,14 @@
 Drawn by The Jennings Organ Co. on **9 September 1960** as *"AC/10 AMPLIFIER
 Nº 3. (CIRCUIT) OS/008"*, this circuit became the final and longest-running
 JMI AC10, built in single-10 combo, 2×10 Twin and head forms into 1966. Two
-revisions are logged in the sheet's modification box: Issue 2 (7 September 1964)
-added 160 V and 115 V primary taps for export, and Issue 3 (14 September 1964)
+revisions are logged in the sheet's modification box: Issue 2 (7 September; the last
+figure of the year is worn and we read 1964) added 160 V and 115 V primary taps,
+and Issue 3 (14 September 1964)
 added the annotated DC working voltages directly alongside the valves and rails.
 It shares its six-valve complement (`EF86`, `ECF82`, `ECC83`, two `EL84` and
 `EZ81`) with the earlier [AC15 Second Circuit (OS/005)](/amps/ac15-second/),
-moving the `ECF82` tremolo oscillator onto the main chassis and replacing the
-per-channel tone controls with a single post-inverter Top Cut control labelled
+moving the small tremolo parts from a plug-in box onto the main
+circuit and replacing the per-channel tone controls with a single post-inverter Top Cut control labelled
 **Tone**.
 
 ## Circuit walkthrough
@@ -37,12 +38,13 @@ tied to its suppressor and shield) is not grounded directly — it runs across t
 the `EF86`'s 1.5 kΩ / 25 µF cathode network, so both pentodes share that +2 V
 cathode node. The oscillator's anode output passes through a 330 kΩ / 0.05 µF /
 330 kΩ low-pass filter directly onto the `EF86` anode. Because that sub-audio
-swing rides alongside the guitar signal, four cascaded 0.005 µF / 1 MΩ
-high-pass stages strip out oscillator thump before the 500 kΩ log **Tremolo
+swing rides alongside the guitar signal, three
+0.005 µF / 1 MΩ high-pass stages and a fourth 0.005 µF capacitor strip out
+oscillator thump before the 500 kΩ log **Tremolo
 Volume** pot and a 0.01 µF coupler into the upper grid (pin 7) of the phase
 inverter.
 
-**Normal channel (ECF82 triode half).** The unused triode half of the same
+**Normal channel (ECF82 triode half).** The triode half of the same
 **ECF82** (`V2B`, pins 1, 8 and 9) serves as the Normal channel preamp. Two
 switched 1/4 in jacks feed 220 kΩ mixing resistors and a 1 MΩ grid leak into
 pin 9; the triode runs with a 220 kΩ anode load (40 V) and an 820 Ω cathode
@@ -70,28 +72,33 @@ anode stoppers. One shared 130 Ω (8 W) cathode resistor bypassed by 50 µF
 secondary taps.
 
 **Power supply.** The mains transformer provides 245 / 225 / 205 / 160 / 115 V
-primary taps (drawn linked at 225 V) behind a double-pole mains switch lettered
-*"D.P.D.T. MAINS SWITCH"*, an earthed electrostatic shield, a 6.3 V (3 A)
-heater winding and a 300-0-300 V (120 mA) HT secondary feeding an **EZ81**
+primary taps (drawn linked at 225 V) behind a two-pole mains switch, an earthed electrostatic
+shield, a 6.3 V (3 A) heater winding and a 300-0-300 V (120 mA) HT secondary feeding an **EZ81**
 full-wave rectifier. A dual 16+16 µF (450 V) electrolytic flanks an 8 H
 (120 mA) choke between the +320 V reservoir and the +305 V post-choke rail. Two
-parallel **22 kΩ** dropping resistors — each decoupled by 8 µF (500 V) — branch
-off the +305 V rail to feed the phase inverter (+280 V) and the preamp and
-tremolo oscillator (+255 V).
+separate **22 kΩ** dropping resistors, each decoupled by 8 µF (500 V), branch off
+the +305 V rail: one feeds the phase inverter (+280 V), the other the preamp and
+tremolo oscillator (+255 V). One side of the heater line is earthed at the `ECF82`
+(pin 4), and the earth pin of the mains connector goes to chassis.
 
 ## Operating point and scope
 
 The DC model drives the post-choke rail (`BP1`) at its printed **+305 V** and
-derives every downstream node. Ten of the eleven single-figure voltages printed
-on OS/008 land close to the sheet:
+derives every downstream node. Ten of the eleven single-figure voltages printed at
+these nodes on OS/008 come out within 17% of the sheet; the shared `EF86` cathode
+does not, for the reason given below:
 
 - **Phase-inverter rail and stage:** `BPP` settles at **277.8 V** (vs. 280 V,
   0.8% off), both `12AX7` anodes at **215.9 V** (vs. 230 V, 6.1% off) and the
   shared cathode at **59.6 V** (vs. 65 V, 8.3% off) over a 58.1 V tail junction.
+  The printed 65 V does not fit the sheet's other figures: 280 V falling to 230 V
+  across each 100 kΩ load is 1 mA in all, which puts about 48 V across
+  1.2 kΩ + 47 kΩ. The figure itself is clearly printed, twice.
 - **Output stage:** each `EL84` draws 37.6 mA of anode current and 3.9 mA of
   screen current, settling at **301.2 V** on the anodes behind the 100 Ω
-  stoppers (vs. 305 V, 1.2% off; 10.9 W plate dissipation per valve) and
-  **10.8 V** across the shared 130 Ω cathode resistor (vs. 11 V, 1.9% off).
+  stoppers (vs. 305 V, 1.2% off; 10.9 W plate dissipation per valve). OS/008 prints the
+  same 305 V before and after those resistors, so its anode figure ignores that small drop.
+  The pair settles at **10.8 V** across the shared 130 Ω cathode resistor (vs. 11 V, 1.9% off).
 - **Normal channel (`V2B`):** the `ECF82` triode sits at **41.8 V** anode (vs.
   40 V, 4.4% off) and **0.84 V** cathode (vs. 1 V, 16.5% off).
 - **Tremolo channel (`V1`) and oscillator (`V2A`) exclusion:** `V2A` is
@@ -115,16 +122,21 @@ on OS/008 land close to the sheet:
   film-capacitor working voltages, and no resistor wattages apart from the
   130 Ω · 8 W `EL84` cathode resistor. Nothing unprinted is invented in the
   parts list.
+- **Mains switch.** The sheet letters it *"D.P.D.T. MAINS SWITCH"* but draws each
+  of the two poles with a single throw. One pole feeds the tap selector and the
+  other the 0 V end of the primary; the sheet does not mark live or neutral.
 - **Control directions.** OS/008 marks no clockwise end on any of the five
   potentiometers. The drawn directions are our reading: clockwise is louder on
   both Volumes, brighter (higher series resistance, less treble cut) on **Tone**,
   faster (less resistance) on **Tremolo Speed**, and deeper (less resistance,
   lower `EF86` screen voltage) on **Tremolo Amplitude**.
-- **Comparison with the Thomas Organ redraw (NO V-1-3).** The later US redraw
-  confirms the shared `ECF82` pin-7 / `EF86` cathode connection, the two
-  parallel 22 kΩ HT droppers off the +305 V rail, the switched input jacks and
-  the anode-injected LFO bridge, while introducing US preferred capacitor values
+- **Comparison with the redraw NO V-1-3.** A second drawing of the same circuit,
+  lettered *"VOX AC-10 AMPLIFIER"* with American tube numbers in brackets, confirms
+  the shared `ECF82` pin-7 / `EF86` cathode connection, the two 22 kΩ HT droppers
+  off the +305 V rail, the switched input jacks, the anode-injected LFO bridge and
+  which channel drives which half of the `ECC83`. It differs in capacitor values
   (0.0047 µF and 0.047 µF for OS/008's 0.005 µF and 0.05 µF), a 200 Ω · 5 W
-  resistor ahead of the reservoir, a 5 H choke in place of 8 H, an SPST mains
-  switch with a 0.05 µF · 800 V across-the-line capacitor, a pilot lamp, and
-  swapped `ECC83` triode halves. Every value here follows JMI OS/008.
+  resistor ahead of the reservoir, a 5 H choke in place of 8 H, a 0.05 µF · 800 V
+  capacitor from the switched mains lead to ground, and a pilot lamp. It also prints
+  the `EF86` screen as 40 V to 30 V, where OS/008 has 40 V and 80 V; the resistor
+  values support 80 V. Every value here follows JMI OS/008.
