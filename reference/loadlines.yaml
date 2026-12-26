@@ -2360,6 +2360,33 @@ stages:
     extension jacks and 100 kΩ negative feedback loop)
   sim_ip_ma: 22.0204
   sim_ig2_ma: 0.3987
+- amp: 'ga79'
+  name_style: Gibson GA-79 Stereo-style
+  tube: 'EL84'
+  tube_lettered: '6BQ5'
+  output_tubes: 4
+  config: push-pull
+  bias: cathode
+  plate_node: PL1
+  plate_v: 322.295
+  screen_node: BP1
+  screen_v: 324.16
+  cathode_node: K45
+  cathode_v: 12.738
+  rk_total: 200.0
+  rk_per_tube: 400.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull OT — Channel 1 push-pull output transformer for V4/V5 (impedance not printed;
+    feeds Channel 1 internal speaker via External Speaker jack J8)
+  sim_ip_ma: 29.1351
+  sim_ig2_ma: 2.7087
 - amp: 'ga8-gibsonette'
   name_style: Gibson GA-8 Gibsonette-style
   tube: '6V6GT'

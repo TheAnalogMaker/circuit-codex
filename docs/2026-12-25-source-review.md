@@ -348,3 +348,16 @@ Fixed:
 Open: which contacts of the two switch sections belong together is our reading, and so is the direction of
 the controls. The sheet prints no voltages. Ours are simulated from an assumed 320 V supply, which may
 be low.
+
+### GA-79 Stereo (Gibson schematic, one page, no layout)
+
+The connections match the drawing. Fixed:
+
+- The chart gives 28 V at the phase inverter grids, where the circuit should sit near 50 V. We blamed a
+  meter of about 1 MΩ, but such a meter would read 5 or 6 V. One of 11 MΩ would read 28 V.
+- Two close matches with the printed output plate voltages came from winding resistances we had chosen to
+  give them. The page now says that they prove nothing.
+- The control directions and some control names are marked as our reading.
+
+Open: one tremolo resistor is unreadable in this scan, and 68 kΩ is our best guess. The tremolo
+oscillator's cathode resistor is printed 1K, but the printed voltages point to about 1.5 kΩ.

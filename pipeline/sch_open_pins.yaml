@@ -253,6 +253,10 @@ amps:
       added: 2026-12-25
     - pin: R44.3
       reason: "Tremolo Gain Set (R44, 500 Ω wirewound / 200 Ω min.) is drawn as a rheostat on Gibson's GA-40T sheet: V3A's cathode connects to the wiper, one end is grounded, and the other end lug is left open. Calling the open lug the counter-clockwise one is our reading."
+  ga79:
+    - pin: VR5.3
+      reason: "Tremolo Frequency (VR5, 500 kΩ) is drawn as a rheostat on Gibson's GA-79 sheet: RP1 feeds the wiper, one end returns through footswitch SW4 to ground, and the other end lug is left open. Calling the open lug the counter-clockwise one (pin 3, so clockwise is faster) is our reading; the sheet does not mark the direction."
+      added: 2026-12-25
   ac80:
     - pin: T1.4
       reason: "The OS/036 350 V HT secondary feeds a four-diode bridge rectifier with no centre tap; pin 4 is the library centre-tap and is left unwired."
