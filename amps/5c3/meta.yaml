@@ -13,7 +13,7 @@ topology:
   phase_inverter: paraphase
   tone_stack: single-knob
 lineage:
-  derived_from: []   # wide-panel 5B3 and TV-front 5A3 have no landed circuit yet
+  derived_from: ["5b3"]   # TV-front 5A3 has no circuit page yet
   influenced: ["5d3"]   # 5D3 retires the 6SC7 pair for 12AY7 + 12AX7 and drops negative feedback
 conventions:
   designators: functional   # sheet prints no part designators; this site assigns role codes (RL, RK, RD, CF, CC, CIN, RG, RPP, RFB, VR)
