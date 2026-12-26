@@ -307,3 +307,16 @@ Fixed:
 Open: the drawing shows no DC path to ground for one grid of the 6SC7, and the Tone control cuts little
 bass without one. V2's screen resistor reads "22 meg" with no visible decimal point; we use 2.2 MΩ. The
 sheet prints no voltages, so ours are simulated from an assumed 310 V supply.
+
+### Twin 5C8 (undated Fender sheets, schematic and layout)
+
+The drawn circuit and the part values match both pages. Fixed:
+
+- The parts list gave the two output tubes each other's transformer lead. The tube that takes the
+  feedback has the yellow lead, the other the blue.
+- The pilot lamp is fed from the other output tube's socket.
+- Several explanations of the voltages used wrong arithmetic.
+
+Open: the layout prints +160 V at the 6J5's plate. That does not fit the other printed figures or the
+tube's published curves, and the drawing does not explain it. We simulate 81 V. The new 6J5 model was
+checked against RCA's data sheet; it reads slightly low at small currents.

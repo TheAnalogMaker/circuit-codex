@@ -171,6 +171,11 @@ amps:
       reason: "The F-EF sheet draws each input jack as its tip and its normalling contact only, with no sleeve, so the sheet leaves the sleeve pin unwired rather than assert a connection the source does not show."
       added: 2026-10-02
 
+  5c8:
+    - pin: VR4.1
+      reason: "Bass (2 MΩ) is wired as a rheostat shunting C10 (0.005 µF · 600 V) to ground: both pages of the Fender 5C8 drawing connect its wiper to RT4/C10 and ground its CCW lug, leaving the CW lug open."
+      added: 2026-12-25
+
   5d8:
     - pin: VR5.3
       reason: "Presence is wired as a rheostat (hot lug on V4A's cathode, wiper to C10 and ground); both pages of Fender drawing F-ED leave its cold lug open."
