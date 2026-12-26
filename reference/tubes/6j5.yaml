@@ -1,0 +1,80 @@
+tube: 6j5
+name: 6J5
+also_known_as: ["6J5GT", "6J5-GT", "6J5G"]
+role: >-
+  Medium-mu (µ=20) single triode on an octal base — electrically equivalent to
+  one section of a 6SN7GT, and the mixer / tone-driver bottle of the wide-panel
+  tweed Fender Twin-Amp 5C8. One unipotential-cathode triode on a 6.3 V / 0.3 A
+  heater, rated to 2.5 W of plate dissipation and 300 V on the plate.
+model:
+  file: models/6j5.inc
+  anchor: "Va=250 V, Vg=−8 V → Ia=9 mA, gm=2600 µmho, rp=7700 Ω, µ=20"
+  anchor_source: "RCA 6J5 / 6J5-GT data sheet, Sept. 1, 1950 — Amplifier Class A1, typical operation and characteristics"
+  anchor_source_url: https://frank.pocnet.net/sheets/049/6/6J5.pdf
+  note: >-
+    Single-anchor Koren fit at the 250 V column (KP and KG1 solved to reproduce
+    plate current and transconductance exactly there; µ=20 and EX=1.5 fixed).
+    The sheet's own gm·rp confirms the printed amplification factor at both
+    tabulated columns: 2600 µmho × 7700 Ω = 20.02 at 250 V and
+    3000 µmho × 6700 Ω = 20.10 at 90 V. KVB stays at the project triode default
+    (300 V²) per METHODOLOGY.md because the two columns move the grid voltage
+    alongside the plate voltage and so do not isolate KVB.
+  known_limitation: >-
+    Single-anchor fit at the 250 V, −8 V point. Checked unfitted against the
+    sheet's other Class A1 values: at Va=90 V, Vg=0 V the model reads 8.42 mA
+    against 10 mA printed (16% low) and gm 2749 µmho against 3000 µmho (8% low);
+    plate resistance at the anchor reads 7.31 kΩ against 7700 Ω printed (5% low),
+    so effective µ there is 19.0 rather than 20. The model also reads low in the
+    low-current corner near 1–2 mA where the 5C8's 100 kΩ plate load sits.
+    No grid-current model; heater not modelled.
+max_ratings:
+  note: >-
+    Design-center values, Amplifier — Class A1 (RCA 6J5 / 6J5-GT data sheet,
+    Sept. 1, 1950, pp. 1–2). Maximum DC grid-circuit resistance is 1.0 MΩ.
+  items:
+    - { label: "Maximum plate voltage", value: "300 V" }
+    - { label: "Maximum grid voltage", value: "0 V" }
+    - { label: "Maximum cathode current", value: "20 mA" }
+    - { label: "Maximum plate dissipation", value: "2.5 W" }
+    - { label: "Peak heater-cathode voltage (either polarity)", value: "90 V" }
+    - { label: "Maximum grid-circuit resistance", value: "1.0 MΩ" }
+  limits:
+    plate_dissipation_w: 2.5
+    plate_voltage_v: 300
+  rating_system: design-centre
+  source: "RCA 6J5 / 6J5-GT data sheet, Sept. 1, 1950 — Maximum Ratings, Design-Center Values (p. 1) and Maximum Circuit Values (p. 2)"
+  source_url: https://frank.pocnet.net/sheets/049/6/6J5.pdf
+basing:
+  code: 6Q
+  base: octal
+  view: bottom
+  source: >-
+    RCA 6J5 / 6J5-GT data sheet, Sept. 1, 1950 — "Basing Designation for BOTTOM
+    VIEW ... 6Q" (metal shell MT8G, small-wafer octal 6-pin) and "GT-6Q" (glass
+    T-9, sleeve). Pins 4 and 6 are omitted on the 6-pin octal base; pin 1 ties
+    to the metal shell on the 6J5 or base sleeve on the 6J5-GT.
+  pins:
+    1: { element: internal-connection, note: "metal shell (6J5) / base sleeve (6J5-GT) — grounded to chassis for shielding" }
+    2: { element: heater }
+    3: { element: plate, hv: true }
+    4: { element: nc }
+    5: { element: grid }
+    6: { element: nc }
+    7: { element: heater }
+    8: { element: cathode }
+heater:
+  supplies:
+    - volts: 6.3
+      current_a: 0.3
+      legs: [[2], [7]]
+  source: >-
+    RCA 6J5 / 6J5-GT data sheet, Sept. 1, 1950, page 1 — "Heater, for
+    Unipotential Cathode: Voltage 6.3 ac or dc volts, Current 0.3 amp"; terminal
+    connections Pin 2 — Heater, Pin 7 — Heater (RETMA 6Q).
+  source_url: https://frank.pocnet.net/sheets/049/6/6J5.pdf
+used_in: ["5c8"]
+datasheets:
+  - publisher: RCA
+    designation: 6J5 / 6J5-GT (Sept. 1, 1950)
+    url: https://frank.pocnet.net/sheets/049/6/6J5.pdf
+    confidence: high

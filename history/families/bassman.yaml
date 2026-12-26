@@ -18,18 +18,22 @@ models:
     name: "Bassman (TV-front, then wide-panel tweed)"
     years: { start: 1952, end: 1954 }
     wattage: 26
-    output: "push-pull 2x6L6"
-    tubes: [6SC7, 6SL7, 6L6, 6L6, 5U4]
+    output: "push-pull 2x5881"
+    tubes: [6SC7, 6SL7GT, 5881, 5881, 5U4G]
     key_change: >-
       The origin of the line. Fender's first bass amplifier, designed to
       partner the 1951 Precision Bass: a cathode-biased tweed combo with a
-      single 15" speaker and a two-control (volume, tone) front. The earliest
-      TV-front examples used octal preamp tubes (6SC7 phase-splitter, 6SL7);
-      the later wide-panel version switched to the nine-pin miniature tubes
-      (12AY7/12AX7) that the rest of the line would keep.
-    circuit_ref: null
+      single 15" speaker and a remote two-control (volume, tone) panel linked
+      by an octal plug. The undated factory layout labels the octal complement
+      6SC7 (paralleled input stage), 6SL7GT (paraphase phase inverter with
+      floating-cathode negative feedback), a pair of 5881 output tubes, and a
+      5U4G rectifier; later wide-panel revisions switched to nine-pin miniature
+      preamp tubes (12AY7/12AX7) that the rest of the line would keep.
+    circuit_ref: "5b6"
     sources:
-      - desc: "Wikipedia, 'Fender Bassman' — 5B6 origins: 1952 TV-front single-15 combo for the Precision Bass; octal 6SC7/6SL7/6L6/5U4 tube set; 1953-54 wide-panel revision adopting 12AY7/12AX7"
+      - desc: "Circuit Codex amp 5b6 (component values, octal tube complement and page-2 eyelet voltages read from Fender's undated two-page 'BASSMAN SCHEMATIC' and 'FENDER \"BASSMAN\" AMPLIFIER PARTS LAYOUT': paralleled 6SC7 preamp, 250 kΩ treble-cut tone and 1 MΩ volume on a remote octal-plugged panel, 6SL7GT paraphase inverter with 6.8 kΩ / 25 Ω cathode negative feedback, cathode-biased 5881 pair, 5U4G rectifier and four 16 µF · 450 V filter capacitors)"
+        url: "https://schematicheaven.net/fenderamps/bassman_5b6_schem.pdf"
+      - desc: "Wikipedia, 'Fender Bassman' — 5B6 origins: 1952 TV-front single-15 combo for the Precision Bass, nominal 26 W rating, and 1953-54 wide-panel transition to miniature preamp tubes"
         url: "https://en.wikipedia.org/wiki/Fender_Bassman"
   - designation: "5D6"
     name: "Bassman (dual-rectifier tweed, 4x10)"

@@ -1,0 +1,52 @@
+# Page 1 ("FENDER MODEL DELUXE AMP 5B3 SCHEMATIC") prints no DC voltages.
+# Page 2 ("FENDER MODEL DELUXE AMP 5B3 LAYOUT") prints eleven DC voltages
+# directly beside the board eyelets (with no tolerance notice printed):
+#
+#   +350 VOLTS  B+1 reservoir eyelet (first 20 µF · 450 V cap) — driven as BP1
+#   +280 VOLTS  B+2 screen rail (middle 20 µF · 450 V cap, feeds 6V6 screens)
+#   +250 VOLTS  B+3 preamp/inverter rail (third 20 µF · 450 V cap, feeds V1 & V2 plates)
+#    +18 VOLTS  shared 6V6 cathode (250 Ω · 5 W bypassed by 25 µF · 25 V)
+#   +150 VOLTS  V2B inverter plate (pin 2, 250 kΩ load)
+#   +150 VOLTS  V2A driver plate (pin 5, 250 kΩ load)
+#   +2.1 VOLTS  shared V2 common cathode (pin 6, 2.5 kΩ bypassed by 25 µF · 25 V)
+#    +92 VOLTS  V1 plate (pin 2, 250 kΩ load; grid-leak biased)
+#    +92 VOLTS  V1 plate (pin 5, 250 kΩ load; grid-leak biased)
+#    -.9 VOLTS  V1 grid (pin 3, 5 MΩ grid leak; contact-potential bias)
+#    -.9 VOLTS  V1 grid (pin 4, 5 MΩ grid leak; contact-potential bias)
+#
+# The first figure of both +92 markings is partly filled in on the scan. 92 is
+# the probable reading; 82 is possible. Neither is used as a target here, and
+# V1's plate current (0.63 or 0.67 mA) does not decide between them.
+#
+# output_plate_chart is omitted: +350 VOLTS is printed only at the B+1
+# reservoir eyelet on page 2, which omits the output transformer and 6V6 plate
+# wires completely.
+#
+# Neither page prints a tolerance notice; tube-pin targets use ±20 % (era
+# Fender convention) and supply rails use our tighter ±5 % / ±8 % internal
+# targets.
+#
+# CLOSURE CHECK on the printed figures:
+#  * V2 plates: (250 − 150) / 250 kΩ = 0.40 mA each → 0.80 mA combined;
+#    0.80 mA × 2.5 kΩ = 2.00 V (vs +2.1 V printed on K2).
+#  * V1 plates: (250 − 92) / 250 kΩ = 0.632 mA each → 1.264 mA combined.
+#  * Total V1 + V2 plate current = 2.064 mA → 20.6 V across RD2 (10 kΩ),
+#    implying 259 V at B+3 vs +250 V printed (within tolerance; simulation
+#    draws more V1 current at Vg = 0 V and lands at 250.9 V).
+#  * First dropper RD1 (10 kΩ): (350 − 280) / 10 kΩ = 7.0 mA total (~5 mA
+#    6V6GT screens + ~2 mA preamp/PI).
+#  * Output cathode: 18 V / 250 Ω = 72 mA total (36 mA per 6V6GT).
+source: "Fender, \"FENDER MODEL DELUXE AMP 5B3 LAYOUT\" (page 2, https://schematicheaven.net/fenderamps/deluxe_5b3_schem.pdf), eleven DC voltages printed beside the board eyelets (page 1 schematic prints none, and neither page prints a tolerance notice): +350 V reservoir (not printed at the 6V6 plates), +280 V screens, +250 V preamp/inverter rail, +18 V shared 6V6 cathode, +150 V on both V2 plates, +2.1 V on V2 shared cathode, +92 V on both V1 plates (first figure partly filled in; 92 is the probable reading, 82 is possible), and −0.9 V on both V1 grids. B+1 is driven at 350 V; all downstream nodes are derived."
+nodes:
+  BP1: { chart: 350, tol_pct: 8,  note: "reservoir eyelet (20 µF · 450 V) — printed \"+350 VOLTS\" on page 2 (not printed at the 6V6 plates); driven directly in netlist.cir" }
+  BP2: { chart: 280, tol_pct: 5,  note: "screen rail (B+2, 20 µF · 450 V) after the first 10 kΩ dropper — printed \"+280 VOLTS\" on page 2, feeding both 6V6GT screens" }
+  BP3: { chart: 250, tol_pct: 5,  note: "preamp and inverter rail (B+3, 20 µF · 450 V) after the second 10 kΩ dropper — printed \"+250 VOLTS\" on page 2, feeding all four 250 kΩ plate loads" }
+  K66: { chart: 18,  tol_pct: 20, note: "shared 6V6GT cathode across 250 Ω · 5 W bypassed by 25 µF · 25 V — printed \"+18 VOLTS\" on page 2" }
+  P2A: { chart: 150, tol_pct: 20, note: "V2A 6SC7 driver plate (pin 5, 250 kΩ load) — printed \"+150 VOLTS\" on page 2" }
+  P2B: { chart: 150, tol_pct: 20, note: "V2B 6SC7 paraphase inverter plate (pin 2, 250 kΩ load) — printed \"+150 VOLTS\" on page 2" }
+  K2:  { chart: 2.1, tol_pct: 20, note: "shared V2 6SC7 common cathode (pin 6, 2.5 kΩ bypassed by 25 µF · 25 V) — printed \"+2.1 VOLTS\" on page 2" }
+  P1A: { chart: null, note: "V1A 6SC7 plate (250 kΩ load) — page 2 prints \"+92 VOLTS\" here (first figure partly filled in; 82 is possible). Reported, not gated: V1 is grid-leak biased with a grounded cathode and 5 MΩ grid leak, and models/6sc7.inc has no grid-current path, so G1A sits at 0 V instead of −0.9 V and pulls P1A down to 65.0 V." }
+  P1B: { chart: null, note: "V1B 6SC7 plate (250 kΩ load) — page 2 prints \"+92 VOLTS\" here (first figure partly filled in; 82 is possible). Reported, not gated for the same grid-leak-bias reason as P1A (simulated 65.0 V at Vg = 0 V)." }
+  G1A: { chart: null, note: "V1A 6SC7 grid (5 MΩ grid leak) — page 2 prints \"-.9 VOLTS\" (−0.9 V contact-potential bias). Reported, not gated: with no grid-current path in models/6sc7.inc, nothing pulls G1A below 0 V in DC simulation." }
+  G1B: { chart: null, note: "V1B 6SC7 grid (5 MΩ grid leak) — page 2 prints \"-.9 VOLTS\" (−0.9 V contact-potential bias). Reported, not gated for the same reason as G1A." }
+  GPI: { chart: null, note: "informational — paraphase divider tap (250 kΩ / 7 kΩ feeding V2B grid, pin 3); idles at 0 V with no grid-current model" }

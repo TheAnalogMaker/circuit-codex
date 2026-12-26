@@ -1,0 +1,50 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ac10"
+name_style: "British-style AC10 Amplifier No. 3 (OS/008)"
+family: vox
+era:
+  start: 1960
+  end: 1966
+wattage: 10
+tubes: [EF86, ECF82, 12AX7, EL84, EL84, EZ81]
+topology:
+  rectifier: { kind: tube, type: "EZ81" }
+  bias: cathode
+  phase_inverter: long-tailed-pair
+  tone_stack: top-cut
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  notation: uk
+  designators: functional   # OS/008 prints no reference designators; functional designators carry role codes (RD1 dropper, RL1 anode load, CK1 cathode bypass)
+sources:
+  - desc: "JMI (The Jennings Organ Co.), \"AC/10 AMPLIFIER Nº 3. (CIRCUIT) OS/008\" (drawing OS/008, dated 9 September 1960; Issue 2 dated 7 September, year worn, 1962 or 1964, adding 160 V and 115 V primary taps; Issue 3 dated 14 September 1964 adding working voltages). Supplies every component value, valve designation and pin number (EF86, ECF82, ECC83, two EL84 and EZ81), the Tremolo and Normal channels, the integral ECF82 pentode phase-shift oscillator sharing the EF86 cathode network, the post-inverter differential Tone control (1/4 MΩ log and 0.005 µF), the 100 Ω EL84 anode stoppers, the 130 Ω 8 W shared EL84 cathode resistor, the 8000 Ω anode-to-anode output transformer with 15 Ω / 8 Ω / grounded 0 Ω taps, the 300-0-300 V / 120 mA mains transformer with 6.3 V / 3 A heater winding, electrostatic shield and two-pole mains switch (lettered D.P.D.T.), the 8 H / 120 mA choke, the 16+16 µF 450 V dual can, the two separate 22 kΩ droppers and every annotated DC working voltage. The drawing prints no reference designators, no mains fuse or pilot lamp, no transformer part numbers, no film-capacitor voltage ratings and no resistor wattages other than the 130 Ω 8 W cathode resistor. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/voxamps/ac10_1.pdf"
+  - desc: "Vox, \"VOX AC-10 AMPLIFIER\" (drawing NO V-1-3, American tube numbers in parentheses). A second drawing of the same circuit, used only as a cross-check. It agrees on the ECF82 pin-7 shared cathode, the two 22 kΩ droppers off the +305 V rail, the switched input jacks and the anode-injected LFO bridge, while differing in film-capacitor values (0.0047 / 0.047 µF), an added 200 Ω 5 W surge resistor ahead of the reservoir, a 5 H choke, a 0.05 µF 800 V capacitor from the switched mains lead to ground, a pilot lamp and a lower EF86 screen voltage (40 V to 30 V). All values in this entry follow JMI OS/008. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/voxamps/ac10_2.pdf"
+  - desc: "Vox AC30 history archive, \"The Vox AC10, Amplifier no. 3, 1960\". Supplies production context for drawing OS/008: drawn 9 September 1960, Issue 3 in September 1964, built into 1966, and advertised in Melody Maker in November 1960 as a 10-watt four-input vibrato amplifier."
+    url: "https://www.voxac30.org.uk/vox_ac10_amplifier_no.3.html"
+  - desc: "RCA, 6U8-A data sheet (DATA 1–3, dated 1-61), \"Medium-Mu Triode—Sharp-Cutoff Pentode\". Exact EIA electrical and 9AE basing equivalent of the Mullard/Philips ECF82; supplies the anchor points and average-characteristics curves behind the site's open (CC0) ECF82P and ECF82T models."
+    url: "https://frank.pocnet.net/sheets/049/6/6U8A.pdf"
+  - desc: "Philips/Mullard, EF86 data sheet, January 1970 (\"A.F. Pentode\"). Supplies the anchor and noval basing behind the site's open (CC0) EF86 tube model."
+    url: "https://frank.pocnet.net/sheets/010/e/EF86.pdf"
+  - desc: "RCA, 12AX7-A data sheet (October 1960, \"Characteristics, Class A1 Amplifier\"). Supplies the two tabulated operating points and 9A noval basing behind the site's open (CC0) 12AX7 model."
+    url: "https://frank.pocnet.net/sheets/049/1/12AX7A.pdf"
+  - desc: "Philips/Mullard, EL84 data sheet, January 1969 (\"A.F. Output Pentode\"). Supplies the anchor and noval basing behind the site's open (CC0) EL84 tube model."
+    url: "https://frank.pocnet.net/sheets/010/e/EL84.pdf"
+  - desc: "Philips, EZ81 data sheet, January 1970 (\"Double Anode Rectifying Tube\"). Supplies the basing and anode characteristic behind the site's open (CC0) EZ81 tube model."
+    url: "https://frank.pocnet.net/sheets/010/e/EZ81.pdf"
+verification:
+  status: draft   # Two independent reasons:
+                  # (1) OS/008 Issue 3 annotates working voltages beside the
+                  # circuit rather than printing a tabulated valve-voltage chart
+                  # with a stated meter convention, and prints ranges rather
+                  # than single figures at V1's anode (60-160 V) and screen
+                  # (40-80 V).
+                  # (2) The two preamp cathodes, KEF and K2B, simulate 21-23%
+                  # below their rounded printed 2 V and 1 V.
+                  # The other printed single-figure nodes land
+                  # within 18%.
+added: 2026-12-25
+contributors: [TheAnalogMaker]
