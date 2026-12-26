@@ -65,9 +65,9 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 1
+      pot_orientation_flipped: 0
       section_swap: 0
-      sheet_only_declared: 3
+      sheet_only_declared: 5
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
@@ -76,10 +76,11 @@ amps:
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VR2
+    pot_orientation_flipped: []
     section_swap: []
     sheet_only_declared:
+    - C10
+    - F1
     - RG1
     - RG2
     - RG3
@@ -1496,9 +1497,9 @@ summary:
   merged: 0
   misplaced: 0
   pot_as_resistor: 0
-  pot_orientation_flipped: 17
+  pot_orientation_flipped: 16
   section_swap: 0
-  sheet_only_declared: 333
+  sheet_only_declared: 335
   sheet_only_undeclared: 0
   split: 0
   stale_declarations: 0
