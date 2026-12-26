@@ -1,19 +1,21 @@
 # Voltages annotated on the factory drawing. JMI drawing OA/031, "VOX AC.15
-# amplifier circuit No. 3" (29-4-60), prints five working voltages beside the
-# circuit — +325 V at the reservoir, +315 V rail, +90 V EF86 anode, +220 V
-# phase-inverter anode, +310 V EL84 anodes — but no tabulated valve-voltage chart
-# of the kind Fender printed, so there is no per-pin table and no stated
-# measurement convention. The figures are treated here as chart values at the
-# era's ±20% tube-pin convention; every other node is reported informationally
-# (simulated only, never gated).
+# amplifier circuit No. 3" (29-4-60), prints its working voltages beside the
+# circuit, not as a tabulated valve-voltage chart, and states no measurement
+# convention. The figures are treated here as chart values at the era's ±20%
+# tube-pin convention; every other node is reported informationally (simulated
+# only, never gated). A figure whose digits are in doubt is named in its node's
+# note and not compared, except the EF86 anode, whose doubt is stated there.
 #
-# Three of the five printed figures are outside the comparison by construction.
-# The +325 V reservoir sits ahead of the smoothing choke, in the EZ81 supply this
-# netlist does not model. The +315 V rail is DRIVEN at its printed value, so
-# comparing it would prove nothing — only nodes the simulation DERIVES appear
-# below. And the +310 V EL84 anode figure is not a gated node either: the corpus
-# omits output-transformer primary DCR, so both anodes collapse onto the driven
-# rail; the 5 V the drawing shows between rail and anode is that winding's drop.
+# Three printed figures are outside the comparison by construction. The +325 V
+# reservoir sits ahead of the smoothing choke, in the EZ81 supply this netlist
+# does not model. The +315 V rail is DRIVEN at its printed value, so comparing it
+# would prove nothing. The +310 V EL84 anode figure is not a gated node: the
+# corpus omits output-transformer primary DCR, so both anodes collapse onto the
+# driven rail; the 5 V between rail and anode is that winding's drop.
+#
+# The figures at the oscillator V7A (2.2 V at pin 3; 80 V and a second figure that
+# reads 130 or 150 V at pin 1) are not used: a running oscillator has no static
+# point.
 #
 # HONEST RESIDUAL: the EF86 anode reads low. Philips' own tabulated application
 # row for this exact network (anode 220 kOhm, screen feed 1 MOhm, cathode 2.2
@@ -23,17 +25,28 @@
 # turns that 10% into roughly a quarter of the anode voltage. It is a v0 tube-fit
 # limitation (models/METHODOLOGY.md), stated rather than tuned away, and it is
 # one of the two reasons this operating point is not confirmed.
-source: "JMI drawing OA/031, 'VOX AC.15 amplifier circuit No. 3', 29-4-60 — working voltages annotated beside the circuit: +325 V reservoir, +315 V rail, +90 V EF86 anode, +220 V phase-inverter anode, +310 V EL84 anodes. No tabulated valve-voltage chart is printed. Cross-checked against the same figures on a published redrawn AC15 schematic (see the sources cited on this page)."
+source: "JMI drawing OA/031, 'VOX AC.15 amplifier circuit No. 3', 29-4-60 — working voltages annotated beside the circuit: +325 V reservoir, +315 V rail, +310 V EL84 anodes, +90 V EF86 anode (first digit worn), +220 V phase-inverter anode, about 50 V at the inverter cathodes (second digit unclear); in the Vibrato/Tremolo channel +210 V supply, +190 V and +22 V at V5B, +80 V at both V6 anodes, 3.9 V or 3.0 V at the V6 cathodes, +200 V and +18.5 V at V7B, and figures at the oscillator V7A that are not used. Several carry a second figure whose meaning the drawing does not state. No tabulated valve-voltage chart is printed."
 nodes:
   BPN:  { chart: null, note: "Normal-channel supply node, after the 22 kΩ dropper from the +315 V rail (8 µF smoothed)" }
   BPPI: { chart: null, note: "phase-inverter supply node, after its own 22 kΩ dropper from the +315 V rail (8 µF smoothed)" }
-  PEF:  { chart: 90, tol_pct: 20, note: "EF86 anode — 220 kΩ load. Simulation runs about a quarter low against the printed +90 V; the verification note below explains why the gap sits in the tube model rather than the circuit" }
+  PEF:  { chart: 90, tol_pct: 20, note: "EF86 anode — 220 kΩ load. The printed figure's first digit is worn: 90 V is the likely reading, and a second figure beside it is not clear. Simulation runs about a quarter low against the printed +90 V; the verification note below explains why the gap sits in the tube model rather than the circuit" }
   SEF:  { chart: null, note: "EF86 screen grid, fed through 1 MΩ and bypassed by 0.1 µF — the pentode's gain-setting node" }
   KEF:  { chart: null, note: "EF86 cathode (2.2 kΩ, 25 µF bypass)" }
   PPIA: { chart: 220, tol_pct: 20, note: "phase-inverter anode, Normal-channel side (100 kΩ load)" }
   PPIB: { chart: 220, tol_pct: 20, note: "phase-inverter anode, Vibrato/Tremolo side (100 kΩ load) — the drawing prints one figure for the pair" }
-  KPI:  { chart: null, note: "phase-inverter shared cathode, above the 1.2 kΩ resistor" }
+  KPI:  { chart: null, note: "phase-inverter shared cathode, above the 1.2 kΩ resistor. OA/031 prints about 50 V here; the second digit is filled in and may be a 6, so it is not compared" }
   JPI:  { chart: null, note: "tail junction over the 47 kΩ tail — the return for both 1 MΩ grid leaks" }
   S3:   { chart: null, note: "EL84 screen grid, through its 100 Ω stopper from the rail" }
   S4:   { chart: null, note: "EL84 screen grid, through its 100 Ω stopper from the rail" }
   KOUT: { chart: null, note: "shared EL84 cathode over the single 130 Ω resistor (50 µF bypass) — the amp's entire bias arrangement" }
+  BPV:  { chart: 210, tol_pct: 20, note: "Vibrato/Tremolo supply after its 22 kΩ dropper (32 µF). The oscillator's current is not modelled; it would lower this node by roughly 3 to 7 V" }
+  PV5A: { chart: null, note: "Vibrato/Tremolo first-stage anode (pin 1), 150 kΩ load" }
+  KV5A: { chart: null, note: "Vibrato/Tremolo first-stage cathode (pin 3), 2.2 kΩ with a 25 µF bypass" }
+  PV5B: { chart: 190, tol_pct: 20, note: "phase-network driver anode (pin 6), 22 kΩ load" }
+  KV5B: { chart: null, note: "phase-network driver cathode (pin 8), 1.5 kΩ above the tail junction" }
+  JV5B: { chart: 22, tol_pct: 20, note: "driver tail junction over 22 kΩ — the return for its grid leak and for both phase-shift networks" }
+  PV6A: { chart: 80, tol_pct: 20, note: "modulator anode (pin 6), 10 kΩ into the shared 47 kΩ and 12 kΩ" }
+  PV6B: { chart: 80, tol_pct: 20, note: "modulator anode (pin 1), 10 kΩ into the shared 47 kΩ and 12 kΩ" }
+  KV6:  { chart: null, note: "modulator joined cathodes (pins 3 and 8) over 1.5 kΩ. OA/031 prints 3.9 V or 3.0 V (the second digit is unclear) with 4 V below, so it is not compared" }
+  PV7B: { chart: 200, tol_pct: 20, note: "modulation splitter anode (pin 6), 22 kΩ load" }
+  KV7B: { chart: 18.5, tol_pct: 20, note: "modulation splitter cathode (pin 8), 1.5 kΩ above the 22 kΩ tail. OA/031 prints 18.5 V with 18 V and a question mark below" }

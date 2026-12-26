@@ -39,7 +39,10 @@ S/N 903 redraw. The DR504 pages describe a different preamp:
   **1 MΩ** and is tied to the feedback junction by 0.1 µF.
 - **Presence and feedback** off the feedback junction use **470 Ω** from the
   100 kΩ linear presence wiper to ground, **0.1 µF** back to the junction, and
-  **470 Ω** with 0.01 µF in the shunt leg.
+  **470 Ω** with 0.01 µF in the shunt leg. The page does not print which way the
+  control turns. We draw clockwise as the 0.1 µF end, because that end shunts the
+  highs out of the feedback and makes the amp brighter; the 0.001 µF end takes
+  them off V3A's plate.
 - **Preamp droppers** drop from the earlier 47 kΩ / 22 kΩ chain to two **10 kΩ ·
   1 W** resistors.
 - **The output stage** runs **two EL34s** with 22 kΩ grid stoppers, 100 kΩ grid

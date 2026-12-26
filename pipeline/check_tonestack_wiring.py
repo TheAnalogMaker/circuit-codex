@@ -346,10 +346,9 @@ UNCHECKED_NETWORKS = {
             "and 0.005 uF bridged between the two EL84 grid-drive lines after the "
             "0.05 uF coupling capacitors CC1 and CC2, JMI OS/008) — not a stack "
             "fed from one stage. No lab model.",
-    "ac15": "Top Cut is a differential control — 250 kOhm and 0.005 uF across the two "
-            "phase-inverter outputs — not a stack fed from one stage. The Vibrato "
-            "channel's switched TONE I / TONE II voicing network is annotation only. "
-            "A model for either would have to be written first.",
+    "ac15": "Top Cut is a differential control (250 kOhm, 0.005 uF) bridged between the "
+            "two EL84 grid-drive lines, after the 0.01 uF phase-inverter coupling "
+            "capacitors, JMI OA/031 — not a stack fed from one stage. No lab model.",
     "ac30": "The Cut control is a differential top cut (250 kOhm, 0.0047 uF) bridged "
             "between the two EL84 grid-drive lines, after the 0.15 uF phase-inverter "
             "coupling capacitors (C6 and C9). No lab model.",

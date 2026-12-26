@@ -1382,8 +1382,10 @@ amps:
     declared: false
     findings: []
     fully_established: false
-    no_factory_layout_sheet: JMI published no board-layout sheet for the AC15 and none was located; this
-      board is the Circuit Codex's own arrangement, so no factory drawing can establish its heater legs.
+    no_factory_layout_sheet: JMI published no board-layout sheet for the AC15 and none was located, and
+      this board is the Circuit Codex's own arrangement. OA/031 draws V1's pin 4 to ground and letters
+      the 12AX7 and 12AU7 heaters 4,5 and 9, but it does not draw which leg reaches which pin at the other
+      valves.
   ac30:
     centre_tapped_sockets:
       V1:
@@ -1520,8 +1522,8 @@ amps:
     findings: []
     fully_established: false
     no_factory_layout_sheet: Gibson published no board-layout sheet for the GA-40 and none was located;
-      this board is derived from the factory circuit drawing, so no factory drawing can establish its
-      heater legs.
+      this board is derived from the factory circuit drawing. That drawing shows the heater winding's
+      centre tap going to the 6V6GT cathodes, but not which heater pins share a leg.
   jtm100:
     centre_tapped_sockets:
       V1:
