@@ -1,0 +1,33 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "ga30"
+name_style: "Gibson GA-30-style"
+family: other
+era:
+  # Gibson's factory "GA-30" drawing is undated and prints no drawing number or
+  # revision box. The 1948–1961 production bracket and 14 W rating come from the
+  # Blue Book of Guitar Values entry for the GA-30 (before the 1962 GA-30RVT
+  # Invader replaced it).
+  start: 1948
+  end: 1961
+wattage: 14
+tubes: [6SJ7, 6SJ7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []
+  influenced: []
+conventions:
+  designators: sequential   # numbering is this site's own; the factory sheet prints no designators
+  notation: us
+sources:
+  - desc: "Gibson, \"GA-30\" factory schematic and tube-location diagram (undated). Supplies every component value and wiring connection, including the two 6SJ7 pentode input channels (Channel 1 with one shorting input jack and a bypassed 2.2 kΩ cathode; Channel 2 with three 47 kΩ inputs and an unbypassed 2.2 kΩ cathode), the passive 100 kΩ mixer, the 2 MΩ Tone rheostat with 0.05 µF and 250 pF capacitors, the 6SC7 common-cathode paraphase inverter (100 kΩ plate loads, unbypassed 1 kΩ cathode, 220 kΩ / 4.7 kΩ divider), the cathode-biased 6V6GT output pair on an unbypassed 250 Ω resistor whose high side elevates the 6.3 V heater center tap, the parallel speaker wiring with grounded secondary return and 470 kΩ / 700 pF feedback loop with two switch contacts wired in parallel across the 700 pF capacitor, and the 5Y3GT choke-filtered power supply (four 10 µF filter capacitors, 10 kΩ and 47 kΩ droppers, mains switch, fuse and grounded transformer electrostatic shield). The drawing prints no maker's name, no voltage chart, no date, no output power, no resistor wattages, no capacitor voltage ratings, no potentiometer tapers, function labels or direction of rotation, no tube pin numbers, no fuse rating, no choke inductance, no transformer part numbers or impedances, no speaker sizes or impedances, no pilot lamp and no DC grid-return resistor on V3A's grid. Channel 2's screen dropper reads \"22 meg\", with no decimal point visible in the scan; this page takes it as 2.2 MΩ. The last figure of Channel 1's \".05\" screen capacitor is blotted. The lower 6SC7 plate load's decimal point sits across the vertical B+ line. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/gibsonamps/ga30.pdf"
+  - desc: "Blue Book of Guitar Values, \"Gibson Electric Tube Amplifiers: GA (GA-25 - GA-50) Series\". Supplies the GA-30's 14 W output rating, its 1948–1961 production span, 5,996 shipped, its 12-inch and 8-inch speakers, its microphone and instrument channels, and its single tone control with a \"tone expander\" switch."
+    url: "https://bluebookofguitarvalues.com/guitar-values/guitar-amplifiers/manufacturer/gibson/category/gibson-electric-tube-amplifiers-ga-ga-25-ga-50-series/models"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

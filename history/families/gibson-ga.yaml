@@ -21,18 +21,30 @@ models:
     name: "GA-30"
     years: { start: 1948, end: 1961 }
     wattage: 14
-    output: "push-pull 2×6V6"
-    tubes: [6SC7, 6SJ7, 6SJ7, 6V6, 6V6, 5Y3]
+    output: "push-pull 2×6V6GT"
+    tubes: [6SJ7, 6SJ7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
     key_change: >-
       The mid-size GA amplifier through the whole octal era, and one of the
       longest runs in the line: a two-channel combo with a 12-inch and an
       8-inch speaker, an instrument channel and a microphone channel, and a
       single tone control with a "tone expander" switch. Its front end already
       shows the house habit of a pentode at the input, here two 6SJ7s beside a
-      6SC7 twin triode, into a pair of 6V6s. The cabinet changed three times
+      6SC7 twin triode paraphase inverter, into a cathode-biased pair of 6V6GTs
+      with elevated 6.3 V heaters and a switched 470 kΩ / 700 pF feedback loop
+      back to Channel 2's unbypassed cathode. The cabinet changed three times
       over thirteen years, from brown leatherette to two-tone to tweed.
-    circuit_ref: null
+    circuit_ref: "ga30"
     sources:
+      - desc: >-
+          Gibson, "GA-30" factory schematic and tube-location diagram (undated).
+          Supplies the two 6SJ7 pentode input channels, the 100 kΩ mixer and
+          2 MΩ Tone rheostat (0.05 µF and 250 pF), the common-cathode 6SC7
+          paraphase inverter, the cathode-biased 6V6GT pair with elevated 6.3 V
+          heater center tap, the switched 470 kΩ / 700 pF speaker feedback loop
+          and the choke-filtered 5Y3GT supply (four 10 µF filters, 10 kΩ and
+          47 kΩ droppers). Prints no voltage chart. Not reproduced here;
+          archived at Schematic Heaven.
+        url: "https://schematicheaven.net/gibsonamps/ga30.pdf"
       - desc: >-
           Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA
           (GA-25 - GA-50) Series". Supplies the GA-30's 14 W rating, its valves

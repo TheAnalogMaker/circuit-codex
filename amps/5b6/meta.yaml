@@ -1,0 +1,36 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5b6"
+name_style: "TV-front / Wide-panel Tweed Bassman-style"
+family: tweed
+era:
+  # Neither page of the factory drawing prints a date or model code; the
+  # 1952–1954 span and nominal 26 W rating come from secondary history
+  # (Wikipedia, Fender Bassman).
+  start: 1952
+  end: 1954
+wattage: 26
+tubes: [6SC7, 6SL7GT, 5881, 5881, 5U4G]
+topology:
+  rectifier: { kind: tube, type: "5U4G" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []
+  influenced: ["5e6a"]   # 5D6 dual-rectifier Bassman is history-tier only
+conventions:
+  designators: functional   # neither sheet prints part designators; role codes are this site's own
+  notation: us
+sources:
+  - desc: 'Fender, "BASSMAN SCHEMATIC" (undated, no drawing code, page 1). Supplies the circuit topology, the remote control-panel inset with 8-pin octal plug wiring, and every component value except the V1 plate load resistor (drawn unlabelled). Omits tube designations, pin numbers, DC voltages, resistor wattages (other than "250-10W"), potentiometer tapers, pilot lamp, transformer part numbers or impedances, and speaker size or impedance. Not reproduced here; archived at Schematic Heaven.'
+    url: "https://schematicheaven.net/fenderamps/bassman_5b6_schem.pdf"
+  - desc: 'Fender, "FENDER ''BASSMAN'' AMPLIFIER PARTS LAYOUT" (undated, no drawing code, page 2). Supplies the tube complement (6SC7, 6SL7GT, two 5881, 5U4G), every socket pin assignment and heater connection, the V1 plate load value ("250K Ω"), thirteen DC voltages printed beside the board eyelets and output sockets (+400 V, +390 V ×2, +320 V ×2, +300 V, +180 V ×2, +160 V, +2.6 V ×2, +2.1 V, and one at the 5881 cathodes whose first digit runs into the eyelet dot and reads as +27 V or +37 V), the transformer lead colours, the pilot lamp, and a shorting speaker jack. Disagrees with page 1 on the mains line capacitor (0.1 µF · 600 V vs 0.05 µF · 600 V), wires the Volume control through octal socket pins 3 and 5 as page 1''s control-panel inset does rather than as page 1''s schematic draws it, and adds a 0.1 µF · 600 V capacitor between the left 5881 plate and the B+1 / output-transformer centre-tap tie-point on the right 5881 socket. Not reproduced here; archived at Schematic Heaven.'
+    url: "https://schematicheaven.net/fenderamps/bassman_5b6_schem.pdf"
+  - desc: 'Wikipedia, "Fender Bassman". Supplies the 1952–1954 production span, the single-15 in cabinet context, and the nominal 26 W rating (none of which appear on the factory sheets). Note that Wikipedia groups early 5B6 output tubes as 6L6 and describes the 6SC7 as the phase splitter, whereas Fender''s layout page explicitly labels both output sockets 5881 and wires the 6SC7 as the paralleled input stage ahead of the 6SL7GT paraphase inverter.'
+    url: "https://en.wikipedia.org/wiki/Fender_Bassman"
+  - desc: 'General Electric, "6SC7 / 12SC7" data sheet ET-T1370 (November 1956), RCA "6SL7-GT" data sheet (November 5, 1954), Tung-Sol "5881" data sheet, and RCA "5U4-GB" data sheet (November 5, 1954). Corroborate the octal basings (8S, 8BD, 7AC, 5T) drawn on page 2 and supply the operating-point anchors for this site''s open (CC0) tube models.'
+    url: "https://frank.pocnet.net/sheets/093/6/6SC7.pdf"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

@@ -266,3 +266,11 @@ amps:
     - pin: T1.4
       reason: "The factory 360 V HT winding has two leads into the 4x BY100 bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
       added: 2026-12-24
+
+  5b6:
+    - pin: VR1.1
+      reason: "The Tone control (250 kΩ) is a treble-cut rheostat on page 1: the schematic feeds one end lug from CT1, grounds the wiper and leaves the far end lug unconnected, and the control-panel inset also leaves one end lug bare. Drawing the open end as the clockwise lug (pin 1) makes turning clockwise brighten, matching that inset."
+  ga30:
+    - pin: VR3.1
+      reason: "The Tone control (VR3, 2 MΩ) is drawn as a series rheostat on Gibson's undated GA-30 schematic: the wiper sits on the mixer node, the CCW lug connects to C6 (0.05 µF) toward V3A's grid, and the CW lug is left open (which end is clockwise is our reading: with the open lug clockwise, turning clockwise cuts bass, provided V3A's grid has a DC return the drawing does not show)."
+      added: 2026-12-25
