@@ -3,21 +3,22 @@
 * values of JMI drawing OA/031, "VOX AC.15 amplifier circuit No. 3", 29-4-60
 * (see meta.yaml). No drawing reproduced.
 *
-* Designators are functional (the corpus's own), not the factory drawing's: the
-* available OA/031 scan does not resolve its reference designators reliably
-* enough to reuse them. See bom.yaml.
+* Designators are functional (the corpus's own), not the factory drawing's. The
+* parts list gives the factory number beside each Vibrato/Tremolo part.
 *
-* SCOPE — this netlist covers the Normal channel and the power amplifier: the
-* EF86 pentode preamp, the ECC83 long-tailed-pair phase inverter, and the
-* cathode-biased EL84 pair. The whole Vibrato/Tremolo channel is EXCLUDED: its
-* ECC83 first stage, ECC82 modulator and ECC83 phase-shift oscillator share one
-* derived supply node, and the oscillator has no static DC operating point (a
-* running phase-shift oscillator whose modulator grid is grid-leak detected).
-* Solving one of those three statically while the other two are omitted would
-* report a rail no instrument would ever read, so the channel is declared
-* excluded rather than half-modelled — the same treatment the corpus gives the
-* AB763 tremolo oscillator. Its 22 kOhm feed taps the +315 V rail, which is
-* DRIVEN here, so the exclusion moves no node in the modelled scope. See notes.md.
+* SCOPE — the Normal channel (V1), the ECC83 long-tailed-pair phase inverter
+* (V2), the cathode-biased EL84 pair (V3, V4) and, in the Vibrato/Tremolo
+* channel, V5 (both sections), V6 (both) and V7B.
+*
+* EXCLUDED — V7A, the oscillator (pins 1-2-3). A running phase-shift oscillator
+* has no static DC point. Its anode feed RLO 270 kOhm hangs on BPV, so the
+* exclusion is not free. OA/031 prints two figures at that anode, 80 V and one
+* that reads 130 or 150 V, so the model leaves out between 0.2 and 0.5 mA.
+* Drawing that current would lower BPV by roughly 3 to 7 V.
+*
+* Switched input jacks are modelled with nothing plugged in: jack 1's contact
+* grounds its tip (shorting the 1 MOhm leak RG1 / RG2) and jack 2's contact ties
+* its tip to jack 1's, so both 68 kOhm stoppers go from the grid to ground.
 *
 * DC conventions (as in the sibling amps): the +315 V HT rail is DRIVEN at its
 * printed value, and every node below it is DERIVED. The EZ81 rectifier,
@@ -32,33 +33,37 @@
 * CC1/CC2): open at DC they move no operating point, but modelling them fixes
 * the push-pull phase and the smoothing/bypass placement in the data. Caps with
 * a lead inside an abstracted network (the Brilliance/volume couplers, the Top
-* Cut network) stay out. Grid stoppers and grid leaks carry ~0 DC. Heaters and
-* the pilot lamp are not modelled.
+* Cut, the phase-shift networks and the output ladder) stay out. Grid stoppers
+* and grid leaks carry ~0 DC. Heaters are not modelled.
 .include models/ef86.inc
 .include models/12ax7.inc
+.include models/12au7.inc
 .include models/el84.inc
 
 VBP1 BP1 0 DC 315
 
-* Rail: the +315 V node feeds three parallel 22k/3W droppers — one to the Normal
+* Rail: the +315 V node feeds three parallel 22k droppers — one to the Normal
 * channel (8 uF smoothed), one to the phase inverter (8 uF smoothed), and one to
-* the excluded Vibrato/Tremolo channel (not modelled).
+* the Vibrato/Tremolo channel (32 uF smoothed, printed 210 V).
 RD1 BP1 BPN  22k
 CF1 BPN 0 8u
 RD2 BP1 BPPI 22k
 CF2 BPPI 0 8u
+RD3 BP1 BPV 22k
+CF3 BPV 0 32u
 
 * --- EF86 Normal-channel preamp ----------------------------------------------
 * The stage is Philips' own published EF86 A.F.-amplifier application, part for
 * part: 220 kOhm anode load, 1 MOhm screen feed with a 0.1 uF screen bypass, and
-* a 2.2 kOhm cathode resistor. The 33 kOhm grid stopper at the input jack carries
-* no DC and is omitted; the grid returns to ground through its 1 MOhm leak.
+* a 2.2 kOhm cathode resistor. The grid returns to ground through its two 68 kOhm
+* input resistors and the jacks' closed contacts.
 * g3 (pin 8) is strapped to the cathode, so the model's four nodes suffice.
 RL1 BPN PEF 220k
 RS1 BPN SEF 1meg
 CS1 SEF 0 0.1u
 XV1 PEF SEF GEF KEF EF86
-RG1 GEF 0 1meg
+RIN1 GEF 0 68k
+RIN2 GEF 0 68k
 RK1 KEF 0 2.2k
 CK1 KEF 0 25u
 
@@ -99,3 +104,45 @@ RSC2 BP1 S4 100
 XV4 BP1 S4 G4 KOUT EL84
 R22 KOUT 0 130
 CKO KOUT 0 50u
+
+* --- V5 ECC83: channel first stage (pins 1-2-3) and network driver (6-7-8) ----
+* RNA2/RNA3 and RNB2/RNB3 are the resistive parts of the two phase-shift
+* networks. They return to the driver's tail junction JV5B, so they carry a
+* little direct current. The driver's grid leak returns there too.
+RIN3 GV5A 0 68k
+RIN4 GV5A 0 68k
+RKV1 KV5A 0 2.2k
+CKV1 KV5A 0 25u
+RLV1 BPV PV5A 150k
+XV5A PV5A GV5A KV5A 12AX7
+RGV GV5B JV5B 1meg
+RKV2 KV5B JV5B 1.5k
+RTV JV5B 0 22k
+RLV2 BPV PV5B 22k
+XV5B PV5B GV5B KV5B 12AX7
+RNA2 JV5B NETA 330k
+RNA3 NETA 0 180k
+RNB2 JV5B NETB 330k
+RNB3 NETB 0 180k
+
+* --- V6 ECC82: modulator, joined cathodes, both anodes on one load ------------
+* RLM's second digit is unreadable on OA/031 (see bom.yaml); 12k is a later
+* redraw's reading.
+RGMA GV6A TV6A 470k
+RTMA TV6A 0 1meg
+RGMB GV6B TV6B 470k
+RTMB TV6B 0 1meg
+RKM KV6 0 1.5k
+RLMA PV6A MOD 10k
+RLMB PV6B MOD 10k
+RMX MOD VIBOUT 47k
+RLM VIBOUT BPV 12k
+XV6A PV6A GV6A KV6 12AU7
+XV6B PV6B GV6B KV6 12AU7
+
+* --- V7B ECC83: modulation phase splitter (pins 6-7-8; V7A is excluded) -------
+RGSP GV7B JV7B 560k
+RKSP KV7B JV7B 1.5k
+RTSP JV7B 0 22k
+RLSP BPV PV7B 22k
+XV7B PV7B GV7B KV7B 12AX7

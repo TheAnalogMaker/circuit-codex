@@ -10,14 +10,10 @@
 # builder's diagram of THIS circuit, not a record of how Gibson dressed its own
 # chassis. The caption says so and `board.title` carries "(derived)".
 #
-# TWO SOCKETS CARRY NO BOARD PARTS, and that is the point. Channel 2's 5879 and
-# the 6SQ7 tremolo oscillator are read on the drawing but not lettered in
-# bom.yaml — channel 2's screen is fed through the tremolo's Depth network, and
-# neither that network nor the channel-2 screen dropper resolves on the only
-# published drawing of this revision. Both bottles are drawn because both are in
-# the amplifier and both sit on the 6.3 V heater chain; their signal wiring is
-# not asserted here. They are declared in net_map.excluded_tubes below, so the
-# equivalence gate prints them as exclusions rather than passing them in silence.
+# THE JACK CONTACTS ARE NOT WIRED HERE. Each input jack on the circuit drawing has
+# a contact that rests closed: the first jack of a pair on ground, the second on
+# the first jack's tip. The jack symbol of this drawing has no terminal for it, so
+# the caption says it in words and net_map.anchors gives the tips their rest state.
 #
 # Part refs are the shared key into bom.yaml; the renderer reads each value and
 # part type from there, so the layout and the parts list cannot disagree.
@@ -31,7 +27,7 @@ wiring_claim: verified
 
 board:
   rows: 2
-  cols: 77
+  cols: 120
   title: "GA-40 · board layout (derived)"
 # No factory board-layout drawing exists for this amplifier (see `source`
 # above): the board here is derived from the circuit drawing. Its heater legs
@@ -42,10 +38,11 @@ board:
 # itself turns out to establish the wiring.
 heaters_unsourced: >-
   Gibson published no board-layout sheet for the GA-40 and none was located;
-  this board is derived from the factory circuit drawing, so no factory
-  drawing can establish its heater legs.
+  this board is derived from the factory circuit drawing. That drawing shows
+  the heater winding's centre tap going to the 6V6GT cathodes, but not which
+  heater pins share a leg.
 
-caption: "A derived layout: Gibson published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's own construction. Every value comes from the parts list, which is read from the drawing whose title block reads \"GA-40\". Two sockets deliberately carry no board parts: channel 2's 5879 and the 6SQ7 tremolo oscillator are read on that drawing but not lettered, because channel 2's screen is fed through the tremolo's Depth network and neither the network nor the channel-2 screen dropper resolves on the only published scan. Both bottles are drawn because both are in the amplifier and both sit on the heater chain. Parts drawn off the board: the choke, the volume and tone controls, the pilot lamp and the input and speaker jacks. The 6.3 V heater chain (twisted pair, transformer → pilot lamp → the two 6V6GTs → the inverter → the tremolo triode → both 5879s) is likewise derived: with no layout sheet its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour — as is every other lead here, which is why all hookup and transformer leads are drawn in the neutral tone and the transformer pigtails are lettered by function. The 5Y3GT is directly heated and takes the 5 V winding, off that chain. Not a trace or a dimensioned reproduction."
+caption: "A derived layout: Gibson published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's own construction. Every value comes from the parts list, which is read from the drawing whose title block reads \"GA-40\". Each input jack has a contact that rests closed with nothing plugged in, on ground for the first jack of a pair and on the first jack's tip for the second. The jack symbol here has no terminal for it, so wire those contacts from the schematic. The drawing prints no lug numbers and no direction of turn, so which way each control turns is this site's reading. Parts drawn off the board: the choke, the five controls, the tremolo's remote contact, the pilot lamp and the input and speaker jacks. The mains switch, fuse and polarity switch are on the schematic only. The 6.3 V heater chain (twisted pair, transformer → pilot lamp → the two 6V6GTs → the inverter → the tremolo triode → both 5879s) is likewise derived: with no layout sheet its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour — as is every other lead here, which is why all hookup and transformer leads are drawn in the neutral tone and the transformer pigtails are lettered by function. The 5Y3GT is directly heated and takes the 5 V winding, off that chain. Not a trace or a dimensioned reproduction."
 source:
   desc: "Gibson factory drawing, title block \"GA-40\" with the \"Les Paul\" signature at the lower left — layout DERIVED from that circuit drawing; Gibson published no board-layout sheet for this chassis and none was located"
   url: "https://schematicheaven.net/gibsonamps/ga40.pdf"
@@ -64,9 +61,9 @@ parts:
   - { ref: CF2, a: [0, 5],  b: [1, 5] , plus: a }     # 10 µF post-choke can (BP310)
   - { ref: RD1, a: [0, 5],  b: [0, 8] }     # 10 kΩ, BP310 -> BP280
   - { ref: RD2, a: [0, 8],  b: [0, 11] }    # 10 kΩ, BP280 -> BP265
-  #   ^ no can sits on the +280 eyelet: a published restoration records four
-  #     (20/10/10/10 µF) and this reading places three. The gap is left visible.
-  # Polarity: printed '+' on the cited source; lead CF3.a: BP265 = +265.0 V (ideal source VBP265); lead CF3.b: 0 = +0.0 V (ground); more-positive lead is CF3.a.
+  # Polarity: printed '+' on the cited source; lead CF4.a: BP280 = +275.8 V (op-points); lead CF4.b: 0 = +0.0 V (ground); more-positive lead is CF4.a.
+  - { ref: CF4, a: [0, 8],  b: [1, 8] , plus: a }     # 10 µF inverter/tremolo-rail can (BP280)
+  # Polarity: printed '+' on the cited source; lead CF3.a: BP265 = +257.1 V (op-points); lead CF3.b: 0 = +0.0 V (ground); more-positive lead is CF3.a.
   - { ref: CF3, a: [0, 11], b: [1, 11] , plus: a }    # 10 µF preamp-rail can (BP265)
   # --- output stage: the shared cathode resistor, couplers, grid leaks ---------
   - { ref: RKO, a: [0, 14], b: [1, 14] }    # 200 Ω — the pair's ENTIRE bias
@@ -88,45 +85,80 @@ parts:
   # Polarity: printed '+' on the cited source; lead CK4.a: K4 = +1.3 V (op-points); lead CK4.b: 0 = +0.0 V (ground); more-positive lead is CK4.a.
   - { ref: CK4, a: [0, 36], b: [1, 36] , plus: a }    # 20 µF bypass
   - { ref: RM1, a: [0, 41], b: [0, 43] }    # 470 kΩ channel-1 mixing resistor
+  - { ref: RM2, a: [0, 43], b: [0, 45] }    # 100 kΩ channel-2 mixing resistor
+  # --- 6SQ7 tremolo oscillator --------------------------------------------------
+  - { ref: RL3, a: [0, 48], b: [0, 50] }    # 100 kΩ, Depth -> 6SQ7 plate
+  - { ref: CO1, a: [0, 50], b: [0, 52] }    # 0.05 µF phase shift 1
+  - { ref: RO1, a: [0, 52], b: [1, 52] }    # 47 kΩ, on to Frequency
+  - { ref: CO2, a: [0, 52], b: [0, 54] }    # 0.05 µF phase shift 2
+  - { ref: RO2, a: [0, 54], b: [1, 54] }    # 240 kΩ
+  - { ref: CO3, a: [0, 54], b: [0, 56] }    # 0.05 µF phase shift 3
+  - { ref: RO3, a: [0, 56], b: [1, 56] }    # 510 kΩ at the 6SQ7 grid
+  # --- the feed to channel 2's plate --------------------------------------------
+  - { ref: RTF2, a: [0, 59], b: [0, 61] }   # 510 kΩ, 6SQ7 plate end
+  - { ref: CTF, a: [0, 61], b: [1, 61] }    # 0.01 µF to ground
+  - { ref: RTF1, a: [0, 61], b: [0, 63] }   # 510 kΩ, 5879 plate end
+  # --- channel 2 ----------------------------------------------------------------
+  - { ref: RL2, a: [0, 63], b: [0, 65] }    # 510 kΩ plate load (P2 -> BP265)
+  - { ref: CH1, a: [0, 66], b: [0, 68] }    # the five-capacitor ladder
+  - { ref: RH1, a: [0, 68], b: [1, 68] }
+  - { ref: CH2, a: [0, 68], b: [0, 70] }
+  - { ref: RH2, a: [0, 70], b: [1, 70] }
+  - { ref: CH3, a: [0, 70], b: [0, 72] }
+  - { ref: RH3, a: [0, 72], b: [1, 72] }
+  - { ref: CH4, a: [0, 72], b: [0, 74] }
+  - { ref: RH4, a: [0, 74], b: [1, 74] }
+  - { ref: CH5, a: [0, 74], b: [0, 76] }
+  - { ref: RS2, a: [0, 80], b: [0, 82] }    # 1 MΩ screen feed (BP265 -> SG2)
+  - { ref: RSG2, a: [0, 82], b: [1, 82] }   # 150 kΩ screen to ground
+  - { ref: CS2, a: [0, 84], b: [1, 84] }    # 0.25 µF screen bypass
+  - { ref: RK2, a: [0, 86], b: [1, 86] }    # 2.2 kΩ cathode, shared with the 6SQ7
+  # Polarity: printed '+' on the cited source; lead CK2.a: K2 = +1.2 V (op-points); lead CK2.b: 0 = +0.0 V (ground); more-positive lead is CK2.a.
+  - { ref: CK2, a: [0, 88], b: [1, 88] , plus: a }    # 20 µF cathode bypass
+  - { ref: RIN3, a: [0, 90], b: [0, 92] }   # 51 kΩ, first jack -> the grid
+  - { ref: RIN4, a: [1, 90], b: [1, 92] }   # 51 kΩ, second jack -> the same grid
+  - { ref: RG2, a: [0, 94], b: [1, 94] }    # 1 MΩ, on the first jack's tip
   # --- channel 1 --------------------------------------------------------------
-  - { ref: RL1, a: [0, 55], b: [0, 57] }    # 100 kΩ plate load (BP265 -> P1)
-  - { ref: CV1, a: [0, 57], b: [0, 59] }    # 0.01 µF plate -> volume
-  - { ref: RS1, a: [0, 62], b: [0, 64] }    # 750 kΩ screen dropper (BP265 -> SG1)
-  - { ref: CS1, a: [0, 64], b: [1, 64] }    # 0.05 µF screen bypass
-  - { ref: RK1, a: [0, 66], b: [1, 66] }    # 3.3 kΩ cathode
-  # Polarity: printed '+' on the cited source; lead CK1.a: K1 = +4.9 V (op-points); lead CK1.b: 0 = +0.0 V (ground); more-positive lead is CK1.a.
-  - { ref: CK1, a: [0, 68], b: [1, 68] , plus: a }    # 20 µF cathode bypass
-  - { ref: RIN1, a: [0, 70], b: [0, 72] }   # 51 kΩ, first jack -> the grid
-  - { ref: RIN2, a: [1, 70], b: [1, 72] }   # 51 kΩ, second jack -> the SAME grid
-  #   ^ the two sit in parallel between one jack node and one grid; drawn on the
-  #     two rows and tied at both ends so neither reads as the other's series mate
-  - { ref: RG1, a: [0, 74], b: [1, 74] }    # 1 MΩ grid leak, at the jack end
+  - { ref: RL1, a: [0, 98], b: [0, 100] }    # 100 kΩ plate load (BP265 -> P1)
+  - { ref: CV1, a: [0, 100], b: [0, 102] }    # 0.01 µF plate -> volume
+  - { ref: RS1, a: [0, 105], b: [0, 107] }    # 750 kΩ screen dropper (BP265 -> SG1)
+  - { ref: CS1, a: [0, 107], b: [1, 107] }    # 0.05 µF screen bypass
+  - { ref: RK1, a: [0, 109], b: [1, 109] }    # 3.3 kΩ cathode
+  # Polarity: printed '+' on the cited source; lead CK1.a: K1 = +4.7 V (op-points); lead CK1.b: 0 = +0.0 V (ground); more-positive lead is CK1.a.
+  - { ref: CK1, a: [0, 111], b: [1, 111] , plus: a }    # 20 µF cathode bypass
+  - { ref: RIN1, a: [0, 113], b: [0, 115] }   # 51 kΩ, first jack -> the grid
+  - { ref: RIN2, a: [1, 113], b: [1, 115] }   # 51 kΩ, second jack -> the SAME grid
+  #   ^ joined at the grid end only; each jack has its own
+  - { ref: RG1, a: [0, 117], b: [1, 117] }    # 1 MΩ grid leak, on the first jack's tip
 
 offboard:
   - { id: T1, ref: T1, kind: xfmr, edge: left, at: 0.4, label: "Power trans" }
   - { id: L1, ref: L1, kind: choke, edge: top, at: 3, label: "Choke" }
-  - { id: PL1, kind: part, glyph: lamp, edge: top, at: 0.6, value: "6.3 V", label: "Pilot lamp" }
-  #   ^ value sourced: bom.yaml letters the pilot as a 6.3 V lamp across the
-  #     heater winding, marked P.L. on the circuit drawing. It carries no ref
-  #     because the drawing gives the mains-side hardware no designators.
+  - { id: PL1, ref: PL1, kind: part, glyph: lamp, edge: top, at: 0.6, label: "Pilot lamp" }
   - { id: V7, ref: V7, kind: tube, edge: bottom, at: 4, label: "V7 · 5Y3GT" }
   - { id: V5, ref: V5, kind: tube, edge: bottom, at: 11, label: "V5 · 6V6GT" }
   - { id: V6, ref: V6, kind: tube, edge: bottom, at: 17, label: "V6 · 6V6GT" }
   - { id: T2, ref: T2, kind: xfmr, edge: bottom, at: 24, label: "Output trans" }
   - { id: SPK, kind: jack, edge: bottom, at: 30, label: "Speaker" }
   - { id: V4, ref: V4, kind: tube, edge: bottom, at: 37, label: "V4 · 12AX7 inverter" }
-  - { id: V3, ref: V3, kind: tube, edge: bottom, at: 46, label: "V3 · 6SQ7 tremolo" }
-  - { id: V2, ref: V2, kind: tube, edge: bottom, at: 51, label: "V2 · 5879 ch 2" }
-  - { id: V1, ref: V1, kind: tube, edge: bottom, at: 65, label: "V1 · 5879 ch 1" }
+  - { id: V3, ref: V3, kind: tube, edge: bottom, at: 52, label: "V3 · 6SQ7 tremolo" }
+  - { id: V2, ref: V2, kind: tube, edge: bottom, at: 85, label: "V2 · 5879 ch 2" }
+  - { id: V1, ref: V1, kind: tube, edge: bottom, at: 108, label: "V1 · 5879 ch 1" }
   - { id: VR3, ref: VR3, kind: pot, edge: top, at: 25.5, label: "Tone" }
-  - { id: VR1, ref: VR1, kind: pot, edge: top, at: 60.5, label: "Volume · ch 1" }
-  - { id: JI1, kind: jack, edge: top, at: 71, label: "Ch 1 in 1" }
-  - { id: JI2, kind: jack, edge: top, at: 75, label: "Ch 1 in 2" }
+  - { id: VR1, ref: VR1, kind: pot, edge: top, at: 103.5, label: "Volume · ch 1" }
+  - { id: VR5, ref: VR5, kind: pot, edge: top, at: 47.5, label: "Depth" }
+  - { id: SW3, ref: SW3, kind: part, edge: top, at: 54.5, label: "Remote" }
+  - { id: VR4, ref: VR4, kind: pot, edge: top, at: 57.8, label: "Frequency" }
+  - { id: VR2, ref: VR2, kind: pot, edge: top, at: 77.5, label: "Volume · ch 2" }
+  - { id: J3, ref: J3, kind: jack, edge: top, at: 91, label: "Ch 2 in 1" }
+  - { id: J4, ref: J4, kind: jack, edge: top, at: 95, label: "Ch 2 in 2" }
+  - { id: J1, ref: J1, kind: jack, edge: top, at: 114, label: "Ch 1 in 1" }
+  - { id: J2, ref: J2, kind: jack, edge: top, at: 118, label: "Ch 1 in 2" }
 
 # Ground bus — the bare rail just below the bottom eyelet row; filter, cathode,
 # grid-leak, pot and jack grounds tie to it.
 bus:
-  - { from: [1.45, -0.5], to: [1.45, 76.5] }
+  - { from: [1.45, -0.5], to: [1.45, 119.5] }
 
 runs:
   # === power transformer -> 5Y3GT -> the reservoir =========================
@@ -157,11 +189,15 @@ runs:
   # === the two dropped rails, tapped along the board ========================
   - { from: [0, 8], to: RL4B.a, via: [[8.5, -1.3], [18.5, -1.3]] }
   - { from: RL4B.a, to: RL4A.a, via: [[19.5, -1.3], [26.119, -1.3]] }
-  - { from: [0, 11], to: RL1.a, via: [[11.5, -1.8], [54.5, -1.8]] }
-  - { from: RL1.a, to: RS1.a, via: [[55.5, -1.3], [61.5, -1.3]] }
+  - { from: RL4A.a, to: VR5.lug3, via: [[27.1, -1.3], [47.19, -1.3]] }
+  - { from: [0, 11], to: RL2.b, via: [[11.5, -1.8], [64.5, -1.8]] }
+  - { from: RL2.b, to: RS2.a, via: [[65.5, -1.3], [79.5, -1.3]] }
+  - { from: RS2.a, to: RL1.a, via: [[80.5, -1.8], [97.5, -1.8]] }
+  - { from: RL1.a, to: RS1.a, via: [[98.5, -1.3], [104.5, -1.3]] }
   - { from: CF1.b, to: [1.45, 1] }
   - { from: CF2.b, to: [1.45, 5] }
   - { from: CF3.b, to: [1.45, 11] }
+  - { from: CF4.b, to: [1.45, 8] }
 
   # === output stage: cathodes, grids ========================================
   - { from: V5.pin8, to: RKO.a, via: [[11.8, 2.35], [15.4, 1.6]] }
@@ -192,31 +228,73 @@ runs:
   # The 0.01 µF coupler lands on the volume's WIPER and the mixing resistor
   # leaves the TOP of the track, with the bottom end grounded — the way the
   # circuit drawing wires both channels' volumes. See bom.yaml VR1.
-  - { from: CV1.b, to: VR1.lug2, via: [[59.6, -0.32]] }
-  - { from: VR1.lug1, to: [1.45, 61.3], via: [[61.3, -0.55]] }
-  - { from: VR1.lug3, to: RM1.a, via: [[59.342, -0.955], [60.4, -2.05], [41, -2.05]] }
+  - { from: CV1.b, to: VR1.lug2, via: [[102.6, -0.32]] }
+  - { from: VR1.lug1, to: [1.45, 104.3], via: [[104.3, -0.55]] }
+  - { from: VR1.lug3, to: RM1.a, via: [[102.342, -0.955], [103.4, -2.3], [41, -2.3]] }
+
+  # === 6SQ7 tremolo =========================================================
+  - { from: VR5.lug2, to: RL3.a, via: [[47.6, -0.32]] }
+  - { from: RL3.b, to: V3.pin6, via: [[50, 1.15], [52.63, 1.15]] }
+  - { from: RL3.b, to: RTF2.a, via: [[50.5, -0.4], [58.5, -0.4]] }
+  - { from: RO1.b, to: VR4.lug2, via: [[52, 1.28], [57.4, 1.28], [57.4, -0.6]] }
+  - { from: VR4.lug3, to: SW3.b }
+  - { from: SW3.a, to: [1.45, 58.4], via: [[54, -0.65], [58.4, -0.65]] }
+  - { from: RO2.b, to: [1.45, 54] }
+  - { from: RO3.b, to: [1.45, 56] }
+  - { from: CTF.b, to: [1.45, 61] }
+  - { from: CO3.b, to: V3.pin2, via: [[56.7, 0.3], [56.7, 2.9], [50.6, 2.9], [50.6, 2.04]] }
+  # The 6SQ7's cathode has no resistor of its own: it uses channel 2's,
+  # reached at V2's pin 9, which is strapped to the cathode pin.
+  - { from: V3.pin3, to: V2.pin9, via: [[50.1, 1.89], [50.1, 3.3], [85.42, 3.3]] }
+
+  # === channel 2 ============================================================
+  - { from: RTF1.b, to: CH1.a, via: [[63.5, -0.5], [65.5, -0.5]] }
+  - { from: CH1.a, to: V2.pin8, via: [[66.4, 1.15], [86.4, 1.15], [86.4, 2.55]] }
+  - { from: RH1.b, to: [1.45, 68] }
+  - { from: RH2.b, to: [1.45, 70] }
+  - { from: RH3.b, to: [1.45, 72] }
+  - { from: RH4.b, to: [1.45, 74] }
+  - { from: CH5.b, to: VR2.lug2, via: [[76.6, -0.32]] }
+  - { from: VR2.lug1, to: [1.45, 78.3], via: [[78.3, -0.55]] }
+  - { from: VR2.lug3, to: RM2.b, via: [[76.342, -0.955], [77.4, -2.05], [45, -2.05]] }
+  - { from: RS2.b, to: CS2.a, via: [[82.5, -0.52], [83.5, -0.52]] }
+  - { from: CS2.a, to: V2.pin7, via: [[84.4, 1.28], [87.2, 1.28], [87.2, 1.9]] }
+  - { from: RSG2.b, to: [1.45, 82] }
+  - { from: CS2.b, to: [1.45, 84] }
+  - { from: RK2.a, to: V2.pin3, via: [[85.4, 1.08], [82, 1.72], [82, 1.93]] }
+  - { from: RK2.a, to: CK2.a, via: [[86.5, -0.52], [87.5, -0.52]] }
+  - { from: RK2.b, to: [1.45, 86] }
+  - { from: CK2.b, to: [1.45, 88] }
+  - { from: V2.pin9, to: V2.pin3 }          # grid No.3 strap, as on V1
+  - { from: RIN3.a, to: RIN4.a }
+  - { from: RIN4.a, to: V2.pin1, via: [[89.8, 1.6], [88.4, 2.3], [85.6, 2.9]] }
+  - { from: RIN3.b, to: RG2.a, via: [[92.4, -0.42], [93.6, -0.42]] }
+  - { from: RG2.b, to: [1.45, 94] }
+  - { from: J3.tip, to: RIN3.b, via: [[90.9, -0.95], [91.9, -0.95]] }
+  - { from: J4.tip, to: RIN4.b, via: [[94.7, -0.72], [93, -0.72], [93, 0.9]] }
+  - { from: J3.sleeve, to: [1.45, 89.4], via: [[89.4, -0.55]] }
+  - { from: J4.sleeve, to: [1.45, 95.4], via: [[95.4, -0.55]] }
 
   # === channel 1 ============================================================
-  - { from: RL1.b, to: V1.pin8, via: [[57.4, 1.15], [66.4, 1.15], [66.4, 2.55]] }
-  - { from: RS1.b, to: V1.pin7, via: [[64.4, 1.28], [67.2, 1.28], [67.2, 1.9]] }
-  - { from: CS1.b, to: [1.45, 64] }
-  - { from: RK1.a, to: V1.pin3, via: [[65.4, 1.08], [62, 1.72], [62, 1.93]] }
-  - { from: RK1.a, to: CK1.a, via: [[66.5, -0.52], [67.5, -0.52]] }
-  - { from: RK1.b, to: [1.45, 66] }
-  - { from: CK1.b, to: [1.45, 68] }
+  - { from: RL1.b, to: V1.pin8, via: [[100.4, 1.15], [109.4, 1.15], [109.4, 2.55]] }
+  - { from: RS1.b, to: V1.pin7, via: [[107.4, 1.28], [110.2, 1.28], [110.2, 1.9]] }
+  - { from: CS1.b, to: [1.45, 107] }
+  - { from: RK1.a, to: V1.pin3, via: [[108.4, 1.08], [105, 1.72], [105, 1.93]] }
+  - { from: RK1.a, to: CK1.a, via: [[109.5, -0.52], [110.5, -0.52]] }
+  - { from: RK1.b, to: [1.45, 109] }
+  - { from: CK1.b, to: [1.45, 111] }
   # grid No.3 is strapped to the cathode at the socket, as the 5879 data sheet
   # directs (reference/tubes/5879.yaml basing) — the same strap the 5C1 draws
   # on its 6SJ7.
   - { from: V1.pin9, to: V1.pin3 }
   - { from: RIN1.a, to: RIN2.a }
-  - { from: RIN1.b, to: RIN2.b }
-  - { from: RIN2.a, to: V1.pin1, via: [[69.8, 1.6], [68.4, 2.3], [65.6, 2.9]] }
-  - { from: RIN1.b, to: RG1.a, via: [[72.4, -0.42], [73.6, -0.42]] }
-  - { from: RG1.b, to: [1.45, 74] }
-  - { from: JI1.tip, to: RIN1.b, via: [[70.9, -0.95], [71.9, -0.95]] }
-  - { from: JI2.tip, to: RG1.a, via: [[75.1, -0.72], [74.3, -0.72]] }
-  - { from: JI1.sleeve, to: [1.45, 69.4], via: [[69.4, -0.55]] }
-  - { from: JI2.sleeve, to: [1.45, 75.4], via: [[75.4, -0.55]] }
+  - { from: RIN2.a, to: V1.pin1, via: [[112.8, 1.6], [111.4, 2.3], [108.6, 2.9]] }
+  - { from: RIN1.b, to: RG1.a, via: [[115.4, -0.42], [116.6, -0.42]] }
+  - { from: RG1.b, to: [1.45, 117] }
+  - { from: J1.tip, to: RIN1.b, via: [[113.9, -0.95], [114.9, -0.95]] }
+  - { from: J2.tip, to: RIN2.b, via: [[117.7, -0.72], [116, -0.72], [116, 0.9]] }
+  - { from: J1.sleeve, to: [1.45, 112.4], via: [[112.4, -0.55]] }
+  - { from: J2.sleeve, to: [1.45, 118.4], via: [[118.4, -0.55]] }
 
   # === 6.3 V heater chain (twisted pair) ====================================
   # Derived, like the rest of this drawing: with no layout sheet the daisy order
@@ -225,24 +303,20 @@ runs:
   # heater pins — noval 4/5 on the 5879 and the 12AX7, octal 2/7 on the 6V6GTs,
   # and octal 7/8 on the 6SQ7, whose pin 2 is its triode grid, not a heater —
   # each validated against the reference/tubes basing data.
+  # The winding's centre tap goes to the 6V6GT cathodes, not to ground.
+  - { from: T1.hct, to: V5.pin8, via: [[-0.55, 0.589], [-0.55, 3.8], [11.46, 3.8]] }
   - { from: T1.fil, to: PL1.a, style: twisted, via: [[-1.2, 4.2], [0.2, 4.2]] }
   # Route the pilot feed beside CF1 so the heater pair does not cover its +.
   - { from: PL1.b, to: V5.pin2, style: twisted, via: [[1.8, 4.2], [10.4, 4.2]] }
   - { from: V5.pin7, to: V6.pin2, style: twisted, via: [[12, 4.2], [16.4, 4.2]] }
   - { from: V6.pin7, to: V4.pin4, style: twisted, via: [[18, 4.2], [36.4, 4.2]] }
-  - { from: V4.pin5, to: V3.pin7, style: twisted, via: [[38, 4.2], [45.4, 4.2]] }
-  - { from: V3.pin8, to: V2.pin4, style: twisted, via: [[47, 4.2], [50.4, 4.2]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[52, 4.2], [64.4, 4.2]] }
+  - { from: V4.pin5, to: V3.pin7, style: twisted, via: [[38, 4.2], [52.7, 4.2]] }
+  - { from: V3.pin8, to: V2.pin4, style: twisted, via: [[53.2, 4.2], [84.4, 4.2]] }
+  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[86, 4.2], [107.4, 4.2]] }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
 net_map:
-  # Two sockets the DC netlist legitimately omits, declared so the gate prints
-  # them as exclusions rather than passing them in silence. An UNdeclared
-  # unmodelled signal tube still hard-fails, so nothing can be buried here.
-  excluded_tubes:
-    V2: "5879 channel 2 — excluded from netlist.cir: its screen is fed through the tremolo's Depth network, and neither that network nor the channel-2 screen dropper resolves on the only published drawing of this revision (notes.md). Its 6.3 V heater is on the twisted chain; no signal pin is DC-checked."
-    V3: "6SQ7 tremolo oscillator — a phase-shift oscillator with no static DC operating point, so it cannot be a quiescent stage the equivalence check verifies (excluded from netlist.cir; its Frequency and Depth networks are not lettered). Its 6.3 V heater is on the twisted chain; no signal pin is DC-checked."
   anchors:
     # The netlist omits output-transformer primary DCR, so both 6V6GT plate leads
     # and the primary centre tap collapse onto the post-choke node BP310 — which
@@ -251,7 +325,17 @@ net_map:
     T2.ct: BP310      # OT primary centre tap -> the post-choke rail
     T2.pa: BP310      # OT primary, V5 plate lead (winding DCR omitted)
     T2.pb: BP310      # OT primary, V6 plate lead (winding DCR omitted)
+    # Input jacks at rest: the first jack's contact grounds its tip and the
+    # second's sits on the first. The contacts are not drawn on this board.
+    J1.tip: "0"
+    J2.tip: "0"
+    J3.tip: "0"
+    J4.tip: "0"
+  not_on_board:
+    F1: "mains fuse, on the mains side of the power transformer"
+    CP1: "0.02 µF from the polarity switch to ground, on the mains side of the power transformer"
   # Netlist elements with no discrete same-named board part — reported in
   # coverage, never a failure (their nodes still have to check out):
   netlist_unplaced:
-    RMIX: "the inverter's DC grid return, modelled as one 470 kΩ from the driver grid to ground. On the board it is the 470 kΩ mixing resistor RM1 in series with the 1 MΩ channel-1 volume VR1 — no grid current flows, so neither the pot's setting nor channel 2's own 100 kΩ mixing leg moves this operating point"
+    RMIX: "the inverter's DC grid return, modelled as one 470 kΩ from the driver grid to ground. On the board it is the 470 kΩ mixing resistor RM1 in series with the 1 MΩ channel-1 volume VR1 — no grid current flows, so neither pot's setting nor channel 2's own 100 kΩ mixing leg moves this operating point"
+    RDEP: "the 500 kΩ Depth control VR5 with its whole track in circuit, the setting the voltage table was measured at. On the board it runs from the +280 V node at lug 3 to the 100 kΩ plate resistor at the wiper"

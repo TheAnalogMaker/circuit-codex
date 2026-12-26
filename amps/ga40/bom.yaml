@@ -9,42 +9,31 @@
 # signal order, and it is stated here rather than implied.
 #
 # A designator here means the SCHEMATIC draws that part. What the DC netlist
-# asserts is a narrower set, stated in netlist.cir's own SCOPE block.
-#
-# WHAT IS NOT IN THIS LIST, and why. Channel 2's 5879 stage and the whole 6SQ7
-# tremolo are read on the drawing but NOT lettered here. Channel 2's screen is
-# fed through the tremolo's Depth network — modulating that screen is how this
-# amplifier makes tremolo — and neither the network nor the channel-2 screen
-# dropper resolves on the only published drawing of this revision. Lettering a
-# part list for a stage whose supply cannot be read would be a guess dressed as a
-# reading. What IS legible of both is written out in notes.md, where it can be
-# corrected rather than built from. Parts the drawing resolves as values whose
-# wiring this entry does not draw — the mains side beyond the transformer, the
-# jacks, the speaker — carry ref "—" (annotation only), the same convention the
-# tweed, Marshall, Vox and Valco entries use.
-notes: "Capacitor values are open at DC and do not enter the operating-point netlist; they are listed for completeness, and the ones whose BOTH leads land on a named DC node are modelled anyway so the push-pull phase and the bypass placement are fixed in the data. The drawing prints no wattages and no tolerances anywhere, so the era's implied ½ W is stated for the small resistors and the shared output cathode resistor — a part passing 92 mA at 18.5 V, some 1.7 W — carries no rating this entry can cite. A published restoration of a GA-40 records the supply-can complement as 20/10/10/10 µF at 450 WVDC; three of those four are lettered below, and the fourth is most likely on the +280 inverter rail, where this reading places no can. The gap is left visible rather than filled."
+# asserts is a narrower set, stated in netlist.cir's own SCOPE block. The speaker
+# carries ref "—" (annotation only): the sheet letters its lead and no symbol.
+notes: "The drawing prints no wattages, no tolerances and no voltage ratings anywhere. The era's implied ½ W is stated for the small resistors; the shared output cathode resistor, which passes 92 mA at 18.5 V (some 1.7 W), carries no rating this page can cite. A published restoration of a GA-40 records the supply capacitors as 20/10/10/10 µF at 450 WVDC, and those are the four the drawing shows."
 items:
   # --- bottles ---
   - { ref: V1, part: "Tube", value: "5879", role: "Channel 1 preamp pentode" }
-  - { ref: V2, part: "Tube", value: "5879", role: "Channel 2 preamp pentode — the tremolo-modulated channel (stage not lettered here; see the header)" }
-  - { ref: V3, part: "Tube", value: "6SQ7", role: "Tremolo phase-shift oscillator (excluded from the netlist; network not lettered here)" }
+  - { ref: V2, part: "Tube", value: "5879", role: "Channel 2 preamp pentode, the channel with the tremolo" }
+  - { ref: V3, part: "Tube", value: "6SQ7", role: "Tremolo phase-shift oscillator. Only its triode is drawn; the drawing does not show its two diode plates" }
   - { ref: V4, part: "Tube", value: "12AX7", role: "Paraphase phase inverter, both triodes" }
   - { ref: V5, part: "Tube", value: "6V6GT", role: "Output beam power tube" }
   - { ref: V6, part: "Tube", value: "6V6GT", role: "Output beam power tube" }
   - { ref: V7, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier" }
   # --- iron ---
-  - { ref: T1, part: "Power transformer", value: "Gibson (no number printed)", role: "Mains transformer — centre-tapped HT winding, 5 V rectifier winding, 6.3 V heater winding. The drawing prints the windings and no part number" }
+  - { ref: T1, part: "Power transformer", value: "Gibson (no number printed)", role: "Mains transformer — centre-tapped HT winding, 5 V rectifier winding, 6.3 V heater winding whose centre tap goes to the 6V6GT cathodes, not to ground. The drawing prints the windings and no part number" }
   - { ref: T2, part: "Output transformer", value: "Gibson (no number printed)", role: "Output transformer, centre-tapped primary; the centre tap is the post-choke supply node the screens also sit on" }
   - { ref: L1, part: "Choke", value: "3 H", role: "Smoothing choke between the reservoir and the screen/output-transformer node" }
   # --- channel 1 inputs ---
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack (annotation only)" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, second jack (annotation only)" }
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack. Its contact rests on ground with nothing plugged in" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Channel 1 input, second jack. Its contact rests on the first jack's tip" }
   - { ref: RIN1, part: "Carbon comp resistor", value: "51 kΩ · ½ W", role: "Channel 1 first-jack series resistor into the grid" }
   - { ref: RIN2, part: "Carbon comp resistor", value: "51 kΩ · ½ W", role: "Channel 1 second-jack series resistor into the same grid" }
-  - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 1 grid leak — at the jack end, ahead of both 51 kΩ resistors" }
+  - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 1 grid leak — on the first jack's tip" }
   # --- V1, channel 1 ---
   - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Channel 1 plate load, off the +265 preamp rail" }
-  - { ref: RS1, part: "Carbon comp resistor", value: "750 kΩ · ½ W", role: "Channel 1 screen dropper, +265 rail → screen grid — the resistor the factory chart's own arithmetic confirms to 749 kΩ" }
+  - { ref: RS1, part: "Carbon comp resistor", value: "750 kΩ · ½ W", role: "Channel 1 screen dropper, +265 rail → screen grid — the factory chart's own voltages agree with it" }
   - { ref: CS1, part: "Film capacitor", value: "0.05 µF", role: "Channel 1 screen bypass to ground" }
   - { ref: RK1, part: "Carbon comp resistor", value: "3.3 kΩ · ½ W", role: "Channel 1 cathode bias" }
   - { ref: CK1, part: "Electrolytic capacitor", value: "20 µF", role: "Channel 1 cathode bypass (no voltage rating printed)" }
@@ -52,6 +41,45 @@ items:
   # --- volume / mixer ---
   - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 volume — the drawing prints no taper. It is wired the unusual way round: the coupler drives the WIPER and the mixing resistor leaves the top of the track, with the bottom end grounded. Channel 2's volume is wired identically" }
   - { ref: RM1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Channel 1 mixing resistor, volume control → inverter grid. It leaves the TOP of the volume track, not the wiper: the drawing brings the 0.01 µF coupler onto the wiper instead (see VR1)" }
+  # --- channel 2 inputs ---
+  - { ref: J3, part: "Jack socket", value: "1/4 in", role: "Channel 2 input, first jack. Its contact rests on ground" }
+  - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Channel 2 input, second jack. Its contact rests on the first jack's tip" }
+  - { ref: RIN3, part: "Carbon comp resistor", value: "51 kΩ · ½ W", role: "Channel 2 first-jack series resistor into the grid" }
+  - { ref: RIN4, part: "Carbon comp resistor", value: "51 kΩ · ½ W", role: "Channel 2 second-jack series resistor into the same grid" }
+  - { ref: RG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 2 grid leak, on the first jack's tip" }
+  # --- V2, channel 2 ---
+  - { ref: RL2, part: "Carbon comp resistor", value: "510 kΩ · ½ W", role: "Channel 2 plate load, off the +265 V node" }
+  - { ref: RS2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 2 screen feed, from the +265 V node" }
+  - { ref: RSG2, part: "Carbon comp resistor", value: "150 kΩ · ½ W", role: "Channel 2 screen to ground. With the 1 MΩ it divides 265 V down to about 35 V before the screen draws anything" }
+  - { ref: CS2, part: "Film capacitor", value: "0.25 µF", role: "Channel 2 screen bypass to ground" }
+  - { ref: RK2, part: "Carbon comp resistor", value: "2.2 kΩ · ½ W", role: "Cathode resistor SHARED by the channel 2 5879 and the 6SQ7. This is where the tremolo reaches the channel" }
+  - { ref: CK2, part: "Electrolytic capacitor", value: "20 µF", role: "Bypass across the shared cathode resistor (no voltage rating printed)" }
+  # --- channel 2 bass-cut ladder, volume, mixer ---
+  - { ref: CH1, part: "Film capacitor", value: "0.005 µF", role: "Channel 2 ladder, series capacitor 1 of 5 (from the plate)" }
+  - { ref: CH2, part: "Film capacitor", value: "0.005 µF", role: "Channel 2 ladder, series capacitor 2 of 5" }
+  - { ref: CH3, part: "Film capacitor", value: "0.005 µF", role: "Channel 2 ladder, series capacitor 3 of 5" }
+  - { ref: CH4, part: "Film capacitor", value: "0.005 µF", role: "Channel 2 ladder, series capacitor 4 of 5" }
+  - { ref: CH5, part: "Film capacitor", value: "0.005 µF", role: "Channel 2 ladder, series capacitor 5 of 5 (to the volume wiper)" }
+  - { ref: RH1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 2 ladder, resistor 1 of 4 to ground" }
+  - { ref: RH2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 2 ladder, resistor 2 of 4 to ground" }
+  - { ref: RH3, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 2 ladder, resistor 3 of 4 to ground" }
+  - { ref: RH4, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel 2 ladder, resistor 4 of 4 to ground" }
+  - { ref: VR2, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 volume, no taper printed. Fed on its wiper like channel 1's" }
+  - { ref: RM2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Channel 2 mixing resistor, top of the volume track → inverter grid" }
+  # --- V3, 6SQ7 tremolo oscillator ---
+  - { ref: RL3, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "6SQ7 plate resistor, in series with the Depth control" }
+  - { ref: VR5, part: "Potentiometer", value: "500 kΩ", role: "Depth, no taper printed. A rheostat from the 100 kΩ to the +280 V node, with its other end free. Less resistance gives a deeper tremolo" }
+  - { ref: CO1, part: "Film capacitor", value: "0.05 µF", role: "Oscillator phase-shift capacitor 1 of 3, plate to grid" }
+  - { ref: CO2, part: "Film capacitor", value: "0.05 µF", role: "Oscillator phase-shift capacitor 2 of 3, plate to grid" }
+  - { ref: CO3, part: "Film capacitor", value: "0.05 µF", role: "Oscillator phase-shift capacitor 3 of 3, plate to grid" }
+  - { ref: RO1, part: "Carbon comp resistor", value: "47 kΩ · ½ W", role: "Oscillator, first resistor to ground, in series with the Frequency control" }
+  - { ref: VR4, part: "Potentiometer", value: "500 kΩ", role: "Frequency, no taper printed. A rheostat, with one end free. Less resistance gives a faster tremolo" }
+  - { ref: RO2, part: "Carbon comp resistor", value: "240 kΩ · ½ W", role: "Oscillator, second resistor to ground" }
+  - { ref: RO3, part: "Carbon comp resistor", value: "510 kΩ · ½ W", role: "Oscillator, third resistor to ground, at the 6SQ7 grid" }
+  - { ref: SW3, part: "Switch", value: "SPST", role: "Remote control, tremolo on and off. Closed, it grounds the Frequency control and the oscillator runs. The drawing shows a contact in a dashed box and no connector" }
+  - { ref: RTF1, part: "Carbon comp resistor", value: "510 kΩ · ½ W", role: "Tremolo feed, channel 2 plate end" }
+  - { ref: CTF, part: "Film capacitor", value: "0.01 µF", role: "Tremolo feed, from the join of the two 510 kΩ resistors to ground" }
+  - { ref: RTF2, part: "Carbon comp resistor", value: "510 kΩ · ½ W", role: "Tremolo feed, 6SQ7 plate end" }
   # --- V4, 12AX7 paraphase phase inverter ---
   - { ref: RL4A, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Inverter driver plate load, off the +280 rail" }
   - { ref: RL4B, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Inverter inverted-side plate load, off the same rail" }
@@ -73,10 +101,11 @@ items:
   - { ref: CF2, part: "Electrolytic capacitor", value: "10 µF", role: "Post-choke smoothing — the +310 V node that is also the output-transformer centre tap and both 6V6GT screens" }
   - { ref: RD1, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "+310 node → +280 inverter rail" }
   - { ref: RD2, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "+280 inverter rail → +265 preamp rail" }
+  - { ref: CF4, part: "Electrolytic capacitor", value: "10 µF", role: "+280 inverter and tremolo rail smoothing" }
   - { ref: CF3, part: "Electrolytic capacitor", value: "10 µF", role: "+265 preamp rail smoothing" }
   - { ref: "—", part: "Speaker", value: "12 in", role: "Single 12-inch speaker (annotation only). Published accounts of this revision name a Jensen P12Q; the drawing letters no make" }
-  - { ref: "—", part: "Film capacitor", value: "0.02 µF", role: "Mains-side capacitor to ground, selected onto one line leg or the other by the polarity switch (annotation only)" }
-  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, marked SW on the drawing, in one line leg (annotation only)" }
-  - { ref: "—", part: "Fuse", value: "3 A", role: "Mains fuse, in the other line leg (annotation only)" }
-  - { ref: "—", part: "Toggle switch", value: "SPDT", role: "Polarity switch — the era's line-reverse arrangement, which chooses which mains leg the 0.02 µF capacitor grounds; drawn beside the 115–125 V 50–60 cycle mains legend (annotation only)" }
-  - { ref: "—", part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp, marked P.L. across the 6.3 V heater winding (annotation only)" }
+  - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Mains on/off, marked SW on the drawing, in one line leg" }
+  - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse, in the other line leg" }
+  - { ref: SW2, part: "Toggle switch", value: "SPDT", role: "Polarity switch. It chooses which mains leg the 0.02 µF capacitor grounds; the drawing prints 115–125 V, 50–60 cycles" }
+  - { ref: CP1, part: "Film capacitor", value: "0.02 µF", role: "Mains-side capacitor, polarity switch → ground" }
+  - { ref: PL1, part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp, marked P.L., across the 6.3 V heater winding" }
