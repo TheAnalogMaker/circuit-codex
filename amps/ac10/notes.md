@@ -1,17 +1,15 @@
 # AC10 Amplifier No. 3 — British-style AC10 (JMI OS/008)
 
-Drawn by The Jennings Organ Co. on **9 September 1960** as *"AC/10 AMPLIFIER
-Nº 3. (CIRCUIT) OS/008"*, this circuit became the final and longest-running
-JMI AC10, built in single-10 combo, 2×10 Twin and head forms into 1966. Two
-revisions are logged in the sheet's modification box: Issue 2 (7 September; the last
-figure of the year is worn and we read 1964) added 160 V and 115 V primary taps,
-and Issue 3 (14 September 1964)
-added the annotated DC working voltages directly alongside the valves and rails.
-It shares its six-valve complement (`EF86`, `ECF82`, `ECC83`, two `EL84` and
-`EZ81`) with the earlier [AC15 Second Circuit (OS/005)](/amps/ac15-second/),
-moving the small tremolo parts from a plug-in box onto the main
-circuit and replacing the per-channel tone controls with a single post-inverter Top Cut control labelled
-**Tone**.
+Drawn by The Jennings Organ Co. on **9 September 1960** as *"AC/10 AMPLIFIER Nº 3.
+(CIRCUIT) OS/008"*, this circuit became the final and longest-running JMI AC10,
+built in single-10 combo, 2×10 Twin and head forms into 1966. Two revisions are
+logged in the sheet's modification box: Issue 2 (7 September; the year is worn, 1962
+or 1964) added 160 V and 115 V primary taps, and Issue 3 (14 September 1964) added
+the annotated DC working voltages directly alongside the valves and rails. It shares
+its six-valve complement (`EF86`, `ECF82`, `ECC83`, two `EL84` and `EZ81`) with the
+earlier [AC15 Second Circuit (OS/005)](/amps/ac15-second/), moving the small tremolo
+parts from a plug-in box onto the main circuit and replacing the per-channel tone
+controls with a single post-inverter Top Cut control labelled **Tone**.
 
 ## Circuit walkthrough
 
@@ -72,48 +70,47 @@ anode stoppers. One shared 130 Ω (8 W) cathode resistor bypassed by 50 µF
 secondary taps.
 
 **Power supply.** The mains transformer provides 245 / 225 / 205 / 160 / 115 V
-primary taps (drawn linked at 225 V) behind a two-pole mains switch, an earthed electrostatic
-shield, a 6.3 V (3 A) heater winding and a 300-0-300 V (120 mA) HT secondary feeding an **EZ81**
-full-wave rectifier. A dual 16+16 µF (450 V) electrolytic flanks an 8 H
-(120 mA) choke between the +320 V reservoir and the +305 V post-choke rail. Two
-separate **22 kΩ** dropping resistors, each decoupled by 8 µF (500 V), branch off
-the +305 V rail: one feeds the phase inverter (+280 V), the other the preamp and
-tremolo oscillator (+255 V). One side of the heater line is earthed at the `ECF82`
-(pin 4), and the earth pin of the mains connector goes to chassis.
+primary taps (drawn linked at 225 V) behind a two-pole mains switch, an earthed
+electrostatic shield, a 6.3 V (3 A) heater winding and a 300-0-300 V (120 mA) HT
+secondary feeding an **EZ81** full-wave rectifier. A dual 16+16 µF (450 V)
+electrolytic flanks an 8 H (120 mA) choke between the +320 V reservoir and the +305
+V post-choke rail. Two separate **22 kΩ** dropping resistors, each decoupled by 8 µF
+(500 V), branch off the +305 V rail: one feeds the phase inverter (+280 V), the
+other the preamp and tremolo oscillator (+255 V). One side of the heater line is
+earthed at the `ECF82` (pin 4), and the earth pin of the mains connector goes to
+chassis.
 
 ## Operating point and scope
 
 The DC model drives the post-choke rail (`BP1`) at its printed **+305 V** and
-derives every downstream node. Ten of the eleven single-figure voltages printed at
-these nodes on OS/008 come out within 17% of the sheet; the shared `EF86` cathode
-does not, for the reason given below:
+derives every downstream node. Eleven of the thirteen single-figure voltages printed
+at these nodes on OS/008 come out within 18% of the sheet. The other two are the
+preamp cathodes, printed as a round 1 V and 2 V, which come out 21 to 23% low:
 
-- **Phase-inverter rail and stage:** `BPP` settles at **277.8 V** (vs. 280 V,
-  0.8% off), both `12AX7` anodes at **215.9 V** (vs. 230 V, 6.1% off) and the
-  shared cathode at **59.6 V** (vs. 65 V, 8.3% off) over a 58.1 V tail junction.
-  The printed 65 V does not fit the sheet's other figures: 280 V falling to 230 V
-  across each 100 kΩ load is 1 mA in all, which puts about 48 V across
-  1.2 kΩ + 47 kΩ. The figure itself is clearly printed, twice.
-- **Output stage:** each `EL84` draws 37.6 mA of anode current and 3.9 mA of
-  screen current, settling at **301.2 V** on the anodes behind the 100 Ω
-  stoppers (vs. 305 V, 1.2% off; 10.9 W plate dissipation per valve). OS/008 prints the
-  same 305 V before and after those resistors, so its anode figure ignores that small drop.
-  The pair settles at **10.8 V** across the shared 130 Ω cathode resistor (vs. 11 V, 1.9% off).
-- **Normal channel (`V2B`):** the `ECF82` triode sits at **41.8 V** anode (vs.
-  40 V, 4.4% off) and **0.84 V** cathode (vs. 1 V, 16.5% off).
-- **Tremolo channel (`V1`) and oscillator (`V2A`) exclusion:** `V2A` is
-  excluded from the static DC netlist because a running phase-shift oscillator
-  has no single static operating point. Because `V2A` loads the same +255 V
-  preamp rail (`BPR`), bridges `V1`'s anode through the 330 kΩ / 330 kΩ LFO
-  filter and shares `V1`'s 1.5 kΩ cathode resistor `RK1`, omitting `V2A` leaves
-  `BPR` at **265.8 V** (vs. 255 V, 4.2% off) and `KEF` at **1.00 V** (vs. 2 V
-  printed), with `V1`'s anode at **33.5 V** and screen at **63.5 V** (`VR1` set
-  to 500 kΩ, minimum depth). Solving the same tube models with `V2A` conducting
-  statically (not oscillating) brings `BPR` to **246.6–250.2 V**, `V1`'s screen
-  to **79.2 V** (minimum depth) and **41.7 V** (maximum depth) against OS/008's
-  80 V / 40 V endpoints, `V1`'s anode to **55.9–185.4 V** against the printed
-  60–160 V range, `KEF` to **1.2–1.6 V**, and `V2A` to **137.5–141.0 V** anode
-  (vs. 150 V) and **46.0–52.9 V** screen (vs. 45 V).
+- **Phase-inverter rail and stage:** `BPP` settles at **277.8 V** (vs. 280 V, 0.8%
+  off), both `12AX7` anodes at **215.9 V** (vs. 230 V, 6.1% off) and the shared
+  cathode at **59.6 V** (vs. 65 V, 8.3% off) over a 58.1 V tail junction. The
+  printed figures do not quite fit each other: 280 V falling to 230 V across each
+  100 kΩ load is 1 mA in all, which puts about 48 V across 1.2 kΩ + 47 kΩ, not 65 V.
+  An error of about 3% in each of the two higher readings is enough to explain it.
+- **Output stage:** each `EL84` draws 37.6 mA of anode current and 3.9 mA of screen
+  current, settling at **301.2 V** on the anodes behind the 100 Ω stoppers (vs. 305
+  V, 1.2% off; 10.9 W plate dissipation per valve). OS/008 prints the same 305 V
+  before and after those resistors, so its anode figure ignores that small drop. The
+  pair settles at **10.8 V** across the shared 130 Ω cathode resistor (vs. 11 V,
+  1.9% off).
+- **Normal channel (`V2B`):** the `ECF82` triode sits at **38.9 V** anode (vs.
+  40 V, 2.7% off) and **0.77 V** cathode (vs. a rounded 1 V, 22.6% off).
+- **Tremolo channel (`V1`) and oscillator (`V2A`):** the model leaves the
+  footswitch open, as OS/008 draws it. The oscillator is then stopped and `V2A`
+  has steady voltages. The two valves share a cathode resistor and are joined
+  through the 330 kΩ / 330 kΩ filter, so they are solved together. At minimum
+  depth `BPR` sits at **246.6 V** (vs. 255 V), `V1`'s screen at **79.2 V**
+  (vs. 80 V), its anode at **55.9 V** (vs. 60 V), and the shared cathode at
+  **1.59 V** (vs. a rounded 2 V, 20.5% off). At maximum depth the screen falls to
+  **41.7 V** (vs. 40 V) and the anode rises to **185 V** (vs. 160 V). `V2A` sits
+  at **137.5 V** anode (vs. 150 V) and **52.9 V** screen (vs. 45 V). OS/008 does
+  not say whether its readings were taken with the tremolo running.
 
 ## Reading notes on OS/008
 
@@ -129,7 +126,13 @@ does not, for the reason given below:
   potentiometers. The drawn directions are our reading: clockwise is louder on
   both Volumes, brighter (higher series resistance, less treble cut) on **Tone**,
   faster (less resistance) on **Tremolo Speed**, and deeper (less resistance,
-  lower `EF86` screen voltage) on **Tremolo Amplitude**.
+  lower `EF86` screen voltage) on **Tremolo Amplitude**. OS/008 draws Tone, Speed
+  and Amplitude as plain variable resistors, so which end lug joins the wiper is
+  also our choice. The sheet letters this control Tone, not Cut; a player used to a
+  Cut knob may expect it to work the other way round.
+- **Dates.** Several figures in the title block are broken. We read 9-9-60 and,
+  for Issue 3, 14-9-64; the Vox AC30 history archive gives the same 1960 date and
+  September 1964. The last figure of the Issue 2 date could be a 2 or a 4.
 - **Comparison with the redraw NO V-1-3.** A second drawing of the same circuit,
   lettered *"VOX AC-10 AMPLIFIER"* with American tube numbers in brackets, confirms
   the shared `ECF82` pin-7 / `EF86` cathode connection, the two 22 kΩ HT droppers

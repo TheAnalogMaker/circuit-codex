@@ -7,23 +7,22 @@
 * Designators are functional (the site's own): OS/008 prints component values
 * and valve designations only, with no reference designators. See bom.yaml.
 *
-* SCOPE — this netlist covers Channel 1's EF86 pentode preamp (V1, with the
-* Tremolo Amplitude rheostat VR1 at full 500 kOhm / minimum depth), Channel 2's
-* ECF82 triode half (V2B, subckt ECF82T), the 12AX7 long-tailed-pair phase
-* inverter (V3A/V3B), and the cathode-biased EL84 output pair (V4/V5) with
-* their 100 Ohm anode stoppers.
+* SCOPE: this netlist covers Channel 1's EF86 pentode preamp (V1, with the
+* Tremolo Amplitude rheostat VR1 at full 500 kOhm / minimum depth), the ECF82
+* pentode (V2A, subckt ECF82P) with the tremolo footswitch open as OS/008 draws
+* it, Channel 2's ECF82 triode half (V2B, subckt ECF82T), the 12AX7
+* long-tailed-pair phase inverter (V3A/V3B), and the cathode-biased EL84 output
+* pair (V4/V5) with their 100 Ohm anode stoppers.
+*
+* V2A: with the footswitch open the middle 1 MOhm of the phase-shift ladder is
+* lifted, the oscillator is stopped, and V2A sits at a steady DC point. It shares
+* V1's cathode resistor RK1, loads the BPR rail and is joined to V1's anode by
+* RM1 and RM2, so V1 cannot be solved without it. With the footswitch closed
+* these voltages swing.
 *
 * EXCLUDED:
-*   - V2A, the pentode half of the ECF82 (pins 2, 3, 6, 7), running as the
-*     three-stage RC phase-shift tremolo oscillator. A running oscillator has
-*     no static DC operating point; declared in meta.yaml sections:.
-*   - Because V2A's 220 kOhm anode load and 330 kOhm / 100 kOhm screen divider
-*     hang off the same BPR rail (after the 22 kOhm dropper RD2) as V1 and V2B,
-*     and V2A's cathode (pin 7) shares V1's 1.5 kOhm cathode resistor RK1, and
-*     the 330 kOhm / 0.05 uF / 330 kOhm LFO filter bridges V2A's anode to V1's
-*     anode, excluding V2A leaves BPR slightly high (265.8 V vs 255 V) and KEF
-*     low (1.0 V vs 2 V). voltages.yaml records the figures with V2A conducting
-*     statically for comparison.
+*   - The ladder's capacitors CP1-CP3 and its first two legs (RP1/VR3 and
+*     RP2/SW2), which carry no DC.
 *   - The four-section 0.005 uF / 1 MOhm high-pass filter, both 500 kOhm log
 *     volume pots, the post-inverter 250 kOhm / 0.005 uF Tone Cut network, and
 *     the mains/EZ81/8 H choke front end stay outside the DC model.
@@ -64,6 +63,18 @@ XV1 PEF SEF GEF KEF EF86
 RG1 GEF 0 1meg
 RK1 KEF 0 1.5k
 CK1 KEF 0 25u
+
+* --- Tremolo oscillator: ECF82 pentode half (V2A), stopped -------------------
+* Pin 7 (cathode, g3 and shield) joins V1's cathode node KEF. RM1/CM1/RM2 is the
+* filter to V1's anode. RP3 is the last ladder leg, the grid (pin 2) leak.
+RO1 BPR PO 220k
+ROS1 BPR SO 330k
+ROS2 SO 0 100k
+XV2A PO SO GO KEF ECF82P
+RP3 GO 0 1meg
+RM1 PEF NMOD 330k
+CM1 NMOD 0 0.05u
+RM2 NMOD PO 330k
 
 * --- Channel 2 (Normal): ECF82 triode half (V2B, pins 1/9/8) -----------------
 * Twin 220 kOhm input resistors carry zero DC and are omitted; RG2 1 MOhm

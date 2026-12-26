@@ -62,7 +62,7 @@ def switched_inputs(jrefs, rrefs, ys, leakref, gbx):
 
 # ============================== NOTES ======================================
 s.note("JMI drawing OS/008 (9-9-60, Issue 3 of 14-9-64) prints no reference designators; designators here are functional. No bias supply and no negative feedback; both channels mix at opposite grids of the 12AX7 long-tailed pair.")
-s.note("OS/008 prints 320 V at the EZ81 reservoir, 305 V on the post-choke rail (B+1) and EL84 screens, 60-160 V at V1 anode, 40-80 V at V1 screen (across Tremolo Amplitude), and 150 V / 45 V on the excluded V2A oscillator anode/screen. Heaters (6.3 V · 3 A) are not drawn; OS/008 earths one side of the heater line at ECF82 pin 4. No mains fuse or pilot lamp appears on OS/008.")
+s.note("OS/008 prints 320 V at the EZ81 reservoir, 305 V on the post-choke rail (B+1) and EL84 screens, 60-160 V at V1 anode, 40-80 V at V1 screen (across Tremolo Amplitude). Voltages in blue are solved with the footswitch open and Tremolo Amplitude at minimum. Heaters (6.3 V · 3 A) are not drawn; OS/008 earths one side of the heater line at ECF82 pin 4. No mains fuse or pilot lamp appears on OS/008.")
 s.note("OS/008 letters the mains switch D.P.D.T. but draws two poles with one throw each, and does not mark which side is live. The mains earth pin goes to chassis. T1 also has a 6.3 V 3 A heater winding and an earthed shield (not drawn).")
 s.note("OS/008 marks no clockwise end on any control. Clockwise here is our reading: louder on Volumes, brighter (less cut) on Tone, faster on Speed, and deeper (lower EF86 screen voltage) on Tremolo Amplitude.")
 
