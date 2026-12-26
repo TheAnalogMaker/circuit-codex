@@ -5,20 +5,36 @@
  "wiring_claim_verified": true,
  "dc_gate_passes": true,
  "heaters_established": false,
- "heater_pairs": 9,
+ "heater_pairs": 8,
  "coverage": {
-  "nets": 32,
-  "proved_dc": 23,
+  "nets": 34,
+  "proved_dc": 26,
   "proved_heater": 0,
-  "not_proved": 9,
-  "runs": 82,
-  "runs_with_net": 73,
-  "runs_proved": 63
+  "not_proved": 8,
+  "runs": 85,
+  "runs_with_net": 77,
+  "runs_proved": 68
  },
  "nets": {
   "0": {
    "node": "0",
-   "drawn_nets_for_node": 1,
+   "drawn_nets_for_node": 3,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~JN1.tip": {
+   "node": "0",
+   "drawn_nets_for_node": 3,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~JN2.tip": {
+   "node": "0",
+   "drawn_nets_for_node": 3,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -80,17 +96,9 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "GEF~JN.tip": {
+  "GEF": {
    "node": "GEF",
-   "drawn_nets_for_node": 2,
-   "proof": null,
-   "why": "declared-only",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GEF~RG1.a": {
-   "node": "GEF",
-   "drawn_nets_for_node": 2,
+   "drawn_nets_for_node": 1,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -138,6 +146,14 @@
   },
   "KPI": {
    "node": "KPI",
+   "drawn_nets_for_node": 1,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "KV6": {
+   "node": "KV6",
    "drawn_nets_for_node": 1,
    "proof": "dc",
    "why": null,
@@ -240,7 +256,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "~CTC.b": {
+  "~CTC.a": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,
