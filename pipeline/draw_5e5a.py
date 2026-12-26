@@ -142,7 +142,7 @@ rsr_l, rsr_r = s.series_h("R", "RSR", "220k", 185.42, 119.38)
 s.wire(rsl_r, 119.38, rsr_l, 119.38)
 s.junction(rsr_l, 119.38)                  # TW: the Bass pot's wiper node
 # Clockwise is more bass: the right-hand lug (pin 1 here) has the .005 and the
-# left-hand one is grounded (layout page 625,175-705,260).
+# left-hand one is grounded (layout page 570,140-710,310).
 s.wire(rsr_l, 119.38, rsr_l, 139)
 s.sym("POT", "VR3", "1M bass", rsr_l - 5.08, 139, lx=4.4, ly=2.0)
 s.gnd(rsr_l - 5.08, 142.81)                # one end lug grounded outright
