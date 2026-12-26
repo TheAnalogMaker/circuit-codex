@@ -15,7 +15,8 @@ netlist_undrawn:
   RG3A: "DC-return placeholder for V3A's grid — the GA-30 schematic connects only C6 (0.05 µF) and C7 (250 pF) to V3A's grid with no drawn grid-leak resistor; RG3A supplies a DC reference for ngspice so V3A idles at 0 V grid"
 
 open_switches:
-  SW2: "Negative-feedback capacitor bypass switch across C10 (700 pF) — drawn open on the factory schematic (as two ganged poles wired in parallel)"
+  SW2a: "Negative-feedback capacitor bypass across C10 (700 pF), first contact; drawn open on the factory schematic"
+  SW2b: "Negative-feedback capacitor bypass across C10 (700 pF), second contact, wired in parallel with SW2a; drawn open on the factory schematic"
 
 # Leave unclaimed until maintainer review.
 # schematic_claim: verified

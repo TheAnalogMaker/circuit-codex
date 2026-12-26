@@ -98,7 +98,7 @@ s.wire(76, sg2y, r10l, sg2y)
 s.wire(r10r, sg2y, 94, sg2y)
 s.glabel("B+3", 94, sg2y, 0)
 
-# cathode: unbypassed 2.2k + NFB return from speaker secondary via R21 / C10 || SW2
+# cathode: unbypassed 2.2k + NFB return from speaker secondary via R21 / C10 || SW2a || SW2b
 s.wire(60, v2["k"][1], 60, 138)
 s.junction(60, 138)
 s.shunt_r("R9", "2.2k", 60, 138)
@@ -108,14 +108,19 @@ r21l, r21r = s.series_h("R", "R21", "470k", 84, 154)
 s.wire(69, 154, r21l, 154)
 c10l, c10r = s.series_h("C", "C10", "700p", 106, 154)
 s.wire(r21r, 154, c10l, 154)
-# SW2 bridges C10 (drawn open on factory sheet as DPST poles in parallel)
+# Two contacts bridge C10, both drawn open, wired in parallel (SW2a, SW2b)
 s.junction(98, 154)
 s.junction(114, 154)
+s.junction(98, 164)
+s.junction(114, 164)
 s.wire(98, 154, 98, 164)
 s.wire(114, 154, 114, 164)
-sw2l, sw2r = s.switch("SW2", "DPST (paralleled)", 106, 164, lx=-7.5, ly=4.5)
-s.wire(98, 164, sw2l, 164)
-s.wire(sw2r, 164, 114, 164)
+s.wire(98, 164, 98, 175)
+s.wire(114, 164, 114, 175)
+for ref, y in (("SW2a", 164), ("SW2b", 175)):
+    sl, sr = s.switch(ref, "DPST", 106, y, lx=-3.4, ly=4.5)
+    s.wire(98, y, sl, y)
+    s.wire(sr, y, 114, y)
 s.wire(c10r, 154, 124, 154)
 s.glabel("SPKR_HOT", 124, 154, 0)
 
@@ -242,11 +247,14 @@ s.wire(298, t2["pri_b"][1], t2["pri_b"][0], t2["pri_b"][1])
 s.wire(t2["ct"][0], t2["ct"][1], 292, t2["ct"][1])
 s.glabel("B+1", 292, t2["ct"][1], 180)
 
-# Secondary: one lead grounded, hot lead feeds 2x parallel speakers + NFB loop
+# Secondary, as the factory sheet has it: the lead at V4's end is grounded and the
+# lead at V5's end feeds both speakers and the feedback loop. With like ends in
+# phase, V5's end is in phase with V2's grid, so the return to V2's cathode is
+# negative feedback; swapping the two leads would draw positive feedback.
 s.wire(t2["sec_h"][0], t2["sec_h"][1], 332, t2["sec_h"][1])
-s.glabel("SPKR_HOT", 332, t2["sec_h"][1], 0)
+s.glabel("GND", 332, t2["sec_h"][1], 0)
 s.wire(t2["sec_c"][0], t2["sec_c"][1], 332, t2["sec_c"][1])
-s.glabel("GND", 332, t2["sec_c"][1], 0)
+s.glabel("SPKR_HOT", 332, t2["sec_c"][1], 0)
 s.text("2× speakers in parallel", 326, 105, 1.3)
 
 # ============================ POWER SUPPLY (5Y3GT) ============================
@@ -260,8 +268,8 @@ s.note(
     "wattages, no capacitor voltage ratings, no pot tapers or direction of rotation "
     "(CW = louder/brighter is our reading), no fuse rating, no choke inductance, no "
     "transformer part numbers or impedances, no speaker sizes or impedances, no pilot "
-    "lamp, and no DC grid-return resistor on V3A's grid. On the factory sheet, SW2 "
-    "is drawn open as a DPST switch with both poles wired in parallel across C10. "
+    "lamp, and no DC grid-return resistor on V3A's grid. SW2a and SW2b are two "
+    "contacts wired in parallel across C10; one two-pole switch is our reading. "
     "Not drawn: the 5 V winding, the grounded PT electrostatic shield, and the 6.3 V "
     "heater winding whose center tap returns to KOUT."
 )

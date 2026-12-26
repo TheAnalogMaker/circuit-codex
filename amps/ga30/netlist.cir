@@ -22,12 +22,12 @@
 *  - Channel 2 (V2, 6SJ7): J2, J3 and J4 are non-shorting open-circuit jacks,
 *    so R5, R6 and R7 (47 kOhm each) are open at DC with nothing plugged in and
 *    stay outside the DC netlist. V2's grid returns to ground through R8 (470k).
-*  - Negative feedback loop: SW2 is drawn resting open across C10 (700 pF) in
+*  - Negative feedback loop: SW2a and SW2b, in parallel, are drawn resting open across C10 (700 pF) in
 *    the 470 kOhm (R21) feedback path from T2's secondary to V2's cathode (K2).
-*    With SW2 open, C10 blocks DC so R21 carries no DC current and stays outside
-*    the DC netlist (closing SW2 would place 470 kOhm across K2's 2.2 kOhm
+*    With both open, C10 blocks DC so R21 carries no DC current and stays outside
+*    the DC netlist (closing either would place 470 kOhm across K2's 2.2 kOhm
 *    resistor via T2's secondary, shifting K2 by under 0.5%).
-*  - V3A grid DC return (drafting omission on factory sheet): the GA-30 drawing
+*  - V3A grid DC return (none on the factory sheet): the GA-30 drawing
 *    connects only C6 (0.05 uF) and C7 (250 pF) to V3A's grid with no drawn DC
 *    grid-leak resistor. RG3A (1 MOhm, declared in sch_map.yaml netlist_undrawn)
 *    supplies a DC reference to ground so ngspice solves V3A at 0 V grid (with
