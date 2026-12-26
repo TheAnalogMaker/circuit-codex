@@ -68,7 +68,9 @@ to ground taps off about 1/38 of the upper drive signal to feed `V4B`'s grid
 (pin 3), producing the inverted phase for `V6` (whose grid leak is a plain
 **250 kΩ**, `RGL2`). A **1 MΩ** negative-feedback resistor (`RNF`) returns from
 the output-transformer secondary hot lead straight to `V5`'s grid, mixing
-feedback into both `V5` and the paraphase tap.
+feedback into both `V5` and the paraphase tap. Neither page names this resistor
+or marks the transformer's winding direction, so calling it negative feedback is
+our reading.
 
 **Output stage and speakers (V5, V6 — 6L6 / 5881).** Both pages letter the
 output sockets `"6L6 / 5881"` (bound to the 5881 model here). Both cathodes
@@ -87,13 +89,14 @@ SPST `"AC SWITCH"` (`SW1`) on the other. The power transformer (`T1`) supplies
 a centre-tapped high-voltage secondary whose centre tap reaches ground through
 the SPST standby switch (`SW2`), a 5 V filament winding to the **5U4G**
 rectifier (`V7`, pins 2 and 8; plates on pins 4 and 6), and a 6.3 V heater
-winding with one side grounded and the hot bus feeding pin 7 of every tube plus
+winding with one side grounded and the hot bus feeding pin 7 of `V1` to `V6` plus
 the `"PILOT LITE"` (`PL1`) on page 2. Rectified DC enters two parallel **16 µF
 · 450 V** reservoir capacitors (`C13`, `C14` — `B+1`, `+380 V`), then drops
 through two **10 kΩ** resistors (`RD1`, `RD2`) into `B+2` (`C15`, 16 µF · 450 V,
-`+300 V`) and `B+3` (`C16`, 16 µF · 450 V, `+270 V`). Because all output-stage
-screen current passes through the first 10 kΩ dropper (`RD1`), `B+2` sits 80 V
-below `B+1` even at idle (~8 mA total through `RD1`, ~0.6–0.8 W dissipated).
+`+300 V`) and `B+3` (`C16`, 16 µF · 450 V, `+270 V`). The output screens and the
+whole preamp draw their current through the first 10 kΩ dropper (`RD1`), so `B+2`
+is printed 80 V below `B+1` even at idle. That is 8 mA and 0.64 W in `RD1`; the
+simulation gives 9.3 mA and 0.86 W.
 
 ## Comparison of pages 1 and 2
 
@@ -105,7 +108,7 @@ chooses to show:
   under Fender's ±20 % electronic-voltmeter notice; page 1 (schematic) prints
   no voltages.
 - **Pilot lamp:** page 2 draws `"PILOT LITE"` off the hot 6.3 V heater bus at
-  `V5` pin 7; page 1 omits it.
+  `V6` pin 7; page 1 omits it.
 - **Channel and speaker labels:** page 1 prints `"INSTRUMENT"`, `"MICROPHONE"`,
   `"EXTENSION SPEAKER"` and draws two internal speakers in parallel plugged
   into the shorting main jack; page 2 labels both volume pots `"VOL. CONT.
@@ -117,10 +120,11 @@ chooses to show:
   2 MEG."` and establishes the clockwise lug orientation on all four pots.
 - **Heaters, pins and wire colours:** page 2 shows all octal pin numbers,
   metal-shell grounding (pin 1 tied with heater pin 8 on all three 6SC7s and
-  with heater pin 2 on the 6J5; pin 2 grounded on both 6L6/5881s; pin 7 hot on
+  with heater pin 2 on the 6J5; pins 1 and 2 grounded on both 6L6/5881s; pin 7 hot on
   all six amplifier tubes) and transformer lead colours (PT black primary, red
-  HV plates, red-yellow CT, yellow 5 V, green 6.3 V; OT red CT, blue `V5`
-  plate, yellow `V6` plate). Page 1 draws only `"TO ALL 6.3 VOLT FILAMENTS"`.
+  HV plates, red-yellow CT, yellow 5 V, green 6.3 V; OT red CT, yellow `V5`
+  plate, blue `V6` plate) and the mains cord (white to the fuse, black to the AC
+  switch). Page 1 draws only `"TO ALL 6.3 VOLT FILAMENTS"`.
 
 ## What neither page prints
 
@@ -134,7 +138,9 @@ chooses to show:
   voltage ratings on `CB1` (100 pF) and `C7` (250 pF), and resistor wattages
   other than `RK3` (250 Ω · 10 W).
 - Sleeves on the input jacks and extension speaker jack (grounded on our sheet
-  by convention), and mains hot/neutral assignment (`AC_L`/`AC_N`).
+  by convention).
+- Which mains wire is live. Our `AC_N` and `AC_L` labels follow the cord colours
+  on page 2, white and black.
 
 ## Operating point
 
@@ -161,20 +167,21 @@ Two limitations and one factory-chart discrepancy deserve explicit notes:
 1. **Grid-leak input stages (`V1`, `V2`):** Page 2 prints `−0.7 V` on all four
    6SC7 input grids and `+65 V` on each tied plate pair. Because
    `models/6sc7.inc` does not model grid current or contact-potential bias, all
-   four grids sit at `0 V` in SPICE, raising idle current from ~0.82 mA to
-   ~0.81 mA on the lower simulated `B+3` (`246.8 V`) and pulling `P1`/`P2` down
-   to `43.5 V`. Both nodes are therefore left as `chart: null` rather than
-   force-fitted.
+   four grids sit at `0 V` in the simulation. The tubes then conduct harder than
+   they should, and `P1`/`P2` settle at `43.5 V`. Holding the grids at the printed
+   `−0.7 V` instead gives about `81 V`, too high by a similar amount. The printed
+   `+65 V` lies between the two, so we show it here and do not test against it.
 2. **Disputed `V3` (`6J5`) plate voltage (`P3`):** Page 2 prints `+160 V` on
    `V3`'s plate alongside `+2.7 V` on its cathode across 1.5 kΩ off `+270 V`
-   through 100 kΩ. For a single triode (`Ia = Ik`), `+2.7 V / 1.5 kΩ = 1.80 mA`
-   must drop `180 V` across `100 kΩ`, placing the plate at `+90 V` — matching
-   both the simulation (`80.6 V` at `1.66 mA`, `K3 = 2.49 V`) and RCA's `6J5`
-   plate curves (`92CM-4771R1`). Conversely, `+160 V` across 100 kΩ allows only
-   `1.10 mA` (`+1.65 V` cathode), where a real 6J5 draws roughly 10 mA. On page
-   2, `+160V.` sits on the `.05 MFD. 600 VOLTS` eyelet right beside the two
-   `+160V.` eyelets of the `V4` phase-inverter plates, strongly suggesting a
-   drafting copy-over. `P3` is recorded as printed and marked **disputed**.
+   through 100 kΩ. The same current flows through both resistors, so
+   `+2.7 V / 1.5 kΩ = 1.80 mA` drops `180 V` across `100 kΩ` and puts the plate
+   near `+90 V`. The simulation agrees (`80.6 V` at `1.66 mA`, `K3 = 2.49 V`).
+   In the other direction, `+160 V` on the plate allows only `1.10 mA` and a
+   `+1.65 V` cathode. RCA's `6J5` plate chart (`92CM-4771R1`) shows about 14 mA
+   at that point. The ±20 % notice alone could just cover the gap between the two
+   resistors, but not the gap to the tube's curves. The figure on page 2 is clear
+   and the drawing does not explain it, so `P3` is recorded as printed and marked
+   **disputed**.
 3. **Output stage dissipation:** At `K56 = 22.0 V` across 250 Ω, total cathode
    current is `87.8 mA` (~`41.3 mA` plate and `2.6 mA` screen per bottle). At
    the printed `+370 V` plate (`Vak = 348 V`), each `5881` dissipates about

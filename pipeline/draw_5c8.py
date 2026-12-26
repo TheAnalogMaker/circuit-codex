@@ -349,9 +349,9 @@ s.text("to all 6.3 V heaters", 296.0, PY - 1.0, 1.2)
 
 s.note("Fender 'Twin-Amp' Model 5C8 (schematic page 1, layout page 2; no drawing code or date). Redrawn from extracted facts, not traced.")
 s.note("Output tubes are lettered '6L6 / 5881' on both pages (bound to 5881 here). Main jack J5 feeds two parallel internal speakers on page 1; J6 is 'EXTENSION SPEAKER'.")
-s.note("Printed DC voltages come from page 2 under Fender's ±20 % electronic-voltmeter notice; page 1 prints no voltages. V3 plate (+160 V printed) is disputed against K3 (+2.7 V across 1.5 kΩ -> 1.80 mA -> ~90 V plate) and shown simulated.")
-s.note("V1 and V2 use grid-leak bias (5 MΩ leaks, grounded pin 6 cathodes; page 2 prints −0.7 V grids and +65 V plates). Blue simulated plate voltages reflect the v0 6SC7 model having no grid-current bias.")
-s.note("Heaters & shells (page 2): one 6.3 V leg grounded; hot bus feeds pin 7 of V1–V6 and PL1 ('PILOT LITE', page 2 only). Pin 1 shells ground with pin 8 (V1/V2/V4 6SC7) or pin 2 (V3 6J5); V5/V6 ground pin 2. 5U4G 5 V filament floats at B+1.")
+s.note("Printed DC voltages come from page 2 under Fender's ±20 % electronic-voltmeter notice; page 1 prints no voltages. V3 plate (+160 V printed) does not fit K3 (+2.7 V across 1.5 kΩ -> 1.80 mA -> ~90 V plate), so the simulated figure is shown.")
+s.note("V1 and V2 use grid-leak bias (5 MΩ leaks, grounded pin 6 cathodes; page 2 prints −0.7 V grids and +65 V plates). The blue 43.5 V is simulated and reads low because our 6SC7 model has no grid-current bias.")
+s.note("Heaters & shells (page 2): one 6.3 V leg grounded; hot bus feeds pin 7 of V1–V6 and PL1 ('PILOT LITE', page 2 only). Pin 1 shells ground with pin 8 (V1/V2/V4 6SC7) or pin 2 (V3 6J5); V5/V6 ground pins 1 and 2. 5U4G 5 V filament floats at B+1.")
 s.note("Not printed on either page: date, output power, transformer part numbers or impedances, speaker sizes/impedance, pot tapers, CB1/C7 voltage ratings, or resistor wattages other than RK3 (250 Ω · 10 W). Input/extension jack sleeves grounded here by convention.")
 
 s.write(OUT)
