@@ -45,15 +45,26 @@ models:
     years: { start: 1950, end: 1951 }
     wattage: 20
     output: "push-pull 2x6L6"
-    tubes: null
+    tubes: [6SC7, 6SC7, 6SC7, 6L6G, 6L6G, 5U4G]
     key_change: >-
-      A close revision of the 5A5 within the same TV-front era — the
-      forum-documented difference is a coupling-capacitor value or two, not a
-      topology change. Grouped with 5A5/5C5 under the same 1947-1953
-      field-guide span; the year bracket here is a defensible subdivision,
-      not an independently dated boundary.
-    circuit_ref: null
+      An all-octal TV-front Pro documented by an undated Fender "PRO-AMP"
+      schematic with a 1–19 parts legend: three 6SC7 common-cathode dual
+      triodes (two grid-leak-biased paralleled-plate input channels and a
+      voltage-divider paraphase inverter with a 100 pF · 1000 V plate-to-plate
+      capacitor and 250 kΩ / 7 kΩ divider), a wiper-fed 1 MΩ volume mixer and
+      single-knob tone blend (250 pF mica treble pass, 0.01 µF cut), a
+      cathode-biased 6L6 pair on a shared 250 Ω · 10 W resistor driving output
+      transformer #2587 straight to an ungrounded speaker with no negative
+      feedback, and a chokeless 5U4 supply off power transformer #6516 using
+      four 20 µF · 450 V filter capacitors (two in parallel on B+1) and two
+      10 kΩ droppers. A forum comparison puts its differences from the 5A5 at a
+      coupling-capacitor value or two. Grouped with 5A5/5C5 under the same 1947–1953 field-guide
+      span; the year bracket here is a defensible subdivision, not an
+      independently dated boundary.
+    circuit_ref: "5b5"
     sources:
+      - desc: "Fender, \"PRO-AMP\" schematic (undated, indexed as Model 5B5, archived at Schematic Heaven) — supplies every component value via legend items 1–19, the octal 6SC7/6L6/5U4 complement, transformers #6516 and #2587, the four 20 µF · 450 V filters and twin 10 kΩ droppers, and the direct ungrounded speaker connection"
+        url: "https://schematicheaven.net/fenderamps/pro_5b5_schem.pdf"
       - desc: "Telecaster Guitar Forum, 'Fender Pro 5A5 TV Panel' — '5A5 and 5B5 have very little difference but those differences are discernible — coupling cap values are different in a place or two'"
         url: "https://www.tdpri.com/threads/fender-pro-5a5-tv-panel.566360/"
       - desc: "Prowess Amplifiers schematic index, Fender Pro 5B5 — confirms the designation and its place in the TV-front sequence"
@@ -196,9 +207,9 @@ notes: >-
   guide as a running change to the 6G5, and the row above carries the pair's
   shared 1960-1963 window under a combined designation — the same treatment
   the Super line's 6G4 / 6G4-A row gets. A contributor drawing the -A should
-  split it into a row of its own here, not a new family. Five circuits in this
-  line have full entries — the TV-front 5C5, the wide-panel 5D5, the narrow-panel
-  5E5 and 5E5-A, and the brown 6G5. The 6G5 drawing has no lamp or photocell, so
+  split it into a row of its own here, not a new family. Six circuits in this
+  line have full entries — the TV-front 5B5 and 5C5, the wide-panel 5D5, the
+  narrow-panel 5E5 and 5E5-A, and the brown 6G5. The 6G5 drawing has no lamp or photocell, so
   its effect is a harmonic vibrato, as the field guide says; earlier versions of
   this page called it an optical tremolo. Every other row is history only, until
   the circuit behind it is drawn.

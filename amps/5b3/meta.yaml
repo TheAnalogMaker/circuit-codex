@@ -1,0 +1,45 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5b3"
+name_style: "Wide-panel Tweed Deluxe-style"
+family: tweed
+era:
+  # Neither factory sheet prints a date; the 1953–1954 span follows the
+  # wide-panel tweed Deluxe chronology in the Mojotone Fender Field Guide.
+  start: 1953
+  end: 1954
+wattage: 12   # nominal figure inside Mojotone's 10–14 W wide-panel Deluxe band; neither factory sheet prints an output rating
+tubes: [6SC7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: []   # 5A3 predecessor has no landed circuit yet — see history/families/deluxe.yaml
+  influenced: ["5c3"]
+conventions:
+  designators: functional   # neither factory sheet letters part designators; role codes (RIN, CIN, RG, RL, CC, CT, RK, CK, CB, RPA, RPT, RPB, RD, CF, CGND) are ours
+  notation: us
+sources:
+  - desc: 'Fender, "FENDER MODEL DELUXE AMP 5B3 SCHEMATIC" (page 1, no drawing code and no date). Supplies the complete circuit topology, every component value in the signal path and power supply, the printed tube pin numbers on both 6SC7s (2, 3, 4, 5, 6) and the upper 6V6GT (3, 4, 5, 8), the 5 W rating on the 250 Ω output cathode resistor, the switched input jacks, the hard-wired speaker on the grounded output-transformer secondary (no speaker jack), and the 0.05 µF · 600 V mains line capacitor on the transformer side of the 2 A fuse. Prints no DC voltages, no pilot lamp, no 100 pF inverter plate capacitor, no resistor wattages other than 5 W on the 250 Ω cathode resistor, no potentiometer tapers or function labels, no transformer part numbers or impedances, and no speaker size or impedance. Not reproduced here; archived at Schematic Heaven.'
+    url: "https://schematicheaven.net/fenderamps/deluxe_5b3_schem.pdf"
+  - desc: 'Fender, "FENDER MODEL DELUXE AMP 5B3 LAYOUT" (page 2 of the same PDF, no drawing code and no date). Supplies eleven printed DC eyelet voltages (+350 V reservoir, +280 V screens, +250 V preamp/inverter, +18 V output cathodes, +150 V on both V2 plates, +2.1 V on V2 cathode, +92 V on both V1 plates, where the first figure is partly filled in and 82 is possible, and −0.9 V on both V1 grids), the power-transformer specification (700 V c.t. secondary, 80 mA) and lead colours, the 600 V rating on the 0.01 µF tone capacitor, the potentiometer lug wiring and AC power switch mounted on the tone pot, the 6.3 V pilot lamp on the ungrounded green heater lead, and a 100 pF · 1000 V capacitor (small lettering, a probable reading) across V2 pins 2 and 5 omitted from page 1. Disagrees with page 1 on the mains line capacitor (0.01 µF · 600 V on the power-cord side of the fuse holder rather than 0.05 µF · 600 V on the transformer side) and swaps V1''s two identical 6SC7 halves (putting the dual-input channel on pins 3 and 2 rather than pins 4 and 5). Omits the output transformer, speaker, 6V6 plate leads, input-jack switch contacts, the 5 W wattage on the 250 Ω cathode resistor, and any clear ground jumper to pin 2, the heater return, on both 6V6 sockets. Not reproduced here; archived at Schematic Heaven.'
+    url: "https://schematicheaven.net/fenderamps/deluxe_5b3_schem.pdf"
+  - desc: 'Mojotone, Fender Field Guide, "Fender Wide Panel Tweed Deluxe". Supplies the 1953–1955 wide-panel tweed Deluxe production window (subdivided here as 1953–1954 for the 5B3) and the 10–14 W output band (12 W recorded here, matching the 5D3). Neither factory sheet prints production dates or output wattage.'
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-deluxe"
+  - desc: 'General Electric, "6SC7 / 12SC7" data sheet ET-T1370 (November 1956), GE "6V6-GT" data sheet ET-T914 (March 1955), and GE "5Y3-GT" data sheet ET-T965 (October 1955). Supply standard octal basings (8S, 7AC, 5T) and design-centre limits (6SC7 250 V plate ceiling; 6V6GT 315 V plate, 285 V screen, 12 W plate dissipation, and 0.5 MΩ cathode-bias grid-No. 1 resistance limit).'
+    url: "https://frank.pocnet.net/sheets/093/6/6SC7.pdf"
+verification:
+  status: draft   # Open points: (1) V1A and V1B are grid-leak biased (grounded
+                  # common cathode pin 6, 5 MΩ grid leaks), and models/6sc7.inc
+                  # has no grid-current / contact-potential model, so G1A/G1B
+                  # sit at 0 V instead of page 2's printed −0.9 V and pull
+                  # simulated P1A/P1B to 65.0 V vs +92 V printed; (2) page 1
+                  # and page 2 disagree on the mains line cap (0.05 µF on the
+                  # transformer side of F1 vs 0.01 µF on the cord side), on
+                  # V1's pin-pair swap, and on two parts present on page 2 only
+                  # (CB1 100 pF · 1000 V across V2 plates and pilot lamp PL1).
+                  # Every non-grid-leak eyelet voltage on page 2 matches
+                  # simulation within 0.4–7.9%.
+added: 2026-12-25
+contributors: [TheAnalogMaker]

@@ -202,6 +202,12 @@ def main() -> int:
     failures += check("6SC7", "Ia", r["ia0"], 2.0e-3, TOL_I)
     failures += check("6SC7", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 1325e-6, TOL_GM)
 
+    print("6J5 @ Va=250, Vg=-8:")
+    r = run_bench(TRIODE_BENCH.format(name="6J5", inc=MODELS / "6j5.inc",
+                                      vp=250, vg=-8, vg_hi=-7.95, vg_lo=-8.05))
+    failures += check("6J5", "Ia", r["ia0"], 9.0e-3, TOL_I)
+    failures += check("6J5", "gm", (r["ia_hi"] - r["ia_lo"]) / 0.1, 2600e-6, TOL_GM)
+
     print("6SL7GT @ Va=250, Vg=-2:")
     r = run_bench(TRIODE_BENCH.format(name="6SL7GT", inc=MODELS / "6sl7gt.inc",
                                       vp=250, vg=-2, vg_hi=-1.95, vg_lo=-2.05))
