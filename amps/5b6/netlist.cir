@@ -23,7 +23,8 @@
 *    V2B (pins 1-2-3) is the inverting half with 5000 Ohm || 25 uF straight to
 *    ground.
 *  - V2A's grid (G2A) returns to ground through the 1 MOhm Volume pot VR2
-*    (modelled at its DC resistance to ground with wiper near top: 1 MOhm).
+*    (modelled at its DC resistance to ground with wiper near top: 1 MOhm; in
+*    the control-panel wiring the grid is on the end lug, also 1 MOhm).
 *  - No grid-current model is carried, so G2A, G2B, G3 and G4 idle at 0 V.
 *  - DC-open interstage couplers whose leads both sit on named DC nodes (CC2,
 *    CC3) are included for routing completeness.

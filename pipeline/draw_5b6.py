@@ -34,12 +34,11 @@ s.note("Page 1 ('BASSMAN SCHEMATIC') omits all tube labels, pin numbers and "
        "DC voltages, and leaves RL1 unlabelled. Tube types (6SC7, 6SL7GT, "
        "5881 ×2, 5U4G), pin assignments, RL1 (250 kΩ) and all printed voltages "
        "come from page 2 ('FENDER \"BASSMAN\" AMPLIFIER PARTS LAYOUT'). "
-       "Page 2's +37 V at the shared 5881 cathode is disputed (see amp page).")
-s.note("Inputs J1/J2, grid leaks RG1/RG2 (2 MΩ), Tone VR1 (250 kΩ) and Volume "
-       "VR2 (1 MΩ) sit on a remote control panel linked via an 8-pin octal "
-       "plug (omitted as an inline connector here). Turning clockwise brightens "
-       "(VR1, clockwise lug open) and raises level (VR2), matching the "
-       "control-panel inset.")
+       "Page 2's figure at the shared 5881 cathode reads +27 V or +37 V (first digit unclear; see amp page).")
+s.note("J1/J2, RG1/RG2, Tone VR1 and Volume VR2 sit on a remote panel linked by "
+       "an 8-pin octal plug (not drawn). Clockwise is brighter (VR1, clockwise "
+       "lug open) and louder (VR2). VR2 is drawn as on page 1's schematic; the "
+       "panel wiring feeds CC1 to its middle lug instead (see amp page).")
 s.note("V2A's cathode network (RK2A 5 kΩ || CK2A 25 µF) returns to the NFB "
        "divider junction (RFB1 6.8 kΩ from the speaker hot lead meeting RFB2 "
        "25 Ω to ground), not directly to ground. Neither page marks the output "

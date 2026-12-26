@@ -26,9 +26,11 @@ code, date, wattage or speaker size.
 - **Tone cut and Volume:** Two 0.1 µF · 600 V capacitors tap the paralleled V1
   plates. One feeds the 250 kΩ Tone control ("¼ MEG. TONE"), wired as a simple
   treble-cut rheostat to ground with its clockwise lug left open so turning
-  clockwise brightens the signal. The other feeds the top (clockwise) lug of the
-  1 MΩ Volume control ("1 MEG. VOL."), whose wiper returns via octal pin 3 to
-  the V2A grid (6SL7GT pin 4) while its counterclockwise lug sits at ground.
+  clockwise brightens the signal. The other feeds the 1 MΩ Volume control
+  ("1 MEG. VOL."). Our sheet follows page 1's schematic: the capacitor feeds the
+  top (clockwise) lug, the wiper goes to the V2A grid (6SL7GT pin 4) and the
+  counterclockwise lug is grounded. The control-panel wiring is different; see
+  the page differences below.
 - **Paraphase phase inverter and cathode feedback (V2 — 6SL7GT):** Unlike the
   common-cathode 6SC7, the 6SL7GT gives each triode its own cathode, biased by
   5 kΩ bypassed by 25 µF · 25 V, under matched 250 kΩ plate loads and 0.1 µF ·
@@ -62,7 +64,8 @@ code, date, wattage or speaker size.
 Neither page carries a drawing code or date, and both agree on the core audio
 and power-supply topology, including the four 16 µF · 450 V filter capacitors
 and the floating-cathode 6.8 kΩ / 25 Ω feedback loop. They differ in these
-respects:
+respects, and page 1's schematic also differs from its own control-panel inset
+on the Volume control (item 9):
 
 1. **Tube designations and pin numbers:** Page 1 omits all tube type labels and
    pin numbers, showing only generic symbols (a common-cathode twin triode for
@@ -82,16 +85,17 @@ respects:
    plate (pin 3) and the right 5881 socket's unused pin 6 (the B+1 / red output
    transformer centre-tap tie-point). Our schematic follows page 1 by omitting
    this capacitor, and the parts list records it as a layout-only annotation.
-5. **Printed DC voltages:** Absent from page 1. Page 2 prints eleven DC voltages
-   beside the board eyelets and output sockets (`+400 V`, `+390 V` ×2, `+320 V`,
-   `+300 V`, `+180 V` ×2, `+160 V`, `+2.6 V` ×2, `+2.1 V`, and a disputed
-   `+37 V` on the shared 5881 cathode), with no printed tolerance notice.
+5. **Printed DC voltages:** Absent from page 1. Page 2 prints thirteen DC voltages
+   beside the board eyelets and output sockets (`+400 V`, `+390 V` ×2, `+320 V` ×2,
+   `+300 V`, `+180 V` ×2, `+160 V`, `+2.6 V` ×2, `+2.1 V`, and
+   `+27 V` or `+37 V` on the shared 5881 cathode, where the first digit is
+   unclear), with no printed tolerance notice.
 6. **Pilot lamp:** Absent from page 1; page 2 draws `"PILOT LITE"` connected by
    one wire to the hot green 6.3 V heater lead (its chassis return on our sheet
    is this site's reading).
-7. **Speaker jack and transformer lead colours:** Page 1 draws a two-contact
-   speaker plug/socket and a loudspeaker symbol; page 2 draws a shorting 1/4 in
-   `"SPKR. JACK"` (grounding the secondary hot lead when unplugged) and labels
+7. **Speaker jack and transformer lead colours:** Page 1 draws no
+   speaker jack, only a loudspeaker wired to the secondary; page 2 draws a
+   shorting `"SPKR JACK"` (grounding the secondary hot lead when unplugged) and labels
    the transformer leads (power transformer: black primary, red HT, red-yellow
    HT centre tap, yellow 5 V, green 6.3 V; output transformer: red primary centre
    tap, blue to left 5881 plate, brown to right 5881 plate, black secondary hot,
@@ -99,11 +103,20 @@ respects:
 8. **Octal plug shield ground:** Page 1's control-panel inset notes pin 8 as
    `"GROUND TO CABLE SHIELD"`; page 2 ties socket pins 7 and 8 together to
    chassis ground.
+9. **Volume control wiring:** Page 1's schematic feeds the 0.1 µF coupler to one
+   end of the Volume track and takes the 6SL7GT grid from the wiper. Page 1's
+   control-panel inset and page 2 agree on something else: the coupler goes
+   through octal pin 3 to the middle of the three lugs, and the grid goes through
+   octal pin 5 to the far end lug. If the middle lug is the wiper, as is usual,
+   the coupler feeds the wiper, as on the later 5E3. Both ways get louder
+   clockwise and leave the grid at 0 V, but turning down the wiper-fed version
+   also loads the 6SC7 plates more heavily. Our schematic follows page 1's
+   schematic. An amp wired to the layout will differ here.
 
 ## Operating point
 
 Driving B+1 at page 2's printed 400 V reservoir figure, ngspice reproduces
-every non-disputed printed voltage on page 2 within 20 %, with the supply rails
+every clearly printed voltage on page 2 within 20 %, with the supply rails
 and 6SL7GT phase inverter landing within 7 %:
 
 - **B+2 (5881 screens):** 324.1 V simulated vs 320 V printed (+1.3 %)
@@ -114,14 +127,13 @@ and 6SL7GT phase inverter landing within 7 %:
   printed (−6.3 % / −6.5 %)
 - **V1 paralleled plates (6SC7):** 137.5 V simulated vs 160 V printed (−14.1 %)
 - **V1 common cathode (6SC7):** 1.70 V simulated vs 2.1 V printed (−19.0 %)
-- **V3/V4 shared cathode (5881, disputed):** 25.2 V simulated vs `+37 V.`
-  printed on page 2. On page 2 the lower loop of the `3` sits on the turret dot,
-  and 37 V across 250 Ω is physically impossible for two 5881 tubes on a 320 V
-  screen rail: 148 mA total cathode current would require Vg1-k = −37 V at
-  Vg2-k = 283 V, past 5881 cutoff (near −35 V), and would exceed the parallel
-  25 µF · 25 V bypass capacitor's voltage rating. Simulation settles at 25.2 V
-  (100.8 mA total cathode current, ~47.5 mA plate and ~2.9 mA screen per tube),
-  which also accounts for the printed 80 V drop across the 10 kΩ screen dropper.
+- **V3/V4 shared cathode (5881):** 25.2 V simulated (100.8 mA for the pair,
+  about 47.4 mA plate and 3.0 mA screen current per tube). Page 2 letters a
+  figure here, but its first digit runs into the eyelet dot and reads as 2 or 3.
+  At 27 V the 250 Ω resistor passes 108 mA. At 37 V it would pass 148 mA, about
+  25 W in each plate at the printed 390 V and above the 5881's 23 W limit, and
+  the 25 V bypass capacitor would be well over its rating. So 27 V is the
+  likelier reading, but we do not count it as a match.
 
 The 6SC7 printed pair (+160 V plate, +2.1 V cathode) carries a smaller internal
 gap of its own: (300 − 160) / 250 kΩ implies 0.56 mA total current, or 1.40 V

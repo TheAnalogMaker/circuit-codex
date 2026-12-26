@@ -264,5 +264,5 @@ amps:
 
   5b6:
     - pin: VR1.1
-      reason: "The Tone control (250 kΩ) is drawn as a treble-cut rheostat on both pages: CT1 feeds one end lug, the wiper goes to ground, and the far end lug is left unconnected. Drawing the open end as the clockwise lug (pin 1) makes turning clockwise brighten, matching the control-panel inset."
+      reason: "The Tone control (250 kΩ) is a treble-cut rheostat on page 1: the schematic feeds one end lug from CT1, grounds the wiper and leaves the far end lug unconnected, and the control-panel inset also leaves one end lug bare. Drawing the open end as the clockwise lug (pin 1) makes turning clockwise brighten, matching that inset."
       added: 2026-12-25

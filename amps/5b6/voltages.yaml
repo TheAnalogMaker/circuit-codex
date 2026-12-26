@@ -1,5 +1,5 @@
 # Page 1 ("BASSMAN SCHEMATIC") prints no voltages. Page 2 ("FENDER 'BASSMAN'
-# AMPLIFIER PARTS LAYOUT") prints eleven DC voltages directly beside the board
+# AMPLIFIER PARTS LAYOUT") prints thirteen DC voltages directly beside the board
 # eyelets and output sockets (no tolerance notice is printed on either page):
 #
 #   +400 V   reservoir eyelet / 5U4G pin 8 (two parallel 16 µF · 450 V cans) — driven as BP1
@@ -10,7 +10,8 @@
 #   +2.1 V   6SC7 common cathode (pin 6, 2500 Ω || 250 µF · 6 V)
 #   +180 V   6SL7GT V2A plate (pin 5, 250 kΩ load) and V2B plate (pin 2, 250 kΩ load)
 #   +2.6 V   6SL7GT V2A cathode (pin 6, 5000 Ω || 25 µF to NFB) and V2B cathode (pin 3, 5000 Ω || 25 µF to ground)
-#   +37 V    shared 5881 cathode (pin 8, 250 Ω · 10 W || 25 µF · 25 V) — DISPUTED (see below)
+#   +?7 V    shared 5881 cathode (pin 8, 250 Ω · 10 W || 25 µF · 25 V) — first digit merges with
+#            the eyelet dot: 2 or 3, so +27 V or +37 V (see below)
 #
 # CLOSURE CHECK on the printed figures:
 #  * Preamp/inverter dropper RD2 (10 kΩ): (320 − 300) / 10 kΩ = 2.00 mA.
@@ -23,11 +24,12 @@
 #    (against +2.1 V printed — an internal 0.7 V gap on the layout sheet itself;
 #    simulation is self-consistent at 0.68 mA → 137.5 V plate and 1.70 V cathode,
 #    both within 20 % of the printed numbers).
-#  * 5881 shared cathode (+37 V printed): 37 V across 250 Ω implies 148 mA total
-#    (74 mA per tube) at Vg2-k = 283 V and Vg1-k = −37 V, which is past 5881
-#    cutoff (approx. −35 V) and exceeds the parallel 25 µF · 25 V bypass
-#    capacitor's voltage rating. Simulation lands at 25.2 V (100.8 mA total).
-source: "Fender, \"FENDER 'BASSMAN' AMPLIFIER PARTS LAYOUT\" (undated, page 2 of https://schematicheaven.net/fenderamps/bassman_5b6_schem.pdf), eleven DC voltages printed beside the board eyelets and output sockets: +400 V at the reservoir (driven as BP1), +390 V at both 5881 plates, +320 V at the screen rail and pin 4, +300 V at the preamp rail, +160 V and +2.1 V on the 6SC7, +180 V and +2.6 V on both 6SL7GT halves, and a disputed +37 V on the shared 5881 cathode. Page 1 prints no voltages."
+#  * 5881 shared cathode (+27 V or +37 V, first digit unclear): 27 V across 250 Ω
+#    is 108 mA for the pair; 37 V is 148 mA (74 mA per tube), about 25 W per plate
+#    at the printed 390 V, above the 5881's 23 W limit. The arithmetic favours
+#    27 V, but the print does not settle it, so the node carries no chart figure.
+#    Simulation lands at 25.2 V (100.8 mA total).
+source: "Fender, \"FENDER 'BASSMAN' AMPLIFIER PARTS LAYOUT\" (undated, page 2 of https://schematicheaven.net/fenderamps/bassman_5b6_schem.pdf), thirteen DC voltages printed beside the board eyelets and output sockets: +400 V at the reservoir (driven as BP1), +390 V at both 5881 plates, +320 V at the screen rail and pin 4, +300 V at the preamp rail, +160 V and +2.1 V on the 6SC7, +180 V and +2.6 V on both 6SL7GT halves, and one figure at the shared 5881 cathode whose first digit is unclear (+27 V or +37 V; not used as a check). Page 1 prints no voltages."
 output_plate_chart: 390
 nodes:
   BP1:  { chart: 400, tol_pct: 8,  note: "reservoir and OT primary centre tap (two parallel 16 µF · 450 V cans) — printed +400 V at 5U4G pin 8 on page 2; driven directly in netlist.cir (output plates print +390 V, ~10 V drop in each OT half-primary)" }
@@ -39,9 +41,5 @@ nodes:
   P2B:  { chart: 180, tol_pct: 20, note: "6SL7GT V2B inverter plate (pin 2), 250 kΩ load" }
   K2A:  { chart: 2.6, tol_pct: 20, note: "6SL7GT V2A driver cathode (pin 6) across 5000 Ω || 25 µF returned to the NFB junction (adds ~12 mV DC above ground)" }
   K2B:  { chart: 2.6, tol_pct: 20, note: "6SL7GT V2B inverter cathode (pin 3) across 5000 Ω || 25 µF to ground" }
-  KOUT:
-    chart: 37
-    tol_pct: 20
-    disputed: true
-    dispute_note: "Page 2 prints '+37 V.' beside the shared 5881 cathode turret (the lower loop of the '3' sits on the turret dot). 37 V across 250 Ω requires 148 mA (74 mA per tube) at Vg2-k = 283 V and Vg1-k = −37 V, which is past 5881 cutoff (near −35 V) and exceeds the parallel 25 µF · 25 V bypass capacitor's rating by nearly half. Simulation lands at 25.2 V (100.8 mA total, right at the capacitor's 25 V rating; if the digit were a misprinted '27 V', simulation sits within 6.7 %)."
+  KOUT: { chart: null, note: "shared 5881 cathode (pin 8) over 250 Ω · 10 W || 25 µF · 25 V. Page 2 letters a figure here, but its first digit runs into the eyelet dot and reads as 2 or 3: +27 V or +37 V. 27 V across 250 Ω is 108 mA for the pair. 37 V would be 148 mA, about 25 W in each plate at the printed 390 V and above the 5881's 23 W limit, and it would exceed the bypass capacitor's 25 V rating by nearly half. So 27 V is the likelier reading, but the print does not settle it" }
   NFB:  { chart: null, note: "informational — cathode NFB divider junction (6.8 kΩ from grounded OT secondary meeting 25 Ω to ground); V2A cathode current (~0.49 mA) lifts it ~12 mV above ground at DC" }
