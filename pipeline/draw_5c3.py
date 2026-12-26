@@ -24,13 +24,15 @@ s.note(
     "Fender's ±20 % electronic-voltmeter notice (page 1 prints none); blue "
     "figures are simulated. V1 is grid-leak biased (pin 6 grounded, 5 MΩ "
     "leaks; page 2 prints −0.8 V on both grids and +85 V on both plates), so "
-    "without a grid-current path the simulated plates read low."
+    "without a grid-current path the simulated plates (blue) read lower than "
+    "page 2's +85 V."
 )
 s.note(
     "Volume controls are wiper-fed: CC1/CC2 drive each wiper, CW (pin 1) "
     "joins the V2A grid bus and CCW (pin 3) grounds. Tone (VR3) sits with its "
     "wiper on that bus, CW via CT1 (500 pF) to Channel 1's coupler node and "
-    "CCW via CT2 (0.005 µF · 600 V, rated on page 2) to ground."
+    "CCW via CT2 (0.005 µF · 600 V, rated on page 2) to ground. CW and CCW "
+    "are our reading of page 2's lug order."
 )
 s.note(
     "RFB (1 MΩ) returns negative feedback from the output transformer "

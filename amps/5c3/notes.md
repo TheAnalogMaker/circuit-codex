@@ -23,13 +23,18 @@ no dates, drawing code, power rating, channel names or speaker size.
   through 0.05 µF · 600 V.
 - **Interactive volumes and tone blend:** Each 0.05 µF · 600 V plate coupler
   feeds the **wiper** of its 1 MΩ volume control. On page 2, the left-hand lug
-  of each volume pot (viewed from the rear with lugs at the top — CCW) is
-  grounded and the right-hand lug (CW) joins the V2A grid mixing bus, so the two
-  volume controls interact with each other. The 1 MΩ tone pot sits with its wiper
+  of each volume pot is grounded and the right-hand lug joins the V2A grid mixing
+  bus, so the two volume controls interact with each other. The page does not say
+  which way the shafts turn. We take the grounded lug as counter-clockwise (CCW),
+  so each volume gets louder clockwise (CW), and read the tone lugs from the same
+  side. The 1 MΩ tone pot sits with its wiper
   on that same mixing bus, its CW lug wired through a 500 pF treble capacitor to
   the Channel 1 coupler/volume-wiper node, and its CCW lug shunted to ground
   through 0.005 µF · 600 V. Turning Tone clockwise brightens Channel 1; turning
-  it counter-clockwise rolls off treble from the mixed bus.
+  it counter-clockwise rolls off treble from the mixed bus. By our calculation,
+  the last part of the clockwise turn takes some top end away from Channel 2,
+  because the 500 pF capacitor then loads the bus through Channel 1's plate
+  circuit.
 - **Paraphase phase inverter and negative feedback (V2 — 6SC7):** Both halves
   share a 2.5 kΩ cathode resistor bypassed by 25 µF · 25 V on pin 6 (+1.9 V
   printed) and carry 250 kΩ plate loads to B+3 (+157 V printed on both plates).
@@ -75,7 +80,12 @@ and 0.005 µF tone network, the 1 MΩ feedback resistor, and the 1 MΩ / 25 kΩ 
    VOLTMETER. VALUES SHOWN +OR- 20%"` notice: +360 V (B+1), +350 V (both 6V6GT
    plates), +308 V (B+2), +280 V (B+3), +18 V (6V6GT cathode), +157 V (both V2
    plates), +1.9 V (V2 cathode), +85 V (both V1 plates), and −0.8 V (both V1
-   grids). Our operating-point table and schematic follow page 2.
+   grids). Our operating-point table and schematic follow page 2. The figure 8 is
+   filled in with ink on the copy we read, so +308 V, +280 V, +18 V and +85 V are
+   our best reading of those digits. The resistor values support 280 and 18; the
+   last digit of 308 rests on its shape alone. The decimal point in −0.8 V is plain
+   at Channel 2's grid and only a speck at Channel 1's; −8 V would cut the tube
+   off.
 2. **Pilot lamp (page 2 only):** Page 1 omits the pilot lamp and labels the
    ungrounded 6.3 V winding lead `"TO ALL 6.3 VOLT FILAMENTS"`. Page 2 draws
    `"PILOT LITE"` on the green 6.3 V heater wire (one terminal drawn; its
@@ -90,7 +100,8 @@ and 0.005 µF tone network, the 1 MΩ feedback resistor, and the 1 MΩ / 25 kΩ 
    internal speaker plugged into the shorting main jack, and draws the grounded
    output-transformer secondary return. Page 2 labels both jacks `"SPKR. JACK"`,
    omits the speaker symbol, and draws only the single hot secondary wire from
-   the output transformer grommet (return grounded at the transformer).
+   the output transformer grommet. It does not show where the other end is
+   grounded.
 5. **Tube pin assignments, socket order, pot lugs and wire colours (page 2
    only):** Page 1 prints no pin numbers or wire colours. Page 2 supplies all
    octal pinouts (including V1A on pins 2-3-6, V1B on pins 5-4-6, V2A on pins
@@ -127,11 +138,16 @@ below the reservoir):
 - **V2A and V2B phase-inverter plates (250 kΩ):** 158.4 V simulated vs +157 V
   printed (+0.9 %).
 - **Shared V2 cathode (2.5 kΩ):** 1.99 V simulated vs +1.9 V printed (+4.9 %).
+  Page 2's own figures do not quite meet here: +280 V and +157 V across the two
+  250 kΩ loads give 0.98 mA, which would put about 2.5 V on 2.5 kΩ. That gap is
+  about 30 %. The simulation comes close to both the plates and the cathode only
+  because its B+3 is 22 V below the printed one.
 - **V1A and V1B preamp plates and grids (reported, not compared):** Page 2 prints
   **−0.8 V** on both grids and **+85 V** on both plates. Because the clean-room
   6SC7 model carries no grid-current path, both grids settle at 0 V and pull the
-  plates down to **66.3 V**; in a real 6SC7, minute grid current through the
-  5 MΩ leak develops contact-potential bias near −0.8 V and lifts the plates to
-  around +85 V.
+  plates down to **66.3 V**. In a real 6SC7, minute grid current through the
+  5 MΩ leak makes the grid slightly negative and lifts the plate. That explains
+  the direction of the difference, not its exact size: with −0.8 V on the grid,
+  the same model would put the plate near 106 V, not 85 V.
 
 No board layout diagram is drawn on this page yet.
