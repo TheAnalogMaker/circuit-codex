@@ -41,3 +41,24 @@ Open: the drawing prints no lug numbers or tapers, does not show the 6SQ7's two 
 name the remote control's connector. Only the +310 V supply is set in the simulation. Channel 1's plate comes
 out at 132 V where 175 V is printed, its screen at 125 V where 95 V is printed, and the 6SQ7 plate at 97 V
 where 130 V is printed. We have no 6SQ7 model, so a 12AX7 stands in for it.
+
+### AC15 (JMI OA/031, "Circuit No 3", schematic only)
+
+Our page had taken many details from a later redraw of this circuit and presented them as OA/031. Fixed:
+
+- The page said the vibrato and tremolo channel's connections could not be read. They can. The whole channel
+  is now on the schematic and in the parts list.
+- Each channel has two input jacks, each through 68 kΩ. The single jack through 33 kΩ is not on the drawing.
+- Top Cut was drawn across the phase inverter's anodes. It joins the two output grid lines, after the
+  coupling capacitors.
+- On the board, the two halves of the phase inverter were exchanged.
+- Speed is a three-position switch, not a control. Depth is 500 kΩ with 150 kΩ to earth. The two-position tone
+  switch does not exist.
+- The drawing shows no standby switch, pilot lamp or second speaker jack. They have been removed.
+- The mains fuse is 3 A, not 2 A. The high-tension winding is 120 mA, not 130 mA. Several capacitors had
+  modern values: 33 µF for 32 µF, 0.0047 µF for 0.005 µF, 0.0022 µF for 0.002 µF and 0.022 µF for 0.02 µF.
+
+Open: the scan is small. The 12 kΩ resistor in the vibrato supply could be 15 kΩ or 18 kΩ. One capacitor in the
+vibrato network looks more like 360 pF than the 750 pF we kept from the redraw. C17 and R15 are drawn, but a
+note on the drawing says they were deleted. The drawing marks no clockwise end on any control, so the directions
+are our reading. The board drawing is ours and covers only part of the amp.
