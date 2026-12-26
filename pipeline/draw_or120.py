@@ -109,10 +109,8 @@ s.gnd(58, GY1 + 7.62)
 v1a = s.triode("V1A", "ECC83", 74, GY1, unit=2)
 s.wire(58, GY1, v1a["g"][0], GY1)
 s.plate_load("RL1A", "220k HS", v1a["p"], "B+12")
-s.text("+170 V", 76, v1a["p"][1] - 1.5, 1.05)
 s.wire(v1a["k"][0], v1a["k"][1], v1a["k"][0], 70)
 s.shunt_rc("RK1A", "2k2", "CK1A", "47u", 74, 70, dx=10.16)
-s.text("+1.4 V", 62, 68, 1.05)
 
 # ================== JAMES/BAXANDALL TONE STACK + VOLUME ====================
 TEE1 = v1a["p"][1] - 3.48
@@ -187,10 +185,8 @@ s.junction(194, 56)
 v1b = s.triode("V1B", "ECC83", 210, 56, unit=1)
 s.wire(194, 56, v1b["g"][0], 56)
 s.plate_load("RL1B", "220k", v1b["p"], "B+12")
-s.text("+170 V", 212, v1b["p"][1] - 1.5, 1.05)
 s.wire(v1b["k"][0], v1b["k"][1], v1b["k"][0], 70)
 s.shunt_rc("RK1B", "2k2", "CK1B", "47u", 210, 70, dx=10.16)
-s.text("+1.4 V", 198, 68, 1.05)
 
 # ================== 6-POS FAC SWITCH + ECHO / SLAVE LOOP ===================
 TEE2 = v1b["p"][1] - 3.48
@@ -302,7 +298,6 @@ s.glabel("NFB_C", 386, K2A_Y + 10.5, 270)
 v2b = s.triode("V2B", "ECC83", 412, TEE_2A, unit=1)
 s.wire(372, TEE_2A, v2b["g"][0], TEE_2A)
 s.plate_load("RL2B", "100k", v2b["p"], "B+PI")
-s.text("+275 V", 414, v2b["p"][1] - 1.5, 1.05)
 TEE_2BP = v2b["p"][1] - 3.48
 s.wire(v2b["k"][0], v2b["k"][1], v2b["k"][0], v2b["k"][1] + 10.0)
 TEE_2BK = v2b["k"][1] + 4.0
@@ -410,8 +405,6 @@ s.gnd(jo1["sleeve"][0], jo1["sleeve"][1])
 s.gnd(jo2["sleeve"][0], jo2["sleeve"][1])
 s.wire(530.89, 78.54, 536, 78.54)
 s.gnd(536, 78.54)
-s.text("SEL1 picks the 15, 7.5 or 3.75 Ω tap of T2 (OT_TAP)", 514, 102, 1.05)
-s.text("Feedback C stays on the 15 Ω end", 514, 106, 1.05)
 
 # ======================= POWER SUPPLY ======================================
 PY = 160.0
@@ -546,7 +539,6 @@ s.text("+330 V", 390, BY_TOP + 4.5, 1.05)
 # ======================= NEGATIVE-BIAS SUPPLY ==============================
 NBY = 186.0
 s.glabel("BIAS_100V", 354, NBY, 0)
-s.text("100 V winding on T1, other end grounded", 354, NBY + 5, 1.05)
 # D9 (1N4005): rot=0 has A left (negative DC), K right (AC winding)
 s.sym("DIODE_SS", "D9", "1N4005", 342, NBY, rot=0, lx=-4.0, ly=-5.0)
 s.wire(347.08, NBY, 354, NBY)

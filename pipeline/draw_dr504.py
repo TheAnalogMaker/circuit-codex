@@ -324,7 +324,9 @@ s.wire(260, 160, 260, 166.19)
 s.sym("C", "C12", "1000p", 260, 170.0, lx=-10.8)
 s.wire(260, 173.81, 260, 178)
 s.wire(260, 178, 266.19, 178)
-s.sym("POT", "VR7", "100k lin pres", 270, 178, rot=270, lx=-8.0, ly=-8.5, mirror="x")
+# Clockwise (pin 1) is the 100n end. The page prints no direction; shunting the feedback
+# through 100n is what adds highs, the 1000p end takes them off V3A's plate.
+s.sym("POT", "VR7", "100k lin pres", 270, 178, rot=270, lx=-8.0, ly=-8.5)
 s.wire(270, 183.08, 270, 185.19)
 s.sym("R", "RPG", "470", 270, 189.0, lx=2.6)
 s.gnd(270, 192.81)

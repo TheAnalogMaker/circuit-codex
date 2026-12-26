@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4609.8 1988.4" role="img" aria-label="OR120 schematic, redrawn" font-family="'Avenir Next Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4609.8 1923.6" role="img" aria-label="OR120 schematic, redrawn" font-family="'Avenir Next Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif">
 <g transform="translate(-12.5 30.9)">
-<rect x="12.5" y="-30.9" width="4609.8" height="1988.4" fill="#f3ead2"/><rect x="28.5" y="-14.9" width="4577.8" height="1956.4" fill="none" stroke="#1c1812" stroke-width="2.8"/>
+<rect x="12.5" y="-30.9" width="4609.8" height="1923.6" fill="#f3ead2"/><rect x="28.5" y="-14.9" width="4577.8" height="1891.6" fill="none" stroke="#1c1812" stroke-width="2.8"/>
 <text x="84.5" y="45.9" font-size="36.8" font-weight="700" letter-spacing="2.8" fill="#1c1812">OR120 · SCHEMATIC</text>
 <text x="4550.3" y="45.9" font-size="20.8" font-weight="600" text-anchor="end" fill="#6b5d47">120-watt Graphic OR120-style · circuitcodex.com · CC BY-SA 4.0</text>
 <g data-group="wires">
@@ -716,15 +716,10 @@
 <text x="3325.8" y="379.4" font-size="16.4" font-weight="700" text-anchor="end" fill="#285a86" font-style="italic" data-layer="volts" data-net="K2B" data-at="V2B cathode, pin 8">(83.6 V)</text>
 <text x="3910.7" y="277.1" font-size="16.4" font-weight="700" text-anchor="start" fill="#285a86" font-style="italic" data-layer="volts" data-net="S3" data-at="V3 screen, pin 4">(464 V)</text>
 <text x="163.8" y="119.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Input, V1A and passive Bass/Treble + Volume</text>
-<text x="643.8" y="334.3" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">+170 V</text>
-<text x="531.8" y="503.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">+1.4 V</text>
-<text x="1731.8" y="334.3" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">+170 V</text>
-<text x="1619.8" y="503.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">+1.4 V</text>
 <text x="1923.8" y="119.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">FAC (6-pos. selector, drawn at pos. 1) and Echo / Slave</text>
 <text x="2867.8" y="119.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Driver (V2A) and direct-coupled cathodyne (V2B)</text>
 <text x="3027.8" y="334.3" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">87 V? (or 57)</text>
 <text x="3027.8" y="607.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">+0.4 V?</text>
-<text x="3347.8" y="245.5" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">+275 V</text>
 <text x="3347.8" y="425.8" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">1?0 V (soft)</text>
 <text x="3619.8" y="119.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Output — 4× EL34 parallel push-pull, fixed bias</text>
 <text x="163.8" y="1079.2" font-size="17.6" font-weight="600" text-anchor="start" fill="#6b5d47">Power supply — HT bridge (8× 1N4005), series reservoir, choke, droppers and −37 V bias</text>
@@ -742,19 +737,16 @@
 <text x="403.4" y="1611.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">reference reading, from the source cited on the amp page</text>
 <text x="786.7" y="1611.9" font-size="15.6" font-weight="700" fill="#285a86" text-anchor="start" font-style="italic">(1.8 V)</text>
 <text x="837.6" y="1611.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">worked out by the simulation, where the source gives no figure or a disputed one</text>
-<text x="84.5" y="1639.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">SEL1 picks the 15, 7.5 or 3.75 Ω tap of T2 (OT_TAP)</text>
-<text x="84.5" y="1660.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Feedback C stays on the 15 Ω end</text>
-<text x="84.5" y="1682.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">SEL2 taps: 115 / 200 / 220 / 240 V</text>
-<text x="84.5" y="1703.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Mains fuse: 5 A slo-blo (110 V) / 3 A A/S</text>
-<text x="84.5" y="1725.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">HT winding voltage soft (130/150/180 V)</text>
-<text x="84.5" y="1747.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">100 V winding on T1, other end grounded</text>
-<text x="84.5" y="1768.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Redrawn from the facts of the Musonic Inc. &quot;ORANGE 120 WATT GRAPHIC Mk II&quot; distributor-service sheet (10 January 1974); factory authorship is not proven. Printed note says the 80-watt unit is identical with only two EL34.</text>
-<text x="84.5" y="1790.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">No reference designators appear on the source sheet; all designators here are functional (RL plate load, RK cathode resistor, RD rail dropper, CF/CR filter cans, RS grid stopper, RSC screen stopper).</text>
-<text x="84.5" y="1811.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Heaters are not drawn here. The source draws two windings: EL34s, and ECC83s with a pilot lamp and a 100 Ω hum pot. No factory board-layout drawing was located for this amplifier.</text>
-<text x="84.5" y="1833.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Unprinted or soft readings: Treble pot value/taper not printed; choke inductance/DCR and OT primary impedance not printed; HT winding voltage soft (130/150/180 V); A-rail box soft (480 or 490 V); CC3 soft (.068 or .065); cathode bypass and CBST voltage ratings soft. RL2A is printed 390K or 340K (middle digit filled in), with 390K handwritten beside it.</text>
-<text x="84.5" y="1855.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">FAC is a 6-position rotary selector with five series capacitors (330p, 1n, 2n2, 4n7, 4n7), drawn at position 1 (all five in series; rotating toward position 6 bypasses them in turn). V2B cathode box reads 1?0 V, middle digit unreadable; with 275 V at the plate the equal 100k loads give about 95 V, so only 100 V is consistent.</text>
-<text x="84.5" y="1876.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">The top of the source scan is cropped: CR3, CR4, their labels and their ground are inferred from the two 100K 1W resistors and the lead ends that remain visible.</text>
-<text x="84.5" y="1898.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">SEL1 feeds both speaker jacks from the 15, 7.5 or 3.75 Ω tap of T2 (label OT_TAP; the source draws it at 7.5 Ω). The feedback take-off C stays on the 15 Ω end. The 100 V bias winding's other end is grounded.</text>
-<text x="84.5" y="1919.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Redrawn from circuit facts — not a reproduction of any factory drawing.</text>
+<text x="84.5" y="1639.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">SEL2 taps: 115 / 200 / 220 / 240 V</text>
+<text x="84.5" y="1660.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Mains fuse: 5 A slo-blo (110 V) / 3 A A/S</text>
+<text x="84.5" y="1682.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">HT winding voltage soft (130/150/180 V)</text>
+<text x="84.5" y="1703.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Redrawn from the facts of the Musonic Inc. &quot;ORANGE 120 WATT GRAPHIC Mk II&quot; distributor-service sheet (10 January 1974); factory authorship is not proven. Printed note says the 80-watt unit is identical with only two EL34.</text>
+<text x="84.5" y="1725.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">No reference designators appear on the source sheet; all designators here are functional (RL plate load, RK cathode resistor, RD rail dropper, CF/CR filter cans, RS grid stopper, RSC screen stopper).</text>
+<text x="84.5" y="1747.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Heaters are not drawn here. The source draws two windings: EL34s, and ECC83s with a pilot lamp and a 100 Ω hum pot. No factory board-layout drawing was located for this amplifier.</text>
+<text x="84.5" y="1768.7" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Unprinted or soft readings: Treble pot value/taper not printed; choke inductance/DCR and OT primary impedance not printed; HT winding voltage soft (130/150/180 V); A-rail box soft (480 or 490 V); CC3 soft (.068 or .065); cathode bypass and CBST voltage ratings soft. RL2A is printed 390K or 340K (middle digit filled in), with 390K handwritten beside it.</text>
+<text x="84.5" y="1790.3" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">FAC is a 6-position rotary selector with five series capacitors (330p, 1n, 2n2, 4n7, 4n7), drawn at position 1 (all five in series; rotating toward position 6 bypasses them in turn). V2B cathode box reads 1?0 V, middle digit unreadable; with 275 V at the plate the equal 100k loads give about 95 V, so only 100 V is consistent.</text>
+<text x="84.5" y="1811.9" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">The top of the source scan is cropped: CR3, CR4, their labels and their ground are inferred from the two 100K 1W resistors and the lead ends that remain visible.</text>
+<text x="84.5" y="1833.5" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">SEL1 feeds both speaker jacks from the 15, 7.5 or 3.75 Ω tap of T2 (label OT_TAP; the source draws it at 7.5 Ω). The feedback take-off C stays on the 15 Ω end. The 100 V bias winding's other end is grounded.</text>
+<text x="84.5" y="1855.1" font-size="15.2" font-weight="500" fill="#6b5d47" text-anchor="start">Redrawn from circuit facts — not a reproduction of any factory drawing.</text>
 </g>
 </svg>

@@ -332,9 +332,7 @@ s.glabel("B", 76, pt1b - 12, 90)
 # Phase-shift capacitors as printed: C5 -> (gnd) -> C6 -> (VR3 Speed) -> C7 -> V1B.g.
 # The sheet ties the C5/C6 node straight to ground, which stops oscillation. A
 # resistor is evidently missing; its May 1961 value is unknown, so none is drawn.
-s.text("Printed tied to ground: cannot oscillate.", 41, 203.4, 1.2)
-s.text("A resistor is evidently missing here; value", 41, 206.4, 1.2)
-s.text("unknown (later R-12-RM page: 120k).", 41, 209.4, 1.2)
+s.text("as printed, see notes", 41, 203.4, 1.2)
 s.wire(76, pt1b, 60, pt1b)
 l1, r1 = s.series_h("C", "C5", ".05u", 52, pt1b)
 s.wire(60, pt1b, r1, pt1b)
