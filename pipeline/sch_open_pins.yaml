@@ -171,6 +171,11 @@ amps:
       reason: "The F-EF sheet draws each input jack as its tip and its normalling contact only, with no sleeve, so the sheet leaves the sleeve pin unwired rather than assert a connection the source does not show."
       added: 2026-10-02
 
+  5c8:
+    - pin: VR4.1
+      reason: "Bass (2 MΩ) is wired as a rheostat shunting C10 (0.005 µF · 600 V) to ground: both pages of the Fender 5C8 drawing connect its wiper to RT4/C10 and ground its CCW lug, leaving the CW lug open."
+      added: 2026-12-25
+
   5d8:
     - pin: VR5.3
       reason: "Presence is wired as a rheostat (hot lug on V4A's cathode, wiper to C10 and ground); both pages of Fender drawing F-ED leave its cold lug open."
@@ -248,6 +253,10 @@ amps:
       added: 2026-12-25
     - pin: R44.3
       reason: "Tremolo Gain Set (R44, 500 Ω wirewound / 200 Ω min.) is drawn as a rheostat on Gibson's GA-40T sheet: V3A's cathode connects to the wiper, one end is grounded, and the other end lug is left open. Calling the open lug the counter-clockwise one is our reading."
+  ga79:
+    - pin: VR5.3
+      reason: "Tremolo Frequency (VR5, 500 kΩ) is drawn as a rheostat on Gibson's GA-79 sheet: RP1 feeds the wiper, one end returns through footswitch SW4 to ground, and the other end lug is left open. Calling the open lug the counter-clockwise one (pin 3, so clockwise is faster) is our reading; the sheet does not mark the direction."
+      added: 2026-12-25
   ac80:
     - pin: T1.4
       reason: "The OS/036 350 V HT secondary feeds a four-diode bridge rectifier with no centre tap; pin 4 is the library centre-tap and is left unwired."
@@ -261,3 +270,47 @@ amps:
     - pin: T1.4
       reason: "The factory 360 V HT winding has two leads into the 4x BY100 bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
       added: 2026-12-24
+
+  5b6:
+    - pin: VR1.1
+      reason: "The Tone control (250 kΩ) is a treble-cut rheostat on page 1: the schematic feeds one end lug from CT1, grounds the wiper and leaves the far end lug unconnected, and the control-panel inset also leaves one end lug bare. Drawing the open end as the clockwise lug (pin 1) makes turning clockwise brighten, matching that inset."
+  ga30:
+    - pin: VR3.1
+      reason: "The Tone control (VR3, 2 MΩ) is drawn as a series rheostat on Gibson's undated GA-30 schematic: the wiper sits on the mixer node, the CCW lug connects to C6 (0.05 µF) toward V3A's grid, and the CW lug is left open (which end is clockwise is our reading: with the open lug clockwise, turning clockwise cuts bass, provided V3A's grid has a DC return the drawing does not show)."
+  b15s:
+    - pin: T1.4
+      reason: "Ampeg PT 8930076 has an un-tapped HV secondary (RED/WH and RED) feeding the 4x F-10 bridge rectifier; pin 4 is the library centre-tap pin and is left unwired."
+      added: 2026-12-25
+    - pin: SW1a.2
+      reason: "The B contact of SW1 section a (V1A cathode) is blank on DWG. NO. 06400; only G is wired."
+      added: 2026-12-25
+    - pin: SW1a.3
+      reason: "The F contact of SW1 section a (V1A cathode) is blank on DWG. NO. 06400; only G is wired."
+      added: 2026-12-25
+    - pin: SW1e.3
+      reason: "The F contact of SW1 section e (V1B cathode) is blank on DWG. NO. 06400; B and G are wired."
+      added: 2026-12-25
+    - pin: SW1f.3
+      reason: "The F contact of SW1 section f (foot of C13) is blank on DWG. NO. 06400; only B is wired."
+      added: 2026-12-25
+    - pin: SW1f.4
+      reason: "The G contact of SW1 section f (foot of C13) is blank on DWG. NO. 06400; only B is wired."
+  ga30rvt:
+    - pin: R6.3
+      reason: "Channel I Bass (R6, 10 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: the CW lug sits at C3/C4, the wiper feeds R7/R8, and the CCW lug is left open."
+      added: 2026-12-25
+    - pin: R74.1
+      reason: "Channel I Mid (R74, 250 kΩ audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: C6 feeds the wiper, the CCW lug is grounded, and the CW lug is left open."
+      added: 2026-12-25
+    - pin: R75.1
+      reason: "Channel II Mid (R75, 250 kΩ audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: C20 feeds the wiper, the CCW lug is grounded, and the CW lug is left open."
+      added: 2026-12-25
+    - pin: R72.3
+      reason: "Tremolo Frequency (R72, 1.5 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: R71 feeds the wiper, the CW lug returns through foot switch SW3 to ground, and the CCW lug is left open."
+      added: 2026-12-25
+    - pin: R66.3
+      reason: "Lamp-current control R66 (500 Ω wirewound) is drawn as a rheostat on Gibson's GA-30RVT sheet: V7B's cathode connects to the wiper, one lug is grounded and the other is left open."
+      added: 2026-12-25
+    - pin: PL2.2
+      reason: "Neon lamp NE2 hangs on the standby throw of SW1c; the switch symbol has two pins, so the second throw is drawn as an open wire end beside its contact."
+      added: 2026-12-25

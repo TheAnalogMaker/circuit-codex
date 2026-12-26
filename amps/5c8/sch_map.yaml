@@ -1,0 +1,17 @@
+# amps/5c8/sch_map.yaml — schematic <-> netlist reconciliation.
+# Data, never a guess in code. See docs/schematic-nets.md.
+#
+# Output-transformer primary winding resistance is unprinted and omitted in
+# netlist.cir, so both output plates sit on BP1 in the DC model (the layout's
+# printed +370 V at pin 3 of V5 and V6 is carried via output_plate_chart in
+# voltages.yaml).
+
+anchors:
+  T2.1: BP1                # OT primary, V5 plate end — primary DCR omitted
+  T2.2: BP1                # OT primary centre tap (the B+1 rail)
+  T2.3: BP1                # OT primary, V6 plate end — primary DCR omitted
+  T2.4: "0"                # OT secondary hot — DC ground for RNF 1 MΩ return
+
+netlist_undrawn:
+  RG3V: "V3 (6J5) grid DC return. On the sheet it runs through RM1 and RM2 (75 kΩ each) and the two 1 MΩ volume pots (VR1, VR2) to ground, all drawn."
+  RG4A: "V4A (6SC7) grid DC return. On the sheet it runs through RT3 (250 kΩ) into RT2 (250 kΩ) + RT1 (1 MΩ) to ground in parallel with RT4 (47 kΩ) + VR4 (2 MΩ) to ground, all drawn."

@@ -64,6 +64,89 @@ stages:
     printed)'
   sim_ip_ma: 20.7077
   sim_ig2_ma: 1.8626
+- amp: '5b3'
+  name_style: Wide-panel Tweed Deluxe-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 350.0
+  screen_node: BP2
+  screen_v: 273.497
+  cathode_node: K66
+  cathode_v: 17.088
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G6A
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull (impedances not marked) — Push-pull output transformer feeding the hard-wired
+    speaker with one secondary lead grounded (page 1 only; completely omitted on page 2; no part number
+    or impedance printed)
+  sim_ip_ma: 31.4823
+  sim_ig2_ma: 2.6947
+- amp: '5b5'
+  name_style: TV-front Tweed Pro-style
+  tube: '5881'
+  tube_lettered: '6L6G'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 370.0
+  screen_node: BP2
+  screen_v: 291.102
+  cathode_node: K66
+  cathode_v: 22.288
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: '2587 — Factory item 14 (Output transformer #2587): push-pull center-tapped primary
+    to V4/V5 plates and B+1; secondary wired directly to the speaker voice coil with neither secondary
+    lead grounded. No impedance ratio or primary DCR is printed'
+  sim_ip_ma: 41.9195
+  sim_ig2_ma: 2.6559
+- amp: '5b6'
+  name_style: TV-front / Wide-panel Tweed Bassman-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 400.0
+  screen_node: BP2
+  screen_v: 324.142
+  cathode_node: KOUT
+  cathode_v: 25.188
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G3
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull (impedances not marked) — Push-pull output transformer (primary red CT, blue,
+    brown; secondary black hot, green grounded on page 2); no part number or impedances printed
+  sim_ip_ma: 47.4077
+  sim_ig2_ma: 2.9672
 - amp: '5c1'
   name_style: Wide-panel Champ-style
   tube: '6V6GT'
@@ -117,6 +200,34 @@ stages:
   ot_primary_note: OT — Single-ended output (part number and impedances not printed on G-DH)
   sim_ip_ma: 27.6538
   sim_ig2_ma: 2.4172
+- amp: '5c3'
+  name_style: Wide-panel Tweed Deluxe-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 360.0
+  screen_node: BP2
+  screen_v: 281.304
+  cathode_node: KOUT
+  cathode_v: 17.664
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G3
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 'push-pull : 8 Ω (primary impedance not marked) — Push-pull output transformer (primary
+    leads red CT, green to V3 plate, yellow to V4 plate on page 2); 8 Ω secondary implied by page 1''s
+    "EXTRA 8-Ω SPKR." label. Part number and primary impedance not printed'
+  sim_ip_ma: 32.5592
+  sim_ig2_ma: 2.7696
 - amp: '5c4'
   name_style: Tweed Super-style
   tube: '5881'
@@ -172,6 +283,33 @@ stages:
     no color. Part number 1846 is printed on schematic page 1 only; no impedance ratio or DCR is printed
   sim_ip_ma: 44.4285
   sim_ig2_ma: 2.796
+- amp: '5c8'
+  name_style: Wide-panel Tweed Twin-style
+  tube: '5881'
+  tube_lettered: '5881'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 380.0
+  screen_node: BP2
+  screen_v: 287.229
+  cathode_node: K56
+  cathode_v: 21.962
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G5
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: Not marked — Push-pull output into two parallel internal speakers plus extension jack
+    (part number and primary impedance not printed)
+  sim_ip_ma: 41.3089
+  sim_ig2_ma: 2.6147
 - amp: '5d2'
   name_style: Tweed Princeton-style
   tube: '6V6GT'
@@ -1575,6 +1713,33 @@ stages:
     speakers; its hot end also feeds the 820 Ω feedback resistor
   sim_ip_ma: 29.6255
   sim_ig2_ma: 0.8279
+- amp: 'ac10'
+  name_style: British-style AC10 Amplifier No. 3 (OS/008)
+  tube: 'EL84'
+  tube_lettered: 'EL84'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: P4
+  plate_v: 301.243
+  screen_node: BP1
+  screen_v: 305.0
+  cathode_node: KOUT
+  cathode_v: 10.794
+  rk_total: 130.0
+  rk_per_tube: 260.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 8000.0
+  ot_primary_approx: false
+  ot_primary_note: '8 kΩ : 8 / 15 Ω — Push-pull output transformer (printed ''PRIMARY IMPED. ANODE TO
+    ANODE 8000 Ω''; 15 Ω, 8 Ω and grounded 0 Ω secondary taps)'
+  sim_ip_ma: 37.573
+  sim_ig2_ma: 3.9412
 - amp: 'ac100'
   name_style: Vox AC100 Mark 2-style
   tube: 'EL34'
@@ -1925,6 +2090,33 @@ stages:
     8 Ω, black common to interlock F)
   sim_ip_ma: 21.5654
   sim_ig2_ma: 0.369
+- amp: 'b15s'
+  name_style: Ampeg B-15S Portaflex-style
+  tube: '7027A'
+  tube_lettered: '7027A'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: A
+  plate_v: 582.0
+  screen_node: SG5
+  screen_v: 573.295
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -58.0
+  grid_supply_node: NBIAS
+  grid_supply_v: -58.0
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: 'Ampeg OT 8950029 — Push-pull 7027A output transformer: centre-tapped primary (BROWN/RED/BLUE),
+    8 Ω (WHITE) / 4 Ω (YEL) / 2 Ω (RED/WHT) / COMMON (BLCK) secondary'
+  sim_ip_ma: 71.4013
+  sim_ig2_ma: 3.5242
 - amp: 'dr103'
   name_style: Hiwatt Custom 100-style
   tube: 'EL34'
@@ -2033,6 +2225,60 @@ stages:
   ot_primary_note: OT 151A — Push-pull output transformer into an 8 Ω speaker
   sim_ip_ma: 46.0578
   sim_ig2_ma: 5.5023
+- amp: 'ga30'
+  name_style: Gibson GA-30-style
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 310.0
+  screen_node: BP1
+  screen_v: 310.0
+  cathode_node: KOUT
+  cathode_v: 19.707
+  rk_total: 250.0
+  rk_per_tube: 500.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: OT — Push-pull output (part number and impedances not printed); secondary lead at V4's
+    end grounded, lead at V5's end feeds parallel speakers and NFB loop
+  sim_ip_ma: 36.3286
+  sim_ig2_ma: 3.0863
+- amp: 'ga30rvt'
+  name_style: Gibson GA-30RVT Invader-style
+  tube: '7591'
+  tube_lettered: '7591'
+  output_tubes: 2
+  config: push-pull
+  bias: fixed
+  plate_node: PL
+  plate_v: 385.037
+  screen_node: S5
+  screen_v: 386.415
+  cathode_node: '0'
+  cathode_v: 0.0
+  rk_total: null
+  rk_per_tube: null
+  grid_node: G5
+  grid_v: -18.4
+  grid_supply_node: NBIAS
+  grid_supply_v: -18.4
+  grid_supply_basis: source
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: TF-P-6417-1 — Push-pull output transformer driving SP1 (10-inch 8 Ω) and SP2 (12-inch
+    8 Ω) in series (16 Ω total)
+  sim_ip_ma: 36.4927
+  sim_ig2_ma: 3.5848
 - amp: 'ga40'
   name_style: Gibson GA-40 Les Paul-style
   tube: '6V6GT'
@@ -2060,6 +2306,33 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga40-first'
+  name_style: American-style GA-40 First Circuit (1954)
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 320.0
+  screen_node: SG56
+  screen_v: 313.24
+  cathode_node: K56
+  cathode_v: 16.697
+  rk_total: 150.0
+  rk_per_tube: 300.0
+  grid_node: G5
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 10000.0
+  ot_primary_approx: false
+  ot_primary_note: '10 kΩ : 5–8 Ω — Push-pull output transformer (Z3533): 10,000 Ω centre-tapped primary
+    into 5 to 8 Ω speaker secondary (hand-lettered 6–8 Ω beside speaker)'
+  sim_ip_ma: 50.827
+  sim_ig2_ma: 4.8286
 - amp: 'ga40t'
   name_style: Gibson GA-40T Les Paul-style
   tube: '7591'
@@ -2141,6 +2414,33 @@ stages:
     extension jacks and 100 kΩ negative feedback loop)
   sim_ip_ma: 22.0204
   sim_ig2_ma: 0.3987
+- amp: 'ga79'
+  name_style: Gibson GA-79 Stereo-style
+  tube: 'EL84'
+  tube_lettered: '6BQ5'
+  output_tubes: 4
+  config: push-pull
+  bias: cathode
+  plate_node: PL1
+  plate_v: 322.295
+  screen_node: BP1
+  screen_v: 324.16
+  cathode_node: K45
+  cathode_v: 12.738
+  rk_total: 200.0
+  rk_per_tube: 400.0
+  grid_node: G4
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: null
+  ot_primary_approx: false
+  ot_primary_note: push-pull OT — Channel 1 push-pull output transformer for V4/V5 (impedance not printed;
+    feeds Channel 1 internal speaker via External Speaker jack J8)
+  sim_ip_ma: 29.1351
+  sim_ig2_ma: 2.7087
 - amp: 'ga8-gibsonette'
   name_style: Gibson GA-8 Gibsonette-style
   tube: '6V6GT'

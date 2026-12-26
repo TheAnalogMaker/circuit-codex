@@ -1,0 +1,125 @@
+* GA-79 (Gibson GA-79 Stereo-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently constructed from the component
+* values of Gibson's undated factory "GA-79" drawing (see meta.yaml). No
+* drawing reproduced.
+*
+* SCOPE — models both complete stereo channels in Stereo mode (SW3 open):
+*   - Channel 1: V1A & V2A (6EU7), V6A cathodyne phase inverter (6EU7),
+*     and V4/V5 push-pull 6BQ5 (EL84) output pair on RK45 (200 Ohm).
+*   - Channel 2: V1B & V2B (6EU7), V6B cathodyne phase inverter (6EU7),
+*     and V7/V8 push-pull 6BQ5 (EL84) output pair on RK78 (200 Ohm).
+*
+* EXCLUDED / UNUSED (declared in meta.yaml sections:):
+*   - V3A (6EU7, pins 4-6): unused triode half (omitted from the circuit
+*     diagram and dashed across pins 4, 5 and 6 in the printed VOLTAGE CHART).
+*   - V3B (6EU7, pins 7-9): tremolo RC phase-shift oscillator. Its printed
+*     VTVM voltages (122 V plate, 0 V grid, 0.85 V cathode) are averages of a
+*     running oscillator that a static DC operating point does not reproduce;
+*     its 270 kOhm plate load RL3 (~0.57 mA off BP2) is omitted.
+*
+* RAILS AND ESTIMATED WINDING RESISTANCES.
+*   - BP0 (+335 V, rectifier output at C1 reservoir) is DRIVEN directly.
+*   - RCHOKE (82 Ohm, our estimate for unprinted filter choke L1 DCR) drops
+*     BP0 (+335 V) to BP1 (~+324 V, C2 filter, EL84 screens pin 9, and both
+*     OT centre taps) at ~132 mA total amp draw.
+*   - ROT1 (32 Ohm) and ROT2 (32 Ohm) are OUR ESTIMATES for each output
+*     transformer's two half-primaries in parallel (~64 Ohm per half-primary),
+*     sized to the printed 2 V drop from 324 V (pin 9 screens) to 322 V
+*     (pin 7 plates) at ~58 mA per pair.
+*   - BP2 (+275 V) and BP3 (+247 V) are DERIVED through the drawing's own
+*     10 kOhm droppers RD1 and RD2.
+*
+* INPUTS AND CONTROLS (all jacks empty, Stereo mode):
+*   - With J1, J2, J3, J4 and J5 empty, J3a/J3b normal Tip and Ring to ground
+*     and isolated NC contacts J1a/J2a (Channel 1) and J4a/J5a (Channel 2)
+*     short V1A and V1B grids directly to ground (node 0). Empty mono jack
+*     tips TJ1..TJ4 sit behind their 51 kOhm resistors RIN1..RIN4.
+*   - V2A and V2B grids return to ground through the 1 MOhm Volume pots VR2
+*     and VR4 (modelled mid-rotation as 500 kOhm RVOL1/RVOL2; zero DC grid
+*     current).
+*   - Channel 1 output grid leaks RGL4 and RGL5 return to the tremolo Depth
+*     wiper (TREM), which returns to ground through VR6 (250 kOhm, modelled
+*     mid-rotation as 125 kOhm RDEP; zero DC grid current).
+.include models/6eu7.inc
+.include models/el84.inc
+
+VBP0 BP0 0 DC 335
+
+* --- Power-supply filter ladder (C1 -> L1 -> C2 -> RD1 -> C3 -> RD2 -> C4) --
+C1     BP0 0   20u
+RCHOKE BP0 BP1 82
+C2     BP1 0   20u
+RD1    BP1 BP2 10k
+C3     BP2 0   20u
+RD2    BP2 BP3 10k
+C4     BP3 0   20u
+
+* --- Channel 1 preamp: V1A (6EU7, pins 4-6) & V2A (6EU7, pins 4-6) ----------
+RIN1 TJ1 0   51k
+RIN2 TJ2 0   51k
+RL1A BP3 P1A 100k
+RK1A K1A 0   2.2k
+CK1A K1A 0   20u
+XV1A P1A 0   K1A 6EU7
+
+RVOL1 G2A 0   500k
+RL2A  BP3 P2A 100k
+RK2A  K2A 0   2.2k
+CK2A  K2A 0   20u
+XV2A  P2A G2A K2A 6EU7
+CC2A  P2A G6A 500p
+
+* --- Channel 2 preamp: V1B (6EU7, pins 7-9) & V2B (6EU7, pins 7-9) ----------
+RIN3 TJ3 0   51k
+RIN4 TJ4 0   51k
+RL1B BP3 P1B 100k
+RK1B K1B 0   2.2k
+CK1B K1B 0   20u
+XV1B P1B 0   K1B 6EU7
+
+RVOL2 G2B 0   500k
+RL2B  BP3 P2B 100k
+RK2B  K2B 0   2.2k
+CK2B  K2B 0   20u
+XV2B  P2B G2B K2B 6EU7
+CC2B  P2B G6B 500p
+
+* --- Channel 1 cathodyne phase inverter: V6A (6EU7, pins 4-6) ---------------
+RG6A G6A  K6AJ 470k
+RL6A BP2  P6A  47k
+RK6A K6A  K6AJ 1.5k
+RC6A K6AJ 0    47k
+XV6A P6A  G6A  K6A 6EU7
+CC4  P6A  NG4  0.02u
+CC5  K6AJ NG5  0.02u
+
+* --- Channel 2 cathodyne phase inverter: V6B (6EU7, pins 7-9) ---------------
+RG6B G6B  K6BJ 470k
+RL6B BP2  P6B  47k
+RK6B K6B  K6BJ 1.5k
+RC6B K6BJ 0    47k
+XV6B P6B  G6B  K6B 6EU7
+CC7  P6B  G7   0.02u
+CC8  K6BJ G8   0.02u
+
+* --- Channel 1 output stage: V4 & V5 (2x 6BQ5 / EL84, tremolo channel) ------
+* RDEP models the lower half of VR6 (250 kOhm Depth pot) to ground.
+ROT1 BP1  PL1  32
+RGL4 NG4  TREM 220k
+RGL5 NG5  TREM 220k
+RDEP TREM 0    125k
+RGS4 NG4  G4   1.5k
+RGS5 NG5  G5   1.5k
+RK45 K45  0    200
+CK45 K45  0    20u
+XV4  PL1  BP1  G4 K45 EL84
+XV5  PL1  BP1  G5 K45 EL84
+
+* --- Channel 2 output stage: V7 & V8 (2x 6BQ5 / EL84, dry channel) ----------
+ROT2 BP1  PL2  32
+RGL7 G7   0    220k
+RGL8 G8   0    220k
+RK78 K78  0    200
+CK78 K78  0    20u
+XV7  PL2  BP1  G7 K78 EL84
+XV8  PL2  BP1  G8 K78 EL84
