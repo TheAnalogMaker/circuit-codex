@@ -62,3 +62,58 @@ Open: the scan is small. The 12 kΩ resistor in the vibrato supply could be 15 k
 vibrato network looks more like 360 pF than the 750 pF we kept from the redraw. C17 and R15 are drawn, but a
 note on the drawing says they were deleted. The drawing marks no clockwise end on any control, so the directions
 are our reading. The board drawing is ours and covers only part of the amp.
+
+### Deluxe 5D3 (Fender schematic and layout)
+
+Fixed:
+
+- Both preamp tubes had their halves on each other's pins, on the schematic and on the board. The
+  single-jack channel is on 12AY7 pins 1, 2 and 3. The driver is on 12AX7 pins 1, 2 and 3.
+- On the board, the two output tubes were exchanged. The left 6V6GT takes the 270 kΩ side and the yellow
+  transformer lead. The right one takes the 220 kΩ side and the green lead.
+- The second volume control worked backwards on the schematic. The board was right.
+- The heaters were drawn as a twisted pair in series. The layout page shows one wire, with the other side of
+  each heater grounded.
+- The jack contacts, extra speaker jack, mains switch, fuse, line capacitor and pilot lamp are now drawn.
+- The 100 pF capacitor was called mica. The drawing does not give its type.
+
+Open: the drawing prints no voltages. The 18 V and 360 V figures come from the 5C3 layout page, where the 8 in
+18 is filled with ink. The drawing does not show the pilot lamp's return wire.
+
+### Pro 5E5-A (Fender drawing J-EE, schematic and layout)
+
+Fixed:
+
+- The output transformer's centre tap was drawn on the +390 V supply. It joins the screens at +385 V, after
+  the choke.
+- The Treble control worked backwards on the schematic and on the board, and the Bass control on the schematic.
+- On the board, the two output tubes were exchanged. The left 6L6GB is fed from the inverter's cathode and has
+  the brown lead. The right one is fed from its plate and has the green lead.
+- The 220 kΩ bias resistors were on the grid side of the 1.5 kΩ resistors. They belong on the capacitor side.
+- The input tube's cathode capacitor is one 25 µF part, not two.
+- The heaters were drawn in series. The layout page shows one wire, with the other side of each heater grounded.
+- The Presence control and bright capacitor are now on the board. The jack contacts, extra speaker jack,
+  standby and mains parts are now on the schematic.
+- The parts list called the controls audio taper. The drawing prints no taper.
+
+Open: the resistances of the choke and output winding, and the transformer's load, are our estimates. The two
+pages disagree on whether the volume controls are grounded, and on the direction of the bias rectifier. The
+page says which one we follow.
+
+### Bassman 5E6-A (Fender schematic and layout)
+
+Fixed:
+
+- The Bass control worked backwards on the schematic. The board was right.
+- On the board, the two output tubes were exchanged. The left 6L6G is fed from the inverter's cathode, the
+  right one from its plate.
+- The heaters were drawn in series. The layout page joins pins 4 and 5 on each small tube and uses pin 9 as
+  the other side. All the tubes are now in parallel.
+- The drawing prints +405 V at the output plates, which the page left out. It is now shown and simulated.
+- The −42 V was entered at the output grids. The drawing prints it before the 1.5 kΩ resistors.
+- The input jacks with their contacts, and the speaker jack, are now drawn.
+- The page gave colours for the output transformer's leads, and a speaker size. The drawing prints neither.
+
+Open: the output winding's resistance is our estimate. The drawing does not make clear which heater wire goes
+to which pin of the 6L6Gs. The left output tube's wire stops just short of its eyelet on the layout page. That
+eyelet is the only one left for it.
