@@ -14,13 +14,13 @@ s = Sch()
 
 # ---- V1 12AY7 input stage ------------------------------------------------
 # Channel 1: one jack, a bare 1 MΩ leak straight to the grid (no stopper).
-s.glabel("IN 1", 26, 96)
-s.wire(26, 96, 41.72, 96)
-s.junction(41.72, 96)
-s.sym("R", "RG1", "1M", 41.72, 99.81)
-s.gnd(41.72, 103.62)
-s.wire(41.72, 96, 45.72, 96)
-v1a = s.triode("V1A", "12AY7", 53.34, 96)
+s.glabel("IN 1", 26, 86)
+s.wire(26, 86, 41.72, 86)
+s.junction(41.72, 86)
+s.sym("R", "RG1", "1M", 41.72, 89.81)
+s.gnd(41.72, 93.62)
+s.wire(41.72, 86, 45.72, 86)
+v1a = s.triode("V1A", "12AY7", 53.34, 86)
 s.plate_load("RL1", "100k", v1a["p"], "B+3")
 
 # Channel 2: two jacks, each through a 68 kΩ stopper onto its own 1 MΩ leak;
@@ -40,18 +40,18 @@ v1b = s.triode("V1B", "12AY7", 53.34, 128)
 s.plate_load("RL2", "100k", v1b["p"], "B+3")
 
 # shared 820 Ω cathode, bypassed by 25 µF
-s.wire(53.34, 103.62, 53.34, 106)
-s.wire(53.34, 106, 60.96, 106)
+s.wire(53.34, 93.62, 53.34, 96)
+s.wire(53.34, 96, 60.96, 96)
 s.wire(53.34, 135.62, 53.34, 138)
 s.wire(53.34, 138, 60.96, 138)
-s.wire(60.96, 106, 60.96, 141)
+s.wire(60.96, 96, 60.96, 141)
 s.junction(60.96, 138)
 s.shunt_rc("RK1", "820", "C1", "25u", 60.96, 141)
 
 # ---- couplers -> volume controls -----------------------------------------
 # Each 0.05 µF coupler feeds its pot's WIPER; one end of every pot is grounded
 # and the other lands on the shared grid line that drives V2A.
-for y, cref, vref, gnd_top in [(88.38, "C2", "VR1", True), (120.38, "C3", "VR2", False)]:
+for y, cref, vref, gnd_top in [(78.38, "C2", "VR1", True), (120.38, "C3", "VR2", False)]:
     s.wire(53.34, y, 66.04, y)
     s.junction(53.34, y)
     l, r = s.series_h("C", cref, ".05u", 69.85, y)
@@ -82,60 +82,60 @@ s.wire(73.66, 150, 73.66, 120.38)
 s.junction(73.66, 120.38)
 
 # ---- V2A 12AX7 driver -----------------------------------------------------
-t2a = s.triode("V2A", "12AX7", 120, 104)
+t2a = s.triode("V2A", "12AX7", 126, 104)
 s.wire(90, 104, t2a["g"][0], 104)
 s.plate_load("RL3", "100k", t2a["p"], "B+3")
-s.wire(120, 111.62, 120, 113.12)
-s.shunt_rc("RK2", "1.5k", "C4", "25u", 120, 113.12, dx=-7.62)
+s.wire(126, 111.62, 126, 118)
+s.shunt_rc("RK2", "1.5k", "C4", "25u", 126, 118, dx=-9.0)
 
 # ---- V2B 12AX7 paraphase inverter ----------------------------------------
-t2b = s.triode("V2B", "12AX7", 140, 150)
+t2b = s.triode("V2B", "12AX7", 146, 150)
 s.plate_load("RL4", "100k", t2b["p"], "B+3")
-s.wire(140, 157.62, 140, 159.12)
-s.sym("R", "RK3", "1.5k", 140, 162.93)   # unbypassed — the deliberate asymmetry
-s.gnd(140, 166.74)
+s.wire(146, 157.62, 146, 159.12)
+s.sym("R", "RK3", "1.5k", 146, 162.93)   # unbypassed — the deliberate asymmetry
+s.gnd(146, 166.74)
 
 # 100 pF across the two inverter plates
-s.junction(120, 92.9)
-s.wire(120, 92.9, 146.05, 92.9)
-s.junction(132, 92.9)
-s.wire(132, 92.9, 132, 100)
-s.sym("C", "C14", "100p", 132, 103.81)
-s.wire(132, 107.62, 132, 138.9)
-s.wire(132, 138.9, 146.05, 138.9)
-s.junction(140, 138.9)
+s.junction(126, 92.9)
+s.wire(126, 92.9, 152.05, 92.9)
+s.junction(138, 92.9)
+s.wire(138, 92.9, 138, 100)
+s.sym("C", "C14", "100p", 138, 103.81)
+s.wire(138, 107.62, 138, 138.9)
+s.wire(138, 138.9, 152.05, 138.9)
+s.junction(146, 138.9)
 
 # ---- output couplers + the self-balancing paraphase network ---------------
-l, r = s.series_h("C", "C7", ".05u", 149.86, 92.9)
-s.wire(r, 92.9, 165, 92.9)
-s.junction(165, 92.9)
-s.wire(165, 92.9, 165, 88)
-s.wire(165, 88, 177.4, 88)
+l, r = s.series_h("C", "C7", ".05u", 155.86, 92.9)
+s.wire(r, 92.9, 171, 92.9)
+s.junction(171, 92.9)
+s.wire(171, 92.9, 171, 88)
+s.wire(171, 88, 183.4, 88)
 
-l, r = s.series_h("C", "C8", ".05u", 149.86, 138.9)
-s.wire(r, 138.9, 165, 138.9)
-s.junction(165, 138.9)
-s.wire(165, 138.9, 165, 150)
-s.wire(165, 150, 177.4, 150)
+l, r = s.series_h("C", "C8", ".05u", 155.86, 138.9)
+s.wire(r, 138.9, 171, 138.9)
+s.junction(171, 138.9)
+s.wire(171, 138.9, 171, 150)
+s.wire(171, 150, 183.4, 150)
 
 # 220 kΩ / 270 kΩ grid leaks meeting at the junction that feeds V2B's grid,
 # and returning to ground through 56 kΩ.
-s.sym("R", "RPA", "220k", 165, 96.71, lx=-9.8)
-s.wire(165, 100.52, 165, 119)
-s.sym("R", "RPB", "270k", 165, 135.09, lx=-9.8)
-s.wire(165, 131.28, 165, 119)
-s.junction(165, 119)
-s.wire(165, 119, 172, 119)
-s.sym("R", "RPT", "56k", 172, 122.81)
-s.gnd(172, 126.62)
-s.wire(165, 119, 124, 119)
-s.wire(124, 119, 124, 150)
-s.wire(124, 150, t2b["g"][0], 150)
+s.sym("R", "RPA", "220k", 171, 96.71, lx=-9.8)
+s.wire(171, 100.52, 171, 119)
+s.sym("R", "RPB", "270k", 171, 135.09, lx=-9.8)
+s.wire(171, 131.28, 171, 119)
+s.junction(171, 119)
+s.wire(171, 119, 178, 119)
+s.sym("R", "RPT", "56k", 178, 122.81)
+s.gnd(178, 126.62)
+s.wire(171, 119, 132, 119)
+s.wire(132, 119, 132, 150)
+s.wire(132, 150, t2b["g"][0], 150)
 
 # ---- 6V6GT push-pull pair -------------------------------------------------
 kpin = {}
 for g1y, vref in [(88, "V3"), (150, "V4")]:
-    p = s.pentode(vref, "6V6GT", 185, g1y)
+    p = s.pentode(vref, "6V6GT", 191, g1y)
     kpin[vref] = p["k"]
     s.wire(p["g2"][0], p["g2"][1], p["g2"][0] + 2.54, p["g2"][1])
     s.glabel("B+2", p["g2"][0] + 2.54, p["g2"][1], 0)
@@ -143,30 +143,30 @@ for g1y, vref in [(88, "V3"), (150, "V4")]:
 # shared 250 Ω 5 W cathode, bypassed by 25 µF.
 # Both drops start on the cathode pin the helper returns — V3's used to start
 # at 95.985, a millimetre below its own pin, and carried nothing.
-s.wire(kpin["V3"][0], kpin["V3"][1], 185, 100)
-s.wire(185, 100, 196, 100)
-s.wire(kpin["V4"][0], kpin["V4"][1], 185, 160)
-s.wire(185, 160, 196, 160)
-s.wire(196, 100, 196, 164)
-s.junction(196, 160)
-s.shunt_rc("RK66", "250 5W", "C9", "25u", 196, 164)
+s.wire(kpin["V3"][0], kpin["V3"][1], 191, 100)
+s.wire(191, 100, 211, 100)
+s.wire(kpin["V4"][0], kpin["V4"][1], 191, 160)
+s.wire(191, 160, 211, 160)
+s.wire(211, 100, 211, 164)
+s.junction(211, 160)
+s.shunt_rc("RK66", "250 5W", "C9", "25u", 211, 164)
 
 # ---- output transformer ---------------------------------------------------
-s.sym("OT_PP", "T2", "PP : 8", 215, 119)
-s.wire(185, 79.745, 185, 76)
-s.wire(185, 76, 206.11, 76)
-s.wire(206.11, 76, 206.11, 113.92)      # -> PRI_A
-s.wire(185, 141.745, 185, 138)
-s.wire(185, 138, 200, 138)
-s.wire(200, 138, 200, 124.08)
-s.wire(200, 124.08, 206.11, 124.08)     # -> PRI_B
-s.wire(206.11, 119, 202, 119)
-s.wire(202, 119, 202, 115)
-s.glabel("B+1", 202, 115, 90)           # centre tap
-s.wire(223.89, 116.46, 227, 116.46)
-s.glabel("SPKR", 227, 116.46, 0)
-s.wire(223.89, 121.54, 227, 121.54)
-s.glabel("GND", 227, 121.54, 0)
+s.sym("OT_PP", "T2", "PP : 8", 231, 119)
+s.wire(191, 79.745, 191, 76)
+s.wire(191, 76, 222.11, 76)
+s.wire(222.11, 76, 222.11, 113.92)      # -> PRI_A
+s.wire(191, 141.745, 191, 138)
+s.wire(191, 138, 216, 138)
+s.wire(216, 138, 216, 124.08)
+s.wire(216, 124.08, 222.11, 124.08)     # -> PRI_B
+s.wire(222.11, 119, 218, 119)
+s.wire(218, 119, 218, 115)
+s.glabel("B+1", 218, 115, 90)           # centre tap
+s.wire(239.89, 116.46, 243, 116.46)
+s.glabel("SPKR", 243, 116.46, 0)
+s.wire(239.89, 121.54, 243, 121.54)
+s.glabel("GND", 243, 121.54, 0)
 
 # ---- power supply ---------------------------------------------------------
 s.note('Power supply — centre-tapped HT, 5Y3GT full-wave, two 10 kΩ droppers')
