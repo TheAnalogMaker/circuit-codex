@@ -244,3 +244,39 @@ Fixed:
 Open: the sheets print no main supply voltage, and we assume 460 V. The simulated first-stage plate is
 215 V against 160 V printed, and the second 165 V against 140 V. No single supply voltage fits both.
 The manual names V4 as ECC83 on the schematic and ECC81 on the specification page; we follow the schematic.
+
+### Pro 5B5 (undated Fender sheet, schematic with a parts legend)
+
+The connections and part values match the drawing. Fixed:
+
+- The output tubes were listed as 6L6GC. The sheet letters plain 6L6, and the 6L6GC came much later.
+- We said that turning up the Tone control brightens the whole amp. It does so for the channel it is
+  wired to. On the other channel the sound mostly gets duller.
+- The page now says how far the assumed 370 V supply can be trusted.
+
+Open: the sheet prints no voltages, control names or directions, so every voltage on the page is
+simulated and the control directions are our reading.
+
+### Deluxe 5B3 (undated Fender sheets, schematic and layout)
+
+The connections and part values match both pages. Fixed:
+
+- The voltage at the first tube's plates is simulated at 65 V, and the page now says that the layout
+  prints +92 V there. Our 6SC7 model has no grid current, which explains the direction of the gap.
+- Small wording errors about the pilot lamp wiring, the transformer's lettering and the board.
+
+Open: the first figure of that +92 V could be an 8. On the layout two wires brush the middle lugs of the
+controls; the schematic shows that they do not join.
+
+### Bassman 5B6 (undated Fender sheets, schematic and layout)
+
+The drawn circuit matches the schematic page. Fixed:
+
+- Three pins of the plug between the control panel and the chassis were listed in the wrong order.
+- We gave the output tubes' cathode voltage as 37 V and called it a factory error. The first digit is
+  blotted and reads as 2 or 3. The page now gives both readings, and 27 V fits the circuit better.
+
+Open: the pages do not agree about the Volume control. The schematic feeds the end of the track and takes
+the signal from the wiper; the layout and its control panel sketch do the opposite. We follow the
+schematic. The mains capacitor is 0.05 µF on one page and 0.1 µF on the other, and the layout has one
+extra 0.1 µF capacitor that the schematic leaves out.

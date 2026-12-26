@@ -1,0 +1,25 @@
+# The published Fender "PRO-AMP" schematic (indexed as Model 5B5,
+# https://schematicheaven.net/fenderamps/pro_5b5_schem.pdf) prints no DC
+# voltages and no voltage chart.
+#
+# Every node below is therefore informational (`chart: null`), never gated.
+# output_plate_chart is omitted because no plate voltage is printed.
+# B+1 is driven at 370 V as an input assumption, borrowed from the reservoir
+# voltage printed on the later cathode-biased 5D5 Pro layout (5U4G rectifier,
+# two 10 kΩ droppers, no choke, shared 250 Ω · 10 W cathode resistor) and on
+# the 5D4 Super. Neither prints a power-transformer number. All downstream nodes are derived by simulation from the
+# printed component values.
+source: "Fender, \"PRO-AMP\" schematic (indexed as Model 5B5, https://schematicheaven.net/fenderamps/pro_5b5_schem.pdf): prints no voltage figures. B+1 is driven at 370 V as an input assumption borrowed from the reservoir voltage printed on the later cathode-biased 5D5 Pro and 5D4 Super layouts; all downstream nodes are derived by simulation and recorded for reference only."
+reference_circuit: "5D5"
+nodes:
+  BP2: { chart: null, note: "informational — 6L6 screen rail after the first 10 kΩ dropper (RD1); no chart voltage printed" }
+  BP3: { chart: null, note: "informational — phase-inverter and preamp rail after the second 10 kΩ dropper (RD2); no chart voltage printed" }
+  P1:  { chart: null, note: "informational — V1 (6SC7) paralleled plates. Reported with a model caveat: with no grid-current path in the 6SC7 model, the 5 MΩ grid-leak stage settles at 0 V grid bias and pulls the plate artificially low" }
+  P2:  { chart: null, note: "informational — V2 (6SC7) paralleled plates; same grid-leak model caveat as P1" }
+  P3A: { chart: null, note: "informational — V3A (6SC7) driven phase-inverter plate, 250 kΩ load" }
+  P3B: { chart: null, note: "informational — V3B (6SC7) inverting paraphase plate, 250 kΩ load" }
+  K3:  { chart: null, note: "informational — V3 (6SC7) shared common cathode across 2.5 kΩ (bypassed by 25 µF · 25 V)" }
+  G3B: { chart: null, note: "informational — paraphase divider tap (250 kΩ from G4 meeting 7 kΩ to ground); idles at 0 V with no grid-current model" }
+  G4:  { chart: null, note: "informational — V4 control grid via 250 kΩ / 7 kΩ to ground; idles at 0 V with no grid-current model" }
+  G5:  { chart: null, note: "informational — V5 control grid via 250 kΩ to ground; idles at 0 V with no grid-current model" }
+  K66: { chart: null, note: "informational — shared V4/V5 cathode across 250 Ω · 10 W (bypassed by 25 µF · 25 V)" }
