@@ -432,6 +432,11 @@ UNCHECKED_NETWORKS = {
             "ground across the 10 kOhm foot resistor — the predecessor of the "
             "AC30 Top Boost stack), plus Channel 2's 2 MOhm single-knob blend "
             "(500 pF treble bypass and 0.005 uF cut). No lab model.",
+    "ga30": "Series-rheostat single-knob tone network between the passive 100 kOhm "
+            "mixer and V3A's grid (undated Gibson GA-30 schematic): 250 pF fixed "
+            "treble bypass (C7) in parallel with a 2 MOhm rheostat (VR3, CW lug "
+            "open) in series with 0.05 uF (C6), with no drawn DC grid leak on "
+            "V3A. No lab model.",
 }
 
 

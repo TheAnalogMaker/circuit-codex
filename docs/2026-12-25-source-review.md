@@ -293,3 +293,17 @@ The connections and part values match both pages. Fixed:
 
 Open: the figure 8 is filled with ink wherever it appears in the voltages. Arithmetic supports 280 V and
 18 V; nothing on the page checks the last digit of 308 V.
+
+### GA-30 (Gibson schematic, one page, no layout)
+
+Fixed:
+
+- The output transformer's secondary was drawn the wrong way round. As drawn, the feedback from the
+  speaker added to the signal instead of opposing it.
+- The feedback switch has two contacts in parallel. We drew one.
+- We described the two halves of the phase inverter as balanced. By our simulation the second output tube
+  gets about three quarters of the drive of the first.
+
+Open: the drawing shows no DC path to ground for one grid of the 6SC7, and the Tone control cuts little
+bass without one. V2's screen resistor reads "22 meg" with no visible decimal point; we use 2.2 MΩ. The
+sheet prints no voltages, so ours are simulated from an assumed 310 V supply.
