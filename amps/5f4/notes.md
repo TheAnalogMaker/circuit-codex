@@ -53,8 +53,9 @@ branches off the cathode follower and recombine at the phase inverter's grid:
 - **Bass**: the cathode also feeds a 0.1 µF coupler into a node carrying a
   220k leak to ground (the amp's 4.7M feedback resistor returns here too),
   then 100k in series into the 1M bass pot's **wiper** — the branch injects at
-  the wiper, not at an end lug. One end lug reaches ground through 0.005 µF,
-  the other is grounded outright. From the wiper node, 220k carries the branch
+  the wiper, not at an end lug. The clockwise lug reaches ground through
+  0.005 µF and the counter-clockwise lug is grounded outright, so turning the
+  control up lifts the branch off ground. From the wiper node, 220k carries the branch
   to the output.
 - The recombined output node **is** the driver's grid: no coupling capacitor
   and no grid-leak resistor follow the network — its own 220k-and-track path

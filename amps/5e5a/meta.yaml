@@ -23,22 +23,16 @@ conventions:
 sources:
   - desc: "Fender, \"Pro-Amp\" Model 5E5-A schematic (drawing code J-EE). Supplies the component values and the voltage chart printed on the sheet, under Fender's notice \"VOLTAGES READ TO GROUND WITH ELECTRONIC VOLTMETER, VALUES SHOWN +/- 20%\". Every value printed on the schematic is legible in this copy. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/fenderamps/pro_5e5a_schem.pdf"
-  - desc: "Fender, \"Pro-Amp\" Model 5E5-A layout drawing (drawing code J-EE), from the same sheet set. Confirms the tube complement (5U4GA, two 6L6GB, 12AX7, two 12AY7), the Bass and Treble (1 MΩ) and Presence (5 kΩ) pot values, and the two-input MIC/INST front panel. It letters the interstage coupler that the schematic leaves blank (\"0.02 MFD 600 VOLTS\") and prints plate voltages the schematic omits (V1 +125 V, driver +190 V, cathodyne +245 V). It shows which socket pins each stage uses: V2's gain stage on pins 1-2-3 with its 100 kΩ plate load across pins 6 and 1, the follower on 6-7-8; V3's driver on 1-2-3 and the cathodyne on 6-7-8. The board drawing on this page is redrawn from it."
+  - desc: "Fender, \"Pro-Amp\" Model 5E5-A layout drawing (drawing code J-EE), from the same sheet set. Confirms the tube complement (5U4GA, two 6L6GB, 12AX7, two 12AY7), the Bass and Treble (1 MΩ) and Presence (5 kΩ) pot values, and the two-input MIC/INST front panel. It letters the interstage coupler that the schematic leaves blank (\"0.02 MFD 600 VOLTS\") and prints plate voltages the schematic omits (V1 +125 V, driver +190 V, cathodyne +245 V, output tubes +380 V). It shows which socket pins each stage uses: V2's gain stage on pins 1-2-3 with its 100 kΩ plate load across pins 6 and 1, the follower on 6-7-8; V3's driver on 1-2-3 and the cathodyne on 6-7-8. It alone draws the standby switch and which way round each control is wired. The board drawing on this page is redrawn from it."
     url: "https://schematicheaven.net/fenderamps/pro_5e5a_schem.pdf"
   - desc: "Mojotone, Fender Field Guide, \"Fender Narrow Panel Tweed Pro\". Supplies the 5E5 (1955) and 5E5-A (1956–1960) dating; the tube complement (12AY7 mic and instrument stages, half a 12AX7 as a split-load phase inverter, 6L6GB or 5881 output, 5U4GA rectifier); the fixed, non-adjustable bias with a selenium bias rectifier; and the 5E5-A's return of the negative-feedback loop with a Presence control (the 5E5 had removed feedback entirely). A cross-reference for the schematic reading."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-pro"
 verification:
-  status: draft   # One reason, stated rather than tuned away.
-                  # Two figures are estimated because no page letters them
-                  # (the choke DCR and the OT primary), and the board's heater
-                  # layer is not yet established against the J-EE layout page.
-                  # Everything else is read from the sheet set and gated: every
-                  # component value is legible, 15/15 printed nodes simulate
-                  # within tolerance, and the schematic and the board are each
-                  # proved equivalent to netlist.cir (the board since the
-                  # 2026-09-10 redraw of the second stage and tone network).
-                  # WORK ITEM: a maintainer's read of the heater chain and the
-                  # two estimates, then re-run this verification.
+  status: draft   # Three figures are estimated because neither page letters
+                  # them: the choke's resistance, the output transformer's
+                  # winding resistance and its primary impedance. The rest is
+                  # read from both pages of the sheet set, the heater chain
+                  # included (see layout.yaml `heaters:`).
 # Day the circuit landed in the corpus (git history) — the feed's pubDate for a
 # draft; production builds are shallow clones and cannot ask git.
 added: 2026-08-08

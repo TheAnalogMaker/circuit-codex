@@ -26,11 +26,11 @@ items:
   - { ref: C5,  part: "Mica capacitor",       value: "250 pF",        role: "Tone network — treble capacitor" }
   - { ref: VR3, part: "Potentiometer (taper not marked on the drawing)",        value: "1 MΩ",          role: "Treble" }
   - { ref: C6,  part: "Film capacitor",       value: "0.01 µF · 600 V", role: "Tone network — treble-pot cold end to ground" }
-  - { ref: C7,  part: "Film capacitor",       value: "0.005 µF · 600 V", role: "Tone network — bass-pot leg capacitor to ground" }
+  - { ref: C7,  part: "Film capacitor",       value: "0.005 µF · 600 V", role: "Tone network — the Bass control's clockwise lug → ground" }
   - { ref: C16, part: "Film capacitor",       value: "0.1 µF · 200 V", role: "Tone network — bass-branch coupling capacitor" }
   - { ref: RSH, part: "Carbon comp resistor", value: "220 kΩ · ½ W",  role: "Tone network — bass-branch leak to ground" }
   - { ref: RSR, part: "Carbon comp resistor", value: "220 kΩ · ½ W",  role: "Tone network — bass branch into the stack output (the phase-inverter grid)" }
-  - { ref: VR4, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Bass (the network injects at its wiper)" }
+  - { ref: VR4, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Bass (the network injects at its wiper); the counter-clockwise lug to ground, the clockwise lug through C7 to ground" }
   - { ref: RLA, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3A (driver) plate load" }
   - { ref: RK3, part: "Carbon comp resistor", value: "1.5 kΩ · ½ W", role: "V3A cathode bias (the 56 kΩ NFB and the presence network land here)" }
   - { ref: C8,  part: "Coupling capacitor",   value: "0.02 µF · 600 V", role: "Driver plate → cathodyne grid" }

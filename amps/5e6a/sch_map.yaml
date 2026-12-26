@@ -3,9 +3,9 @@
 # against this sheet and against netlist.cir. See docs/schematic-nets.md.
 
 anchors:
-  T3.1: BP2                # OT primary, V4 plate end — primary DCR omitted (plate node = B+2)
+  T3.1: PL                 # OT primary, V4 plate end; both plate ends share one modelled node
   T3.2: BP2                # OT primary centre tap, on <B+2> after the choke
-  T3.3: BP2                # OT primary, V5 plate end
+  T3.3: PL                 # OT primary, V5 plate end (equal currents, equal volts)
   T3.4: "0"                # OT secondary hot — secondary DCR folded into ground,
                            # so RNF's speaker end reads as ground at DC; mirrors
                            # the layout net_map anchor on the speaker jack.
@@ -14,6 +14,16 @@ symbols:
   # netlist RCHOKE BP1 BP2 110 Ω is the choke's winding resistance, not a
   # discrete resistor: the sheet draws the choke itself as L1.
   RCHOKE: L1
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T3.
+  ROT: [T3.1, T3.2]
+
+# Input jacks JA and JB draw their switch contacts (cx:JACK_SW), closed with
+# nothing plugged in. That puts both input grids on ground, as netlist.cir has
+# them, and shorts the 1 MΩ leaks RG1 and RG2. The speaker jack SPK draws its
+# contact too, which joins the speaker line to ground at rest.
 
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Withdrawn when the sheet was redrawn from the A-EE drawing on 2026-09-10;

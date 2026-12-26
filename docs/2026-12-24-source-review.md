@@ -484,3 +484,9 @@ The comparison above missed that the lugs of the Bass control were numbered so t
 less bass. The factory drawings print no direction. We calculated the response: at 50 Hz, bass is
 about 19 dB stronger with the wiper at the earthed end, so that end is now clockwise. The connections
 are the same as before. This applies to the AC30/6 Top Boost. Only this control was looked at again.
+
+### Later correction, 2026-12-25: DR504 Presence control
+
+The DR504 comparison above missed that the Presence control's lugs were numbered so that clockwise gave
+less presence. The 0.1 µF end is now clockwise. The pages print no direction, so this is our reading, and
+the connections are the same as before. Only this control was looked at again.

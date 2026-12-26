@@ -62,7 +62,8 @@ treble/bass stack of this kind works at all.
 **Tone network.** From the follower's cathode, two branches. A 250 pF capacitor
 feeds the 1 MΩ treble pot, whose cold end goes to ground through 0.01 µF. A
 0.1 µF capacitor feeds a 220 kΩ leak and a 100 kΩ series resistor into the 1 MΩ
-bass pot's **wiper**, with 0.005 µF on the pot's leg. A second 220 kΩ carries
+bass pot's **wiper**, whose counter-clockwise lug is grounded and whose
+clockwise lug goes to ground through 0.005 µF. A second 220 kΩ carries
 the bass branch back to the network's output node — which is the phase-inverter
 grid, with no coupling capacitor between them. A 5 MΩ resistor returns from the
 bass branch to the gain stage's grid; that node is held near ground by its own

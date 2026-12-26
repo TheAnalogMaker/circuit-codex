@@ -13,10 +13,12 @@
 * +420 -> +410 V across it. The drawing gives no winding resistance, so RCHOKE
 * is an ESTIMATE sized to that printed 10 V drop at the modelled current: B+2
 * agrees with the chart by construction and is not an independent check. The
-* OT centre tap and both screens land on B+2. OT primary DCR is omitted, so
-* the plates sit on B+2 (the drawing prints +405 V at each plate, 5 V under
-* the tap). Two 10k droppers derive B+3 (+335 V: driver and cathodyne) and B+4
-* (+275 V: V1, V2A's plate load and V2B's plate).
+* OT centre tap and both screens land on B+2. Both pages print +405 V at each
+* 6L6G plate, 5 V under the tap, and no winding resistance. ROT is an ESTIMATE
+* too, sized to that 5 V drop: the two half-primaries are lumped into one
+* resistor carrying both plate currents, so the plates share node PL and agree
+* by construction. Two 10k droppers derive B+3 (+335 V: driver and cathodyne)
+* and B+4 (+275 V: V1, V2A's plate load and V2B's plate).
 *
 * Bias supply replaced by an ideal -42 V source. Its 3300R -> selenium ->
 * 100 uF / 56k network is the AC-to-DC conversion and its filter.
@@ -42,14 +44,13 @@ RCHOKE BP1 BP2 110
 RD1 BP2 BP3 10k
 RD2 BP3 BP4 10k
 
-* V1 12AY7 — two channels (1 MEG grid leaks, no grid stoppers), shared 820R
-* cathode with a 250 uF bypass.
+* V1 12AY7 — two channels, no grid stoppers, shared 820R cathode with a 250 uF
+* bypass. With nothing plugged in, each jack's switch contact grounds its tip,
+* so both grids sit at ground and the 1 MEG leaks (RG1, RG2) are shorted.
 RL1 BP4 PAY1 100k
-XV1A PAY1 GAY1 KAY 12AY7
-RG1 GAY1 0 1meg
+XV1A PAY1 0 KAY 12AY7
 RL2 BP4 PAY2 100k
-XV1B PAY2 GAY2 KAY 12AY7
-RG2 GAY2 0 1meg
+XV1B PAY2 0 KAY 12AY7
 RK1 KAY 0 820
 C1 KAY 0 250u
 
@@ -104,6 +105,7 @@ RGL2 NBIAS NG52 220k
 R6s NG52 G52 1.5k
 
 * 6L6G pair (simulated as 5881 — see header). No screen resistors: the screens
-* and the OT centre tap share B+2.
-XV4 BP2 BP2 G51 0 5881
-XV5 BP2 BP2 G52 0 5881
+* and the OT centre tap share B+2; both plates sit below it across ROT.
+ROT BP2 PL 62
+XV4 PL BP2 G51 0 5881
+XV5 PL BP2 G52 0 5881
