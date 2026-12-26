@@ -1,0 +1,35 @@
+# Circuit Codex metadata — schema: docs/schema.md (v1)
+id: "5c3"
+name_style: "Wide-panel Tweed Deluxe-style"
+family: tweed
+era:
+  start: 1953
+  end: 1954
+wattage: 12   # midpoint of Mojotone's 10–14 W wide-panel Deluxe range; the drawing prints no power rating
+tubes: [6SC7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
+topology:
+  rectifier: { kind: tube, type: "5Y3GT" }
+  bias: cathode
+  phase_inverter: paraphase
+  tone_stack: single-knob
+lineage:
+  derived_from: ["5b3"]   # TV-front 5A3 has no circuit page yet
+  influenced: ["5d3"]   # 5D3 retires the 6SC7 pair for 12AY7 + 12AX7 and drops negative feedback
+conventions:
+  designators: functional   # sheet prints no part designators; this site assigns role codes (RL, RK, RD, CF, CC, CIN, RG, RPP, RFB, VR)
+  notation: us
+sources:
+  - desc: "Fender, \"Deluxe\" Schematic, Model 5C3 (page 1, no drawing code and no date). Supplies the circuit topology, every component value, the 5 W rating on the 250 Ω output cathode resistor, the \"EXTRA 8-Ω SPKR.\" label on the extension speaker jack, the internal loudspeaker symbol, and the grounded output-transformer secondary return. Prints no voltage chart, no tube pin numbers, no pilot lamp, no capacitor voltage rating on the two tone capacitors, and no transformer part numbers or impedances. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/deluxe_5c3_schem.pdf"
+  - desc: "Fender, \"Deluxe\" Layout, Model 5C3 (page 2, no drawing code and no date). Supplies the thirteen printed DC voltages under the notice \"Voltages read to ground with electronic voltmeter. Values shown + or - 20%\" (+360 V reservoir, +350 V at both 6V6GT plates, +308 V screens, +280 V preamp/inverter rail, +18 V shared 6V6GT cathode, +157 V at both V2 plates, +1.9 V shared V2 cathode, +85 V at both V1 plates, and −0.8 V at both V1 grids), the 600 V rating on the 0.005 µF tone capacitor, all octal tube pin assignments and heater wiring (V1 two-input channel on pins 2-3-6 and single-input channel on pins 5-4-6; V2 driven half on pins 5-4-6 and inverting half on pins 2-3-6; right-hand 6V6GT driven/feedback side and left-hand 6V6GT 250 kΩ side), the potentiometer lug wiring, the pilot lamp on the 6.3 V green heater wire, and the power- and output-transformer lead colours. The 8s are filled in with ink on the copy read, so those digits are a probable reading. Omits the loudspeaker symbol, the \"EXTRA 8-Ω SPKR.\" label and the output-transformer secondary ground wire. Not reproduced here; archived at Schematic Heaven."
+    url: "https://schematicheaven.net/fenderamps/deluxe_5c3_schem.pdf"
+  - desc: "Mojotone, Fender Field Guide, \"Wide Panel Tweed Deluxe\". Supplies the 1953–1955 production span for the wide-panel Deluxe trio, the 5C3's distinguishing additions (dedicated AC switch, external speaker jack, and negative feedback), and the 10–14 W output band that brackets the 12 W recorded here. The factory sheets themselves print no dates, power rating, channel names or speaker size."
+    url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-deluxe"
+  - desc: "General Electric, 6SC7 / 12SC7 data sheet (ET-T1370, November 1956). Supplies the RETMA 8S basing and Class A1 anchor for the site's open (CC0) 6SC7 tube model."
+    url: "https://frank.pocnet.net/sheets/093/6/6SC7.pdf"
+  - desc: "General Electric, 6V6-GT data sheet (ET-T914, March 1955). Supplies the RETMA 7AC basing and maximum-rating context for the output pair."
+    url: "https://frank.pocnet.net/sheets/093/6/6V6GT.pdf"
+verification:
+  status: draft
+added: 2026-12-25
+contributors: [TheAnalogMaker]

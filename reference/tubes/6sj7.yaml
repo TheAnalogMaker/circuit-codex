@@ -101,7 +101,7 @@ heater:
   source: >-
     GE 6SJ7 / 12SJ7 data sheet ET-T1400 (November 1956), page 1 — "Heater\n    Voltage, AC or DC 6.3 (12SJ7: 12.6) Volts, Heater Current 0.3 (0.15)\n    Amperes", on the RETMA 8N basing. The two heater pins are this file's own\n    basing block (octal 2 and 7); the valve has no heater centre tap. The 12SJ7\n    differs in heater rating only.
   source_url: https://frank.pocnet.net/sheets/093/6/6SJ7.pdf
-used_in: ["5c1", "ga40-first"]
+used_in: ["5c1", "ga30", "ga40-first"]
 datasheets:
   - publisher: RCA
     designation: 6SJ7 / 6SJ7-GT
