@@ -138,11 +138,14 @@ sl, sr = s.series_h("R", "RSL", "100k", 143, 119.5)
 s.wire(137, 119.5, sl, 119.5)
 s.wire(sr, 119.5, 149, 119.5)
 s.junction(149, 119.5)                  # node W: injected at the bass wiper
-s.wire(149, 119.5, 149, 132.5)
-s.sym("POT", "VR4", "1M bass", 143.92, 132.5)
-s.gnd(143.92, 128.69, 90)               # one end lug grounded outright
-s.sym("C", "C7", ".005u", 143.92, 140.12)  # the other end lug -> .005 -> gnd
-s.gnd(143.92, 143.93)
+# Clockwise is more bass: the layout page grounds the Bass pot's left-hand lug,
+# as it does both volumes', and takes the .005 to the right-hand one (pin 1 here;
+# 6210x3501, crop 2350,640,3050,1180).
+s.wire(149, 119.5, 149, 142.5)
+s.sym("POT", "VR4", "1M bass", 143.92, 142.5)
+s.gnd(143.92, 146.31)                   # one end lug grounded outright
+s.sym("C", "C7", ".005u", 143.92, 134.88, lx=-11.0)  # the other end lug -> .005 -> gnd
+s.gnd(143.92, 131.07, 90)
 # W -> 220k -> the output node
 rsl2, rsr2 = s.series_h("R", "RSR", "220k", 156, 119.5)
 s.wire(149, 119.5, rsl2, 119.5)
@@ -168,10 +171,12 @@ s.plate_load("RLB", "56k", tp["p"], "B+3")
 s.sym("R", "RK3", "1.5k", 188.53, 143.43)
 s.gnd(188.53, 147.24)
 # presence (G-EE): a 5k rheostat from the driver's cathode, wiper strapped to
-# its far end (as the layout sheet wires the pot), 0.1 µF from there to ground
+# its far end (as the layout sheet wires the pot), 0.1 µF from there to ground.
+# The cathode lead lands on the right-hand, clockwise lug (pin 1 here) and the
+# strap and capacitor on the left-hand one (6210x3501, crop 1800,520,2400,1350).
 s.junction(188.53, 139.62)
 s.wire(188.53, 139.62, 180, 139.62)
-s.sym("POT", "VRP", "5k presence", 180, 143.43, rot=180, lx=-14.0, ly=-1.5)
+s.sym("POT", "VRP", "5k presence", 180, 143.43, mirror="y", lx=-14.0, ly=-1.5)
 s.wire(174.92, 143.43, 173, 143.43)
 s.wire(173, 143.43, 173, 147.24)
 s.wire(173, 147.24, 180, 147.24)
