@@ -1469,8 +1469,8 @@ amps:
     findings: []
     fully_established: false
     no_factory_layout_sheet: Gibson published no board-layout sheet for the GA-40 and none was located;
-      this board is derived from the factory circuit drawing, so no factory drawing can establish its
-      heater legs.
+      this board is derived from the factory circuit drawing. That drawing shows the heater winding's
+      centre tap going to the 6V6GT cathodes, but not which heater pins share a leg.
   jtm100:
     centre_tapped_sockets:
       V1:
