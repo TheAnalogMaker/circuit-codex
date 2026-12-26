@@ -173,10 +173,24 @@ UNCHECKED_NETWORKS = {
            "at the 0.01 uF coupler node, one end bleeds to ground through 0.01 uF "
            "and the other reaches the volume wiper / V1B grid through 500 pF "
            "(undated Fender Princeton Amp sheet, items 5/10/11). No lab model.",
+    "5b5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot puts its wiper on Channel 2's 0.05 uF coupler / VR2 wiper node, "
+           "reaches the shared V3A grid mixing bus through a 250 pF 600 V mica cap "
+           "from one end, and bleeds to ground through 0.01 uF 600 V from the other "
+           "(undated Fender PRO-AMP sheet, items 3/9/10). No lab model.",
+    "5b3": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot runs from Channel 1's coupler/volume-wiper node through 500 pF "
+           "to its CW lug and through 0.01 uF (600 V on page 2) to ground from its "
+           "CCW lug, with its wiper on the shared V2A grid mixing bus (both pages). "
+           "No lab model.",
     "5c5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
            "tone pot runs from Channel 1's coupler node through 500 pF to one end and "
            "through 0.005 uF to ground from the other, with its wiper on the shared "
            "V3A grid mixing node (both pages). No lab model.",
+    "5c3": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot divides between a 500 pF treble bypass from Channel 1's coupler "
+           "node (CW lug) and a 0.005 uF · 600 V cut to ground (CCW lug), with its "
+           "wiper on the shared V2A grid bus (both pages). No lab model.",
     "5c4": "Single-knob blend: the 1 M tone pot divides between a 500 pF treble path "
            "from the channel 1 coupler and a 0.005 uF cut path to ground, with its wiper "
            "feeding the mixed V3A grid. No lab model.",
@@ -252,6 +266,19 @@ UNCHECKED_NETWORKS = {
              "through C12 (0.02 uF) and the other reaching V2B's plate through C11 "
              "(0.001 uF), plus fixed bridged-T shaping ahead of each channel's volume "
              "control. No lab model.",
+    "ga40-first": "Symmetrical passive bridge single-knob Tone control between the "
+                  "R13/R14 (270 kOhm) channel mixer and V3's grid (Gibson GA40 1954): "
+                  "upper high-pass arm C7 (0.001 uF) into R17 (470 kOhm) to ground, "
+                  "lower low-pass arm R15 (470 kOhm) into C8 (0.001 uF) to ground, "
+                  "with R16 (2 MOhm linear) spanning the two branch outputs and its "
+                  "wiper feeding V3's grid directly. No lab model.",
+    "ga79": "Two identical per-channel passive bridged-T tilt controls ahead of the "
+            "1 MOhm Volume pots (VR2, VR4): each channel runs V1 plate through 0.02 uF "
+            "(CC1A/CC1B) into a 250 pF treble bridge (CT1A/CT1B) in parallel with two "
+            "series 150 kOhm resistors (RT1A/RT2A, RT1B/RT2B), with 0.01 uF to ground "
+            "(CB1A/CB1B) and the 2 MOhm Tone wiper (VR1/VR3) at the 150 kOhm midpoint; "
+            "the Tone ends span tone-out/Volume-top (CCW, darker) and ground (CW, "
+            "brighter). No lab model.",
     "ga30rvt": "Per-channel multi-stage voicing (Channel I and Channel II): a passive "
                "Bass network (0.001 uF high-pass across a 10 MOhm reverse-audio Bass "
                "pot and 68 kOhm resistor into 500 kOhm Loudness), a bridged-T Mid "
@@ -315,6 +342,10 @@ UNCHECKED_NETWORKS = {
                    "bleed). No lab model yet.",
     "6g8a:vibrato": "Second copy of the 6G8-A tapped-treble ladder on the Vibrato "
                     "channel (identical values to Normal). No lab model yet.",
+    "ac10": "Tone is a post-inverter differential Top Cut control (250 kOhm log "
+            "and 0.005 uF bridged between the two EL84 grid-drive lines after the "
+            "0.05 uF coupling capacitors CC1 and CC2, JMI OS/008) — not a stack "
+            "fed from one stage. No lab model.",
     "ac15": "Top Cut is a differential control — 250 kOhm and 0.005 uF across the two "
             "phase-inverter outputs — not a stack fed from one stage. The Vibrato "
             "channel's switched TONE I / TONE II voicing network is annotation only. "
@@ -349,6 +380,11 @@ UNCHECKED_NETWORKS = {
     "g12:channel 1": "James PEC board, but the channel-1 coupler feeds the Intensity "
                      "rheostat and the CL1110-M LDR before the board input, so the "
                      "coupler does not land on the board. Channel 2 is walked.",
+    "5c8": "Plate-driven two-knob Treble/Bass network off V3 (6J5) plate (both pages): "
+           "250 pF feeds the 1 MOhm Treble pot (0.005 uF shunt to ground, wiper to V4A "
+           "grid), while 0.05 uF feeds a 1 MOhm leak to ground and two series 250 kOhm "
+           "resistors into V4A grid whose midpoint drops through 47 kOhm into 0.005 uF "
+           "shunted by the 2 MOhm Bass rheostat (CW lug open). No lab model.",
     "5d8": "Wide-panel tweed cathode-follower treble/bass network (Fender drawing F-ED): "
            "220 pF feeds the 1 MOhm Treble pot (0.003 uF shunt to ground), while 0.1 uF feeds "
            "a 270 kOhm leak and a 270 kOhm series resistor into a 2 MOhm Bass pot bridged by "
@@ -414,6 +450,11 @@ UNCHECKED_NETWORKS = {
              "bridged by 0.001 uF and 0.01 uF over 22 kOhm, 470 pF into 1 MOhm Treble "
              "over 0.0047 uF, 120 kOhm wiper link; Ampeg 5-67 sheet). Not yet added "
              "to the site's James lab preset table in site/src/lib/corpus.js.",
+    "b15s": "Two identical passive PEC NO. 6470000 James Bass + Treble networks (one per "
+            "channel, after V1B and V2B: 220 kOhm into 1 MOhm log Bass bridged by 0.001 uF "
+            "and 0.01 uF over 22 kOhm, 470 pF into 1 MOhm log Treble over 0.0047 uF, "
+            "120 kOhm wiper link; Ampeg DWG. NO. 06400). Not yet added to the site's "
+            "James lab preset table in site/src/lib/corpus.js.",
     "ac80": "Cathode-follower-driven Top Boost Treble/Bass network (JMI OS/036: "
             "100 kOhm slope R11, 50 pF treble cap C6, 1 MOhm log Treble pot RV2, "
             "two 0.022 uF caps C7/C8, and a 1 MOhm log Bass pot RV3 wired as a "
@@ -425,6 +466,11 @@ UNCHECKED_NETWORKS = {
             "ground across the 10 kOhm foot resistor — the predecessor of the "
             "AC30 Top Boost stack), plus Channel 2's 2 MOhm single-knob blend "
             "(500 pF treble bypass and 0.005 uF cut). No lab model.",
+    "ga30": "Series-rheostat single-knob tone network between the passive 100 kOhm "
+            "mixer and V3A's grid (undated Gibson GA-30 schematic): 250 pF fixed "
+            "treble bypass (C7) in parallel with a 2 MOhm rheostat (VR3, CW lug "
+            "open) in series with 0.05 uF (C6), with no drawn DC grid leak on "
+            "V3A. No lab model.",
 }
 
 

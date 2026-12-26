@@ -1,0 +1,86 @@
+* 5C8 (Wide-panel Tweed Twin-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from Fender "Twin-Amp"
+* Model 5C8, both pages (schematic + layout); no factory drawing reproduced.
+*
+* DC conventions:
+*  - B+1 is driven at the layout page's printed +380 V reservoir node (two
+*    parallel 16 uF · 450 V cans and OT primary centre tap). All downstream
+*    rails and tube-pin voltages are DERIVED by simulation.
+*  - Output-transformer primary winding resistance is not printed on either
+*    page and is omitted here (V5 and V6 plates sit on BP1). Page 2 prints
+*    +370 V at both 6L6/5881 plates (10 V under the +380 V centre tap),
+*    carried via output_plate_chart in voltages.yaml rather than inventing
+*    an unprinted primary resistance.
+*  - The 5U4G full-wave rectifier, standby switch and heater/pilot circuits
+*    ahead of B+1 are omitted.
+*  - V1 and V2 (6SC7) use grid-leak bias: grounded common cathodes (pin 6 -> 0),
+*    5 MOhm grid leaks (RG1..RG4), and tied plates under 250 kOhm loads (RL1,
+*    RL2). Because models/6sc7.inc has no grid-current / contact-potential
+*    model, G1A..G2B sit at 0 V rather than the layout's printed -0.7 V, which
+*    pulls P1 and P2 lower than the printed +65 V (carried as chart: null with
+*    model-limit notes in voltages.yaml).
+*  - V3 (6J5) DC grid return runs through RM1/RM2 (75 kOhm) and the two 1 MOhm
+*    volume pots (VR1, VR2) to ground; modelled as RG3V (1 MOhm, declared in
+*    sch_map.yaml).
+*  - V4A (6SC7) DC grid return runs through the passive tone network (RT3 250k
+*    into RT2 250k + RT1 1M in parallel with RT4 47k + VR4 to ground); modelled
+*    as RG4A (1 MOhm, declared in sch_map.yaml).
+*  - Negative feedback RNF (1 MOhm) returns from the OT secondary hot lead
+*    (DC ground = node 0) to V5's control grid (G5), in parallel with the
+*    paraphase divider RGL1 (250 kOhm) + RPP (6.8 kOhm) to ground.
+*  - DC-open capacitors whose both leads land on named DC nodes (CK1, CK2, CK3,
+*    C11, C12) are included so the schematic equivalence gate tracks them; open
+*    at DC, they move no operating point.
+.include models/6sc7.inc
+.include models/6j5.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 380
+
+* Power-rail droppers — two 10 kOhm resistors (wattages not printed)
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+
+* V1 6SC7 — Instrument channel (tied plates, grounded pin 6, 5 MOhm grid leaks)
+RL1  BP3 P1 250k
+RG1  G1A 0 5meg
+RG2  G1B 0 5meg
+XV1A P1 G1A 0 6SC7
+XV1B P1 G1B 0 6SC7
+
+* V2 6SC7 — Microphone channel (tied plates, grounded pin 6, 5 MOhm grid leaks)
+RL2  BP3 P2 250k
+RG3  G2A 0 5meg
+RG4  G2B 0 5meg
+XV2A P2 G2A 0 6SC7
+XV2B P2 G2B 0 6SC7
+
+* V3 6J5 — Mixer / tone-driver single triode (100 kOhm plate, 1.5 kOhm || 250 uF cathode)
+RL3  BP3 P3 100k
+RG3V G3 0 1meg
+RK1  K3 0 1.5k
+CK1  K3 0 250u
+XV3  P3 G3 K3 6J5
+
+* V4 6SC7 — Paraphase phase inverter (250 kOhm plates, shared 2.5 kOhm || 25 uF cathode)
+RL4  BP3 P4A 250k
+RL5  BP3 P4B 250k
+RG4A G4A 0 1meg
+RK2  K4 0 2.5k
+CK2  K4 0 25u
+XV4A P4A G4A K4 6SC7
+XV4B P4B G4B K4 6SC7
+
+* Paraphase coupling, divider, output grid leaks and negative feedback
+C11  P4A G5 0.05u
+C12  P4B G6 0.05u
+RGL1 G5 G4B 250k
+RPP  G4B 0 6.8k
+RGL2 G6 0 250k
+RNF  G5 0 1meg
+
+* V5, V6 5881 ("6L6 / 5881") — push-pull output, shared 250 Ohm · 10 W cathode
+XV5  BP1 BP2 G5 K56 5881
+XV6  BP1 BP2 G6 K56 5881
+RK3  K56 0 250
+CK3  K56 0 25u

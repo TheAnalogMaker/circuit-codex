@@ -724,7 +724,9 @@ const styleNoBreak = String(m.name_style).replace(/-/g, '‑');
               plates with {loadline.bias === 'cathode'
                 ? (loadline.output_tubes > 1 && loadline.rk_total === loadline.rk_per_tube
                     ? `${loadline.rk_per_tube} Ω cathode resistors (one per tube)`
-                    : `a ${loadline.rk_total} Ω cathode resistor`)
+                    : loadline.output_tubes > 2 && loadline.rk_per_tube === 2 * loadline.rk_total
+                      ? `${loadline.rk_total} Ω cathode resistors (one per pair of output tubes)`
+                      : `a ${loadline.rk_total} Ω cathode resistor`)
                 : `a ${String(loadline.grid_v).replace('-', '−')} V grid bias`} — and marks where the load line
               crosses.{!voltagesMatch && ' Not every figure behind that operating point agrees with a published voltage: the table and notes above say what each one rests on.'}</p>
           )}

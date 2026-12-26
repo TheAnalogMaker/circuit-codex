@@ -169,6 +169,9 @@ winding_labels:          # label -> the transformer terminal it stands for, on a
   HT_B: ht_b             #   sheet that letters a lead instead of drawing its pin
                          #   (ht_a / ht_b / tap / bias; read by UNFED RECTIFIER)
 
+feed_capacitors: [C26]   # capacitors a rectifier takes its AC through, the only
+                         #   ones the UNFED RECTIFIER walk crosses
+
 open_switches:           # switch -> why it rests open: the source draws it open in
   SW3: "mutes the reverb"  #   normal playing, so SHORTED WINDING runs no loop through it
 
@@ -186,9 +189,10 @@ echoes every reconciliation that was applied.
 A declaration in the sheet's own `sch_map.yaml` that names nothing on the sheet
 is a **`STALE DECLARATION`** finding, whichever key it sits under: a `symbols`
 target, an `anchors` terminal, an `element_pins` pair, a `series_bridge`
-designator, a `winding_labels` name, an `open_switches` switch. A `winding_labels` line for a terminal the
-sheet's transformer draws as a pin is stale too, because the label must reach
-the pin. It is named as the stale line it is, with the key and the value that
+designator, a `winding_labels` name, a `feed_capacitors` part, an
+`open_switches` switch. A `winding_labels` line for a terminal the sheet's
+transformer draws as a pin is stale too, because the label must reach the pin.
+So is a `feed_capacitors` line that no rectifier on the sheet needs. It is named as the stale line it is, with the key and the value that
 no longer resolve, and the declaration is not applied.
 
 This matters most for `symbols`, because that key *redirects* the lookup for a
@@ -344,7 +348,12 @@ The walk crosses the same parts as the polarity walk, plus the other diodes of
 the rectifier's own stack or bridge: diodes that share a net that is neither
 ground nor a modelled node, such as a stack's inner joints or a bridge's AC
 corners. It never enters ground or a DC node, because a rectifier's AC side is
-never one. It is **fed** when it reaches either of these:
+never one. It does not cross a capacitor, because an unrelated one could then
+stand in for a missing winding lead. Where the source does feed a rectifier
+through a capacitor, as the B-15S feeds its bias diode through C26, the sheet's
+`sch_map.yaml` names that part under `feed_capacitors`. The named parts are
+tried only when the rectifier is not fed without them, and `--report` lists each
+one with the rectifier it feeds. The rectifier is **fed** when it reaches either of these:
 
 - a `cx:PT` pin other than the centre tap;
 - a global label that the sheet's `sch_map.yaml` declares under
@@ -406,21 +415,26 @@ The shorted-winding cases plant four faults, and each must add a
 
 The same three sheets as committed must add none.
 
-The rectifier-feed cases plant three faults, and each must add an
+The rectifier-feed cases plant four faults, and each must add an
 `UNFED RECTIFIER`:
 - the 6G5's `HT_A` label at the rectifier leg moved off its wire, which is the
   base sheet's own fault;
 - the same label at the transformer end moved off instead, so the leg's `HT_A`
   names a pin it never reaches;
-- the 5F4's bias rectifier cut off from its tap.
+- the 5F4's bias rectifier cut off from its tap;
+- the B-15S's bias feed label moved off C26, so the declared capacitor leads
+  nowhere.
 
-Six rectifiers as committed must come back fed, or walked through their leg:
+Seven rectifiers as committed must come back fed, or walked through their leg:
 the 6G5's HT leg, one of its inner diodes and its bias rectifier; the 5F4's
 bias rectifier through RB1; the JTM45's through its declared `HT_B` label;
-and the AB763-Twin's through its declared `BIAS TAP` label. Two declaration
-cases follow. The JTM45 with its `winding_labels` removed must read UNFED,
+the AB763-Twin's through its declared `BIAS TAP` label; and the B-15S's through
+its declared feed capacitor. Six declaration cases follow. The JTM45 with its `winding_labels` removed must read UNFED,
 because a label never counts by its name. The 6G5 declaring `HT_A: ht_a`, a
 terminal its transformer draws as a pin, must be a `STALE DECLARATION`. The
+B-15S with its `feed_capacitors` removed must read UNFED, and three extra
+`feed_capacitors` lines must each be stale: a resistor, a filter capacitor that
+feeds nothing, and a capacitor on the 5F4, whose rectifier needs none. The
 run ends by printing its case count, split by class.
 
 ## CI
