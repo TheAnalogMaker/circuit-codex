@@ -9,6 +9,7 @@ below. All were new to the archive and were compared before they were published.
 2. The same reader then compared that transcript with our schematic, parts list,
    netlist, voltages and text.
 3. The drawn connections were compared with the factory drawing again, separately.
+   From the Pro 5B5 section onwards, this second look covered only the largest corrections.
 4. The findings that held were fixed, and every automatic check was run.
 
 ## Limits
