@@ -308,17 +308,31 @@ models:
     years: { start: 1962, end: 1967 }
     wattage: 25
     output: "push-pull 2×7591"
-    tubes: null
+    tubes: [6EU7, 6EU7, 6EU7, 12AU7, 7591, 7591, 12AU7, 6EU7, 0A2]
     key_change: >-
-      The GA-30 name carried into the 1960s with reverb and tremolo added, and
-      with the same output valves as the last Les Paul amplifier: a pair of
-      7591s for 25 W, ahead of 6EU7 and 12AU7 twin triodes. It has a 12-inch
-      and a 10-inch speaker. From late 1963 each channel gained its own bass
-      and treble in place of a single tone control. No valve list is claimed:
-      the reference used gives the rectifier as "0A2/5AR4", which does not
-      settle which was fitted.
-    circuit_ref: null
+      The GA-30 name carried into the 1960s with spring reverb and optical
+      tremolo added, built around a fixed-bias pair of 7591s for 25 W behind
+      silicon full-wave rectifiers (D2A/D2B) driving a 12-inch and a 10-inch
+      8 Ω speaker in series. Four 6EU7s and two 12AU7s cover two independent
+      channels (each with Bass, bridged-T Mid, Loudness and plate-to-cathode
+      Treble), a cathodyne phase inverter ahead of a 12AU7 push-pull driver
+      pair, three reverb stages and the tremolo, while a cold-cathode 0A2
+      glow-discharge tube regulates +150 V for the tremolo oscillator and
+      optical lamp driver. The Blue Book reference says each channel gained its
+      own bass and treble in late 1963, in place of a single tone control; the
+      undated drawing used here has the separate controls.
+    circuit_ref: "ga30rvt"
     sources:
+      - desc: >-
+          Gibson, undated factory schematic titled "GA-30RVT". Supplies the
+          nine-tube chassis layout (V1–V3 and V8 6EU7, V4 and V7 12AU7, V5 and
+          V6 7591, V9 0A2), full component designators R1–R75 and C1–C43,
+          silicon HV rectifiers (D2A/D2B DI-57) and −18.4 V fixed-bias supply
+          (D1 DI-71B), transformers T1 TF-100P, T2 TF-P-6417-1 and T3 TF-E-6400,
+          choke L1 TF-3021-H, 10-inch and 12-inch 8 Ω speakers in series with
+          Monitor Jack, and annotated DC working voltages (+400 to −18.4 V).
+          Archived at Schematic Heaven.
+        url: "https://schematicheaven.net/gibsonamps/ga30rvt.pdf"
       - desc: >-
           Blue Book of Guitar Values, "Gibson Electric Tube Amplifiers: GA
           (GA-25 - GA-50) Series". Supplies the GA-30RVT Invader's 25 W rating,

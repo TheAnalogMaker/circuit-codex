@@ -378,3 +378,18 @@ Fixed:
 Open: the direction of the controls and which output tube is V5 are our reading. The new 12DW7 model
 was checked against the data sheet; its high-gain half is on pins 6 to 8. One of the printed voltages is
 15 % from the simulation, and the rest are closer.
+
+### GA-30RVT Invader (Gibson schematic, one page, no layout)
+
+Fixed:
+
+- Both neon lamps were drawn lit together. The mains switch lights one on standby and the other when the
+  amp is on.
+- The internal tremolo trimmer worked backwards: clockwise dimmed the lamp. The sheet marks no direction,
+  so this is our reading.
+- The sheet prints 8 V at the phase inverter's grid, where 45 to 50 V is expected. Our explanation, a
+  100 kΩ meter, was wrong: it would read under 1 V. The page now gives a meter as one possible cause.
+- Two winding resistances are marked as our estimates.
+
+Open: the taper of the Treble controls differs between the schematic and the parts list. The new 0A2
+regulator model was checked against RCA's data sheet. It has no starting voltage, and its page now says so.

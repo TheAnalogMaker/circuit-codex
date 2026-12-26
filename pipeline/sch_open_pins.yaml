@@ -295,4 +295,22 @@ amps:
       added: 2026-12-25
     - pin: SW1f.4
       reason: "The G contact of SW1 section f (foot of C13) is blank on DWG. NO. 06400; only B is wired."
+  ga30rvt:
+    - pin: R6.3
+      reason: "Channel I Bass (R6, 10 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: the CW lug sits at C3/C4, the wiper feeds R7/R8, and the CCW lug is left open."
+      added: 2026-12-25
+    - pin: R74.1
+      reason: "Channel I Mid (R74, 250 kΩ audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: C6 feeds the wiper, the CCW lug is grounded, and the CW lug is left open."
+      added: 2026-12-25
+    - pin: R75.1
+      reason: "Channel II Mid (R75, 250 kΩ audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: C20 feeds the wiper, the CCW lug is grounded, and the CW lug is left open."
+      added: 2026-12-25
+    - pin: R72.3
+      reason: "Tremolo Frequency (R72, 1.5 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: R71 feeds the wiper, the CW lug returns through foot switch SW3 to ground, and the CCW lug is left open."
+      added: 2026-12-25
+    - pin: R66.3
+      reason: "Lamp-current control R66 (500 Ω wirewound) is drawn as a rheostat on Gibson's GA-30RVT sheet: V7B's cathode connects to the wiper, one lug is grounded and the other is left open."
+      added: 2026-12-25
+    - pin: PL2.2
+      reason: "Neon lamp NE2 hangs on the standby throw of SW1c; the switch symbol has two pins, so the second throw is drawn as an open wire end beside its contact."
       added: 2026-12-25
