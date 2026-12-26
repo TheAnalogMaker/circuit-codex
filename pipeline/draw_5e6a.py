@@ -58,12 +58,20 @@ def series_hl(lib, ref, val, x, y, lx, ly):
 # ---- V1 12AY7, two channels, shared 820R/250u cathode --------------------
 # No grid stoppers on this drawing: each jack tip runs straight to its grid
 # with a 1 MEG leak to ground.
+# Both pages draw a switch contact from ground to each jack's tip. JA, on pin 7,
+# is the left-hand jack of the layout page and the bright channel's.
 for ch, (y, jack, gref, pref, plref, cref, vref, mref, unit) in enumerate([
-        (82, "CH-A", "RG1", "V1A", "RL1", "CC1", "VR1", "RM1", 1),
-        (126, "CH-B", "RG2", "V1B", "RL2", "CC2", "VR2", "RM2", 2)]):
-    s.glabel(jack, 26, y, 180)
+        (82, "JA", "RG1", "V1A", "RL1", "CC1", "VR1", "RM1", 1),
+        (126, "JB", "RG2", "V1B", "RL2", "CC2", "VR2", "RM2", 2)]):
+    j = s.jack_sw(jack, "input", 20, y + 2.54, mirror=True, lx=-6.0)
     t = s.triode(pref, "12AY7", 49.53, y, unit=unit)
-    s.wire(26, y, t["g"][0], y)
+    s.wire(j["tip"][0], y, t["g"][0], y)
+    jx, jy = j["sleeve"]
+    s.wire(jx, j["norm"][1], jx + 2.5, j["norm"][1])
+    s.wire(jx + 2.5, j["norm"][1], jx + 2.5, jy)
+    s.wire(jx, jy, jx + 2.5, jy)
+    s.junction(jx + 2.5, jy)
+    s.gnd(jx + 2.5, jy)
     s.junction(t["g"][0] - 3.81, y)
     s.sym("R", gref, "1M", t["g"][0] - 3.81, y + 3.81)
     s.gnd(t["g"][0] - 3.81, y + 7.62)
@@ -164,9 +172,11 @@ s.wire(137, 119.5, sl, 119.5)
 s.wire(sr, 119.5, 149, 119.5)
 s.junction(149, 119.5)                  # N2: injected at the bass wiper
 s.wire(149, 119.5, 149, 132.5)
-s.sym("POT", "VR4", "1M bass", 143.92, 132.5, lx=7.6, ly=-2.5)
-s.gnd(143.92, 128.69, 90)               # one end lug grounded outright
-s.sym("C", "CBS", ".005u", 143.92, 140.12)  # the other end lug -> .005 -> gnd
+# Mirrored, so pin 1 (clockwise) is the lower end: the layout page grounds the
+# Bass control's left lug, as on both volumes, and takes the right one to .005.
+s.sym("POT", "VR4", "1M bass", 143.92, 132.5, mirror="x", lx=7.6, ly=-2.5)
+s.gnd(143.92, 128.69, 90)               # counter-clockwise lug grounded outright
+s.sym("C", "CBS", ".005u", 143.92, 140.12)  # clockwise lug -> .005 -> gnd
 s.gnd(143.92, 143.93)
 # N2 -> 220k -> the Treble wiper (the driver's grid)
 rol, ror = s.series_h("R", "RTO", "220k", 156, 119.5)
@@ -281,6 +291,17 @@ s.glabel("SPKR", 287.43, 107.46, 0)
 s.wire(284.89, 112.54, 287.43, 112.54)
 s.glabel("GND", 287.43, 112.54, 0)
 
+# Speaker jack: its switch contact shorts the output when nothing is plugged in.
+sj = s.jack_sw("SPK", "speaker", 268.0, 152.0)
+s.wire(255.0, sj["tip"][1], sj["tip"][0], sj["tip"][1])
+s.glabel("SPKR", 255.0, sj["tip"][1], 180)
+jx, jy = sj["sleeve"]
+s.wire(jx, sj["norm"][1], jx - 2.5, sj["norm"][1])
+s.wire(jx - 2.5, sj["norm"][1], jx - 2.5, jy)
+s.wire(jx, jy, jx - 2.5, jy)
+s.junction(jx - 2.5, jy)
+s.gnd(jx - 2.5, jy)
+
 # ---- power supply: two 5U4GA in parallel, choke, two droppers ------------
 # Each HT end feeds one plate of EACH rectifier (the drawing's parallel pair);
 # the four sections' cathodes are the two filaments, tied together as B+.
@@ -361,9 +382,9 @@ s.gnd(pt["ht_ct"][0] + 12, pt["ht_ct"][1], 0)
 s.wire(pt["ht_b"][0], pt["ht_b"][1], pt["ht_b"][0] + 4, pt["ht_b"][1])
 s.glabel("HT_B", pt["ht_b"][0] + 4, pt["ht_b"][1], 0)
 
-s.note("No grid stoppers on this drawing; each jack tip runs straight to its grid")
+s.note("No grid stoppers on this drawing; each jack tip runs straight to its grid. Each jack's contact grounds its tip when nothing is plugged in")
 s.note("C8 (47 pF) is lettered on the layout page across the Treble control; the schematic page does not draw it")
 s.write(OUT, [
-    "Heaters, mains switch, fuse, ground and standby switches and the two 0.05 uF bypass caps omitted — see the sources list",
+    "Heaters, mains switch, fuse, ground and standby switches, pilot lamp, the 5 V and 6.3 V windings, the four speakers and the two 0.05 µF bypass caps omitted — see the parts list and notes",
 ])
 print(f"wrote {OUT}")

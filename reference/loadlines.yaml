@@ -614,10 +614,10 @@ stages:
   output_tubes: 2
   config: push-pull
   bias: fixed
-  plate_node: BP2
-  plate_v: 409.829
+  plate_node: PL
+  plate_v: 404.828
   screen_node: BP2
-  screen_v: 409.829
+  screen_v: 409.834
   cathode_node: '0'
   cathode_v: 0.0
   rk_total: null
@@ -630,9 +630,10 @@ stages:
   grid_supply_note: null
   ot_primary_z: null
   ot_primary_approx: false
-  ot_primary_note: no number printed — Push-pull output into four 10-inch speakers
-  sim_ip_ma: 40.3964
-  sim_ig2_ma: 1.9566
+  ot_primary_note: no number printed — Push-pull output into four speakers in parallel; neither page prints
+    their size or impedance
+  sim_ip_ma: 40.3748
+  sim_ig2_ma: 1.9568
 - amp: '5e8a'
   name_style: Low-Power Tweed Twin-style
   tube: '5881'
