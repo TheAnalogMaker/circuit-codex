@@ -268,3 +268,16 @@ The connections and part values match both pages. Fixed:
 
 Open: the first figure of that +92 V could be an 8. On the layout two wires brush the middle lugs of the
 controls; the schematic shows that they do not join.
+
+### Bassman 5B6 (undated Fender sheets, schematic and layout)
+
+The drawn circuit matches the schematic page. Fixed:
+
+- Three pins of the plug between the control panel and the chassis were listed in the wrong order.
+- We gave the output tubes' cathode voltage as 37 V and called it a factory error. The first digit is
+  blotted and reads as 2 or 3. The page now gives both readings, and 27 V fits the circuit better.
+
+Open: the pages do not agree about the Volume control. The schematic feeds the end of the track and takes
+the signal from the wiper; the layout and its control panel sketch do the opposite. We follow the
+schematic. The mains capacitor is 0.05 µF on one page and 0.1 µF on the other, and the layout has one
+extra 0.1 µF capacitor that the schematic leaves out.

@@ -1,0 +1,79 @@
+* 5B6 (TV-front / Wide-panel Tweed Bassman-style) — DC operating-point netlist
+* Circuit Codex — CC-BY-SA 4.0. Independently drawn from Fender's "BASSMAN
+* SCHEMATIC" (page 1) and "FENDER 'BASSMAN' AMPLIFIER PARTS LAYOUT" (page 2;
+* see meta.yaml); no drawing reproduced.
+*
+* DC conventions:
+*  - B+1 driven at 400 V, the figure printed beside the reservoir eyelet and
+*    5U4G pin 8 on page 2. The 5U4G rectifier and power transformer are not
+*    modelled; every downstream node is DERIVED by simulation.
+*  - Output-transformer primary DCR is omitted (5881 plates sit on BP1 in
+*    simulation; page 2 prints +390 V on both plates against +400 V at B+1,
+*    which is roughly 10 V drop across each half-primary).
+*  - V1 (6SC7) straps its two plates (pins 2 and 5) to the shared 250 kOhm
+*    plate load RL1 (unlabelled on page 1, printed "250K Ohm" on page 2) and
+*    shares common cathode pin 6 on 2500 Ohm || 250 uF. Inputs are modelled
+*    with nothing plugged in: both switched input jacks short their tips to
+*    ground, so both 6SC7 grids sit at node 0 and the two 2 MOhm leaks (RG1,
+*    RG2) are shorted out and omitted here.
+*  - V2 (6SL7GT) is a paraphase phase inverter with separate cathodes:
+*    V2A (pins 4-5-6) drives V3 and the 250 kOhm / 6.8 kOhm paraphase divider;
+*    its 5000 Ohm || 25 uF cathode network returns to node NFB (the junction of
+*    RFB1 6.8 kOhm from the grounded OT secondary and RFB2 25 Ohm to ground).
+*    V2B (pins 1-2-3) is the inverting half with 5000 Ohm || 25 uF straight to
+*    ground.
+*  - V2A's grid (G2A) returns to ground through the 1 MOhm Volume pot VR2
+*    (modelled at its DC resistance to ground with wiper near top: 1 MOhm; in
+*    the control-panel wiring the grid is on the end lug, also 1 MOhm).
+*  - No grid-current model is carried, so G2A, G2B, G3 and G4 idle at 0 V.
+*  - DC-open interstage couplers whose leads both sit on named DC nodes (CC2,
+*    CC3) are included for routing completeness.
+.include models/6sc7.inc
+.include models/6sl7gt.inc
+.include models/5881.inc
+
+VBP1 BP1 0 DC 400
+
+* rail droppers — two 10 kOhm resistors (4 x 16 uF / 450 V cans: 2 parallel on B+1)
+RD1 BP1 BP2 10k
+RD2 BP2 BP3 10k
+
+* V1 6SC7 — paralleled plates (pins 2+5), common cathode (pin 6), grids grounded
+* via the closed input-jack shunt contacts when unplugged
+RL1 BP3 P1 250k
+XV1A P1 0 K1 6SC7
+XV1B P1 0 K1 6SC7
+RK1 K1 0 2500
+CK1 K1 0 250u
+
+* V2A 6SL7GT driver half (pins 4-5-6) — cathode returns to NFB junction
+RL2A BP3 P2A 250k
+XV2A P2A G2A K2A 6SL7GT
+RVOL G2A 0 1meg
+RK2A K2A NFB 5000
+CK2A K2A NFB 25u
+
+* cathode NFB divider from OT secondary hot (0 V at DC) to ground
+RFB1 NFB 0 6800
+RFB2 NFB 0 25
+
+* V2B 6SL7GT inverting half (pins 1-2-3) — cathode straight to ground
+RL2B BP3 P2B 250k
+XV2B P2B G2B K2B 6SL7GT
+RK2B K2B 0 5000
+CK2B K2B 0 25u
+
+* paraphase divider (250 kOhm / 6.8 kOhm) and V4 grid leak (250 kOhm)
+RGL1 G3 G2B 250k
+RPP G2B 0 6800
+RGL2 G4 0 250k
+
+* V3/V4 5881 push-pull pair — shared 250 Ohm · 10 W cathode || 25 uF · 25 V
+XV3 BP1 BP2 G3 KOUT 5881
+XV4 BP1 BP2 G4 KOUT 5881
+RKOUT KOUT 0 250
+CKOUT KOUT 0 25u
+
+* DC-open interstage couplers (both leads on named DC nodes)
+CC2 P2A G3 0.1u
+CC3 P2B G4 0.1u
