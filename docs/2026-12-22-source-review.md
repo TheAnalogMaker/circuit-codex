@@ -51,3 +51,11 @@ Every one of the 18 needed at least one correction. No simulated voltage moved.
 - `ab165` V1 pin 6 (+260 or +220) and V2 pin 1 (+280 or +260): the two factory pages disagree.
 - `5f10` 12AX7 pins 4 and 5: the scan is too coarse to see the heater tie.
 - `jtm45`: one crude schematic, no layout, several illegible values.
+
+## Later correction, 2026-12-25: Bass and Presence controls
+
+The comparison above missed controls that were drawn backwards on two schematics: Bass and Presence on the
+5E4-A, and Bass on the 5F4. The layout pages show the ground on the counter-clockwise
+lug of Bass and the 0.005 µF capacitor on the clockwise lug. On the 5E4-A, the clockwise lug of Presence
+goes to the driver's cathode. The board drawings were already right. Only these controls were compared again
+on 2026-12-25; the rest of the comparison is from 2026-12-22.
