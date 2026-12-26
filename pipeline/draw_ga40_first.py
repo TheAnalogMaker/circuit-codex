@@ -8,11 +8,11 @@ traced.
 Socket order and tube types (factory tube-location strip V1–V8):
   V1 (6SJ7, 8N):      Microphone preamp (g3 pin 3 tied to cathode pin 5)
   V2 (6SJ7, 8N):      Instrument preamp (3 shorting jacks via R5–R7)
-  V3 (6SJ7, 8N):      Driver stage (unbypassed R19 receives NFB via R28)
+  V3 (6SJ7, 8N):      Driver stage (unbypassed R19 receives NFB via R29)
   V4 (6SN7GT, 8BD):   V4A cathodyne phase inverter (unit 1, pins 4–6),
                       V4B tremolo oscillator (unit 2, pins 1–3, excluded)
-  V5, V6 (6V6GT, 7AC): Push-pull cathode-biased output pair (shared R27/C15)
-  V7 (6V6GT, 7AC):    Triode-strapped tremolo modulator across L2||C20 (excluded)
+  V5, V6 (6V6GT, 7AC): Push-pull cathode-biased output pair (shared R28/C15)
+  V7 (6V6GT, 7AC):    Triode-strapped tremolo modulator, L2||C20 its load (excluded)
   V8 (5V4G, 5L):      Indirectly heated full-wave rectifier
 """
 from pathlib import Path
@@ -31,13 +31,17 @@ s.note("No DC voltages are printed on the 1954 sheet: bracketed [320 V] is an "
        "excluded; L2 DCR estimated at 700 Ohm).")
 s.note("Clockwise is our reading (unmarked on source): R11 and R12 clockwise "
        "louder, R16 clockwise brighter. R17's leading '4' is faint on the diagram "
-       "but the printed parts list gives 470 kOhm for R15, R17, R25, R26 and R28.")
-s.note("S3a/S3b is a ganged 2-pole 3-position Tremolo Frequency switch drawn at "
-       "position 1 (full ladder R31–R36; taps at R31/R32, R32/R33 and R34/R35, "
-       "R35/R36; factory sheet also grounds R36 foot). S2 closes in ON to short R30.")
-s.note("Not drawn: T1's grounded shield, 5 V rectifier heater winding (5V4G pins 2 "
-       "and 8), 6.3 V heater bus (whose centre tap ties to K56 to elevate heaters), "
-       "and 6SJ7 suppressor-to-cathode strap (pin 3 tied to pin 5 on V1–V3).")
+       "but the printed parts list gives 470 kOhm for R15, R17, R25, R26 and R29.")
+s.note("S3a/S3b is the ganged three-position Tremolo Frequency switch, drawn at "
+       "position 1 (all of R31–R36 in use, the slowest). The arms move together to "
+       "taps 2 (one resistor cut out at each end), then 3 (two cut out); which taps "
+       "pair up is our reading. S3b's arm and R36's foot are both grounded.")
+s.note("R31, R32, R35 and R36 read 390 kOhm in the parts list, but the second digit "
+       "is ragged and 330 kOhm is possible. S2 (the remote control) closes for ON "
+       "and shorts R30.")
+s.note("Not drawn: T1's grounded shield, the 5 V rectifier heater winding (5V4G pins 2 "
+       "and 8), the 6.3 V winding and heaters (its centre tap joins the V5/V6 "
+       "cathodes, flag K56), and the 6SJ7 suppressor-to-cathode straps (pin 3 to 5).")
 
 # ================= V1 (6SJ7) MICROPHONE CHANNEL ======================
 Y1 = 54.0
@@ -190,21 +194,21 @@ s.wire(162.0, Y3 + 3.81, 162.0, YT_LO)
 v3 = s.pentode("V3", "6SJ7", 206.0, Y3)
 s.wire(167.08, Y3, v3["g1"][0], Y3)
 
-# V3 unbypassed cathode: R19 (1k 1W) to GND + R28 (470k) NFB return
+# V3 unbypassed cathode: R19 (1k 1W) to GND + R29 (470k) NFB return
 s.wire(206.0, v3["k"][1], 206.0, Y3 + 14.0)
 s.junction(206.0, Y3 + 14.0)
 s.wire(206.0, Y3 + 14.0, 206.0, Y3 + 19.19)
 s.sym("R", "R19", "1k 1W", 206.0, Y3 + 23.0)
 s.gnd(206.0, Y3 + 26.81)
-# NFB tap from V3 cathode down to y=122 -> R28 (470k) -> SPKR_NFB
+# NFB tap from V3 cathode down to y=122 -> R29 (470k) -> SPKR_NFB
 s.wire(206.0, Y3 + 14.0, 196.0, Y3 + 14.0)
 s.wire(196.0, Y3 + 14.0, 196.0, 122.0)
-r28l, r28r = s.series_h("R", "R28", "470k", 214.0, 122.0)
-s.wire(196.0, 122.0, r28l, 122.0)
-s.wire(r28r, 122.0, 228.0, 122.0)
+r29l, r29r = s.series_h("R", "R29", "470k", 214.0, 122.0)
+s.wire(196.0, 122.0, r29l, 122.0)
+s.wire(r29r, 122.0, 228.0, 122.0)
 s.glabel("SPKR_NFB", 228.0, 122.0, 0)
 
-# V3 screen: C9 .05u to GND, R22 1M to B+2
+# V3 screen: C9 .05u to GND, R21 1M to B+2
 sx3, sy3 = v3["g2"]
 s.wire(sx3, sy3, 226.0, sy3)
 s.junction(226.0, sy3)
@@ -212,7 +216,7 @@ s.wire(226.0, sy3, 226.0, sy3 + 4.19)
 s.sym("C", "C9", ".05u", 226.0, sy3 + 8.0)
 s.gnd(226.0, sy3 + 11.81)
 s.wire(226.0, sy3, 226.0, sy3 - 4.19)
-s.sym("R", "R22", "1M", 226.0, sy3 - 8.0)
+s.sym("R", "R21", "1M", 226.0, sy3 - 8.0)
 s.wire(226.0, sy3 - 11.81, 226.0, sy3 - 14.5)
 s.glabel("B+2", 226.0, sy3 - 14.5, 90)
 
@@ -233,9 +237,9 @@ s.wire(206.0, TEE3, c12l, TEE3)
 s.wire(c12r, TEE3, 258.0, TEE3)
 s.wire(258.0, TEE3, 258.0, Y3)
 s.junction(258.0, Y3)
-# R21 1M grid leak straight to GND (un-bootstrapped per 1954 sheet)
+# R22 1M grid leak straight to GND (un-bootstrapped per 1954 sheet)
 s.wire(258.0, Y3, 258.0, Y3 + 6.19)
-s.sym("R", "R21", "1M", 258.0, Y3 + 10.0)
+s.sym("R", "R22", "1M", 258.0, Y3 + 10.0)
 s.gnd(258.0, Y3 + 13.81)
 
 v4a = s.triode("V4A", "6SN7GT", 276.0, Y3, unit=1)
@@ -287,7 +291,7 @@ s.wire(320.0, Y6, v6["g1"][0], Y6)
 s.wire(v6["g2"][0], v6["g2"][1], v6["g2"][0] + 6.0, v6["g2"][1])
 s.glabel("SG56", v6["g2"][0] + 6.0, v6["g2"][1], 0)
 
-# Shared cathode bus K56: V5.k -> down along x=338 -> V6.k -> R27 (150 10W) || C15 (20u 25V)
+# Shared cathode bus K56: V5.k -> down along x=338 -> V6.k -> R28 (150 10W) || C15 (20u 25V)
 s.wire(352.0, v5["k"][1], 352.0, 74.0)
 s.wire(352.0, 74.0, 338.0, 74.0)
 s.wire(338.0, 74.0, 338.0, 126.0)
@@ -298,7 +302,7 @@ s.junction(352.0, 126.0)
 s.wire(338.0, 126.0, 338.0, 134.0)
 s.glabel("K56", 338.0, 134.0, 270)
 s.wire(352.0, 126.0, 352.0, 129.0)
-s.shunt_rc("R27", "150 10W", "C15", "20u", 352.0, 129.0, dx=9.5)
+s.shunt_rc("R28", "150 10W", "C15", "20u", 352.0, 129.0, dx=9.5)
 
 # Output transformer T2 (Z3533, 10k : 5-8R)
 TX, TY = 404.0, 88.0
@@ -328,118 +332,119 @@ s.gnd(TX + 15.0, TY + 7.5)
 
 
 # ======== SCREEN-CHOKE TREMOLO (V4B, V7, L2, C20, S2, S3a/S3b) =======
-YT = 208.0
+# Loop as the 1954 sheet wires it: V4B plate -> C19 -> V7 grid; V7 plate+screen
+# (the output screens' node) -> C18 -> S3a -> R31..R33 -> V4B grid -> R34..R36
+# -> ground. C18's lead HOPS V4B's plate line on the source: not a joint.
+YT = 202.48
 s.caption("Screen-choke tremolo (excluded from DC model) — V4B (6SN7GT), "
           "V7 (6V6GT), L2 (30 H) || C20 (40 µF), S2, S3a/S3b",
-          12, 156, 1.45)
+          12, 154, 1.45)
 
-# V4B (1/2 6SN7GT, unit 2, pins 1–3) at (120, YT)
-V4BX = 120.0
+# Frequency ladder R31–R36, one step (10.16 mm) per resistor. Taps 1/2/3 are
+# the switch contacts; S3a and S3b are drawn at rest on contact 1, each as an
+# open contact across the resistor that contact 2 cuts out.
+LADX, SW3X, Y_FB, STEP = 30.0, 46.0, 172.0, 10.16
+for i, (ref, val) in enumerate([("R31", "390k"), ("R32", "390k"), ("R33", "1M"),
+                                ("R34", "1M"), ("R35", "390k"), ("R36", "390k")]):
+    yt = Y_FB + i * STEP
+    s.wire(LADX, yt, LADX, yt + 1.27)
+    s.sym("R", ref, val, LADX, yt + STEP / 2)
+    s.wire(LADX, yt + STEP - 1.27, LADX, yt + STEP)
+Y_TAP2A, Y_TAP2B, Y_FOOT = Y_FB + STEP, Y_FB + 5 * STEP, Y_FB + 6 * STEP
+for lab, yl in [("1", Y_FB), ("2", Y_TAP2A), ("3", Y_FB + 2 * STEP),
+                ("3", Y_FB + 4 * STEP), ("2", Y_TAP2B), ("1", Y_FOOT)]:
+    s.text(lab, LADX - 5.0, yl, 1.45)
+for yl in (Y_FB + 2 * STEP, Y_FB + 4 * STEP):       # contact 3 stubs
+    s.junction(LADX, yl)
+s.sym("SWITCH", "S3a", "Freq", SW3X, Y_FB + STEP / 2, rot=90, lx=3.6, ly=-1.6)
+s.junction(SW3X, Y_FB)
+s.wire(LADX, Y_FB, SW3X, Y_FB)
+s.junction(LADX, Y_TAP2A)
+s.wire(LADX, Y_TAP2A, SW3X, Y_TAP2A)
+s.sym("SWITCH", "S3b", "Freq", SW3X, Y_FOOT - STEP / 2, rot=90, lx=3.6, ly=-1.6)
+s.junction(LADX, Y_TAP2B)
+s.wire(LADX, Y_TAP2B, SW3X, Y_TAP2B)
+s.junction(LADX, Y_FOOT)
+s.wire(LADX, Y_FOOT, SW3X, Y_FOOT)
+s.gnd(LADX, Y_FOOT)
+
+# V4B (1/2 6SN7GT, unit 2, pins 1–3): grid on the R33/R34 joint
+V4BX = 90.0
 v4b = s.triode("V4B", "6SN7GT", V4BX, YT, unit=2)
+s.junction(LADX, YT)
+s.wire(LADX, YT, v4b["g"][0], YT)
 # Cathode: R37 9.1k 5% to GND
 s.wire(V4BX, v4b["k"][1], V4BX, YT + 11.19)
 s.sym("R", "R37", "9.1k 5%", V4BX, YT + 15.0)
 s.gnd(V4BX, YT + 18.81)
-# Plate: up to Y_P4B = 180 -> R38 (51k 5%) -> B+1
-Y_P4B = 180.0
+# Plate: C19 tee, then R38 (51k 5%) up to B+1, its lead crossing the C18 line
+Y_P4B = 190.0
 s.wire(V4BX, v4b["p"][1], V4BX, Y_P4B)
 s.junction(V4BX, Y_P4B)
-s.sym("R", "R38", "51k 5%", V4BX, Y_P4B - 3.81)
-s.wire(V4BX, Y_P4B - 7.62, V4BX, Y_P4B - 11.0)
-s.glabel("B+1", V4BX, Y_P4B - 11.0, 90)
+s.wire(V4BX, Y_P4B, V4BX, 186.5)
+s.sym("R", "R38", "51k 5%", V4BX, 182.69)
+s.wire(V4BX, 178.88, V4BX, 166.0)
+s.glabel("B+1", V4BX, 166.0, 90)
 
-# Horizontal symmetrical frequency ladder R31–R36 + S3a/S3b (drawn at pos. 1)
-# Top arm (y=180): V4B plate -> S3a -> R31 (330k) -> R32 (330k) -> R33 (1M) -> x=16
-s3al, s3ar = s.switch("S3a", "Freq 1/3", 102.0, Y_P4B, lx=-4.5, ly=-6.4)
-s.wire(V4BX, Y_P4B, s3ar, Y_P4B)
-r31l, r31r = s.series_h("R", "R31", "330k", 82.0, Y_P4B)
-r32l, r32r = s.series_h("R", "R32", "330k", 60.0, Y_P4B)
-r33l, r33r = s.series_h("R", "R33", "1M", 38.0, Y_P4B)
-s.wire(s3al, Y_P4B, r31r, Y_P4B)
-s.wire(r31l, Y_P4B, r32r, Y_P4B)
-s.wire(r32l, Y_P4B, r33r, Y_P4B)
-s.wire(r33l, Y_P4B, 18.0, Y_P4B)
+# Feedback C18 (.02u): V7 plate+screen / L2 cold end (SG56) -> S3a arm
+V7X = 168.0
+c18l, c18r = s.series_h("C", "C18", ".02u", 124.0, Y_FB)
+s.wire(SW3X, Y_FB, c18l, Y_FB)
+s.wire(c18r, Y_FB, V7X, Y_FB)
 
-# Midpoint at (18, YT) feeds V4B grid directly
-Y_BOT_LAD = 232.0
-s.wire(18.0, Y_P4B, 18.0, Y_BOT_LAD)
-s.junction(18.0, YT)
-s.wire(18.0, YT, v4b["g"][0], YT)
+# Drive C19 (.02u): V4B plate -> R39 (2.2M to GND) -> V7 grid
+s.wire(V4BX, Y_P4B, 106.0, Y_P4B)
+s.wire(106.0, Y_P4B, 106.0, YT)
+c19l, c19r = s.series_h("C", "C19", ".02u", 122.0, YT)
+s.wire(106.0, YT, c19l, YT)
+s.wire(c19r, YT, 142.0, YT)
+s.junction(142.0, YT)
+s.wire(142.0, YT, 142.0, YT + 6.19)
+s.sym("R", "R39", "2.2M", 142.0, YT + 10.0)
+s.gnd(142.0, YT + 13.81)
 
-# Bottom arm (y=232): (18, 232) -> R34 (1M) -> R35 (330k) -> R36 (330k) -> S3b -> GND
-r34l, r34r = s.series_h("R", "R34", "1M", 38.0, Y_BOT_LAD)
-r35l, r35r = s.series_h("R", "R35", "330k", 60.0, Y_BOT_LAD)
-r36l, r36r = s.series_h("R", "R36", "330k", 82.0, Y_BOT_LAD)
-s3bl, s3br = s.switch("S3b", "Freq 1/3", 102.0, Y_BOT_LAD, lx=-4.5, ly=-6.4)
-s.wire(18.0, Y_BOT_LAD, r34l, Y_BOT_LAD)
-s.wire(r34r, Y_BOT_LAD, r35l, Y_BOT_LAD)
-s.wire(r35r, Y_BOT_LAD, r36l, Y_BOT_LAD)
-s.wire(r36r, Y_BOT_LAD, s3bl, Y_BOT_LAD)
-s.wire(s3br, Y_BOT_LAD, 110.0, Y_BOT_LAD)
-s.wire(110.0, Y_BOT_LAD, 110.0, Y_BOT_LAD + 4.0)
-s.gnd(110.0, Y_BOT_LAD + 4.0)
-
-# Feedback C18 (.02u): V4B plate -> V7 plate+screen / L2 cold end (SG56)
-c18l, c18r = s.series_h("C", "C18", ".02u", 154.0, Y_P4B)
-s.wire(V4BX, Y_P4B, c18l, Y_P4B)
-s.wire(c18r, Y_P4B, 192.0, Y_P4B)
-
-# Drive C19 (.02u): V4B plate (tap at y=194) -> R39 (2.2M to GND) -> V7 grid
-s.junction(V4BX, 194.0)
-s.wire(V4BX, 194.0, 134.0, 194.0)
-s.wire(134.0, 194.0, 134.0, YT)
-c19l, c19r = s.series_h("C", "C19", ".02u", 148.0, YT)
-s.wire(134.0, YT, c19l, YT)
-s.wire(c19r, YT, 168.0, YT)
-s.junction(168.0, YT)
-s.wire(168.0, YT, 168.0, YT + 6.19)
-s.sym("R", "R39", "2.2M", 168.0, YT + 10.0)
-s.gnd(168.0, YT + 13.81)
-
-# V7 (6V6GT, triode-strapped modulator) at (192, YT)
-V7X = 192.0
+# V7 (6V6GT, triode-strapped modulator): screen (pin 4) tied to plate (pin 3)
 v7 = s.pentode("V7", "6V6GT", V7X, YT)
-s.wire(168.0, YT, v7["g1"][0], YT)
-# Strap V7 screen (pin 4) to V7 plate (pin 3) at (192, Y_P4B)
-s.wire(V7X, v7["p"][1], V7X, Y_P4B)
-s.junction(V7X, Y_P4B)
-s.wire(v7["g2"][0], v7["g2"][1], 210.0, v7["g2"][1])
-s.wire(210.0, v7["g2"][1], 210.0, Y_P4B)
-s.wire(V7X, Y_P4B, 214.0, Y_P4B)
-s.junction(210.0, Y_P4B)
+s.wire(142.0, YT, v7["g1"][0], YT)
+s.wire(V7X, v7["p"][1], V7X, Y_FB)
+s.junction(V7X, Y_FB)
+s.wire(v7["g2"][0], v7["g2"][1], 188.0, v7["g2"][1])
+s.wire(188.0, v7["g2"][1], 188.0, Y_FB)
+s.wire(V7X, Y_FB, 194.0, Y_FB)
+s.junction(188.0, Y_FB)
 
 # SG56 flag + L2 (30H) || C20 (40u 150V) tank -> B+1
-s.junction(214.0, Y_P4B)
-s.wire(214.0, Y_P4B, 214.0, Y_P4B - 12.0)
-s.glabel("SG56", 214.0, Y_P4B - 12.0, 90)
-l2l, l2r = s.choke("L2", "30H", 234.0, Y_P4B)
-s.wire(214.0, Y_P4B, l2l, Y_P4B)
-s.wire(l2r, Y_P4B, 254.0, Y_P4B)
-s.glabel("B+1", 254.0, Y_P4B, 0)
-# C20 (40u 150V) in parallel across L2 (+ on B+1 right side, - on SG56 left side)
-s.junction(220.0, Y_P4B)
-s.junction(248.0, Y_P4B)
-s.wire(220.0, Y_P4B, 220.0, Y_P4B + 14.0)
-s.wire(248.0, Y_P4B, 248.0, Y_P4B + 14.0)
-c20l, c20r = s.series_h("C", "C20", "40u", 234.0, Y_P4B + 14.0)
-s.wire(220.0, Y_P4B + 14.0, c20l, Y_P4B + 14.0)
-s.wire(c20r, Y_P4B + 14.0, 248.0, Y_P4B + 14.0)
+s.junction(194.0, Y_FB)
+s.wire(194.0, Y_FB, 194.0, Y_FB - 6.0)
+s.glabel("SG56", 194.0, Y_FB - 6.0, 90)
+l2l, l2r = s.choke("L2", "30H", 216.0, Y_FB)
+s.wire(194.0, Y_FB, l2l, Y_FB)
+s.wire(l2r, Y_FB, 238.0, Y_FB)
+s.glabel("B+1", 238.0, Y_FB, 0)
+# C20 in parallel across L2 (+ on the B+1 side, - on the SG56 side)
+s.junction(202.0, Y_FB)
+s.junction(230.0, Y_FB)
+s.wire(202.0, Y_FB, 202.0, Y_FB + 14.0)
+s.wire(230.0, Y_FB, 230.0, Y_FB + 14.0)
+c20l, c20r = s.series_h("C", "C20", "40u", 216.0, Y_FB + 14.0)
+s.wire(202.0, Y_FB + 14.0, c20l, Y_FB + 14.0)
+s.wire(c20r, Y_FB + 14.0, 230.0, Y_FB + 14.0)
 
-# V7 cathode -> R30 (1k) || S2 (Tremolo foot switch) -> K56
-s.wire(V7X, v7["k"][1], V7X, 224.0)
-s.junction(V7X, 224.0)
-r30l, r30r = s.series_h("R", "R30", "1k", 214.0, 224.0)
-s.wire(V7X, 224.0, r30l, 224.0)
-s.wire(r30r, 224.0, 234.0, 224.0)
-s.junction(234.0, 224.0)
-s.wire(234.0, 224.0, 244.0, 224.0)
-s.glabel("K56", 244.0, 224.0, 0)
-# S2 in parallel below R30 (open in OFF, closes in ON to short R30 to K56)
-s.wire(V7X, 224.0, V7X, 238.0)
-s2l, s2r = s.switch("S2", "Tremolo", 214.0, 238.0, lx=-4.0, ly=4.2)
-s.wire(V7X, 238.0, s2l, 238.0)
-s.wire(s2r, 238.0, 234.0, 238.0)
-s.wire(234.0, 238.0, 234.0, 224.0)
+# V7 cathode -> R30 (1k) || S2 (tremolo remote control) -> K56
+Y_K7 = YT + 16.0
+s.wire(V7X, v7["k"][1], V7X, Y_K7)
+s.junction(V7X, Y_K7)
+r30l, r30r = s.series_h("R", "R30", "1k", 190.0, Y_K7)
+s.wire(V7X, Y_K7, r30l, Y_K7)
+s.wire(r30r, Y_K7, 210.0, Y_K7)
+s.junction(210.0, Y_K7)
+s.wire(210.0, Y_K7, 220.0, Y_K7)
+s.glabel("K56", 220.0, Y_K7, 0)
+s.wire(V7X, Y_K7, V7X, Y_K7 + 14.0)
+s2l, s2r = s.switch("S2", "Tremolo", 190.0, Y_K7 + 14.0, lx=-4.0, ly=4.2)
+s.wire(V7X, Y_K7 + 14.0, s2l, Y_K7 + 14.0)
+s.wire(s2r, Y_K7 + 14.0, 210.0, Y_K7 + 14.0)
+s.wire(210.0, Y_K7 + 14.0, 210.0, Y_K7)
 
 
 # ================= POWER SUPPLY (T1, V8 5V4G, L1, FILTER) ============
@@ -467,6 +472,7 @@ s.wire(*pl["hi"], PTX, PTY + 18.5)
 s.glabel("HTR_A", PTX, PTY + 18.5, 90)
 s.wire(*pl["lo"], PTX, PTY + 34.5)
 s.glabel("HTR_B", PTX, PTY + 34.5, 270)
+s.text("6.3 V winding, centre tap to K56", PTX + 12.0, PTY + 32.0, 1.3)
 
 # HT secondary -> HT_A, GND (CT), HT_B
 s.wire(*pt["ht_a"], PTX + 12.0, PTY - 5.08)
@@ -511,10 +517,10 @@ s.gnd(434.0, RY + 11.81)
 s.wire(434.0, RY, 434.0, RY - 8.0)
 s.glabel("B+1", 434.0, RY - 8.0, 90)
 
-# R29 (10k 1W) -> B+2: C11 (10u 450V)
-r29l, r29r = s.series_h("R", "R29", "10k 1W", 450.0, RY)
-s.wire(434.0, RY, r29l, RY)
-s.wire(r29r, RY, 466.0, RY)
+# R27 (10k 1W) -> B+2: C11 (10u 450V)
+r27l, r27r = s.series_h("R", "R27", "10k 1W", 450.0, RY)
+s.wire(434.0, RY, r27l, RY)
+s.wire(r27r, RY, 466.0, RY)
 s.junction(466.0, RY)
 s.wire(466.0, RY, 466.0, RY + 4.19)
 s.sym("C", "C11", "10u", 466.0, RY + 8.0)

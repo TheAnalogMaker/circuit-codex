@@ -15,8 +15,8 @@ topology:
   phase_inverter: cathodyne
   tone_stack: single-knob
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V4B: "excluded — tremolo oscillator triode (half of V4 6SN7GT, pins 1–3): forms a two-stage LC-tank tremolo loop with V7, L2 (30 H) || C20 (40 µF), C18/C19 and stepped feedback divider R31–R36 (S3a/S3b); a running oscillator has no static DC point"
-  V7: "excluded — tremolo modulator (triode-strapped 6V6GT, screen pin 4 tied to plate pin 3): modulates the V5/V6 screen supply across L2 (30 H) || C20 (40 µF) when footswitch S2 shorts R30 (1 kΩ) to the V5/V6 cathode bus; excluded alongside V4B from the static audio-path netlist"
+  V4B: "excluded — tremolo oscillator triode (half of V4 6SN7GT, pins 1–3): forms a two-stage LC-tank tremolo loop with V7, L2 (30 H) || C20 (40 µF), C18/C19 and stepped feedback divider R31–R36 (S3a/S3b), which C18 feeds from V7; left out with V7 because the pair runs as an oscillator"
+  V7: "excluded — tremolo modulator (triode-strapped 6V6GT, screen pin 4 tied to plate pin 3): modulates the V5/V6 screen supply across L2 (30 H) || C20 (40 µF) when the remote switch S2 shorts R30 (1 kΩ) to the V5/V6 cathode bus; excluded alongside V4B from the static audio-path netlist"
 lineage:
   derived_from: []
   influenced: []
@@ -24,7 +24,7 @@ conventions:
   designators: sequential   # factory parts list letters R1–R39, C1–C20, L1–L2, T1–T2, V1–V8, S1–S3 (switch sections written S3a, S3b here)
   notation: us
 sources:
-  - desc: "Gibson, factory schematic captioned \"GA40 1954\". Supplies the full tube-location strip (V1 6SJ7 \"Mic Amp\", V2 6SJ7 \"Instr Amp\", V3 6SJ7 \"Driver\", V4 6SN7 \"Phase Inverter — Tremolo\", V5 and V6 6V6GT \"Output\", V7 6V6GT \"Tremolo\", V8 5V4G \"Rectifier\"), the complete component legend (R1–R39 with wattages and tolerances, C1–C20 with voltage ratings, pots R11/R12 500 kΩ audio and R16 2 MΩ linear), transformers T1 GA40P (650 V C.T. at 120 mA, 6.3 V C.T. at 3.25 A, 5 V at 2.0 A) and T2 Z3533 (10,000 Ω primary, 5 to 8 Ω secondary), chokes L1 GA25C (10 H at 120 mA) and L2 E1896 (30 H at 30 mA), mains switch S1, 2 A fuse, remote tremolo footswitch S2, and 3-position ganged frequency switch S3A/S3B. No DC operating voltages and no output wattage are printed on the sheet. Not reproduced here; archived at Schematic Heaven."
+  - desc: "Gibson, factory schematic captioned \"GA40 1954\". Supplies the full tube-location strip (V1 6SJ7 \"Mic Amp\", V2 6SJ7 \"Instr Amp\", V3 6SJ7 \"Driver\", V4 6SN7 \"Phase Inverter — Tremolo\", V5 and V6 6V6GT \"Output\", V7 6V6GT \"Tremolo\", V8 5V4G \"Rectifier\"), the complete component legend (R1–R39 with wattages and tolerances, C1–C20 with voltage ratings, pots R11/R12 500 kΩ audio and R16 2 MΩ linear), transformers T1 GA40P (650 V C.T. at 120 mA, 6.3 V C.T. at 3.25 A, 5 V at 2.0 A) and T2 Z3533 (10,000 Ω primary, 5 to 8 Ω secondary), chokes L1 GA25C (10 H at 120 mA) and L2 E1896 (30 H at 30 mA), mains switch S1, 2 A fuse, tremolo remote control switch S2, and three-position ganged frequency switch S3A/S3B. The ladder resistors R31, R32, R35 and R36 read 390 kΩ, but the second digit is ragged and 330 kΩ is possible. No DC operating voltages and no output wattage are printed on the sheet. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/gibsonamps/ga40_2.pdf"
   - desc: "GuitarPlayer, \"Classic Gear: Gibson Les Paul GA-40 Amp\". Records that the GA-40 Les Paul debuted in 1952 with \"three octal 6SJ7s and one 6SN7\", supplying the 1952 start of this circuit's era bracket."
     url: "https://www.guitarplayer.com/gear/classic-gear-gibson-les-paul-ga-40-amp"

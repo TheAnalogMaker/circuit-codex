@@ -2,7 +2,7 @@
 # factory schematic captioned "GA40 1954" (see meta.yaml). Every resistor
 # (R1–R39), capacitor (C1–C20), transformer (T1–T2), choke (L1–L2) and tube
 # (V1–V8) is cross-checked against the sheet's printed component legend.
-notes: "Factory designators R1–R39, C1–C20, L1–L2, T1–T2, V1–V8 and S1–S3 are preserved; ganged rotary switch sections S3A/S3B are written S3a/S3b here. Input jacks (J1–J4), mains fuse (F1) and pilot lamp (PL1) carry corpus designators where drawn. R17's leading '4' is faint on the schematic diagram, while the printed parts list explicitly specifies R15, R17, R25, R26, R28 as 470 kΩ · ½ W."
+notes: "Factory designators R1–R39, C1–C20, L1–L2, T1–T2, V1–V8 and S1–S3 are preserved; ganged rotary switch sections S3A/S3B are written S3a/S3b here. The sheet prints no pin numbers for the stages; pins here come from the tube data sheets, and which half of the 6SN7 does which job is our choice. R31, R32, R35 and R36 read 390 kΩ in the parts list, but the second digit is ragged and 330 kΩ is possible. Input jacks (J1–J4), mains fuse (F1) and pilot lamp (PL1) carry corpus designators where drawn. R17's leading '4' is faint on the schematic diagram, while the printed parts list explicitly specifies R15, R17, R25, R26, R29 as 470 kΩ · ½ W."
 items:
   # --- bottles (tube-location strip V1–V8) ---
   - { ref: V1, part: "Preamp tube", value: "6SJ7", role: "Microphone channel sharp-cutoff pentode preamp (8N basing; g3 pin 3 tied to cathode pin 5)" }
@@ -20,9 +20,9 @@ items:
   - { ref: L2, part: "Filter choke", value: "30 H", role: "Tremolo screen-modulation choke (E1896, 30 H at 30 mA) between B+1 and V5/V6 screens / V7 plate+screen, shunted by C20 (40 µF)" }
   - { ref: F1, part: "Fuse", value: "2 A", role: "Mains fuse in lower primary lead" }
   - { ref: S1, part: "Switch", value: "SPST", role: "Mains power switch in upper primary lead" }
-  - { ref: S2, part: "Foot switch", value: "SPST", role: "\"Tremolo\" remote control switch: open in OFF, closes in ON to short R30 (1 kΩ) and tie V7 cathode directly to V5/V6 cathodes" }
-  - { ref: S3a, part: "Switch section", value: "3-position", role: "Upper deck of ganged 2-pole 3-position \"Tremolo Frequency\" rotary switch stepping R31–R33 from V4B plate" }
-  - { ref: S3b, part: "Switch section", value: "3-position", role: "Lower deck of ganged 2-pole 3-position \"Tremolo Frequency\" rotary switch stepping R34–R36 to ground" }
+  - { ref: S2, part: "Remote switch", value: "SPST", role: "Lettered \"Tremolo\" Remote Control, taken to be a foot switch: open in OFF, closes in ON to short R30 (1 kΩ) and tie V7 cathode directly to V5/V6 cathodes" }
+  - { ref: S3a, part: "Switch section", value: "3-position", role: "Upper deck of ganged 2-pole 3-position \"Tremolo Frequency\" switch: takes the C18 feed from V7 to the top of R31, R32 or R33" }
+  - { ref: S3b, part: "Switch section", value: "3-position", role: "Lower deck of ganged 2-pole 3-position \"Tremolo Frequency\" switch: grounds the foot of R36, R35 or R34" }
   - { ref: PL1, part: "Pilot lamp", value: "6.3 V", role: "Pilot lamp across the 6.3 V heater winding (bulb number not printed)" }
   - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Microphone input (shorting jack: normalling contact grounds tip when empty)" }
   - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Instrument input 1 (shorting jack into R5)" }
@@ -59,38 +59,38 @@ items:
   # --- Driver (V3) & global NFB ---
   - { ref: R19, part: "Resistor", value: "1 kΩ · 1 W", role: "V3 unbypassed cathode bias and NFB return resistor" }
   - { ref: R20, part: "Resistor", value: "270 kΩ · ½ W", role: "V3 plate load off B+2 (C11)" }
-  - { ref: R22, part: "Resistor", value: "1 MΩ · ½ W", role: "V3 screen-grid dropper off B+2 (C11)" }
+  - { ref: R21, part: "Resistor", value: "1 MΩ · ½ W", role: "V3 screen-grid dropper off B+2 (C11)" }
   - { ref: C9, part: "Capacitor", value: "0.05 µF · 400 V", role: "V3 screen-grid bypass to ground" }
   - { ref: C12, part: "Capacitor", value: "0.02 µF · 400 V", role: "V3 plate coupler to V4A phase-inverter grid" }
-  - { ref: R28, part: "Resistor", value: "470 kΩ · ½ W", role: "Global negative feedback resistor from T2 speaker secondary hot to V3 cathode" }
+  - { ref: R29, part: "Resistor", value: "470 kΩ · ½ W", role: "Global negative feedback resistor from T2 speaker secondary hot to V3 cathode" }
   # --- Cathodyne phase inverter (V4A) & output stage (V5, V6) ---
-  - { ref: R21, part: "Resistor", value: "1 MΩ · ½ W", role: "V4A phase-inverter grid leak to ground (un-bootstrapped)" }
+  - { ref: R22, part: "Resistor", value: "1 MΩ · ½ W", role: "V4A phase-inverter grid leak to ground (un-bootstrapped)" }
   - { ref: R23, part: "Resistor", value: "47 kΩ · ½ W", role: "V4A cathodyne cathode load resistor to ground" }
   - { ref: R24, part: "Resistor", value: "47 kΩ · ½ W", role: "V4A cathodyne plate load resistor off B+2 (C11)" }
   - { ref: C13, part: "Capacitor", value: "0.05 µF · 400 V", role: "V4A plate coupler to V5 grid" }
   - { ref: C14, part: "Capacitor", value: "0.05 µF · 400 V", role: "V4A cathode coupler to V6 grid" }
   - { ref: R25, part: "Resistor", value: "470 kΩ · ½ W", role: "V5 control-grid leak to ground" }
   - { ref: R26, part: "Resistor", value: "470 kΩ · ½ W", role: "V6 control-grid leak to ground" }
-  - { ref: R27, part: "Wirewound resistor", value: "150 Ω · 10 W", role: "Shared V5/V6 cathode bias resistor (also elevates 6.3 V heater CT and returns V7 cathode via R30/S2)" }
-  - { ref: C15, part: "Electrolytic capacitor", value: "20 µF · 25 V", role: "Shared V5/V6 cathode bypass across R27" }
+  - { ref: R28, part: "Wirewound resistor", value: "150 Ω · 10 W", role: "Shared V5/V6 cathode bias resistor (also elevates 6.3 V heater CT and returns V7 cathode via R30/S2)" }
+  - { ref: C15, part: "Electrolytic capacitor", value: "20 µF · 25 V", role: "Shared V5/V6 cathode bypass across R28" }
   # --- Power supply filter ladder ---
   - { ref: C17, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "Rectifier reservoir capacitor at V8 cathode (ahead of L1)" }
-  - { ref: C16, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Main B+1 filter capacitor after L1 (feeds T2 CT, L2, R38 and R29)" }
-  - { ref: R29, part: "Resistor", value: "10 kΩ · 1 W", role: "Supply dropper from B+1 (C16) to B+2 (C11, V3 and V4A rail)" }
+  - { ref: C16, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Main B+1 filter capacitor after L1 (feeds T2 CT, L2, R38 and R27)" }
+  - { ref: R27, part: "Resistor", value: "10 kΩ · 1 W", role: "Supply dropper from B+1 (C16) to B+2 (C11, V3 and V4A rail)" }
   - { ref: C11, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "B+2 filter capacitor for V3 driver and V4A phase inverter" }
   - { ref: R18, part: "Resistor", value: "47 kΩ · 1 W", role: "Supply dropper from B+2 (C11) to B+3 (C10, V1 and V2 preamp rail)" }
   - { ref: C10, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "B+3 filter capacitor for V1 and V2 preamps" }
   # --- Tremolo oscillator (V4B) and screen-choke modulator (V7, L2, C20) ---
-  - { ref: R30, part: "Resistor", value: "1 kΩ · ½ W", role: "V7 cathode degeneration/cut-back resistor to V5/V6 cathodes; shorted by S2 when tremolo is ON" }
-  - { ref: R31, part: "Resistor", value: "330 kΩ · ½ W", role: "Tremolo frequency ladder upper resistor 1 (stepped by S3a)" }
-  - { ref: R32, part: "Resistor", value: "330 kΩ · ½ W", role: "Tremolo frequency ladder upper resistor 2 (stepped by S3a)" }
+  - { ref: R30, part: "Resistor", value: "1 kΩ · ½ W", role: "V7 cathode resistor to V5/V6 cathodes; shorted by S2 when tremolo is ON" }
+  - { ref: R31, part: "Resistor", value: "390 kΩ · ½ W", role: "Tremolo frequency ladder upper resistor 1 (stepped by S3a); second digit ragged, 330 kΩ possible" }
+  - { ref: R32, part: "Resistor", value: "390 kΩ · ½ W", role: "Tremolo frequency ladder upper resistor 2 (stepped by S3a); second digit ragged, 330 kΩ possible" }
   - { ref: R33, part: "Resistor", value: "1 MΩ · ½ W", role: "Tremolo frequency ladder upper resistor 3 (to V4B grid)" }
   - { ref: R34, part: "Resistor", value: "1 MΩ · ½ W", role: "Tremolo frequency ladder lower resistor 1 (from V4B grid)" }
-  - { ref: R35, part: "Resistor", value: "330 kΩ · ½ W", role: "Tremolo frequency ladder lower resistor 2 (stepped by S3b)" }
-  - { ref: R36, part: "Resistor", value: "330 kΩ · ½ W", role: "Tremolo frequency ladder lower resistor 3 to ground (stepped by S3b)" }
+  - { ref: R35, part: "Resistor", value: "390 kΩ · ½ W", role: "Tremolo frequency ladder lower resistor 2 (stepped by S3b); second digit ragged, 330 kΩ possible" }
+  - { ref: R36, part: "Resistor", value: "390 kΩ · ½ W", role: "Tremolo frequency ladder lower resistor 3 to ground (stepped by S3b); second digit ragged, 330 kΩ possible" }
   - { ref: R37, part: "Resistor", value: "9.1 kΩ · 5% · ½ W", role: "V4B tremolo oscillator unbypassed cathode resistor (±5% specified)" }
   - { ref: R38, part: "Resistor", value: "51 kΩ · 5% · ½ W", role: "V4B tremolo oscillator plate load off B+1 (±5% specified)" }
   - { ref: R39, part: "Resistor", value: "2.2 MΩ · ½ W", role: "V7 tremolo modulator control-grid leak to ground" }
-  - { ref: C18, part: "Capacitor", value: "0.02 µF · 400 V", role: "Tremolo feedback capacitor from V7 plate+screen / L2 cold end to V4B plate" }
+  - { ref: C18, part: "Capacitor", value: "0.02 µF · 400 V", role: "Tremolo feedback capacitor from V7 plate+screen / L2 cold end to S3a and the R31–R36 ladder, which feeds V4B grid" }
   - { ref: C19, part: "Capacitor", value: "0.02 µF · 400 V", role: "Tremolo coupling capacitor from V4B plate to V7 control grid" }
   - { ref: C20, part: "Electrolytic capacitor", value: "40 µF · 150 V", role: "Resonant tank capacitor shunting L2 (30 H || 40 µF ≈ 4.6 Hz); positive lead to B+1, negative lead to V5/V6 screens and V7 plate+screen" }
