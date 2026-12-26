@@ -92,6 +92,9 @@ Two sources, in this order:
                          (ht_a / ht_b / tap / bias), on a sheet that letters a
                          lead instead of drawing its transformer pin; read by
                          UNFED RECTIFIER, never inferred from a name.
+     `feed_capacitors`   capacitors a rectifier takes its AC through (the B-15S
+                         feeds its bias diode from the HT winding through C26);
+                         the UNFED RECTIFIER walk crosses these and no others.
      `open_switches`     switch -> why it rests open: one the source draws open
                          in normal playing (a foot switch that mutes a reverb
                          tank by shorting it), so SHORTED WINDING does not run a
@@ -102,7 +105,8 @@ A declaration never widens to bury a failure, and it never rots unnoticed
 either. An UNdeclared undrawn element is a hard finding. A declaration in the
 sheet's own sch_map.yaml that names nothing on the sheet — a `symbols` target,
 an `anchors` terminal, an `element_pins` pair, a `series_bridge` designator, a
-`winding_labels` name, an `open_switches` switch — is a STALE DECLARATION finding, named as the stale line it is rather than left to
+`winding_labels` name, a `feed_capacitors` part, an `open_switches` switch — is
+a STALE DECLARATION finding, named as the stale line it is rather than left to
 surface as some downstream element's MISSING SYMBOL. A declaration REUSED from
 layout.yaml that does not apply here is a scope line instead, because it was
 written about a board and may legitimately have no counterpart on a sheet.
@@ -183,7 +187,10 @@ polarity read two of them "confirmed". Each diode the model gives a role
 +50 V or bias below -5 V) is walked from its OTHER end, its AC side, to a
 transformer winding: across POLARITY_WALK_LIBS parts and the other diodes of
 its own stack or bridge (diodes sharing a net that is neither ground nor a
-modelled node), never into ground or a DC node. It is fed when the walk
+modelled node), never into ground or a DC node. A capacitor is crossed only
+where sch_map.yaml `feed_capacitors` names it, and only when the rectifier is
+not fed without it; one named that is no capacitor on the sheet, or that no
+rectifier needs, is a STALE DECLARATION. The rectifier is fed when the walk
 reaches a cx:PT pin other than the centre tap, or a global label that
 sch_map.yaml `winding_labels` declares as a winding terminal the sheet's
 transformer symbol has no pin for (a sheet that draws no transformer letters
@@ -255,11 +262,6 @@ DIODE_PINS = {"anode": "1", "cathode": "2"}
 # a lamp, a jack, or another diode.
 POLARITY_WALK_LIBS = {"cx:R", "cx:POT", "cx:POT_TAP", "cx:CHOKE", "cx:FUSE",
                       "cx:SWITCH"}
-# AC-feed walk from a rectifier's AC side to a transformer winding: also crosses
-# coupling capacitors (cx:C), which conduct mains AC in capacitively-coupled
-# bias supplies and voltage doublers (e.g. Ampeg B-15S C26 -> D6). Never used
-# for DC polarity walks (POLARITY_WALK_LIBS above stays strictly DC-conducting).
-FEED_WALK_LIBS = POLARITY_WALK_LIBS | {"cx:C"}
 # Every winding a transformer-type symbol draws, by the symbol's own pin NAMES
 # (schematic_lib.LIB), as (winding, end, end, the winding this is half of). A
 # centre tap is not an end: CT to ground or CT to B+ is how a winding is used,
@@ -678,7 +680,7 @@ def check_amp(amp_id: str, sch_path: "Path | None" = None,
     # "confirmed"). Each diode the model gives a role is walked from its AC side
     # to a transformer winding.
     _check_feeds(res, G, M, modelled_refs, pol_mem,
-                 sm.get("winding_labels") or {})
+                 sm.get("winding_labels") or {}, sm.get("feed_capacitors") or [])
 
     # -- 4. findings --------------------------------------------------------
     mem = members_of()
@@ -831,7 +833,7 @@ def check_amp(amp_id: str, sch_path: "Path | None" = None,
 
 
 def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
-                 mem: dict, winding_labels: dict):
+                 mem: dict, winding_labels: dict, feed_capacitors: list = ()):
     """UNFED RECTIFIER. Each cx:DIODE_SS the DC model gives a role is walked
     from its AC side (the end rectifier_role does not put on the supply) to a
     transformer winding; one that reaches none is a finding. A diode with no
@@ -839,7 +841,10 @@ def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
     Verdicts land on each res.polarity entry under 'feed'. A global label is a
     winding terminal only where sch_map `winding_labels` declares it, and only
     for a terminal the sheet's transformer symbol, if it draws one, has no pin
-    for; any other declaration is a STALE DECLARATION and is not applied."""
+    for; any other declaration is a STALE DECLARATION and is not applied. The
+    walk crosses a capacitor only where sch_map `feed_capacitors` names it, and
+    only after the walk without capacitors has failed; a line that is not a
+    capacitor on the sheet, or that no rectifier needs, is stale too."""
     names = _pin_numbers(G)
     pt_pin = {num: nm for nm, num in names.get("cx:PT", {}).items()}
     pt_leads = (set(names.get("cx:PT", {}))
@@ -866,6 +871,17 @@ def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
             res.info.append(f"<{label}> stands for the transformer's {term} "
                             f"terminal (sch_map.winding_labels)")
 
+    caps: list = []
+    for cref in ([feed_capacitors] if isinstance(feed_capacitors, str)
+                 else feed_capacitors):
+        cref = str(cref)
+        if G.lib.get(cref) == "cx:C":
+            caps.append(cref)
+        else:
+            _bump(res, "STALE DECLARATION",
+                  f"sch_map.feed_capacitors[{cref}] names no capacitor on this "
+                  f"sheet; not applied. Correct the name, or delete it.")
+
     def is_stop(net):
         return M.get(net) is not None
 
@@ -889,7 +905,7 @@ def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
                    G.term(f"{r}.{DIODE_PINS['cathode']}")] for r in diodes}
     groups = diode_groups(nets_of, is_stop)
 
-    def neighbours_for(judged_ref):
+    def neighbours_for(judged_ref, through=()):
         mates = groups[judged_ref] - {judged_ref}
 
         def nb(net):
@@ -899,13 +915,16 @@ def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
                 sref, _, num = m.rpartition(".")
                 if sref == judged_ref or sref in modelled_refs:
                     continue
-                if G.lib.get(sref) in FEED_WALK_LIBS or sref in mates:
+                if (G.lib.get(sref) in POLARITY_WALK_LIBS or sref in mates
+                        or sref in through):
                     for other in G.nets.pins.get(sref, {}):
                         if other != num:
                             yield sref, G.term(f"{sref}.{other}")
         return nb
 
     judged: set = set()
+    needed: dict = {}      # declared capacitor -> the rectifiers it feeds
+    reached: set = set()   # declared capacitors on a walk that found no winding
     for ref, p in diodes.items():
         role = rectifier_role(p["va"], p["vk"])
         if role is None:
@@ -914,6 +933,15 @@ def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
         near.clear()
         f = judge_feed(ref, role, ac, G.term(ac), is_stop, feeds,
                        neighbours_for(ref), M.get)
+        if f["verdict"] == "UNFED" and caps:
+            f = judge_feed(ref, role, ac, G.term(ac), is_stop, feeds,
+                           neighbours_for(ref, caps), M.get)
+            for c in caps:
+                if f["verdict"] == "fed" and c in f["path"]:
+                    needed.setdefault(c, []).append(ref)
+                elif f["verdict"] == "UNFED" and any(
+                        G.term(f"{c}.{n}") in f["seen"] for n in G.nets.pins[c]):
+                    reached.add(c)
         p["feed"] = f
         judged.add(ref)
         if f["verdict"] == "UNFED":
@@ -928,6 +956,14 @@ def _check_feeds(res: Result, G: "SchGraph", M: dict, modelled_refs: set,
                       f"terminal)") if near else "")
                   + (f"; its stack or bridge is {', '.join(mates)}" if mates else "")
                   + ". Join its AC side to the winding the source draws.")
+    for c in caps:
+        if c in needed:
+            res.info.append(f"{c} carries the AC feed of {', '.join(needed[c])} "
+                            f"(sch_map.feed_capacitors)")
+        elif c not in reached:      # an UNFED finding already covers that one
+            _bump(res, "STALE DECLARATION",
+                  f"sch_map.feed_capacitors[{c}]: no rectifier on this sheet "
+                  f"needs {c} to reach its winding. Delete the declaration.")
     for ref, p in diodes.items():
         if "feed" in p:
             continue
@@ -1434,6 +1470,8 @@ def selftest() -> int:
          "sch_map.symbols[R9] -> NOSUCH"),
         ("winding_labels", {"winding_labels": {"NOSUCH": "ht_a"}},
          "sch_map.winding_labels[NOSUCH]"),
+        ("feed_capacitors", {"feed_capacitors": ["NOSUCH"]},
+         "sch_map.feed_capacitors[NOSUCH]"),
         ("open_switches", {"open_switches": {"NOSUCH": "not a real switch"}},
          "sch_map.open_switches[NOSUCH]"),
         # The reported bug, exactly: the target was renamed away, and the netlist
@@ -1531,6 +1569,10 @@ def _selftest_feeds(fails: list) -> int:
                 "RB1 moved off its wire)",
          lambda t: _move_label(t, "HT_TAP", _pin_xy("5f4", "RB1", "1")),
          "D1 (bias rectifier"),
+        ("b15s", "B-15S: the bias feed's label moved off C26, whose declaration "
+                 "alone must not feed D6",
+         lambda t: _move_label(t, "BIAS_AC", _pin_xy("b15s", "C26", "1")),
+         "D6 (bias rectifier"),
     ]
     tmp = Path(tempfile.mkdtemp(prefix="cx-schfeed-"))
     try:
@@ -1565,7 +1607,9 @@ def _selftest_feeds(fails: list) -> int:
                                    "label (the sheet draws no transformer)"),
             ("ab763-twin", "DBIAS", "fed", "AB763-Twin bias rectifier, from the "
                                            "declared BIAS TAP label, a tap its "
-                                           "transformer symbol lacks")):
+                                           "transformer symbol lacks"),
+            ("b15s", "D6", "fed", "B-15S bias rectifier, through its declared "
+                                  "feed capacitor C26 to T1's HT_A pin")):
         r = check_amp(amp)
         n += 1
         p = next((q for q in r.polarity if q["ref"] == ref), {})
@@ -1577,7 +1621,8 @@ def _selftest_feeds(fails: list) -> int:
         if got != want:
             fails.append(f"rectifier feed: {amp} {ref} should be {want}, got {got}")
 
-    print("=== rectifier feed: winding labels are declared, never inferred ===")
+    print("=== rectifier feed: winding labels and feed capacitors are declared, "
+          "never inferred ===")
     decl_cases = [
         ("jtm45", "JTM45 with its winding_labels declaration removed: the HT_B "
                   "label no longer counts", "winding_labels", None,
@@ -1585,6 +1630,18 @@ def _selftest_feeds(fails: list) -> int:
         ("6g5", "6G5 declaring HT_A: ht_a, a terminal its transformer draws as a "
                 "pin", "winding_labels", {"HT_A": "ht_a"},
          ("STALE DECLARATION", "winding_labels[HT_A]")),
+        ("b15s", "B-15S with its feed_capacitors declaration removed: the walk "
+                 "stops at C26", "feed_capacitors", None,
+         ("UNFED RECTIFIER", "D6 (bias rectifier")),
+        ("b15s", "B-15S also declaring R51, which is not a capacitor",
+         "feed_capacitors", ["C26", "R51"],
+         ("STALE DECLARATION", "feed_capacitors[R51]")),
+        ("b15s", "B-15S also declaring C25, a filter no rectifier is fed through",
+         "feed_capacitors", ["C26", "C25"],
+         ("STALE DECLARATION", "feed_capacitors[C25]")),
+        ("5f4", "5F4 declaring a capacitor on its bias rail, on a sheet whose "
+                "rectifier is fed without one", "feed_capacitors", ["C15"],
+         ("STALE DECLARATION", "feed_capacitors[C15]")),
     ]
     for amp, label, key, value, (cls, needle) in decl_cases:
         sm = {k: v for k, v in load_sch_map(amp).items() if k != key}
