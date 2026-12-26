@@ -70,18 +70,20 @@ models:
   - designation: "5C3"
     name: "Deluxe 5C3 (wide-panel tweed)"
     years: { start: 1953, end: 1954 }
-    wattage: null
+    wattage: 12
     output: "push-pull 2x6V6"
-    tubes: [6SC7, 6V6, 6V6, 5Y3]
+    tubes: [6SC7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
     key_change: >-
       The first real circuit revision in the wide-panel run: it adds a dedicated
       on/off toggle, an external speaker jack, and a negative-feedback loop around the
       output stage — the loop tightening the amp versus the feedback-free earlier
       circuits.
-    circuit_ref: null
+    circuit_ref: "5c3"
     sources:
-      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Deluxe' — 5C3 adds on/off toggle, external speaker jack, and negative feedback"
+      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Deluxe' — 5C3 adds on/off toggle, external speaker jack, and negative feedback; gives the wide-panel Deluxe output as 10–14 W, the band the 12 W recorded here sits in"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-deluxe"
+      - desc: "Fender, \"Deluxe\" Model 5C3 schematic (page 1) and layout (page 2). Supplies every component value, the thirteen printed layout DC voltages, the octal tube pinouts, the pilot lamp, and the transformer lead colours. Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/deluxe_5c3_schem.pdf"
       - desc: "Fender 'Deluxe' 5C3 schematic archived at EL34World (designation-indexed anchor; drawing not reproduced)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_5c3.pdf"
   - designation: "5D3"

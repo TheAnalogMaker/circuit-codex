@@ -281,3 +281,15 @@ Open: the pages do not agree about the Volume control. The schematic feeds the e
 the signal from the wiper; the layout and its control panel sketch do the opposite. We follow the
 schematic. The mains capacitor is 0.05 µF on one page and 0.1 µF on the other, and the layout has one
 extra 0.1 µF capacitor that the schematic leaves out.
+
+### Deluxe 5C3 (undated Fender sheets, schematic and layout)
+
+The connections and part values match both pages. Fixed:
+
+- The notes claimed more agreement with the printed voltages than there is. The printed figures around
+  the second tube disagree with each other by about 30 %, and the page now says so.
+- The Tone control brightens one channel and slightly dulls the other near the end of its turn. The page
+  now says so.
+
+Open: the figure 8 is filled with ink wherever it appears in the voltages. Arithmetic supports 280 V and
+18 V; nothing on the page checks the last digit of 308 V.

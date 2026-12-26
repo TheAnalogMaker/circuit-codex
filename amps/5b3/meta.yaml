@@ -16,7 +16,7 @@ topology:
   tone_stack: single-knob
 lineage:
   derived_from: []   # 5A3 predecessor has no landed circuit yet — see history/families/deluxe.yaml
-  influenced: []     # 5C3 successor has no landed circuit yet — see history/families/deluxe.yaml
+  influenced: ["5c3"]
 conventions:
   designators: functional   # neither factory sheet letters part designators; role codes (RIN, CIN, RG, RL, CC, CT, RK, CK, CB, RPA, RPT, RPB, RD, CF, CGND) are ours
   notation: us
