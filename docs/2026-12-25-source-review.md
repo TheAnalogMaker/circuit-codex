@@ -257,3 +257,14 @@ The connections and part values match the drawing. Fixed:
 
 Open: the sheet prints no voltages, control names or directions, so every voltage on the page is
 simulated and the control directions are our reading.
+
+### Deluxe 5B3 (undated Fender sheets, schematic and layout)
+
+The connections and part values match both pages. Fixed:
+
+- The voltage at the first tube's plates is simulated at 65 V, and the page now says that the layout
+  prints +92 V there. Our 6SC7 model has no grid current, which explains the direction of the gap.
+- Small wording errors about the pilot lamp wiring, the transformer's lettering and the board.
+
+Open: the first figure of that +92 V could be an 8. On the layout two wires brush the middle lugs of the
+controls; the schematic shows that they do not join.

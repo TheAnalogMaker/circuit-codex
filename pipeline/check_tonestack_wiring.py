@@ -178,6 +178,11 @@ UNCHECKED_NETWORKS = {
            "reaches the shared V3A grid mixing bus through a 250 pF 600 V mica cap "
            "from one end, and bleeds to ground through 0.01 uF 600 V from the other "
            "(undated Fender PRO-AMP sheet, items 3/9/10). No lab model.",
+    "5b3": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
+           "tone pot runs from Channel 1's coupler/volume-wiper node through 500 pF "
+           "to its CW lug and through 0.01 uF (600 V on page 2) to ground from its "
+           "CCW lug, with its wiper on the shared V2A grid mixing bus (both pages). "
+           "No lab model.",
     "5c5": "Single-knob blend inside the interactive wiper-fed volume pair: the 1 M "
            "tone pot runs from Channel 1's coupler node through 500 pF to one end and "
            "through 0.005 uF to ground from the other, with its wiper on the shared "
