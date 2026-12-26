@@ -18,9 +18,14 @@ model:
   note: >-
     Normal glow-discharge shunt model (I = uramp(Vak − V0)/RDYN + 1e−12·Vak)
     fitted directly to RCA DATA 1's two average figures: RDYN = 2 V / 25 mA =
-    80 Ω and V0 = 151 V − 80 Ω × 17.5 mA = 149.6 V. Reproduces 150.0 V at
-    5 mA, 151.0 V at the 17.5 mA midpoint, and 152.0 V at 30 mA (exact 2.0 V
-    regulation).
+    80 Ω and V0 = 151 V − 80 Ω × 17.5 mA = 149.6 V. The sheet does not say at
+    what current the 151 V average applies; placing it at the middle of the
+    range is our choice. Reproduces 150.0 V at
+    5 mA, 151.0 V at the 17.5 mA midpoint, and 152.0 V at 30 mA. The model has
+    no starting voltage: it conducts as soon as the voltage passes 149.6 V,
+    while a real 0A2 stays dark until it strikes, at 156 V on average and up to
+    185 V. Use it for a lit tube carrying 5 to 30 mA, not for switch-on or for
+    a supply too low to light the tube.
   known_limitation: >-
     Models only the struck steady-state normal-glow DC characteristic across
     5–30 mA. Ignition breakdown (156 V average, 185 V maximum), warm-up drift
@@ -50,7 +55,7 @@ basing:
   view: bottom
   source: >-
     RCA 0A2 data sheet, DATA 1, Nov. 5, 1954 — "Base: Small-Button Miniature
-    7-Pin (JEDEC No. E7-1)", "Basing Designation for BOTTOM VIEW ... 5BO".
+    7-Pin (JETEC No. E7-1)", "Basing Designation for BOTTOM VIEW ... 5BO".
     Cold cathode (no heater). Pins 1 and 5 are internally strapped to the
     anode, pins 2, 4 and 7 are internally strapped to the cathode, and pins 3
     and 6 are internal connections not to be used.

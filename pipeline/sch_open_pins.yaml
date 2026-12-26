@@ -274,6 +274,9 @@ amps:
     - pin: R72.3
       reason: "Tremolo Frequency (R72, 1.5 MΩ reverse-audio) is drawn as a rheostat on Gibson's GA-30RVT sheet: R71 feeds the wiper, the CW lug returns through foot switch SW3 to ground, and the CCW lug is left open."
       added: 2026-12-25
-    - pin: R66.1
-      reason: "Internal tremolo trimpot R66 (500 Ω wirewound) is drawn as a rheostat on Gibson's GA-30RVT sheet: V7B's cathode connects to the wiper, the CCW lug is grounded, and the CW lug is left open."
+    - pin: R66.3
+      reason: "Lamp-current control R66 (500 Ω wirewound) is drawn as a rheostat on Gibson's GA-30RVT sheet: V7B's cathode connects to the wiper, one lug is grounded and the other is left open."
+      added: 2026-12-25
+    - pin: PL2.2
+      reason: "Neon lamp NE2 hangs on the standby throw of SW1c; the switch symbol has two pins, so the second throw is drawn as an open wire end beside its contact."
       added: 2026-12-25

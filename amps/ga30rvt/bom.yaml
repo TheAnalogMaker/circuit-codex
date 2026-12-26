@@ -2,7 +2,7 @@
 # "GA-30RVT" drawing (see meta.yaml). The factory sheet prints no resistor
 # wattages (other than R66 "500 ohm wire wound") and no capacitor voltage
 # ratings, so none are invented here.
-notes: "Factory designators R1–R75 and C1–C43 (with C24–C26 and C32 unassigned on the drawing) are preserved; can, switch and diode sections are written C23a, C31a, SW1a, D2a here (capitals on the drawing). Corpus designators are used for the four input jacks and their series mute contacts (J1–J4, J1a–J4a), Monitor Jack (J5), fuse (F1), neon indicators (PL1/PL2, factory NE1/NE2), optocoupler (OPTO1, factory LDR-1) and unnumbered spring tank (TANK1). The two 8 Ω series speakers (SP1 10-inch and SP2 12-inch) are noted at T2's secondary rather than drawn as schematic symbols."
+notes: "Factory designators R1–R75 and C1–C43 (with C24–C26 and C32 unassigned on the drawing) are preserved; can, switch and diode sections are written C23a, C31a, SW1a, D2a here (capitals on the drawing). This site's own designators are used for the four input jacks and their series mute contacts (J1–J4, J1a–J4a), Monitor Jack (J5), fuse (F1), neon indicators (PL1/PL2, factory NE1/NE2), optocoupler (OPTO1, factory LDR-1) and unnumbered spring tank (TANK1). The two 8 Ω series speakers (SP1 10-inch and SP2 12-inch) are noted at T2's secondary rather than drawn as schematic symbols."
 items:
   # --- bottles ---
   - { ref: V1, part: "Tube", value: "6EU7", role: "Channel I (V1A, unit 2, pins 4–6) and Channel II (V1B, unit 1, pins 7–9) input preamp stages" }
@@ -15,7 +15,7 @@ items:
   - { ref: V8, part: "Tube", value: "6EU7", role: "Reverb send preamp (V8A, unit 2, pins 4–6) and tremolo phase-shift oscillator (V8B, unit 1, pins 7–9)" }
   - { ref: V9, part: "Tube", value: "0A2", role: "Cold-cathode glow-discharge voltage regulator holding +150 V for tremolo (pins 1/5 anode, pins 2/4/7 cathode)" }
   # --- iron, rectifiers, switches, indicators, optocoupler, tank ---
-  - { ref: T1, part: "Power transformer", value: "TF-100P", role: "Mains transformer: 110–125 V 50–60 Hz primary, 630 V AC CT HV secondary, 6.3 V AC CT heater secondary, grounded core/shield" }
+  - { ref: T1, part: "Power transformer", value: "TF-100P", role: "Mains transformer: 110–125 V 50–60 Hz primary, 630 V AC CT HV secondary, 6.3 V AC CT heater secondary, grounded electrostatic shield" }
   - { ref: T2, part: "Output transformer", value: "TF-P-6417-1", role: "Push-pull output transformer driving SP1 (10-inch 8 Ω) and SP2 (12-inch 8 Ω) in series (16 Ω total)" }
   - { ref: T3, part: "Reverb transformer", value: "TF-E-6400", role: "Reverberation driver transformer between V7A plate and spring tank input" }
   - { ref: TANK1, part: "Reverb tank", value: "spring tank", role: "Spring reverberation tank between T3 secondary and V3B grid (unnumbered on factory sheet)" }
@@ -26,7 +26,7 @@ items:
   - { ref: SW1c, part: "Switch section", value: "SW-78 indicator", role: "Neon indicator selector of SW-78 lighting PL2 (NE2) in standby and PL1 (NE1) in both on positions" }
   - { ref: SW1d, part: "Switch section", value: "SW-78 standby", role: "B+ standby section of SW-78 connecting R53 to C31b (+300 V) in the two on positions, bridged by C27" }
   - { ref: SW2, part: "Foot switch", value: "SW-82403", role: "Push-push reverb foot switch shorting C38/R65 reverb return to ground when closed (OFF)" }
-  - { ref: SW3, part: "Foot switch", value: "SW-82403", role: "Push-push tremolo foot switch breaking R72 to ground when open (OFF)" }
+  - { ref: SW3, part: "Foot switch", value: "SW-82403", role: "Push-push tremolo foot switch: opening it breaks R72's path to ground and stops the oscillator (the drawing letters OFF beside its closed contact)" }
   - { ref: PL1, part: "Neon indicator", value: "NE1", role: "Mains ON neon lamp with internal series resistor (factory NE1, switched by SW1c)" }
   - { ref: PL2, part: "Neon indicator", value: "NE2", role: "Standby neon lamp with internal series resistor (factory NE2, switched by SW1c)" }
   - { ref: D1, part: "Rectifier diode", value: "DI-71B", role: "Fixed-bias half-wave silicon diode (600 PIV, 250 mA; cathode toward R56/AC, anode toward C29/−18.4 V)" }
@@ -164,4 +164,4 @@ items:
   - { ref: C39, part: "Capacitor", value: "0.022 µF", role: "V8B oscillator plate coupler to R68" }
   - { ref: R68, part: "Resistor", value: "470 kΩ", role: "Series feed resistor from C39 to Depth control R67 top" }
   - { ref: R67, part: "Audio-taper potentiometer", value: "250 kΩ-A", role: "Tremolo Depth control (CBA-811-3701, C2 Audio), wiper to V7B grid" }
-  - { ref: R66, part: "Wirewound potentiometer", value: "500 Ω WW", role: "Internal tremolo lamp-bias trimpot (CB-23391; wiper from V7B cathode, CCW to ground, CW open)" }
+  - { ref: R66, part: "Wirewound potentiometer", value: "500 Ω WW", role: "Lamp-current control, not labelled on the drawing (CB-23391; wiper from V7B cathode, one lug to ground, the other open)" }

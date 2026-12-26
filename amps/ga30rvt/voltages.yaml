@@ -12,10 +12,10 @@
 #   - C31a rectifier reservoir before L1: +400 V (10 V above BP1 across L1 TF-3021-H)
 #   - V7B plate (pin 1): +140 V, cathode (pin 3): +3.2 V (excluded LDR-1 bulb driver)
 #   - V8B plate (pin 7): +110 V, grid (pin 8): −0.2 V (excluded tremolo oscillator)
-source: "Gibson undated factory schematic titled 'GA-30RVT' (https://schematicheaven.net/gibsonamps/ga30rvt.pdf), DC voltages annotated beside the circuit (no meter specification or tolerance printed). Supply nodes: 400 V (C31a before choke L1), 390 V (C30 / T2 CT / R31–R32 feed), 300 V (C31b), 275 V (C23c), 255 V (C23a), 250 V (C23b), 150 V (V9 0A2 anode), −18.4 V (bias rail and V5/V6 grids). Tubes: V5/V6 plates 385 V (no screen voltage printed); V4A/V4B plates 105 V, cathodes 4.4 V; V3A plate 221 V, grid 8 V (meter-loaded across R17 470 kΩ), cathode 49 V, R18/R19 junction 45 V; V2A/V2B plates 170 V, cathodes 1.3 V; V1A/V1B plates 169 V, cathodes 1.2 V; V8A plate 165 V, cathode 1.25 V; V7A plate 242 V, cathode 9 V; V3B plate 172 V, cathode 1.25 V; excluded V7B plate 140 V, cathode 3.2 V; excluded V8B plate 110 V, grid −0.2 V."
+source: "Gibson undated factory schematic titled 'GA-30RVT' (https://schematicheaven.net/gibsonamps/ga30rvt.pdf), DC voltages annotated beside the circuit (no meter specification or tolerance printed). Supply nodes: 400 V (C31a before choke L1), 390 V (C30 / T2 CT / R31–R32 feed), 300 V (C31b), 275 V (C23c), 255 V (C23a), 250 V (C23b), 150 V (V9 0A2 anode), −18.4 V (bias rail and V5/V6 grids). Tubes: V5/V6 plates 385 V (no screen voltage printed); V4A/V4B plates 105 V, cathodes 4.4 V; V3A plate 221 V, grid 8 V (does not fit the 45 V junction it returns to, see G3A), cathode 49 V, R18/R19 junction 45 V; V2A/V2B plates 170 V, cathodes 1.3 V; V1A/V1B plates 169 V, cathodes 1.2 V; V8A plate 165 V, cathode 1.25 V; V7A plate 242 V, cathode 9 V; V3B plate 172 V, cathode 1.25 V; excluded V7B plate 140 V, cathode 3.2 V; excluded V8B plate 110 V, grid −0.2 V."
 nodes:
   BP1:   { chart: 390,   tol_pct: 8,  note: "post-choke C30 / T2 centre tap and screen-resistor feed (390 V printed; driven directly because choke L1 DCR is unprinted)" }
-  PL:    { chart: 385,   tol_pct: 8,  note: "V5 and V6 7591 plates (pin 3, 385 V printed on both); 5 V below BP1 across estimated 68 Ω ROT" }
+  PL:    { chart: 385,   tol_pct: 8,  note: "V5 and V6 7591 plates (pin 3, 385 V printed on both); ROT (68 Ω, our estimate) was sized to give this printed 5 V drop, so the match is not independent evidence" }
   S5:    { chart: null,  note: "informational — V5 7591 screen (pins 4,8) behind 1 kΩ R31; no voltage printed on the factory drawing" }
   S6:    { chart: null,  note: "informational — V6 7591 screen (pins 4,8) behind 1 kΩ R32; no voltage printed on the factory drawing" }
   BP2:   { chart: 300,   tol_pct: 8,  note: "C31b rail after R53 (2.5 kΩ) and closed SW1d, feeding V4A/V4B, R50 and R51" }
@@ -39,7 +39,7 @@ nodes:
     chart: 8
     tol_pct: 20
     disputed: true
-    dispute_note: "V3A's grid (pin 8) returns to the R18/R19 junction (+45 V printed, +51 V simulated) solely through R17 (470 kΩ), with C10 (0.0047 µF) blocking DC. A negatively biased 6EU7 draws no DC grid current, so unloaded the grid sits at the R18/R19 potential (+51 V), giving Vgk ≈ −1.7 V. An actual +8 V grid against a +49 V cathode would put Vgk at −41 V — far beyond cutoff (about −2.2 V) — collapsing cathode voltage to 0 V and plate voltage to +275 V. The printed 8 V is classic analog-VOM loading across R17: a 100 kΩ meter input resistance (20 kΩ/V on a 5 V range or 1 kΩ/V on a 100 V range) divides +45 V through 470 kΩ to 45 × 100 / 570 = 7.9 V."
+    dispute_note: "V3A's grid (pin 8) returns only to the R18/R19 junction (+45 V printed, +51 V simulated) through R17 (470 kΩ), with C10 (0.0047 µF) blocking DC. A negatively biased grid draws no DC current, so with no meter on it the grid sits at the junction's voltage, about 1.7 V below the cathode. A true 8 V grid would be 41 V below the printed 49 V cathode, far beyond cutoff, and the stage could not then pass the current that gives 49 V. The figure itself is clear on the drawing; there is no trace of a missing digit. The drawing does not explain it. One possible cause is a meter that loaded the grid. The meter pulls the cathode down with the grid, so this takes a meter of about 1.35 MΩ in our simulation; a 100 kΩ meter would read under 1 V. A lettering slip is also possible."
     note: "V3A cathodyne grid (pin 8, bootstrapped through R17 470 kΩ to K3J)"
   P4A:   { chart: 105,   tol_pct: 20, note: "V4A 12AU7 upper push-pull driver plate (pin 6, R25 100 kΩ off BP2)" }
   K4A:   { chart: 4.4,   tol_pct: 20, note: "V4A cathode (pin 8, R23 2.7 kΩ)" }
@@ -47,7 +47,7 @@ nodes:
   K4B:   { chart: 4.4,   tol_pct: 20, note: "V4B cathode (pin 3, R24 2.7 kΩ)" }
   P8A:   { chart: 165,   tol_pct: 20, note: "V8A reverb send plate (pin 6, R59 100 kΩ off BP4)" }
   K8A:   { chart: 1.25,  tol_pct: 20, note: "V8A cathode (pin 4, R58 1.5 kΩ || C34 0.1 µF)" }
-  P7A:   { chart: 242,   tol_pct: 20, note: "V7A 12AU7 reverb driver plate (pin 6, off BP5 through T3 TF-E-6400 estimated 1.7 kΩ DCR)" }
+  P7A:   { chart: 242,   tol_pct: 20, note: "V7A 12AU7 reverb driver plate (pin 6, off BP5 through T3 TF-E-6400; RT3 (1.7 kΩ, our estimate) was sized to give the printed 13 V drop, so the match is not independent evidence)" }
   K7A:   { chart: 9,     tol_pct: 20, note: "V7A cathode (pin 8, R61 1.2 kΩ unbypassed)" }
   P3B:   { chart: 172,   tol_pct: 20, note: "V3B reverb recovery plate (pin 6, R62 100 kΩ off BP4)" }
   K3B:   { chart: 1.25,  tol_pct: 20, note: "V3B cathode (pin 4, R64 1.5 kΩ || C37 20 µF)" }

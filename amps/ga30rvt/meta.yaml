@@ -5,7 +5,8 @@ family: other
 era:
   # The factory "GA-30RVT" drawing prints no date and no revision code; the
   # 1962-1967 production span and "Invader" model name come from the Blue Book
-  # of Guitar Values (cited below).
+  # of Guitar Values (cited below). That reference dates separate bass and
+  # treble for each channel from late 1963, and this drawing has them.
   start: 1962
   end: 1967
 wattage: 25
@@ -16,7 +17,7 @@ topology:
   phase_inverter: cathodyne
   tone_stack: per-channel-tb   # each channel carries Bass (10 MΩ-RA), bridged-T Mid (250 kΩ-A), Loudness (500 kΩ-A) and a plate-to-cathode Treble control (1 MΩ 30% RA) around V2
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V7B: "excluded — tremolo lamp driver (12AU7, pins 1–3): drives the LDR-1 incandescent bulb off the regulated +150 V rail on an adjustable 500 Ω wirewound trimpot (R66); neither the bulb's hot resistance nor the trim setting is printed, and its grid is driven by the excluded oscillator"
+  V7B: "excluded — tremolo lamp driver (12AU7, pins 1–3): drives the LDR-1 incandescent bulb off the regulated +150 V rail through an adjustable 500 Ω wirewound control (R66); neither the bulb's hot resistance nor the trim setting is printed, and its grid is driven by the excluded oscillator"
   V8B: "excluded — tremolo phase-shift oscillator (6EU7, pins 7–9): the figures printed for a running three-stage RC phase-shift oscillator (C40–C42, R70–R73, foot switch SW3) are averages (110 V plate, −0.2 V grid) that a static DC operating point does not give"
 lineage:
   derived_from: []

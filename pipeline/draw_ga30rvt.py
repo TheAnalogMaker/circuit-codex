@@ -31,18 +31,23 @@ s = Sch()
 s.note("Factory designators R1–R75 and C1–C43 (skipping C24–C26 and C32) are preserved; "
        "can, switch and diode sections are written C23a, C31a, SW1a, D2a here (capitals "
        "on the drawing). Jacks J1–J5, contacts J1a–J4a, F1, PL1/PL2 (factory NE1/NE2), "
-       "OPTO1 (LDR-1) and TANK1 carry corpus designators.")
+       "OPTO1 (LDR-1) and TANK1 carry this site's designators.")
 s.note("Tube pins follow the factory drawing (6EU7 9LS, 12AU7 9A, 7591 8KG with screens "
-       "4,8 tied, 0A2 5BO with anode 1,5 and cathode 2,4,7 — drawing letters pins 1 and 7).")
+       "4,8 tied, 0A2 5BO with anode 1,5 and cathode 2,4,7 — drawing letters pins 1 and 7). "
+       "V9 is a cold-cathode tube with no heater; it is drawn here with the rectifier-tube symbol.")
 s.note("Input mute contacts J1a–J4a are isolated from the jack tips and CLOSED when empty: "
        "with both jacks of a channel empty the first grid is grounded; a plug in either jack "
        "opens the chain and leaves the 470k grid leak active.")
 s.note("SW-78 rotary switch (SW1a–SW1d): Off, Standby (SW1a closed, PL2/NE2 lit, SW1d open) "
        "and two On positions (PL1/NE1 lit, SW1d closed, SW1b switching C33 between mains "
-       "leads). Fit a three-wire grounded mains cord and omit C33 in a modern build.")
+       "leads). SW1b and SW1c each have a second throw, drawn as the open end beside the contact.")
+s.note("Foot switches: closing SW2 mutes the reverb. Opening SW3 stops the tremolo oscillator; the "
+       "drawing letters OFF beside SW3's closed contact, which does not fit the circuit. "
+       "Clockwise is our reading for every control: louder, brighter, more bass, more mid, "
+       "faster, deeper, and more lamp current at R66. The drawing marks no direction.")
 s.note("Potentiometer tapers per parts legend: R6/R40 10M C3 RA, R9/R43 500k C2 Audio, "
        "R74/R75/R57/R67 250k C2 Audio, R13/R47 1M 30% RA (lettered 1M DA), R72 1.5M C3 RA, "
-       "R66 500 Ohm WW. Not drawn: T1 6.3 V CT heater leads, core shield, plug ground clip, "
+       "R66 500 Ohm WW. Not drawn: T1 6.3 V CT heater leads, electrostatic shield, the cord's ground wire and ground clip, "
        "and SP1 (10-in 8 Ohm) + SP2 (12-in 8 Ohm) wired in series (16 Ohm) across T2.")
 
 
@@ -667,11 +672,11 @@ V7BX = 492.0
 v7b = s.triode("V7B", "12AU7", V7BX, YT, unit=2)
 s.wire(464.0 + 5.08, YT, v7b["g"][0], YT)
 
-# R66 (500 WW trimpot): rot=0 -> wiper (right) from V7B cathode? Put pot left of V7BX+5.08 so wiper meets V7BX!
-# Pin 3 (CCW, bottom) -> GND, pin 1 (CW, top) open (waived).
-R66X, R66Y = V7BX - 5.08, YT + 16.0
+# R66 (500 WW control, unlabelled on the factory sheet): rot=180 -> wiper (left) meets V7BX,
+# pin 1 (CW, bottom) -> GND so clockwise = more lamp current (our reading), pin 3 (top) open (waived).
+R66X, R66Y = V7BX + 5.08, YT + 16.0
 s.wire(V7BX, v7b["k"][1], V7BX, R66Y)
-s.sym("POT", "R66", "500 WW", R66X, R66Y, lx=-13.8, ly=2.0)
+s.sym("POT", "R66", "500 WW", R66X, R66Y, rot=180, lx=2.6, ly=-1.8, label_rot=0)
 s.wire(R66X, R66Y + 3.81, R66X, R66Y + 7.0)
 s.gnd(R66X, R66Y + 7.0)
 
@@ -733,11 +738,13 @@ pl2 = s.lamp("PL2", "NE2", 74.0, Y_NE)
 s.wire(60.0, Y_NE - 6.0, *pl1["hi"])
 s.wire(74.0, Y_NE - 6.0, *pl2["hi"])
 s.wire(*pl1["lo"], 60.0, Y_NE + 8.0)
-s.wire(*pl2["lo"], 74.0, Y_NE + 8.0)
-s.wire(60.0, Y_NE + 8.0, 74.0, Y_NE + 8.0)
-s.junction(60.0, Y_NE + 8.0)
 s1cl, s1cr = s.switch("SW1c", "SW-78 ind.", 46.0, Y_NE + 8.0, lx=-5.0, ly=4.2)
-s.wire(60.0, Y_NE + 8.0, s1cr, Y_NE + 8.0)
+s.wire(60.0, Y_NE + 8.0, s1cr, Y_NE + 8.0)                # throw used in both On positions -> NE1
+s.wire(*pl2["lo"], 74.0, Y_NE + 16.0)                     # standby throw (open here) -> NE2
+s.wire(74.0, Y_NE + 16.0, s1cr, Y_NE + 16.0)
+s.wire(s1cr, Y_NE + 16.0, s1cr, Y_NE + 12.0)
+s.text("On", 53.0, Y_NE + 6.4, 1.2)
+s.text("Standby", 53.0, Y_NE + 14.4, 1.2)
 s.wire(s1cl, Y_NE + 8.0, 32.0, Y_NE + 8.0)
 s.glabel("MAINS A", 32.0, Y_NE + 8.0, 180)
 

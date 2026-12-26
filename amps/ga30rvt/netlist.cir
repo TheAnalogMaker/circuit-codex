@@ -18,7 +18,8 @@
 *     wirewound trimpot (R66). Neither the bulb's hot resistance nor the trim
 *     setting is printed, and its grid is driven by V8B. Because V9 (0A2) is a
 *     shunt regulator, omitting V7B and V8B shifts their ~6.7 mA idle draw into
-*     V9 itself (total ~20.6 mA, well within 0A2's 5-30 mA rating) and leaves
+*     V9 itself (the 6.4 mA lamp share is a minimum: 3.2 V across all of R66;
+*     total ~20.6 mA, well within 0A2's 5-30 mA rating) and leaves
 *     the upstream +255 V (BP5) and +300 V (BP2) rails practically unchanged.
 *
 * RAILS. The silicon full-wave rectifier (D2a/D2b DI-57), 20 uF reservoir C31a
@@ -29,9 +30,10 @@
 *
 * TRANSFORMER WINDING DCR. Neither T2 (TF-P-6417-1) nor T3 (TF-E-6400) prints a
 * winding resistance. ROT (68 Ohm, our estimate — two ~136 Ohm half-primaries in
-* parallel) matches T2's printed 5 V drop (390 V CT to 385 V plates at ~73 mA
-* pair current). RT3 (1.7 kOhm, our estimate) matches T3's printed 13 V drop
-* (255 V rail to 242 V V7A plate at ~7.4 mA).
+* parallel) is sized to give T2's printed 5 V drop (390 V CT to 385 V plates)
+* at the model's own ~73 mA pair current. RT3 (1.7 kOhm, our estimate) is sized
+* to give T3's printed 13 V drop (255 V rail to 242 V V7A plate at ~7.4 mA).
+* Neither match is evidence for the model.
 .include models/6eu7.inc
 .include models/12au7.inc
 .include models/7591.inc

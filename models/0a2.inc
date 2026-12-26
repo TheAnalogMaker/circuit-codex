@@ -13,8 +13,10 @@
 * Linear normal-glow law fitted directly to RCA DATA 1's two average
 * figures: RDYN = 2 V / (30 mA - 5 mA) = 80 Ohm, V0 = 151 V - 80 Ohm *
 * 17.5 mA = 149.6 V. Gives 150.0 V at 5 mA, 151.0 V at 17.5 mA midpoint,
-* and 152.0 V at 30 mA (exact 2.0 V regulation across 5-30 mA).
-* Breakdown hysteresis (156 V av. / 185 V max ignition) and relaxation
+* and 152.0 V at 30 mA. The sheet gives no current for the 151 V average;
+* placing it mid-range is our choice.
+* NO STARTING VOLTAGE: this conducts from V0 up, while a real tube must
+* first strike (156 V av. / 185 V max). Striking and relaxation
 * oscillation with >0.1 uF shunt capacitance are not modelled; this is a
 * struck steady-state DC operating-point model. Cold cathode (no heater).
 * Node order: A K (anode pins 1/5, cathode pins 2/4/7)
