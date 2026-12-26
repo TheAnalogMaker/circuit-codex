@@ -2252,6 +2252,33 @@ stages:
     tap is the post-choke supply node the screens also sit on
   sim_ip_ma: 41.9923
   sim_ig2_ma: 3.7877
+- amp: 'ga40-first'
+  name_style: American-style GA-40 First Circuit (1954)
+  tube: '6V6GT'
+  tube_lettered: '6V6GT'
+  output_tubes: 2
+  config: push-pull
+  bias: cathode
+  plate_node: BP1
+  plate_v: 320.0
+  screen_node: SG56
+  screen_v: 313.24
+  cathode_node: K56
+  cathode_v: 16.697
+  rk_total: 150.0
+  rk_per_tube: 300.0
+  grid_node: G5
+  grid_v: 0.0
+  grid_supply_node: null
+  grid_supply_v: null
+  grid_supply_basis: cathode-bias
+  grid_supply_note: null
+  ot_primary_z: 10000.0
+  ot_primary_approx: false
+  ot_primary_note: '10 kΩ : 5–8 Ω — Push-pull output transformer (Z3533): 10,000 Ω centre-tapped primary
+    into 5 to 8 Ω speaker secondary (hand-lettered 6–8 Ω beside speaker)'
+  sim_ip_ma: 50.827
+  sim_ig2_ma: 4.8286
 - amp: 'ga40t'
   name_style: Gibson GA-40T Les Paul-style
   tube: '7591'

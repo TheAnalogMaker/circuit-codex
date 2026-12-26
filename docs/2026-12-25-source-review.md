@@ -333,3 +333,18 @@ The connections and part values match the drawing. Fixed:
 Open: the year of Issue 2 reads as 1962 or 1964. The printed 65 V at the phase inverter's cathode does not
 quite fit the 280 V and 230 V beside it. The drawing does not say whether the tremolo was running when the
 voltages were taken.
+
+### GA-40 first circuit (Gibson schematic of 1954, one page, no layout)
+
+Fixed:
+
+- The tremolo was wired wrongly. We fed the oscillator's resistor ladder from the plate of the first
+  tremolo tube. The drawing hops over that line and takes the feed from the second one.
+- The Tremolo Frequency switch has three positions and grounds the ladder directly. We drew one position
+  and left the ladder without its ground.
+- Four ladder resistors were given as 330 kΩ. We now read them as 390 kΩ, and 330 kΩ is possible.
+- Five resistor numbers were exchanged. Their values in the circuit were right.
+
+Open: which contacts of the two switch sections belong together is our reading, and so is the direction of
+the controls. The sheet prints no voltages. Ours are simulated from an assumed 320 V supply, which may
+be low.
