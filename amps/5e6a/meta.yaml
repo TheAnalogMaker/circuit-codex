@@ -35,9 +35,9 @@ verification:
                   # tolerance. The schematic and the board were redrawn with it;
                   # both equivalence gates and the sheet-vs-board gate are clean.
                   # It stays draft for the maintainer's review of the rebuilt
-                  # drawings. Two things the drawing does not settle: which input
-                  # jack feeds which grid (the layout takes both leads under the
-                  # board as a pair), and the choke's resistance (not printed;
-                  # the model's 110 Ω is sized to the printed 10 V drop).
+                  # drawings. The drawing does not settle the choke's resistance
+                  # (not printed; the model's 110 Ω is sized to the printed 10 V
+                  # drop). The layout page does show the jacks: the left one
+                  # feeds pin 7 of the input tube, the right one pin 2.
 added: 2026-08-08
 contributors: [TheAnalogMaker]
