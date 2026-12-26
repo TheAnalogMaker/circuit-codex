@@ -8,8 +8,8 @@ Chassis over an eight-pin octal umbilical. A front-panel `STEREO / MONO`
 switch bridges the two phase-inverter grids to run both output sides together
 in mono.
 
-Unlike the later nine-tube `GA-79RVT` (which added spring reverb using a `7199`
-and `12AU7`), this earlier `GA-79` drawing carries four `6EU7` twin triodes
+Unlike the nine-tube `GA-79RVT` (which has spring reverb and uses a `7199`
+and `12AU7`), this `GA-79` drawing carries four `6EU7` twin triodes
 (`V1`–`V3`, `V6`) and four `6BQ5` pentodes (`V4`, `V5`, `V7`, `V8`), with
 bias-modulated tremolo applied to **Channel 1 only** while Channel 2 remains
 dry.
@@ -19,30 +19,39 @@ dry.
 All component values, tube designations (`V1`–`V8`), tube pin numbers, and
 printed DC voltages come from Gibson's undated factory drawing titled `GA-79`
 (see Sources). Bleed-through from the reverse side of the sheet shows
-`"GIBSON INC., KALAMAZOO, MICH."` and `"MODEL GA-79 AMPLIFIER"`. No factory
+parts of the maker's name, `"KALAMAZOO"` and `"79 AMPLIFIER"`. No factory
 wiring layout was available to compare beside the schematic. The drawing does
 **not** print:
 
-- a date or revision code; the 1960–1961 bracket is an outer bound between
-  RCA's August 1960 `6EU7` data sheet and the reverb-equipped `GA-79RVT` line
-  catalogued from 1960 to 1967;
+- a date or revision code; 1960–1961 is our estimate. RCA's `6EU7` data
+  sheet is dated August 1960, and the `GA-79RVT` is listed from 1960 to 1967. We
+  have no source for which of the two amplifiers came first;
 - an output power rating; the 30 W figure in the header is our nominal estimate
   for two cathode-biased `2×6BQ5` pairs (matching the 30 W mono / two 15 W
   stereo sides rating published for the `GA-79RVT`);
 - passive reference designators (the factory sheet letters only `V1`–`V8`;
-  all passive designators here are functional corpus codes);
-- resistor wattages, capacitor voltage ratings, silicon rectifier diode part
-  numbers, transformer or choke part numbers, primary/secondary impedances,
+  all passive designators here are our own codes);
+- names for the `1 MΩ` and `2 MΩ` pots. Only `FREQ` and `DEPTH` are named;
+  "Volume" and "Tone" are our names, from what the pots do;
+- which way any control turns, or which contact of the `STEREO` jack is the tip.
+  Every clockwise direction here is our reading. So is tip to Channel 1: that
+  contact is drawn slightly deeper in the jack;
+- resistor wattages, capacitor voltage ratings, rectifier diode part
+  numbers ("silicon" is our assumption; the sheet shows only the diode symbol), transformer or choke part numbers, primary/secondary impedances,
   winding resistances, or speaker sizes and impedances;
-- reliably legible potentiometer taper letters (the small symbols printed
-  beside the pots on the scan are blurred, so no tapers are claimed).
+- potentiometer tapers in words. An "A" stands beside each `1 MΩ` pot. The
+  letters beside the `2 MΩ`, `500 kΩ` and `250 kΩ` pots are too blurred to read.
 
-One resistor value is tight against its own symbol on the scan:
+Two tremolo resistors need care:
 
-- **`RP1` (`68 kΩ`)**: the fixed resistor in the first phase-shift leg of `V3B`
-  above the `500 kΩ` Frequency pot sits directly beside the zigzag on the
-  source copy; `68 kΩ` is our reading and gives healthy phase-shift oscillator
-  loop gain (~4–7.3 Hz tuning span across `VR5`).
+- **`RP1` (`68 kΩ`)**: this resistor sits above the `500 kΩ` Frequency pot, and
+  its digits run into its own symbol. We cannot read them with confidence.
+  `68 kΩ` is our best guess; `51 kΩ`, the value printed at all four inputs, fits
+  about as well. The choice hardly matters to the speed range: by calculation
+  both give about 4 Hz to 7 Hz. Check the part in a real amplifier.
+- **`RK3` (`1 kΩ`)**: the sheet clearly prints `1K`, but its own voltages point
+  to a larger part. `122 V` at the plate means `(275 − 122) / 270 kΩ = 0.57 mA`,
+  and `0.85 V` at that current needs about `1.5 kΩ`. We keep the printed value.
 
 Remember that the `6EU7` (9LS basing) is **not** pin-compatible with a `12AX7`:
 pins 1 and 2 carry the un-tapped `6.3 V` heater, pin 3 is unconnected, unit 2
@@ -64,6 +73,8 @@ Gibson's ES-345 and ES-355.
   resistor (`RIN1`/`RIN2` on Channel 1, `RIN3`/`RIN4` on Channel 2) and also
   operates an isolated normally-closed contact (`J1a`/`J2a`, `J4a`/`J5a`) that
   is separate from the tip.
+- The stereo jack's two grounding contacts are small arrow marks on a blurred
+  scan. We read them as contacts that close when the jack is empty.
 - With **all jacks empty**, `J3a` and `J3b` normal both Stereo Tip and Ring to
   ground, and the closed `J1a`–`J2a` and `J4a`–`J5a` chains tie both `V1A` and
   `V1B` grids straight to ground for silent idle.
@@ -97,7 +108,7 @@ passive single-knob bridged-T tilt network ahead of its `1 MΩ` Volume control
   Rotating the wiper toward ground shorts the bass/mid path to ground and leaves
   only the `250 pF` treble path into the Volume control (brightest, bass cut).
   On our sheet, clockwise (`pin 1`) is wired to the grounded end so clockwise
-  is brighter.
+  is brighter. The factory sheet does not mark a direction.
 
 ### Stereo/Mono switch and dual cathodyne phase inverters (`V6A`, `V6B`)
 
@@ -178,22 +189,25 @@ estimated winding resistances (`82 Ω` for choke `L1` and `32 Ω` per output
 transformer for the two half-primaries in parallel, sized to the printed `11 V`
 choke drop and `2 V` OT drop).
 
-- **Power rails and output stages:** `BP1` (`324.2 V` vs. `324 V`), `PL1`/`PL2`
-  (`322.3 V` vs. `322 V`), `K45`/`K78` (`12.74 V` vs. `13 V`, −2.0%), `BP2`
-  (`276.0 V` vs. `275 V`, +0.4%), and `BP3` (`247.3 V` vs. `247 V`, +0.1%) all
-  land within 2% of the printed figures. Each `6BQ5` idles at `29.1 mA` plate
-  and `2.7 mA` screen (`9.0 W` plate dissipation, comfortably inside the `12 W`
-  ceiling).
+- **Set by our estimates:** `BP1` (`324.2 V` vs. `324 V`) and `PL1`/`PL2`
+  (`322.3 V` vs. `322 V`) agree because the winding resistances were chosen to
+  give the printed drops. They are not evidence that the circuit is right.
+- **Rails and output cathodes:** `K45`/`K78` (`12.74 V` vs. `13 V`, −2.0%), `BP2`
+  (`276.0 V` vs. `275 V`, +0.4%) and `BP3` (`247.3 V` vs. `247 V`, +0.1%) land
+  within 2% of the printed figures. The tremolo tube's current is left out, so
+  `BP2` and `BP3` would sit a few volts lower with it running. Each `6BQ5` idles
+  at `29.1 mA` plate and `2.7 mA` screen (`9.0 W` plate dissipation, inside the
+  `12 W` limit).
 - **Preamp stages (`V1`, `V2`):** `V1` and `V2` share identical DC circuits
   (`100 kΩ` / `2.2 kΩ` off `+247 V`) and simulate at `175.6 V` plate and
   `1.58 V` cathode against the chart's `185 V` / `1.4 V` (`V1`) and `180 V` /
   `1.45 V` (`V2`) — within 5% on plates and 9–13% on cathodes.
-- **Cathodyne grids (`V6` pins 5 and 8, disputed):** `V6` plates (`230.1 V` vs.
+- **Phase inverter grids (`V6` pins 5 and 8):** `V6` plates (`230.1 V` vs.
   `225 V`) and cathodes (`47.3 V` vs. `47 V`) match within 2.3%, but the
-  `VOLTAGE CHART` prints `28 V` on pins 5 and 8. With the cathode at `47 V`, a
-  `28 V` grid would impose `Vgk = −19 V`, cutting off a `µ = 100` `6EU7`
-  completely (cutoff near `−1.8 V`). The chart's own cathode current (`47 V /
-  48.5 kΩ = 0.97 mA`) puts the `RK6`/`RC6` bootstrap junction at `45.5 V`,
-  matching the simulated `45.9 V`; the printed `28 V` is consistent with meter
-  loading (~750 kΩ–1 MΩ) across the `470 kΩ` grid leak and is marked disputed
-  rather than forced.
+  `VOLTAGE CHART` prints `28 V` on the grids. A `28 V` grid with a `47 V` cathode
+  would cut the tube off. The likely cause is the meter. The `470 kΩ` grid leak
+  returns to the cathode chain, so when a meter pulls the grid down, the cathode
+  follows and the reading falls further. With an `11 MΩ` meter added to the
+  simulation, a common value for a V.T.V.M., the grid reads `27.9 V`. With no
+  meter it sits at `45.9 V`. We keep the printed `28 V`, mark it as disputed and
+  do not test against it.

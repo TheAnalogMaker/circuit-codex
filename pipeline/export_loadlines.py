@@ -257,7 +257,8 @@ def stage_cathode_resistors(rows: list[list[str]], stage: dict) -> tuple[float |
       and callers can distinguish per-tube resistors (rk_total == rk_per_tube
       with n > 1) from a shared resistor (rk_total * n == rk_per_tube).
     """
-    cathodes = stage.get("cathodes") or [stage["cathode"]]
+    # No per-tube list means every one of the n tubes sits on the one cathode node.
+    cathodes = stage.get("cathodes") or [stage["cathode"]] * stage["n"]
     counts: dict[str, int] = {}
     for k in cathodes:
         counts[k] = counts.get(k, 0) + 1
@@ -802,6 +803,21 @@ def selftest() -> int:
     print(f"  {'caught' if stereo_ok else 'MISSED'}  "
           "stereo 4xEL84 with two paired 200 Ohm cathode resistors (rk_per_tube=400)")
     ok = ok and stereo_ok
+
+    # A stage dict naming one cathode node and no per-tube list still counts all
+    # n tubes on that resistor: 2 tubes on 250 Ohm is 500 Ohm per tube.
+    shared_rows = rows_of("""
+        XV3 PA BP1 G3 KO 6V6GT
+        XV4 PB BP1 G4 KO 6V6GT
+        RK KO 0 250
+    """)
+    lone = stage_cathode_resistors(shared_rows, {"n": 2, "cathode": "KO"})
+    listed = stage_cathode_resistors(
+        shared_rows, {"n": 2, "cathode": "KO", "cathodes": ["KO", "KO"]})
+    lone_ok = lone == listed == (250.0, 500.0)
+    print(f"  {'caught' if lone_ok else 'MISSED'}  "
+          "shared cathode resistor counts n tubes with or without a per-tube list")
+    ok = ok and lone_ok
     if not ok:
         print("FAIL export_loadlines --selftest: the consistency gate missed a "
               "planted fault")

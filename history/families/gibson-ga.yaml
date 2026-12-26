@@ -221,16 +221,16 @@ models:
     output: "4×6BQ5 (two push-pull stereo sides)"
     tubes: [6EU7, 6EU7, 6EU7, 6BQ5, 6BQ5, 6EU7, 6BQ5, 6BQ5]
     key_change: >-
-      Gibson's initial true-stereo amplifier, ahead of the reverb-equipped
-      GA-79RVT. Four 6EU7 twin triodes and four 6BQ5 output pentodes run as two
+      A two-channel stereo amplifier without the reverb of the GA-79RVT. Four 6EU7 twin triodes and four 6BQ5 output pentodes run as two
       independent push-pull channels behind a separate solid-state Power Supply
       Chassis (two series silicon diodes per leg off a 260-0-260 V AC secondary),
       with a centre stereo TRS jack alongside four mono inputs, per-channel
       bridged-T tone controls and Phono jacks, a Stereo/Mono switch joining the
       two V6 cathodyne phase-inverter grids, and bias-modulated tremolo (V3B)
       applied to Channel 1 only while Channel 2 stays dry. The factory drawing
-      prints no date and no power rating; 1960–1961 is an outer bracket between
-      RCA's August 1960 6EU7 data sheet and the nine-tube GA-79RVT below.
+      prints no date and no power rating. 1960–1961 is our estimate: RCA's 6EU7
+      data sheet is dated August 1960, and the nine-tube GA-79RVT below is listed
+      from 1960. We have no source for which of the two came first.
     circuit_ref: "ga79"
     sources:
       - desc: "Gibson factory drawing titled 'GA-79' (undated) — tube placement chart and pin-by-pin V.T.V.M. voltage chart for V1–V3/V6 6EU7 and V4/V5/V7/V8 6BQ5; five-jack stereo/mono input network, per-channel 2 MΩ bridged-T tone and 1 MΩ volume controls with Phono jacks, Stereo/Mono switch, dual V6 cathodynes, V3B tremolo modulating Channel 1 output grids only, two 200 Ω cathode-biased 6BQ5 output stages with separate output transformers (External Speaker jack on Channel 1), and a separate Power Supply Chassis with 260-0-260 V AC HT, 10 Ω surge resistors, four silicon diodes, filter choke, and eight-pin umbilical."

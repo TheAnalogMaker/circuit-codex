@@ -6,7 +6,8 @@
 #
 # Only BP0 (+335 V reservoir) is driven. Every downstream rail and electrode
 # voltage is solved through the drawing's own resistors plus our estimated
-# RCHOKE (82 Ω) for L1 and ROT1/ROT2 (32 Ω each) for T2/T3.
+# RCHOKE (82 Ω) for L1 and ROT1/ROT2 (32 Ω each) for T2/T3. Those estimates are
+# sized to the printed 324 V and 322 V, so BP1, PL1 and PL2 are not a test.
 #
 # Excluded from the DC deck (declared in meta.yaml sections:) and therefore not
 # listed as nodes below:
@@ -18,8 +19,8 @@ source: "Gibson undated factory drawing titled 'GA-79' (https://schematicheaven.
 nodes:
   BP0:  { chart: 335,  tol_pct: 8,  note: "rectifier output and C1 reservoir (+335 V printed on schematic; driven directly)" }
   BP1:  { chart: 324,  tol_pct: 8,  note: "post-choke main B+ rail (C2, T2/T3 centre taps, and V4/V5/V7/V8 screens pin 9 — 324 V printed for pin 9 on all four 6BQ5 rows; agreement by construction via estimated 82 Ω RCHOKE)" }
-  PL1:  { chart: 322,  tol_pct: 8,  note: "Channel 1 V4 and V5 6BQ5 plates (pin 7, 322 V printed on both rows; 2 V below BP1 across estimated 32 Ω ROT1)" }
-  PL2:  { chart: 322,  tol_pct: 8,  note: "Channel 2 V7 and V8 6BQ5 plates (pin 7, 322 V printed on both rows; 2 V below BP1 across estimated 32 Ω ROT2)" }
+  PL1:  { chart: 322,  tol_pct: 8,  note: "Channel 1 V4 and V5 6BQ5 plates (pin 7, 322 V printed on both rows; agreement by construction via estimated 32 Ω ROT1)" }
+  PL2:  { chart: 322,  tol_pct: 8,  note: "Channel 2 V7 and V8 6BQ5 plates (pin 7, 322 V printed on both rows; agreement by construction via estimated 32 Ω ROT2)" }
   K45:  { chart: 13,   tol_pct: 20, note: "Channel 1 V4 and V5 shared cathode (pin 3, 13 V printed on both rows, RK45 200 Ω || CK45 20 µF)" }
   K78:  { chart: 13,   tol_pct: 20, note: "Channel 2 V7 and V8 shared cathode (pin 3, 13 V printed on both rows, RK78 200 Ω || CK78 20 µF)" }
   BP2:  { chart: 275,  tol_pct: 10, note: "C3 rail after RD1 (10 kΩ), +275 V printed on schematic; feeds V6A/V6B cathodynes and excluded tremolo oscillator V3B" }
@@ -30,7 +31,7 @@ nodes:
     chart: 28
     tol_pct: 20
     disputed: true
-    dispute_note: "The VOLTAGE CHART prints 28 V on V6 pin 5 alongside 47 V on cathode pin 4 and 225 V on plate pin 6. A 28 V grid against a 47 V cathode puts Vgk at −19 V, well beyond cutoff for a µ = 100 6EU7 (cutoff near −1.8 V at 178 V plate-to-cathode), so the tube would pass zero current and could not hold 47 V across its 48.5 kΩ cathode chain. By the chart's own cathode current (47 V / 48.5 kΩ = 0.97 mA), the RK6A/RC6A junction sits at 45.5 V, and RG6A (470 kΩ) carries zero DC grid current, placing pin 5 near 45.5–45.9 V. The 28 V reading is consistent with a ~750 kΩ–1 MΩ meter loading the 470 kΩ grid return during measurement."
+    dispute_note: "28 V is what the meter shows, not the voltage the stage runs at. Taken together, 28 V on grid pin 5 and 47 V on cathode pin 4 would put Vgk at −19 V and cut off a µ = 100 6EU7, which could then not hold 47 V across its 48.5 kΩ cathode chain. By the chart's own cathode current (47 V / 48.5 kΩ = 0.97 mA) the RK6A/RC6A junction sits at 45.5 V, and pin 5 sits there too because RG6A (470 kΩ) carries no grid current. A meter on pin 5 pulls the grid down, the cathode and the junction follow it, and the error grows. Adding an 11 MΩ meter, a common V.T.V.M. input resistance, from pin 5 to ground in this netlist gives 27.9 V. The sheet does not name the meter."
     note: "V6A Channel 1 cathodyne grid (pin 5, RG6A 470 kΩ to RK6A/RC6A junction)"
   P6B:  { chart: 225,  tol_pct: 20, note: "V6B Channel 2 cathodyne plate (pin 7, RL6B 47 kΩ off BP2)" }
   K6B:  { chart: 47,   tol_pct: 20, note: "V6B Channel 2 cathodyne cathode (pin 9, above RK6B 1.5 kΩ + RC6B 47 kΩ)" }
@@ -38,7 +39,7 @@ nodes:
     chart: 28
     tol_pct: 20
     disputed: true
-    dispute_note: "Same internal contradiction as G6A: 28 V on pin 8 against 47 V on cathode pin 9 (Vgk = −19 V) would cut off a µ = 100 6EU7 completely, contradicting the printed 225 V plate and 47 V cathode. The RK6B/RC6B bootstrap junction sits near 45.5–45.9 V."
+    dispute_note: "Same as G6A: 28 V on pin 8 is a reading pulled down by the meter. With no meter connected, the grid sits with the RK6B/RC6B junction near 45.5–45.9 V."
     note: "V6B Channel 2 cathodyne grid (pin 8, RG6B 470 kΩ to RK6B/RC6B junction)"
   P2A:  { chart: 180,  tol_pct: 20, note: "V2A Channel 1 second-stage plate (pin 6, RL2A 100 kΩ off BP3)" }
   K2A:  { chart: 1.45, tol_pct: 20, note: "V2A Channel 1 second-stage cathode (pin 4, RK2A 2.2 kΩ || CK2A 20 µF)" }

@@ -1,11 +1,12 @@
 # Parts list for the Gibson GA-79 Stereo, read from Gibson's undated factory
 # "GA-79" drawing (see meta.yaml). The factory sheet letters only the tubes
-# (V1–V8); passive designators below carry functional role codes. The sheet
+# (V1–V8); passive designators below are our own codes. The sheet
 # prints no resistor wattages, no capacitor voltage ratings, no diode part
 # numbers, no transformer/choke specifications beyond 260 V AC per HT leg and
-# 110–125 V AC 50–60 Hz mains, and no reliably legible pot taper codes, so none
-# are invented here.
-notes: "Tube designators V1–V8 match Gibson's TUBE PLACEMENT CHART and VOLTAGE CHART; all passive designators are functional corpus codes. The factory sheet prints no resistor wattages, no capacitor voltage ratings, no diode type numbers, no transformer/choke part numbers or impedances, and no legible pot tapers. The two digits of RP1 (68 kΩ, in the V3B tremolo phase-shift ladder above VR5) sit tight against the resistor body on the scan; 68 kΩ is our reading. The separate Power Supply Chassis connects to the amplifier chassis through an eight-pin octal umbilical (not drawn as separate connector symbols on the schematic). Both internal speakers and the mains cord ground-clip lead are omitted from the schematic symbols."
+# 110–125 V AC 50–60 Hz mains, so none are
+# invented here. An "A" stands beside each 1 MΩ pot; the other taper letters are
+# too blurred to read.
+notes: "Tube designators V1–V8 match Gibson's TUBE PLACEMENT CHART and VOLTAGE CHART; all passive designators are our own codes, and so are the names Tone and Volume (the sheet names only FREQ and DEPTH). The factory sheet prints no resistor wattages, no capacitor voltage ratings, no diode type numbers, and no transformer/choke part numbers or impedances. An 'A' stands beside each 1 MΩ pot; the taper letters beside the 2 MΩ, 500 kΩ and 250 kΩ pots are too blurred to read. The digits of RP1 (the V3B tremolo resistor above VR5) run into its symbol and cannot be read with confidence: 68 kΩ is our best guess and 51 kΩ fits about as well. Check the part in a real amplifier before relying on it. The separate Power Supply Chassis connects to the amplifier chassis through an eight-pin octal umbilical (not drawn as separate connector symbols on the schematic). Both internal speakers and the mains cord ground-clip lead are omitted from the schematic symbols."
 items:
   # --- tubes ---
   - { ref: V1, part: "Tube", value: "6EU7", role: "Channel 1 (V1A, unit 2, pins 4–6) and Channel 2 (V1B, unit 1, pins 7–9) first preamp stages" }
@@ -44,8 +45,8 @@ items:
   - { ref: J1a, part: "Jack contact", value: "closed when empty", role: "Isolated NC contact on J1, in series with J2a from V1A grid to Stereo Tip J3a" }
   - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Channel 1 lower input jack" }
   - { ref: J2a, part: "Jack contact", value: "closed when empty", role: "Isolated NC contact on J2, in series with J1a from V1A grid to Stereo Tip J3a" }
-  - { ref: J3a, part: "Jack contact", value: "1/4 in TRS tip", role: "Tip section of center Stereo TRS jack (J3), normalling to ground when empty; feeds Channel 1 through RST1 (bypassed by J1a/J2a when Ch 1 jacks are empty)" }
-  - { ref: J3b, part: "Jack contact", value: "1/4 in TRS ring", role: "Ring section of center Stereo TRS jack (J3), normalling to ground when empty; feeds Channel 2 through RST2 (bypassed by J4a/J5a when Ch 2 jacks are empty)" }
+  - { ref: J3a, part: "Jack contact", value: "1/4 in TRS tip", role: "Tip section of center Stereo TRS jack (J3; the sheet does not letter tip or ring, tip to Channel 1 is our reading), normalling to ground when empty; feeds Channel 1 through RST1 (bypassed by J1a/J2a when Ch 1 jacks are empty)" }
+  - { ref: J3b, part: "Jack contact", value: "1/4 in TRS ring", role: "Ring section of center Stereo TRS jack (J3; ring to Channel 2 is our reading), normalling to ground when empty; feeds Channel 2 through RST2 (bypassed by J4a/J5a when Ch 2 jacks are empty)" }
   - { ref: J4, part: "Jack socket", value: "1/4 in", role: "Channel 2 upper input jack" }
   - { ref: J4a, part: "Jack contact", value: "closed when empty", role: "Isolated NC contact on J4, in series with J5a from V1B grid to Stereo Ring J3b" }
   - { ref: J5, part: "Jack socket", value: "1/4 in", role: "Channel 2 lower input jack" }
@@ -67,9 +68,9 @@ items:
   - { ref: RT1A, part: "Resistor", value: "150 kΩ", role: "Channel 1 tone network, first series resistor" }
   - { ref: RT2A, part: "Resistor", value: "150 kΩ", role: "Channel 1 tone network, second series resistor" }
   - { ref: CB1A, part: "Capacitor", value: "0.01 µF", role: "Channel 1 tone network shunt capacitor to ground at RT1A/RT2A junction" }
-  - { ref: VR1, part: "Potentiometer", value: "2 MΩ", role: "Channel 1 Tone control: wiper on RT1A/RT2A/CB1A junction, CCW lug at tone output / VR2 top, CW lug grounded (clockwise brighter is our reading)" }
+  - { ref: VR1, part: "Potentiometer", value: "2 MΩ", role: "Channel 1 Tone control: wiper on RT1A/RT2A/CB1A junction, CCW lug at tone output / VR2 top, CW lug grounded (the sheet neither names this control nor marks its direction; clockwise brighter is our reading)" }
   - { ref: J6, part: "Jack socket", value: "RCA phono", role: "Channel 1 Phono input jack tapping directly into Channel 1 Volume VR2 top" }
-  - { ref: VR2, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 Volume control feeding V2A grid (pin 5)" }
+  - { ref: VR2, part: "Potentiometer", value: "1 MΩ", role: "Channel 1 Volume control feeding V2A grid (pin 5); lettered 'A' beside it, name is ours" }
   - { ref: RK2A, part: "Resistor", value: "2.2 kΩ", role: "V2A cathode bias resistor" }
   - { ref: CK2A, part: "Electrolytic capacitor", value: "20 µF", role: "V2A cathode bypass capacitor" }
   - { ref: RL2A, part: "Resistor", value: "100 kΩ", role: "V2A plate load off +247 V" }
@@ -83,9 +84,9 @@ items:
   - { ref: RT1B, part: "Resistor", value: "150 kΩ", role: "Channel 2 tone network, first series resistor" }
   - { ref: RT2B, part: "Resistor", value: "150 kΩ", role: "Channel 2 tone network, second series resistor" }
   - { ref: CB1B, part: "Capacitor", value: "0.01 µF", role: "Channel 2 tone network shunt capacitor to ground at RT1B/RT2B junction" }
-  - { ref: VR3, part: "Potentiometer", value: "2 MΩ", role: "Channel 2 Tone control: wiper on RT1B/RT2B/CB1B junction, CCW lug at tone output / VR4 top, CW lug grounded (clockwise brighter is our reading)" }
+  - { ref: VR3, part: "Potentiometer", value: "2 MΩ", role: "Channel 2 Tone control: wiper on RT1B/RT2B/CB1B junction, CCW lug at tone output / VR4 top, CW lug grounded (the sheet neither names this control nor marks its direction; clockwise brighter is our reading)" }
   - { ref: J7, part: "Jack socket", value: "RCA phono", role: "Channel 2 Phono input jack tapping directly into Channel 2 Volume VR4 top" }
-  - { ref: VR4, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 Volume control feeding V2B grid (pin 8)" }
+  - { ref: VR4, part: "Potentiometer", value: "1 MΩ", role: "Channel 2 Volume control feeding V2B grid (pin 8); lettered 'A' beside it, name is ours" }
   - { ref: RK2B, part: "Resistor", value: "2.2 kΩ", role: "V2B cathode bias resistor" }
   - { ref: CK2B, part: "Electrolytic capacitor", value: "20 µF", role: "V2B cathode bypass capacitor" }
   - { ref: RL2B, part: "Resistor", value: "100 kΩ", role: "V2B plate load off +247 V" }
@@ -117,14 +118,14 @@ items:
   - { ref: CK78, part: "Electrolytic capacitor", value: "20 µF", role: "Channel 2 output cathode bypass capacitor" }
   # --- tremolo oscillator (V3B) ---
   - { ref: RL3, part: "Resistor", value: "270 kΩ", role: "V3B tremolo oscillator plate load off +275 V" }
-  - { ref: RK3, part: "Resistor", value: "1 kΩ", role: "V3B cathode bias resistor" }
+  - { ref: RK3, part: "Resistor", value: "1 kΩ", role: "V3B cathode bias resistor (the sheet prints 1K; its chart voltages point to about 1.5 kΩ)" }
   - { ref: CK3, part: "Electrolytic capacitor", value: "20 µF", role: "V3B cathode bypass capacitor" }
   - { ref: CP1, part: "Capacitor", value: "0.03 µF", role: "V3B phase-shift ladder capacitor 1 (from plate)" }
   - { ref: CP2, part: "Capacitor", value: "0.02 µF", role: "V3B phase-shift ladder capacitor 2" }
   - { ref: CP3, part: "Capacitor", value: "0.02 µF", role: "V3B phase-shift ladder capacitor 3 (into grid)" }
-  - { ref: RP1, part: "Resistor", value: "68 kΩ", role: "V3B phase-shift ladder shunt 1 fixed resistor into VR5 wiper (digits sit tight against the resistor zigzag on the scan; 68 kΩ is our reading)" }
-  - { ref: VR5, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Frequency rheostat (pin 1 CW to SW4 footswitch / ground, pin 2 wiper from RP1, pin 3 CCW open; clockwise faster)" }
+  - { ref: RP1, part: "Resistor", value: "68 kΩ", role: "V3B phase-shift ladder shunt 1 fixed resistor into VR5 wiper (digits not readable with confidence; 68 kΩ is our best guess, 51 kΩ also fits)" }
+  - { ref: VR5, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Frequency rheostat (pin 1 CW to SW4 footswitch / ground, pin 2 wiper from RP1, pin 3 CCW open; clockwise faster is our reading)" }
   - { ref: RP2, part: "Resistor", value: "510 kΩ", role: "V3B phase-shift ladder shunt 2 to ground" }
   - { ref: RP3, part: "Resistor", value: "1.3 MΩ", role: "V3B phase-shift ladder shunt 3 / grid leak to ground" }
   - { ref: CTR, part: "Capacitor", value: "0.03 µF", role: "V3B plate coupling capacitor to Depth control VR6" }
-  - { ref: VR6, part: "Potentiometer", value: "250 kΩ", role: "Tremolo Depth control: top lug from CTR, bottom lug grounded, wiper feeds Channel 1 output grid-leak junction (RGL4/RGL5)" }
+  - { ref: VR6, part: "Potentiometer", value: "250 kΩ", role: "Tremolo Depth control: top lug from CTR, bottom lug grounded, wiper feeds Channel 1 output grid-leak junction (RGL4/RGL5); clockwise deeper is our reading" }

@@ -25,33 +25,35 @@ s = Sch()
 
 # ============================ NOTES BAND =============================
 s.note("Tube designators V1–V8 and all pin numbers match Gibson's undated GA-79 "
-       "drawing and VOLTAGE CHART. Passive designators are functional corpus "
+       "drawing and VOLTAGE CHART. Passive designators are our own "
        "codes; the factory sheet prints no passive designators, no resistor "
-       "wattages, no capacitor voltage ratings, no diode part numbers, no "
-       "transformer or choke ratings beyond 260-0-260 V AC HT, and no reliably "
-       "legible pot taper codes.")
+       "wattages, no capacitor voltage ratings, no diode part numbers, and no "
+       "transformer or choke ratings beyond 260-0-260 V AC HT.")
 s.note("Stereo TRS jack J3 is drawn as its Tip (J3a, Channel 1) and Ring "
        "(J3b, Channel 2) normalling sections; both normal to ground when empty. "
+       "The factory sheet does not letter tip or ring: tip to Channel 1 is our reading. "
        "Isolated NC contacts J1a/J2a (Channel 1) and J4a/J5a (Channel 2) are "
        "separate from the mono jack tips and CLOSED while empty (drawn open): "
        "with all jacks empty both V1 grids are grounded; with Stereo only, "
        "they bypass RST1/RST2 (220k).")
-s.note("Clockwise direction: Volumes (VR2, VR4) clockwise louder; Tones "
+s.note("Clockwise direction is our reading; the factory sheet marks none and names "
+       "only FREQ and DEPTH. Volumes (VR2, VR4) clockwise louder; Tones "
        "(VR1, VR3) clockwise brighter (pin 1 grounded, pin 3 at tone output); "
        "Tremolo Frequency (VR5, rheostat, pin 3 open) clockwise faster; "
        "Depth (VR6) clockwise deeper.")
 s.note("V3A (6EU7 unit 2, pins 4–6) is unused and dashed in the VOLTAGE CHART. "
        "Tremolo (V3B) modulates Channel 1's output grids (V4/V5 via TREM) only; "
        "Channel 2 (V7/V8) stays dry, carries no 1.5k grid stoppers, and drives "
-       "its internal speaker directly with no external speaker jack. RP1 (68k) "
-       "sits tight against its zigzag on the scan; 68k is our reading.")
+       "its internal speaker directly with no external speaker jack. RP1 "
+       "cannot be read with confidence: 68k is our best guess, 51k also fits. RK3 is "
+       "printed 1K, but the chart (122 V plate, 0.85 V cathode) points to about 1.5k.")
 s.note("Power Supply Chassis (T1, RS1/RS2, D1–D4, C1, L1, C2) connects to the "
        "amplifier chassis via an 8-pin octal umbilical carrying mains (looped "
        "through F1, SW1 and SW2 in the amp chassis), filtered B+ (+324 V), "
        "heaters (centre tap tied to HT CT / ground inside the supply chassis), "
        "and chassis ground. Fit a three-wire grounded mains cord and omit CPOL "
        "(.022u) on any modern build. Internal speakers and mains cord GND CLIP "
-       "are omitted from symbols.")
+       "are not drawn.")
 
 
 def draw_channel(
