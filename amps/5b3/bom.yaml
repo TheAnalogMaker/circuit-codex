@@ -8,7 +8,7 @@ items:
   - { ref: V4,   part: "Power tube",                value: "6V6GT",            role: "Push-pull output, lower (page 1 letters \"6V6GT\"; page 2 letters \"6V6\")" }
   - { ref: V5,   part: "Rectifier tube",            value: "5Y3GT",            role: "Full-wave rectifier (V5A/V5B; plates pins 4 and 6, 5 V filament pins 2 and 8, B+1 taken from pin 8; page 2 letters \"5Y3\")" }
   # --- iron ---
-  - { ref: T1,   part: "Power transformer",         value: "700 V c.t. · 80 mA · 6.3 V · 5 V", role: "Mains transformer — page 2 prints \"80 MILLS / SECONDARY VOLTAGE 700CT\" and lead colours (black primary, red HT, HT CT to ground (smudged, probably red-yellow), yellow 5 V, green 6.3 V with one leg grounded); no part number printed" }
+  - { ref: T1,   part: "Power transformer",         value: "700 V c.t. · 80 mA · 6.3 V · 5 V", role: "Mains transformer — page 2 prints \"80 MILLS / SECONDARY VOLTAGE 700CT\" (a wire crosses the top of the 8: a probable reading) and lead colours (black primary, red HT, HT CT to ground (smudged, probably red-yellow), yellow 5 V, green 6.3 V with one leg grounded); no part number printed" }
   - { ref: T2,   part: "Output transformer",        value: "push-pull (impedances not marked)", role: "Push-pull output transformer feeding the hard-wired speaker with one secondary lead grounded (page 1 only; completely omitted on page 2; no part number or impedance printed)" }
   # --- inputs (Channel 1: two jacks + 50 kΩ summing resistors; Channel 2: one jack direct) ---
   - { ref: J1,   part: "Jack socket, switched",     value: "1/4 in",           role: "Channel 1 input 1 — tip to RIN1; page 1 draws tip-to-ground shorting contact when unplugged (page 2 omits switch contacts)" }

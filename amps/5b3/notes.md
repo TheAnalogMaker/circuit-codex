@@ -40,7 +40,9 @@ roughly 10–14 W (1953–1954 and 12 W are recorded here).
   wiper on that same mixing bus, its clockwise lug through **500 pF** (`CT1`,
   lettered `".0005"` / `".0005 MFD"`) to Channel 1's `CC1`/`VR1` wiper node,
   and its counter-clockwise lug through **0.01 µF · 600 V** (`CT2`, lettered
-  `".01"` on page 1 and `".01 MFD 600 VOLTS"` on page 2) to ground. Turning
+  `".01"` on page 1 and `".01 MFD 600 VOLTS"` on page 2) to ground. On page 2
+  the wires to an outer lug of `VR2` and of `VR3` brush across the middle lug;
+  page 1 shows that they do not join it. Turning
   Tone clockwise from the power-switch-off end moves smoothly from treble cut
   (0.01 µF shunt) to treble bypass around `VR1` (500 pF from Channel 1).
 - **Driver and paraphase phase inverter (V2 — 6SC7):** Both pages agree on
@@ -70,7 +72,8 @@ roughly 10–14 W (1953–1954 and 12 W are recorded here).
   **2 A** fuse (`F1`) in the other, plus a fixed line-to-chassis capacitor
   (`CGND`; do not build this capacitor as drawn under modern three-wire
   grounded wiring). Page 2 specifies the power transformer (`T1`) as **700 V
-  c.t., 80 mA** (`"80 MILLS / SECONDARY VOLTAGE 700CT"`), with a grounded HT
+  c.t., 80 mA** (`"80 MILLS / SECONDARY VOLTAGE 700CT"`; a wire crosses the top of the 8, so
+  80 is a probable reading), with a grounded HT
   centre tap feeding `V5` plates (pins 4 and 6), a 5 V filament winding on pins
   2 and 8 (`B+1` leaves pin 8), and a 6.3 V heater winding with one green leg
   grounded and the other feeding the pilot lamp (`PL1`, `"LITE"`, page 2 only)
