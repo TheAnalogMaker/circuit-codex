@@ -1449,6 +1449,13 @@ const TONE_STACK_GATE_EXTRAS = [
     id: 'ac4', kind: 'single-knob', wiring: 'treble-cut',
     refs: { tonePot: 'RV2', cutCap: 'C11' },
   },
+  {
+    // The tweed 5B6 Bassman hangs a 0.1 µF · 600 V treble-cut capacitor (CT1)
+    // in series with a 250 kΩ rheostat (VR1, wiper grounded, clockwise lug open)
+    // directly off the paralleled 6SC7 plates ahead of the 0.1 µF coupler.
+    id: '5b6', kind: 'single-knob', wiring: 'treble-cut',
+    refs: { tonePot: 'VR1', cutCap: 'CT1' },
+  },
   // Two-knob networks the wiring gate walks lug for lug but this lab has NO
   // model for as drawn (TONE_STACK_UNMODELLED_WIRINGS). Declared so the drawings
   // are compared against their factory sheets; never plotted as the blackface

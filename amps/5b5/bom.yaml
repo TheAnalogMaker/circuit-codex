@@ -1,0 +1,68 @@
+# Parts list for the TV-front Tweed Pro-style 5B5, read from the published
+# Fender "PRO-AMP" schematic (indexed as Model 5B5; see meta.yaml sources).
+#
+# Designators are FUNCTIONAL — this site's own. The factory sheet uses shared
+# legend item numbers 1–19 rather than unique reference designators; each
+# part's legend item number is recorded in its role below.
+notes: "The factory sheet assigns shared legend item numbers 1–19 rather than unique reference designators (for example, item 1 covers all four 5 MΩ grid leaks, item 2 all six 250 kΩ resistors, item 3 all three 1 MΩ controls, item 7 both 10 kΩ droppers, item 8 all eight 0.05 µF · 600 V capacitors, item 11 both 25 µF · 25 V bypass capacitors, and item 13 all four 20 µF · 450 V filter capacitors). Legend item 16 (Pwr. Trans. #6516) appears in the legend only and is not printed beside the power transformer symbol. The four input jacks and six tubes carry no legend numbers; tubes are lettered directly as 6SC7, 6L6 and 5U4 with no pin numbers. Pin assignments follow standard octal basings (6SC7 8S, 6L6G 7AC, 5U4G 5T), and the choice of which 6SC7 section is upper vs. lower is ours. The sheet prints no resistor wattages other than 10 W on item 6 (250 Ω), no resistor tolerances, no capacitor polarities, no capacitor dielectrics other than mica on item 9, no potentiometer tapers, labels or direction of rotation, no speaker size or impedance, no pilot lamp, and no DC voltages. Clockwise = louder on VR1/VR2 is our reading. So is VR3's direction: clockwise is brighter on Channel 2, but mostly duller on Channel 1, because its wiper joins Channel 2 only. The sheet draws each input jack's tip and grounding contact but not its sleeve; the sleeve ground is ours. The 1/4 in jack size and passive construction labels (carbon comp, film, electrolytic) are this site's description, not the sheet's. The speaker (item 15) is drawn connected directly to both secondary leads of T2 with no speaker jack and no secondary ground drawn."
+items:
+  # --- tubes ---
+  - { ref: V1, part: "Tube", value: "6SC7", role: "Channel 1 (upper) preamp dual triode, lettered 6SC7 (unnumbered on legend). Both plates tied together (8S pins 2 and 5), shared cathode (pin 6) grounded directly, separate grids (pins 4 and 3) grid-leak biased. Metal shell pin 1 is not drawn" }
+  - { ref: V2, part: "Tube", value: "6SC7", role: "Channel 2 (lower) preamp dual triode, lettered 6SC7 (unnumbered on legend). Both plates tied together (8S pins 2 and 5), shared cathode (pin 6) grounded directly, separate grids (pins 4 and 3) grid-leak biased. Metal shell pin 1 is not drawn" }
+  - { ref: V3, part: "Tube", value: "6SC7", role: "Paraphase phase-inverter dual triode, lettered 6SC7 (unnumbered on legend). V3A (unit 1, pins 5 plate / 4 grid) is the upper driven half; V3B (unit 2, pins 2 plate / 3 grid) is the lower inverting half; both share common cathode pin 6" }
+  - { ref: V4, part: "Power tube", value: "6L6G", role: "Upper push-pull beam-power output tube, driven by V3A; lettered 6L6 on the sheet (unnumbered on legend; 7AC octal basing). Listed here as 6L6G, the glass version of the same tube, and simulated with the 5881 model from the same family" }
+  - { ref: V5, part: "Power tube", value: "6L6G", role: "Lower push-pull beam-power output tube, driven by V3B; lettered 6L6 on the sheet (unnumbered on legend; 7AC octal basing). Listed here as 6L6G, the glass version of the same tube, and simulated with the 5881 model from the same family" }
+  - { ref: V6, part: "Rectifier tube", value: "5U4G", role: "Directly heated full-wave rectifier, lettered 5U4 on the sheet (unnumbered on legend; V6A/V6B on the schematic, 5T octal basing: pins 4 and 6 plates, pins 2 and 8 5 V filament); B+1 leaves from one filament leg" }
+  # --- iron ---
+  - { ref: T1, part: "Power transformer", value: "6516", role: "Factory legend item 16 (Pwr. Trans. #6516; numeral 16 appears in the legend only, not beside the symbol): 110 V AC primary, grounded-CT high-voltage secondary, a separate rectifier filament winding (5 V for a 5U4; the sheet does not print it), and 6.3 V filament winding with one end grounded. No high-voltage or current ratings are printed" }
+  - { ref: T2, part: "Output transformer", value: "2587", role: "Factory item 14 (Output transformer #2587): push-pull center-tapped primary to V4/V5 plates and B+1; secondary wired directly to the speaker voice coil with neither secondary lead grounded. No impedance ratio or primary DCR is printed" }
+  # --- inputs (4 switched jacks, 2 per channel, no series grid stoppers) ---
+  - { ref: J1, part: "Jack socket, switched", value: "1/4 in", role: "Channel 1 input 1 (unnumbered on legend); normalling contact shorts tip to ground when unplugged" }
+  - { ref: J2, part: "Jack socket, switched", value: "1/4 in", role: "Channel 1 input 2 (unnumbered on legend); normalling contact shorts tip to ground when unplugged" }
+  - { ref: J3, part: "Jack socket, switched", value: "1/4 in", role: "Channel 2 input 1 (unnumbered on legend); normalling contact shorts tip to ground when unplugged" }
+  - { ref: J4, part: "Jack socket, switched", value: "1/4 in", role: "Channel 2 input 2 (unnumbered on legend); normalling contact shorts tip to ground when unplugged" }
+  - { ref: C1, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): Channel 1 input 1 to V1A grid" }
+  - { ref: C2, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): Channel 1 input 2 to V1B grid" }
+  - { ref: C3, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): Channel 2 input 1 to V2A grid" }
+  - { ref: C4, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): Channel 2 input 2 to V2B grid" }
+  - { ref: RG1, part: "Carbon comp resistor", value: "5 MΩ", role: "Factory item 1 (5 meg. resistor): V1A grid leak to ground (grid-leak bias; wattage not printed)" }
+  - { ref: RG2, part: "Carbon comp resistor", value: "5 MΩ", role: "Factory item 1 (5 meg. resistor): V1B grid leak to ground (grid-leak bias; wattage not printed)" }
+  - { ref: RG3, part: "Carbon comp resistor", value: "5 MΩ", role: "Factory item 1 (5 meg. resistor): V2A grid leak to ground (grid-leak bias; wattage not printed)" }
+  - { ref: RG4, part: "Carbon comp resistor", value: "5 MΩ", role: "Factory item 1 (5 meg. resistor): V2B grid leak to ground (grid-leak bias; wattage not printed)" }
+  # --- V1 and V2 plate loads and couplers ---
+  - { ref: RL1, part: "Carbon comp resistor", value: "250 kΩ", role: "Factory item 2 (1/4 meg. resistor): V1 paralleled plates load off B+3 (wattage not printed)" }
+  - { ref: RL2, part: "Carbon comp resistor", value: "250 kΩ", role: "Factory item 2 (1/4 meg. resistor): V2 paralleled plates load off B+3 (wattage not printed)" }
+  - { ref: CC1, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): V1 plates to VR1 wiper" }
+  - { ref: CC2, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): V2 plates to VR2 wiper and VR3 tone wiper" }
+  # --- volume mixer and single-knob tone blend ---
+  - { ref: VR1, part: "Potentiometer", value: "1 MΩ", role: "Factory item 3 (1 meg. control): Channel 1 volume (wiper-fed mixer: CC1 to wiper, CCW lug grounded, CW lug to mixing node G3A; no label, taper or direction printed; CW = louder is our reading)" }
+  - { ref: VR2, part: "Potentiometer", value: "1 MΩ", role: "Factory item 3 (1 meg. control): Channel 2 volume (wiper-fed mixer: CC2 and VR3 wiper to wiper, CCW lug grounded, CW lug to mixing node G3A; no label, taper or direction printed; CW = louder is our reading)" }
+  - { ref: VR3, part: "Potentiometer", value: "1 MΩ", role: "Factory item 3 (1 meg. control): Tone control (wiper tied to CC2 / VR2 wiper node, CW lug via CT2 to mixing node G3A, CCW lug via CT1 to ground; no label, taper or direction printed; the direction is our reading: CW is brighter on Channel 2, mostly duller on Channel 1)" }
+  - { ref: CT2, part: "Mica capacitor", value: "250 pF · 600 V", role: "Factory item 9 (.00025 mfd. 600 volt mica condenser): tone treble-pass leg from mixing node G3A to VR3 CW end lug" }
+  - { ref: CT1, part: "Film capacitor", value: "0.01 µF · 600 V", role: "Factory item 10 (.01 mfd. 600 volt condenser): tone treble-cut leg from VR3 CCW end lug to ground" }
+  # --- V3 paraphase phase inverter ---
+  - { ref: RL3, part: "Carbon comp resistor", value: "250 kΩ", role: "Factory item 2 (1/4 meg. resistor): V3A plate load off B+3 (wattage not printed)" }
+  - { ref: RL4, part: "Carbon comp resistor", value: "250 kΩ", role: "Factory item 2 (1/4 meg. resistor): V3B plate load off B+3 (wattage not printed)" }
+  - { ref: RK3, part: "Carbon comp resistor", value: "2.5 kΩ", role: "Factory item 4 (2500 ohm resistor): V3 shared cathode bias resistor (wattage not printed)" }
+  - { ref: CK3, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Factory item 11 (25 mfd. 25 volt condenser): V3 shared cathode bypass across RK3, positive to cathode" }
+  - { ref: CFP, part: "Capacitor", value: "100 pF · 1000 V", role: "Factory item 12 (.0001 mfd. 1000 volt condenser): bridged directly between V3A and V3B plates, ahead of CC3 and CC4" }
+  - { ref: CC3, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): V3A plate to V4 grid (G4)" }
+  - { ref: CC4, part: "Coupling capacitor", value: "0.05 µF · 600 V", role: "Factory item 8 (.05 mfd. 600 volt condenser): V3B plate to V5 grid (G5)" }
+  - { ref: RPA, part: "Carbon comp resistor", value: "250 kΩ", role: "Factory item 2 (1/4 meg. resistor): paraphase voltage-divider upper leg and V4 grid leak, G4 to G3B (wattage not printed)" }
+  - { ref: RPT, part: "Carbon comp resistor", value: "7 kΩ", role: "Factory item 5 (7000 ohm resistor): paraphase voltage-divider lower leg, G3B to ground (wattage not printed)" }
+  - { ref: RPB, part: "Carbon comp resistor", value: "250 kΩ", role: "Factory item 2 (1/4 meg. resistor): V5 grid leak, G5 to ground (wattage not printed)" }
+  # --- V4 and V5 cathode bias ---
+  - { ref: RKO, part: "Power resistor", value: "250 Ω · 10 W", role: "Factory item 6 (250 ohm resistor 10 watt): shared V4/V5 cathode bias resistor" }
+  - { ref: CKO, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Factory item 11 (25 mfd. 25 volt condenser): shared V4/V5 cathode bypass across RKO, positive to cathodes" }
+  # --- power supply (no choke) ---
+  - { ref: CF1, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Factory item 13 (20 mfd. 450 volt condenser): reservoir filter section 1 on B+1 (positive to B+1, wired in parallel with CF2 for 40 µF total)" }
+  - { ref: CF2, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Factory item 13 (20 mfd. 450 volt condenser): reservoir filter section 2 on B+1 (positive to B+1, wired in parallel with CF1 for 40 µF total)" }
+  - { ref: RD1, part: "Carbon comp resistor", value: "10 kΩ", role: "Factory item 7 (10,000 ohm resistor): screen-rail dropper from B+1 to B+2 (wattage not printed)" }
+  - { ref: CF3, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Factory item 13 (20 mfd. 450 volt condenser): screen-rail filter capacitor on B+2 (positive to B+2)" }
+  - { ref: RD2, part: "Carbon comp resistor", value: "10 kΩ", role: "Factory item 7 (10,000 ohm resistor): preamp/phase-inverter-rail dropper from B+2 to B+3 (wattage not printed)" }
+  - { ref: CF4, part: "Electrolytic capacitor", value: "20 µF · 450 V", role: "Factory item 13 (20 mfd. 450 volt condenser): preamp/phase-inverter-rail filter capacitor on B+3 (positive to B+3)" }
+  # --- mains side and speaker ---
+  - { ref: F1, part: "Fuse", value: "2 A", role: "Factory item 17 (2 amp. fuse): mains fuse in one 110 V AC primary lead" }
+  - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Factory item 18 (A-C switch): mains AC on/off switch in the other 110 V AC primary lead" }
+  - { ref: CGND, part: "Film capacitor", value: "0.01 µF · 600 V", role: "Factory item 19 (.01 mfd. 600 volt condenser): line-to-chassis capacitor on the transformer side of F1 (no ground switch). Do not build this: it predates grounded three-wire practice" }
+  - { ref: "—", part: "Speaker", value: "not printed", role: "Factory item 15 (Pro-Amp spkr.): loudspeaker connected directly across the T2 secondary leads (two dots drawn on the leads, no speaker jack and no secondary ground; size and impedance are not printed on the factory sheet — Mojotone's TV-front Pro field guide cites a single 15-inch speaker)" }

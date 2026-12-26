@@ -49,32 +49,41 @@ models:
   - designation: "5B3"
     name: "Deluxe 5B3 (wide-panel tweed)"
     years: { start: 1953, end: 1954 }
-    wattage: null
+    wattage: 12
     output: "push-pull 2x6V6"
-    tubes: [6SC7, 6V6, 6V6, 5Y3]
+    tubes: [6SC7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
     key_change: >-
-      Essentially the 5A3 circuit moved into the new wide-panel tweed cabinet — the
-      change here is cosmetic/mechanical rather than a topology revision. Cathode bias
-      and the 6V6/5Y3 complement carry straight over.
-    circuit_ref: null
+      Essentially the 5A3 circuit moved into the new wide-panel tweed cabinet, a
+      cosmetic change more than a circuit one. The 5B3 drawing shows a
+      grid-leak-biased 6SC7 dual-channel front end (5 MΩ grid leaks, shared
+      grounded cathode), wiper-fed 1 MΩ volume pair with a 500 pF / 0.01 µF
+      tone blend, a second 6SC7 as a 250 kΩ / 7 kΩ paraphase inverter, a
+      cathode-biased 6V6GT pair (250 Ω · 5 W) with no negative feedback, and a
+      5Y3GT rectifier feeding three 20 µF · 450 V filters across two 10 kΩ
+      droppers.
+    circuit_ref: "5b3"
     sources:
-      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Deluxe' — 5B3 described as a TV-front 5A3 rehoused in the wider cabinet; 1953-1955 window for the wide-panel trio"
+      - desc: "Fender, \"FENDER MODEL DELUXE AMP 5B3 SCHEMATIC\" and \"LAYOUT\" (two pages, undated). Supplies every component value, the eleven printed eyelet voltages on page 2, the 700 V c.t. · 80 mA power-transformer specification, and the 2 × 6SC7 / 2 × 6V6GT / 5Y3GT tube complement. Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/deluxe_5b3_schem.pdf"
+      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Deluxe' — 5B3 described as a TV-front 5A3 rehoused in the wider cabinet; 1953-1955 window and 10-14 W output band (12 W recorded here, matching the 5D3)"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-deluxe"
   - designation: "5C3"
     name: "Deluxe 5C3 (wide-panel tweed)"
     years: { start: 1953, end: 1954 }
-    wattage: null
+    wattage: 12
     output: "push-pull 2x6V6"
-    tubes: [6SC7, 6V6, 6V6, 5Y3]
+    tubes: [6SC7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
     key_change: >-
       The first real circuit revision in the wide-panel run: it adds a dedicated
       on/off toggle, an external speaker jack, and a negative-feedback loop around the
       output stage — the loop tightening the amp versus the feedback-free earlier
       circuits.
-    circuit_ref: null
+    circuit_ref: "5c3"
     sources:
-      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Deluxe' — 5C3 adds on/off toggle, external speaker jack, and negative feedback"
+      - desc: "Mojotone/Ampwares Fender field guide, 'Wide Panel Tweed Deluxe' — 5C3 adds on/off toggle, external speaker jack, and negative feedback; gives the wide-panel Deluxe output as 10–14 W, the band the 12 W recorded here sits in"
         url: "https://mojotone.com/blogs/fender-field-guide/fender-wide-panel-tweed-deluxe"
+      - desc: "Fender, \"Deluxe\" Model 5C3 schematic (page 1) and layout (page 2). Supplies every component value, the thirteen printed layout DC voltages, the octal tube pinouts, the pilot lamp, and the transformer lead colours. Not reproduced here; archived at Schematic Heaven."
+        url: "https://schematicheaven.net/fenderamps/deluxe_5c3_schem.pdf"
       - desc: "Fender 'Deluxe' 5C3 schematic archived at EL34World (designation-indexed anchor; drawing not reproduced)"
         url: "https://el34world.com/charts/Schematics/files/Fender/Fender_deluxe_5c3.pdf"
   - designation: "5D3"
