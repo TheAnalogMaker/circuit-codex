@@ -361,3 +361,20 @@ The connections match the drawing. Fixed:
 
 Open: one tremolo resistor is unreadable in this scan, and 68 kΩ is our best guess. The tremolo
 oscillator's cathode resistor is printed 1K, but the printed voltages point to about 1.5 kΩ.
+
+### B-15S (Ampeg drawing 06400, 1971; schematic only)
+
+Fixed:
+
+- The Bass, Flat and Guitar switch has six sections with three positions each. We drew six single
+  contacts, so two of the three paths were wrong on our sheet.
+- The speaker impedance switch lacked its 4 Ω and 2 Ω positions, and one side of the mains polarity
+  switch ended on nothing.
+- C22 was given as 0.01 µF. The decimal point is lost in the scan, and the spacing of the digits says
+  0.1 µF.
+- The external speaker jack is drawn with its body on the output and its tip on the common lead. We now
+  show it as printed, with a note, because it may be a slip on the drawing.
+
+Open: the direction of the controls and which output tube is V5 are our reading. The new 12DW7 model
+was checked against the data sheet; its high-gain half is on pins 6 to 8. One of the printed voltages is
+15 % from the simulation, and the rest are closer.

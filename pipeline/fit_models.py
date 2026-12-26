@@ -1220,6 +1220,57 @@ Cak A K 4p
         emit_pentode(pecf82, {"cin": 5.0, "cgp": 0.015, "cout": 2.6}) + "\n" + \
         emit_triode(tecf82, {"cgk": 2.8, "cgp": 1.8, "cpk": 1.5}, "") + "\n"
     (MODELS_DIR / "ecf82.inc").write_text(txt)
+
+    # ---- 12DW7 / 7247 (Tung-Sol dissimilar double triode, Ampeg B-15S
+    #      mixer/cathode-follower + driver bottle): TWO electrically dissimilar
+    #      triode sections in one 9A noval envelope — Section #1 (pins 6/7/8) is
+    #      high-mu (mu=100, 12AX7-class) and Section #2 (pins 1/2/3) is
+    #      medium-mu (mu=17, 12AU7-class). Both are fitted cleanly from the
+    #      Tung-Sol 12DW7 tentative data sheet (July 1, 1960, Plate #5907) and
+    #      emitted as 12DW7A (Section #1, high-mu) and 12DW7B (Section #2,
+    #      medium-mu) in models/12dw7.inc. Never alias another tube.
+    #      Section #1 (12DW7A): two-point fit to both tabulated Class A1 columns
+    #        Va=250 V, Vg=-2 V -> Ia=1.2 mA, gm=1600 umho, mu=100
+    #        Va=100 V, Vg=-1 V -> Ia=0.5 mA (gm=1250 umho), mu=100
+    #      Section #2 (12DW7B): single-anchor fit at the 250 V Class A1 column
+    #        Va=250 V, Vg=-8.5 V -> Ia=10.5 mA, gm=2200 umho, mu=17
+    #        (Unfitted checks on Section #2: 100 V / 0 V reads 9.08 mA vs 11.8 mA
+    #        printed where sheet mu rises to 20; cutoff at 250 V / -24 V reads
+    #        16.9 uA vs 10 uA printed.)
+    t12dw7a = fit_triode_multipoint(
+        "12DW7A", mu=100.0,
+        ia_points=[(250.0, -2.0, 1.2e-3), (100.0, -1.0, 0.5e-3)],
+        gm_anchor=(250.0, -2.0, 1600e-6))
+    t12dw7b = fit_triode(
+        "12DW7B", mu=17.0, vp=250.0, vg=-8.5, ia=10.5e-3, gm=2200e-6)
+    src_12dw7 = ("Tung-Sol 12DW7 Tentative Data, July 1, 1960, Plate #5907 "
+                 "(Double Triode, basing 9A); "
+                 "https://frank.pocnet.net/sheets/127/1/12DW7.pdf")
+    txt = common_header(
+        "12DW7 / 7247 dissimilar double triode (TWO sections)",
+        "Section #1 (12DW7A, high-mu, pins 6/7/8): Va=250 V/-2 V -> Ia=1.2 mA, "
+        "gm=1600 umho AND Va=100 V/-1 V -> Ia=0.5 mA (mu=100); "
+        "Section #2 (12DW7B, medium-mu, pins 1/2/3): Va=250 V/-8.5 V -> Ia=10.5 mA, "
+        "gm=2200 umho (mu=17)",
+        ["Two electrically dissimilar triode sections in one 9A noval envelope.",
+         "Section #1 (12DW7A) uses the v1 two-point fit holding both tabulated",
+         "Class A1 rows (250 V/-2 V and 100 V/-1 V) with MU=100, EX=1.5 fixed.",
+         "Section #2 (12DW7B) uses a single-anchor fit at the 250 V/-8.5 V",
+         "Class A1 row with MU=17, EX=1.5, KVB=300 fixed (unfitted checks:",
+         "100 V/0 V reads 9.08 mA vs 11.8 mA where printed mu rises to 20;",
+         "cutoff at 250 V/-24 V reads 16.9 uA vs 10 uA printed).",
+         "Capacitances from the sheet (without external shield): Section #1",
+         "Cgp=1.7 pF, Cin=1.6 pF, Cout=0.44 pF; Section #2 Cgp=1.5 pF,",
+         "Cin=1.7 pF, Cout=0.4 pF.",
+         "Physical basing 9A (bottom view): 1 Section #2 plate, 2 Section #2",
+         "grid, 3 Section #2 cathode, 4/5 heater, 6 Section #1 plate,",
+         "7 Section #1 grid, 8 Section #1 cathode, 9 heater center tap",
+         "(12.6 V / 0.15 A series or 6.3 V / 0.30 A parallel).",
+         "Node orders: 12DW7A P G K ; 12DW7B P G K"],
+        source=src_12dw7) + "\n" + \
+        emit_triode(t12dw7a, {"cgk": 1.6, "cgp": 1.7, "cpk": 0.44}, "") + "\n" + \
+        emit_triode(t12dw7b, {"cgk": 1.7, "cgp": 1.5, "cpk": 0.4}, "") + "\n"
+    (MODELS_DIR / "12dw7.inc").write_text(txt)
     # ---- EZ80 (6V4): Philips EZ80 Data handbook (Dec 1969 / Jan 1969) prints
     #      NO per-anode tube drop and NO Ia-Va curve — only four tabulated
     #      whole-rectifier operating-characteristics rows as a two-phase
@@ -1426,6 +1477,8 @@ Cak A K 4p
     print(f"  7199T: MU={t7199.mu:g} KP={t7199.kp:.6g} KG1={t7199.kg1:.6g}")
     print(f"  ECF82P: MU={pecf82.mu:.6g} KP={pecf82.kp:.6g} KG1={pecf82.kg1:.6g} KG2={pecf82.kg2:.6g} (MU solved from Ec2=110 V family)")
     print(f"  ECF82T: MU={tecf82.mu:g} KP={tecf82.kp:.6g} KG1={tecf82.kg1:.6g}")
+    print(f"  12DW7A: MU={t12dw7a.mu:g} KP={t12dw7a.kp:.6g} KG1={t12dw7a.kg1:.6g} EX={t12dw7a.ex:g} KVB={t12dw7a.kvb:.6g} (two-point)")
+    print(f"  12DW7B: MU={t12dw7b.mu:g} KP={t12dw7b.kp:.6g} KG1={t12dw7b.kg1:.6g} EX={t12dw7b.ex:g} KVB={t12dw7b.kvb:g}")
     print(f"  EZ80:  PERV={perv_ez80:.6g} (solved from 4 Philips system rows; Va@90mA={ez80_v90:.2f} V)")
     print(f"  EZ81:  PERV={perv_ez:.6g}")
     print(f"  GZ34:  PERV={perv_gz:.6g}")
