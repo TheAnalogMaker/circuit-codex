@@ -320,3 +320,16 @@ The drawn circuit and the part values match both pages. Fixed:
 Open: the layout prints +160 V at the 6J5's plate. That does not fit the other printed figures or the
 tube's published curves, and the drawing does not explain it. We simulate 81 V. The new 6J5 model was
 checked against RCA's data sheet; it reads slightly low at small currents.
+
+### AC10 (JMI OS/008, Issue 3; schematic only)
+
+The connections and part values match the drawing. Fixed:
+
+- The simulation left out the tremolo oscillator. The drawing shows its foot switch open, and in that
+  state the valve draws a steady current that also shifts the EF86. With it included, the EF86 anode is
+  56 V, not 34 V, and the oscillator's printed voltages can be compared.
+- A second, later drawing of the same amp was described wrongly in four places.
+
+Open: the year of Issue 2 reads as 1962 or 1964. The printed 65 V at the phase inverter's cathode does not
+quite fit the 280 V and 230 V beside it. The drawing does not say whether the tremolo was running when the
+voltages were taken.

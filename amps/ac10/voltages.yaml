@@ -1,0 +1,44 @@
+# Voltages annotated on the factory drawing. JMI drawing OS/008, "AC/10
+# AMPLIFIER No 3 (CIRCUIT)", Issue 3 (14-9-64, "VOLTAGES ADDED"), prints
+# working voltages directly beside the circuit rather than in a tabulated
+# valve-voltage chart with a stated meter convention:
+#   - +320 V reservoir (EZ81 cathode, ahead of the 8 H choke — outside netlist)
+#   - +305 V post-choke rail BP1 (DRIVEN at its printed value; omitted below)
+#   - +280 V phase-inverter rail BPP, +255 V preamp/oscillator rail BPR
+#   - EF86 (V1): "160V MAX. 60V. MIN." anode, "DEPTH MAX. 40V. 80V. MIN."
+#     screen, 2 V cathode (shared with ECF82 pentode pin 7)
+#   - ECF82 pentode oscillator (V2A): 150 V anode, 45 V screen
+#   - ECF82 triode (V2B): 40 V anode, 1 V cathode
+#   - ECC83 phase inverter (V3A/V3B): 230 V anodes (both), 65 V cathodes (both)
+#   - EL84 output pair (V4/V5): 305 V anodes (both), 305 V screens (on BP1),
+#     11 V shared cathode
+#
+# BP1 (+305 V) is DRIVEN and omitted from the gated list below. PEF and SEF
+# carry chart: null because OS/008 prints ranges across the Tremolo Amplitude
+# control rather than single fixed values. Every other printed single-value
+# node in the netlist is gated at the era's ±20% tube-pin convention (±10% for
+# derived supply rails BPP and BPR).
+#
+# V2A (the ECF82 pentode) is solved with the footswitch open, as OS/008 draws it:
+# the oscillator is then stopped and has a steady DC point. OS/008 does not say
+# whether its voltages were taken with the tremolo running. VR1 is at 500 kOhm
+# (minimum depth). With VR1 at zero (maximum depth) the same model gives BPR
+# 250.2 V, PEF 185.4 V, SEF 41.7 V, KEF 1.19 V, PO 141.0 V and SO 46.0 V.
+source: "JMI drawing OS/008, 'AC/10 AMPLIFIER No 3 (CIRCUIT)', dated 9-9-60 (Issue 3, 14-9-64, 'VOLTAGES ADDED') — working voltages annotated beside the circuit: 320 V reservoir, 305 V post-choke rail and EL84 anodes/screens, 280 V PI rail, 255 V preamp rail, 60–160 V EF86 anode, 40–80 V EF86 screen, 2 V shared EF86/ECF82P cathode, 150 V / 45 V ECF82P oscillator anode/screen, 40 V / 1 V ECF82T anode/cathode, 230 V / 65 V ECC83 PI anodes/cathodes, and 11 V shared EL84 cathode. No tabulated valve-voltage chart is printed."
+nodes:
+  BPP:  { chart: 280, tol_pct: 10, note: "phase-inverter supply rail, after the 22 kΩ dropper RD1 from the +305 V post-choke rail (8 µF 500 V smoothed)" }
+  BPR:  { chart: 255, tol_pct: 10, note: "preamp and tremolo-oscillator supply rail, after the 22 kΩ dropper RD2 from the +305 V post-choke rail (8 µF 500 V smoothed); solved at minimum tremolo depth" }
+  PEF:  { chart: null, note: "EF86 (V1) anode — 470 kΩ load RL1 from BPR. OS/008 prints a range across Tremolo Amplitude ('160V MAX. 60V. MIN.'); solved at minimum depth. At maximum depth the model gives 185.4 V" }
+  SEF:  { chart: null, note: "EF86 (V1) screen grid (pin 1) — 750 kΩ / (150 kΩ + VR1) divider from BPR. OS/008 prints a range across Tremolo Amplitude ('DEPTH MAX. 40V. 80V. MIN.'); solved at minimum depth. At maximum depth the model gives 41.7 V" }
+  KEF:  { chart: 2, tol_pct: 20, note: "EF86 (V1) cathode (pin 3, g3 pin 8 strapped) over RK1 (1.5 kΩ || 25 µF 12 V), shared with the ECF82 pentode cathode (V2A pin 7); printed as a round 2 V" }
+  PO:   { chart: 150, tol_pct: 20, note: "ECF82 pentode (V2A, pin 6) anode, 220 kΩ load RO1 from BPR, footswitch open" }
+  SO:   { chart: 45, tol_pct: 20, note: "ECF82 pentode (V2A, pin 3) screen grid, 330 kΩ / 100 kΩ divider from BPR, footswitch open" }
+  P2B:  { chart: 40, tol_pct: 20, note: "ECF82 triode half (V2B, pin 1) anode — 220 kΩ load RL2 from BPR, Normal channel preamp" }
+  K2B:  { chart: 1, tol_pct: 20, note: "ECF82 triode half (V2B, pin 8) cathode — 820 Ω (RK2) bypassed by 25 µF 12 V" }
+  P3A:  { chart: 230, tol_pct: 20, note: "12AX7 phase-inverter (V3A, pin 6) anode — 100 kΩ 5% load RLA from BPP, Tremolo channel side" }
+  P3B:  { chart: 230, tol_pct: 20, note: "12AX7 phase-inverter (V3B, pin 1) anode — 100 kΩ 5% load RLB from BPP, Normal channel side" }
+  K3:   { chart: 65, tol_pct: 20, note: "12AX7 phase-inverter shared cathode (pins 8 and 3) above the 1.2 kΩ bias resistor RTAIL. The printed 280 V and 230 V would put about 48 V here, but an error of about 3% in each of those two readings is enough to explain it" }
+  J3:   { chart: null, note: "12AX7 phase-inverter tail junction over the 47 kΩ tail RT2 — DC return for both 1 MΩ grid leaks (no figure printed on OS/008)" }
+  P4:   { chart: 305, tol_pct: 20, note: "EL84 (V4, upper) anode (pin 7) — through its 100 Ω anode stopper RA1 from BP1 (OT primary DCR omitted)" }
+  P5:   { chart: 305, tol_pct: 20, note: "EL84 (V5, lower) anode (pin 7) — through its 100 Ω anode stopper RA2 from BP1 (OT primary DCR omitted)" }
+  KOUT: { chart: 11, tol_pct: 20, note: "shared EL84 cathode (V4/V5 pins 3) over the single 130 Ω 8 W resistor RKO (50 µF 50 V bypass)" }
