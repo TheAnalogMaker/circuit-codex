@@ -244,3 +244,15 @@ Fixed:
 Open: the sheets print no main supply voltage, and we assume 460 V. The simulated first-stage plate is
 215 V against 160 V printed, and the second 165 V against 140 V. No single supply voltage fits both.
 The manual names V4 as ECC83 on the schematic and ECC81 on the specification page; we follow the schematic.
+
+### Pro 5B5 (undated Fender sheet, schematic with a parts legend)
+
+The connections and part values match the drawing. Fixed:
+
+- The output tubes were listed as 6L6GC. The sheet letters plain 6L6, and the 6L6GC came much later.
+- We said that turning up the Tone control brightens the whole amp. It does so for the channel it is
+  wired to. On the other channel the sound mostly gets duller.
+- The page now says how far the assumed 370 V supply can be trusted.
+
+Open: the sheet prints no voltages, control names or directions, so every voltage on the page is
+simulated and the control directions are our reading.
