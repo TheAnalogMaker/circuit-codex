@@ -52,9 +52,10 @@ s.note("Channel 2's 5879 and the 6SQ7 tremolo oscillator are lettered as bottles
        "and left undrawn. Channel 2's screen is fed through the tremolo's Depth "
        "network — modulating that screen is how this amplifier makes tremolo — "
        "and neither the network nor the channel-2 screen dropper resolves on the "
-       "only published drawing of this revision. The chart says the same thing "
-       "loudly: +32 V on that screen against +95 V on channel 1's, off the same "
-       "+265 V rail. What is legible of both is written out in the circuit story.")
+       "only published drawing of this revision.")
+s.note("The chart says the same thing loudly: +32 V on that screen against "
+       "+95 V on channel 1's, off the same +265 V rail. What is legible of both "
+       "is written out in the circuit story.")
 s.note("A published restoration records the supply-can complement as "
        "20/10/10/10 µF at 450 WVDC. Three of the four are lettered here; the "
        "fourth most likely sits on the +280 V inverter rail, where this reading "
