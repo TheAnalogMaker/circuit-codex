@@ -8,7 +8,7 @@ directly grounded common cathodes, wiper-fed 1 M volume mixer and single-knob
 tone blend (VR3 wiper on Channel 2's coupler node, CT2 250 pF 600 V mica to
 the mixing bus, CT1 0.01 uF 600 V to ground), 6SC7 voltage-divider paraphase
 inverter (250 k / 7 k divider, 100 pF 1000 V plate-to-plate cap, no NFB),
-cathode-biased 6L6 push-pull pair (modeled as 6L6GC), OT #2587 wired directly
+cathode-biased 6L6 push-pull pair (listed as 6L6G), OT #2587 wired directly
 to the ungrounded loudspeaker secondary, PT #6516 with 2 A fuse, SPST AC
 switch, and 0.01 uF 600 V line-to-chassis cap on the transformer side of the
 fuse, 5U4 full-wave rectifier (modeled as 5U4G), four 20 uF 450 V filter caps
@@ -26,8 +26,8 @@ s = Sch()
 
 # ============================ NOTES BAND =============================
 s.note("No voltage chart: the factory \"PRO-AMP\" sheet prints no DC voltages. "
-       "B+1 [370 V] is assumed, matching the printed reservoir on the sibling "
-       "cathode-biased 5D5 Pro and 5D4 Super; blue figures are simulated.")
+       "B+1 [370 V] is assumed, borrowed from the later cathode-biased 5D5 Pro "
+       "and 5D4 Super layouts; blue figures are simulated.")
 s.note("Legend items 1–19: the factory sheet uses shared item numbers rather "
        "than unique designators; functional refs here are ours. Legend item 16 "
        "(Pwr. Trans. #6516) appears in the legend only, not beside the symbol. "
@@ -35,15 +35,16 @@ s.note("Legend items 1–19: the factory sheet uses shared item numbers rather "
        "pins (8S, 7AC, 5T) and upper/lower 6SC7 halves are ours.")
 s.note("The 45.7 V at the V1 and V2 plates is too low. The 6SC7 model has no "
        "grid current, so it leaves out the small negative contact bias these "
-       "5 MΩ grid-leak stages develop; a real amp reads much higher.")
+       "5 MΩ grid-leak stages develop; a real amp should read higher.")
 s.note("Controls: the sheet prints no labels, tapers or direction of rotation. "
-       "Clockwise = louder on VR1/VR2 and clockwise = brighter (250 pF end) on "
-       "VR3 are our reading. VR3's wiper taps Channel 2's coupler node.")
+       "Clockwise = louder on VR1/VR2 and the 250 pF end of VR3 at clockwise are "
+       "our reading. VR3's wiper joins Channel 2 only, so clockwise is brighter "
+       "on Channel 2 but mostly duller on Channel 1.")
 s.note("Output and speaker: T2 (#2587) secondary runs straight to the speaker "
        "(item 15, \"Pro-Amp spkr.\") with two dots on the leads, no speaker "
        "jack and neither secondary lead grounded.")
 s.note("Safety note: CGND (0.01 µF · 600 V, item 19) sits on the transformer "
-       "side of F1 (2 A) to chassis with a two-wire 110 V AC cord. Do not "
+       "side of F1 (2 A) to chassis, with no safety ground drawn. Do not "
        "build that mains arrangement; it predates grounded three-wire practice.")
 
 # ============================ V1 & V2 PREAMPS ========================
@@ -225,7 +226,7 @@ s.caption("Output — cathode-biased 6L6 pair & OT #2587", 236, 60, 1.55)
 kpin = {}
 ppin = {}
 for g1y, vref in [(py3a, "V4"), (144.0, "V5")]:
-    p = s.pentode(vref, "6L6GC", 256.0, g1y, lx=6.2, ly=-7.6)
+    p = s.pentode(vref, "6L6G", 256.0, g1y, lx=6.2, ly=-7.6)
     s.wire(226.0, g1y, p["g1"][0], g1y)
     kpin[vref] = p["k"]
     ppin[vref] = p["p"]

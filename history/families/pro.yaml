@@ -45,7 +45,7 @@ models:
     years: { start: 1950, end: 1951 }
     wattage: 20
     output: "push-pull 2x6L6"
-    tubes: [6SC7, 6SC7, 6SC7, 6L6GC, 6L6GC, 5U4G]
+    tubes: [6SC7, 6SC7, 6SC7, 6L6G, 6L6G, 5U4G]
     key_change: >-
       An all-octal TV-front Pro documented by an undated Fender "PRO-AMP"
       schematic with a 1–19 parts legend: three 6SC7 common-cathode dual
@@ -57,7 +57,8 @@ models:
       transformer #2587 straight to an ungrounded speaker with no negative
       feedback, and a chokeless 5U4 supply off power transformer #6516 using
       four 20 µF · 450 V filter capacitors (two in parallel on B+1) and two
-      10 kΩ droppers. Grouped with 5A5/5C5 under the same 1947–1953 field-guide
+      10 kΩ droppers. A forum comparison puts its differences from the 5A5 at a
+      coupling-capacitor value or two. Grouped with 5A5/5C5 under the same 1947–1953 field-guide
       span; the year bracket here is a defensible subdivision, not an
       independently dated boundary.
     circuit_ref: "5b5"

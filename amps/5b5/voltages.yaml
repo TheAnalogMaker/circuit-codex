@@ -4,12 +4,12 @@
 #
 # Every node below is therefore informational (`chart: null`), never gated.
 # output_plate_chart is omitted because no plate voltage is printed.
-# B+1 is driven at 370 V as an input assumption matching the printed reservoir
-# on the sibling cathode-biased 5D5 Pro layout (same 5U4G rectifier, twin
-# 10 kΩ chokeless droppers, and shared 250 Ω · 10 W 6L6 cathode resistor) and
-# on the 5D4 Super. All downstream nodes are derived by simulation from the
+# B+1 is driven at 370 V as an input assumption, borrowed from the reservoir
+# voltage printed on the later cathode-biased 5D5 Pro layout (5U4G rectifier,
+# two 10 kΩ droppers, no choke, shared 250 Ω · 10 W cathode resistor) and on
+# the 5D4 Super. Neither prints a power-transformer number. All downstream nodes are derived by simulation from the
 # printed component values.
-source: "Fender, \"PRO-AMP\" schematic (indexed as Model 5B5, https://schematicheaven.net/fenderamps/pro_5b5_schem.pdf): prints no voltage figures. B+1 is driven at 370 V as an input assumption matching the printed reservoir on the sibling cathode-biased 5D5 Pro and 5D4 Super layouts; all downstream nodes are derived by simulation and recorded for reference only."
+source: "Fender, \"PRO-AMP\" schematic (indexed as Model 5B5, https://schematicheaven.net/fenderamps/pro_5b5_schem.pdf): prints no voltage figures. B+1 is driven at 370 V as an input assumption borrowed from the reservoir voltage printed on the later cathode-biased 5D5 Pro and 5D4 Super layouts; all downstream nodes are derived by simulation and recorded for reference only."
 reference_circuit: "5D5"
 nodes:
   BP2: { chart: null, note: "informational — 6L6 screen rail after the first 10 kΩ dropper (RD1); no chart voltage printed" }

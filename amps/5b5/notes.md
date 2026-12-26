@@ -26,12 +26,17 @@ inverter with no negative feedback.
   `1 MΩ` volume control (`VR1`, `VR2`) whose grounded end is counter-clockwise
   and whose other end joins the shared mixing bus feeding `V3A`. The third
   `1 MΩ` control (`VR3`, tone) places its wiper on Channel 2's coupler node
-  (`CC2` / `VR2` wiper), its bright end on the mixing bus through a
+  (`CC2` / `VR2` wiper), one end on the mixing bus through a
   `250 pF · 600 V` mica capacitor (`CT2`, legend `".00025 mfd. 600 volt mica"`),
-  and its dark end to ground through a `0.01 µF · 600 V` capacitor (`CT1`).
-  Because the sheet prints no control labels, tapers or direction of rotation,
-  clockwise = louder on both volume controls and clockwise = brighter on the
-  tone control are our reading.
+  and the other end to ground through a `0.01 µF · 600 V` capacitor (`CT1`).
+- **Control directions are our reading.** The sheet prints no control labels,
+  tapers or direction of rotation. Clockwise = louder on both volume controls.
+  We put the `250 pF` end of the tone control at clockwise.
+- **The tone control treats the two channels differently.** Its wiper joins
+  Channel 2 only. By our calculation, turning it clockwise makes Channel 2
+  brighter. It makes Channel 1 duller, unless Channel 2's volume is close to
+  full: Channel 2's plate circuit holds the wiper close to signal ground, so
+  the `250 pF` capacitor drains treble from the mixing bus.
 - **Paraphase phase inverter with no negative feedback.** `V3` (`6SC7`) biases
   both triodes on a shared `2.5 kΩ` cathode resistor bypassed by `25 µF · 25 V`
   and loads both plates with `250 kΩ` off `B+3`. A `100 pF · 1000 V` capacitor
@@ -50,8 +55,8 @@ inverter with no negative feedback.
   `"110 A-C"` through a `2 A` fuse (`F1`) in one primary leg and an SPST AC
   switch (`SW1`) in the other, with a `0.01 µF · 600 V` capacitor (`CGND`) from
   the transformer side of the fuse to chassis. Its secondaries supply a
-  grounded-center-tap high-voltage winding to the `5U4` plates, a floating
-  5 V winding to the `5U4` filament (from which `B+1` leaves), and a
+  grounded-center-tap high-voltage winding to the `5U4` plates, a
+  separate winding for the `5U4` filament (from which `B+1` leaves), and a
   `"6.3 V. FILAMENTS"` winding with one end grounded. Four `20 µF · 450 V`
   capacitors filter the rails: two in parallel on `B+1` (40 µF total
   reservoir), one on `B+2` after the first `10 kΩ` dropper (`RD1`), and one on
@@ -62,7 +67,7 @@ inverter with no negative feedback.
   tolerances, no capacitor polarities, no capacitor dielectrics other than mica
   on `CT2`, no transformer secondary voltages or impedances, no pilot lamp, no
   speaker size or impedance, and no output power. Pin numbers on our schematic
-  follow standard octal basings (`6SC7` 8S, `6L6GC` 7AC, `5U4G` 5T), and the
+  follow standard octal basings (`6SC7` 8S, `6L6G` 7AC, `5U4G` 5T), and the
   choice of which `6SC7` section is upper vs. lower is ours.
 - **Dates, speaker and power.** The Mojotone TV-front Pro field guide cited in
   the sources places the TV-front Pro in 1947–1953 at 18–25 W with a single
@@ -86,10 +91,13 @@ extension speaker jack and pilot lamp).
 
 Because the `5B5` sheet prints no DC voltages or high-tension winding voltage,
 the simulation drives `B+1` at **370 V** — the reservoir voltage printed on the
-sibling cathode-biased `5D5` Pro layout (which shares the `5U4G` rectifier,
-chokeless twin-`10 kΩ` dropper rail and `250 Ω · 10 W` output cathode resistor)
-and on the `5D4` Super. Every downstream voltage is simulated for reference
-only, and none is compared against a printed reading.
+later cathode-biased `5D5` Pro layout and on the `5D4` Super. Those amps also
+have a `5U4G`, no choke, two `10 kΩ` droppers and a `250 Ω · 10 W` output cathode
+resistor. They differ in the preamp and in a smaller `32 µF` reservoir, and
+their drawings print no power-transformer number. The `5C5` does use `#6516`,
+but its drawings print no voltage, and its page here assumes 390 V. A real `5B5`
+may therefore run somewhat above or below 370 V. Every downstream voltage is
+simulated for reference only, and none is compared against a printed reading.
 
 At `B+1` = 370 V, the screen rail (`B+2`) settles near 291 V (about 0.6 W in
 `RD1`), the preamp and inverter rail (`B+3`) near 265 V, `V3`'s plates near
@@ -102,19 +110,20 @@ Two modeling caveats apply:
 - **Grid-leak (contact-biased) preamp stages.** Both `V1` and `V2` ground their
   cathodes and return their grids through `5 MΩ` leaks. Because this site's
   `6SC7` model has no grid-current path, the simulation holds those grids at
-  0 V instead of a real tube's small negative contact bias, pulling the
-  simulated `P1` and `P2` plate nodes down near 45.7 V. In a real amplifier,
-  contact bias raises `P1` and `P2` well above the simulated value and slightly
-  reduces current through `RD2`.
-- **Output-tube ratings.** The sheet letters `V4` and `V5` simply `"6L6"`. This
-  page models them with the `6L6GC` family entry; original 1950–51 metal `6L6`
-  and coke-bottle `6L6G` tubes carry lower maximum voltage and plate
-  dissipation ratings than a `6L6GC`, so `6L6GC` limits do not transfer to
-  them.
+  0 V instead of a real tube's small negative contact bias, and `P1` and `P2`
+  come out near 45.7 V. A real amp should read higher. With this load, General
+  Electric's `6SC7` plate curves give about 58 V at −0.5 V of bias and about
+  85 V at −1 V. The sheet does not say what the bias is.
+- **Output-tube model.** The sheet letters `V4` and `V5` simply `"6L6"`. This
+  page lists them as `6L6G`, the glass version of that tube, and simulates them
+  with the `5881` model from the same family. The original `6L6` and `6L6G` carry
+  lower voltage and dissipation ratings than later `5881` and `6L6GC` tubes, so
+  these figures do not show that a `6L6` is within its limits.
 
 ## Safety note
 
 The factory sheet wires a `0.01 µF · 600 V` capacitor (`CGND`, item `19`) from
-the transformer side of the `2 A` mains fuse directly to chassis with a
-two-wire mains cord and no ground switch. Do not build that mains arrangement:
+the transformer side of the `2 A` mains fuse directly to chassis, with two mains
+terminals, no safety ground and no ground switch. Do not build that mains
+arrangement:
 it predates grounded three-wire practice.
