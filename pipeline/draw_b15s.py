@@ -15,7 +15,7 @@ Sheet layout (3 bands, spacious):
   - Right (upper/middle): Mixer C18 -> V3A (12DW7 Section #2, medium-mu, pins
     1/2/3, bootstrapped cathode follower) -> C19/R30 -> J5 EXT. AMP. + R31/R32
     -> V3B (12DW7 Section #1, high-mu, pins 6/7/8, NFB driver) -> C20 -> V4
-    (12AU7 floating paraphase inverter, R41 820k / R42 1M / C22 .01u, shared
+    (12AU7 floating paraphase inverter, R41 820k / R42 1M / C22 .1u, shared
     R37 1.5k) -> V5/V6 (2x7027A fixed bias) -> T2 (OT 8950029) -> SW2 (8/4/2 R)
     -> J6 EXT. SPKR. and 4-pin speaker receptacle SPK1.
   - Bottom: Mains (120/240 V primary, F1 4A, SW5 POWER, PL1 neon, SPDT POLARITY
@@ -90,6 +90,12 @@ def james_pec(x0, tee, y_base, R):
     return rm, OUTL
 
 
+def throw_letters(sw, left):
+    """Letter a SW1 pole's throws B, F, G, outside the contacts."""
+    for name, (x, y) in zip("BFG", sw["throws"]):
+        s.text(name, x + (-1.6 if left else 0.4), y - 2.1, 1.05)
+
+
 # ============================ NOTES ==========================================
 s.note(
     'Ampeg "MODEL B15S" (DWG. NO. 06400, PART NO. 40102580, REV. C, 3-71). '
@@ -114,10 +120,12 @@ s.note(
     'V4 (12AU7 floating paraphase). DC readings taken with a 20,000 Ohm/V meter.'
 )
 s.note(
-    'Channel 1 SW1 is a 6-pole 3-position Bass/Flat/Guitar rotary switch drawn '
-    'in FLAT (SW1a..SW1f open in Flat; SW1d closes in Flat to bridge R63 5.6M; '
-    'in Bass SW1c/SW1e/SW1f select C6/C7/C9/C10, C12 and C13; in Guitar '
-    'SW1a/SW1b/SW1e select C3, R7/R60/R8/C4, C8/C5 and C11). '
+    'SW1 is a 6-pole 3-position rotary switch, B Bass, F Flat, G Guitar, drawn in Flat. '
+    'Pole a: G shorts R5. Poles b and c are joined: b takes C2 direct (B, F) or the '
+    'R7/R60/R8/C4 divider (G); c feeds one of three lanes and d takes that lane to VR1. '
+    'Pole e: B shorts R14, G shorts R13. Pole f: B grounds the foot of C13. '
+    'Pots: clockwise is our reading (louder, more bass, more treble); the sheet does not mark it. '
+    'J6 is drawn as printed, tip on COMMON and body on the switched output. '
     'PT 8930076 dual-voltage 120/240 V primary is drawn in 120 V service (4 A fuse; '
     '2 A and BLCK-to-BLUE/WH series link for 240 V). Unswitched AC outlet across '
     'mains input and 6.3 V tube heater filaments (V1..V4 pins 4+5 & 9; V5..V6 pins 2 & 7) '
@@ -131,7 +139,8 @@ Y1 = 74.0
 TEE1 = Y1 - 16.0          # 58.0 — V1A plate line
 GY1 = Y1 - 2.0            # 72.0 — V1B grid line
 TEE1B = GY1 - 18.0        # 54.0 — V1B plate line
-MIX_X = 360.0
+RIGHT_DX = 76.0           # the power-amp half below is written from x = 360
+MIX_X = 360.0 + RIGHT_DX
 
 s.caption(
     "Channel 1 — V1 (12AX7), SW1 Bass/Flat/Guitar 6-pole rotary switch (drawn in Flat), VR1 Vol, PEC NO. 6470000",
@@ -189,190 +198,208 @@ s.sym("R", "R4", "3.3k", 64, K1A_Y + 5.81, lx=-9.8, ly=-0.8)
 s.wire(64, K1A_Y, 64, K1A_Y + 2.0)
 s.gnd(64, K1A_Y + 9.62)
 
-s.wire(64, K1A_Y, 88, K1A_Y)
-s.junction(76, K1A_Y)
-s.sym("R", "R5", "1M", 76, K1A_Y + 5.81, lx=-8.2, ly=-0.8)
-s.wire(76, K1A_Y, 76, K1A_Y + 2.0)
-s.sym("SWITCH", "SW1a", "SPST", 88, K1A_Y + 5.81, rot=90, label_rot=0, lx=2.6, ly=-0.8)
-s.wire(88, K1A_Y, 88, K1A_Y + 0.73)
-s.wire(88, K1A_Y + 10.89, 88, K1A_Y + 12.0)
-s.wire(76, K1A_Y + 9.62, 76, K1A_Y + 12.0)
-s.wire(76, K1A_Y + 12.0, 88, K1A_Y + 12.0)
-s.junction(76, K1A_Y + 12.0)
-s.sym("C", "C3", ".33u 250V", 76, K1A_Y + 16.81, lx=-13.6, ly=-0.8)
-s.wire(76, K1A_Y + 12.0, 76, K1A_Y + 13.0)
-s.gnd(76, K1A_Y + 20.62)
+# SW1a: the pole is V1A's cathode; only G is used, on the R5/C3 joint
+s.wire(64, K1A_Y, 90, K1A_Y)
+s.junction(71, K1A_Y)
+s.sym("R", "R5", "1M", 90, K1A_Y + 5.81, lx=2.4, ly=-0.8)
+s.wire(90, K1A_Y, 90, K1A_Y + 2.0)
+SWA_Y = K1A_Y + 11.0
+swa = s.switch_throws("SW1a", "B/F/G", 76.08, SWA_Y, lx=-3.4, ly=8.0)
+s.wire(71, K1A_Y, 71, SWA_Y)
+throw_letters(swa, left=False)
+KC_Y = swa["throws"][2][1]
+s.wire(swa["throws"][2][0], KC_Y, 90, KC_Y)
+s.wire(90, K1A_Y + 9.62, 90, KC_Y)
+s.junction(90, KC_Y)
+s.sym("C", "C3", ".33u 250V", 90, KC_Y + 5.81, lx=2.4, ly=-0.8)
+s.wire(90, KC_Y, 90, KC_Y + 2.0)
+s.gnd(90, KC_Y + 9.62)
 
-# SW1 Interstage Voicing Network (C2 .1u -> Bass / Flat / Guitar -> VR1 1M-L)
+# --- SW1b, SW1c, SW1d: C2 -> one of three lanes -> top of VR1 ------------------
+# SW1b picks C2 itself (B and F) or the R7/R60/R8/C4 divider (G); its pole is
+# joined to SW1c's, which feeds the B, F or G lane; SW1d takes that lane to VR1.
+# R62, R63 and R64 bridge SW1d's three contacts.
+N1_X = 106.0
 lc2, rc2 = s.series_h("C", "C2", ".1u", 82, TEE1)
 s.wire(64, TEE1, lc2, TEE1)
-s.wire(rc2, TEE1, 98, TEE1)
-s.junction(98, TEE1)
+swb = s.switch_throws("SW1b", "B/F/G", 122, TEE1, ly=8.4, mirror=True)
+throw_letters(swb, left=True)
+s.wire(rc2, TEE1, swb["throws"][1][0], TEE1)
+s.junction(N1_X, TEE1)
+s.junction(113, TEE1)
+s.wire(113, TEE1, 113, swb["throws"][0][1])
+s.wire(113, swb["throws"][0][1], *swb["throws"][0])
 
-# --- Bass lane (top, y = 30.0): SW1c -> C10 .015u to GND, C6/R9/C7/R10/C9 -> R62 5.6M -> VR1 top
+# Guitar divider: R7 100k over R60 100k, with R8 10k + C4 .1u to ground
+N2_Y = 76.0
+s.sym("R", "R7", "100k", N1_X, TEE1 + 9.0, lx=-10.2, ly=-0.8)
+s.wire(N1_X, TEE1, N1_X, TEE1 + 5.19)
+s.wire(N1_X, TEE1 + 12.81, N1_X, N2_Y)
+s.junction(N1_X, N2_Y)
+s.sym("R", "R60", "100k", N1_X, N2_Y + 5.81, lx=-10.2, ly=-0.8)
+s.wire(N1_X, N2_Y, N1_X, N2_Y + 2.0)
+s.gnd(N1_X, N2_Y + 9.62)
+s.wire(N1_X, N2_Y, 126, N2_Y)
+s.junction(113, N2_Y)
+s.wire(113, N2_Y, 113, swb["throws"][2][1])
+s.wire(113, swb["throws"][2][1], *swb["throws"][2])
+s.sym("R", "R8", "10k", 126, N2_Y + 5.81, lx=2.4, ly=-0.8)
+s.wire(126, N2_Y, 126, N2_Y + 2.0)
+s.sym("C", "C4", ".1u 250V", 126, N2_Y + 14.81, lx=2.4, ly=-0.8)
+s.wire(126, N2_Y + 9.62, 126, N2_Y + 11.0)
+s.gnd(126, N2_Y + 18.62)
+
+LANE_X, NODE_X, TOP_X = 150.0, 224.0, 248.0
+swc = s.switch_throws("SW1c", "B/F/G", 140, TEE1, ly=8.4)
+throw_letters(swc, left=False)
+s.wire(*swb["pole"], *swc["pole"])
+swd = s.switch_throws("SW1d", "B/F/G", 238, TEE1, ly=8.4, mirror=True)
+throw_letters(swd, left=True)
+
+# B lane (y = 30): C10 .015u to ground, then C6/R9, C7/R10, C9
 YB = 30.0
-s.wire(98, TEE1, 98, YB)
-swcl, swcr = s.switch("SW1c", "SPST", 108, YB, lx=-3.6, ly=-6.2)
-s.wire(98, YB, swcl, YB)
-s.wire(swcr, YB, 120, YB)
-s.junction(120, YB)
-s.sym("C", "C10", ".015u", 120, YB + 5.81, lx=-11.0, ly=-0.8)
-s.wire(120, YB, 120, YB + 2.0)
-s.gnd(120, YB + 9.62)
-
-lc6, rc6 = s.series_h("C", "C6", ".0047u", 132, YB)
-s.wire(120, YB, lc6, YB)
-s.wire(rc6, YB, 142, YB)
-s.junction(142, YB)
-s.sym("R", "R9", "1.5M", 142, YB + 5.81, lx=-9.8, ly=-0.8)
-s.wire(142, YB, 142, YB + 2.0)
-s.gnd(142, YB + 9.62)
-
-lc7, rc7 = s.series_h("C", "C7", ".0047u", 154, YB)
-s.wire(142, YB, lc7, YB)
-s.wire(rc7, YB, 164, YB)
-s.junction(164, YB)
-s.sym("R", "R10", "1.2M", 164, YB + 5.81, lx=-9.8, ly=-0.8)
-s.wire(164, YB, 164, YB + 2.0)
-s.gnd(164, YB + 9.62)
-
-lc9, rc9 = s.series_h("C", "C9", ".0047u", 176, YB)
-s.wire(164, YB, lc9, YB)
-lr62, rr62 = s.series_h("R", "R62", "5.6M", 192, YB)
+s.wire(*swc["throws"][0], LANE_X, swc["throws"][0][1])
+s.wire(LANE_X, swc["throws"][0][1], LANE_X, YB)
+def shunt_b(lib, ref, val, x, lx):
+    s.junction(x, YB)
+    s.sym(lib, ref, val, x, YB + 5.81, lx=lx, ly=-0.8)
+    s.wire(x, YB, x, YB + 2.0)
+    s.gnd(x, YB + 9.62)
+shunt_b("C", "C10", ".015u", 157, 2.4)
+lc6, rc6 = s.series_h("C", "C6", ".0047u", 170, YB)
+s.wire(LANE_X, YB, lc6, YB)
+shunt_b("R", "R9", "1.5M", 180, 2.4)
+lc7, rc7 = s.series_h("C", "C7", ".0047u", 191, YB)
+s.wire(rc6, YB, lc7, YB)
+shunt_b("R", "R10", "1.2M", 201, 2.4)
+lc9, rc9 = s.series_h("C", "C9", ".0047u", 212, YB)
+s.wire(rc7, YB, lc9, YB)
+s.junction(NODE_X, YB)
+s.wire(NODE_X, YB, NODE_X, swd["throws"][0][1])
+s.wire(NODE_X, swd["throws"][0][1], *swd["throws"][0])
+lr62, rr62 = s.series_h("R", "R62", "5.6M", 236, YB)
 s.wire(rc9, YB, lr62, YB)
-s.wire(rr62, YB, 206, YB)
-s.wire(206, YB, 206, TEE1)
+s.wire(rr62, YB, TOP_X, YB)
+s.wire(TOP_X, YB, TOP_X, TEE1)
 
-# --- Flat lane (middle, y = TEE1 = 58.0): SW1d (Flat) || R63 5.6M -> VR1 top (x = 206)
-s.wire(98, TEE1, 148, TEE1)
-s.junction(148, TEE1)
-swdl, swdr = s.switch("SW1d", "SPST", 162, TEE1, lx=-3.6, ly=-6.2)
-s.wire(148, TEE1, swdl, TEE1)
-s.wire(swdr, TEE1, 180, TEE1)
-s.junction(180, TEE1)
-s.wire(180, TEE1, 206, TEE1)
-s.junction(206, TEE1)
-# R63 5.6M in parallel below SW1d (anti-pop)
-lr63, rr63 = s.series_h("R", "R63", "5.6M", 164, TEE1 + 10.0)
-s.wire(148, TEE1, 148, TEE1 + 10.0)
-s.wire(148, TEE1 + 10.0, lr63, TEE1 + 10.0)
-s.wire(rr63, TEE1 + 10.0, 180, TEE1 + 10.0)
-s.wire(180, TEE1 + 10.0, 180, TEE1)
+# F lane (y = TEE1): straight through; R63 5.6M bridges SW1d's F contact
+s.wire(*swc["throws"][1], *swd["throws"][1])
+YF = 44.0
+s.junction(216, TEE1)
+s.wire(216, TEE1, 216, YF)
+lr63, rr63 = s.series_h("R", "R63", "5.6M", 236, YF)
+s.wire(216, YF, lr63, YF)
+s.wire(rr63, YF, TOP_X, YF)
+s.junction(TOP_X, YF)
 
-# --- Guitar lane (lower, y = 84.0): R7 100k -> R60 100k + R8 10k/C4 .1u 250V -> SW1b -> R61 5.6M, C8 500p -> R64 5.6M -> VR1 top, and C5 500p -> VR1 wiper
+# G lane (y = 84): R61 5.6M to ground, C8 500p; C5 500p on to VR1's wiper
 YG1 = 84.0
-s.wire(98, TEE1, 98, TEE1 + 6.0)
-s.sym("R", "R7", "100k", 98, TEE1 + 9.81, lx=2.4, ly=-0.8)
-s.wire(98, TEE1 + 13.62, 98, YG1)
-s.junction(98, YG1)
-s.sym("R", "R60", "100k", 98, YG1 + 5.81, lx=-10.2, ly=-0.8)
-s.wire(98, YG1, 98, YG1 + 2.0)
-s.gnd(98, YG1 + 9.62)
-
-s.wire(98, YG1, 114, YG1)
-s.junction(114, YG1)
-s.sym("R", "R8", "10k", 114, YG1 + 5.81, lx=-9.2, ly=-0.8)
-s.wire(114, YG1, 114, YG1 + 2.0)
-s.sym("C", "C4", ".1u 250V", 114, YG1 + 14.81, lx=-12.8, ly=-0.8)
-s.wire(114, YG1 + 9.62, 114, YG1 + 11.0)
-s.gnd(114, YG1 + 18.62)
-
-swbl, swbr = s.switch("SW1b", "SPST", 128, YG1, lx=-3.6, ly=-6.2)
-s.wire(114, YG1, swbl, YG1)
-s.wire(swbr, YG1, 142, YG1)
-s.junction(142, YG1)
-s.sym("R", "R61", "5.6M", 142, YG1 + 5.81, lx=-9.8, ly=-0.8)
-s.wire(142, YG1, 142, YG1 + 2.0)
-s.gnd(142, YG1 + 9.62)
-
-# C8 500p -> R64 5.6M -> VR1 top (x = 206); tap C5 at x=148 (clear of R61 at x=142)
-s.wire(142, YG1, 148, YG1)
-s.junction(148, YG1)
-lc8, rc8 = s.series_h("C", "C8", "500p", 160, YG1)
-s.wire(148, YG1, lc8, YG1)
-lr64, rr64 = s.series_h("R", "R64", "5.6M", 178, YG1)
+WIP_X = 272.0
+s.wire(*swc["throws"][2], LANE_X, swc["throws"][2][1])
+s.wire(LANE_X, swc["throws"][2][1], LANE_X, YG1)
+s.junction(LANE_X, YG1)
+s.sym("R", "R61", "5.6M", LANE_X, YG1 + 5.81, lx=-9.8, ly=-0.8)
+s.wire(LANE_X, YG1, LANE_X, YG1 + 2.0)
+s.gnd(LANE_X, YG1 + 9.62)
+lc8, rc8 = s.series_h("C", "C8", "500p", 190, YG1)
+s.wire(LANE_X, YG1, lc8, YG1)
+s.junction(NODE_X, YG1)
+s.wire(NODE_X, YG1, NODE_X, swd["throws"][2][1])
+s.wire(NODE_X, swd["throws"][2][1], *swd["throws"][2])
+lr64, rr64 = s.series_h("R", "R64", "5.6M", 236, YG1)
 s.wire(rc8, YG1, lr64, YG1)
-s.wire(rr64, YG1, 194, YG1)
-s.wire(194, YG1, 194, TEE1)
-s.junction(194, TEE1)
-
-# C5 500p bright cap from Guitar branch (x = 148, y = YG1 + 16) -> VR1 wiper (x = 216, GY1)
-lc5, rc5 = s.series_h("C", "C5", "500p", 176, YG1 + 16.0)
-s.wire(148, YG1, 148, YG1 + 16.0)
-s.wire(148, YG1 + 16.0, lc5, YG1 + 16.0)
-s.wire(rc5, YG1 + 16.0, 216, YG1 + 16.0)
-s.wire(216, YG1 + 16.0, 216, GY1)
-s.junction(216, GY1)
+s.wire(rr64, YG1, TOP_X, YG1)
+s.wire(TOP_X, YG1, TOP_X, TEE1)
+s.junction(158, YG1)
+lc5, rc5 = s.series_h("C", "C5", "500p", 190, YG1 + 16.0)
+s.wire(158, YG1, 158, YG1 + 16.0)
+s.wire(158, YG1 + 16.0, lc5, YG1 + 16.0)
+s.wire(rc5, YG1 + 16.0, WIP_X, YG1 + 16.0)
+s.wire(WIP_X, YG1 + 16.0, WIP_X, GY1)
+s.junction(WIP_X, GY1)
 
 # VR1 1M-L Volume pot (pin 1 CW at top y = GY1 - 3.81, pin 2 wiper at GY1, pin 3 CCW to GND)
-s.wire(206, TEE1, 206, GY1 - 3.81)
-s.sym("POT", "VR1", "1M-L", 206, GY1, lx=-11.8, ly=5.6)
-s.gnd(206, GY1 + 3.81)
+VR1_X = 262.0
+s.wire(*swd["pole"], TOP_X, TEE1)
+s.junction(TOP_X, TEE1)
+s.wire(TOP_X, TEE1, VR1_X, TEE1)
+s.wire(VR1_X, TEE1, VR1_X, GY1 - 3.81)
+s.sym("POT", "VR1", "1M-L", VR1_X, GY1, lx=-11.8, ly=5.6)
+s.gnd(VR1_X, GY1 + 3.81)
 
 # V1B (12AX7, unit=1 -> pins 6/7/8)
-v1b = s.triode("V1B", "12AX7", 230, GY1, unit=1, lx=-12.8, ly=-9.0)
-s.wire(206 + 5.08, GY1, v1b["g"][0], GY1)
-s.wire(230, v1b["p"][1], 230, TEE1B)
-s.junction(230, TEE1B)
-s.sym("R", "R11", "150k", 230, TEE1B - 6.81, lx=-10.2, ly=-0.8)
-s.wire(230, TEE1B, 230, TEE1B - 3.0)
-s.wire(230, TEE1B - 10.62, 230, TEE1B - 14.0)
-s.glabel("E", 230, TEE1B - 14.0, 90)
+V1B_X = 288.0
+v1b = s.triode("V1B", "12AX7", V1B_X, GY1, unit=1, lx=-12.8, ly=-9.0)
+s.wire(VR1_X + 5.08, GY1, v1b["g"][0], GY1)
+s.wire(V1B_X, v1b["p"][1], V1B_X, TEE1B)
+s.junction(V1B_X, TEE1B)
+s.sym("R", "R11", "150k", V1B_X, TEE1B - 6.81, lx=-10.2, ly=-0.8)
+s.wire(V1B_X, TEE1B, V1B_X, TEE1B - 3.0)
+s.wire(V1B_X, TEE1B - 10.62, V1B_X, TEE1B - 14.0)
+s.glabel("E", V1B_X, TEE1B - 14.0, 90)
 
-# V1B cathode: R12 3.3k, plus R13 1M -> C11 .33u 250V (Guitar) and R14 47k || SW1e (Bass) -> C12 6.8u 20V
+# V1B cathode: R12 3.3k; SW1e's pole is the cathode, B on the R14/C12 joint,
+# G on the R13/C11 joint, F open
 K1B_Y = GY1 + 11.0
-s.wire(230, v1b["k"][1], 230, K1B_Y)
-s.junction(230, K1B_Y)
-s.sym("R", "R12", "3.3k", 230, K1B_Y + 5.81, lx=-9.8, ly=-0.8)
-s.wire(230, K1B_Y, 230, K1B_Y + 2.0)
-s.gnd(230, K1B_Y + 9.62)
+s.wire(V1B_X, v1b["k"][1], V1B_X, K1B_Y)
+s.junction(V1B_X, K1B_Y)
+s.sym("R", "R12", "3.3k", V1B_X, K1B_Y + 5.81, lx=-9.8, ly=-0.8)
+s.wire(V1B_X, K1B_Y, V1B_X, K1B_Y + 2.0)
+s.gnd(V1B_X, K1B_Y + 9.62)
 
-s.wire(230, K1B_Y, 268, K1B_Y)
-s.junction(244, K1B_Y)
-s.sym("R", "R13", "1M", 244, K1B_Y + 5.81, lx=-8.2, ly=-0.8)
-s.wire(244, K1B_Y, 244, K1B_Y + 2.0)
-s.sym("C", "C11", ".33u 250V", 244, K1B_Y + 14.81, lx=-13.6, ly=-0.8)
-s.wire(244, K1B_Y + 9.62, 244, K1B_Y + 11.0)
-s.gnd(244, K1B_Y + 18.62)
+SWE_X = V1B_X + 46.0
+SWE_Y = K1B_Y + 16.0
+swe = s.switch_throws("SW1e", "B/F/G", SWE_X, SWE_Y, ly=8.4, mirror=True)
+throw_letters(swe, left=True)
+s.wire(V1B_X, K1B_Y, swe["pole"][0], K1B_Y)
+s.wire(swe["pole"][0], K1B_Y, *swe["pole"])
+KB_Y, KG_Y = swe["throws"][0][1], swe["throws"][2][1]
+X14, X13 = V1B_X + 14.0, V1B_X + 28.0
+s.junction(X14, K1B_Y)
+s.sym("R", "R14", "47k", X14, K1B_Y + 5.81, lx=2.4, ly=-0.8)
+s.wire(X14, K1B_Y, X14, K1B_Y + 2.0)
+s.wire(X14, K1B_Y + 9.62, X14, KB_Y)
+s.junction(X14, KB_Y)
+s.wire(X14, KB_Y, *swe["throws"][0])
+s.sym("C", "C12", "6.8u 20V", X14, KB_Y + 5.81, lx=-13.6, ly=-0.8)
+s.wire(X14, KB_Y, X14, KB_Y + 2.0)
+s.gnd(X14, KB_Y + 9.62)
+s.junction(X13, K1B_Y)
+s.sym("R", "R13", "1M", X13, K1B_Y + 5.81, lx=2.4, ly=-0.8)
+s.wire(X13, K1B_Y, X13, K1B_Y + 2.0)
+s.wire(X13, K1B_Y + 9.62, X13, KG_Y)
+s.junction(X13, KG_Y)
+s.wire(X13, KG_Y, *swe["throws"][2])
+s.sym("C", "C11", ".33u 250V", X13, KG_Y + 5.81, lx=2.4, ly=-0.8)
+s.wire(X13, KG_Y, X13, KG_Y + 2.0)
+s.gnd(X13, KG_Y + 9.62)
 
-s.junction(256, K1B_Y)
-s.sym("R", "R14", "47k", 256, K1B_Y + 5.81, lx=-9.2, ly=-0.8)
-s.wire(256, K1B_Y, 256, K1B_Y + 2.0)
-s.sym("SWITCH", "SW1e", "SPST", 268, K1B_Y + 5.81, rot=90, label_rot=0, lx=2.6, ly=-0.8)
-s.wire(268, K1B_Y, 268, K1B_Y + 0.73)
-s.wire(268, K1B_Y + 10.89, 268, K1B_Y + 12.0)
-s.wire(256, K1B_Y + 9.62, 256, K1B_Y + 12.0)
-s.wire(256, K1B_Y + 12.0, 268, K1B_Y + 12.0)
-s.junction(256, K1B_Y + 12.0)
-s.sym("C", "C12", "6.8u 20V", 256, K1B_Y + 16.81, lx=2.6, ly=-0.8)
-s.wire(256, K1B_Y + 12.0, 256, K1B_Y + 13.0)
-s.gnd(256, K1B_Y + 20.62)
-
-# V1B plate Bass treble-shunt C13 .015u -> R15 5.6M || SW1f -> GND
-s.wire(230, TEE1B, 246, TEE1B)
-s.junction(246, TEE1B)
-s.sym("C", "C13", ".015u", 246, TEE1B + 5.81, lx=2.4, ly=-0.8)
-s.wire(246, TEE1B, 246, TEE1B + 2.0)
-s.wire(246, TEE1B + 9.62, 246, TEE1B + 12.0)
-s.junction(246, TEE1B + 12.0)
-s.sym("R", "R15", "5.6M", 246, TEE1B + 17.81, lx=-9.8, ly=-0.8)
-s.wire(246, TEE1B + 12.0, 246, TEE1B + 14.0)
-s.wire(246, TEE1B + 12.0, 258, TEE1B + 12.0)
-s.sym("SWITCH", "SW1f", "SPST", 258, TEE1B + 17.81, rot=90, label_rot=0, lx=2.6, ly=-0.8)
-s.wire(258, TEE1B + 12.0, 258, TEE1B + 12.73)
-s.wire(258, TEE1B + 22.89, 258, TEE1B + 24.0)
-s.wire(246, TEE1B + 21.62, 246, TEE1B + 24.0)
-s.wire(246, TEE1B + 24.0, 258, TEE1B + 24.0)
-s.junction(246, TEE1B + 24.0)
-s.gnd(246, TEE1B + 24.0)
+# V1B plate: C13 .015u over R15 5.6M; SW1f's pole is their joint, B to ground
+X13C = V1B_X + 16.0
+NF_Y = TEE1B + 11.0
+s.wire(V1B_X, TEE1B, X13C, TEE1B)
+s.junction(X13C, TEE1B)
+s.sym("C", "C13", ".015u", X13C, TEE1B + 5.81, lx=2.4, ly=-0.8)
+s.wire(X13C, TEE1B, X13C, TEE1B + 2.0)
+s.wire(X13C, TEE1B + 9.62, X13C, NF_Y)
+s.junction(X13C, NF_Y)
+s.sym("R", "R15", "5.6M", X13C, NF_Y + 5.81, lx=2.4, ly=-0.8)
+s.wire(X13C, NF_Y, X13C, NF_Y + 2.0)
+s.gnd(X13C, NF_Y + 9.62)
+swf = s.switch_throws("SW1f", "B/F/G", X13C + 22.0, NF_Y, ly=7.4)
+throw_letters(swf, left=False)
+s.wire(X13C, NF_Y, *swf["pole"])
+s.wire(*swf["throws"][0], swf["throws"][0][0] + 5.0, swf["throws"][0][1])
+s.gnd(swf["throws"][0][0] + 5.0, swf["throws"][0][1], 0)
 
 # C14 .1u -> Channel 1 PEC NO. 6470000 -> R25 270k -> MIX_X
-lc14, rc14 = s.series_h("C", "C14", ".1u", 272, TEE1B)
-s.wire(246, TEE1B, lc14, TEE1B)
-s.wire(rc14, TEE1B, 290, TEE1B)
+PEC1_X = V1B_X + 78.0
+lc14, rc14 = s.series_h("C", "C14", ".1u", PEC1_X - 14.0, TEE1B)
+s.wire(X13C, TEE1B, lc14, TEE1B)
+s.wire(rc14, TEE1B, PEC1_X, TEE1B)
 CH1_PEC = dict(Rt1="RTA1", Bas="VR2", Ct1="CTA1", Ct2="CTA2", Rt2="RTA2",
                Rlk="R24", Ct3="CTA3", Tre="VR3", Ct4="CTA4", Rmx="R25")
-mx1_x, mx1_y = james_pec(290, TEE1B, Y1 + 14.0, CH1_PEC)
+mx1_x, mx1_y = james_pec(PEC1_X, TEE1B, Y1 + 14.0, CH1_PEC)
 s.wire(mx1_x, mx1_y, MIX_X, mx1_y)
 
 # =============================================================================
@@ -465,6 +492,8 @@ s.wire(mx2_x, mx2_y, MIX_X, mx2_y)
 # =============================================================================
 # RIGHT HALF: V3 (12DW7), V4 (12AU7 PARAPHASE), V5/V6 (7027A), OT 8950029, SW2
 # =============================================================================
+_right_from = len(s.items)
+MIX_X -= RIGHT_DX
 s.caption(
     "Power Amp PC Bd No. 64-60-076 — V3 (12DW7: 1/2/3 CF + 6/7/8 driver), V4 (12AU7 floating paraphase)",
     366, 12, 1.55,
@@ -626,7 +655,7 @@ s.sym("R", "R37", "1.5k", K4_X, K4_Y + 6.81, lx=2.4, ly=-0.8)
 s.wire(K4_X, K4_Y, K4_X, K4_Y + 3.0)
 s.gnd(K4_X, K4_Y + 10.62)
 
-# Floating paraphase summing divider: R41 820k 5% (P4A -> NPP) and R42 1M 5% (NPP -> P4B), C22 .01u -> V4B grid
+# Floating paraphase summing divider: R41 820k 5% (P4A -> NPP) and R42 1M 5% (NPP -> P4B), C22 .1u -> V4B grid
 DIV_X = 576.0
 NPP_Y = 104.0
 s.wire(V4_X, P4A_Y, DIV_X, P4A_Y)
@@ -641,9 +670,9 @@ s.wire(DIV_X, 121.81, DIV_X, P4B_Y)
 s.wire(V4_X, P4B_Y, DIV_X, P4B_Y)
 s.junction(DIV_X, P4B_Y)
 
-# C22 .01u from NPP (DIV_X, NPP_Y) -> V4B grid (522, V4B_Y) via clean lane above V4B
+# C22 .1u from NPP (DIV_X, NPP_Y) -> V4B grid (522, V4B_Y) via clean lane above V4B
 s.wire(DIV_X, NPP_Y, 542, NPP_Y)
-lc22, rc22 = s.series_h("C", "C22", ".01u", 532, NPP_Y)
+lc22, rc22 = s.series_h("C", "C22", ".1u", 532, NPP_Y)
 s.wire(542, NPP_Y, rc22, NPP_Y)
 s.wire(lc22, NPP_Y, 514, NPP_Y)
 s.wire(514, NPP_Y, 514, V4B_Y)
@@ -735,29 +764,42 @@ s.wire(730, SY_H, 730, SY_H - 12.0)
 s.glabel("NFB", 730, SY_H - 12.0, 90)
 s.text("WHITE 8Ω", 718, SY_H - 2.6, 1.05)
 
-sw2l, sw2r = s.switch("SW2", "8/4/2 Ω", 746, SY_H, lx=-5.0, ly=-6.2)
-s.wire(730, SY_H, sw2l, SY_H)
-s.wire(sw2r, SY_H, 764, SY_H)
-s.junction(764, SY_H)
+# SW2: three throws, drawn at the middle (4 ohm) one as on the sheet. The
+# library's transformer has no secondary taps, so the 4 and 2 ohm leads are
+# named nets. J6 is drawn as printed: body on the SW2 output (socket pin 1),
+# tip spring on COMMON (pin 4).
+sw2 = s.switch_throws("SW2", "8/4/2 Ω", 768, SY_H + 5.08, ly=-10.8, mirror=True)
+s.wire(730, SY_H, *sw2["throws"][0])
+s.glabel("T2 YEL 4Ω", 758, sw2["throws"][1][1], 180)
+s.wire(758, sw2["throws"][1][1], *sw2["throws"][1])
+s.glabel("T2 RED/WHT 2Ω", 758, sw2["throws"][2][1], 180)
+s.wire(758, sw2["throws"][2][1], *sw2["throws"][2])
+SP_X = 780.0
+s.wire(*sw2["pole"], SP_X, SY_H + 5.08)
+s.junction(SP_X, SY_H + 5.08)
 
-# J6 EXT. SPKR. (top) and SPK1 4-pin cabinet socket (bottom), in parallel
-j6 = s.jack("J6", "1/4 in", 782, SY_H + 2.54, lx=2.6, ly=-8.8)
-s.wire(764, SY_H, j6["tip"][0], SY_H)
-s.wire(j6["sleeve"][0], j6["sleeve"][1], 774, j6["sleeve"][1])
-s.gnd(774, j6["sleeve"][1])
-s.text("EXT. SPKR.", 776, SY_H - 5.5, 1.1)
+j6 = s.jack("J6", "1/4 in", 800, SY_H - 8.0, lx=2.6, ly=-8.8)
+s.wire(SP_X, SY_H + 5.08, SP_X, j6["sleeve"][1])
+s.wire(SP_X, j6["sleeve"][1], *j6["sleeve"])
+s.wire(*j6["tip"], 788, j6["tip"][1])
+s.gnd(788, j6["tip"][1], 180)
+s.text("EXT. SPKR.", 794, SY_H - 13.5, 1.1)
 
-spk1 = s.jack("SPK1", "4-pin", 782, SY_H + 34.54, lx=2.6, ly=-8.8)
-s.wire(764, SY_H, 764, spk1["tip"][1])
-s.wire(764, spk1["tip"][1], spk1["tip"][0], spk1["tip"][1])
-s.wire(spk1["sleeve"][0], spk1["sleeve"][1], 774, spk1["sleeve"][1])
-s.gnd(774, spk1["sleeve"][1])
-s.text("8Ω SPKR (pin 1 hot, pin 4 com)", 758, SY_H + 46.0, 1.05)
+spk1 = s.jack("SPK1", "4-pin", 800, SY_H + 34.54, lx=2.6, ly=-8.8)
+s.wire(SP_X, SY_H + 5.08, SP_X, spk1["tip"][1])
+s.wire(SP_X, spk1["tip"][1], *spk1["tip"])
+s.wire(*spk1["sleeve"], 790, spk1["sleeve"][1])
+s.gnd(790, spk1["sleeve"][1])
+s.text("8Ω SPKR (pin 1 hot, pin 4 com)", 776, SY_H + 46.0, 1.05)
 
 s.wire(ot["sec_c"][0], SY_C, 730, SY_C)
 s.gnd(730, SY_C)
 s.text("BLCK COM", 718, SY_C + 3.2, 1.05)
 s.text("SW2 selects 8 Ω (WHITE), 4 Ω (YEL) or 2 Ω (RED/WHT); NFB stays on 8 Ω", 706, SY_C + 24.0, 1.05)
+
+# Move the whole right half clear of Channel 1's switch and tone network
+s.items[_right_from:] = [(kind, [(x + RIGHT_DX, y) for x, y in pts], extra)
+                         for kind, pts, extra in s.items[_right_from:]]
 
 # =============================================================================
 # BAND 3 (BOTTOM): POWER SUPPLY (PT 8930076), BRIDGE, STANDBY, B+, BIAS, VR7
@@ -794,14 +836,14 @@ s.wire(92, PY + 3.81, 92, YB)
 s.gnd(24, YG)
 lc32, rc32 = s.series_h("C", "C32", ".047u 600V", 36, YG)
 s.wire(24, YG, lc32, YG)
-s.sym("SWITCH", "SW4", "SPDT", 52, YG, lx=-3.4, ly=-6.2)
-s.wire(rc32, YG, 46.92, YG)
-s.wire(57.08, YG, 57.08, YA)     # throw 1: fused hot before SW5
+sw4 = s.switch_throws("SW4", "SPDT", 52, YG, throws=2, lx=-3.4, ly=-8.2)
+s.wire(rc32, YG, *sw4["pole"])
+s.wire(*sw4["throws"][0], 57.08, YA)     # throw 1: between F1 and SW5 (as drawn)
 s.junction(57.08, YA)
 s.junction(18, YB)
 s.wire(18, YB, 18, YG + 8.0)
 s.wire(18, YG + 8.0, 57.08, YG + 8.0)
-s.wire(57.08, YG + 8.0, 57.08, YG + 4.0)  # throw 2: neutral
+s.wire(57.08, YG + 8.0, *sw4["throws"][1])  # throw 2: the return side
 s.text("240 V models: 2 A fuse & BLCK-to-BLUE/WH series primary; unswitched AC outlet ahead of F1", 10, YG + 13.0, 1.0)
 
 # Un-tapped HV secondary (RED/WH, RED; T1.4 waived in sch_open_pins.yaml) -> 4x F-10 bridge (D1-D4)
@@ -978,16 +1020,16 @@ s.gnd(616, BY_N + 11.62)
 s.glabel("NBIAS", 622, BY_N, 0)
 s.text("Bias caps C25, C33: + to ground, − to −58 V rail", 514, BY_N + 18.0, 1.0)
 
-# ---- 6.3 V AC heater hum balance VR7 (100 R lin, wiper to NBIAS / -58 V via reference X)
+# ---- 6.3 V AC heater hum balance VR7 (100 R, wiper to NBIAS / -58 V via reference X)
 HY = RY + 8.0
-s.glabel("6.3V A", 666, HY, 180)
+s.glabel("6.3V GRN/WHT", 666, HY, 180)
 s.wire(666, HY, 680.19, HY)
-s.sym("POT", "VR7", "100-L", 684, HY, rot=270, label_rot=0, lx=-4.2, ly=-7.6)
+s.sym("POT", "VR7", "100", 684, HY, rot=270, label_rot=0, lx=-4.2, ly=-7.6)
 s.wire(687.81, HY, 702, HY)
-s.glabel("6.3V B", 702, HY, 0)
+s.glabel("6.3V GRN", 702, HY, 0)
 s.wire(684, HY + 5.08, 684, HY + 12.0)
 s.glabel("NBIAS", 684, HY + 12.0, 270)
-s.text("6.3 V AC heaters (GRN/WHT, GRN): V1–V4 pins 4+5 & 9; V5–V6 pins 2 & 7; VR7 wiper to −58 V (X)", 650, HY + 20.0, 1.0)
+s.text("VR7 HUM BAL sits across T1's 6.3 V winding, leads GRN/WHT and GRN (no pins on T1's symbol); wiper to −58 V (X). GRN/WHT feeds V1–V4 pins 4+5 and V5–V6 pin 7, GRN feeds pin 9 and pin 2", 650, HY + 20.0, 1.0)
 
 s.write(OUT, [
     "Ampeg B-15S Portaflex (DWG. NO. 06400, PART NO. 40102580, REV. C, 3-71) — 2×12AX7 channels with SW1 Bass/Flat/Guitar & PEC NO. 6470000 tone boards, 12DW7 CF/driver, 12AU7 floating paraphase, 2×7027A fixed bias, 4×F-10 bridge.",

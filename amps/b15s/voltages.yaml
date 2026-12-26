@@ -33,10 +33,10 @@ nodes:
   K2B:   { chart: 2.43, tol_pct: 20, note: "Channel 2 second 12AX7 cathode (V2 pin 8), R22 3.3 kΩ unbypassed" }
   K3A:   { chart: 240,  tol_pct: 20, note: "Mixer cathode follower V3 Section #2 cathode (12DW7 pin 3, medium-µ half) over R28 1 kΩ + R29 47 kΩ · 1 W; plate pin 1 sits directly on rail E" }
   K3AM:  { chart: null,              note: "informational — V3A cathode bootstrap tap between R28 (1 kΩ) and R29 (47 kΩ · 1 W), returning grid leak R27 (1 MΩ)" }
-  P3B:   { chart: 220,  tol_pct: 20, note: "Driver V3 Section #1 plate (12DW7 pin 6, high-µ half), R33 220 kΩ load off rail E; sits slightly above chart (+15%) from the omitted PL2 load on rail E and 20,000 Ω/V meter loading on a 220 kΩ plate node" }
+  P3B:   { chart: 220,  tol_pct: 20, note: "Driver V3 Section #1 plate (12DW7 pin 6, high-µ half), R33 220 kΩ load off rail E; simulates 15% above chart: rail E itself runs 19 V high without PL2's load, and a 20,000 Ω/V meter on a 300 V range (our assumption) would pull this node down by about 6 V" }
   K3B:   { chart: 2.4,  tol_pct: 20, note: "Driver V3 Section #1 cathode (12DW7 pin 8, high-µ half), R34 3.3 kΩ + R35 33 Ω to ground" }
   K3BM:  { chart: null,              note: "informational — V3B feedback injection tap between R34 (3.3 kΩ) and R35 (33 Ω), where R43 (4.7 kΩ) // C24 (500 pF) returns from OT 8 Ω WHITE tap" }
   P4A:   { chart: 240,  tol_pct: 20, note: "Floating paraphase V4A plate (12AU7 pin 1), R40 47 kΩ · 1 W · 5% load off rail D" }
   P4B:   { chart: 240,  tol_pct: 20, note: "Floating paraphase V4B plate (12AU7 pin 6), R39 47 kΩ · 1 W · 5% load off rail D" }
   K4:    { chart: 10.5, tol_pct: 20, note: "Floating paraphase V4 shared cathodes (12AU7 pins 3 and 8) over unbypassed R37 1.5 kΩ to ground" }
-  NPP:   { chart: null,              note: "informational — floating paraphase summing tap between R41 (820 kΩ · 5%) and R42 (1 MΩ · 5%), driving V4B grid (pin 7) via C22 (0.01 µF)" }
+  NPP:   { chart: null,              note: "informational — floating paraphase summing tap between R41 (820 kΩ · 5%) and R42 (1 MΩ · 5%), driving V4B grid (pin 7) via C22 (0.1 µF)" }

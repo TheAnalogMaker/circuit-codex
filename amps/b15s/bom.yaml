@@ -16,12 +16,16 @@ notes: >-
   rails D, C and the lower half of the stacked screen filter; they are listed as
   C28A, C28B and C28C.
   (3) The 6-pole 3-position Bass/Flat/Guitar rotary switch SW1 is drawn across
-  Channel 1 as poles SW1a..SW1f (all drawn in the F = FLAT position, matching
-  the sheet).
+  Channel 1 as sections SW1a..SW1f, our letters, each with its B, F and G
+  contacts, in the F position as on the sheet.
   (4) The four bridge diodes lettered "F-10 (4)" are numbered D1..D4 (alongside
   the sheet's own D5 and D6); the two neon pilot lamps lettered P.L. are PL1
   (mains) and PL2 (standby/B+); the mains fuse is F1; the output transformer
   OT 8950029 is T2; and the 4-pin cabinet speaker receptacle is SPK1.
+  Resistor, capacitor and switch types (carbon comp, mica, toggle and so on) are
+  our descriptions; the sheet prints values and ratings only. It heads the output
+  pair "V5 V6" without marking which is which; V5 as the upper tube, on the
+  BROWN lead, is our reading.
 items:
   # --- Channel 1 input, first stage (V1A, pins 1/2/3) & SW1 voicing switch ---
   - { ref: J1,   part: "Jack socket",              value: "1/4 in",              role: "Channel 1 input, panel-marked BRIGHT" }
@@ -34,15 +38,15 @@ items:
   - { ref: R4,   part: "Carbon comp resistor",     value: "3.3 kΩ",              role: "V1A cathode bias resistor (pin 3 to ground)" }
   - { ref: R5,   part: "Carbon comp resistor",     value: "1 MΩ",                role: "V1A cathode anti-pop resistor in series with C3, shorted by SW1a in Guitar mode" }
   - { ref: C3,   part: "Capacitor",                value: "0.33 µF · 250 V",     role: "V1A Guitar-mode cathode bypass capacitor (switched across R4 by SW1a)" }
-  - { ref: SW1a, part: "Rotary switch pole",       value: "SPST",                role: "Pole 1 of SW1 (Bass/Flat/Guitar rotary switch) — shorts R5 in Guitar position to bypass V1A cathode with C3; drawn open in Flat" }
+  - { ref: SW1a, part: "Rotary switch pole",       value: "B/F/G",               role: "SW1 section a: pole on V1 pin 3; G on the R5/C3 joint, which shorts R5 so that C3 bypasses R4; B and F open" }
   - { ref: C2,   part: "Coupling capacitor",       value: "0.1 µF",              role: "V1A plate coupler into SW1 voicing network" }
-  - { ref: R7,   part: "Carbon comp resistor",     value: "100 kΩ",              role: "SW1 Guitar-mode input divider upper resistor off C2" }
+  - { ref: R7,   part: "Carbon comp resistor",     value: "100 kΩ",              role: "SW1 Guitar divider, upper resistor off C2" }
   - { ref: R60,  part: "Carbon comp resistor",     value: "100 kΩ",              role: "SW1 Guitar-mode input divider lower resistor to ground (mounted on SW1)" }
-  - { ref: R8,   part: "Carbon comp resistor",     value: "10 kΩ",               role: "SW1 Guitar-mode low-cut shunt resistor in series with C4" }
+  - { ref: R8,   part: "Carbon comp resistor",     value: "10 kΩ",               role: "SW1 Guitar divider shunt resistor in series with C4" }
   - { ref: C4,   part: "Capacitor",                value: "0.1 µF · 250 V",      role: "SW1 Guitar-mode shunt capacitor below R8 to ground" }
-  - { ref: SW1b, part: "Rotary switch pole",       value: "SPST",                role: "Pole 2 of SW1 — selects Guitar divider (R7/R60/R8/C4) in Guitar position vs direct C2 feed in Bass and Flat; drawn open in Flat" }
-  - { ref: SW1c, part: "Rotary switch pole",       value: "SPST",                role: "Pole 3 of SW1 — routes signal through the Bass C6/C7/C9/R9/R10/C10 network in Bass position vs straight through in Flat; drawn open in Flat" }
-  - { ref: SW1d, part: "Rotary switch pole",       value: "SPST",                role: "Pole 4 of SW1 — routes signal through the Guitar C8/C5/R61 bright network in Guitar position; drawn open in Flat" }
+  - { ref: SW1b, part: "Rotary switch pole",       value: "B/F/G",               role: "SW1 section b: B and F on C2 direct, G on the R7/R60/R8/C4 divider; pole joined to section c's pole" }
+  - { ref: SW1c, part: "Rotary switch pole",       value: "B/F/G",               role: "SW1 section c: sends the signal to the B lane (C10, C6/C7/C9, R9/R10), straight through (F), or to the G lane (R61, C8, C5)" }
+  - { ref: SW1d, part: "Rotary switch pole",       value: "B/F/G",               role: "SW1 section d: takes the B, F or G lane to the top of VR1; R62, R63 and R64 bridge its three contacts" }
   - { ref: C6,   part: "Capacitor",                value: "0.0047 µF",           role: "SW1 Bass-mode high-pass/notch ladder stage 1 (sheet prints '.0047 (3)' across C6, C7, C9)" }
   - { ref: C7,   part: "Capacitor",                value: "0.0047 µF",           role: "SW1 Bass-mode ladder stage 2" }
   - { ref: C9,   part: "Capacitor",                value: "0.0047 µF",           role: "SW1 Bass-mode ladder stage 3" }
@@ -52,9 +56,9 @@ items:
   - { ref: C8,   part: "Mica capacitor",           value: "500 pF",              role: "SW1 Guitar-mode series treble-boost capacitor" }
   - { ref: C5,   part: "Mica capacitor",           value: "500 pF",              role: "SW1 Guitar-mode volume bright capacitor to VR1 wiper" }
   - { ref: R61,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "SW1 Guitar-mode anti-pop bleed resistor to ground (mounted on SW1)" }
-  - { ref: R62,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "SW1 Bass-mode anti-pop bleed resistor to VR1 top (mounted on SW1)" }
-  - { ref: R63,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "SW1 Flat-mode anti-pop bleed resistor to VR1 top (mounted on SW1)" }
-  - { ref: R64,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "SW1 Guitar-mode anti-pop bleed resistor to VR1 top (mounted on SW1)" }
+  - { ref: R62,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "SW1d anti-pop resistor across the B contact, C9 to VR1 top (mounted on SW1)" }
+  - { ref: R63,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "SW1d anti-pop resistor across the F contact (mounted on SW1)" }
+  - { ref: R64,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "SW1d anti-pop resistor across the G contact, C8 to VR1 top (mounted on SW1)" }
   - { ref: VR1,  part: "Linear potentiometer",     value: "1 MΩ-L",              role: "Channel 1 Volume; also provides V1B's DC grid return to ground" }
 
   # --- Channel 1 second stage (V1B, pins 6/7/8) & PEC NO. 6470000 tone board ---
@@ -64,10 +68,10 @@ items:
   - { ref: C11,  part: "Capacitor",                value: "0.33 µF · 250 V",     role: "V1B Guitar-mode cathode bypass capacitor" }
   - { ref: R14,  part: "Carbon comp resistor",     value: "47 kΩ",               role: "V1B cathode anti-pop resistor in series with C12 (shorted by SW1e in Bass)" }
   - { ref: C12,  part: "Electrolytic capacitor",   value: "6.8 µF · 20 V",       role: "V1B Bass-mode cathode bypass capacitor (+ toward V1B cathode/R14)" }
-  - { ref: SW1e, part: "Rotary switch pole",       value: "SPST",                role: "Pole 5 of SW1 — switches C12 (Bass) or C11 (Guitar) across V1B cathode R12; drawn open in Flat" }
+  - { ref: SW1e, part: "Rotary switch pole",       value: "B/F/G",               role: "SW1 section e: pole on V1 pin 8; B on the R14/C12 joint, G on the R13/C11 joint, F open" }
   - { ref: C13,  part: "Capacitor",                value: "0.015 µF",            role: "V1B Bass-mode plate high-frequency rolloff capacitor" }
   - { ref: R15,  part: "Carbon comp resistor",     value: "5.6 MΩ",              role: "V1B plate rolloff anti-pop resistor below C13 to ground (shorted by SW1f in Bass)" }
-  - { ref: SW1f, part: "Rotary switch pole",       value: "SPST",                role: "Pole 6 of SW1 — grounds foot of C13 in Bass position; drawn open in Flat" }
+  - { ref: SW1f, part: "Rotary switch pole",       value: "B/F/G",               role: "SW1 section f: pole on the C13/R15 joint; B to ground, F and G open" }
   - { ref: C14,  part: "Coupling capacitor",       value: "0.1 µF",              role: "V1B plate coupler into Channel 1 PEC NO. 6470000 tone board pin (1)" }
   - { ref: RTA1, part: "Carbon comp resistor",     value: "220 kΩ",              role: "Channel 1 PEC NO. 6470000: series resistor from pin (1) to VR2 Bass top pin (3); unlettered on sheet" }
   - { ref: VR2,  part: "Audio-taper potentiometer", value: "1 MΩ-A",             role: "Channel 1 Bass control across PEC pins (3), (4), (5)" }
@@ -128,7 +132,7 @@ items:
   - { ref: R39,  part: "Power resistor",           value: "47 kΩ · 1 W · 5%",    role: "V4B plate load (12AU7 pin 6) to rail D" }
   - { ref: R41,  part: "Carbon comp resistor",     value: "820 kΩ · 5%",         role: "Floating paraphase summing divider upper resistor (V4A plate to paraphase tap)" }
   - { ref: R42,  part: "Carbon comp resistor",     value: "1 MΩ · 5%",           role: "Floating paraphase summing divider lower resistor (paraphase tap to V4B plate)" }
-  - { ref: C22,  part: "Coupling capacitor",       value: "0.01 µF",             role: "Floating paraphase feedback coupler (R41/R42 tap to V4B grid pin 7)" }
+  - { ref: C22,  part: "Coupling capacitor",       value: "0.1 µF",              role: "Floating paraphase feedback coupler (R41/R42 tap to V4B grid pin 7)" }
 
   # --- Output stage (V5, V6 7027A, OT 8950029, SW2, J6, SPK1) ---
   - { ref: C23,  part: "Coupling capacitor",       value: "0.33 µF",             role: "V4A plate coupler to V5 output grid network" }
@@ -140,8 +144,8 @@ items:
   - { ref: R46,  part: "Carbon comp resistor",     value: "47 kΩ",               role: "V6 grid stopper resistor (to 7027A pin 5)" }
   - { ref: R49,  part: "Power resistor",           value: "470 Ω · 2 W",         role: "V6 screen stopper resistor (rail B to 7027A pin 4)" }
   - { ref: T2,   part: "Output transformer",       value: "Ampeg OT 8950029",    role: "Push-pull 7027A output transformer: centre-tapped primary (BROWN/RED/BLUE), 8 Ω (WHITE) / 4 Ω (YEL) / 2 Ω (RED/WHT) / COMMON (BLCK) secondary" }
-  - { ref: SW2,  part: "Slide switch",             value: "8/4/2 Ω",             role: "Output impedance selector switching OT 8950029 8 Ω / 4 Ω / 2 Ω taps to SPK1 pin 1 and J6 EXT. SPKR. tip" }
-  - { ref: J6,   part: "Jack socket",              value: "1/4 in",              role: "EXT. SPKR. output jack wired in parallel with 4-pin speaker socket SPK1" }
+  - { ref: SW2,  part: "Slide switch",             value: "8/4/2 Ω",             role: "Output impedance selector switching OT 8950029 8 Ω / 4 Ω / 2 Ω taps to SPK1 pin 1 and the body contact of J6 EXT. SPKR.; the sheet draws it at 4 Ω" }
+  - { ref: J6,   part: "Jack socket",              value: "1/4 in",              role: "EXT. SPKR. output jack in parallel with SPK1; drawn on the sheet with its body contact on the SW2 output and its tip on COMMON" }
   - { ref: SPK1, part: "4-pin speaker socket",     value: "4-pin",               role: "Cabinet speaker receptacle: pin 1 hot (from SW2), pin 4 common (OT BLCK / ground); pins 2 and 3 unused" }
   - { ref: "—",  part: "Speaker",                  value: "8 Ω",                 role: "Internal cabinet speaker connected to SPK1 pins 1 and 4 via mating 4-pin plug (annotation only)" }
 
@@ -175,7 +179,7 @@ items:
   - { ref: C25,  part: "Electrolytic capacitor",   value: "10 µF · 100 V",       role: "Negative-bias first filter capacitor (+ to ground, − to D6 anode)" }
   - { ref: R65,  part: "Carbon comp resistor",     value: "10 kΩ",               role: "Negative-bias RC filter resistor between C25 and C33" }
   - { ref: C33,  part: "Electrolytic capacitor",   value: "10 µF · 100 V",       role: "Negative-bias second filter capacitor (+ to ground, − to −58 V rail)" }
-  - { ref: VR7,  part: "Linear potentiometer",     value: "100 Ω-L",             role: "HUM BAL potentiometer across 6.3 V AC heater winding (GRN/WHT and GRN), wiper tied to −58 V bias rail via reference (X)" }
+  - { ref: VR7,  part: "Potentiometer",            value: "100 Ω",               role: "HUM BAL potentiometer across 6.3 V AC heater winding (GRN/WHT and GRN), wiper tied to −58 V bias rail via reference (X)" }
   - { ref: F1,   part: "Fuse",                     value: "4 A",                 role: "Mains fuse (4 A for 120 V models; sheet note specifies 2 A for 240 V models)" }
   - { ref: SW5,  part: "Toggle switch",            value: "SPST",                role: "POWER ON-OFF mains switch" }
   - { ref: PL1,  part: "Neon pilot lamp",          value: "neon",                role: "Mains power indicator lamp across switched primary (BLCK/WH to BLCK)" }
