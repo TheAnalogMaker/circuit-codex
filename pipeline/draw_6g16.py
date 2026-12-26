@@ -574,44 +574,44 @@ s.glabel("BIAS", XI5 + 12, KY + 3.81, 0)
 
 # ============================ POWER SUPPLY + BIAS ===========================
 YPW = 248.0
-s.caption("Power supply — T1 (125P26A), GZ34 (V9), choke T2 (125C1A), fixed bias", 180, 224, 1.5)
-s.glabel("MAINS A", 182, YPW - 5.08, 180)
-sw1l, sw1r = s.switch("SW1", "SPST", 198, YPW - 5.08, lx=-3.2, ly=-5.5)
-s.wire(182, YPW - 5.08, sw1l, YPW - 5.08)
-s.glabel("MAINS B", 182, YPW + 5.08, 180)
-f1l, f1r = s.fuse("F1", "2 A", 198, YPW + 5.08, lx=-2.8, ly=4.5)
-s.wire(182, YPW + 5.08, f1l, YPW + 5.08)
+s.caption("Power supply — T1 (125P26A), GZ34 (V9), choke T2 (125C1A), fixed bias", 164, 224, 1.5)
+s.glabel("MAINS A", 166, YPW - 5.08, 180)
+sw1l, sw1r = s.switch("SW1", "SPST", 182, YPW - 5.08, lx=-3.2, ly=-5.5)
+s.wire(166, YPW - 5.08, sw1l, YPW - 5.08)
+s.glabel("MAINS B", 166, YPW + 5.08, 180)
+f1l, f1r = s.fuse("F1", "2 A", 182, YPW + 5.08, lx=-2.8, ly=4.5)
+s.wire(166, YPW + 5.08, f1l, YPW + 5.08)
 
-pt = s.pt("T1", "125P26A", 224, YPW, tap=True, heater_ct="internal")
+pt = s.pt("T1", "125P26A", 208, YPW, tap=True, heater_ct="internal")
 s.wire(sw1r, YPW - 5.08, pt["pri1"][0], YPW - 5.08)
 s.wire(f1r, YPW + 5.08, pt["pri2"][0], YPW + 5.08)
 # Period ground switch + .05u 600V cap. The switch is a changeover on the cord side
 # of both the AC switch and the fuse: its arm takes the cap to either mains lead.
 # Drawn resting on the MAINS A contact, as the schematic page draws it.
 YG = YPW + 26.0
-XG = 214.08                                    # the two contacts' column
-s.gnd(190, YG)
-cdl, cdr = s.series_h("C", "CDEATH", ".05u 600V", 197, YG)
-s.wire(190, YG, cdl, YG)
-s.sym("SWITCH", "SW3", "SPDT", 209, YG, lx=-3.2, ly=-6.0)
-s.wire(cdr, YG, 203.92, YG)
-s.junction(188, YPW - 5.08)
-s.wire(188, YPW - 5.08, 188, YG - 11)
-s.wire(188, YG - 11, XG, YG - 11)
+XG = 198.08                                    # the two contacts' column
+s.gnd(174, YG)
+cdl, cdr = s.series_h("C", "CDEATH", ".05u 600V", 181, YG)
+s.wire(174, YG, cdl, YG)
+s.sym("SWITCH", "SW3", "SPDT", 193, YG, lx=-3.2, ly=-6.0)
+s.wire(cdr, YG, 187.92, YG)
+s.junction(172, YPW - 5.08)
+s.wire(172, YPW - 5.08, 172, YG - 11)
+s.wire(172, YG - 11, XG, YG - 11)
 s.wire(XG, YG - 11, XG, YG)                    # upper contact
-s.junction(184, YPW + 5.08)
-s.wire(184, YPW + 5.08, 184, YG + 8)
-s.wire(184, YG + 8, XG, YG + 8)
+s.junction(168, YPW + 5.08)
+s.wire(168, YPW + 5.08, 168, YG + 8)
+s.wire(168, YG + 8, XG, YG + 8)
 s.wire(XG, YG + 8, XG, YG + 4)                 # lower contact: an open end
 
 s.wire(pt["ht_a"][0], pt["ht_a"][1], pt["ht_a"][0] + 4, pt["ht_a"][1])
 s.glabel("HT_A", pt["ht_a"][0] + 4, pt["ht_a"][1], 0)
-s.wire(pt["ht_ct"][0], pt["ht_ct"][1], pt["ht_ct"][0] + 4, pt["ht_ct"][1])
-s.gnd(pt["ht_ct"][0] + 4, pt["ht_ct"][1], 0)
+s.wire(pt["ht_ct"][0], pt["ht_ct"][1], pt["ht_ct"][0] + 3, pt["ht_ct"][1])
+s.gnd(pt["ht_ct"][0] + 3, pt["ht_ct"][1], 0)
 s.wire(pt["ht_b"][0], pt["ht_b"][1], pt["ht_b"][0] + 4, pt["ht_b"][1])
 s.glabel("HT_B", pt["ht_b"][0] + 4, pt["ht_b"][1], 0)
-s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 4, pt["tap"][1])
-s.glabel("BIAS TAP", pt["tap"][0] + 4, pt["tap"][1], 0)
+s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 6, pt["tap"][1])
+s.glabel("BIAS TAP", pt["tap"][0] + 6, pt["tap"][1], 0)
 
 # GZ34 rectifier (V9) + Standby switch SW2
 s.glabel("HT_A", 254, YPW - 14, 90)

@@ -8,6 +8,15 @@ anchors:
   T2.2: BP310              # OT primary centre tap (the <BP310> rail)
   T2.3: BP310              # OT primary, V6 plate end
 
+element_pins:
+  # The stopped tremolo's Depth control, whole track in circuit: pin 1,
+  # the clockwise end, is on the +280 V node and pin 3 is free. At minimum the
+  # wiper is at the free end, so pin 1 to the wiper is the full 500 kOhm.
+  RDEP: [VR5.1, VR5.2]
+
+open_switches:
+  SW3: "tremolo remote control, drawn open on the factory sheet: the tremolo is off, the state the voltage table was measured in"
+
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Claimed 2026-09-02 after the drawing went clean against netlist.cir.
 schematic_claim: verified

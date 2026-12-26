@@ -7,8 +7,8 @@ summary: >-
   nothing in common with Fullerton's: pentode input valves rather than twin
   triodes, paraphase phase splitters long after the long-tailed pair had won,
   cathode bias with no bias supply anywhere in the chassis, one tone control
-  rather than a tone stack, and tremolo that swings a pentode's screen instead of
-  gating the signal path. The GA-40 Les Paul is the line's landmark — the
+  rather than a tone stack, and, in the earliest GA-40, tremolo that swings a
+  pentode's screen. The GA-40 Les Paul is the line's landmark — the
   amplifier Gibson named after its own endorsee, catalogued from 1952 until the
   Les Paul agreement ended in late 1962 — and it is really three different
   amplifiers wearing one model number, which is why this site files it by the
@@ -169,16 +169,16 @@ models:
       single capacitor and a single control on the inverter's own anode — the
       amplifier has no tone stack — and channel 2 gets its voicing instead from a
       five-section ladder of 0.005 µF capacitors and 1 MΩ shunts. The tremolo,
-      credited to Seth Lover, modulates channel 2's screen and supply rather than
-      gating the signal, which is why the factory chart prints +32 V on that
-      screen against +95 V on channel 1's. The drawing carries no date and no
+      credited to Seth Lover, works on channel 2's 5879 directly: the 6SQ7 shares
+      that tube's cathode resistor, and a 510 kΩ, 0.01 µF, 510 kΩ network joins
+      the two anodes. The drawing carries no date and no
       revision box, and published accounts distinguish more than one 5879
       version, so this bracket runs from the earliest year the sources cited
       here put the 5879 front end to the last year the model was catalogued —
       an outer bound over the 5879 revisions, not a production record.
     circuit_ref: "ga40"
     sources:
-      - desc: "Gibson factory drawing, title block 'GA-40' with the 'Les Paul' signature — two 5879 pentodes, a 6SQ7 tremolo oscillator, a 12AX7 paraphase inverter, two 6V6GT and a 5Y3GT; 220 kΩ inverter anode loads on one shared 1 kΩ cathode resistor; 470 kΩ/7.5 kΩ paraphase divider; 200 Ω shared output cathode resistor with a 20 µF bypass and screens straight on the supply node; supply 20 µF reservoir, 3 H choke, 10 µF, then 10 kΩ droppers to the inverter and preamp rails. The sheet prints a full voltage table"
+      - desc: "Gibson factory drawing, title block 'GA-40' with the 'Les Paul' signature — two 5879 pentodes, a 6SQ7 tremolo oscillator, a 12AX7 paraphase inverter, two 6V6GT and a 5Y3GT; 220 kΩ inverter anode loads on one shared 1 kΩ cathode resistor; 470 kΩ/7.5 kΩ paraphase divider; 200 Ω shared output cathode resistor with a 20 µF bypass and screens straight on the supply node; supply 20 µF reservoir, 3 H choke, 10 µF, then 10 kΩ droppers to the inverter and preamp rails, each with 10 µF. The sheet prints a full voltage table"
         url: "https://schematicheaven.net/gibsonamps/ga40.pdf"
       - desc: "Published bench feature on a 1956 GA-40 Les Paul at Guitar.com — lists '2x 5879, 2x 6V6, 1x 5Y3' with a '6SQ7 triode' for the tremolo, credits the tremolo circuit to Seth Lover, puts the output at approximately 15 watts from a cathode-biased 6V6 pair, dates this second-generation model to 1956 and 1957, gives the controls as four input jacks with volume, volume, frequency, depth and treble/bass, and describes channel 2's filter network as being of the Vox AC10/AC15 kind. It also records that Gibson built no fewer than five Les Paul GA-40 variants"
         url: "https://guitar.com/reviews/1956-gibson-ga-40/"
