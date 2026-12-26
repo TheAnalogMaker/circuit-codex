@@ -36,7 +36,7 @@ heaters:
     volts: 6.3
     winding: "6.3 V secondary — the two leads lettered GREEN that reach the pilot light; a third GREEN lead is the winding's centre tap, grounded with the red-yellow HT centre tap. Neither heater leg is grounded"
     grounded_leg: winding-ct
-    winding_ct: T1.hct
+    winding_ct: T1.green3
     source: >-
       Fender "Bass-Man" Model 5E6-A drawing (A-EE). The schematic draws the
       6.3 V winding with its centre tap taken to ground and both ends arrowed
@@ -65,8 +65,8 @@ heaters:
     source: >-
       The layout lands the two BLACK YELLOW leads on pins 2 and 8 of the first
       5U4G and links pin 2 to pin 2 and pin 8 to pin 8 of the second, with the
-      rectified supply leaving pin 8 for the standby switch and no ground on
-      either lead (layout crop 500,3340-1450,3450 and the sockets above it).
+      rectified supply leaving the second one's pin 8 for the standby switch
+      and no ground on either lead (layout crop 250,2000-1750,3480).
       The filament carries B+, so neither leg is grounded.
     sockets:
       V6: { feed: [2], return: [8] }
@@ -204,15 +204,15 @@ bus:
 
 runs:
   # --- HT winding -> both 5U4GA, plates in parallel; 5 V filaments in parallel --
-  - { from: T1.red1, to: V6.pin6, via: [[-0.6, 0.12], [-0.6, 2.32], [1.552, 2.265]] }
-  - { from: T1.red2, to: V6.pin4, via: [[-0.85, 0.2], [-0.85, 2.072], [1.073, 2.127]] }
+  - { from: T1.red1, to: V6.pin6, via: [[-0.6, 0.12], [-0.6, 1.61], [2.05, 1.61]] }
+  - { from: T1.red2, to: V6.pin4, via: [[-0.85, 0.2], [-0.85, 1.7], [1.1, 1.7]] }
   - { from: V6.pin4, to: V7.pin4 }
   - { from: V6.pin6, to: V7.pin6 }
-  - { from: T1.black-yellow1, to: V6.pin2, via: [[-1.2, 0.106], [-1.2, 1.75], [0.98, 1.75]] }
-  - { from: T1.black-yellow2, to: V6.pin8, via: [[-1.5, 0.153], [-1.5, 1.62], [1.708, 1.62]] }
+  - { from: T1.black-yellow1, to: V6.pin2, via: [[-1.2, 0.106], [-1.2, 2.04]] }
+  - { from: T1.black-yellow2, to: V6.pin8, via: [[-1.5, 0.153], [-1.5, 2.34], [1.75, 2.34]] }
   - { from: V6.pin2, to: V7.pin2 }
   - { from: V6.pin8, to: V7.pin8 }
-  - { from: V6.pin8, to: C9.a, via: [[4.4, 1.62], [4.4, 0.5]] }
+  - { from: V7.pin8, to: C9.a, via: [[7.55, 1.95], [7.55, 1.72], [4.4, 1.62], [4.4, 0.5]] }   # B+ leaves the second rectifier's pin 8, as drawn
   - { from: T1.red-yellow, to: [1.45, 0.6], via: [[-1.3, 0.2], [-0.55, 0.55], [-0.011, 1.031]] }
   # --- bias: brown tap -> 3300 -> selenium -> -42 V ---------------------------
   - { from: T1.brown, to: RB1.a, via: [[-0.4, 1]] }
@@ -360,7 +360,7 @@ runs:
   - { from: V2.pin5, to: V1.pin4, style: heater }
   - { from: V2.pin9, to: V1.pin9, style: heater }
   - { from: V1.pin4, to: V1.pin5, style: heater }   # 12AY7 pins 4+5 strapped, as drawn
-  - { from: T1.hct, to: [1.45, 0.7], via: [[-0.69, 0.39], [0.7, 1.15]] }   # heater winding centre tap -> ground, with the HT centre tap; lettered GREEN like the other two
+  - { from: T1.green3, to: [1.45, 0.7], via: [[-0.69, 0.39], [0.7, 1.15]] }   # heater winding centre tap -> ground, with the HT centre tap; lettered GREEN like the other two
 
 net_map:
   anchors:

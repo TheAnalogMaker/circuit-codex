@@ -139,8 +139,9 @@ s.gnd(116.84, 127.12)
 #   treble: A -> C4 250 pF -> VR3; its far end -> C7 .01 -> ground; the wiper
 #           is the driver's grid. C8 47 pF bridges the wiper and the C4 lug.
 #   bass:   A -> C3 .1 -> N1 (RBL 220k to ground; RFB 10M back to V2A's grid)
-#           -> RTS 220k -> VR4's WIPER (one end lug grounded outright, the
-#           other through CBS .005 to ground) -> RTO 220k -> the Treble wiper.
+#           -> RTS 220k -> VR4's WIPER (counter-clockwise lug grounded
+#           outright, clockwise lug through CBS .005 to ground) -> RTO 220k ->
+#           the Treble wiper.
 s.wire(116.84, 119.5, 124.46, 119.5)
 s.junction(124.46, 119.5)
 s.wire(124.46, 119.5, 124.46, 94)       # node A up to the 250 pF branch
