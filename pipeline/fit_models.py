@@ -1209,7 +1209,7 @@ Cak A K 4p
     t12dw7b = fit_triode(
         "12DW7B", mu=17.0, vp=250.0, vg=-8.5, ia=10.5e-3, gm=2200e-6)
     src_12dw7 = ("Tung-Sol 12DW7 Tentative Data, July 1, 1960, Plate #5907 "
-                 "(Dissimilar Double Triode, EIA 7247, basing 9A); "
+                 "(Double Triode, basing 9A); "
                  "https://frank.pocnet.net/sheets/127/1/12DW7.pdf")
     txt = common_header(
         "12DW7 / 7247 dissimilar double triode (TWO sections)",
