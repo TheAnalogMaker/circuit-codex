@@ -27,7 +27,8 @@ s.note("Page 1 (schematic) prints no voltages; the eleven eyelet voltages "
        "(+350/+280/+250/+18/+150/+2.1/+92/−0.9 V) come from page 2 (layout, "
        "no tolerance notice). +350 V is printed at the B+1 reservoir eyelet, "
        "not at the 6V6 plates. V1 is grid-leak biased (−0.9 V printed); the "
-       "6SC7 model has no grid-current path, so V1 plates simulate at 65 V.")
+       "6SC7 model has no grid-current path, so the (65 V) at V1's plates is our "
+       "simulation. Page 2 prints +92 V there (partly filled in; 82 is possible).")
 s.note("Page 1 vs. page 2 differences: CGND follows page 1 (0.05 µF · 600 V "
        "after F1; page 2 draws 0.01 µF · 600 V on the cord side of F1 — do "
        "not build as drawn). V1 pin pairs follow page 1 (Ch 1 on pins 4/5, "

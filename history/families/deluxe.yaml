@@ -53,8 +53,9 @@ models:
     output: "push-pull 2x6V6"
     tubes: [6SC7, 6SC7, 6V6GT, 6V6GT, 5Y3GT]
     key_change: >-
-      Essentially the 5A3 circuit moved into the new wide-panel tweed cabinet:
-      a grid-leak-biased 6SC7 dual-channel front end (5 MΩ grid leaks, shared
+      Essentially the 5A3 circuit moved into the new wide-panel tweed cabinet, a
+      cosmetic change more than a circuit one. The 5B3 drawing shows a
+      grid-leak-biased 6SC7 dual-channel front end (5 MΩ grid leaks, shared
       grounded cathode), wiper-fed 1 MΩ volume pair with a 500 pF / 0.01 µF
       tone blend, a second 6SC7 as a 250 kΩ / 7 kΩ paraphase inverter, a
       cathode-biased 6V6GT pair (250 Ω · 5 W) with no negative feedback, and a

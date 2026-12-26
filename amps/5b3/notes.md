@@ -27,12 +27,14 @@ roughly 10–14 W (1953–1954 and 12 W are recorded here).
   potential across the 5 MΩ leaks biases both grids slightly negative (page 2
   prints `"-.9 VOLTS"` on each grid). Both halves use **250 kΩ** plate loads
   (`RL1`, `RL2`) fed from `B+3`, with `+92 VOLTS` printed at each plate on
-  page 2.
+  page 2. The first figure of both is partly filled in on the scan: 92 is the
+  probable reading, and 82 is possible.
 - **Interactive volume pair and tone blend:** Each V1 plate couples through
   **0.05 µF · 600 V** (`CC1`, `CC2`) onto the **wiper** of a **1 MΩ** volume
-  potentiometer (`VR1`, `VR2`). On both volume pots, page 2 grounds the
-  counter-clockwise lug and ties the clockwise lug to the shared mixing bus
-  feeding `V2A`'s grid — the reverse-wired mixer that keeps turning one channel
+  potentiometer (`VR1`, `VR2`). Page 2 shows the wiring side of the chassis (its
+  socket pins run clockwise, as they do from below), so it settles the lug
+  order. On both volume pots it grounds the counter-clockwise lug and ties the
+  clockwise lug to the shared mixing bus feeding `V2A`'s grid — the reverse-wired mixer that keeps turning one channel
   down from shorting out the other. The **1 MΩ** tone potentiometer (`VR3`,
   ganged with the mains power switch on page 2, `"1 MEG SWITCH"`) puts its
   wiper on that same mixing bus, its clockwise lug through **500 pF** (`CT1`,
@@ -48,7 +50,8 @@ roughly 10–14 W (1953–1954 and 12 W are recorded here).
   VOLTS"`, `+2.1 VOLTS` printed). Both halves use **250 kΩ** plate loads
   (`RL3` on pin 5, `RL4` on pin 2) off `B+3` (`+150 VOLTS` printed on both
   plates). Page 2 adds a **100 pF · 1000 V** suppression capacitor (`CB1`,
-  `".0001 MFD 1000 VOLTS"`) strapped directly across V2 socket pins 2 and 5.
+  `".0001 MFD 1000 VOLTS"`) strapped directly across V2 socket pins 2 and 5. Its
+  lettering is tiny, so both figures are probable readings.
   `V2A` couples through **0.05 µF · 600 V** (`CC3`) to the upper 6V6GT grid
   (`V3`, pin 5) and to the top of a **250 kΩ / 7 kΩ** divider (`RPA`, `RPT`,
   `"7000"` / `"7000Ω"`) to ground; the divider junction feeds `V2B`'s grid
@@ -67,7 +70,7 @@ roughly 10–14 W (1953–1954 and 12 W are recorded here).
   **2 A** fuse (`F1`) in the other, plus a fixed line-to-chassis capacitor
   (`CGND`; do not build this capacitor as drawn under modern three-wire
   grounded wiring). Page 2 specifies the power transformer (`T1`) as **700 V
-  c.t., 80 mA** (`"80 MILS / SECONDARY VOLTAGE 700CT"`), with a grounded HT
+  c.t., 80 mA** (`"80 MILLS / SECONDARY VOLTAGE 700CT"`), with a grounded HT
   centre tap feeding `V5` plates (pins 4 and 6), a 5 V filament winding on pins
   2 and 8 (`B+1` leaves pin 8), and a 6.3 V heater winding with one green leg
   grounded and the other feeding the pilot lamp (`PL1`, `"LITE"`, page 2 only)
@@ -83,7 +86,7 @@ signal-path component values and the power-supply filter ladder. They differ in
 the following specific details:
 
 1. **Printed DC voltages:** Page 1 prints no voltages at all. Page 2 prints
-   eleven eyelet voltages along the turret board (`+350 V`, `+280 V`, `+250 V`,
+   eleven voltages beside the board eyelets (`+350 V`, `+280 V`, `+250 V`,
    `+18 V`, `+150 V` ×2, `+2.1 V`, `+92 V` ×2, `−0.9 V` ×2), with no tolerance
    notice. Our operating-point comparison uses page 2's eyelet figures.
 2. **Mains line capacitor (`CGND`) value and placement:** Page 1 draws
@@ -94,8 +97,9 @@ the following specific details:
    **100 pF · 1000 V** capacitor (`".0001 MFD 1000 VOLTS"`) strapped directly
    across V2's socket between pins 2 and 5. Page 1 omits it. Our schematic and
    parts list include `CB1` from page 2.
-4. **Pilot lamp (`PL1`):** Page 2 draws `"LITE"` fed by the ungrounded green
-   6.3 V heater lead (one wire drawn; chassis return is our reading). Page 1
+4. **Pilot lamp (`PL1`):** Page 2 draws `"LITE"` with a single terminal,
+   where the green 6.3 V transformer lead meets the wire on to the tube heaters.
+   Its chassis return is our reading. Page 1
    omits the pilot lamp. Our schematic includes `PL1` from page 2.
 5. **V1 (`6SC7`) triode-half pin assignment:** Page 1 explicitly numbers the
    dual-input channel (2 × 50 kΩ and the 500 pF tone feed) on V1 pins **4**
@@ -114,13 +118,13 @@ the following specific details:
    without switch contacts. Our schematic follows page 1.
 8. **Component ratings and transformer details printed on one page only:**
    Page 1 alone prints `5W` on `RK66` (`"250Ω 5W"`). Page 2 alone prints
-   `600 VOLTS` on `CT2`, `"POWER TRANSFORMER / 80 MILS / SECONDARY VOLTAGE
+   `600 VOLTS` on `CT2`, `"POWER TRANSFORMER / 80 MILLS / SECONDARY VOLTAGE
    700CT"`, transformer lead colours, and the tone-pot mounting of `SW1`
    (`"1 MEG SWITCH"`).
 9. **6V6 heater return on page 2:** Both `6SC7` sockets on page 2 ground pin 1
    (shell) and draw a short jumper to pin 8 (heater return), while both `6V6`
-   sockets ground pin 1 and omit the jumper to pin 2 (the 6V6 heater return),
-   a layout-sheet drawing omission.
+   sockets ground pin 1 and show no clear jumper to pin 2 (the 6V6 heater
+   return). The 6V6 heaters need that ground, so a builder must add it.
 10. **Resistor kΩ notation:** Page 1 writes modern `K` (`"50K"`, `"250K"`,
     `"10K"`), whereas page 2 uses vintage Roman `M` (`"50MΩ"`, `"250MΩ"`,
     `"10MΩ"`).
@@ -148,7 +152,7 @@ within 0.4–7.9%:
 - **Shared V2 cathode (`K2`, pin 6, 2.5 kΩ):** **1.93 V** simulated vs.
   **+2.1 V** printed (−7.9%; 0.77 mA combined).
 - **Grid-leak-biased V1 (`P1A`/`P1B` and `G1A`/`G1B`):** Page 2 prints
-  **+92 V** on each V1 plate and **−0.9 V** on each V1 grid. Because the clean-room
+  **+92 V** (82 is possible) on each V1 plate and **−0.9 V** on each V1 grid. Because the clean-room
   6SC7 SPICE model includes no grid-current / contact-potential bias path,
   `G1A` and `G1B` sit at **0.0 V** in simulation, which draws extra plate
   current through `RL1` and `RL2` and pulls simulated `P1A` and `P1B` down to

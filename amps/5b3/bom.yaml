@@ -8,7 +8,7 @@ items:
   - { ref: V4,   part: "Power tube",                value: "6V6GT",            role: "Push-pull output, lower (page 1 letters \"6V6GT\"; page 2 letters \"6V6\")" }
   - { ref: V5,   part: "Rectifier tube",            value: "5Y3GT",            role: "Full-wave rectifier (V5A/V5B; plates pins 4 and 6, 5 V filament pins 2 and 8, B+1 taken from pin 8; page 2 letters \"5Y3\")" }
   # --- iron ---
-  - { ref: T1,   part: "Power transformer",         value: "700 V c.t. · 80 mA · 6.3 V · 5 V", role: "Mains transformer — page 2 prints \"80 MILS / SECONDARY VOLTAGE 700CT\" and lead colours (black primary, red HT, red-yellow HT CT to ground, yellow 5 V, green 6.3 V with one leg grounded); no part number printed" }
+  - { ref: T1,   part: "Power transformer",         value: "700 V c.t. · 80 mA · 6.3 V · 5 V", role: "Mains transformer — page 2 prints \"80 MILLS / SECONDARY VOLTAGE 700CT\" and lead colours (black primary, red HT, HT CT to ground (smudged, probably red-yellow), yellow 5 V, green 6.3 V with one leg grounded); no part number printed" }
   - { ref: T2,   part: "Output transformer",        value: "push-pull (impedances not marked)", role: "Push-pull output transformer feeding the hard-wired speaker with one secondary lead grounded (page 1 only; completely omitted on page 2; no part number or impedance printed)" }
   # --- inputs (Channel 1: two jacks + 50 kΩ summing resistors; Channel 2: one jack direct) ---
   - { ref: J1,   part: "Jack socket, switched",     value: "1/4 in",           role: "Channel 1 input 1 — tip to RIN1; page 1 draws tip-to-ground shorting contact when unplugged (page 2 omits switch contacts)" }
@@ -26,9 +26,9 @@ items:
   - { ref: CC1,  part: "Capacitor",                 value: "0.05 µF · 600 V",  role: "V1A plate → Channel 1 volume wiper and tone treble-bypass capacitor CT1" }
   - { ref: CC2,  part: "Capacitor",                 value: "0.05 µF · 600 V",  role: "V1B plate → Channel 2 volume wiper" }
   # --- volume and tone controls ---
-  - { ref: VR1,  part: "Potentiometer (taper not marked)", value: "1 MΩ",      role: "Channel 1 volume — wiper-fed from CC1, CCW end grounded, CW end to V2A grid mixing bus (lug order confirmed on page 2; function label not printed)" }
-  - { ref: VR2,  part: "Potentiometer (taper not marked)", value: "1 MΩ",      role: "Channel 2 volume — wiper-fed from CC2, CCW end grounded, CW end to V2A grid mixing bus (lug order confirmed on page 2; function label not printed)" }
-  - { ref: VR3,  part: "Potentiometer (taper not marked)", value: "1 MΩ",      role: "Tone blend (ganged with SW1 on page 2 \"1 MEG SWITCH\") — wiper to V2A grid mixing bus, CW end via CT1 to CC1/VR1 wiper, CCW end via CT2 to ground" }
+  - { ref: VR1,  part: "Potentiometer (taper not marked)", value: "1 MΩ",      role: "Channel 1 volume — wiper-fed from CC1, CCW end grounded, CW end to V2A grid mixing bus (lug order from page 2, which shows the wiring side; function label not printed)" }
+  - { ref: VR2,  part: "Potentiometer (taper not marked)", value: "1 MΩ",      role: "Channel 2 volume — wiper-fed from CC2, CCW end grounded, CW end to V2A grid mixing bus (lug order from page 2, which shows the wiring side; function label not printed)" }
+  - { ref: VR3,  part: "Potentiometer (taper not marked)", value: "1 MΩ",      role: "Tone blend (ganged with SW1 on page 2 \"1 MEG SWITCH\") — wiper to V2A grid mixing bus, CW end via CT1 to CC1/VR1 wiper, CCW end via CT2 to ground (lug order from page 2, which shows the wiring side)" }
   - { ref: CT1,  part: "Capacitor",                 value: "500 pF",           role: "Tone treble-bypass leg, CC1/VR1 wiper node to VR3 CW lug (page 1 \".0005\", page 2 \".0005 MFD\"; voltage rating and dielectric not printed)" }
   - { ref: CT2,  part: "Capacitor",                 value: "0.01 µF · 600 V",  role: "Tone treble-cut leg, VR3 CCW lug to ground (page 1 \".01\", page 2 \".01 MFD 600 VOLTS\")" }
   # --- V2 6SC7 driver and paraphase inverter ---
@@ -36,7 +36,7 @@ items:
   - { ref: RL4,  part: "Resistor",                  value: "250 kΩ",           role: "V2B paraphase inverter plate load (pin 2) to B+3 (wattage not printed)" }
   - { ref: RK2,  part: "Resistor",                  value: "2.5 kΩ",           role: "Shared V2A/V2B common cathode bias resistor on pin 6 (page 1 \"2500\", page 2 \"2500Ω\"; wattage not printed)" }
   - { ref: CK2,  part: "Electrolytic capacitor",    value: "25 µF · 25 V",     role: "Shared V2A/V2B cathode bypass across RK2, positive to pin 6 (page 1 \"25-25\", page 2 \"25 MFD 25 VOLTS\")" }
-  - { ref: CB1,  part: "Capacitor",                 value: "100 pF · 1000 V",  role: "Plate-to-plate suppression capacitor strapped across V2 socket pins 2 and 5 on page 2 only (\".0001 MFD 1000 VOLTS\"; omitted on page 1)" }
+  - { ref: CB1,  part: "Capacitor",                 value: "100 pF · 1000 V",  role: "Plate-to-plate suppression capacitor strapped across V2 socket pins 2 and 5 on page 2 only (\".0001 MFD 1000 VOLTS\", small and crowded lettering, so a probable reading; omitted on page 1)" }
   - { ref: CC3,  part: "Capacitor",                 value: "0.05 µF · 600 V",  role: "V2A driver plate (pin 5) → V3 grid (pin 5) and paraphase divider" }
   - { ref: CC4,  part: "Capacitor",                 value: "0.05 µF · 600 V",  role: "V2B inverter plate (pin 2) → V4 grid (pin 5)" }
   - { ref: RPA,  part: "Resistor",                  value: "250 kΩ",           role: "Paraphase divider upper resistor, V3 grid to V2B grid tap (pin 3; wattage not printed)" }
@@ -54,6 +54,6 @@ items:
   - { ref: CF1,  part: "Electrolytic capacitor",    value: "20 µF · 450 V",    role: "Filter reservoir, B+1 (page 1 \"20-450\", page 2 \"20 MFD 450 VOLTS\"), positive to B+1" }
   - { ref: CF2,  part: "Electrolytic capacitor",    value: "20 µF · 450 V",    role: "Filter, B+2 (6V6GT screens), positive to B+2" }
   - { ref: CF3,  part: "Electrolytic capacitor",    value: "20 µF · 450 V",    role: "Filter, B+3 (V1 and V2 plate loads), positive to B+3" }
-  - { ref: PL1,  part: "Pilot lamp",                value: "6.3 V (bulb type not marked)", role: "Pilot lamp on the ungrounded 6.3 V green heater wire — page 2 only (\"LITE\", single wire drawn; chassis return is this site's reading; omitted on page 1)" }
+  - { ref: PL1,  part: "Pilot lamp",                value: "6.3 V (bulb type not marked)", role: "Pilot lamp on the ungrounded 6.3 V green heater wire — page 2 only (\"LITE\", drawn with one terminal, where the green transformer lead meets the wire on to the tube heaters; chassis return is this site's reading; omitted on page 1)" }
   # --- annotation only ---
   - { ref: "—",  part: "Speaker",                   value: "size and impedance not printed", role: "Hard-wired loudspeaker on the output transformer secondary (one secondary lead and one speaker lead grounded, no speaker jack on page 1; omitted on page 2)" }
