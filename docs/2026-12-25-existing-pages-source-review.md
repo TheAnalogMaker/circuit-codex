@@ -121,6 +121,8 @@ eyelet is the only one left for it.
 
 ### Marshall 1974 (Marshall drawing "18 WATT AMPLIFIER", one page, no layout), compared 2026-12-26
 
+Unlike the others, this drawing was read with our files open, so the reading was not independent.
+
 Fixed:
 
 - The tremolo channel was only a list of parts beside two unconnected tube halves. Every line can be followed,
