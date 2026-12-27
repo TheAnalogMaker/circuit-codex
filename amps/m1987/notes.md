@@ -16,10 +16,12 @@ the factory drawing cited here (Unicord, July 1970) is metal-panel era.
 
 Two channels, each with high and low inputs (68 kΩ stoppers, 1 MΩ leaks) →
 **V1** ECC83, one triode per channel (100 kΩ plates). The two channels are
-deliberately unmatched: the high-treble channel runs an 820 Ω cathode fully
-bypassed by 320 µF, while the normal channel runs a colder 2.7 kΩ cathode with a
-0.68 µF partial bypass. Each plate feeds its own 1 MΩ volume control (with a
-bright cap) and the channels mix through 470 kΩ resistors into **V2A** (100 kΩ
+deliberately unmatched. The normal channel runs an 820 Ω cathode fully bypassed by
+320 µF and feeds its volume control through 0.022 µF. The bright channel runs a
+colder 2.7 kΩ cathode with a 0.68 µF partial bypass and a 0.0022 µF coupler, with
+0.005 µF across its volume control and 500 pF across its mixing resistor. The
+drawing names neither channel; those names are ours. Both volume controls are
+1 MΩ, and the channels mix through 470 kΩ resistors into **V2A** (100 kΩ
 plate, 820 Ω / 0.68 µF cathode) → **V2B cathode follower, DC-coupled** (100 kΩ
 load) → treble-middle-bass tone stack (33 kΩ slope; 500 pF, 0.022 µF and
 0.022 µF; 250 kΩ / 1 MΩ / 25 kΩ) → **long-tailed-pair phase inverter** (**V3**:
@@ -31,11 +33,23 @@ The 10 kΩ tail ends at that node, with the 5 kΩ presence track returning to
 ground and a 0.1 µF coupling capacitor running to the inverter's second grid.
 
 Power: a universal-primary mains transformer (110/120/200/225/245 V taps) and a
-silicon full-wave rectifier feed a 50 µF + 80 µF reservoir; a filter choke and a
+silicon full-wave rectifier feed a two-section reservoir: one 50 µF, the other
+smudged on the drawing and read as 50 µF, though 80 µF is possible. A filter choke and a
 pair of series 10 kΩ · 1 W droppers feeds the phase-inverter rail, followed by
 10 kΩ · 1 W to the second stage and another 10 kΩ · 1 W to the input stage. The
 negative grid bias comes from one end of the HT winding through 220 kΩ into a
-diode, then a 15 kΩ / 25 kΩ network and 8 µF filters.
+diode, then an 8 µF filter, 15 kΩ and a second 8 µF. A 47 kΩ resistor in series
+with the 25 kΩ trimmer bleeds that node to ground. The drawing does not say which
+way the trimmer turns; we draw it so that clockwise raises output-valve current.
+
+Besides the heaters and the mains side, our schematic leaves out the two-pole standby
+switch in the HT winding's legs, the ½ A fuse between the reservoir and the feed
+to the choke and output transformer, the 16 and 4 Ω taps with their impedance
+selector, and the switching contacts on the input jacks. Feedback comes from the
+8 Ω tap ahead of the selector, so it does not change with the speaker setting.
+
+The factory drawing prints no socket pin numbers. The pin numbers on our
+drawings, and so which half of each preamp valve does which job, are ours.
 
 ## Lineage
 

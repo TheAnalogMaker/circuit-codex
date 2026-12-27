@@ -19,19 +19,43 @@ board:
   rows: 2
   cols: 64
   title: "JTM45 · turret board layout (derived)"
-# No factory board-layout drawing exists for this amplifier (see `source`
-# above): the board here is derived from the circuit drawing. Its heater legs
-# therefore cannot be read off a factory sheet by anyone, which is a different
-# gap from one nobody has read yet — the drawing says which, and the heater
-# worklist counts it separately instead of carrying it as work a better scan
-# would clear. Replace this with a `heaters:` block if the circuit drawing
-# itself turns out to establish the wiring.
-heaters_unsourced: >-
-  No Marshall board-layout sheet was located for the JTM45; this board is
-  derived from the factory schematic, so no factory drawing can establish its
-  heater legs.
+# No factory board-layout drawing was located for this amplifier (see `source`
+# below): the board is derived from the circuit drawing. The heater connections
+# are not: the circuit drawing prints the winding, its grounded centre tap and
+# the heater pins of every valve.
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "the heater secondary of the power transformer: one centre-tapped winding, the tap on the chassis"
+    grounded_leg: winding-ct
+    winding_ct: PT.hct
+    source: >-
+      Marshall, "Basic schematic for Marshall trem amps, types 1961, 1962,
+      1987/T" (2194 x 1539 scan). The power transformer's heater winding is
+      drawn with its centre tap to chassis (1465,1000). The valve voltage chart
+      prints the heater pins: for V1 to V4 "3V AC heater" is written across pins
+      4 and 5 together and again at pin 9, which is 3 V each side of the grounded
+      tap and the 6.3 V parallel connection, pins 4 and 5 as one leg and pin 9
+      the other; for the KT66s it is at pins 2 and 7. Which leg is called feed
+      and which return is this board's choice. So is the order the legs reach
+      the sockets in, which is the board's own socket order.
+    sockets:
+      V5: { feed: [2], return: [7] }        # KT66: two heater pins
+      V6: { feed: [2], return: [7] }
+      V4: { feed: [4, 5], return: [9] }     # ECC83 at 6.3 V: 4 and 5 strapped
+      V3: { feed: [4, 5], return: [9] }
+      V1: { feed: [4, 5], return: [9] }
+  - id: h5
+    volts: 5.0
+    winding: "the rectifier-heater secondary of the power transformer"
+    grounded_leg: none
+    source: >-
+      The same drawing: the GZ34 has its own heater winding, and the 450 V node
+      leaves its cathode. A GZ34 heater is a 5 V type on pins 2 and 8.
+    sockets:
+      V7: { feed: [2], return: [8] }
 
-caption: "Layout derived from the schematic — no factory layout sheet located. The Marshall JTM45 was a turret-board amp with no Fender-style published layout drawing; Dr. Tube (the schematic source) and a web/browser probe were checked on 2026-07-18 and served none. Board order and point-to-point wiring are reconstructed from schematic.kicad_sch / netlist.cir and follow the Fender 5F6-A layout this circuit copies. All hookup and transformer leads are drawn in the neutral tone: with no layout sheet, no lead colours are asserted (Marshall/Drake colour codes cannot be sourced here). The three TMB tone-stack caps sit on the board beside the 56 kΩ slope resistor and are wired as the drawing wires them: the 270 pF from the cathode-follower output to the treble pot's top lug, one cap from the slope's foot to the treble-bottom / bass node, and the other from the slope's foot into the middle pot's wiper. The four 68k input grid stoppers (R1s/R3s normal, R2s/R4s bright, one per jack) and the 1M grid leaks (RG1/RG2, each at its channel's jack-1 tip) sit at the input jacks; the 27k negative-feedback resistor and 5k presence control (with its 0.1µF cap) join the phase-inverter tail foot off-board. The 6.3 V heater chain (green twisted pair, PT → pilot lamp → the two KT66 outputs → the ECC83 phase inverter → the ECC83 driver → the ECC83 input, skipping the directly-heated GZ34) is likewise derived: with no layout sheet its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour (no winding centre-tap arrangement is asserted). Not a trace or a dimensioned reproduction."
+caption: "Layout derived from the schematic — no factory layout sheet located. The Marshall JTM45 was a turret-board amp with no Fender-style published layout drawing; Dr. Tube (the schematic source) and a web/browser probe were checked on 2026-07-18 and served none. Board order and point-to-point wiring are reconstructed from schematic.kicad_sch / netlist.cir and follow the Fender 5F6-A layout this circuit copies. All hookup and transformer leads are drawn in the neutral tone: with no layout sheet, no lead colours are asserted. The three TMB tone-stack caps sit on the board beside the 56 kΩ slope resistor and are wired as the drawing wires them: the 270 pF from the cathode-follower output to the treble pot's top lug, one cap from the slope's foot to the treble-bottom / bass node, and the other from the slope's foot into the middle pot's wiper. The four 68k input grid stoppers (R1s/R3s normal, R2s/R4s bright, one per jack) and the 1M grid leaks (RG1/RG2, each at its channel's jack-1 tip) sit at the input jacks; the 27k negative-feedback resistor and 5k presence control (with its 0.1µF cap) join the phase-inverter tail foot off-board. The 100 pF bright capacitor (C21) mounts across the bright volume control and is not drawn here. The heater connections come from the same schematic: the winding's centre tap is on the chassis, and the two legs, drawn as two green leads, land on pins 2 and 7 of each KT66 and on pins 4 and 5 (strapped) and pin 9 of each ECC83, as the printed voltage chart lists them. Between two sockets the two legs run together and print as one green line. The order they reach the sockets in and the green are this drawing's own. The schematic shows no pilot lamp, so none is drawn. Three things it does show are left out here: the 500 mA slow-blow fuse in the HT centre-tap lead, the standby switch and the switch contacts on the input jacks. No control has a clockwise end marked on the schematic; the lug order here is our reading (clockwise = louder, more treble, bass, middle and presence). Not a trace or a dimensioned reproduction."
 source:
   desc: "Marshall JTM45 factory schematic ('Basic schematic for Marshall trem amps, types 1961, 1962, 1987/T') — layout derived from this schematic; no factory layout sheet located"
   url: "https://www.drtube.com/schematics/marshall/jtm45tr.gif"
@@ -55,8 +79,8 @@ parts:
   # --- bias supply, as the drawing chains it: HT winding end -> series R ->
   # diode -> node A ("8" can) -> 16k -> node B (shunt R + electrolytic) -> the
   # 220k leaks. Node B is the netlist's NBIAS (an ASSUMED -50 V ideal source;
-  # see netlist.cir). Two resistor values are not legible on the drawing.
-  - { ref: RB1,  a: [1, 5],  b: [1, 4] }    # bias series R (printed 1■0K, value not legible): HT tap -> diode
+  # see netlist.cir). Its resistor and capacitor values are probable readings.
+  - { ref: RB1,  a: [1, 5],  b: [1, 4] }    # bias series R (printed 1■0K, 150k probable): HT tap -> diode
   # `cathode` names the eyelet the cathode sits on. The rail this diode feeds
   # is NEGATIVE, so its cathode faces the AC side: the series resistor and the
   # HT winding behind it (D1.a here) — the JTM45 drawing's bar, at the apex
@@ -64,11 +88,11 @@ parts:
   # its K pin toward RB1. The anode is on node A, toward the grid line.
   - { ref: D1,   a: [1, 4],  b: [1, 3], cathode: a }    # bias rectifier (type not printed)
   - { ref: RB3,  a: [1, 3],  b: [1, 1] }    # 16k: node A -> node B
-  - { ref: RB2,  a: [1, 1],  b: [1, 0] }    # node B shunt to the return (printed 5■K, value not legible)
+  - { ref: RB2,  a: [1, 1],  b: [1, 0] }    # node B shunt to the return (printed 5■K, 56k probable)
   # Polarity: printed '−' at node A on the cited source (the '+' end is overdrawn; − at the node-A plate, second-read crop (1695,656,1702,659)); lead C18.b: 0 = +0.0 V (ground); lead C18.a: node A, walked through RB3 to NBIAS = -50.0 V (ideal source VBIAS); more-positive lead is C18.b.
   - { ref: C18,  a: [0, 1],  b: [0, 0], value_nudge: [0, -12], plus: b }    # "8" bias filter at node A
   # Polarity: printed '+' on the cited source (+ at the return plate (1508,619), − at the node-B plate, second read); lead C16.b: 0 = +0.0 V (ground); lead C16.a: NBIAS = -50.0 V (ideal source VBIAS); more-positive lead is C16.b.
-  - { ref: C16,  a: [0, 2],  b: [0, 3], plus: b }    # unvalued bias electrolytic at node B (grid line)
+  - { ref: C16,  a: [0, 2],  b: [0, 3], plus: b }    # bias electrolytic (8 probable) at node B (grid line)
   - { ref: C15,  a: [0, 5],  b: [0, 4] }    # .05 µF HT bypass: GZ34 cathode -> return, before the (undrawn) standby switch
   # --- main filter cans + rail droppers (power end, left) ---------------------
   # Polarity: printed '+' on the cited source (reservoir: − toward the return, + toward the 450 V node, cap at ≈(1855,755) in the second read); lead C11.a: BP1 = +450.0 V (ideal source VBP1); lead C11.b: 0 = +0.0 V (ground); more-positive lead is C11.a.
@@ -92,7 +116,7 @@ parts:
   # --- long-tailed-pair phase inverter (V4) -----------------------------------
   - { ref: RLA,  a: [1, 31], b: [1, 32] }   # 82k V4A plate load
   - { ref: RLB,  a: [1, 33], b: [1, 34] }   # 100k V4B plate load
-  - { ref: C20,  a: [0, 27], b: [0, 28] }   # PI plate-to-plate cap (value not legible on the drawing)
+  - { ref: C20,  a: [0, 27], b: [0, 28] }   # PI plate-to-plate cap (4 or 47 pF on the drawing, not certain)
   - { ref: C7,   a: [0, 32], b: [0, 33] }   # 0.02 µF tone stack -> V4A grid coupler
   - { ref: C8,   a: [0, 35], b: [0, 36] }   # 0.1 µF V4B grid AC-coupled to presence/feedback node
   - { ref: RGA,  a: [1, 36], b: [1, 37] }   # 1M V4A grid leak -> tail junction
@@ -126,7 +150,6 @@ parts:
 offboard:
   - { id: PT,  kind: xfmr,  edge: left,   at: 0.3, label: "Power trans" }
   - { id: L1,  ref: L1, kind: choke, edge: left, at: 1.5, label: "Choke" }
-  - { id: PL1, kind: part, glyph: lamp, edge: left, at: 2.6, label: "Pilot lamp" }
   - { id: V7,  ref: V7, kind: tube, edge: bottom, at: 3,    label: "V7 · GZ34" }
   - { id: V5,  ref: V5, kind: tube, edge: bottom, at: 20,   label: "V5 · KT66" }
   - { id: V6,  ref: V6, kind: tube, edge: bottom, at: 27,   label: "V6 · KT66" }
@@ -158,12 +181,11 @@ bus:
 # Wiring — reconstructed lead-by-lead from schematic.kicad_sch / netlist.cir
 # (the electrical authority). No factory layout sheet was located, so every lead
 # is drawn in the neutral hookup tone: no wire colours are asserted. The one
-# exception is the 6.3 V heater chain, drawn as the house green twisted-pair idiom
-# (style: twisted) with its daisy order taken from the physical socket order — a
-# standard-practice reconstruction, not a sourced routing or wire colour. `via`
+# exception is the 6.3 V heater wiring, drawn in the house heater green as two
+# single leads, one per leg, in the physical socket order. `via`
 # waypoints are [col, row]; row<0 routes above the board, row>1 below it. Tube
 # socket pins (Vn.pinN) are validated against reference/tubes basing (heater pins
-# on the twisted runs).
+# on the heater runs).
 runs:
   # --- power-transformer secondary -> GZ34 rectifier --------------------------
   - { from: PT.ht1, to: V7.pin4, via: [[2.75, 0.11]] }                 # HT plate 1 (360 V) — comb to pin-4 column then straight down
@@ -238,35 +260,37 @@ runs:
   - { from: V4.pin3, to: RTAIL.a, via: [[38, 0.7], [40.6, 0.7]] }       # V4B cathode -> tail top (rises steeply left of V4.pin6, high lane clear of RGB.b, then approaches RTAIL.a from the right)
 
   # --- cathode-follower TMB tone stack (C4/C5/C6 on the board) --------------
-  - { from: V3.pin3, to: RKCF.a, via: [[46.6, 1.5]] }           # CF cathode -> 100k load (approaches RKCF.a from lower-left, clear of RKCF.b / its ground drop)
+  - { from: V3.pin8, to: RKCF.a, via: [[51.25, 2.4], [46.7, 2.4], [46.7, 0.4]] }   # CF cathode -> 100k load (under V3, up the left)
   - { from: RKCF.b, to: [1.45, 47] }               # CF load -> ground bus
-  - { from: V3.pin3, to: RSL.a, via: [[46, 1.72]] }          # CF cathode -> 56k slope
+  - { from: RKCF.a, to: RSL.a, via: [[46.4, 0.34], [45.5, 0.62]] }          # CF cathode -> 56k slope
   # Tone-network wiring per the published JTM45 drawing (the layout's own
   # source): the 270 pF hangs off node A (the cathode-follower output), the
   # treble pot's lower lug sits on the far side of the bass cap, the bass pot
-  # is a rheostat (the drawing loops its wiper to the foot lug), the mid cap
+  # is a rheostat (the drawing loops its wiper to the end at the middle pot;
+  # that end is lug 3, clockwise, here: our reading, since more resistance is
+  # more bass and the drawing marks no direction), the mid cap
   # feeds the MIDDLE POT'S WIPER, and the stack's output is the treble wiper
   # alone.
   - { from: RSL.a, to: C4.a, via: [[44.2, 0.5]] }                     # node A (CF output) -> 270 pF treble cap
   - { from: C4.b, to: VR3.lug3 }                                      # 270 pF -> treble top
   - { from: RSL.b, to: C5.a }                                         # slope foot (node B) -> the bass and middle caps' shared eyelet
-  - { from: C5.b, to: VR4.lug3, via: [[45.3, -0.3]] }                  # 0.02 µF bass cap -> bass-cap node (rises straight into the lug)
-  - { from: VR3.lug1, to: VR4.lug3, via: [[43.055, -0.72], [44.763, -0.72]] } # treble bottom -> bass-cap node
+  - { from: C5.b, to: VR4.lug1, via: [[45.31, -0.3]] }                  # 0.02 µF bass cap -> bass-cap node (rises straight into the lug)
+  - { from: VR3.lug1, to: C5.b, via: [[43.6, -0.5]] } # treble bottom -> bass-cap node
   - { from: VR3.lug2, to: C7.a, via: [[43, -0.428], [33, -0.55]] }  # treble wiper (the stack's output, alone) -> PI coupler
-  - { from: VR4.lug2, to: VR4.lug1, via: [[45.15, -0.66]] }  # bass wiper looped to its foot lug (rheostat), as the drawing shows
-  - { from: VR4.lug1, to: VR5.lug3, via: [[45.441, -0.55], [46.826, -0.55]] }   # bass foot -> middle top (dips below the lug row, clear of the intervening lugs)
+  - { from: VR4.lug2, to: VR4.lug3, via: [[44.86, -0.74]] }  # bass wiper strapped to the end at the middle pot (rheostat), as the drawing shows
+  - { from: VR4.lug2, to: VR5.lug3, via: [[45.03, -0.6], [46.9, -0.6]] }   # bass foot -> middle top
   - { from: C6.b, to: VR5.lug2 }                                      # middle cap -> the middle pot's WIPER
   - { from: VR5.lug1, to: [1.45, 48], via: [[48.696, 0.357]] }             # middle bottom -> ground
 
   # --- V3A second stage + V3B cathode follower + mixers ----------------------
-  - { from: RL3.a, to: C14.a, via: [[52.3, 2.56], [15.5, 2.56]] }  # V3A plate load -> B+4 (own deep lane 2.56; exit col 52.3, clear of the col-53 ground drop)
-  - { from: RL3.b, to: V3.pin6, via: [[53.5, 1.6]] }           # -> V3A plate
-  - { from: V3.pin6, to: V3.pin2, via: [[50.358, 1.48]] }          # V3A plate -> V3B grid (DC-coupled)
-  - { from: V3.pin1, to: RL3.a, via: [[50.247, 1.3], [52.2, 1.3]] } # V3B (CF) plate -> B+4 (shallow approach along the socket-top lane, ~55 deg off the steep RL3.a exit)
-  - { from: V3.pin8, to: RK2.a, via: [[52.4, 1.52]] }             # V3A cathode -> 820 (steep exit, clear of the V3.pin1 feed)
+  - { from: RL3.a, to: C14.a, via: [[52.3, 2.63], [15.5, 2.63]] }  # V3A plate load -> B+4 (own deep lane 2.63; exit col 52.3, clear of the col-53 ground drop)
+  - { from: RL3.b, to: V3.pin7, via: [[53.6, 1.7]] }           # V3A plate load -> V3 pin 7, the follower's grid (DC-coupled)
+  - { from: V3.pin7, to: V3.pin1, via: [[50.95, 1.62], [49.05, 1.62], [48.95, 2.1]] }          # -> V3A plate
+  - { from: V3.pin6, to: RL3.a, via: [[50.7, 1.32], [52.3, 1.3]] } # V3B (CF) plate -> B+4
+  - { from: V3.pin3, to: RK2.a, via: [[49.5, 1.5], [49.5, 0.5], [51.4, 0.5]] }             # V3A cathode -> 820
   - { from: RK2.b, to: [1.45, 52] }                # 820 -> ground bus
-  - { from: RM1.b, to: V3.pin7, via: [[49.5, 1.772]] }          # normal mixer -> V3A grid
-  - { from: RM2.b, to: V3.pin7, via: [[51, 1.66]] }           # bright mixer -> V3A grid
+  - { from: RM1.b, to: V3.pin2, via: [[48.7, 1.85]] }          # normal mixer -> V3A grid
+  - { from: RM2.b, to: RM1.b, via: [[50.6, 1.22], [49.4, 1.22]] }           # bright mixer -> V3A grid node
 
   # --- volume controls -> channel mixers -------------------------------------
   - { from: VR1.lug2, to: RM1.a, via: [[53.96, -0.84], [47.95, -0.55]] }   # normal vol wiper -> mixer
@@ -297,21 +321,24 @@ runs:
   - { from: VRP.lug3, to: RT2.b, via: [[41, 0.8], [42, 0.8]] }  # presence -> tail foot, left of the treble cap
   - { from: VRP.lug1, to: [1.45, 40] }             # presence ground
 
-  # --- 6.3 V heater chain (green twisted pair, standard-practice / derived) ---
-  # No factory layout sheet exists, so the daisy order is the physical socket
-  # order: PT heater winding -> pilot lamp -> the two KT66 outputs -> the ECC83
-  # phase inverter -> the ECC83 driver -> the ECC83 input, skipping the directly-
-  # heated GZ34 (5 V winding). The twisted-pair green is the house heater idiom,
-  # not a sourced wire colour, and no centre-tap arrangement is asserted. Twisted
-  # runs land only on heater pins (KT66 octal 2/7, ECC83 noval 4/5), routed in a
-  # deep lane below the output harness.
-  - { from: PT.heat, to: PL1.a, style: twisted }                                    # 6.3 V -> pilot lamp
-  - { from: PL1.b, to: V5.pin7, style: twisted, via: [[-1.4, 3.7], [20, 3.7]] }     # lamp -> V5 KT66 heater
-  - { from: V5.pin2, to: V6.pin7, style: twisted, via: [[20, 3.72], [27, 3.72]] }   # V5 -> V6 KT66 heater
-  - { from: V6.pin2, to: V4.pin4, style: twisted, via: [[27, 3.74], [37, 3.74]] }   # V6 -> V4 ECC83 heater
-  - { from: V4.pin5, to: V3.pin4, style: twisted, via: [[37, 3.7], [50, 3.7]] }     # V4 -> V3 ECC83 heater
-  - { from: V3.pin5, to: V1.pin4, style: twisted, via: [[50, 3.7], [59, 3.7]] }     # V3 -> V1 ECC83 heater
-  - { from: V1.pin4, to: V1.pin5, style: twisted } # close the pair at the last socket
+  # --- 6.3 V heater supply: a floating pair about its grounded centre tap -----
+  # One green lead per leg, as the `heaters:` block above declares, in the
+  # board's own socket order: PT -> the two KT66s -> the phase inverter -> V3 ->
+  # the input valve. The GZ34 has its own 5 V winding.
+  - { from: PT.h1, to: V5.pin2, style: heater, via: [[-1.3, 2.55], [19.0, 2.55]] }
+  - { from: V5.pin2, to: V6.pin2, style: heater }
+  - { from: V6.pin2, to: V4.pin4, style: heater }
+  - { from: V4.pin4, to: V4.pin5, style: heater }   # ends strapped for 6.3 V
+  - { from: V4.pin4, to: V3.pin4, style: heater }
+  - { from: V3.pin4, to: V3.pin5, style: heater }
+  - { from: V3.pin4, to: V1.pin4, style: heater }
+  - { from: V1.pin4, to: V1.pin5, style: heater }
+  - { from: PT.h2, to: V5.pin7, style: heater, via: [[-1.6, 2.48], [21.0, 2.48]] }
+  - { from: V5.pin7, to: V6.pin7, style: heater }
+  - { from: V6.pin7, to: V4.pin9, style: heater }
+  - { from: V4.pin9, to: V3.pin9, style: heater }
+  - { from: V3.pin9, to: V1.pin9, style: heater }
+  - { from: PT.hct, to: [1.45, -0.3], via: [[-0.7, 0.9]] }   # heater winding centre tap -> chassis
 
 # net_map — the reviewable data layer reconciling the drawn wiring with the DC
 # netlist for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
@@ -342,7 +369,8 @@ net_map:
   # Parts the sheet draws that this board neither places nor wires — each
   # read off the cited layout drawing (sheet ↔ board gate, 2026-09-10).
   not_on_board:
-    C17: "0.1 µF presence capacitor from the 5 kΩ control wiper to ground on the factory schematic; mounted at that chassis control and omitted from this board drawing"
+    C21: "100 pF bright cap — drawn across the bright 1 MΩ volume on the JTM45 drawing; mounted across that control on this derived board (caption)"
+    C17: "0.1 µF presence capacitor from the 5 kΩ control wiper to ground on the factory schematic; mounted at that chassis control and left out of this board drawing"
 
 # Board-scope rules for the sheet ↔ board gate: parts the sheet draws that
 # this board deliberately does not, by designator glob, each with where the

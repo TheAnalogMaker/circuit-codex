@@ -7,7 +7,7 @@
 # stages (cathodes joined), V3 = the vibrato oscillator (pins 1-3) and its
 # phase splitter (pins 6-8), V4 = the vibrato pair, V5 = the phase inverter;
 # V7/V8 the 6L6GC pair, V9 the GZ34.
-notes: "The drawing prints no channel names; channel 1 is the one drawn at the top of the schematic, whose controls sit beside Speed and Intensity on the panel, and it is the only channel that passes through the vibrato and the only one with a bright capacitor. The oscillator's own network (the ladder, the Speed and Intensity controls, the 4.7 MΩ feed and its smoothing capacitors) is listed in full, but the oscillator is excluded from the DC model: a running phase-shift oscillator has no static operating point. The splitter and the vibrato pair are modelled."
+notes: "The drawing prints no channel names; channel 1 is the one drawn at the top of the schematic, whose controls sit beside Speed and Intensity on the panel, and it is the only channel that passes through the vibrato and the only one with a bright capacitor. The oscillator's own network (the ladder, the Speed and Intensity controls, the 4.7 MΩ feed and its smoothing capacitors) is listed in full, but the oscillator is excluded from the DC model: a running phase-shift oscillator has no static operating point. The splitter and the vibrato pair are modelled. The drawing rates its resistors but gives no types for them; the types listed are ours."
 items:
   # --- Channel 1 inputs and first stage (V1A) ---
   - { ref: R1a, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Channel-1 grid stopper from input 1" }
@@ -19,7 +19,7 @@ items:
   - { ref: CT1, part: "Mica capacitor", value: "250 pF", role: "Channel-1 treble cap (250MM on the drawing), stack input to the Treble pot's hot lug; mounts at the Treble pot" }
   - { ref: VRT1, part: "Potentiometer", value: "250 kΩ-L", role: "Channel-1 treble — hot lug on the 250 pF, cold lug on the slope foot, wiper to the Volume pot" }
   - { ref: RS1T, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Channel-1 tone-stack slope resistor, stack input to the slope foot; mounts at the Treble pot" }
-  - { ref: VRB1, part: "Potentiometer", value: "250 kΩ-A", role: "Channel-1 bass — a divider from the slope foot to ground: the 0.01 µF across its upper section (hot lug to wiper), the 10 kΩ foot across its lower (wiper to ground)" }
+  - { ref: VRB1, part: "Potentiometer", value: "250 kΩ-A", role: "Channel-1 bass — a divider from the slope foot (counter-clockwise lug) to ground (clockwise lug): the 0.01 µF from the slope foot to the wiper, the 10 kΩ foot from the wiper to ground" }
   - { ref: CB1T, part: "Film capacitor", value: "0.01 µF", role: "Channel-1 bass capacitor, slope foot to the Bass pot's wiper; mounts at the Bass pot" }
   - { ref: RSL1, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "Channel-1 bass foot resistor, the Bass pot's wiper to ground; mounts at the Bass pot" }
   - { ref: VRV1, part: "Potentiometer", value: "500 kΩ-L", role: "Channel-1 volume, fed from the Treble wiper; its own wiper is V2A's grid" }
@@ -116,8 +116,8 @@ items:
   # --- Output stage (6L6GC pair) ---
   - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V7 grid leak, from the -55 V bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V8 grid leak, from the -55 V bias line" }
-  - { ref: RS1, part: "Wirewound resistor", value: "470 Ω · 1 W", role: "V7 screen resistor, off the post-choke node" }
-  - { ref: RS2, part: "Wirewound resistor", value: "470 Ω · 1 W", role: "V8 screen resistor, off the post-choke node" }
+  - { ref: RS1, part: "Power resistor", value: "470 Ω · 1 W", role: "V7 screen resistor, off the post-choke node (470 on the layout page; the schematic letters it 470K)" }
+  - { ref: RS2, part: "Power resistor", value: "470 Ω · 1 W", role: "V8 screen resistor, off the post-choke node, as RS1" }
   - { ref: T2, part: "Output transformer", value: "Fender 45216", role: "Push-pull 6L6GC output" }
   # --- Power supply and dropper chain ---
   - { ref: T1, part: "Power transformer", value: "Fender 8087", role: "HT + heaters + rectifier filament" }
@@ -126,7 +126,7 @@ items:
   - { ref: CF4, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "Filter at the post-choke node (+458 V: screens and every dropper)" }
   - { ref: RD1, part: "Power resistor", value: "4.7 kΩ · 1 W", role: "Dropper, post-choke node to the +430 V phase-inverter supply (the schematic letters it 4700 1W)" }
   - { ref: CF5, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "Filter at the +430 V phase-inverter supply" }
-  - { ref: RD2, part: "Power resistor", value: "56 kΩ · 1 W", role: "Dropper, +430 V node to rail A (+260 V, both channels)" }
+  - { ref: RD2, part: "Power resistor", value: "56 kΩ · 1 W", role: "Dropper, +430 V node to rail A (+250 V, both channels)" }
   - { ref: CF6, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "Filter at rail A" }
   - { ref: RD3, part: "Power resistor", value: "56 kΩ · 1 W", role: "Dropper, post-choke node to the +350 V vibrato-pair supply" }
   - { ref: CF7, part: "Electrolytic capacitor", value: "20 µF · 600 V", role: "Filter at the +350 V vibrato-pair supply" }

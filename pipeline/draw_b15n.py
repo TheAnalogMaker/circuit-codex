@@ -28,11 +28,11 @@ the supply is unsolvable and half the tone stack is shorted; read as hop-overs
 the sheet resolves. Every crossing in this redraw is a plain KiCad crossing (no
 junction dot) and every connection carries one.
 
-The heater chain (6.3 V green pair, VR7 100 Ohm hum balance, sockets V1..V5), the
-mains side beyond the transformer primary (POWER SW6, POLAR. SW7, the 3 A and
-6 A fuses, the switched AC outlet, C18/CM2) and the panel pilot lamp — which
-this drawing puts straight across the mains primary, not on the heater chain —
-are omitted here (annotation layer). See netlist.cir, bom.yaml and layout.yaml.
+The heater chain (6.3 V pair, sockets V1..V5), the AC outlet and the panel pilot
+lamp are not drawn here; the sheet notes say where they connect. The hum balance
+VR7 is drawn: its wiper goes to the -50 V line, so the heaters sit at -50 V. The
+pilot goes straight across the mains primary, not on the heater chain. See
+netlist.cir, bom.yaml and layout.yaml.
 """
 from pathlib import Path
 
@@ -62,12 +62,16 @@ def channel(Y, tag, R):
     # ---- input jacks: BRIGHT through 100k (bridged 0.005) and NORMAL
     #      through 47k, both onto ONE grid behind a 5.6 MOhm leak ----------
     jb = s.jack(R["Jb"], "1/4 in", 8, Y - 4.46, mirror=True, lx=1.6, ly=-11.6)
-    jn = s.jack(R["Jn"], "1/4 in", 8, Y + 9.54, mirror=True, lx=1.6, ly=7.2)
+    # The NORMAL jack alone has a contact that grounds its tip when empty.
+    jn = s.jack_sw(R["Jn"], "1/4 in", 8, Y + 9.54, mirror=True, lx=1.6, ly=7.2)
     s.text("BRIGHT", -6, Y - 4, 1.3)
     s.text("NORMAL", -6, Y + 10, 1.3)
     s.wire(jb["sleeve"][0], jb["sleeve"][1], 18, Y - 1.92)
     s.gnd(18, Y - 1.92, 0)
     s.wire(jn["sleeve"][0], jn["sleeve"][1], 18, Y + 12.08)
+    s.wire(jn["norm"][0], jn["norm"][1], 18, jn["norm"][1])
+    s.wire(18, jn["norm"][1], 18, Y + 12.08)
+    s.junction(18, Y + 12.08)
     s.gnd(18, Y + 12.08, 0)
     l, r = s.series_h("R", R["Rb"], "100k", 30, Y - 7)
     s.wire(jb["tip"][0], Y - 7, l, Y - 7)
@@ -203,9 +207,10 @@ Y1, Y2 = 62, 132
 
 # ============================ NOTES ==================================
 s.note('Rails: BP1 = the 5AR4 cathode and C17 reservoir, which is also the OT-214 primary centre tap and therefore the 6L6GC plate node (450 V on the drawing) — BP2 = the screen node, one 1 kOhm 10 W dropper below it (445 V) — BP3 = the preamp rail both channels share and BP4 = the driver rail, each behind its own 22 kOhm 1 W dropper off BP2. The two never rejoin.')
-s.note('The 6.3 V heater chain (green pair, VR7 100 Ohm hum balance, sockets V1..V5 on pins 7/8 and 7/2), the mains side beyond the transformer primary (POWER SW6, POLAR. SW7, the 3 A and 6 A fuses, the switched AC outlet, C18 and CM2) and the panel pilot lamp are omitted here — see the parts list and the board layout. The drawing puts that pilot straight across the mains primary, not on the heater chain.')
-s.note('Three printed voltages on the driver cannot be true and are carried as disputed rather than fitted: 3 V across R25 220 Ohm is 13.6 mA, six times a 6SL7 unit\'s Class-A point and 3.2 W in a 1 W plate, and 2.2 V across R24 1 kOhm needs a 489 V rail behind the drawn 120 kOhm in an amplifier whose highest node is 450 V. Unit 2\'s 235 V plate is the other half of that same pair. See the circuit story.')
-s.note('The OT-214 secondary is tapped — GRN., YEL. and BLK. on the drawing — and the EXT. SPKR. jack J6 normals the internal 8 Ohm speaker. Only the green and black ends are drawn here, with R41 250 Ohm 10 W across them; the yellow tap, J6 and the speaker are the annotation layer.')
+s.note('Heaters: the HUM CONT. pot VR7 spans the 6.3 V winding and its wiper goes to the -50 V bias line, not to ground, so the whole heater line sits at about -50 V to the chassis. The sockets (V1..V3 pins 7/8, V4 and V5 pins 7/2) are not drawn here; see the board layout.')
+s.note('V3 has stacked cathodes: R25 220 Ohm runs from pin 3 to pin 6, and R24 1 kOhm with its 25 uF bypass runs from pin 6 to ground, so both sections\' currents pass through R24.')
+s.note('The OT-214 secondary is tapped: GRN., YEL. and BLK. on the drawing. EXT. SPKR. jack J6: with nothing plugged in, its contact feeds the internal 8 Ohm speaker from the YEL. tap. A plug opens the contact and puts the external speaker in series with the internal one from GRN. to ground. No part of J6 is grounded. The transformer symbol has no tap, so the tap and the speaker lead are named connections.')
+s.note('J2 and J4 (NORMAL) each have a contact that grounds the tip when the jack is empty. J1 and J3 (BRIGHT) have none. The drawing also grounds a shield around the grid lead of V1 and V2 pin 4; it is not drawn here.')
 s.note('Every crossing drawn here is a crossing: the factory sheet marks "crosses, does not connect" with a small S-jog, and this redraw uses the plain KiCad convention instead — a junction dot means a joint and nothing else does.')
 
 # ============================ CHANNELS ===============================
@@ -218,7 +223,7 @@ s.caption('ULTRA LO shorts out the 1 MOhm shunt leg; ULTRA HI switches 500 pF ac
 s.caption('Printed tone board: both bass caps land on the wiper, and the 120 kOhm link between the two wipers IS the board output.', 196, Y1 + 26, 1.4)
 
 # ============================ MIXING BUS =============================
-s.note('Both channels sum through 270 kOhm apiece onto the driver grid, which has no grid leak of its own: its DC returns are R40 10 kOhm, the global feedback resistor, to the output transformer\'s green lead, and the path back out through those two mixing resistors and both tone boards to their 22 kOhm feet. The EXT. AMP. jack J5 taps the same node.')
+s.note('Both channels sum through 270 kOhm apiece onto the driver grid, which has no grid leak of its own: its DC return is the path back out through those two mixing resistors and both tone networks to their 22 kOhm feet. The EXT. AMP. jack J5 taps the same node.')
 s.wire(MIX, Y1 + 16, MIX, Y2 + 16)
 s.wire(MIX, Y2 + 16, MIX, 176)
 s.junction(MIX, Y2 + 16)
@@ -232,7 +237,7 @@ s.wire(306.92, 120.54, 306.92, 124)
 s.gnd(306.92, 124)
 
 # ============================ DRIVER + PARAPHASE =====================
-s.caption('Self-balancing (floating) paraphase — R28 470k and R29 510k are strung ACROSS the two driver anodes and their midpoint drives the second grid through C11. Not a long-tailed pair: the two cathodes are separate and differently loaded.', 296, 44, 1.5)
+s.caption('Self-balancing (floating) paraphase — R28 470k and R29 510k are strung ACROSS the two driver anodes and their midpoint drives the second grid through C11. The two cathodes are stacked: R25 220 sits on top of R24 1k.', 296, 44, 1.5)
 
 # V3A — the INVERTED half (pins 4/5/6), fed from the divider midpoint
 v3a = s.triode("V3A", "6SL7", 330, 96)
@@ -250,7 +255,13 @@ s.sym("R", "R24", "1k", 330, 110.81, lx=-7.4, ly=-0.8)
 s.sym("C", "CKD1", "25u 25V", 337.62, 110.81, lx=2.4, ly=-0.8)
 s.wire(330, 107, 337.62, 107)
 s.wire(330, 114.62, 337.62, 114.62)
+s.junction(330, 114.62)
 s.gnd(330, 114.62)
+# R25's lower end joins this node: down the lane between the two halves
+s.junction(330, 107)
+s.junction(337.62, 107)
+s.wire(337.62, 107, 351, 107)
+s.wire(351, 107, 351, 194.62)
 
 # V3B — the DRIVER half (pins 1/2/3), grid on the mixing bus
 v3b = s.triode("V3B", "6SL7", 330, 176)
@@ -260,8 +271,8 @@ s.sym("R", "R26", "120k", 330, 158.19)
 s.wire(330, 154.38, 330, 151)
 s.glabel("BP4", 330, 151, 90)
 s.wire(330, v3b["k"][1], 330, 187)
-s.sym("R", "R25", "220", 330, 190.81, lx=-9.0, ly=-0.8)
-s.gnd(330, 194.62)
+s.sym("R", "R25", "220", 330, 190.81, lx=2.4, ly=-0.8)
+s.wire(330, 194.62, 351, 194.62)       # to V3A's cathode, NOT to ground
 
 # the divider across the two anodes, and the coupler to the second grid
 s.wire(330, 82, 356, 82)
@@ -325,23 +336,34 @@ s.gnd(430, 196)
 
 # ---- output transformer, speaker and the global feedback loop -----------
 s.sym("OT_PP", "T2", "OT-214", 496, 130, lx=-6.35, ly=-13.6)
-s.wire(430, v4["p"][1], 430, 72)
-s.wire(430, 72, 470, 72)
-s.wire(470, 72, 470, 124.92)
-s.wire(470, 124.92, 487.11, 124.92)
+# V5 (BLUE) takes the top of the primary, level with GRN., and V4 (BRN) the
+# bottom, as the drawing has them.
 s.wire(430, v5["p"][1], 430, 158)
-s.wire(430, 158, 462, 158)
-s.wire(462, 158, 462, 135.08)
-s.wire(462, 135.08, 487.11, 135.08)
-s.wire(487.11, 130, 478, 130)
-s.glabel("BP1", 478, 130, 180)
-s.wire(504.89, 127.46, 552.92, 127.46)
-s.junction(546, 127.46)
-s.wire(546, 127.46, 546, 118)
-s.glabel("SPKR", 546, 118, 90)
-s.jack("J6", "1/4 in", 558, 130, lx=3.6, ly=-10.4)
-s.wire(552.92, 132.54, 552.92, 138)
-s.gnd(552.92, 138)
+s.wire(430, 158, 459, 158)
+s.wire(459, 158, 459, 124.92)
+s.wire(459, 124.92, 487.11, 124.92)
+s.wire(430, v4["p"][1], 430, 72)
+s.wire(430, 72, 466, 72)
+s.wire(466, 72, 466, 135.08)
+s.wire(466, 135.08, 487.11, 135.08)
+s.text("BLUE", 476, 123.4, 1.2)
+s.text("BRN.", 476, 138.2, 1.2)
+s.wire(487.11, 130, 480, 130)
+s.glabel("BP1", 480, 130, 180)
+
+# Secondary. The EXT. SPKR. jack is drawn as printed: sleeve on GRN., tip to the
+# internal speaker, contact to the YEL. tap; nothing on it is grounded. The
+# library's transformer has no secondary tap and there is no speaker symbol, so
+# the tap and the speaker's hot lead are named nets.
+s.sym("JACK_SW", "J6", "1/4 in", 576, 130, lx=3.2, ly=-10.2, mirror="x")
+JP = 570.92
+s.wire(504.89, 127.46, JP, 127.46)             # GRN. -> sleeve
+s.wire(JP, 130, 559, 130)                      # contact -> YEL. tap
+s.glabel("T2 YEL", 559, 130, 180)
+s.wire(JP, 132.54, 566, 132.54)                # tip -> internal speaker
+s.wire(566, 132.54, 566, 142)
+s.glabel("SPEAKER", 566, 142, 270)
+s.text("EXT. SPKR.", 568, 120.6, 1.3)
 s.junction(514, 127.46)
 s.sym("R", "R41", "250 10W", 514, 131.27, lx=2.4, ly=-0.8)
 s.wire(514, 135.08, 514, 139)
@@ -353,16 +375,16 @@ s.text("GRN.", 508, 124.4, 1.3)
 s.text("BLK.", 508, 154, 1.3)
 
 # global negative feedback: the transformer's green secondary lead back to the
-# driver GRID through 10k — it lands on the channel mixing bus (pin 1), on both
-# revisions of the drawing, not on the cathode.
-s.junction(534, 127.46)
-s.wire(534, 127.46, 534, 210)
+# driver CATHODE (pin 3) through 10k. The drawing's grid lead hops over it.
+s.junction(538, 127.46)
+s.wire(538, 127.46, 538, 210)
 l, r = s.series_h("R", "R40", "10k", 440, 210)
-s.wire(534, 210, r, 210)
-s.wire(l, 210, 310, 210)
-s.wire(310, 210, 310, 176)
-s.junction(310, 176)
-s.caption('Global negative feedback: 10 kOhm from the output transformer\'s green secondary lead onto the driver grid, the channels\' mixing bus. R25 220 Ohm is the driver\'s own unbypassed cathode resistor.', 346, 218, 1.4)
+s.wire(538, 210, r, 210)
+s.wire(l, 210, 322, 210)
+s.wire(322, 210, 322, 187)
+s.wire(322, 187, 330, 187)
+s.junction(330, 187)
+s.caption('Global negative feedback: 10 kOhm from the output transformer\'s green secondary lead to the driver\'s cathode, pin 3, on top of R25 220 Ohm.', 346, 218, 1.4)
 
 # ============================ POWER SUPPLY ===========================
 s.caption('Power supply — PT-108 mains transformer, 5AR4, the STANDBY switch in the HT centre-tap return, one reservoir and a three-section can. No choke.', 300, 236, 1.5)
@@ -460,33 +482,40 @@ s.glabel("-50V", 446, 268, 180)
 s.text("Bias-line polarity: both cans have their negative side on the line.", 446, 282, 1.2)
 
 # ============================ HEATER HUM BALANCE =====================
-s.caption('6.3 V heater winding — the HUM CONT. balance only. The chain itself (green pair, V1..V5 on pins 7/8 and 7/2) is drawn on the board layout.', 440, 290, 1.3)
+s.caption('6.3 V heater winding: the HUM CONT. pot, its wiper on the -50 V bias line. The chain itself is drawn on the board layout.', 440, 290, 1.3)
 s.glabel("HTR A", 462, 296, 180)
 s.wire(462, 296, 476.19, 296)
 s.sym("POT", "VR7", "100-L", 480, 296, rot=270, label_rot=0, lx=-4.0, ly=-7.4)
 s.wire(483.81, 296, 498, 296)
 s.glabel("HTR B", 498, 296, 0)
 s.wire(480, 301.08, 480, 304)
-s.gnd(480, 304)
+s.glabel("-50V", 480, 304, 270)
 
 # ============================ MAINS SIDE =============================
-s.note('The mains side is the annotation layer, drawn only as far as the sheet settles it: the POWER switch SW6 in one line leg ahead of the transformer primary, and the two 0.047 uF 600 V capacitors it letters C18 and (a third time) C19 — listed CM2 — from the line to chassis, the first through the POLAR. switch SW7. That corner of the published scan is coarse: the parts, their values and their mains-side placement are the sheet\'s; the exact switching is drawn as the line-to-chassis pair it letters. The 3 A and 6 A fuses, the switched 120 V AC outlet and the panel pilot lamp are not drawn — this circuit puts that pilot straight across the transformer primary, not on the heater chain.')
-s.glabel("AC L", 282, 256.92, 180)
-s.wire(282, 256.92, 320.92, 256.92)
-s.junction(300, 256.92)
+s.note('Mains side: the 6 A and 3 A fuses are in series ahead of the POWER switch SW6. F1 and F2 are our numbers; the drawing gives the fuses none. The POLAR. switch SW7 connects two 0.047 uF capacitors in series (C18, and a third part lettered C19 that we list as CM2) from either side of the line to the chassis. Not drawn: the AC outlet, which the drawing takes from the plug ahead of both fuses and the switch; the third wire of the cord, to the chassis; and the pilot lamp, across the transformer primary after SW6.')
+s.glabel("AC L", 238, 256.92, 180)
+f2a, f2b = s.fuse("F2", "6A", 248, 256.92)
+f1a, f1b = s.fuse("F1", "3A", 266, 256.92)
+s.wire(238, 256.92, f2a, 256.92)
+s.wire(f2b, 256.92, f1a, 256.92)
+s.wire(f1b, 256.92, 320.92, 256.92)
 sw6a, sw6b = s.switch("SW6", "SPST", 326, 256.92, lx=-3.6, ly=-6.4)
 s.wire(331.08, 256.92, pt["pri1"][0], 256.92)
-s.sym("C", "C18", ".047u 600V", 300, 260.73, lx=2.4, ly=-0.8)
-s.wire(300, 264.54, 300, 268)
-s.sym("SWITCH", "SW7", "SPDT", 300, 273.08, rot=90, label_rot=0, lx=2.8, ly=-1.4)
-s.wire(300, 278.16, 300, 281)
-s.gnd(300, 281)
-s.glabel("AC N", 282, 267.08, 180)
-s.wire(282, 267.08, pt["pri2"][0], 267.08)
-s.junction(288, 267.08)
-s.sym("C", "CM2", ".047u 600V", 288, 270.89, lx=-14.4, ly=-0.8)
-s.wire(288, 274.7, 288, 278)
-s.gnd(288, 278)
+s.glabel("AC N", 238, 267.08, 180)
+s.wire(238, 267.08, pt["pri2"][0], 267.08)
+sw7 = s.switch_throws("SW7", "SPDT", 292, 262, throws=2, lx=-3.4, ly=-9.6, mirror=True)
+(hx, hy), (nx, ny) = sw7["throws"]
+s.wire(hx, hy, hx, 256.92)
+s.junction(hx, 256.92)
+s.wire(nx, ny, nx, 267.08)
+s.junction(nx, 267.08)
+px, py = sw7["pole"]
+s.wire(px, py, 304, py)
+s.wire(304, py, 304, 270)
+s.sym("C", "C18", ".047u 600V", 304, 273.81, lx=2.4, ly=-0.8)
+s.wire(304, 277.62, 304, 280)
+s.sym("C", "CM2", ".047u 600V", 304, 283.81, lx=2.4, ly=-0.8)
+s.gnd(304, 287.62)
 
 s.write(OUT)
 print(f"wrote {OUT}")

@@ -1,7 +1,7 @@
 # OR120 — 120-watt Graphic OR120-style
 
 This page documents the **120-watt Graphic** amplifier from the Musonic Inc.
-distributor-service sheet titled *"ORANGE 120 WATT GRAPHIC Mk II"* (dated
+sheet titled *"ORANGE 120 WATT GRAPHIC Mk II"* (dated
 10 January 1974). The sheet carries the name and Des Plaines, Illinois address
 of Musonic Inc., a marketing and sales firm; factory authorship is not proven.
 This page was [compared line by line with that sheet](https://github.com/TheAnalogMaker/circuit-codex/blob/main/docs/2026-12-24-source-review.md)
@@ -46,8 +46,10 @@ Volume pot's top lug and wiper.
 directly (its 1 MΩ track provides the grid return), with a 220 kΩ plate load
 and a 2.2 kΩ cathode resistor bypassed by 47 µF (rating soft: 18 V or 19 V).
 From V1B's plate, 0.068 µF · 400 V feeds the wiper of the **FAC** six-position
-rotary selector. Five capacitors sit in series around the switch arc — 330 pF,
-0.001 µF, 0.0022 µF, 0.0047 µF and 0.0047 µF — progressively rolling off low
+rotary selector. The sheet does not number the contacts or show a setting: the
+numbers on our schematic, and the position it shows, are ours. Five capacitors
+sit in series around the switch arc (330 pF, 0.001 µF, 0.0022 µF, 0.0047 µF and
+0.0047 µF), progressively rolling off low
 frequencies as the switch turns away from full bypass (position 6).
 
 **Echo loop and Slave output.** Below the FAC output, a 100 kΩ resistor feeds
@@ -87,8 +89,9 @@ drives an eight-diode bridge (**8× 1N4005**, two in series per arm) into two
 jumpered to their midpoint to balance the stack. A 1 A fuse feeds terminal A
 and the filter choke (inductance and DC resistance not printed) to terminal B
 (+470 V). Two 100 kΩ · 1 W resistors in series hang on rail B. The scan is cropped just
-above them, so the two series filter capacitors they balance (taken as
-32 µF · 450 V) and the ground connection are inferred. Two 33 kΩ · 1 W droppers
+above them. Only what look like the lower edges of two capacitor symbols, and a
+mark that is probably their ground, are left in view, so the two series filter
+capacitors (taken as 32 µF · 450 V) and their connections are inferred. Two 33 kΩ · 1 W droppers
 with 16 µF · 450 V capacitors produce the +370 V phase-inverter rail and the
 +330 V preamp rail.
 
@@ -97,9 +100,12 @@ A separate 100 V winding, grounded at its other end, feeds a single 1N4005 diode
 100 kΩ bias-adjust pot over 33 kΩ to ground. Its wiper feeds terminal D,
 marked *"ADJUST BIAS To −37 VDC"*. The source sheet also draws two heater
 windings, which our schematic leaves out: a centre-tapped one for the EL34s
-(digits soft, near 3.6 or 3.15 V per half; the tap appears to be grounded) and
+(the figure on each half is unclear: it looks like 3.6 V, where half of 6.3 V
+would be 3.15 V; the tap appears to be grounded) and
 one for the ECC83s, with a pilot lamp and a 100 Ω hum pot whose wiper is
-grounded.
+grounded. The label on that winding gives 7025 as well as ECC83. One more lead
+runs from the ground bus to a point between the transformer's primary and its
+secondaries, probably a screen; our schematic leaves it out.
 
 ## Why it sounds the way it does
 
@@ -121,8 +127,11 @@ and no board-layout drawing was located. These points are open:
 - **Not printed:** the Treble pot's value and taper, the choke's inductance and
   DC resistance, and the output transformer's primary impedance.
 - **Out of view:** the scan is cropped at the top. The rail-B filter
-  capacitors, the first number on one of their labels, and their ground cannot
-  be seen.
+  capacitors and their ground show only as lower edges, and the first number on
+  one of the capacitor labels cannot be read.
+- **Control directions:** the sheet marks none. On our schematic clockwise gives
+  more bass, treble, volume and boost, and on the bias pot a more negative
+  grid voltage. That is our reading.
 - **Soft values:** the upper EL34 coupling capacitor (.068 or .065), the driver
   plate load (390K or 340K in print, 390K by hand), the cathode bypass ratings
   (47 µF at 15 or 16 V, and at 18 or 19 V), and the HT winding (130, 150 or 180 V per half).

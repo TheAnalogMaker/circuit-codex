@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate amps/or120/schematic.kicad_sch from the stage-template library.
 
-Values per the Musonic Inc. distributor-service sheet titled "ORANGE 120 WATT
+Values per the Musonic Inc. sheet titled "ORANGE 120 WATT
 GRAPHIC Mk II" (10 January 1974) — see amps/or120/meta.yaml. Redrawn from
 circuit facts; never a trace of a published drawing.
 
@@ -11,7 +11,7 @@ Sheet reads left to right:
            -> V2A driver -> direct-coupled V2B cathodyne PI -> 4x EL34 + OT.
   Bottom row: Mains (DPST switch, fuse, primary taps) -> HT bridge (8x 1N4005)
               -> 2x 100u/450V series reservoir -> 1A fuse -> A -> choke -> B
-              (+ 2x 32u/450V balancing stack) -> 33k 1W -> B+PI -> 33k 1W
+              (+ 2x 32u/450V stack, inferred from a cropped scan) -> 33k 1W -> B+PI -> 33k 1W
               -> B+12, plus the 100 V negative-bias supply to terminal D.
 
 Designators are functional (the sheet prints none). Drafting lettering uses
@@ -27,7 +27,7 @@ s = Sch()
 # ============================== NOTES ======================================
 s.note(
     "Redrawn from the facts of the Musonic Inc. \"ORANGE 120 WATT GRAPHIC "
-    "Mk II\" distributor-service sheet (10 January 1974); factory authorship "
+    "Mk II\" sheet (10 January 1974); factory authorship "
     "is not proven. Printed note says the 80-watt unit is identical with only "
     "two EL34."
 )
@@ -38,7 +38,9 @@ s.note(
 )
 s.note(
     "Heaters are not drawn here. The source draws two windings: EL34s, and "
-    "ECC83s with a pilot lamp and a 100 Ω hum pot. No factory board-layout drawing was "
+    "ECC83s with a pilot lamp and a 100 Ω hum pot; its label gives 7025 as well "
+    "as ECC83. Also left out: a lead from the ground bus to a point between "
+    "T1's primary and secondaries, probably a screen. No factory board-layout drawing was "
     "located for this amplifier."
 )
 s.note(
@@ -51,14 +53,18 @@ s.note(
 s.note(
     "FAC is a 6-position rotary selector with five series capacitors (330p, "
     "1n, 2n2, 4n7, 4n7), drawn at position 1 (all five in series; rotating "
-    "toward position 6 bypasses them in turn). V2B cathode box reads 1?0 V, "
+    "toward position 6 bypasses them in turn). The source neither numbers the "
+    "contacts nor shows a setting: the numbers and the position are ours, and "
+    "the switch arm is not drawn. The source marks no direction on any control: "
+    "clockwise for more bass, treble, volume, boost and negative bias is our "
+    "reading. V2B cathode box reads 1?0 V, "
     "middle digit unreadable; with 275 V at the plate the equal 100k loads "
     "give about 95 V, so only 100 V is consistent."
 )
 s.note(
-    "The top of the source scan is cropped: CR3, CR4, their labels and their "
-    "ground are inferred from the two 100K 1W resistors and the lead ends that "
-    "remain visible."
+    "The top of the source scan is cropped. Only what look like the lower edges "
+    "of CR3 and CR4, and a mark that is probably their ground, are visible: "
+    "their connections are inferred."
 )
 s.note(
     "SEL1 feeds both speaker jacks from the 15, 7.5 or 3.75 Ω tap of T2 (label "
@@ -377,10 +383,8 @@ s.wire(p_tubes["V6"]["p"][0], 102, 506, 102)
 s.wire(506, 78, 506, 102)
 s.junction(506, 81.08)
 s.wire(506, 81.08, 513.11, 81.08)
-# Wait — fix crossing: V5 plate wire goes to x=506 instead of crossing upper rail x=502!
-# Re-do cleanly? No, let's fix x=506 for V5/V6 before write? Actually already writing!
-# Wait: T2.1 is at y=70.92 (above center 76), so V3/V4 stops at y=70.92 (NEVER reaches 78!).
-# Good! V3/V4 vertical stops at y=70.92, V5/V6 vertical runs 78..102 -> hits T2.3 at 81.08! ZERO crossing!
+# The upper pair's bus (x=502) stops at T2.1, y=70.92, and the lower pair's bus
+# (x=506) runs from y=78 to 102 and meets T2.3 at y=81.08, so the two never cross.
 
 # Primary CT -> terminal A
 s.wire(513.11, 76, 496, 76)

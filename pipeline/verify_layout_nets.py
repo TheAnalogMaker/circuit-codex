@@ -2523,7 +2523,7 @@ def selftest() -> int:
             print(f"  [POL] a REVERSED diode leaves the wiring verdict untouched "
                   f"while the list is report-only: {'OK' if same else 'FAIL'}")
 
-    # ---- rectifier feed: the 5F8-A's bias rectifier is fed from PT.red-blue.
+    # ---- rectifier feed: the 5F8-A's bias rectifier is fed from PT.bias.
     #      As committed it must read fed; with that one run deleted, UNFED. ----
     base_feed = next((p.get("feed") or {} for p in base8a.polarity
                       if p["ref"] == "D1"), {}).get("verdict")
@@ -2532,11 +2532,11 @@ def selftest() -> int:
           f"{'OK' if base_feed == 'fed' else 'FAIL'}")
     m = copy.deepcopy(l8a)
     m["runs"] = [run for run in m["runs"]
-                 if not (run.get("from") == "PT.red-blue" and run.get("to") == "D1.a")]
+                 if not (run.get("from") == "PT.bias" and run.get("to") == "D1.a")]
     r = _check_layout("5f8a", m, b8a)
     got = next((p.get("feed") or {} for p in r.polarity if p["ref"] == "D1"), {})
     pol_results.append(got.get("verdict") == "UNFED")
-    print(f"  [FEED] 5f8a D1 with its run from PT.red-blue deleted -> "
+    print(f"  [FEED] 5f8a D1 with its run from PT.bias deleted -> "
           f"{got.get('verdict')} (want UNFED): "
           f"{'OK' if got.get('verdict') == 'UNFED' else 'FAIL'}")
     if got.get("why"):

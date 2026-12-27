@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate amps/aa764-vibro/schematic.kicad_sch from the stage-template library.
 
-Values per the published "VIBRO-CHAMP AA764" drawing (see amps/aa764-vibro/
+Values per the published "VIBRO-CHAMP AMP AA764" drawing (see amps/aa764-vibro/
 meta.yaml). The audio path (input jacks, V1A, tone stack, volume, V1B and its
 feedback divider, the 0.02 uF coupler and the 6V6GT output stage) duplicates
 amps/aa764 component-for-component -- same designators, same values, same
@@ -33,7 +33,8 @@ OUT = Path(__file__).resolve().parent.parent / "amps" / "aa764-vibro" / "schemat
 s = Sch()
 
 # ============================ TITLE ==================================
-s.note('Heaters (6.3 V, one leg grounded), pilot lamp, AC switch and fuse omitted here — see the netlist, the circuit story and the board drawing. Rails: B+1 +355 · B+2 +340 screen · B+3 +320 preamp. Audio path is component-for-component the AA764 (below); the tremolo oscillator (V4, bottom) is new and excluded from the netlist — no static DC operating point.')
+s.note("Heaters (6.3 V, one leg grounded), pilot lamp, AC switch, fuse and the input jacks' switching contacts omitted here — see the netlist, the circuit story and the board drawing. Rails: B+1 +355 · B+2 +340 screen · B+3 +320 preamp. Audio path is component-for-component the AA764 (below); the tremolo oscillator (V4, bottom) is new and excluded from the netlist — no static DC operating point.")
+s.note('The factory drawing prints +200 V at V1B\'s plate and +1.5 V at its cathode. The tremolo feeds that cathode and the simulation leaves the tremolo out, so its figures are shown there instead. It draws no ground at the pedal jack; the one here is ours.')
 
 # ============================ INPUT + V1A ============================
 YH, YL, GB = 58.0, 66.0, 34.0          # high jack, low jack, grid bus
@@ -56,7 +57,7 @@ s.sym("R", "R3", "1M", 11.1, YH - 3.81, lx=-6.8)
 s.gnd(11.1, YH - 7.62, 90)
 
 # The factory schematic prints its own pin numbers on this socket: the input
-# stage's plate is pin 1 at +200 V and its cathode pin 3 at +1.8 V, so the input
+# stage's plate is pin 1 at +205 V and its cathode pin 3 at +1.6 V, so the input
 # stage is the valve's unit 2 and the second stage its unit 1. It stays V1A —
 # a Champ's input stage is not called "V1B".
 v1a = s.triode("V1A", "12AX7", 46, 62, unit=2)  # p (46,54.38) g (38.38,62) k (46,69.62)
@@ -104,7 +105,7 @@ s.wire(91.08, 52.19, 105, 52.19)                 # treble wiper → volume top
 s.sym("POT", "VR1", "1M vol", 105, 56)           # lug1 (105,52.19) lug3 (105,59.81)
 s.wire(105, 59.81, 105, 63.62)
 s.gnd(105, 63.62)
-v1b = s.triode("V1B", "12AX7", 124, 70, unit=1)  # plate pin 6 at +205 V on the factory sheet
+v1b = s.triode("V1B", "12AX7", 124, 70, unit=1)  # plate pin 6 at +200 V on the factory sheet
 s.wire(110.08, 56, 113, 56)                      # volume wiper → V1B grid
 s.wire(113, 56, 113, 70)
 s.wire(113, 70, v1b["g"][0], 70)

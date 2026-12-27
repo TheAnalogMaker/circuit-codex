@@ -90,16 +90,24 @@ from the speaker to that same feedback node.
 ## Power
 
 360-0-360 V (power transformer 125P5D) → **GZ34** → a series pair of 70 µF · 350 V
-reservoir caps after the standby switch (each with a 220 kΩ balancing
-resistor across it) →
-filter choke (125C1A) → **+460 V** at the 6L6GC plates (the output
-transformer 125A9A's centre tap reads +465 V on the chart, 5 V above the
-plate reading — merged to one modelled rail, the primary DCR omitted, exactly
-as the Deluxe Reverb merges its own +415 V/+420 V pair) → **+460 V** screens (via
-470 Ω · 1 W stoppers) → a printed **1 kΩ** dropper → **+450 V** at the phase-inverter plates → a printed **4.7 kΩ**
-dropper → **+410 V** at every 100 kΩ-loaded preamp stage. A separate PT tap
-feeds a silicon-rectified, 25 µF-filtered supply across an **adjustable
-10 kΩ-L pot** and a 27 kΩ leg to ground, whose wiper sets the **−52 V** fixed bias.
+reservoir caps (each with a 220 kΩ balancing resistor across it) → the standby
+switch → **+465 V**, where the output transformer's centre tap is connected, so
+the 6L6GC plates (**+460 V**) are fed ahead of the choke. The filter choke
+(125C1A) follows → **+460 V** for the screens (via 470 Ω · 1 W resistors), the
+reverb driver and the tremolo → a printed **1 kΩ** dropper → **+450 V**, the
+phase inverter's plate supply → a printed **4.7 kΩ** dropper → **+410 V** for
+every 100 kΩ-loaded preamp stage. Each of those last three points has its own
+20 µF · 525 V filter capacitor. The simulation runs the +465 V and +460 V points
+as one rail, because the drawing gives no resistance for the choke or the output
+transformer. A tap on the high-voltage winding feeds the bias supply: 470 Ω · 1 W,
+a silicon diode and a 25 µF filter, across an **adjustable
+10 kΩ-L pot** and a 27 kΩ leg to ground, whose wiper sets the **−52 V** fixed bias. The drawings
+do not say which way the bias control turns; clockwise for a more negative bias
+is our choice.
+
+Our drawings leave out the extension speaker jack, the main speaker jack's
+shorting contact, the 2 A slow-blow fuse, the ground switch with its
+0.047 µF · 600 V capacitor, the AC outlet and the AC switch.
 
 ## Bias and lineage
 
@@ -117,7 +125,7 @@ the Deluxe Reverb's own (both channels, in that amp).
 The drawing prints a full voltage chart at every preamp, phase-inverter and
 reverb-driver stage, all at the sheet's own ±20 % convention (rails held to a
 tighter target). One rail is driven at its charted value (BP1 = +460 V, the
-6L6GC plate/screen supply); the two rails below it (+450 V, +410 V) are
+6L6GC screen supply, which the simulation also uses for the plates); the two rails below it (+450 V, +410 V) are
 **derived** through the drawing's own printed dropper resistors (1 kΩ, then
 4.7 kΩ) rather than driven directly, so their simulated values are a genuine
 check against the chart — the same modelling choice the Twin Reverb entry makes for
@@ -131,6 +139,8 @@ drives both of its own two upper rails independently.
   plate and +2.5 V cathode are the average a meter reads while it swings, set
   by grid-leak detection. The lamp driver's printed +390 V plate and +170 V
   cathode are what a meter reads while the neon lamp fires and extinguishes.
+  The cathode figure is doubtful: both pages print it with no decimal point to
+  be seen, but the capacitor across it is rated 25 V, which suggests 17.0 V.
   Neither is a static operating point, so both are documented here rather than
   modelled in the simulated deck, the same treatment the Deluxe Reverb and
   Twin Reverb entries give their own tremolo stages. Both halves hang off the

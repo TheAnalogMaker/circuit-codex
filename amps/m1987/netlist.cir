@@ -19,7 +19,7 @@
 * plate-to-plate compensation cap C12, and the PI->EL34-grid couplers C13/C14.
 * Caps with a lead inside an abstracted network (the volume/tone couplers C3/C4/
 * C11, tone-stack internals) stay out. The fixed-bias network (HT-tap diode,
-* 220k/15k/25k + 8uF filters) is replaced by an ideal negative source; the drawing
+* 220k/15k/47k/25k + 8uF filters) is replaced by an ideal negative source; the drawing
 * prints no bias figure, so the value is a representative estimate. Grid-leak and
 * grid-return resistors carry ~0 DC; grids sit at their leak return. Heaters, the
 * pilot lamp and the PT/rectifier AC side are not modelled.
@@ -37,13 +37,13 @@ RD2 BP3 BP4 10k
 RD3 BP4 BP5 10k
 
 * --- V1 (ECC83) input valve: two channels ---
-* V1A channel I (high-treble): 100k plate, 820R cathode, 320uF bypass
+* V1A, normal channel: 100k plate, 820R cathode, 320uF bypass
 RL1 BP5 P1A 100k
 XV1A P1A G1A K1A 12AX7
 RG1 G1A 0 1meg
 RK1 K1A 0 820
 C1 K1A 0 320u
-* V1B channel II (normal): 100k plate, 2.7k cathode, 0.68uF partial bypass
+* V1B, bright channel: 100k plate, 2.7k cathode, 0.68uF partial bypass
 RL2 BP5 P1B 100k
 XV1B P1B G1B K1B 12AX7
 RG2 G1B 0 1meg

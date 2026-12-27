@@ -4,7 +4,8 @@
 
 anchors:
   T3.1: BP1                # OT primary, V7 plate end — primary DCR omitted
-  T3.2: BP1                # OT primary centre tap (the <BP1> rail)
+  T3.2: BP1                # OT primary centre tap, at the choke's input (<BP0>, +465 V):
+                           # choke DCR omitted, so the netlist runs it as BP1
   T3.3: BP1                # OT primary, V8 plate end
   T3.4: "0"                # OT secondary hot — secondary DCR folded into ground;
                            # mirrors layout net_map SPK: '0'.
@@ -33,6 +34,7 @@ winding_labels:
                   # DBIAS; T1's symbol has no tap pin
 
 series_bridge:
+  T2: "choke 125C1A — the drawing prints no DCR, so the netlist runs the +465 V (<BP0>) and +460 V (<BP1>) points as one rail"
   # The 1 M input leak hangs from jack 1's tip, jack side of the jack-1 68 k,
   # as C-FD draws it on both channels (schematic 2161x1500, crops
   # 90,250,300,500 and 90,640,300,890); the 68 k carries no DC grid current,

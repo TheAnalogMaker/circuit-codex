@@ -2,7 +2,7 @@
 """Generate amps/m1959/schematic.kicad_sch from the stage-template library.
 
 Values per the published Marshall model 1959 factory drawing (Unicord 70-6-11
-rev B, July 1970) — see amps/m1959/meta.yaml. The 1959 is the 100-watt Super
+marked B, July 1970) — see amps/m1959/meta.yaml. The 1959 is the 100-watt Super
 Lead: the model 1987's front end (four inputs into two deliberately unmatched
 channels, a DC-coupled cathode follower ahead of the TMB stack, a long-tailed-
 pair inverter) driving FOUR EL34 pentodes in parallel push-pull, two per phase,
@@ -11,13 +11,15 @@ off a silicon bridge rectifier — there is no rectifier valve at all.
 Valve numbering follows the drawing: V1 input (one triode per channel), V2
 second stage + cathode follower, V3 long-tailed-pair phase inverter, V4-V7 the
 EL34 output quartet. Each output valve carries its own 5.6 k grid stopper and
-1 k screen stopper; one 120 k grid leak serves each pair.
+1 k screen stopper; one 120 k grid leak serves each pair (the first digit is
+blotted on the drawing: 120 k or 220 k).
 
-Heaters, the PT primary, the fuses, the standby switch and the pilot lamp are
-omitted (see netlist.cir). The power section shows the silicon bridge, the
-series-pair reservoir bank with its 56 k sharing resistors, the 20 k / 10 k /
-10 k dropper chain and the diode / 27 k / 15 k / 47 k negative-bias supply with
-its 27 k adjust trimmer.
+Heaters, the PT primary, the mains switch, the fuses, the standby switch, the
+jack contacts and the pilot lamp are left out. The power section shows the silicon
+bridge, a series pair of 100 uF capacitors on the output transformer's centre tap,
+the choke, a second pair with 56 k sharing resistors on the screen node, the 20 k /
+10 k / 10 k dropper chain and the diode / 27 k / 15 k / 47 k negative-bias supply
+with its 27 k adjust trimmer.
 """
 from pathlib import Path
 
@@ -33,39 +35,42 @@ def slide(since: int, dx: float, dy: float = 0.0) -> None:
 
 
 # ============================ V1 input — two channels =======================
-# Each channel: high + low input jacks -> 68k stoppers -> grid (1M leak); 100k
-# plate load to B+4; its own cathode bias; plate -> coupler -> 1M volume with a
-# bright cap across it -> 470k mixer into the shared V2A grid line.
+# Each channel: two input jacks, each through its own 68k stopper, to the grid; the
+# 1M leak is on the second jack's tip line, ahead of that jack's 68k, as drawn.
+# 100k plate load to B+4; its own cathode bias; plate -> coupler -> 1M volume ->
+# 470k mixer into the shared V2A grid line. The drawing prints no channel names. Its
+# upper jacks feed the 2.7k / .0022 triode, and that channel has both extra
+# capacitors: .005 from the top of the volume to its wiper, 500 pF across the 470k.
+# Pins: this drawing prints none. The 100W volt chart reads 135 V / 1.0 V on V1 pins
+# 1 / 3 and 195 V / 1.5 V on pins 6 / 8, without saying which triode is which. Worked
+# out: 1.0 V / 820 is 1.2 mA, the lower plate (V1A); 1.5 V / 2.7k is 0.56 mA (V1B).
 MIXLINE_X = 100.0
 V2_Y = 140.0
-for (y, hi, lo, sHi, sLo, gref, pref, plref, kref, kval, cbref, cbval,
-     cpref, cpval, vref, brC, brCval, mref) in [
-        (60, "CH I HI", "CH I LO", "R1s", "R2s", "RG1", "V1A", "RL1",
-         "RK1", "820", "C1", "250u", "C3", ".022u", "VR1", "C5", ".005u", "RM1"),
-        (106, "CH II HI", "CH II LO", "R3s", "R4s", "RG2", "V1B", "RL2",
-         "RK2", "2.7k", "C2", ".68u", "C4", ".0022u", "VR2", "C6", "500p", "RM2")]:
-    t = s.triode(pref, "ECC83", 54, y)
+for (y, j1, j2, s1, s2, gref, pref, unit, plref, kref, kval, cbref, cbval,
+     cpref, cpval, vref, mref, caps) in [
+        (60, "UPPER 1", "UPPER 2", "R3s", "R4s", "RG2", "V1B", 1, "RL2",
+         "RK2", "2.7k", "C2", ".68u", "C4", ".0022u", "VR2", "RM2", True),
+        (106, "LOWER 1", "LOWER 2", "R1s", "R2s", "RG1", "V1A", 2, "RL1",
+         "RK1", "820", "C1", "250u", "C3", ".022u", "VR1", "RM1", False)]:
+    t = s.triode(pref, "ECC83", 54, y, unit=unit)
     gx = t["g"][0]
-    # high input -> 68k stopper -> grid
-    s.glabel(hi, 20, y - 4, 180)
-    s.wire(20, y - 4, 26, y - 4)
-    hl, hr = s.series_h("R", sHi, "68k", 31, y - 4)
-    s.wire(26, y - 4, hl, y - 4)
-    s.wire(hr, y - 4, gx - 5.5, y - 4)
-    s.wire(gx - 5.5, y - 4, gx - 5.5, y)
-    # low input -> 68k stopper -> grid
-    s.glabel(lo, 20, y + 6, 180)
-    s.wire(20, y + 6, 26, y + 6)
-    ll, lr = s.series_h("R", sLo, "68k", 31, y + 6)
-    s.wire(26, y + 6, ll, y + 6)
-    s.wire(lr, y + 6, gx - 5.5, y + 6)
-    s.wire(gx - 5.5, y + 6, gx - 5.5, y)
-    s.junction(gx - 5.5, y)
-    s.wire(gx - 5.5, y, gx, y)
-    # 1M grid leak to ground (chassis-mounted at the jacks)
-    s.sym("R", gref, "1M", gx - 5.5, y + 9.81, lx=-9.4)
-    s.junction(gx - 5.5, y + 6)
-    s.gnd(gx - 5.5, y + 13.62)
+    # first jack -> 68k stopper -> grid
+    s.glabel(j1, 20, y - 8, 180)
+    s.wire(20, y - 8, 26, y - 8)
+    hl, hr = s.series_h("R", s1, "68k", 33, y - 8)
+    s.wire(26, y - 8, hl, y - 8)
+    s.wire(hr, y - 8, 42, y - 8)
+    s.wire(42, y - 8, 42, y)
+    s.junction(42, y)
+    # second jack, with the 1M to ground on its tip line -> 68k stopper -> grid
+    s.glabel(j2, 20, y, 180)
+    s.wire(20, y, 26, y)
+    ll, lr = s.series_h("R", s2, "68k", 33, y)
+    s.wire(26, y, ll, y)
+    s.wire(lr, y, gx, y)
+    s.junction(ll, y)
+    s.sym("R", gref, "1M", ll, y + 3.81, lx=2.2, ly=0.0)
+    s.gnd(ll, y + 7.62)
     # plate load 100k to B+4
     s.plate_load(plref, "100k", t["p"], "B+4")
     # cathode bias R + bypass cap
@@ -76,6 +81,7 @@ for (y, hi, lo, sHi, sLo, gref, pref, plref, kref, kval, cbref, cbval,
     s.junction(60, y + 17.62)
     # plate stub -> coupler -> volume pot
     ty = y - 7.62 - 3.48
+    my = ty + 3.81
     s.wire(54, ty, 66, ty)
     s.junction(54, ty)
     cl, cr = s.series_h("C", cpref, cpval, 70, ty)
@@ -83,27 +89,35 @@ for (y, hi, lo, sHi, sLo, gref, pref, plref, kref, kval, cbref, cbval,
     s.wire(cr, ty, 80, ty)
     # Volume-pot lettering anchored below the wiper, clear of the pot body:
     # the default anchor laid "1M vol" across the wiper wire and RM's pin.
-    s.sym("POT", vref, "1M vol", 80, ty + 3.81, lx=2.8, ly=2.2)
+    s.sym("POT", vref, "1M vol", 80, my, lx=2.8, ly=2.2 if not caps else 3.4)
     s.wire(80, ty + 7.62, 80, ty + 9.5)
     s.gnd(80, ty + 9.5)
-    # bright cap across the volume pot (top -> wiper)
-    s.sym("C", brC, brCval, 80, ty - 4.5, lx=2.4)
-    s.wire(80, ty, 80, ty - 0.69)
-    s.wire(80, ty - 8.31, 88, ty - 8.31)
-    s.wire(88, ty - 8.31, 88, ty + 3.81)
-    s.junction(80, ty)
-    s.junction(88, ty + 3.81)
     # wiper -> 470k mixer -> shared V2A grid line
-    s.wire(85.08, ty + 3.81, 88, ty + 3.81)
-    ml, mr = s.series_h("R", mref, "470k", 92, ty + 3.81)
-    s.wire(88, ty + 3.81, ml, ty + 3.81)
-    s.wire(mr, ty + 3.81, MIXLINE_X, ty + 3.81)
-    s.wire(MIXLINE_X, ty + 3.81, MIXLINE_X, V2_Y)
+    s.wire(85.08, my, 88, my)
+    ml, mr = s.series_h("R", mref, "470k", 92, my)
+    s.wire(88, my, ml, my)
+    s.wire(mr, my, MIXLINE_X, my)
+    s.wire(MIXLINE_X, my, MIXLINE_X, V2_Y)
+    if caps:
+        # .005 from the top of the volume to its wiper
+        s.sym("C", "C5", ".005u", 80, ty - 4.5, lx=2.4)
+        s.wire(80, ty, 80, ty - 0.69)
+        s.wire(80, ty - 8.31, 88, ty - 8.31)
+        s.wire(88, ty - 8.31, 88, my)
+        s.junction(80, ty)
+        s.junction(88, my)
+        # 500 pF across the 470k mixer
+        s.sym("C", "C6", "500p", 92, my + 5.08, rot=90, lx=-0.6, ly=4.2)
+        s.wire(ml, my, ml, my + 5.08)
+        s.wire(mr, my, mr, my + 5.08)
+        s.junction(ml, my)
+        s.junction(mr, my)
 s.junction(MIXLINE_X, 98.71)
-s.junction(MIXLINE_X, V2_Y)
 
 # ==================== V2A second stage + V2B cathode follower ================
-t2a = s.triode("V2A", "ECC83", 110, V2_Y)
+# Pins from the 100W volt chart: V2 pins 1/3 read 153/1.1 (this stage) and pins
+# 6/7/8 read 260/153/153 (the follower).
+t2a = s.triode("V2A", "ECC83", 110, V2_Y, unit=2)
 s.wire(MIXLINE_X, V2_Y, t2a["g"][0], V2_Y)
 # cathode 820R + 0.68u partial bypass (the drawing annotates a 1k variant)
 s.wire(110, V2_Y + 7.62, 110, V2_Y + 10)
@@ -118,7 +132,7 @@ CF_DX = 10.0                            # room for C7 and V2A's lettering before
 s.wire(110, tee, 118 + CF_DX, tee)
 s.junction(110, tee)
 cf = len(s.items)
-t2b = s.triode("V2B", "ECC83 CF", 126, V2_Y)
+t2b = s.triode("V2B", "ECC83 CF", 126, V2_Y, unit=1)
 s.wire(118, tee, 118, V2_Y)
 s.wire(118, V2_Y, t2b["g"][0], V2_Y)
 s.wire(126, V2_Y - 7.62, 126, V2_Y - 10.5)
@@ -137,12 +151,12 @@ CF = V2_Y + 10.5                           # cathode-follower output node
 #   node B = the slope's foot: 0.022 uF to the treble-bottom/bass node, 0.022 uF
 #            to the MIDDLE POT'S WIPER;
 #   the bass pot is a rheostat (the drawing's arrow-through-body variable
-#   resistor) in series down the ladder, and the stack's output is the TREBLE
-#   WIPER ALONE.
+#   resistor, with no strap drawn: the strapped end is our choice) in series down
+#   the ladder, and the stack's output is the TREBLE WIPER ALONE.
 ST_DX = 12.5                            # and for the follower's, before the stack
 s.wire(126, CF, 133 + ST_DX, CF)
 stack = len(s.items)
-sl, sr = s.series_h("R", "RSL", "33k", 137, CF)
+sl, sr = s.series_h("R", "RSL", "33k", 137, CF)   # second digit blotted: probable
 s.wire(133, CF, sl, CF)
 s.junction(133, CF)
 s.wire(133, CF, 133, 126)                  # node A up to the 500 pF branch
@@ -162,7 +176,7 @@ s.wire(br, 138, 156, 138)
 s.wire(156, 133.62, 156, 138)              # treble bottom lug -> bass node
 s.junction(156, 138)
 s.sym("POT", "VR4", "1M bass", 156, 141.81)
-s.wire(161.08, 141.81, 165, 141.81)        # bass wiper strapped to its hot lug (rheostat)
+s.wire(161.08, 141.81, 165, 141.81)        # bass wiper strapped to the bass-cap end
 s.wire(165, 141.81, 165, 138)
 s.wire(165, 138, 156, 138)
 # mid branch: node B -> 0.022 -> the middle pot's wiper
@@ -189,9 +203,11 @@ JY = 182.0          # tail-junction lane, clear below both bottles
 ol, orr = s.series_h("C", "C11", ".022u", 173, 122)
 s.wire(165 + CF_DX + ST_DX - PI_DX, 122, ol, 122)
 s.wire(orr, 122, GL, 122)
-t3a = s.triode("V3A", "ECC83", 186, 122)
+# Pins from the 100W volt chart: V3 pin 1 reads 210, pin 6 195. The
+# 82k side is worked out to be on pin 1: that gives two nearly equal currents.
+t3a = s.triode("V3A", "ECC83", 186, 122, unit=2)
 s.wire(GL, 122, t3a["g"][0], 122)
-t3b = s.triode("V3B", "ECC83", 186, 158)
+t3b = s.triode("V3B", "ECC83", 186, 158, unit=1)
 s.plate_load("RLA", "82k", t3a["p"], "B+2")      # tone-stack-driven side
 s.plate_load("RLB", "100k", t3b["p"], "B+2")
 # 47 pF plate-to-plate compensation, drawn between the two plate rows
@@ -257,12 +273,7 @@ s.wire(165.08, 191.81, 170, 191.81)
 s.sym("C", "C13", ".1u", 170, 195.62, lx=2.2)
 s.gnd(170, 199.43)
 slide(nfb, 17.0)                        # under the tone stack
-s.text("Presence: 5 k track from the tail foot to ground; 0.1 uF from the wiper",
-       60, 190, 1.15)
-s.text("to ground. The 47 k feedback resistor supplies a second DC return through",
-       60, 194, 1.15)
-s.text("the output winding. The 10 k tail ends at this separate feedback node.",
-       60, 198, 1.15)
+
 
 # ======================= EL34 quartet, fixed bias ===========================
 # Two valves per phase. Each PI plate drives a 0.022 uF coupler onto a grid
@@ -289,11 +300,11 @@ for plate_y, cref, glref, gcol, pairs in [
         s.wire(gcol, gy, sl2, gy)
         p = s.pentode(vref2, "EL34", 252, gy, lx=-14.0, ly=4.0)
         s.wire(sr2, gy, p["g1"][0], gy)
-        # 1 k screen stopper from the reservoir rail
+        # 1 k screen stopper from the screen node, after the choke
         s.wire(p["g2"][0], p["g2"][1], p["g2"][0] + 1.9, p["g2"][1])
         sc1, sc2 = s.series_h("R", scref, "1k", p["g2"][0] + 5.71, p["g2"][1])
         s.wire(sc2, p["g2"][1], p["g2"][0] + 11.5, p["g2"][1])
-        s.glabel("B+1", p["g2"][0] + 11.5, p["g2"][1], 0)
+        s.glabel("SCREENS", p["g2"][0] + 11.5, p["g2"][1], 0)
         s.gnd(252, p["k"][1])
     # 120 k grid leak for the pair -> adjustable bias line
     s.junction(gcol, bot)
@@ -318,25 +329,21 @@ s.wire(252, 185, 288, 185)
 s.wire(288, 185, 288, 135.08)
 s.junction(288, 150)
 s.wire(288, 135.08, 291.11, 135.08)
-s.wire(291.11, 130, 280, 130)              # primary centre tap -> reservoir rail
+s.wire(291.11, 130, 280, 130)              # primary centre tap: ahead of the choke
 s.wire(280, 130, 280, 133)
 s.glabel("B+1", 280, 133, 270)
 s.wire(308.89, 127.46, 313, 127.46)
 s.glabel("SPKR", 313, 127.46, 0)
 s.wire(308.89, 132.54, 313, 132.54)
 s.glabel("GND", 313, 132.54, 0)
-s.text("16 / 8 / 4 ohm secondary taps; feedback is taken from the 8 ohm tap.",
-       258, 148, 1.15)
+
 slide(out, PI_DX)
 
 # ======================= power supply — silicon bridge ======================
 PY = 226.0
 psu = len(s.items)
-s.text("Power — universal-primary mains transformer (110/120/200/225/245 V) "
-       "and HT winding; silicon bridge; series-pair 100 uF reservoir bank "
-       "with 56 k sharing resistors;", 20, 214, 1.4)
-s.text("a 20 k then two 10 k rail droppers, each node filtered by a pair of "
-       "50 uF capacitors.", 20, 218.5, 1.4)
+s.text("Power: a centre-tapped HT winding and a silicon bridge; a series pair of 100 µF on the output transformer's centre tap;", 20, 210, 1.4)
+s.text("a choke to the screen node, which has a second pair with 56 k sharing resistors; then 20 k and two 10 k droppers.", 20, 214.5, 1.4)
 # bridge: two legs, each an upper and a lower arm between the rails
 for x, dU, dL, lab, lx_off in [(44, "D2", "D4", "HT_A", -8), (64, "D3", "D5", "HT_B", 8)]:
     s.sym("DIODE_SS", dU, "A10D10", x, 235, rot=90, lx=2.6, ly=-1.2)
@@ -354,42 +361,54 @@ s.wire(44, PY, 64, PY)
 s.wire(44, 265, 64, 265)
 s.gnd(54, 265)
 s.junction(54, 265)
-# reservoir: two series pairs in parallel, 56 k sharing resistors across each half
-s.wire(64, PY, 133, PY)
-for x, lib, upper, lower, val in [(88, "C", "C19", "C20", "100u"),
-                                  (104, "C", "C21", "C22", "100u"),
-                                  (124, "R", "RB1", "RB2", "56k")]:
+# First pair: on the bridge output, which feeds the output transformer's centre tap
+# (through the 1 A fuse, not drawn here). Its midpoint goes to the HT winding's centre
+# tap. It has no sharing resistors.
+s.wire(64, PY, 118.38, PY)
+s.sym("C", "C19", "100u", 92, PY + 3.81)
+s.sym("C", "C20", "100u", 92, PY + 11.43)
+s.junction(92, PY)
+s.junction(92, PY + 7.62)
+s.wire(92, PY + 7.62, 86, PY + 7.62)
+s.glabel("HT_CT", 86, PY + 7.62, 180)
+s.gnd(92, PY + 15.24)
+s.junction(108, PY)
+s.wire(108, PY, 108, PY - 3)
+s.glabel("B+1", 108, PY - 3, 90)
+# choke, no value printed
+s.sym("CHOKE", "L1", "choke", 126, PY, lx=-4.0, ly=-6.4)
+# Second pair: on the screen node, with a 56 k resistor across each half.
+s.wire(133.62, PY, 163.19, PY)
+for x, lib, upper, lower, val in [(140, "C", "C21", "C22", "100u"),
+                                  (152, "R", "RB1", "RB2", "56k")]:
     s.sym(lib, upper, val, x, PY + 3.81)
     s.sym(lib, lower, val, x, PY + 11.43)
     s.junction(x, PY)
-    s.junction(x, PY + 7.62)
-s.wire(88, PY + 7.62, 124, PY + 7.62)
-s.wire(88, PY + 15.24, 124, PY + 15.24)
-s.gnd(104, PY + 15.24)
-s.junction(104, PY + 15.24)
-s.junction(133, PY)
-s.wire(133, PY, 133, PY - 3)
-s.glabel("B+1", 133, PY - 3, 90)
-s.text("Reservoir: 100 uF cans in series pairs, the 56 k resistors sharing "
-       "the rail across each half.", 124, 243, 1.15)
-# dropper chain: 20k -> B+2 (phase inverter), 10k -> B+3, 10k -> B+4
-s.wire(133, PY, 139.19, PY)
-for x0, rref, rval, rail, cA, cB in [
-        (143, "RD1", "20k", "B+2", "C23", "C24"),
-        (191, "RD2", "10k", "B+3", "C25", "C26"),
-        (239, "RD3", "10k", "B+4", "C27", "C28")]:
+s.wire(140, PY + 7.62, 152, PY + 7.62)
+s.junction(140, PY + 7.62)
+s.junction(152, PY + 7.62)
+s.wire(140, PY + 15.24, 152, PY + 15.24)
+s.gnd(140, PY + 15.24)
+s.junction(140, PY + 15.24)
+s.junction(158, PY)
+s.wire(158, PY, 158, PY - 3)
+s.glabel("SCREENS", 158, PY - 3, 90)
+# dropper chain: 20k -> B+2 (phase inverter), 10k -> B+3, 10k -> B+4. Four 50 uF:
+# two on the phase-inverter rail, one on each of the other two.
+for x0, xe, rref, rval, rail, caps in [
+        (167, 206.19, "RD1", "20k", "B+2", [(182, "C23"), (195, "C24")]),
+        (210, 236.19, "RD2", "10k", "B+3", [(225, "C25")]),
+        (240, 255, "RD3", "10k", "B+4", [(255, "C27")])]:
     dl, dr = s.series_h("R", rref, rval, x0, PY)
-    s.wire(dr, PY, x0 + 31, PY)   # the chain ends on its last can
+    s.wire(dr, PY, xe, PY)
     s.junction(x0 + 8, PY)
     s.wire(x0 + 8, PY - 3, x0 + 8, PY)
     s.glabel(rail, x0 + 8, PY - 3, 90)
-    for cx, cref2 in [(x0 + 15, cA), (x0 + 31, cB)]:
-        if cref2 != "C28":
+    for cx, cref2 in caps:
+        if cx != xe:                      # the chain ends on its last can
             s.junction(cx, PY)
         s.sym("C", cref2, "50u", cx, PY + 3.81)
         s.gnd(cx, PY + 7.62)
-    if rref != "RD3":
-        s.wire(x0 + 31, PY, x0 + 44.19, PY)
 
 # ======================= negative-bias supply ===============================
 BY = 252.0
@@ -427,24 +446,40 @@ s.junction(169.5, BY)                                  # the bias node -> both g
 s.wire(169.5, BY, 169.5, BY + 12)
 s.wire(169.5, BY + 12, 205, BY + 12)
 s.glabel("-BIAS", 205, BY + 12, 0)
-s.text("Bias supply: a separate bias winding (BIAS W; the drawing grounds its other end)",
-       116, 269.5, 1.15)
-s.text("-> 27 k -> diode -> 8 uF, 15 k, 8 uF at the bias node; 47 k + 27 k trimmer to ground.",
-       116, 273, 1.15)
 
-# ---- parts the drawing annotates rather than wires -------------------------
-s.sym("C", "C29", ".22u", 185, 276, lx=-2.8, ly=-5.6)
-s.sym("C", "C30", ".22u", 201, 276, lx=-2.8, ly=-5.6)
-s.text("Annotated on the drawing and drawn here without connections: C29 / "
-       "C30 0.22 uF snubbers at the HT winding.", 20, 278, 1.2)
-s.text("The 4 A mains fuse, 1 A HT fuse, standby switch and pilot lamp are "
-       "annotations too, and the 6.3 V heater", 20, 282, 1.2)
-s.text("winding is omitted — see the netlist and the sources list.", 20, 286, 1.2)
+
+# ---- 0.22 uF across each half of the HT winding, midpoint on its centre tap ---
+SY = 282.0
+s.glabel("HT_A", 36, SY, 180)
+c1, c2 = s.series_h("C", "C29", ".22u", 44, SY)
+s.wire(36, SY, c1, SY)
+c3, c4 = s.series_h("C", "C30", ".22u", 64, SY)
+s.wire(c2, SY, c3, SY)
+s.wire(c4, SY, 72, SY)
+s.glabel("HT_B", 72, SY, 0)
+s.junction(54, SY)
+s.wire(54, SY, 54, SY + 3)
+s.glabel("HT_CT", 54, SY + 3, 270)
+
+for note in [
+    "The drawing prints no channel names. Its upper pair of jacks feeds the triode with 2.7 k and .0022 µF; its lower pair feeds the triode with 820 ohm and .022 µF.",
+    "The drawing prints no pins. V2's come from the published 100 W volt chart (6550 version), V1's and V3's are worked out from its voltages, V4 to V7 follow the EL34 basing.",
+    "The choke's value is not printed. The 1 A fuse, between the first capacitor pair and the output transformer's centre tap, is left out here.",
+    "Bias W is one end of a separate bias winding; the drawing grounds the other end.",
+    "Feedback comes from the 8 ohm tap. The 5 k presence track runs from the foot of the 10 k tail to ground, with 0.1 µF from its wiper to ground.",
+    "Also on the drawing and left out here: the heaters; the pilot lamp across them; the switch contacts on the input jacks; the two-pole standby switch between the HT winding and the bridge;",
+    "and the mains side (4 A fuse, single-pole switch, 110/120/200/225/245 V selector).",
+    "The drawing marks no clockwise end on any control. Clockwise here is our reading: louder, more treble, more bass, more middle, more presence, more negative bias.",
+    "Bass and Bias are drawn as variable resistors with no strap; the strapped ends are our choice.",
+    "Capacitor voltage ratings are ours: the drawing prints none.",
+    "Not certain on the drawing: RGL1 and RGL2 (120 k or 220 k), RSL (33 k probable) and D1's type (1008 or 10D8).",
+]:
+    s.note(note)
 
 slide(psu, 0, 8.0)                      # the whole section, clear of the output grids above
 
 s.write(OUT, [
-    "Four EL34s in parallel push-pull off a silicon bridge — the 100 W head on the model 1987's front end. Heaters, PT primary and pilot lamp omitted.",
-    "Channel I is the high-treble channel and channel II the normal channel; each has a high- and a low-sensitivity jack, and the two are voiced apart at the cathode.",
+    "Four EL34s in parallel push-pull off a silicon bridge: the 100 W head on the model 1987's front end.",
+    "The two channels differ at the cathode and at the coupler; the 2.7 k channel also has .005 µF across its volume and 500 pF across its 470 k.",
 ])
 print(f"wrote {OUT}")

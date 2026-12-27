@@ -1,5 +1,5 @@
 # Printed voltage chart read directly from the published Fender "VIBRO-CHAMP
-# AA764" drawing (schematic sheet I-FD; the layout sheet repeats the same
+# AMP AA764" drawing (schematic sheet I-FD; the layout sheet repeats the same
 # tube-pin values). The drawing's notice: "Voltages read to ground with
 # electronic voltmeter. Values shown + or - 20%." Tube pins therefore get
 # 20%; the supply rails get a tighter internal target.
@@ -23,7 +23,7 @@
 # depends on the Intensity setting, which the drawing does not state, so K1B
 # and the plate above it (P1B) are reported for reference, not gated — see
 # their notes.
-source: "Fender 'VIBRO-CHAMP AA764' drawing (I-FD), printed chart: +355 V (reservoir / OT primary feed), +340 V (6V6 screen pin 4), +342 V (6V6 plate, unlabeled pin near +340 V), +21 V (6V6 cathode, pin 8, printed on both the schematic and the layout page), +320 V (preamp rail), +205 V / +1.6 V (12AX7 first stage plate and cathode), +200 V / +1.5 V (12AX7 second stage plate and cathode — the tremolo's Intensity control lands on that cathode), +170 V / +1.6 V and +340 V / +175 V (tremolo oscillator, excluded)"
+source: "Fender 'VIBRO-CHAMP AMP AA764' drawing (I-FD), printed chart: +355 V (reservoir / OT primary feed), +340 V (6V6 screen pin 4), +342 V (6V6 plate, pin 3), +21 V (6V6 cathode, pin 8, printed on both the schematic and the layout page), +320 V (preamp rail), +205 V / +1.6 V (12AX7 first stage plate and cathode), +200 V / +1.5 V (12AX7 second stage plate and cathode — the tremolo's Intensity control lands on that cathode), +170 V / +1.6 V and +340 V / +175 V (tremolo oscillator, excluded)"
 nodes:
   BP2: { chart: 340, tol_pct: 8,  note: "6V6 screen node, after the 1 kΩ · 1 W dropper (R14) — also the tremolo bottle's supply (the oscillator's 470 kΩ load and the cathode follower's plate), off-model" }
   BP3: { chart: 320, tol_pct: 8,  note: "preamp plate rail, after the 10 kΩ · 1 W dropper (R15)" }

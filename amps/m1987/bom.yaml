@@ -1,34 +1,31 @@
 # Parts list — read from the Marshall 1987 factory drawing (Unicord 70-19-11).
 # This is the plain 50 W lead head: two channels (high/low input per channel),
-# 3x ECC83 + 2x EL34, silicon rectifier. No schematic.kicad_sch is shipped with
-# this DRAFT, so designators are the drawing's functional labels (V1/V2/V3 preamp,
-# V4/V5 output); parts drawn only as annotations are listed without designators.
-notes: "Cathode-bypass and coupling capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. The Joe Piazza redraw prints the V1B/V2A bypass caps as 68 µF where this factory drawing reads 0.68 µF — the factory value is used (see the sources on this page)."
+# 3x ECC83 + 2x EL34, silicon rectifier. V1-V5 are the drawing's own numbers; the
+# other designators are ours. Parts not on our schematic have no designator.
+notes: "Cathode-bypass and coupling capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. The Joe Piazza redraw prints the V1B/V2A bypass caps as 68 µF where this factory drawing reads 0.68 µF. This page uses the factory value (see the sources on this page). The factory drawing prints values only, plus 1 W on the 10 kΩ supply resistors: every other wattage, every voltage rating, and the part types and pot tapers are ours. It names no channel either; “normal” and “bright” are our names."
 items:
   # --- input stage (V1) ---
-  - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Channel I high-treble input grid stopper" }
-  - { ref: R2s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Channel I normal input grid stopper" }
-  - { ref: R3s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Channel II high input grid stopper" }
-  - { ref: R4s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Channel II low input grid stopper" }
-  - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel I input grid leak" }
-  - { ref: RG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Channel II input grid leak" }
-  - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1A plate load (channel I)" }
-  - { ref: RL2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1B plate load (channel II)" }
-  - { ref: RK1, part: "Carbon comp resistor", value: "820 Ω · ½ W", role: "V1A cathode bias (channel I)" }
+  - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Normal channel, first (low) input grid stopper" }
+  - { ref: R2s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Normal channel, second (high) input grid stopper" }
+  - { ref: R3s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Bright channel, first (low) input grid stopper" }
+  - { ref: R4s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Bright channel, second (high) input grid stopper" }
+  - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Normal channel grid leak, at the second input jack" }
+  - { ref: RG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Bright channel grid leak, at the second input jack" }
+  - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1A plate load (normal channel)" }
+  - { ref: RL2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1B plate load (bright channel)" }
+  - { ref: RK1, part: "Carbon comp resistor", value: "820 Ω · ½ W", role: "V1A cathode bias (normal channel)" }
   - { ref: C1,  part: "Electrolytic capacitor", value: "320 µF · 6 V", role: "V1A cathode bypass" }
-  - { ref: RK2, part: "Carbon comp resistor", value: "2.7 kΩ · ½ W", role: "V1B cathode bias (channel II — the colder channel)" }
+  - { ref: RK2, part: "Carbon comp resistor", value: "2.7 kΩ · ½ W", role: "V1B cathode bias (bright channel, the colder of the two)" }
   - { ref: C2,  part: "Film capacitor", value: "0.68 µF", role: "V1B cathode bypass (partial)" }
   # --- volume controls + channel mixing ---
-  - { ref: C3,  part: "Coupling capacitor", value: "0.022 µF · 400 V", role: "V1A → channel I volume" }
-  - { ref: C4,  part: "Coupling capacitor", value: "0.0022 µF · 400 V", role: "V1B → channel II volume" }
-  - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Channel I (high-treble) volume" }
-  - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Channel II (normal) volume" }
-  - { ref: C5,  part: "Film capacitor", value: "0.005 µF", role: "Channel I bright/treble-bleed cap" }
-  - { ref: C6,  part: "Mica capacitor", value: "500 pF", role: "Channel II bright cap" }
-  - { ref: RB1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Channel I bright-network resistor" }
-  - { ref: RB2, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Channel II bright-network resistor" }
-  - { ref: RM1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Channel I mixing resistor into V2A grid" }
-  - { ref: RM2, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Channel II mixing resistor into V2A grid" }
+  - { ref: C3,  part: "Coupling capacitor", value: "0.022 µF · 400 V", role: "V1A → normal volume" }
+  - { ref: C4,  part: "Coupling capacitor", value: "0.0022 µF · 400 V", role: "V1B → bright volume" }
+  - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Normal volume" }
+  - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Bright volume" }
+  - { ref: C5,  part: "Film capacitor", value: "0.005 µF", role: "Bright cap across the bright volume, top lug to wiper" }
+  - { ref: C6,  part: "Mica capacitor", value: "500 pF", role: "Bright cap across the bright channel's mixing resistor RM2" }
+  - { ref: RM1, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Normal channel mixing resistor into V2A grid" }
+  - { ref: RM2, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Bright channel mixing resistor into V2A grid" }
   # --- second stage + cathode follower (V2) ---
   - { ref: RL3, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V2A plate load (second stage)" }
   - { ref: RK3, part: "Carbon comp resistor", value: "820 Ω · ½ W", role: "V2A cathode bias (drawing annotates a 1 kΩ variant)" }
@@ -37,7 +34,7 @@ items:
   # --- TMB tone stack ---
   - { ref: RSL, part: "Carbon comp resistor", value: "33 kΩ · ½ W", role: "Tone-stack slope resistor" }
   - { ref: C8,  part: "Mica capacitor", value: "500 pF", role: "Tone stack — treble" }
-  - { ref: VR3, part: "Potentiometer", value: "250 kΩ", role: "Treble" }
+  - { ref: VR3, part: "Potentiometer", value: "250 kΩ", role: "Treble. The second digit is filled in on the drawing, so it could also be 280 kΩ" }
   - { ref: C9,  part: "Film capacitor", value: "0.022 µF · 400 V", role: "Tone stack — bass" }
   - { ref: VR4, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Bass" }
   - { ref: C10, part: "Film capacitor", value: "0.022 µF · 400 V", role: "Tone stack — middle" }
@@ -57,7 +54,7 @@ items:
   - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V4 grid leak, from the bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V5 grid leak, from the bias line" }
   # --- fixed-bias supply ---
-  - { ref: D1,  part: "Rectifier (bias)", value: "silicon diode", role: "Bias-supply rectifier" }
+  - { ref: D1,  part: "Rectifier (bias)", value: "10D8", role: "Bias-supply rectifier. The type is as printed on the drawing; its last character is hard to read" }
   - { ref: RBA, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Bias-supply series resistor, HT winding end → diode" }
   - { ref: RBB, part: "Carbon comp resistor", value: "15 kΩ · ½ W", role: "Bias-supply series resistor" }
   - { ref: VR6, part: "Trim potentiometer", value: "25 kΩ", role: "Bias adjust" }
@@ -70,7 +67,7 @@ items:
   - { ref: RD3, part: "Power resistor", value: "10 kΩ · 1 W", role: "Rail dropper B+4 (second stage) → B+5 (input stage)" }
   - { ref: L1,  part: "Filter choke", value: "inductance not printed", role: "Reservoir → screen-supply choke, drawn unlettered on the drawing" }
   - { ref: C17, part: "Electrolytic capacitor", value: "50 µF · 500 V", role: "Reservoir filter (B+1)" }
-  - { ref: C18, part: "Electrolytic capacitor", value: "80 µF · 500 V", role: "Reservoir filter (B+1)" }
+  - { ref: C18, part: "Electrolytic capacitor", value: "50 µF · 500 V", role: "Reservoir filter (B+1). The first digit is smudged on the drawing: 50 µF is likelier, 80 µF is possible" }
   - { ref: C19, part: "Electrolytic capacitor", value: "50 µF · 500 V", role: "Screen-node filter" }
   - { ref: C20, part: "Electrolytic capacitor", value: "50 µF · 500 V", role: "Phase-inverter-supply filter" }
   - { ref: C21, part: "Electrolytic capacitor", value: "50 µF · 350 V", role: "Second-stage-supply filter" }
@@ -88,9 +85,9 @@ items:
   # --- transformers, hardware, annotations ---
   - { ref: T1, part: "Output transformer", value: "Push-pull EL34 primary, 16/8/4 Ω secondary", role: "Output transformer" }
   - { ref: "—", part: "Power transformer", value: "Universal primary 110/120/200/225/245 V · HT + 6.3 V heaters", role: "Mains/HT transformer" }
-  - { ref: "—", part: "Fuse", value: "2 A", role: "Mains fuse (annotation)" }
-  - { ref: "—", part: "Fuse", value: "½ A", role: "HT fuse (annotation)" }
-  - { ref: "—", part: "Standby switch", value: "SPST", role: "HT standby (annotation)" }
+  - { ref: "—", part: "Fuse", value: "2 A", role: "Mains fuse, not on our drawings" }
+  - { ref: "—", part: "Fuse", value: "½ A", role: "HT fuse, between the reservoir and the feed to the choke and output transformer; not on our drawings" }
+  - { ref: "—", part: "Standby switch", value: "DPST", role: "Standby: one pole in each leg of the HT winding, ahead of the rectifier; not on our drawings" }
   - { ref: "—", part: "Pilot lamp", value: "6.3 V", role: "Panel pilot lamp (annotation)" }
   - { ref: RNFB, part: "Carbon comp resistor", value: "47 kΩ · ½ W", role: "Negative feedback from the 8 Ω tap to the tail foot; drawing annotates a 100 kΩ variant" }
   - { ref: VR7, part: "Linear potentiometer", value: "5 kΩ", role: "Presence track from tail foot to ground" }

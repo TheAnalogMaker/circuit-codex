@@ -25,7 +25,7 @@
 #     82K; the .1-200-fed grid is pin 7 and its plate pin 6 carries the 100K;
 #     cathodes 3 and 8 strapped to the 470.
 #   V3 (7025): recovery plate pin 1 (+270 V, the .003 eyelet), recovery grid
-#     pin 2 (to the reverb input jack); mix plate pin 6 (the .1 eyelet), mix
+#     pin 2 (to the REVERB OUTPUT jack); mix plate pin 6 (the .1 eyelet), mix
 #     grid pin 7 (from the 470K/220K node); cathodes 3 and 8 on [E].
 #   V4 (12AT7 driver): plates 1-6, grids 2-7, cathodes 3-8 strapped; the
 #     reverb transformer's BLUE lead to pin 6.
@@ -33,7 +33,9 @@
 #     (+2.5 V); lamp-driver grid 7 is the phase-shift node between the two .01s.
 #   V1/V2 (7025): input stage on 1/2/3 (slope-resistor plate on pin 1), second
 #     stage on 6/7/8 (the .047 / .02 plate on pin 6), cathode 8 on [A].
-#   6L6GC: BROWN to the left valve's plate, BLUE to the right valve's; each
+#   6L6GC: the left valve (V8 here) has the BROWN plate lead and is driven from
+#     the PI's pin 6 (100K); the right valve (V7) has BLUE and is driven from
+#     pin 1 (82K) by a RED lead. Each
 #     socket carries its own 470 Ω · 1 W (pin 6 tie → screen pin 4) and 1.5 kΩ
 #     (pin 1 tie → grid pin 5), drawn here beside the socket.
 #
@@ -50,28 +52,30 @@ board:
   cols: 67
   title: "AB763 Super Reverb-style · eyelet board layout"
 
-# The heater circuits this drawing establishes against the amplifier's own
-# sheet — the 5 V rectifier filament only. The source for it is the
-# SUPER-REVERB-AMP AB763 schematic, which draws the 5 V winding as an explicit
-# two-terminal secondary landing on the rectifier while it only ARROWS the
-# 6.3 V chain, "TO ALL 6.3V HEATERS AND PILOT LIGHT". The 6.3 V daisy below
-# therefore stays undeclared and the drawing keeps its "not established"
-# markers for it.
-# This is a READ PENDING, not a missing drawing: the C-FD layout page for this
-# circuit is published and is cited in meta.yaml — it is the source for the
-# part order and the socket leads read above — but the copy read for this board
-# does not resolve the 6.3 V legs socket by socket. Replace this key with a
-# full `heaters:` declaration once a copy that does is read.
-heaters_pending: >-
-  The C-FD layout page for the Super Reverb AB763 is published and is this
-  board's source for its part order and socket leads, but the copy read
-  (3299 x 2551, cross-checked against a 2182 x 1394 capture) does not resolve
-  the 6.3 V heater legs socket by socket, and the circuit drawing only arrows
-  the chain "TO ALL 6.3V HEATERS AND PILOT LIGHT". A copy of the layout page
-  carrying those legs legibly is what clears these sockets. The 5 V rectifier
-  circuit is declared from the circuit drawing, which draws that winding.
-
 heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary: a GREEN pair with a grounded GREEN-YELLOW centre tap"
+    grounded_leg: winding-ct
+    winding_ct: T1.green-yellow
+    source: >-
+      Fender "SUPER REVERB-AMP AB763" LAYOUT (C-FD): both GREEN leads run to the
+      pilot light, whose leads are lettered "to all 6.3 volt heaters", and the
+      GREEN-YELLOW centre tap meets the RED-YELLOW one and goes to ground. At all
+      six small sockets a link ties pins 4 and 5, which is the 6.3 V arrangement
+      and leaves pin 9 as the other leg. The page draws pin 9 of those sockets and
+      pins 2 and 7 of both 6L6GCs with no heater lead, so the return on pin 9 and
+      the order along the socket row are this drawing's own. The schematic
+      (C-FD) draws the same winding with its centre tap grounded.
+    sockets:
+      V8: { feed: [7], return: [2] }
+      V7: { feed: [7], return: [2] }
+      V6: { feed: [4, 5], return: [9] }
+      V5: { feed: [4, 5], return: [9] }
+      V3: { feed: [4, 5], return: [9] }
+      V4: { feed: [4, 5], return: [9] }
+      V2: { feed: [4, 5], return: [9] }
+      V1: { feed: [4, 5], return: [9] }
   - id: h5
     volts: 5.0
     winding: "5 V rectifier-filament secondary"
@@ -79,8 +83,7 @@ heaters:
     source: >-
       SUPER-REVERB-AMP AB763 schematic (C-FD): TR1's topmost secondary is a
       two-terminal winding whose ends are the GZ34's two heater connections,
-      with +465 V taken from the end carrying the cathode (the 470 Ω 1 W bias
-      tap leaves the same node). The GZ34's cathode is strapped to the heater
+      with +465 V taken from the end carrying the cathode. The GZ34's cathode is strapped to the heater
       at pin 8 inside the envelope — Mullard letters that pin "h,k", GE prints
       "Pin 8 — Heater and Cathode" — so the winding lands on pins 2 and 8, the
       B+ leaves on 8, and neither leg is grounded because the winding floats at
@@ -90,7 +93,7 @@ heaters:
       and this amplifier's own schematic, not on that sibling sheet.
     sockets:
       V9: { feed: [2], return: [8] }   # GZ34 — 5 V across the two heater pins, B+ out of 8
-caption: "Redrawn from the published Fender 'SUPER REVERB-AMP AB763' layout drawing (C-FD) — the board's components in the order the drawing shows them, above the socket row it draws beneath the board: GZ34 · two 6L6GC · 12AT7 phase inverter · 12AX7 tremolo · 7025 reverb recovery and mix · 12AT7 reverb driver · vibrato 7025 · normal 7025. Both channels' tone stacks, the reverb send and reverb-mix parts, the tremolo's phase-shift parts and the phase inverter's input and feedback parts are drawn where the sheet mounts them, and the controls sit in the control row above the board in the sheet's order. Each output valve's 470 Ω · 1 W screen resistor and 1.5 kΩ grid stopper are drawn beside its socket, where the sheet mounts them. Not on the board, as the sheet shows: the filter cans, reservoir bleeders, rail droppers and choke in the chassis; the bias rectifier and filter in the bias sub-box, and the 27 kΩ bias leg on the bias control; the 100 kΩ speed resistor on the Speed control and the 6.8 kΩ bleed on the Normal Bass control; the bright capacitors at their switches; the 68 kΩ stoppers and 1 MΩ leaks at the input jacks; the 220 kΩ recovery grid leak at the reverb jacks; and the tremolo's neon-and-photoresistor optocoupler, which is not drawn. The feedback node's 100 Ω to ground, the second 220 kΩ into the phase inverter's mixing node and the whole tremolo group are drawn where the sheet mounts them: the oscillator's 220 kΩ plate load and .02 / .01 / .01 ladder, the two 1 MΩ and the 2.2 MΩ from the bias supply meeting at the footswitch junction, and the lamp driver's 10 MΩ, neon feed resistor, cathode resistor and bypass capacitor. The GZ34's own 5 V filament winding is drawn as the schematic shows it — a two-terminal secondary landing on the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside it (the rectifier is indirectly heated, but its cathode is strapped to the heater inside the envelope). The 6.3 V heater chain (green twisted pair, PT → pilot lamp → the two 6L6GC output tubes → 12AT7 PI → 12AT7 reverb driver → 12AX7 tremolo → the two 12AX7 mix/recovery and vibrato/normal preamp tubes) is drawn in the daisy order the sibling entries use and is NOT established here: the sheet arrows it \"TO ALL 6.3 VOLT HEATERS\". Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 'SUPER REVERB-AMP AB763' layout drawing (C-FD) — the board's components in the order the drawing shows them, above the socket row it draws beneath the board: GZ34 · two 6L6GC · 12AT7 phase inverter · 12AX7 tremolo · 7025 reverb recovery and mix · 12AT7 reverb driver · vibrato 7025 · normal 7025. Both channels' tone stacks, the reverb send and reverb-mix parts, the tremolo's phase-shift parts and the phase inverter's input and feedback parts are drawn where the sheet mounts them, and the controls sit in the control row above the board in the sheet's order. Each output valve's 470 Ω · 1 W screen resistor and 1.5 kΩ grid stopper are drawn beside its socket, where the sheet mounts them. Not on the board, as the sheet shows: the filter cans, reservoir bleeders, rail droppers and choke in the chassis; the bias rectifier and filter in the bias sub-box, and the 27 kΩ bias leg on the bias control; the 100 kΩ speed resistor on the Speed control and the 6.8 kΩ bleed on the Normal Bass control; the bright capacitors at their switches; the 68 kΩ stoppers and 1 MΩ leaks at the input jacks; the 220 kΩ recovery grid leak at the reverb jacks; and the tremolo's neon-and-photoresistor optocoupler, which is not drawn. The feedback node's 100 Ω to ground, the second 220 kΩ into the phase inverter's mixing node and the whole tremolo group are drawn where the sheet mounts them: the oscillator's 220 kΩ plate load and .02 / .01 / .01 ladder, the two 1 MΩ and the 2.2 MΩ from the bias supply meeting at the footswitch junction, and the lamp driver's 10 MΩ, neon feed resistor, cathode resistor and bypass capacitor. The GZ34's own 5 V filament winding is drawn as the schematic shows it — a two-terminal secondary landing on the rectifier's heater pins 2 and 8, the B+ leaving pin 8 beside it (the rectifier is indirectly heated, but its cathode is strapped to the heater inside the envelope). The 6.3 V heaters: both green leads go to the pilot lamp, the green-yellow centre tap goes to ground, and pins 4 and 5 are joined at each small tube, all as the drawing shows. From the lamp it only letters 'to all 6.3 volt heaters', so the order along the row, the return on pin 9 and the single return line below the sockets, with its joints, are ours. The drawing also shows an extension speaker jack, a contact on the main speaker jack that shorts the winding when nothing is plugged in, the fuse, the ground switch with its 0.047 µF · 600 V capacitor, the AC outlet and the AC switch; none of these is drawn here. It gives no direction for the bias control: clockwise for a more negative bias is ours. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'SUPER REVERB-AMP AB763' LAYOUT drawing (C-FD, Fender Electric Instrument Company, Fullerton) — read from Schematic Heaven's 300 ppi scan (3299 × 2551), cross-checked against the EL34World capture (2182 × 1394)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_super_reverb_ab763_layout.pdf"
@@ -193,6 +196,7 @@ offboard:
   - { id: PL1, kind: part, glyph: lamp, edge: left, at: 1.6, label: "Pilot lamp" }
   # --- chassis parts above the board's left end (the sheet draws none of
   #     them on the board: the rail eyelets run by leads to the chassis) ---------
+  - { id: SWSTBY, ref: SWSTBY, kind: part, edge: top, at: -2.2, label: "Standby switch" }
   - { id: T2,  ref: T2, kind: choke, edge: top,    at: 0.6,  label: "Choke" }
   - { id: T3,  ref: T3, kind: xfmr,  edge: top,    at: 3.4,  label: "Output trans" }
   - { id: VRBIAS, ref: VRBIAS, kind: pot, edge: top, at: 5.0, label: "Bias" }
@@ -213,20 +217,20 @@ offboard:
   - { id: JN,  kind: jack, edge: top, at: 65, label: "Normal in" }
   # --- the socket row, with the output valves' socket-mounted resistors ------
   - { id: V9,  ref: V9, kind: tube,  edge: bottom, at: 2,    label: "V9 · GZ34" }
-  - { id: RS1, ref: RS1, kind: part, edge: bottom, at: 4.3,  label: "RS1" }
-  - { id: V7,  ref: V7, kind: tube,  edge: bottom, at: 6,    label: "V7 · 6L6GC" }
-  - { id: RST1, ref: RST1, kind: part, edge: bottom, at: 7.7, label: "RST1" }
-  - { id: RS2, ref: RS2, kind: part, edge: bottom, at: 9.4,  label: "RS2" }
-  - { id: V8,  ref: V8, kind: tube,  edge: bottom, at: 11.1, label: "V8 · 6L6GC" }
-  - { id: RST2, ref: RST2, kind: part, edge: bottom, at: 12.8, label: "RST2" }
+  - { id: RS2, ref: RS2, kind: part, edge: bottom, at: 4.15,  label: "RS2" }
+  - { id: V8,  ref: V8, kind: tube,  edge: bottom, at: 6,    label: "V8 · 6L6GC" }
+  - { id: RST2, ref: RST2, kind: part, edge: bottom, at: 7.85, label: "RST2" }
+  - { id: RS1, ref: RS1, kind: part, edge: bottom, at: 9.25,  label: "RS1" }
+  - { id: V7,  ref: V7, kind: tube,  edge: bottom, at: 11.1, label: "V7 · 6L6GC" }
+  - { id: RST1, ref: RST1, kind: part, edge: bottom, at: 12.95, label: "RST1" }
   - { id: V6,  ref: V6, kind: tube,  edge: bottom, at: 15.3, label: "V6 · 12AT7 PI" }
   - { id: SPK, kind: jack, edge: bottom, at: 18.0, label: "Spkr" }
   - { id: V5,  ref: V5, kind: tube,  edge: bottom, at: 24.5, label: "V5 · 12AX7 trem", label_nudge: [0, 12] }   # caption clear of the lamp driver's cathode lead passing under the socket
   - { id: V3,  ref: V3, kind: tube,  edge: bottom, at: 34.5, label: "V3 · 7025 rev/mix", label_nudge: [0, 16] }   # caption start clear of the heater pairs passing the socket
   - { id: JVP, kind: jack, edge: bottom, at: 37.5, label: "Vib pedal" }
   - { id: JRP, kind: jack, edge: bottom, at: 39.5, label: "Rev pedal" }
-  - { id: JRO, kind: jack, edge: bottom, at: 41.5, label: "Rev out" }
-  - { id: JRI, kind: jack, edge: bottom, at: 43.5, label: "Rev in" }
+  - { id: JRIN, kind: jack, edge: bottom, at: 41.5, label: "Rev input" }
+  - { id: JROUT, kind: jack, edge: bottom, at: 43.5, label: "Rev output" }
   - { id: V4,  ref: V4, kind: tube,  edge: bottom, at: 46,   label: "V4 · 12AT7 rev drv" }
   - { id: T4,  ref: T4, kind: xfmr,  edge: bottom, at: 49,   label: "Reverb trans" }
   - { id: V2,  ref: V2, kind: tube,  edge: bottom, at: 53.5, label: "V2 · 7025 vib" }
@@ -244,7 +248,7 @@ bus:
 runs:
   # --- mixing corner and tremolo, re-laid 2026-09-11 with the eight parts the
   #     layout page mounts ------------------------------------------------------
-  - { from: RS2.a, to: RTO2.a, color: red, via: [[9.3, 1.6], [22.08, 1.62]] }
+  - { from: RS1.a, to: RTO2.a, color: red, via: [[9.3, 1.6], [22.08, 1.62]] }
   - { from: RTO2.a, to: T4.red, color: red, via: [[22.4, 1.28], [34.668, 1.138], [48.83, 1.38]] }
   - { from: RFB1.a, to: CPIB.a, via: [[18, -0.17], [10, -0.17]] }
   - { from: RFB1.b, to: [1.45, 18] }
@@ -255,19 +259,19 @@ runs:
   - { from: V5.pin8, to: RKTO2.a, via: [[25.85, 2.07], [25.85, 2.33], [19.5, 2.33], [19.5, 0.3]] }
   - { from: V5.pin6, to: RTO10.a, via: [[24.93, 1.52], [21.5, 1.52], [21.5, 0.3]] }
   - { from: V5.pin1, to: RTO2.b, via: [[22.7, 2.19], [22.7, 1.1], [25, 1.1]] }
-  - { from: VRSPD.lug3, to: CTO2.a }
+  - { from: VRSPD.lug3, to: CTO2.a, color: blue }
   - { from: VRSPD.lug2, to: VRSPD.lug1 }
-  - { from: V5.pin7, to: CTO2.b, via: [[26.5, 1.93], [26.5, 0.3]] }
+  - { from: V5.pin7, to: CTO2.b, color: white, via: [[26.5, 1.93], [26.5, 0.3]] }
   - { from: V5.pin2, to: RTOG2.a, via: [[23, 2.07], [23, 1.7], [26, 1.7]] }
   - { from: RTOG2.b, to: RTOG1.b }
-  - { from: RTOG2.b, to: JVP.tip, via: [[27.4, 1.3], [37.5, 1.3]] }
-  - { from: RTOG3.a, to: VRBIAS.lug3, via: [[28.3, -0.78], [5.2, -0.78]] }
+  - { from: RTOG2.b, to: JVP.tip, color: blue, via: [[27.4, 1.3], [37.5, 1.3]] }
+  - { from: RTOG3.a, to: VRBIAS.lug3, color: white, via: [[28.3, -0.78], [5.2, -0.78]] }
   - { from: CKTO1.a, to: RKTO1.a }
   - { from: V5.pin3, to: CKTO1.a, via: [[23.3, 1.93], [23.3, 1.58], [28.5, 1.58], [28.5, 0.3]] }
   - { from: CKTO1.b, to: [1.45, 29] }
   - { from: RKTO1.b, to: [1.45, 30] }
   - { from: VRINT.lug3, to: CCD1.b, via: [[19.56, -0.725], [35.923, -0.749]] }
-  - { from: VRINT.lug3, to: RMIXV.a, via: [[19.423, -0.62], [17, -0.62]] }
+  - { from: VRINT.lug3, to: RMIXV.a, color: yellow, via: [[19.423, -0.62], [17, -0.62]] }
   - { from: VRINT.lug1, to: [1.45, 18.6], via: [[19.2, -0.44], [18.6, -0.44], [18.6, 1.3]] }
   # === power transformer HT → GZ34 rectifier (annotation layer) =============
   # The two YELLOW leads are the 5 V rectifier-filament winding. The GZ34 is
@@ -275,18 +279,20 @@ runs:
   # winding lands on pins 2 and 8 and the B+ lead leaves pin 8 beside it.
   - { from: T1.red1, to: V9.pin4, via: [[1.5, 0.32]] }
   - { from: T1.red2, to: V9.pin6, via: [[2.7, 0.58]] }
-  - { from: T1.red-yellow, to: [1.45, 1.4], via: [[0.5, 1.25]] }
-  - { from: T1.yellow1, to: V9.pin2, via: [[0.55, 1.45], [1.1, 2.15]] }
-  - { from: T1.yellow2, to: V9.pin8, via: [[-0.15, 1.85], [0.5, 2.68], [3.1, 2.68]] }
-  - { from: V9.pin8, to: [0, 0], color: red, via: [[1.6, 1.2]] }
+  - { from: T1.red-yellow, to: [1.45, 1.4], via: [[-1.3, 0.419], [0.5, 0.74], [0.95, 1.2]] }
+  - { from: T1.yellow1, to: V9.pin2, via: [[-1.45, 0.471], [0.55, 1.45], [1.1, 2.15]] }
+  - { from: T1.yellow2, to: V9.pin8, via: [[-1.6, 0.529], [-0.15, 1.85], [0.5, 2.68], [3.1, 2.68]] }
+  - { from: V9.pin8, to: [1, 0], color: red, via: [[3.0, 1.75], [1.2, 1.62], [0.4, 1.32]] }   # the +465 V eyelet, ahead of the standby switch
+  - { from: [1, 0], to: SWSTBY.a, via: [[-0.5, 0.62], [-0.5, 0.3], [-2.57, -0.1]] }
+  - { from: SWSTBY.b, to: [0, 0], via: [[-1.2, -0.38]] }   # after it: the choke's input and the output transformer's centre tap
 
-  # === rails: +465 V → choke → +460 V [B] → droppers → +450 V [C], +410 V [D]
-  - { from: [0, 0], to: T2.1, color: red }
-  - { from: T2.2, to: [0, 1], color: red, via: [[0.534, -0.538]] }
-  - { from: [0, 1], to: RD1.a, color: red, via: [[1, -0.62], [8.8, -0.62]] }
-  - { from: T3.red, to: [0, 1], color: red, via: [[3.4, -0.45], [1.3, -0.45]] }
+  # === rails: +465 V (output transformer centre tap) → choke → +460 V [B] → droppers → +450 V [C], +410 V [D]
+  - { from: [0, 0], to: T2.1, color: black }
+  - { from: T2.2, to: [0, 1], color: black, via: [[0.534, -0.538]] }
+  - { from: [0, 1], to: RD1.a, color: yellow, via: [[1, -0.62], [8.8, -0.62]] }
+  - { from: T3.red, to: [0, 0], color: red, via: [[3.4, -0.4], [1.6, -0.4], [0.55, -0.12]] }
   - { from: RD1.b, to: RD2.a }
-  - { from: RD1.b, to: RLPB.a, via: [[9.6, -0.48], [4.6, -0.48]] }
+  - { from: RD1.b, to: RLPB.a, color: brown, via: [[9.6, -0.48], [4.6, -0.48]] }
   - { from: RLPB.a, to: RLPA.a, via: [[4, -0.28], [7, -0.28]] }
   - { from: RD2.b, to: RLD1.a, color: red, via: [[11.8, -0.52], [38, -0.52]] }
   - { from: RLD1.a, to: RLR1.a }
@@ -295,8 +301,8 @@ runs:
   - { from: RLV1.a, to: RLN2.a, color: red, via: [[49, -0.52], [60, -0.52]] }
   - { from: RLN2.a, to: RLN1.a }
   # +460 V [B] to the screens, the tremolo plate load and the reverb transformer
-  - { from: [0, 1], to: RS1.a, color: red, via: [[1.4, 0.611], [1.169, 1.62], [3.6, 1.62]] }
-  - { from: RS1.a, to: RS2.a, color: red, via: [[4.2, 1.6], [8.7, 1.6]] }
+  - { from: [0, 1], to: RS2.a, color: red, via: [[1.4, 0.611], [1.169, 1.62], [3.6, 1.62]] }
+  - { from: RS2.a, to: RS1.a, color: red, via: [[4.2, 1.6], [8.7, 1.6]] }
 
   # === output stage: grid lines, socket-mounted stoppers and screens ========
   - { from: RLPB.b, to: C2.a }
@@ -305,18 +311,18 @@ runs:
   - { from: RGL1.b, to: C1.b, via: [[6, -0.14], [8, -0.14]] }
   - { from: RLPA.b, to: C1.a }
   - { from: RGL2.a, to: VRBIAS.lug2, via: [[5.5, 0.85], [5.6, -0.5], [5, -0.92]] }
-  - { from: RGL1.b, to: RST1.b, via: [[6.5, 0.3], [6.5, 1.3], [8.09, 1.3]] }
-  - { from: C2.b, to: RST2.b, via: [[3.5, 0.3], [3.5, 1.2], [13.36, 1.2]] }
+  - { from: RGL1.b, to: RST1.b, color: red, via: [[6.5, 0.3], [6.5, 1.13], [13.36, 1.13]] }   # the 82K side drives the right-hand 6L6GC
+  - { from: C2.b, to: RST2.b, via: [[3.5, 0.3], [3.5, 1.22], [8.09, 1.22]] }                # the 100K side drives the left-hand one
   - { from: RST1.a, to: V7.pin5 }
   - { from: RST2.a, to: V8.pin5 }
   - { from: RS1.b, to: V7.pin4 }
   - { from: RS2.b, to: V8.pin4 }
-  - { from: V7.pin8, to: [1.45, 6.7], via: [[6.7, 1.8]] }
-  - { from: V8.pin8, to: [1.45, 11.8], via: [[11.8, 1.8]] }
-  - { from: T3.brown, to: V7.pin3, via: [[2.739, -0.228], [2.577, 0.919], [3.3, 1.3], [5, 1.3], [5.2, 1.7]] }
-  - { from: T3.blue, to: V8.pin3, via: [[3.7, -0.56], [9.5, -0.56], [9.5, 1.7]] }
+  - { from: V8.pin8, to: [1.45, 6.7], via: [[6.7, 1.8]] }
+  - { from: V7.pin8, to: [1.45, 11.8], via: [[11.8, 1.8]] }
+  - { from: T3.brown, to: V8.pin3, color: brown, via: [[2.739, -0.228], [2.577, 0.919], [3.3, 1.3], [5, 1.3], [5.2, 1.7]] }
+  - { from: T3.blue, to: V7.pin3, color: blue, via: [[3.7, -0.56], [9.5, -0.56], [9.5, 1.7]] }
   - { from: T3.green, to: SPK.tip, via: [[4, -0.4], [17.4, -0.4], [17.4, 1.9]] }
-  - { from: SPK.sleeve, to: [1.45, 18.5] }
+  - { from: SPK.sleeve, to: [1.45, 18.5] }   # the page draws no ground at the jack; the schematic grounds this end of the winding
 
   # === phase inverter ======================================================
   - { from: C2.a, to: V6.pin6, via: [[3, 2.35], [16.3, 2.35], [16.3, 1.6]] }
@@ -340,7 +346,7 @@ runs:
   - { from: V3.pin8, to: RKE.a, via: [[35.6, 2.15], [35.6, 1.6], [32.8, 1.6], [32.8, 0.3]] }
   - { from: CKE.b, to: [1.45, 31] }
   - { from: RKE.b, to: [1.45, 32] }
-  - { from: VRREV.lug2, to: RMR.a, via: [[33.651, -0.536]] }
+  - { from: VRREV.lug2, to: RMR.a, color: brown, via: [[33.651, -0.536]] }
   - { from: RMR2.a, to: RGD1.a }
   - { from: V3.pin7, to: RGD1.a, via: [[35.5, 1.8], [35.5, 0.3]] }
   - { from: RMR2.b, to: [1.45, 34] }
@@ -350,10 +356,10 @@ runs:
   - { from: V3.pin6, to: CCD1.a, via: [[36.5, 1.6], [37, 1.3]] }
   - { from: RLR1.b, to: CCR1.a }
   - { from: V3.pin1, to: RLR1.b, via: [[33.9, 2.78], [38.6, 2.78], [38.6, 1.3]] }
-  - { from: CCR1.b, to: VRREV.lug3, via: [[37.461, 0.174]] }
+  - { from: CCR1.b, to: VRREV.lug3, color: yellow, via: [[37.461, 0.174]] }
   - { from: VRREV.lug1, to: [1.45, 30.6], via: [[31.286, -0.79], [30.6, -0.55]] }
-  - { from: JRI.tip, to: V3.pin2, via: [[42.7, 2.9], [33.4, 3.45]] }
-  - { from: JRP.tip, to: JRI.tip, via: [[39.5, 2.75], [43.5, 2.75]] }
+  - { from: JROUT.tip, to: V3.pin2, via: [[42.7, 2.9], [33.4, 3.45]] }
+  - { from: JRP.tip, to: JROUT.tip, via: [[39.5, 2.75], [43.5, 2.75]] }
 
   # === reverb driver (V4, paralleled) and the shared [A] cathode ============
   - { from: CKRD.a, to: RKRD.a }
@@ -370,7 +376,7 @@ runs:
   - { from: RGRD.b, to: [1.45, 45] }
   - { from: V4.pin1, to: T4.blue, via: [[45.2, 2.3], [44.91, 1.52], [48.81, 1.52]] }
   - { from: V4.pin6, to: T4.blue, via: [[47.557, 1.879]] }
-  - { from: T4.green, to: JRO.tip, via: [[48.6, 2.9], [41.5, 2.9]] }
+  - { from: T4.green, to: JRIN.tip, via: [[48.6, 2.9], [41.5, 2.9]] }
   - { from: T4.black, to: [1.45, 49.6] }
   - { from: CCV2.a, to: RLV2.b }
   - { from: V2.pin6, to: RLV2.b, via: [[53.9, 1.6], [48.4, 1.3]] }
@@ -380,15 +386,13 @@ runs:
   # === vibrato channel ======================================================
   - { from: RLV1.b, to: CTV.a }
   - { from: V2.pin1, to: RLV1.b, via: [[52.9, 2.25], [49.5, 1.6]] }
-  - { from: CTV.b, to: VRTV.lug3, via: [[46.386, 0.285]] }
+  - { from: CTV.b, to: VRTV.lug3, color: white, via: [[46.386, 0.285]] }
   - { from: CBV2.a, to: CBV.a }
-  - { from: CBV2.b, to: VRMV.lug3, via: [[47.927, -0.15], [39.8, -0.861]] }
-  - { from: CBV.b, to: VRBV.lug3, via: [[43.505, -1.111], [38.337, -1.399]] }
+  - { from: CBV2.b, to: VRMV.lug2, color: blue, via: [[47.927, -0.15], [39.8, -0.861]] }
+  - { from: CBV.b, to: VRBV.lug2, color: brown, via: [[43.505, -1.111], [38.337, -1.399]] }
   - { from: VRTV.lug2, to: VRVV.lug3, via: [[43.5, -0.8], [46.53, -0.8]] }
-  - { from: VRTV.lug1, to: VRBV.lug3, via: [[43.7, -0.84], [41.002, -0.773], [36.32, -0.78]] }
-  - { from: VRBV.lug2, to: VRBV.lug3 }
-  - { from: VRBV.lug1, to: VRMV.lug3, via: [[36.946, -0.98], [39.89, -0.62]] }
-  - { from: VRMV.lug2, to: VRMV.lug3 }
+  - { from: VRTV.lug1, to: VRBV.lug2, via: [[43.7, -0.84], [41.002, -0.773], [36.32, -0.78]] }
+  - { from: VRBV.lug1, to: VRMV.lug2, via: [[36.946, -0.98], [39.89, -0.62]] }
   - { from: VRMV.lug1, to: [1.45, 39.6], via: [[39.816, -0.56]] }
   - { from: VRVV.lug1, to: [1.45, 46.6], via: [[46.94, -0.92]] }
   - { from: VRVV.lug2, to: V2.pin7, via: [[47.1, -0.864], [51.4, -0.62], [51.4, 1.7], [54.2, 1.7]] }
@@ -396,7 +400,7 @@ runs:
   - { from: V2.pin3, to: CKV1.a, via: [[54.5, 1.628], [54.5, 0.3]] }
   - { from: CKV1.b, to: [1.45, 55] }
   - { from: RKV1.b, to: [1.45, 56] }
-  - { from: JV.tip, to: V2.pin2, via: [[50.126, -0.4], [49.589, -0.028], [49.916, 2.05], [52.8, 2.05]] }
+  - { from: JV.tip, to: V2.pin2, color: red, via: [[50.126, -0.4], [49.589, -0.028], [49.916, 2.05], [52.8, 2.05]] }
 
   # === normal channel =======================================================
   - { from: CKN1.a, to: RKN1.a }
@@ -408,31 +412,56 @@ runs:
   - { from: CCN2.b, to: RMD1.a, via: [[59, -0.28], [15, -0.28]] }
   - { from: RLN1.b, to: CTN.a }
   - { from: V1.pin1, to: RLN1.b, via: [[62.6, 1.958], [61.747, 1.6]] }
-  - { from: CTN.b, to: VRTN.lug3, via: [[59.057, -0.561]] }
+  - { from: CTN.b, to: VRTN.lug3, color: white, via: [[59.057, -0.561]] }
   - { from: CBN2.a, to: CBN.a }
-  - { from: CBN2.b, to: VRBN.lug1, via: [[59.231, -0.113]] }
-  - { from: CBN.b, to: VRBN.lug3, via: [[61.188, 0.297]] }
+  - { from: CBN2.b, to: VRBN.lug1, color: blue, via: [[59.231, -0.113]] }
+  - { from: CBN.b, to: VRBN.lug2, color: brown, via: [[61.188, 0.297]] }
   - { from: VRTN.lug2, to: VRVN.lug3, via: [[58, -0.837], [59.688, -0.609]] }
-  - { from: VRTN.lug1, to: VRBN.lug3, via: [[56.709, -0.439], [54.42, -0.81]] }
-  - { from: VRBN.lug2, to: VRBN.lug3 }
+  - { from: VRTN.lug1, to: VRBN.lug2, via: [[56.709, -0.439], [54.42, -0.81]] }
   - { from: VRVN.lug1, to: [1.45, 61.2], via: [[61.228, -0.519]] }
   - { from: VRVN.lug2, to: V1.pin7, via: [[61.5, -0.62], [64.4, -0.62], [64.4, 1.9]] }
-  - { from: JN.tip, to: V1.pin2, via: [[66.6, -0.4], [66.6, 2.2], [62.485, 2.2]] }
+  - { from: JN.tip, to: V1.pin2, color: red, via: [[66.6, -0.4], [66.6, 2.2], [62.485, 2.2]] }
 
-  # === 6.3 V heater chain (green twisted pair) ===================================
-  # PT green pair → pilot lamp → V7 → V8 → V6 → V4 → V5 → V3 → V2 → V1, in the
-  # same daisy order amps/ab763 and amps/ab763-twin both use for this platform
-  # (the GZ34 is indirectly 5V-heated, off this chain).
-  - { from: T1.green, to: PL1.a, style: twisted }
-  - { from: PL1.b, to: V7.pin7, style: twisted, via: [[-1.2, 3.6], [6, 3.6]] }
-  - { from: V7.pin2, to: V8.pin7, style: twisted, via: [[12, 3.6], [17, 3.6]] }
-  - { from: V8.pin2, to: V6.pin4, style: twisted, via: [[17, 3.62], [25, 3.62]] }
-  - { from: V6.pin5, to: V4.pin4, style: twisted, via: [[25, 3.62], [35, 3.62]] }
-  - { from: V4.pin5, to: V5.pin4, style: twisted, via: [[35, 3.64], [42, 3.64]] }
-  - { from: V5.pin5, to: V3.pin4, style: twisted, via: [[42, 3.64], [52, 3.64]] }
-  - { from: V3.pin5, to: V2.pin4, style: twisted, via: [[52, 3.64], [62, 3.64]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[62, 3.64], [73, 3.64]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
+  # === 6.3 V heater chain ====================================================
+  # The page takes both GREEN leads to the pilot light and the GREEN-YELLOW
+  # centre tap to ground with the RED-YELLOW one; from the lamp it only letters
+  # "to all 6.3 volt heaters". The strap between pins 4 and 5 is drawn on all six
+  # small sockets. The order along the row and the pin 9 return are ours.
+  - { from: T1.green1, to: PL1.a, style: heater }
+  - { from: T1.green2, to: PL1.b, style: heater, via: [[-1.75, 0.9], [-1.75, 1.6]] }
+  - { from: T1.green-yellow, to: [1.45, -0.4], color: green-yellow, via: [[-1.55, 1.3]] }
+  - { from: PL1.a, to: V8.pin7, style: heater, via: [[-1.2, 3.62], [6, 3.62]] }
+  - { from: V8.pin7, to: V7.pin7, style: heater, via: [[6, 3.62], [11.1, 3.62]] }
+  - { from: V7.pin7, to: V6.pin4, style: heater, via: [[11.1, 3.62], [15.3, 3.62]] }
+  - { from: V6.pin4, to: V5.pin4, style: heater, via: [[15.3, 3.62], [24.5, 3.62]] }
+  - { from: V5.pin4, to: V3.pin4, style: heater, via: [[24.5, 3.62], [34.5, 3.62]] }
+  - { from: V3.pin4, to: V4.pin4, style: heater, via: [[34.5, 3.62], [46, 3.62]] }
+  - { from: V4.pin4, to: V2.pin4, style: heater, via: [[46, 3.62], [53.5, 3.62]] }
+  - { from: V2.pin4, to: V1.pin4, style: heater, via: [[53.5, 3.62], [63, 3.62]] }
+  - { from: V6.pin4, to: V6.pin5, style: heater }
+  - { from: V5.pin4, to: V5.pin5, style: heater }
+  - { from: V3.pin4, to: V3.pin5, style: heater }
+  - { from: V4.pin4, to: V4.pin5, style: heater }
+  - { from: V2.pin4, to: V2.pin5, style: heater }
+  - { from: V1.pin4, to: V1.pin5, style: heater }
+  # The other leg is drawn as one line below the sockets, with a drop from each.
+  - { from: PL1.b, to: [3.2, -1.2], style: heater }
+  - { from: [3.2, -1.2], to: [3.2, 5.05], style: heater }
+  - { from: V8.pin2, to: [3.2, 5.05], style: heater }
+  - { from: [3.2, 5.05], to: [3.2, 10.15], style: heater }
+  - { from: V7.pin2, to: [3.2, 10.15], style: heater }
+  - { from: [3.2, 10.15], to: [3.2, 16.0], style: heater }
+  - { from: V6.pin9, to: [3.2, 16.0], style: heater }
+  - { from: [3.2, 16.0], to: [3.2, 25.2], style: heater }
+  - { from: V5.pin9, to: [3.2, 25.2], style: heater }
+  - { from: [3.2, 25.2], to: [3.2, 35.2], style: heater }
+  - { from: V3.pin9, to: [3.2, 35.2], style: heater }
+  - { from: [3.2, 35.2], to: [3.2, 46.7], style: heater }
+  - { from: V4.pin9, to: [3.2, 46.7], style: heater }
+  - { from: [3.2, 46.7], to: [3.2, 54.2], style: heater }
+  - { from: V2.pin9, to: [3.2, 54.2], style: heater }
+  - { from: [3.2, 54.2], to: [3.2, 63.7], style: heater }
+  - { from: V1.pin9, to: [3.2, 63.7], style: heater }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
@@ -446,9 +475,9 @@ net_map:
   excluded_tubes:
     V5: "12AX7 tremolo oscillator — a phase-shift oscillator with no static DC operating point (excluded from netlist.cir). Its phase-shift parts are drawn on the board as the layout sheet mounts them; no signal pin is DC-checked. Its 6.3 V heater is on the twisted chain."
   anchors:
-    T3.red:   BP1    # OT primary centre tap → BP1
-    T3.blue:  BP1    # OT primary, V8 plate lead → BP1
-    T3.brown: BP1    # OT primary, V7 plate lead → BP1
+    T3.red:   BP1    # OT primary centre tap, at the choke's input: the netlist runs +465 V and +460 V as one rail
+    T3.blue:  BP1    # OT primary, V7 plate lead → BP1
+    T3.brown: BP1    # OT primary, V8 plate lead → BP1
     T4.red:   BP1    # reverb-transformer primary, B+ side → BP1 (feeds V4 via the primary DCR, RTR4)
     SPK.tip: "0"     # speaker jack — OT-secondary DCR folded into ground (NFB return reads as ground at DC)
   # DC-transparent parts the netlist omits (no discrete board resistor here):
@@ -477,5 +506,5 @@ scope:
   not_drawn:
     - { match: "CBR[NV]", why: "120 pF bright caps — the Super Reverb AB763 layout letters '120PF' at each channel's BRIGHT switch: at the switch, not on the eyelet board" }
     - { match: "R[12][nv]", why: "68 kΩ input grid stoppers — the Super Reverb AB763 layout hangs a 68K pair from each channel's jacks beside the 1 MΩ leak: at the jacks, not on the eyelet board" }
-    - { match: "C1[0-3]", why: "the filter cans (the 70 µF series pair and the two 20 µF · 525 V) — not on the eyelet board and not drawn anywhere on the Super Reverb AB763 layout sheet: its rail eyelets at the board's left end run by leads to chassis holes" }
+    - { match: "C1[0-4]", why: "the filter cans (the 70 µF series pair and the three 20 µF · 525 V) — not on the eyelet board and not drawn anywhere on the Super Reverb AB763 layout sheet: its rail eyelets at the board's left end run by leads to chassis holes" }
     - { match: "RBL[12]", why: "220 kΩ · 1 W reservoir balancing resistors — not on the eyelet board and not drawn anywhere on the Super Reverb AB763 layout sheet, like the series filter pair they belong with" }

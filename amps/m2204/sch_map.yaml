@@ -6,11 +6,12 @@ anchors:
   T2.1: BP1                # OT primary, V4 plate end — primary DCR omitted
   T2.2: BP1                # OT primary centre tap (the <B+1> rail)
   T2.3: BP1                # OT primary, V5 plate end
-  T2.4: "0"                # OT secondary hot — secondary DCR folded into ground
-                           # (R22's feedback return); mirrors layout net_map
-                           # T2.sa: '0'.
+  T2.4: "0"                # OT secondary, the 16 ohm end — secondary DCR folded into ground
+  <T2 GN 8Ω>: "0"          # OT secondary 8 ohm tap (green): the DI network and SEL2
+  <T2 YE 4Ω>: "0"          # OT secondary 4 ohm tap (yellow): R22's feedback return
+                           # and SEL2; mirrors layout net_map T2.yellow: '0'.
   T2.5: "0"                # OT secondary cold — same winding, same node;
-                           # mirrors layout net_map T2.sb: '0'.
+                           # mirrors layout net_map T2.orange: '0'.
 
 series_bridge:
   # 68 k input grid stopper: no DC grid current, so netlist node G1A runs
@@ -20,11 +21,6 @@ series_bridge:
   # Treble wiper to the Master Volume's top, no resistor. The board draws it
   # as that wire (VR3.lug2 -> VR2), so its two sheet nets are one conductor.
   R14: "link 'R14' (2204PRE.DGM) — a wire from the Treble wiper to the Master Volume, no resistor fitted"
-  # SEL2, the 16/8/4 Ω selector: in every position it joins the speaker jacks
-  # to an output-transformer secondary tap (2204PWR.DGM), the winding the
-  # netlist folds into ground. Chassis hardware the board does not draw — its
-  # secondary lead runs to the jacks through it.
-  SEL2: "speaker impedance selector (16/8/4 Ω) — in every position a closed contact from an OT secondary tap to the speaker jacks"
 
 symbols:
   # netlist RCHOKE BP1 BP2 50 Ω is the filter choke's winding DCR, not a

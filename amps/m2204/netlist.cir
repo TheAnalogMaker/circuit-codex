@@ -86,7 +86,7 @@ R19 GPIB JPI 1meg
 R16 KPI JPI 470
 R20 JPI NNFB 10k
 * Feedback node: R23 4k7 to ground, and R22 100k back to the output-transformer
-* secondary, which is at 0 V DC. The presence leg (VR6 22k through C17 0.1uF) is
+* 4 ohm tap, which is at 0 V DC. The presence leg (VR6 22k through C17 0.1uF) is
 * capacitor-blocked and carries no DC.
 R23 NNFB 0 4.7k
 R22 NNFB 0 100k
@@ -95,7 +95,7 @@ R22 NNFB 0 100k
 C15 GPIB NNFB 0.1u
 
 * --- V4 / V5 (EL34) push-pull output, fixed bias ---
-* Cathodes grounded; screens from the post-choke node through R33/R34 1k5; plates
+* Cathodes grounded; screens from the post-choke node through R33/R34 1k 5W; plates
 * at B+1 (OT primary DCR omitted). Each grid sits at the -47 V bias line through
 * its 220k leak, then a 5k6 stopper into the valve. g3 (suppressor) is tied to the
 * cathode in use; the model's node order is P G2 G1 K.
@@ -107,12 +107,12 @@ C15 GPIB NNFB 0.1u
 R24 NG4 NBIAS 220k
 C14 PPIA NG4 0.022u
 R31 NG4 G4 5.6k
-R33 BP2 SG4 1.5k
+R33 BP2 SG4 1k
 XV4 BP1 SG4 G4 0 EL34
 R25 NG5 NBIAS 220k
 C16 PPIB NG5 0.022u
 R32 NG5 G5 5.6k
-R34 BP2 SG5 1.5k
+R34 BP2 SG5 1k
 XV5 BP1 SG5 G5 0 EL34
 C18 NG4 NG5 47p
 * NOTE the -47 V modelling bias is more negative than a real 2204's measured

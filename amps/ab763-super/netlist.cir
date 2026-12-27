@@ -22,12 +22,14 @@
 * rails below it are DERIVED through the drawing's own printed droppers, so
 * their simulated values are a check on the chart rather than an input to it
 * (same choice amps/ab763-twin makes for its BC/BD pair):
-*   BP1 = +460 V — 6L6GC plates, through the output transformer (TR3, 125A9A)
-*                  primary, DCR omitted, so plate node == OT centre tap (the
-*                  chart's own +465 V is 5 V above this — merged here exactly
-*                  as amps/ab763 merges its own +415/+420 pair). Also feeds the
-*                  screens (470 Ohm-1W stoppers) and the reverb driver (through
-*                  the reverb transformer TR4, 125A20B, primary DCR).
+*   BP1 = +460 V: two points of the amplifier run here as one rail. The drawing
+*                  feeds the 6L6GC plates from +465 V, ahead of the choke (TR2),
+*                  through the output transformer (TR3, 125A9A) primary. It feeds
+*                  the screens (470 Ohm-1W stoppers) and the reverb driver
+*                  (through the reverb transformer TR4, 125A20B, primary DCR)
+*                  from +460 V, after the choke. The choke and TR3 primary DCR
+*                  are omitted, so both points are this one node, as amps/ab763
+*                  merges its own +415/+420 pair.
 *   BP1 -> 1k-1W  -> BC (printed +450 V, node [C]) — phase-inverter plate supply.
 *   BC  -> 4.7k-1W-> BD (printed +410 V, node [D]) — preamp plate supply (every
 *                  100k-loaded preamp triode below).
@@ -38,7 +40,7 @@
 * -52 V source, exactly as its AC/ripple-filtering role warrants — the wiper
 * sets the level the chart prints, and no DC flows into the grid leaks, so
 * nothing the DC solve needs depends on that divider. Likewise the reservoir (two 70 uF/350 V caps with 220k-1W balancing
-* bleeders off the standby switch): BP1 is driven at the value they produce.
+* bleeders, on the rectifier side of the standby switch): BP1 is driven at the value they produce.
 *
 * DC-open caps are MODELLED where BOTH leads land on a named DC node (the PI ->
 * output-grid coupling caps and every cathode-bypass can) so an eventual layout

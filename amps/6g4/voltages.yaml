@@ -13,15 +13,16 @@ source: "Fender 'Super-Amp' Schematic, Model 6G4 (A-FJ). Schematic page: +458
   (after the choke; screens and droppers), +456 (6L6GC plates), +430
   (phase-inverter supply), +315/+310 (phase-inverter plates), +320/+320 and
   +3.3 (vibrato pair plates and joined cathodes), +130 and +1.3 (vibrato
-  oscillator plate and cathode — excluded, reported here only), +180 and +1.5
+  oscillator plate and cathode — excluded, reported here only; the plate
+  figure's middle digit is blotted on both pages and could be an 8), +180 and +1.5
   (the oscillator's phase splitter), +170/+1.4 (both first stages, cathodes
   joined), +160 (channel 1 second stage), +120 (channel 2 second stage), +1.1
   (the second stages' joined cathodes), -55 (6L6GC fixed bias). Layout page,
-  in addition: +350 (vibrato-pair supply), +275 (oscillator and splitter
-  supply), +260 (rail A, both channels), +23 (phase-inverter cathodes)."
+  in addition: +460 (ahead of the choke), +350 (vibrato-pair supply), +275 (oscillator and splitter
+  supply), +250 (rail A, both channels), +23 (phase-inverter cathodes)."
 nodes:
   BC:   { chart: 430, tol_pct: 8, note: "phase-inverter supply, after the 4.7 kΩ · 1 W dropper from the post-choke node — printed on both pages" }
-  BA:   { chart: 260, tol_pct: 10, note: "rail A, after a 56 kΩ · 1 W dropper from the +430 V node; it feeds all four channel plate loads. Printed on the layout page only" }
+  BA:   { chart: 250, tol_pct: 10, note: "rail A, after a 56 kΩ · 1 W dropper from the +430 V node; it feeds all four channel plate loads. Printed on the layout page only" }
   BV:   { chart: 350, tol_pct: 10, note: "vibrato-pair supply, after a 56 kΩ · 1 W dropper from the post-choke node. Printed on the layout page only. Simulates a few volts high: the oscillator's own draw, which also passes through this dropper, is not modelled (see the next node)" }
   BL:   { chart: 275, tol_pct: 10, note: "supply for the oscillator's 470 kΩ and the splitter's 100 kΩ, after a second 56 kΩ · 1 W dropper. Printed on the layout page only, as a small vertical label; the units digit is the least certain glyph, and the 10% band holds any reading of it. Simulates about 9% high because the oscillator is excluded from the model and its running draw with it — about 0.3 mA on the chart's own +130 V plate reading. With a 0.31 mA sink standing in for it, this node lands at 275 V and the vibrato-pair supply at 346 V" }
   P1I:  { chart: 170, tol_pct: 20, note: "channel-1 first stage plate (V1, 100 kΩ load off rail A)" }

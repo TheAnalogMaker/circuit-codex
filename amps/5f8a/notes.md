@@ -41,6 +41,10 @@ distinction is the whole circuit:
   with the coupler. On the factory board it is a single resistor bridging one
   socket's grid pin to the next socket's — which is exactly what the schematic
   draws, and what a builder wiring from the layout sheet will find.
+- The 82 kΩ side of the inverter drives the pair on the transformer's **brown**
+  lead, the right-hand two sockets on the layout page. The 100 kΩ side drives
+  the left-hand pair, on the **blue** lead. With the green secondary lead as the
+  hot one, that pairing is what makes the feedback negative.
 - Both bottles of a pair share a plate connection to one end of the output
   transformer's primary, and both cathodes go straight to ground. Only the
   screens are individual: each has its own 470 Ω 1 W resistor to the +395 V
@@ -56,8 +60,9 @@ schematic and layout here follow the sheets:
   cathode-follower output.
 - One 0.02 µF capacitor runs from the slope resistor's foot to the node shared
   by the treble pot's **lower lug** and the bass pot.
-- The bass pot is a **rheostat** in series down the ladder, its wiper strapped
-  into the treble-lug node.
+- The bass pot is a **variable resistance** in series down the ladder. The
+  layout uses its centre and left lugs and leaves the right one bare. The strap
+  from wiper to end lug on this schematic is our addition; the circuit is the same.
 - The other 0.02 µF runs from the slope foot to the middle pot's **wiper**, so
   the Middle control slides the capacitor's injection point along a 25 kΩ leg
   that never leaves the circuit.
@@ -94,7 +99,7 @@ simplification is worth stating plainly, because it is visible on the sheet:
 The drawing runs the 10 kΩ tail's foot to the presence pot's hot lug and
 grounds the pot's cold lug, with the 56 kΩ feedback resistor and the second
 grid's 0.1 µF landing on the same foot: the schematic draws the four on one
-vertical, and the layout on one eyelet. The model carries that foot as drawn.
+vertical, and the layout on two eyelets joined under the board. The model carries that foot as drawn.
 The 56 kΩ (back to the speaker, DC ground through the output transformer) and
 the pot's 5 kΩ track are both DC returns, and simulation puts the foot at
 +12.5 V.
@@ -106,6 +111,10 @@ the cathodes. Through the drawn foot the same current would put the junction at
 41.2 V. The two tail figures are therefore shown as disputed: the page prints
 them beside the simulated +39.8 V junction and +41.1 V cathodes rather than
 bending the circuit to match.
+
+The drawing also prints +19 V and +20 V at the inverter's two grids. Both grids
+hang on 1 MΩ resistors from that same junction, so they belong to the disputed
+tail, and they are not in the comparison below.
 
 ## Verification — against the printed factory chart
 
@@ -119,8 +128,8 @@ voltmeter. The other two are the tail figures above, disputed.
 
 The I-EG sheet circulates in copies of very different quality, and its chart is
 lettered small. Every voltage on this page was read from a 693 ppi capture
-(6368 × 3218 for the schematic page); the widely mirrored copy carries the same
-sheet at 1506 × 841, roughly 100 ppi, and its chart digits do not resolve.
+(6310 × 3506 for the schematic page); the widely mirrored copy carries the same
+page at 1506 × 841, roughly 100 ppi, and its chart digits do not resolve.
 Two figures come out wrong if you read them from the coarse copy anyway:
 
 | node | coarse copy | 693 ppi |

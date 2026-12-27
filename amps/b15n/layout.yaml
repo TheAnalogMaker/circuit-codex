@@ -38,7 +38,7 @@ heaters_unsourced: >-
   derived from the factory schematic, so no factory drawing can establish its
   heater legs.
 
-caption: "A derived layout: Ampeg published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's own construction, which put each channel's Bass and Treble network on its own printed board (P.E.C.). Every value comes from the parts list, which is read from the Ampeg drawing whose title block reads \"B-15-N / U.S. PATENT 3183305\", part 591722, revision C. Transformer lead colours are the drawing's own: PT-108 red HT pair with a red-white centre tap, yellow 5 V rectifier winding, green 6.3 V heater winding; OT-214 blue and brown to the two 6L6GC plates with a red centre tap, and a green/black secondary. The OT secondary's yellow tap, the EXT. SPKR. jack J6 that normals the internal 8 ohm speaker, and the whole mains side beyond the transformer primary (POWER and POLAR. switches, the 3 A and 6 A fuses, the switched AC outlet and its two 0.047 uF capacitors) are outside this drawing. The panel pilot is drawn as the panel item it is and carries no lead here: this circuit puts P.L. straight across the transformer's mains primary, not on the heater chain, and that side of the circuit is out of scope. The 6.3 V heater chain (twisted pair, transformer to the two 6L6GCs, then the driver, then the two channel valves, with the VR7 hum balance across the line at the far end) is likewise derived: with no layout sheet its daisy order is the physical socket order. The 5AR4 is indirectly heated from the 5 V winding, off that chain. Not a trace or a dimensioned reproduction."
+caption: "A derived layout: Ampeg published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's own construction, which put each channel's Bass and Treble network on its own printed board (P.E.C.). Every value comes from the parts list, which is read from the Ampeg drawing whose title block reads \"B-15-N / U.S. PATENT 3183305\", part 591722, revision C. Transformer lead colours are the drawing's own: PT-108 red HT pair with a red-yellow centre tap, yellow-white and yellow 5 V rectifier winding, green-yellow and green 6.3 V heater winding; OT-214 blue and brown to the two 6L6GC plates with a red centre tap, and a secondary with green, yellow and black leads. EXT. SPKR. jack J6: its sleeve is on the green lead and nothing on it is grounded. The small J6 contact drawn beside it is part of the jack, and the Speaker symbol stands for the internal speaker's two leads, which the factory drawing shows without a jack. It is closed with the jack empty and feeds the internal 8 Ω speaker from the yellow lead; a plug opens it and puts the external speaker in series with the internal one. The NORMAL input jacks J2 and J4 each have a contact that grounds the tip when the jack is empty; it has no terminal here and is not drawn, and neither is the grounded shield on the leads to V1 and V2 pin 4. The mains side beyond the transformer primary (POWER and POLAR. switches, the 6 A and 3 A fuses in series, the AC outlet, which is ahead of the fuses and not switched, and two 0.047 µF capacitors) is outside this drawing. The panel pilot carries no lead here: this circuit puts P.L. across the transformer's mains primary, not on the heater chain. The 6.3 V heater chain (twisted pair, transformer to the two 6L6GCs, then the driver, then the two channel valves) is derived: with no layout sheet its order is the physical socket order. The VR7 hum balance sits across it at the V5 end, by our choice, and its wiper goes to the −50 V bias line, not to ground, so every heater pin sits at about −50 V to the chassis. The 5AR4 is heated from the 5 V winding, off that chain. The drawing marks no direction of rotation on the controls; clockwise for more is our reading of the circuit. Not a trace or a dimensioned reproduction."
 source:
   desc: "Ampeg factory schematic, engineering issue, title block \"B-15-N / U.S. PATENT 3183305 / TUBES / 6SL7 - 6SL7 - 6SL7 - 6L6GC - 6L6GC - 5AR4 / -472-\", PART NO. 591722, revision C of 1/22/74 — layout DERIVED from that circuit drawing; Ampeg published no board-layout sheet for this chassis and none was located"
   url: "https://ampeg.com/data/6/0a000509142f661ff65a5784a/application/pdf/"
@@ -55,13 +55,13 @@ parts:
   # Polarity: printed '+' on the cited source; lead C17.a: BP1 = +450.0 V (ideal source VBP1); lead C17.b: 0 = +0.0 V (ground); more-positive lead is C17.a.
   - { ref: C17,  a: [0, 1],  b: [1, 1] , plus: a }    # 30 uF reservoir (BP1)
   - { ref: R39,  a: [0, 1],  b: [0, 4] }    # 1 kOhm 10 W, BP1 -> screen node
-  # Polarity: printed '+' on the cited source; lead C16A.a: BP2 = +442.2 V (op-points); lead C16A.b: 0 = +0.0 V (ground); more-positive lead is C16A.a.
+  # Polarity: printed '+' on the cited source; lead C16A.a: BP2 = +443.0 V (op-points); lead C16A.b: 0 = +0.0 V (ground); more-positive lead is C16A.a.
   - { ref: C16A, a: [0, 4],  b: [1, 4] , plus: a }    # screen-node section of the C16 can
   - { ref: R37,  a: [0, 4],  b: [0, 7] }    # 22 kOhm 1 W, BP2 -> preamp rail
-  # Polarity: printed '+' on the cited source; lead C16B.a: BP3 = +383.9 V (op-points); lead C16B.b: 0 = +0.0 V (ground); more-positive lead is C16B.a.
+  # Polarity: printed '+' on the cited source; lead C16B.a: BP3 = +384.6 V (op-points); lead C16B.b: 0 = +0.0 V (ground); more-positive lead is C16B.a.
   - { ref: C16B, a: [0, 7],  b: [1, 7] , plus: a }    # preamp-rail section
   - { ref: R38,  a: [0, 10], b: [0, 13] }   # 22 kOhm 1 W, BP2 -> driver rail
-  # Polarity: printed '+' on the cited source; lead C16C.a: BP4 = +367.1 V (op-points); lead C16C.b: 0 = +0.0 V (ground); more-positive lead is C16C.a.
+  # Polarity: printed '+' on the cited source; lead C16C.a: BP4 = +386.7 V (op-points); lead C16C.b: 0 = +0.0 V (ground); more-positive lead is C16C.a.
   - { ref: C16C, a: [0, 13], b: [1, 13] , plus: a }   # driver-rail section
   # === negative-bias supply =================================================
   - { ref: R36,  a: [0, 16], b: [0, 19] }   # 100 kOhm 2 W from the 5AR4 plate
@@ -86,11 +86,11 @@ parts:
   - { ref: R41,  a: [0, 44], b: [1, 44] }   # 250 Ohm 10 W across the secondary
   # === driver / self-balancing paraphase (V3) ==============================
   - { ref: R26,  a: [0, 50], b: [0, 52] }   # 120 kOhm driver anode load
-  - { ref: R25,  a: [0, 54], b: [1, 54] }   # 220 Ohm driver cathode, unbypassed
-  - { ref: R40,  a: [0, 56], b: [0, 58] }   # 10 kOhm global feedback: driver grid(.a) <- OT green(.b)
+  - { ref: R25,  a: [0, 56], b: [1, 56] }   # 220 Ohm, driver cathode (.a) down to the inverted side's cathode (.b)
+  - { ref: R40,  a: [0, 56], b: [0, 58] }   # 10 kOhm global feedback: driver cathode(.a) <- OT green(.b)
   - { ref: R27,  a: [0, 60], b: [0, 62] }   # 120 kOhm inverted-side anode load
-  - { ref: R24,  a: [0, 64], b: [1, 64] }   # 1 kOhm inverted-side cathode
-  # Polarity: printed '+' on the cited source; lead CKD1.a: K3A = +1.5 V (op-points); lead CKD1.b: 0 = +0.0 V (ground); more-positive lead is CKD1.a.
+  - { ref: R24,  a: [0, 64], b: [1, 64] }   # 1 kOhm, both cathodes' currents to ground
+  # Polarity: printed '+' on the cited source; lead CKD1.a: K3A = +2.3 V (op-points); lead CKD1.b: 0 = +0.0 V (ground); more-positive lead is CKD1.a.
   - { ref: CKD1, a: [0, 66], b: [1, 66] , plus: a }   # 25 uF across it
   - { ref: R23,  a: [0, 68], b: [1, 68] }   # 470 kOhm inverted-side grid leak
   - { ref: R28,  a: [0, 70], b: [0, 72] }   # 470 kOhm paraphase divider, upper
@@ -158,7 +158,11 @@ offboard:
   - { id: V5, ref: V5, kind: tube, edge: bottom, at: 33, label: "V5 · 6L6GC" }
   - { id: V4, ref: V4, kind: tube, edge: bottom, at: 41, label: "V4 · 6L6GC" }
   - { id: T2, ref: T2, kind: xfmr, edge: bottom, at: 47.5, label: "Output trans" }
-  - { id: SPK, kind: jack, edge: bottom, at: 54, label: "Speaker" }
+  # J6's switch contact has no terminal on the jack glyph, so it is drawn as its
+  # own two-terminal switch beside the jack: closed with the jack empty.
+  - { id: J6C, ref: J6, kind: part, edge: bottom, at: 51.3, label: "J6 contact" }
+  - { id: J6, ref: J6, kind: jack, edge: bottom, at: 54, label: "Ext spkr" }
+  - { id: SPK, kind: jack, edge: bottom, at: 57.1, label: "Speaker 8 Ω" }   # stands for the internal speaker's two leads
   - { id: V3, ref: V3, kind: tube, edge: bottom, at: 63, label: "V3 · 6SL7 driver" }
   - { id: J5, ref: J5, kind: jack, edge: top, at: 70, label: "Ext amp" }
   # channel 2 controls, jacks and valve
@@ -179,7 +183,7 @@ offboard:
   - { id: VR1, ref: VR1, kind: pot, edge: top, at: 164, label: "Volume · ch 1" }
   - { id: VR2, ref: VR2, kind: pot, edge: top, at: 173, label: "Bass · ch 1" }
   - { id: VR3, ref: VR3, kind: pot, edge: top, at: 180, label: "Treble · ch 1" }
-  - { id: VR7, ref: VR7, kind: pot, edge: bottom, at: 170, label: "Hum balance" }
+  - { id: VR7, ref: VR7, kind: pot, edge: bottom, at: 26, label: "Hum balance" }
 
 # Ground bus — the bare rail just below the bottom eyelet row; filter, cathode,
 # grid-leak, pot and jack grounds tie to it.
@@ -191,10 +195,10 @@ runs:
   - { from: T1.red1, to: R36.a, via: [[-1.6, 0.21], [-1.6, -1.15], [15.4, -1.15]] }
   - { from: R36.a, to: V6.pin4, via: [[15.4, 1.32], [4.45, 1.32]] }
   - { from: T1.red2, to: V6.pin6, via: [[-1.35, 0.29], [-1.35, 1.68], [6.58, 1.68], [6.58, 1.89]] }
-  - { from: T1.red-white, to: SW5.a, via: [[-1.1, 0.36], [-1.1, -1.45], [1.61, -1.45]] }
+  - { from: T1.red-yellow, to: SW5.a, via: [[-1.1, 0.36], [-1.1, -1.45], [1.61, -1.45]] }
   - { from: SW5.b, to: [1.45, 8], via: [[2.39, -0.65], [8, -0.65]] }
-  - { from: T1.yellow1, to: V6.pin8, via: [[-0.85, 0.44], [-0.85, 2.8], [6.4, 2.8]] }
-  - { from: T1.yellow2, to: V6.pin2, via: [[-0.6, 0.51], [-0.6, 1.22], [3.05, 1.22], [3.05, 2.04]] }
+  - { from: T1.yellow-white, to: V6.pin8, via: [[-0.85, 0.44], [-0.85, 2.8], [6.4, 2.8]] }
+  - { from: T1.yellow, to: V6.pin2, via: [[-0.6, 0.51], [-0.6, 1.22], [3.05, 1.22], [3.05, 2.04]] }
   - { from: V6.pin8, to: C17.a, via: [[7.2, 2.6], [2.4, 2.6], [2.4, 0.55], [1.4, 0.55]] }
   - { from: C17.b, to: [1.45, 1] }
   - { from: C16A.b, to: [1.45, 4] }
@@ -231,21 +235,25 @@ runs:
   - { from: R32.b, to: V4.pin5, via: [[42.6, 0.58], [41.55, 0.58]] }
   - { from: V5.pin8, to: [1.45, 35.6], via: [[34.4, 2.8], [35.6, 2.8]] }
   - { from: V4.pin8, to: [1.45, 43.6], via: [[42.4, 2.8], [43.6, 2.8]] }
-  - { from: V5.pin3, to: T2.blue, via: [[31.42, 1.89], [31.42, 3.3], [47.19, 3.3]] }
-  - { from: V4.pin3, to: T2.brown, via: [[39.42, 1.89], [39.42, 3.62], [47.5, 3.62]] }
-  - { from: T2.green, to: R41.a, via: [[47.81, 1.1], [44.6, 1.1]] }
-  - { from: T2.black, to: [1.45, 49.6], via: [[48.11, 1.3], [49.6, 1.3]] }
-  - { from: R41.a, to: SPK.tip, via: [[44.8, -0.45], [53.4, -0.45], [53.4, 2.45], [53.86, 2.45]] }
-  - { from: SPK.sleeve, to: [1.45, 55.8], via: [[55.2, 2.45]] }
+  - { from: V5.pin3, to: T2.blue, via: [[31.42, 1.89], [31.42, 3.3], [47.13, 3.3]] }
+  - { from: V4.pin3, to: T2.brown, via: [[39.42, 1.89], [39.42, 3.62], [47.38, 3.62]] }
+  - { from: T2.green, to: R41.a, via: [[47.62, 1.1], [44.6, 1.1]] }
+  - { from: T2.yellow, to: J6C.a, via: [[47.87, 1.2], [49.4, 1.2], [49.4, 2.02]] }
+  - { from: T2.black, to: [1.45, 48.8], via: [[48.11, 1.32], [48.8, 1.32]] }
+  # J6: sleeve on the green lead, tip to the internal speaker; nothing grounded
+  - { from: R41.a, to: J6.sleeve, via: [[44.8, -0.45], [55.2, -0.45], [55.2, 2.02]] }
+  - { from: J6C.b, to: J6.tip, via: [[52.6, 2.02]] }
+  - { from: J6.tip, to: SPK.tip, via: [[53.86, 1.72], [55.8, 1.72], [55.8, 2.02]] }
+  - { from: SPK.sleeve, to: [1.45, 58.3], via: [[58.3, 2.02]] }
   - { from: R41.b, to: [1.45, 44] }
 
   # === driver / self-balancing paraphase (V3) ==============================
   - { from: R26.b, to: V3.pin2, via: [[52.6, 1.22], [61.05, 1.22], [61.05, 2.04]] }
   - { from: R26.b, to: C13.a, via: [[51, -1.15], [32.6, -1.15]] }
   - { from: R26.b, to: R28.a, via: [[53.4, -1.45], [70.8, -1.45]] }
-  - { from: R25.a, to: V3.pin3, via: [[54.6, 1.1], [61.42, 1.1], [61.42, 1.89]] }
-  - { from: R40.a, to: V3.pin1, via: [[56.4, 0.5], [56.4, 2.62], [61, 2.62]] }
-  - { from: R25.b, to: [1.45, 54] }
+  - { from: R25.a, to: V3.pin3, via: [[57.0, 0.8], [61.42, 0.8], [61.42, 1.89]] }
+  # the two cathodes are stacked: R25's lower end joins R24, never the bus
+  - { from: R25.b, to: R24.a, via: [[56.5, 1.1], [63.2, 1.1], [63.2, 0.35]] }
   - { from: R40.b, to: R41.a, via: [[58.4, -0.95], [43.2, -0.95]] }
   - { from: R27.b, to: V3.pin5, via: [[62.6, 0.58], [63.55, 0.58]] }
   - { from: R27.b, to: C14.a, via: [[61, -2.35], [39.4, -2.35]] }
@@ -356,10 +364,10 @@ runs:
   - { from: V4.pin7, to: V3.pin7, style: twisted, via: [[42.95, 4.4], [64.95, 4.4]] }
   - { from: V3.pin8, to: V2.pin7, style: twisted, via: [[64.4, 4.4], [104.95, 4.4]] }
   - { from: V2.pin8, to: V1.pin7, style: twisted, via: [[104.4, 4.4], [156.95, 4.4]] }
-  # the hum balance sits across the far end of the heater line, wiper to ground
-  - { from: VR7.lug1, to: V1.pin7, color: green, via: [[169.69, 1.36], [156.95, 1.36], [156.95, 2.04]] }
-  - { from: VR7.lug3, to: V1.pin8, color: green, via: [[172.281, 2.402], [170.31, 2.8], [156.4, 2.8]] }
-  - { from: VR7.lug2, to: [1.45, 170], via: [[170, 1.66]] }
+  # the hum balance sits across the heater line at V5, wiper to the -50 V line
+  - { from: VR7.lug1, to: V5.pin7, color: green, via: [[24.6, 3.0], [34.95, 3.0], [34.95, 2.04]] }
+  - { from: VR7.lug3, to: V5.pin2, color: green, via: [[27.4, 1.7], [30.6, 1.7], [30.6, 2.04]] }
+  - { from: VR7.lug2, to: R30.b, via: [[26, 1.25], [33.2, 1.25]] }
 
 wire_legend:
   green: "green — the 6.3 V heater line's tails to the VR7 hum balance"
@@ -382,13 +390,20 @@ net_map:
     # The secondary is a DC short to ground, which is why netlist.cir models the
     # 10 kOhm feedback resistor R40 as a leg from the driver cathode to ground.
     T2.green: "0"
+    T2.yellow: "0"
     T2.black: "0"
+  # Sheet label -> board terminal, for the leads no designator names.
+  leads:
+    "<T2 YEL>": T2.yellow
+    "<SPEAKER>": SPK.tip
   netlist_unplaced:
     RVR1: "channel 1 volume VR1 — the netlist models its DC grid return as one grid-leak (G1B -> 0); the pot itself is a panel control, not a board part"
     RVR4: "channel 2 volume VR4 — the same, for G2B"
-    RG3B: "the driver grid's DC return, lumped at 1 MOhm (G3B -> 0). It is not a discrete resistor anywhere: the return runs back out through both 270 kOhm mixing resistors, each tone board's 120 kOhm link and bass pot, to that board's 22 kOhm foot, and through R40 10 kOhm to the output transformer's green lead"
+    RG3B: "the driver grid's DC return, lumped at 1 MOhm (G3B -> 0). It is not a discrete resistor anywhere: the return runs back out through both 270 kOhm mixing resistors, each tone board's 120 kOhm link and bass pot, to that board's 22 kOhm foot"
   # Parts the sheet draws that this board neither places nor wires — each
   # read off the cited layout drawing (sheet ↔ board gate, 2026-09-10).
   not_on_board:
-    C18: "0.047 µF · 600 V mains-side capacitor — the Ampeg 591722 rev C drawing (read at 3328 × 5080) hangs it at the switched AC outlet / POLAR. SW. on the mains side of the transformer primary; this derived board draws nothing beyond the primary (caption)"
-    CM2: "0.047 µF · 600 V mains-side capacitor, the pair to C18 (the drawing's second C19) — at the switched AC outlet / POLAR. SW. on the Ampeg 591722 drawing; this derived board draws nothing beyond the transformer primary (caption)"
+    C18: "0.047 µF · 600 V capacitor of the POLAR. switch circuit, on the mains side of the transformer primary; this derived board draws nothing beyond the primary (caption)"
+    CM2: "0.047 µF · 600 V capacitor, in series between C18 and the chassis (the drawing's third C19); mains side, not drawn on this board (caption)"
+    F1: "3 A mains fuse; mains side, not drawn on this board (caption)"
+    F2: "6 A mains fuse, in series with F1; mains side, not drawn on this board (caption)"

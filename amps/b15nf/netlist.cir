@@ -66,7 +66,7 @@ RL2B BP3 P2B 220k
 RK2B K2B 0 2.2k
 
 * --- V3, Driver and self-balancing paraphase inverter (6SL7GT, 8BD) ---------
-* Cathode stacking (a difference from B-15N rev. C):
+* Cathode stacking (as on B-15N rev. C, except that RK3A returns to F):
 *   V3B (pins 1/2/3) cathode -> RK3B 220 Ohm -> V3A (pins 4/5/6) cathode
 *   V3A cathode -> RK3A 1 kOhm (bypassed by CK3A 25 uF) -> (F) = 0 V ground.
 *   Global NFB RNFB 10 kOhm connects OT-214 16 Ohm green end (0 V DC) directly

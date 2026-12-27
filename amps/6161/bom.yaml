@@ -1,5 +1,5 @@
-# Parts list for the Valco 6161, read from the factory drawing whose title block
-# reads "Valco Model 6161".
+# Parts list for the Valco 6161, read from the factory drawing titled "Valco
+# Model 6161" along its left edge.
 #
 # Designators are FUNCTIONAL — the corpus's own. The drawing numbers its BOTTLES
 # V1 to V6 and those numbers ARE carried over; it prints no reference designators
@@ -88,10 +88,10 @@ items:
   - { ref: CF3, part: "Electrolytic capacitor", value: "10 µF · 450 V", role: "B1 rail smoothing" }
   - { ref: "—", part: "Speaker", value: "10 in · 550-3 (×2)", role: "Two 10-inch speakers (annotation only)" }
   - { ref: "—", part: "Capacitor", value: "not printed", role: "Mains-side capacitor lettered C1, from the primary's fused lead to chassis. The drawing prints no value for it (annotation only)" }
-  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, in the fused lead between the fuse and the plug. The primary's other lead runs to a second switch and a crossed four-terminal arrangement whose two outputs are arrowed off the sheet edge to a label the scan cuts short; the drawing shows no gang between them (annotation only)" }
+  - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, in the fused lead between the fuse and the plug. The primary's other lead runs to a second switch and a crossed six-terminal arrangement lettered HC, whose two centre terminals go to arrows. The drawing does not say what HC is for, and shows no gang between the switches (annotation only)" }
   - { ref: "—", part: "Fuse", value: "2 A", role: "Mains fuse (annotation only)" }
   - { ref: "—", part: "Neon indicator", value: "neon", role: "Pilot lamp — a neon on the mains side, from the primary's unfused lead into the crossed switch arrangement, not a 6.3 V bulb (annotation only)" }
-  # --- tremolo: oscillator V3A, its Speed control and the Intensity network ---
+  # --- tremolo: oscillator V3A, its Speed control and the fixed filter network ---
   - { ref: RTO1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Tremolo oscillator plate load, taps B1 (oscillator excluded from the netlist)" }
   - { ref: RTOK, part: "Carbon comp resistor", value: "1 kΩ · ½ W", role: "Tremolo oscillator cathode bias" }
   - { ref: RTOG, part: "Carbon comp resistor", value: "2.2 kΩ · ½ W", role: "Tremolo oscillator grid stopper" }
@@ -105,13 +105,13 @@ items:
   - { ref: CTOUT, part: "Film capacitor", value: "0.01 µF", role: "Tremolo oscillator output coupler" }
   - { ref: RTOUT, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Tremolo output series resistor ahead of the footswitch" }
   - { ref: SW1, part: "Toggle switch", value: "SPST", role: "Tremolo on/off, in series with the oscillator output" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Footswitch jack (annotation only)" }
-  - { ref: RTI1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Intensity network, first leg after the footswitch jack" }
-  - { ref: CTI1, part: "Film capacitor", value: "0.05 µF", role: "Intensity network shunt, first node" }
-  - { ref: RTI2, part: "Carbon comp resistor", value: "1.5 MΩ · ½ W", role: "Intensity network, second leg" }
-  - { ref: CTI2, part: "Film capacitor", value: "0.05 µF", role: "Intensity network shunt, second node — parallels the follower's 270 kΩ grid return" }
+  - { ref: JFT, part: "Jack socket", value: "1/4 in", role: "Footswitch jack, in series with the tremolo signal: in on the tip, out on the sleeve. A contact joins the two when nothing is plugged in. Neither side is grounded, so insulate it from the chassis" }
+  - { ref: RTI1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Tremolo filter, first leg after the footswitch jack" }
+  - { ref: CTI1, part: "Film capacitor", value: "0.05 µF", role: "Tremolo filter shunt, first node" }
+  - { ref: RTI2, part: "Carbon comp resistor", value: "1.5 MΩ · ½ W", role: "Tremolo filter, second leg" }
+  - { ref: CTI2, part: "Film capacitor", value: "0.05 µF", role: "Tremolo filter shunt, second node — parallels the follower's 270 kΩ grid return" }
   # --- V3B, tremolo cathode follower ---
   - { ref: RGS2, part: "Carbon comp resistor", value: "2.2 kΩ · ½ W", role: "Tremolo follower grid stopper" }
-  - { ref: RTI, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Tremolo follower grid return — the foot of the Intensity network" }
+  - { ref: RTI, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Tremolo follower grid return — the foot of the tremolo filter" }
   # --- the A markers ---
   - { ref: "—", part: "Toggle switch", value: "SPST", role: "The A–A pair. The drawing brings BOTH output-tube grid nodes out to markers lettered A and resolves them no further; the published redraw of the Supro-badged sibling draws an SPST switch bridging exactly those two nodes, which shorts the grids together and silences the amplifier. Annotation only, and DC-free either way" }

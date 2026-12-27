@@ -21,7 +21,7 @@ items:
   - { ref: RSLN, part: "Carbon comp resistor", value: "6.8 kΩ · ½ W",  role: "Normal tone-stack bleed resistor (fixed — no Middle pot on this channel)" }
   - { ref: VRVN, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Normal volume" }
   - { ref: CBRN, part: "Mica capacitor",      value: "120 pF",         role: "Normal bright cap, across the volume pot" }
-  - { ref: SWBN, part: "Switch (ganged w/ VRVN)", value: "Bright",     role: "Normal bright switch" }
+  - { ref: SWBN, part: "Switch",               value: "Bright",     role: "Normal bright switch, its own switch beside the volume control" }
   # --- Normal channel 2nd stage (V1b) — cathode on the shared [A] network ---
   - { ref: RLN2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1b (normal 2nd stage) plate load" }
   - { ref: CCN2, part: "Coupling capacitor",  value: "0.047 µF",       role: "V1b output coupling, into the mix resistor RMD1" }
@@ -42,7 +42,7 @@ items:
   - { ref: VRMV, part: "Potentiometer",       value: "10 kΩ-A",        role: "Vibrato middle — replaces the Normal channel's fixed bleed resistor" }
   - { ref: VRVV, part: "Audio-taper potentiometer", value: "1 MΩ-A",   role: "Vibrato volume" }
   - { ref: CBRV, part: "Mica capacitor",      value: "120 pF",         role: "Vibrato bright cap, across the volume pot" }
-  - { ref: SWBV, part: "Switch (ganged w/ VRVV)", value: "Bright",     role: "Vibrato bright switch" }
+  - { ref: SWBV, part: "Switch",               value: "Bright",     role: "Vibrato bright switch, its own switch beside the volume control" }
   - { ref: RLV2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V2b (vibrato 2nd stage) plate load" }
   - { ref: RKA, part: "Carbon comp resistor", value: "820 Ω · ½ W",   role: "Cathode bias at the drawing's boxed [A] — one resistor for BOTH second stages, Normal and Vibrato" }
   - { ref: CKA, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Cathode bypass across RKA (shared [A] network)" }
@@ -73,7 +73,7 @@ items:
   - { ref: RTO1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Speed-network series resistor, with the Speed control from the Speed node to ground" }
   - { ref: RTO2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Tremolo oscillator (V5a) plate load" }
   - { ref: RKTO1, part: "Carbon comp resistor", value: "2.7 kΩ · ½ W", role: "Tremolo oscillator (V5a) cathode bias" }
-  - { ref: CKTO1, part: "Electrolytic capacitor", value: "25 µF",      role: "Tremolo oscillator (V5a) cathode bypass" }
+  - { ref: CKTO1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "Tremolo oscillator (V5a) cathode bypass" }
   - { ref: CTO1, part: "Film capacitor",      value: "0.02 µF",        role: "Tremolo phase-shift cap, oscillator plate → Speed node" }
   - { ref: CTO2, part: "Film capacitor",      value: "0.01 µF",        role: "Tremolo phase-shift cap, Speed node → middle node (the lamp driver's grid)" }
   - { ref: CTO3, part: "Film capacitor",      value: "0.01 µF",        role: "Tremolo phase-shift cap, middle node → oscillator grid" }
@@ -97,8 +97,8 @@ items:
   - { ref: CPIB, part: "Coupling capacitor",  value: "0.1 µF · 200 V", role: "PI cold grid → the feedback node" }
   - { ref: RNFB, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Negative feedback, speaker → the feedback node" }
   - { ref: RFB1, part: "Carbon comp resistor", value: "100 Ω · ½ W", role: "Feedback-node leg to ground (the 22 kΩ tail and the 820 Ω land on it)" }
-  - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI hot plate → V7 grid" }
-  - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI cold plate → V8 grid" }
+  - { ref: C1,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI hot plate → V7 grid (the right-hand output tube on the board)" }
+  - { ref: C2,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI cold plate → V8 grid (the left-hand output tube on the board)" }
   # --- Output stage (6L6GC pair) ---
   - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V7 grid leak, from the −52 V bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W · 5%", role: "V8 grid leak, from the −52 V bias line" }
@@ -109,17 +109,19 @@ items:
   - { ref: T3,  part: "Output transformer",   value: "Fender 125A9A", role: "Push-pull 6L6GC output" }
   # --- Power supply ---
   - { ref: T1,  part: "Power transformer",    value: "Fender 125P5D · 360-0-360 V", role: "HT + heaters + bias tap + rectifier filament" }
-  - { ref: T2,  part: "Filter choke",         value: "Fender 125C1A", role: "Reservoir → 6L6GC plate/screen rail" }
-  - { ref: C10, part: "Electrolytic capacitor", value: "70 µF · 350 V", role: "Reservoir filter, upper can of the series pair (post-standby)" }
+  - { ref: T2,  part: "Filter choke",         value: "Fender 125C1A", role: "Standby switch and output-transformer centre tap (+465 V) → node B (+460 V: screens, reverb driver, tremolo)" }
+  - { ref: C10, part: "Electrolytic capacitor", value: "70 µF · 350 V", role: "Reservoir filter, upper can of the series pair, on the rectifier side of the standby switch" }
   - { ref: C13, part: "Electrolytic capacitor", value: "70 µF · 350 V", role: "Reservoir filter, lower can of the series pair" }
   - { ref: RBL1, part: "Wirewound resistor",  value: "220 kΩ · 1 W",  role: "Balancing resistor across C10" }
   - { ref: RBL2, part: "Wirewound resistor",  value: "220 kΩ · 1 W",  role: "Balancing resistor across C13" }
-  - { ref: C11, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, node B (screens/BP1)" }
+  - { ref: C11, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, node B (+460 V: screens, reverb driver, tremolo)" }
   - { ref: C12, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, node C (phase-inverter plate rail; the reverb driver is fed from BP1, not this node)" }
+  - { ref: C14, part: "Electrolytic capacitor", value: "20 µF · 525 V", role: "Filter, node D (+410 V preamp plate rail)" }
+  - { ref: SWSTBY, part: "Switch",            value: "SPST",         role: "Standby switch, between the reservoir and the choke / output-transformer centre tap" }
   - { ref: RD1, part: "Wirewound resistor",   value: "1 kΩ · 1 W",   role: "Rail dropper B → C" }
   - { ref: RD2, part: "Wirewound resistor",   value: "4.7 kΩ · 1 W", role: "Rail dropper C → D" }
   # --- Bias supply ---
-  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω",         role: "Bias-supply series resistor (wattage marking not fully legible on the scan; role and value read directly, matching the Deluxe Reverb's identical 470 Ω bias-feed resistor)" }
+  - { ref: RBIAS, part: "Wirewound resistor", value: "470 Ω · 1 W",   role: "Bias-supply series resistor, between the transformer's bias tap and the diode" }
   - { ref: DBIAS, part: "Rectifier (bias)",   value: "silicon diode", role: "Bias-supply rectifier" }
   - { ref: CBIAS, part: "Electrolytic capacitor", value: "25 µF · 50 V", role: "Bias-supply filter on the negative bias line, + to ground" }
   - { ref: VRBIAS, part: "Linear potentiometer", value: "10 kΩ-L",    role: "Bias adjustment — its track runs from the filter node to the 27 kΩ leg, and its wiper sets the −52 V grid line" }

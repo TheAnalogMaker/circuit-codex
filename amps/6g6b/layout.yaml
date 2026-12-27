@@ -2,23 +2,45 @@
 # layout drawing, page 1 (board.rows/cols follow the drawing's own terminal
 # strip). Part refs are the shared key into bom.yaml; the renderer reads each
 # value and part type from there. A legible, schematic-style redraw of the
-# board's principal components in the order the drawing shows them — never a
-# trace or a dimensioned reproduction.
+# board's principal components, never a trace or a dimensioned reproduction.
 #
-# The board reads left->right exactly as the drawing's tube row does: the
+# The board reads left->right in our own order, close to the drawing's: the
 # bias supply and the two silicon rectifier legs at the left (the only supply
 # parts the layout page draws — see net_map.not_on_board for the filter cans,
 # the choke and the droppers, which it does not), the two 5881 output tubes,
-# the phase-inverter 7025, the Normal-channel
-# 7025 pair, the Bass channel's V3 7025 pair (with the Bass channel's own Treble
-# pot in its signal path), and the Bass-channel 7025 pair at the right end —
-# matching the drawing's front-panel groups (Presence/Normal pots at the left
-# of the panel, Bass-channel Bass/Treble/Volume at the right).
+# the phase-inverter 7025, the Bass channel's later-stage 7025 (V3), the
+# Normal-channel 7025 (V2) and the Bass-channel input 7025 (V1). The drawing
+# puts V2 before V3. Its panel runs Presence, Bass, Treble, Volume, Normal
+# jacks, Bass, Treble, Volume, Bass jacks; ours stands each control near the
+# stage it serves.
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, with a grounded GREEN-YELLOW centre tap"
+    grounded_leg: winding-ct
+    winding_ct: PT.green-yellow
+    source: >-
+      E-FB page 1 (layout) runs the two GREEN leads to the pilot light, one to
+      each terminal, and from each terminal an arrow lettered "TO ALL HEATERS";
+      no lead is drawn from the lamp to any socket. The GREEN-YELLOW lead joins
+      the RED-YELLOW one at a dot and goes to ground. At all four 7025 sockets a
+      link outside the rim joins pins 4 and 5, the 6.3 V parallel arrangement,
+      and pin 9 is bare. At both 5881 sockets pins 2 and 7 are bare. The route,
+      the socket order, pin 9 and the 5881 pins are ours, from the valves'
+      basing, and so is which leg is called feed.
+    sockets:
+      V5: { feed: [7], return: [2] }
+      V6: { feed: [7], return: [2] }
+      V4: { feed: [4, 5], return: [9] }
+      V3: { feed: [4, 5], return: [9] }
+      V2: { feed: [4, 5], return: [9] }
+      V1: { feed: [4, 5], return: [9] }
+
 board:
   rows: 2
   cols: 186
   title: "6G6-B · eyelet board layout"
-caption: "Redrawn from the published Fender 'Bassman' Model 6G6-B (E-FB) layout drawing — principal board components, in the order the drawing shows them. Each channel's Bass/Treble/Volume tone network is drawn in full: the Normal channel's 100 kΩ slope and its three capacitors stand on the board, while its 6.8 kΩ foot and 0.005 µF bleed hang at the Bass and Treble pots, as the sheet draws them; the Treble pot is the tapped 350 kΩ/70 kΩ part, its tap carrying the 0.1 µF. (The Bass channel's own Treble control sits in V3's own signal path, per the front-panel silkscreen order; the two 470 kΩ mixing resistors meet at their own eyelet, which carries the 500 pF to the phase inverter.) Of the main supply, only the two three-diode rectifier legs are on the board: the layout drawing puts the filter cans, the choke and the three droppers on the chassis and does not draw them, so each B+ lane reaches the board as a lettered lead and the legs' own output leaves the same way. The negative-bias supply, which the drawing boxes as a small sub-board, takes the power transformer's own bias tap — the red-blue lead — through the 1 kΩ · 1 W to the bias rectifier; the rectifier's other end is the −54 V line, with the 25/50 µF can and the 27 kΩ bleeder returning it to ground. The 6.3 V heater chain (green twisted pair, PT -> pilot lamp -> the two 5881 outputs -> the phase-inverter 7025 -> the Normal-channel 7025 -> the V3 7025 -> the Bass-channel 7025) is routed in the drawing's own socket order. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 'Bassman' Model 6G6-B (E-FB) layout drawing — principal board components. The order along the board is ours: the drawing puts the Normal channel's 7025 before the Bass channel's later-stage one, and its panel runs Presence, Bass, Treble, Volume, Normal jacks, Bass, Treble, Volume, Bass jacks. Each channel's Bass/Treble/Volume tone network is drawn in full: the Normal channel's 100 kΩ slope and its three capacitors stand on the board, while its 6.8 kΩ foot and 0.005 µF bleed hang at the Bass and Treble pots, as the sheet draws them; the Treble pot is the tapped 350 kΩ/70 kΩ part, its tap carrying the 0.1 µF. The 68 kΩ and 1 MΩ input resistors hang on the jacks in the drawing, and V1's 220 kΩ plate load across its socket; most of them stand on the board here. (The Bass channel's own Treble control sits in V3's signal path; the two 470 kΩ mixing resistors meet at their own eyelet, which carries the 500 pF to the phase inverter.) Of the main supply, only the two three-diode rectifier legs are on the board: the layout drawing puts the filter cans, the choke and the three droppers on the chassis and does not draw them, so each B+ lane reaches the board as a lettered lead and the legs' own output leaves the same way. The negative-bias supply, which the drawing boxes as a small sub-board, takes the power transformer's own bias tap — the red-blue lead — through the 1 kΩ · 1 W to the bias rectifier; the rectifier's other end is the −54 V line, with the 25 µF · 50 V capacitor and the 27 kΩ bleeder returning it to ground. The page joins heater pins 4 and 5 on each 7025 and sends the two green leads from the pilot light only 'to all heaters': the heater route, pin 9 and the 5881 heater pins are our addition. The two speaker jacks are drawn as one here, and so are the two input jacks of each channel. Left out: the AC switch, the 3 A fuse, the ground switch with its 0.05 µF · 600 V capacitor, the standby switch between the rectifier and the choke, and the switch contacts on the speaker and input jacks. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Bassman' Model 6G6-B drawing (E-FB), board-layout page"
   url: "https://el34world.com/charts/Schematics/Files/Fender/Fender_bassman_6g6b.pdf"
@@ -41,19 +63,19 @@ parts:
   # The E-FB layout page (read at 6366 x 4380) boxes the bias supply as a small
   # sub-board: the transformer lead lettered RED-BLUE lands on the 1000 1W-5%,
   # whose other end takes the bias rectifier's "+" terminal; the rectifier's
-  # "-" terminal goes to the -54 V node, where the 25-50 can's "-" and the 27K
+  # "-" terminal goes to the -54 V node, where the 25-50 capacitor's "-" and the 27K
   # 1W bleeder meet, their other ends returning to ground. The schematic page
   # draws that lead from its own winding terminal between the HT top end and
   # the centre tap — a bias tap, not an HT end. So the 1k sits BEFORE the
   # rectifier, and the rectifier's far end, not the 1k's, is the -54 V node
-  # the can shares an eyelet with.
+  # the capacitor shares an eyelet with.
   - { ref: RB1, a: [1, 0], b: [1, 1] }      # 1k 1W series, on the bias tap
   # Band at a: a is the end the E-FB layout letters "+" (the cathode, facing the
   # winding), which is also where schematic.kicad_sch puts DB1's cathode
   # (DIODE_SS drawn rot=180, pin 2 K toward the transformer side).
   - { ref: DB1, a: [1, 2], b: [1, 3], cathode: a }   # bias rectifier, "+" on the 1k
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead C13.a: 0 = +0.0 V (ground); lead C13.b: NBIAS = -54.0 V (ideal source VBIAS); more-positive lead is C13.a.
-  - { ref: C13, a: [0, 3], b: [1, 3] , plus: a }      # 25/50 uF dual can: lower lead on the -54 V node (shares DB1.b), upper lead to ground
+  - { ref: C13, a: [0, 3], b: [1, 3] , plus: a }      # 25 uF, 50 V (lettered 25-50): lower lead on the -54 V node (shares DB1.b), upper lead to ground
   - { ref: RB2, a: [1, 4], b: [1, 5] }      # 27k 1W bleeder across the -54 V node
 
   # --- silicon HT rectifier legs ----------------------------------------------
@@ -61,8 +83,9 @@ parts:
   # every one of the six "- |>+" with its + (bar, cathode) toward the +430 V
   # node, and schematic.kicad_sch points them the same way, so every band
   # sits at b. The legs' output leaves this sub-board by a lead: the reservoir
-  # cans, the standby switch, the choke and the whole dropper chain are
-  # chassis parts the layout page does not draw (net_map.not_on_board).
+  # cans, the choke and the whole dropper chain are chassis parts the
+  # layout page does not draw (net_map.not_on_board); it does draw the standby
+  # switch, at the chassis edge, which we leave out.
   - { ref: DR1, a: [1, 8],  b: [1, 9],  cathode: b }    # leg A upper
   - { ref: DR2, a: [1, 9],  b: [1, 10], cathode: b }    # leg A middle
   - { ref: DR3, a: [1, 10], b: [1, 11], cathode: b }    # leg A lower -> +430 V
@@ -91,11 +114,11 @@ parts:
   - { ref: CG4B, a: [1, 62], b: [0, 62] }   # 0.1 uF 200 V: V4B grid -> feedback node
   # 100 PF. across the two plate eyelets, along the bottom row under the loads
   - { ref: CPI,  a: [1, 57], b: [1, 59] }   # 100 pF V4A plate -> V4B plate
-  - { ref: RNFB, a: [0, 69], b: [1, 69] }   # 56k 1W speaker feedback -> the same feedback node
+  - { ref: RNFB, a: [0, 69], b: [1, 69] }   # 56k speaker feedback -> the same feedback node
 
   # --- Bass channel, later stages (V3A/V3B) + its own Treble control ---------
   # Polarity: printed '+' on the schematic page's 25/25 at V3A's cathode (+1.2 V); lead CK3A.a on the cathode.
-  - { ref: CK3A, a: [1, 70], b: [0, 70] , plus: a }   # 25 uF V3A cathode bypass (the dual can at the right end, its V3A half)
+  - { ref: CK3A, a: [1, 70], b: [0, 70] , plus: a }   # 25 uF V3A cathode bypass (lettered 25-25: 25 uF, 25 V)
   - { ref: RL3A, a: [0, 71], b: [0, 72] }   # 100k V3A plate load
   - { ref: RK3A, a: [1, 71], b: [1, 72] }   # 1500 V3A cathode (chart-read +1.2 V)
   - { ref: CDR1, a: [0, 74], b: [0, 76] }   # 0.1 uF V3A plate -> Bass ch. Treble
@@ -105,7 +128,7 @@ parts:
   - { ref: RM2,  a: [0, 83], b: [0, 84] }   # 470k V3B plate(.a) -> mixing node(.b)
 
   # --- Normal channel: V2A input, tone network, V2B recovery -----------------
-  - { ref: R3s,  a: [1, 88], b: [1, 89] }   # 68k jack 2 stopper
+  - { ref: R3s,  a: [1, 88], b: [1, 89] }   # 68k jack 2 stopper (the page hangs it on the jack, as it does R4s and RG2A)
   - { ref: R4s,  a: [1, 90], b: [1, 91] }   # 68k jack 1 stopper
   - { ref: RG2A, a: [0, 87], b: [1, 87] }   # 1M input grid leak
   - { ref: RL2A, a: [0, 92], b: [0, 93] }   # 100k V2A plate load
@@ -120,19 +143,19 @@ parts:
   # the sheet hangs them at the Bass and Treble pots (offboard, below).
   - { ref: CTN4, a: [0, 97], b: [1, 97] }   # .00025 standing: top -> Treble hot lug, foot on the V2A plate node
   - { ref: RTN5, a: [1, 97], b: [1, 99] }   # 100k slope along the bottom row, plate eyelet -> slope foot
-  - { ref: CTN5, a: [0, 99], b: [1, 99] }   # .05 standing: foot shares the slope-foot eyelet, top -> Bass foot lug
-  - { ref: CTN7, a: [0, 101], b: [1, 101] } # .1 standing: foot -> slope foot (lead), top -> Treble TAP / Bass hot lug
-  - { ref: RL2B, a: [0, 107], b: [0, 108] } # 220k V2B plate load, off +355 V
-  - { ref: RK2B, a: [1, 107], b: [1, 108] } # 2700 V2B cathode
+  - { ref: CTN5, a: [0, 99], b: [1, 99] }   # .05 standing: foot shares the slope-foot eyelet, top -> Bass counter-clockwise lug
+  - { ref: CTN7, a: [0, 101], b: [1, 101] } # .1 standing: foot -> slope foot (lead), top -> Treble TAP / Bass wiper
+  - { ref: RL2B, a: [0, 108], b: [0, 107] } # 220k V2B plate load, off +355 V
+  - { ref: RK2B, a: [1, 108], b: [1, 107] } # 2700 V2B cathode
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead CK2B.a: K2B = +1.8 V (op-points); lead CK2B.b: 0 = +0.0 V (ground); more-positive lead is CK2B.a.
-  - { ref: CK2B, a: [0, 109], b: [0, 110] , plus: a } # 25 uF bypass, shares RK2B.b eyelet (col)
+  - { ref: CK2B, a: [0, 109], b: [0, 110] , plus: a } # 25 uF bypass
   - { ref: RM1,  a: [0, 112], b: [0, 113] } # 470k V2B plate(.a) -> mixing node(.b), joining RM2.b
 
   # --- V3's Bass-ch. Treble + Normal Bass/Treble/Volume pots are
   # off-board (see below); the following are the Bass channel's own network --
-  - { ref: R1s,  a: [1, 156], b: [1, 157] } # 68k jack 2 stopper
+  - { ref: R1s,  a: [1, 156], b: [1, 157] } # 68k jack 2 stopper (the page hangs it on the jack, as it does R2s)
   - { ref: R2s,  a: [1, 158], b: [1, 159] } # 68k jack 1 stopper
-  - { ref: RL1A, a: [0, 160], b: [0, 161] } # 220k V1A plate load
+  - { ref: RL1A, a: [0, 160], b: [0, 161] } # 220k V1A plate load (the page solders it across pins 6 and 1 of the socket)
   - { ref: RK1A, a: [1, 160], b: [1, 161] } # 2700 V1A cathode
   # Polarity: DC sign (source read; no legible printed capacitor + used); lead CK1A.a: K1A = +1.3 V (op-points); lead CK1A.b: 0 = +0.0 V (ground); more-positive lead is CK1A.a.
   - { ref: CK1A, a: [0, 162], b: [0, 163] , plus: a } # 25 uF bypass, shares RK1A.b eyelet (col)
@@ -141,18 +164,18 @@ parts:
   # (A) feeds the .00025 + 47k branch up to the Volume pot's top (T) and the 1M
   # back along the bottom row to the eyelet both .25s leave from (X); one .25
   # stands up to B, which the 10k joins to T and the Bass rheostat's wiper
-  # takes, the other runs on to C, the rheostat's far lug. The 820 foot hangs
+  # takes, the other runs on to C, the rheostat's counter-clockwise lug. The 820 foot hangs
   # at the Bass pot (off-board, below).
   - { ref: RTN2, a: [1, 178], b: [1, 174] } # 1M, cathode node A -> X
   - { ref: CTN2, a: [1, 174], b: [0, 174] } # 0.25 uF standing, X -> B (the Bass pot's wiper)
-  - { ref: CTN3, a: [1, 174], b: [1, 172] } # 0.25 uF, X -> C (the Bass pot's far lug)
+  - { ref: CTN3, a: [1, 174], b: [1, 172] } # 0.25 uF, X -> C (the Bass pot's counter-clockwise lug)
   - { ref: RTN3, a: [0, 176], b: [0, 174] } # 10k, T (the Volume top) -> B
   - { ref: CTN1, a: [1, 178], b: [0, 178] } # 250 pF standing, off the cathode node A
   - { ref: RTN1, a: [0, 178], b: [0, 176] } # 47k treble slope, on to T
 
-# Off-board items: valves along the bottom in the drawing's own socket order
-# (5881 x2, then the four 7025 bottles), the power transformer and pilot lamp
-# at the left, pots/jacks up top following the front-panel silkscreen groups.
+# Off-board items: valves along the bottom, 5881 x2 then the four 7025 bottles
+# (V3 before V2, where the drawing has V2 first), the power transformer and pilot lamp
+# at the left, pots/jacks up top, each near the stage it serves.
 offboard:
   - { id: PT,  kind: xfmr, edge: left, at: 0.4, label: "Power trans" }
   - { id: PL1, kind: part, glyph: lamp, edge: left, at: 2.6, label: "Pilot lamp" }
@@ -164,7 +187,7 @@ offboard:
   - { id: VR7, ref: VR7, kind: pot, edge: top, at: 67, label: "Presence" }
   - { id: CPR, ref: CPR, kind: part, edge: top, at: 64.8, label: "Presence cap" }    # .1-200 at the Presence pot, strapped lug -> chassis
   - { id: RPF, ref: RPF, kind: part, edge: top, at: 69.2, label: "Presence foot" }   # 4700 at the Presence pot, the board-lead lug -> chassis
-  - { id: V3,  ref: V3, kind: tube, edge: bottom, at: 82,  label: "V3 · 7025 (driver)" }
+  - { id: V3,  ref: V3, kind: tube, edge: bottom, at: 82,  label: "V3 · 7025 (Bass, later stages)" }
   - { id: VR6, ref: VR6, kind: pot, edge: top, at: 76, label: "Bass ch. · Treble" }
   - { id: RTF, ref: RTF, kind: part, edge: top, at: 73.8, label: "Treble foot" }     # 1M at the pot, its lower lug -> chassis
   - { id: JN,  kind: jack, edge: top, at: 89, label: "Normal 2/1" }
@@ -173,12 +196,12 @@ offboard:
   - { id: VR3, ref: VR3, kind: pot, edge: top, at: 98, tap: true, label: "Normal ch. · Treble" }
   - { id: CTN6, ref: CTN6, kind: part, edge: top, at: 95.8, label: "Treble bleed" }   # .005 at the Treble pot, cold lug -> chassis
   - { id: VR4, ref: VR4, kind: pot, edge: top, at: 102, label: "Normal ch. · Bass" }
-  - { id: RTN4, ref: RTN4, kind: part, edge: top, at: 104.4, label: "Bass foot" }     # 6800 at the Bass pot, foot lug -> chassis
+  - { id: RTN4, ref: RTN4, kind: part, edge: top, at: 104.4, label: "Bass foot" }     # 6800 at the Bass pot, counter-clockwise lug -> chassis
   - { id: VR5, ref: VR5, kind: pot, edge: top, at: 108, label: "Normal ch. · Volume" }
   - { id: V2,  ref: V2, kind: tube, edge: bottom, at: 108, label: "V2 · 7025 (Normal)" }
   - { id: V1,  ref: V1, kind: tube, edge: bottom, at: 165, label: "V1 · 7025 (Bass)" }
   - { id: VR1, ref: VR1, kind: pot, edge: top, at: 177.3, label: "Bass ch. · Bass" }
-  - { id: RBF, ref: RBF, kind: part, edge: top, at: 179.7, label: "Bass ch. · foot" }       # 820 at the Bass pot, far lug -> chassis
+  - { id: RBF, ref: RBF, kind: part, edge: top, at: 179.7, label: "Bass ch. · foot" }       # 820 at the Bass pot, counter-clockwise lug -> chassis
   - { id: VR2, ref: VR2, kind: pot, edge: top, at: 158, label: "Bass ch. · Volume" }
   - { id: JB,  kind: jack, edge: top, at: 182, label: "Bass 2/1" }
   - { id: RG1A, ref: RG1A, kind: part, edge: top, at: 184.2, label: "1M at jack 1" }   # the layout page mounts the 1M on jack 1, tip to ground
@@ -199,9 +222,9 @@ runs:
   - { from: RB2.a, to: RGL5.b, via: [[4.4, 1.85], [38.6, 1.85]] }
 
   # --- silicon HT rectifier legs -----------------------------------------
-  - { from: PT.ht1, to: DR1.a, via: [[-2.426, 0.607], [-2.4, 1.7], [8.2, 1.7], [8.4, 1.62]] }
+  - { from: PT.ht1, to: DR1.a, via: [[-2.426, 0.400], [-2.400, 1.700], [8.200, 1.700], [8.400, 1.620]] }
   - { from: DR3.b, to: DR6.b, via: [[11.4, 1.28]] }
-  - { from: PT.ht3, to: DR4.a, via: [[-3.2, 1.2], [-3.2, 3.4], [13.2, 3.4], [13.4, 1.62]] }
+  - { from: PT.ht3, to: DR4.a, via: [[-2.533, 1.269], [-3.200, 3.400], [13.200, 3.400], [13.400, 1.620]] }
 
   # +428 V screen lane: node B arrives from the cans by its own lead (the
   # layout page letters it "+428 V." at the socket, on the pin-6 tie the
@@ -218,12 +241,12 @@ runs:
 
   # BP355 lane: the Normal channel's own two plate loads share it (RL2A's 100k
   # and RL2B's 220k), matching the drawing's single +355 V lane under that row
-  - { from: RL2A.a, to: RL2B.b, via: [[91.97, -2.4], [109.29, -2.4]] }
-  - { from: RL1A.a, to: V1.pin1, via: [[160.6, -2.6], [168.6, -2.6], [168.6, -0.9], [166.6, -0.9], [166.6, 2.13]] }
+  - { from: RL2A.a, to: RL2B.b, via: [[92.4, -2.4], [107.4, -2.4]] }
+  - { from: RL1A.a, to: V1.pin6, via: [[160.6, -2.6], [166.6, -2.6], [166.6, 1.7]] }
 
   # MIXG deep lane: RG3A (V3A grid) -> VR2 (Bass ch. Volume wiper) — the
   # Normal channel does not join here; its 470k lands at the mixing node
-  - { from: VR2.lug2, to: V3.pin2, via: [[158.047, -1.003], [158, -3.6], [70.4, -3.6], [70.6, -1.504], [78.2, -1.2], [78.2, 2.07]] }   # Bass Volume wiper -> V3A grid (no leak drawn)
+  - { from: VR2.lug2, to: V3.pin2, via: [[158, -0.6], [155.6, -0.6], [155.6, -3.6], [70.4, -3.6], [70.6, -1.504], [78.2, -1.2], [78.2, 2.07]] }   # Bass Volume wiper -> V3A grid (no leak drawn)
 
   # --- V5/V6 output support -----------------------------------------------
   - { from: RL4A.b, to: C2.a, via: [[57.059, -3.4], [37.4, -3.4], [37.4, -0.4]] }
@@ -292,74 +315,93 @@ runs:
   # --- Normal channel: input, V2A, tone network, V2B, mixer ----------------
   - { from: JN, to: R3s.a, via: [[89, -0.7], [88.4, -0.55], [88.4, -0.4]] }
   - { from: JN, to: R4s.a, via: [[89, -1.1], [90.4, -0.7], [90.4, -0.4]] }
-  - { from: R3s.b, to: V2.pin7, via: [[90.561, -0.315], [92.74, -0.4], [97.326, 2.327]] }
-  - { from: R4s.b, to: R3s.b, via: [[90.019, -0.65], [89.6, -0.65], [89.277, -0.4]] }
+  # The input stage is on pins 1/2/3 and the second stage on 6/7/8, as the page
+  # letters them.
+  - { from: R3s.b, to: V2.pin2, via: [[89.4, 1.75], [106.5, 1.75]] }
+  - { from: R4s.b, to: R3s.b, via: [[91.1, 1.25], [89.7, 1.25]] }
   - { from: RG2A.a, to: JN, via: [[87.4, -1.3], [88.6, -1.3]] }   # 1M at jack 1's tip (the layout page mounts it on the jack)
   - { from: RG2A.b, to: [1.45, 87] }
-  - { from: RL2A.b, to: V2.pin6, via: [[93.37, 0.45], [93.3, 1.3]] }
-  - { from: RK2A.a, to: V2.pin8, via: [[93.7, 1.8], [103.037, 2.325]] }
+  - { from: RL2A.b, to: V2.pin1, via: [[92.4, 0.4], [92.4, 2.4], [106.6, 2.4]] }
+  - { from: RK2A.a, to: V2.pin3, via: [[93.4, 1.6], [106.9, 1.6]] }
   - { from: CK2A.a, to: RK2A.a }
   - { from: CK2A.b, to: [1.45, 95] }
   - { from: RK2A.b, to: [1.45, 94] }
   # Normal-channel tone network (the .00025's foot shares the plate eyelet
   # with the slope's head; the .05's foot shares the slope-foot eyelet).
-  - { from: RL2A.b, to: CTN4.b, via: [[93.5, 0.25], [96.7, 0.55], [96.9, 1.2]] }  # plate node -> .00025 foot / slope head
-  - { from: CTN4.a, to: VR3.lug3, via: [[97, -0.3], [97.149, -0.415]] }              # .00025 top -> Treble hot lug
+  - { from: RL2A.b, to: CTN4.b, via: [[93.9, 0.45], [96.9, 0.45]] }   # plate node -> .00025 foot / slope head
+  - { from: CTN4.a, to: VR3.lug3, via: [[97.4, -0.3], [97.7, -0.6]] }   # .00025 top -> Treble hot lug
   - { from: CTN7.b, to: CTN5.b, via: [[100.6, 1.4], [99.4, 1.4]] }                # .1 foot -> the slope foot
-  - { from: CTN7.a, to: VR3.lug4, via: [[100.6, -0.3], [97.198, -0.3], [97.2, -1.02]] }   # .1 top -> Treble TAP (node B)
-  - { from: VR4.lug3, to: CTN7.a, via: [[102.4, -0.75], [101.4, -0.45]] }         # Bass hot lug -> node B
-  - { from: CTN5.a, to: VR4.lug1, via: [[99.4, -0.5], [102.03, -1.1]] }            # .05 top -> Bass foot lug (node C)
-  - { from: VR4.lug2, to: VR4.lug1, via: [[102, -0.88]] }                         # wiper strapped to the foot lug
-  - { from: RTN4.a, to: VR4.lug1, via: [[104, -0.7], [102.44, -0.7]] }             # 6800 at the pot: foot lug ...
+  - { from: CTN7.a, to: VR3.lug4, via: [[101, -0.28], [97.05, -0.28], [97.05, -1.1]] }   # .1 top -> Treble TAP (node B)
+  # Bass, as the page wires its lugs: the wiper on the tap node, the
+  # counter-clockwise lug on the .05 and the 6800, the clockwise lug bare.
+  - { from: VR4.lug2, to: CTN7.a, via: [[102, -0.55], [101.4, -0.4]] }            # Bass wiper -> node B
+  - { from: CTN5.a, to: VR4.lug1, via: [[99.4, -0.65], [102.3, -0.65]] }          # .05 top -> node C
+  - { from: RTN4.a, to: VR4.lug1, via: [[104, -0.7], [102.44, -0.7]] }             # 6800 at the pot: the same lug ...
   - { from: RTN4.b, to: [1.45, 104.8], via: [[104.8, -0.4]] }                     # ... -> chassis ground
-  - { from: CTN6.b, to: VR3.lug1, via: [[96.709, -0.545], [97.24, -0.42]] }             # .005 at the pot: Treble cold lug ...
+  - { from: CTN6.b, to: VR3.lug1, via: [[96.5, -0.45], [98.3, -0.45]] }   # .005 at the pot: Treble cold lug ...
   - { from: CTN6.a, to: [1.45, 95.4], via: [[95.4, -0.4]] }                       # ... -> chassis ground
-  - { from: VR3.lug2, to: VR5.lug3, via: [[98, -0.6], [108, -0.6]] }
-  - { from: VR5.lug1, to: [1.45, 111], via: [[108.145, -0.544], [110.957, -0.306], [109.097, 1.848], [111, 1.9]] }
-  - { from: VR5.lug2, to: V2.pin2, via: [[108.106, -0.731], [107.695, 0.124], [107.75, 1.992]] }
-  - { from: RL2B.a, to: V2.pin1, via: [[107.4, -0.15], [108.34, -0.1], [106.863, 1.635], [108, 1.98]] }
-  - { from: RK2B.a, to: V2.pin3, via: [[107.626, 1.523], [109.501, 1.52], [109.089, 2.034]] }
+  - { from: VR3.lug2, to: VR5.lug3, via: [[98, -0.6], [107.7, -0.6]] }
+  - { from: VR5.lug1, to: [1.45, 111.5], via: [[108.4, -0.7], [111.5, -0.7]] }
+  - { from: VR5.lug2, to: V2.pin7, via: [[108, -0.5], [110.9, -0.5], [110.9, 1.9]] }
+  - { from: RL2B.a, to: V2.pin6, via: [[109, 0.3], [109, 1.7]] }
+  - { from: RK2B.a, to: V2.pin8, via: [[109.6, 1.3], [109.6, 2.15]] }
   - { from: CK2B.a, to: RK2B.a }
   - { from: CK2B.b, to: [1.45, 110] }
-  - { from: RK2B.b, to: [1.45, 108] }
+  - { from: RK2B.b, to: [1.45, 107.4] }
   # The +355 V lane's own derivation (27 kΩ · 1 W down from +410 V) is drawn on
   # the schematic sheet but not on this board drawing — the dropper is a
   # chassis part at the filter cans — so net_map anchors RL2B.b to BP355, the
   # lane the lead arrives on.
-  - { from: RM1.a, to: V2.pin1, via: [[112.4, -0.9], [108.6, -0.9], [108.603, 1.152]] }
+  - { from: RM1.a, to: RL2B.a, via: [[112, 0.45], [108.8, 0.45]] }
 
   # --- Bass channel: input, V1A, V1B (cathode follower), tone network ------
   - { from: JB, to: R1s.a, via: [[182, -0.7], [160, -0.7], [156.4, -0.4]] }
-  - { from: JB, to: R2s.a, via: [[182, -1.5], [159, -1.5], [158.4, -0.4]] }
-  - { from: R1s.b, to: V1.pin7, via: [[157.6, -0.4], [160.8, -0.4], [160.657, 1.659]] }
-  - { from: R2s.b, to: R1s.b, via: [[159.6, -0.65], [157.6, -0.65], [157.05, -0.4], [159.061, 0.623]] }
+  - { from: JB, to: R2s.a, via: [[182, -2], [159.5, -2], [159.5, -0.4], [158.4, 0.6]] }
+  # V1 likewise: the input stage on pins 1/2/3, the follower on 6/7/8.
+  - { from: R2s.b, to: V1.pin2, via: [[160.511, 1.681], [163.500, 1.750]] }
+  - { from: R2s.b, to: R1s.b, via: [[158.433, 1.112], [157.700, 1.250]] }
   - { from: JB, to: RG1A.a }                               # 1M at jack 1's tip ...
   - { from: RG1A.b, to: [1.45, 184.8], via: [[184.8, -0.4]] }   # ... to chassis
-  - { from: RL1A.b, to: V1.pin6, via: [[160.4, -0.15], [160.899, -0.15], [161.586, 1.6]] }
-  - { from: RK1A.a, to: V1.pin8, via: [[161.4, 1.5], [163.789, 1.564]] }
+  - { from: RL1A.b, to: V1.pin1, via: [[162.5, 0.4], [162.5, 2.4], [163.6, 2.4]] }
+  - { from: RK1A.a, to: V1.pin3, via: [[160.4, 1.6], [163.9, 1.6]] }
   - { from: CK1A.a, to: RK1A.a }
   - { from: CK1A.b, to: [1.45, 163] }
-  - { from: RK1A.b, to: [1.45, 162] }
-  - { from: RL1A.b, to: V1.pin2, via: [[161.6, -0.4], [166.8, -0.4], [166.757, 1.95]] }
-  - { from: RK1B.a, to: V1.pin3, via: [[169.4, 1.5], [166.8, 1.644], [166.079, 1.605]] }
+  - { from: RK1A.b, to: [1.45, 161.2] }
+  - { from: RL1A.b, to: V1.pin7, via: [[161.6, -0.45], [167.2, -0.45], [167.2, 1.9]] }
+  - { from: RK1B.a, to: V1.pin8, via: [[169.4, 1.7], [167.2, 2.15]] }
   - { from: RK1B.b, to: [1.45, 170] }
   - { from: RK1B.a, to: RTN2.a, via: [[169.8, 1.2], [178, 1.2]] }    # cathode -> node A
-  - { from: RTN1.b, to: VR2.lug3, via: [[176, -3], [157.9, -3], [157.35, -0.9]] }   # T -> Volume top
+  - { from: RTN1.b, to: VR2.lug3, via: [[176, -3], [156.3, -3], [156.3, -0.8]] }   # T -> Volume top
   - { from: VR1.lug2, to: RTN3.b, via: [[177.3, -0.6], [174, -0.6]] }    # Bass wiper -> B
-  - { from: VR1.lug1, to: CTN3.b, via: [[176.875, -1.083], [172, -0.85]] }  # Bass far lug -> C
-  - { from: RBF.a, to: VR1.lug1, via: [[179.3, -0.75]] }    # 820 at the pot: far lug ...
+  - { from: VR1.lug1, to: CTN3.b, via: [[177.6, -0.42], [172, -0.42]] }   # Bass counter-clockwise lug -> C
+  - { from: RBF.a, to: VR1.lug1, via: [[179.3, -0.75]] }    # 820 at the pot: the same lug ...
   - { from: RBF.b, to: [1.45, 180.1], via: [[180.1, -0.4]] }               # ... -> chassis ground
-  - { from: VR2.lug1, to: [1.45, 158], via: [[158.535, -0.4], [159.6, 1.69]] }
+  - { from: VR2.lug1, to: [1.45, 157.5], via: [[158.3, -0.4], [157.5, 0.1]] }
 
-  # --- 6.3 V heater chain (twisted pair, drawing's own socket order) --------
-  - { from: PT.heat, to: PL1.a, style: twisted }
-  - { from: PL1.b, to: V5.pin2, style: twisted, via: [[-1.4, 4.15], [41.85, 4.15], [41.85, 2.16]] }
-  - { from: V5.pin7, to: V6.pin2, style: twisted, via: [[44.2, 2.16], [44.2, 4.17], [46.35, 4.17], [46.35, 2.16]] }
-  - { from: V6.pin7, to: V4.pin4, style: twisted, via: [[51.7, 2.16], [51.7, 4.19], [64.5, 4.19], [64.5, 2.16]] }
-  - { from: V4.pin5, to: V2.pin4, style: twisted, via: [[66.5, 2.16], [66.5, 4.15], [91.5, 4.15], [91.5, 2.16]] }
-  - { from: V2.pin5, to: V3.pin4, style: twisted, via: [[94.5, 2.16], [94.5, 4.17], [77.5, 4.17], [77.5, 2.16]] }
-  - { from: V3.pin5, to: V1.pin4, style: twisted, via: [[80.5, 2.16], [80.5, 4.19], [159.5, 4.19], [159.5, 2.16]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
+  # --- 6.3 V heaters, one lead per leg, as the h63 block above declares ------
+  # The page draws the two greens to the lamp, the 4-5 links and the grounded
+  # centre tap; the rest of the route is ours.
+  - { from: PT.green1, to: PL1.a, style: heater }
+  - { from: PL1.a, to: V5.pin7, style: heater, via: [[-0.9, 2.42], [42.9, 2.42]] }
+  - { from: V5.pin7, to: V6.pin7, style: heater }
+  - { from: V6.pin7, to: V4.pin4, style: heater }
+  - { from: V4.pin4, to: V4.pin5, style: heater }
+  - { from: V4.pin4, to: V3.pin4, style: heater }
+  - { from: V3.pin4, to: V3.pin5, style: heater }
+  - { from: V3.pin4, to: V2.pin4, style: heater }
+  - { from: V2.pin4, to: V2.pin5, style: heater }
+  - { from: V2.pin4, to: V1.pin4, style: heater }
+  - { from: V1.pin4, to: V1.pin5, style: heater }
+  - { from: PT.green2, to: PL1.b, style: heater }
+  - { from: PL1.b, to: V5.pin2, style: heater, via: [[-1.2, 2.55], [41.1, 2.55]] }
+  - { from: V5.pin2, to: V6.pin2, style: heater }
+  - { from: V6.pin2, to: V4.pin9, style: heater }
+  - { from: V4.pin9, to: V3.pin9, style: heater }
+  - { from: V3.pin9, to: V2.pin9, style: heater }
+  - { from: V2.pin9, to: V1.pin9, style: heater }
+  # The HT and heater centre taps, joined and grounded on the page
+  - { from: PT.green-yellow, to: [1.45, 0.3], style: heater, via: [[-0.4, 1.0]] }
+  - { from: PT.red-yellow, to: [1.45, -0.2] }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
@@ -388,12 +430,12 @@ net_map:
     RD1: "4.7 kΩ · 1 W rail dropper, node B → the +410 V lane — a chassis part at the filter cans; the layout page draws it nowhere and brings +410 V to the board by a lead"
     RD2: "27 kΩ · 1 W rail dropper, +410 V → the +355 V lane — as RD1"
     RD3: "56 kΩ · 1 W rail dropper, node B → the Bass row's +230 V lane — as RD1"
-    R1s: "Bass ch. jack-2 stopper — chassis-mounted at the jacks, ahead of RG1A; no DC grid current so it moves no operating point"
+    R1s: "Bass ch. jack-2 stopper — on the jacks in the page, ahead of RG1A; no DC grid current so it moves no operating point"
     R3s: "Normal ch. jack-2 stopper — as R1s"
     RTN1: "Bass ch. tone-network treble-bleed slope — control-network island, not modelled in netlist.cir"
     RTN2: "Bass ch. tone-network bass-leg resistor — control-network island"
     RTN3: "Bass ch. tone-network 10k, the Volume top (T) to the Bass wiper (B) — control-network island"
-    RBF: "Bass ch. tone-network foot, at the Bass pot's far lug — control-network island"
+    RBF: "Bass ch. tone-network foot, at the Bass pot's counter-clockwise lug — control-network island"
     RTN4: "Normal ch. tone-network foot (6800 at the Bass pot) — control-network island"
     RTN5: "Normal ch. tone-network slope resistor — control-network island"
     CTN1: "Bass ch. tone-network treble-bleed cap — control-network island"
@@ -416,11 +458,13 @@ net_map:
   # Parts the sheet draws that this board neither places nor wires. The E-FB
   # layout page (read at 3300 x 2550) draws the bias sub-board and the two
   # three-diode rectifier legs inside one boxed sub-board and NOTHING else of
-  # the supply: no filter cans, no choke, no droppers. The board's left edge
+  # the supply's parts on a board: no filter cans, no choke, no droppers.
+  # The standby switch, AC switch, fuse and ground switch (.05-600) are drawn at
+  # the chassis edge. The board's left edge
   # takes them as leads — the eyelets lettered "+430 V.", "+428 V." and
   # "-54 V." — and the rectifier legs' own output leaves by a lead of its own.
   not_on_board:
-    C10: "20 µF · 600 V reservoir (the drawing's two cans in parallel) — at the filter cans on the chassis, ahead of the standby switch; the layout page draws neither"
+    C10: "20 µF · 600 V reservoir (the drawing's two cans in parallel) — at the filter cans on the chassis, ahead of the standby switch; the layout page draws the switch but not the cans"
     C11: "20 µF · 600 V filter on node B, the post-choke +428 V node — a can on the chassis; the board takes +428 V as a lead"
     C12: "20 µF · 600 V filter on the phase inverter's +410 V lane — a can on the chassis; the board takes +410 V as a lead"
     C15: "20 µF · 600 V filter on node C, the Normal channel's +355 V lane — a can on the chassis; the board takes +355 V as a lead"

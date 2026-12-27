@@ -124,7 +124,7 @@ bias, no cathode resistor on either bottle, both pin 8s straight to the chassis,
 and a separate negative supply (D5 with a 100 µF · 50 V reservoir, on its own
 winding) making the −36 V. The bias arrives at each grid through 330 kΩ.
 
-## The 55 volts that belongs to nothing
+## The 55 volts beside R43
 
 The sheet letters **55 V** beside R43, and R43 is V5's grid leak. One end of it is
 V5's grid, which reaches the rest of the amplifier only through the 0.01 µF
@@ -133,13 +133,18 @@ of R44, V5's shared cathode resistor, which the drawing takes to the ground bus.
 Neither end can be at 55 V, and no third node touches the resistor.
 
 The figure is printed in the gap between R43 and the lead that rises from
-**V4B's plate**, and that plate is the likeliest owner. It is the nearest node on
-the sheet whose voltage is otherwise never given. It also has no plate load of
-its own: its only DC path is R26, 560 kΩ, into the mixer node, so it has to sit
-well below the two V2 plates the sheet prints at 93 V. But the drawing does not
-put the figure on that lead. It is recorded as an unplaced figure rather than
-moved onto a node this page would like it to fit, and it is the third thing
-still open.
+**V4B's plate**, and that plate is probably where it belongs. It is the nearest
+node on the sheet whose voltage is otherwise never given, and the sheet's other
+figures point the same way. V4B has no plate load of its own: its only DC path is
+R26, 560 kΩ, into the mixer node. The printed 0.8 V across R42, 10 kΩ, is 80 µA,
+which drops about 45 V in R26. The mixer node sits at about 109 V: the 93 V
+printed at each V2 plate, plus the 16 V that plate's current drops in its 68 kΩ
+resistor. That leaves about 64 V on V4B's plate, and a 20,000 ohm-per-volt meter
+fed through 560 kΩ reads lower than the true figure.
+
+So this page takes 55 V as V4B's plate voltage, as a probable reading. The
+drawing does not put the figure on that lead, so the simulation does not use it,
+and it is the third thing still open.
 
 ## Four parts the factory never numbered
 
@@ -171,8 +176,10 @@ re-typeset reproduction of the whole Sears manual published by the Silvertone
 archive, whose author states plainly that he fixed schematic errors in the
 original. The factory parts list is read from that reproduction, which re-typesets
 it; no scan of the factory parts page was located. Where the documents differ,
-the factory schematic is what this page records, with one exception that is
-explained below.
+the factory schematic is what this page records, with four exceptions: one
+junction dot and one pair of pin numbers, both explained below, the numbers V7
+and V8, explained above, and the way the reverb unit's two terminals are read,
+explained in the next section.
 
 **Three resistors where the factory schematic and the parts list disagree.** The
 reproduction's schematic follows the parts list on each of them.
@@ -197,7 +204,7 @@ letters it .02. This page records 0.01 µF.
 parts list row reads "800 ohm, 20%" under part number 18-82002. Inside the
 printed 20% those are the same resistor.
 
-**One junction dot, and this is the exception.** Where R35's lower lead crosses
+**One junction dot.** Where R35's lower lead crosses
 the ground bus on its way to the −36 V node, the factory schematic prints a
 junction dot. One line over, where the lead joining the two 6L6GC cathodes
 crosses the same bus, it prints none. Read as printed, the bias node is tied to
@@ -209,7 +216,13 @@ the bias node, both cathodes to the chassis.
 **One pair of pin numbers.** The factory schematic numbers the tremolo
 oscillator's plate 8 and its cathode 6. A 12AX7's plates are pins 1 and 6, so
 the two numbers are exchanged; the reproduction prints 6 and 8. Either way the
-oscillator is the half of the bottle on pins 6, 7 and 8.
+oscillator is the half of the bottle on pins 6, 7 and 8. This page draws the
+plate on 6 and the cathode on 8.
+
+**Two values partly covered on the factory scan.** The first digit of R31 is
+under a thickened wire, and C23 prints a "5" whose decimal point has run into a
+junction dot. They are read as 1 MΩ, which the parts list confirms for R31, and
+0.5 µF.
 
 ## The reverb unit's two terminals
 
@@ -227,9 +240,11 @@ which goes to the switch, and its common return, which goes to the chassis.
 
 The first terminal needs the same reading. R47 and R48 pass about a sixteenth of
 V5A's output to V5B's grid, and V5B amplifies it back to about the same size the
-other way up. If C18 and C19 met at one point, the two plates would cancel each
-other. This page therefore reads the first terminal as the two contacts of the
-unit's input, one for each capacitor, with neither on the chassis. The input
+other way up. If C18 and C19 met at one point, the two plates would work against
+each other and the drive would be weaker. This page therefore reads the first
+terminal as the two contacts of the unit's input, one for each capacitor, with
+neither on the chassis. That is a probable reading, less certain than the one for
+the output. The input
 socket has to be insulated from the chassis for the same reason.
 
 Neither published copy letters this. The reproduction's redrawn schematic keeps
@@ -288,7 +303,7 @@ output.
 
 **Tremolo.** One half of V6 (12AX7) runs a phase-shift oscillator. Its grid
 returns not to ground but to a −1.5 V tap on the bias supply. TREMOLO SPEED
-(1 MΩ) is one leg of the phase-shift ladder. The oscillator's output passes
+(1 MΩ) is one leg of the phase-shift ladder, with one end left open. The oscillator's output passes
 through TREMOLO STRENGTH (100 kΩ) to the other half of V6, which lights the neon
 lamp inside a **306-2H light-operated tremolo unit** — a lamp facing a
 photocell. The photocell shunts channel 2 to ground just after R9. The
@@ -296,6 +311,25 @@ footswitch grounds the lamp driver's grid. There is no gating of the bias supply
 and no modulated cathode: the modulation is optical. The oscillator is left out
 of the simulation: a running oscillator has no static operating point worth
 reporting.
+
+## Controls, the mains side and the speakers
+
+The drawing marks no direction of rotation on any control. Both drawings on this
+page make clockwise louder, brighter, deeper and, for TREMOLO SPEED, faster. That
+is our reading. The schematic prints no taper either, so the linear and audio
+tapers in the parts list on this page do not come from it: check an old control
+before ordering a replacement.
+
+The mains side is in the parts list and not in the two drawings. It holds one
+part that is easy to miss: a circle with two slots, drawn straight across the
+line with no lettering. It is probably a mains outlet. It is on the plug side of
+both the power switch and the fuse, so it is live whenever the amplifier is
+plugged in, and the amplifier's own fuse does not protect it. The ground switch is drawn touching neither side of the line, so it
+may have a centre-off position.
+
+The factory drawing wires the two speakers straight across the output
+transformer's secondary. The speaker jack on the board drawing is ours, standing
+in for that lead.
 
 ## A note on the id
 

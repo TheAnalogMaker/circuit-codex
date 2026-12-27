@@ -1,6 +1,102 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: b15n-driver-2026-12-27
+    date: '2026-12-27'
+    amps: ['b15n']
+    title: 'B-15N driver stage, speaker jack and hum balance'
+    description: 'The driver tube''s 220 Ω cathode resistor and the 10 kΩ feedback resistor were on the wrong pins. With them moved, the simulated driver plates come within 2 % of the printed 235 V and 225 V. The speaker now runs through the EXT. SPKR. jack''s contact, and the hum balance goes to the −50 V bias line, not to ground, so the heaters sit at about −50 V. If you built from the earlier drawings, check all four.'
+    commit: 9053a75b9995748bde1c7434d8d3209e64b5c74a
+  - id: ab763-super-output-2026-12-27
+    date: '2026-12-27'
+    amps: ['ab763-super']
+    title: 'AB763 Super Reverb output stage and supply'
+    description: 'The board drawing had the drive to the two output tubes exchanged, which can make the feedback positive. Both drawings fed the output transformer after the choke; it is fed before it, at +465 V. A third 20 µF filter capacitor, on the +410 V supply, was missing. If you built from an earlier drawing, check all three.'
+    commit: 4a4233c873b1bd83ce92eda291415dfbc1253976
+  - id: 5f8a-output-pairs-2026-12-27
+    date: '2026-12-27'
+    amps: ['5f8a']
+    title: '5F8-A output pairs and second 12AX7'
+    description: 'The two halves of the phase inverter were connected to the wrong pairs of output tubes, on the schematic and the board, which can make the feedback positive. The 82 kΩ side drives the pair on the brown lead. The second 12AX7''s pin numbers were wrong, and the mains parts, standby switch and jack contacts are now drawn. If you built from an earlier drawing, check the output pairs.'
+    commit: 3e5e7056a0ab5e9719a35fae1f95bea51e761f00
+  - id: m1959-supply-treble-2026-12-27
+    date: '2026-12-27'
+    amps: ['m1959']
+    title: '1959 choke, treble capacitors and filters'
+    description: 'The choke was missing, two treble capacitors were on the wrong channel, and two filter capacitors were shown that the drawing does not have. The preamp pin numbers, input resistors and heater wiring were also wrong. V2''s pins follow Marshall''s voltage chart; those of V1 and V3 are worked out.'
+    commit: cf7ce8ae4578d30d22cd81fbe0a151f1dcf197d6
+  - id: jtm100-supply-v3-2026-12-27
+    date: '2026-12-27'
+    amps: ['jtm100']
+    title: 'JTM100 filter capacitors, V3 pins and input stage'
+    description: 'One pair of filter capacitors was on the wrong side of the choke and a bias resistor on the wrong side of a joint. V3''s pin numbers and the heater wiring were wrong, and the input cathode capacitor is 250 µF, not 25 µF. Two missing capacitors are now drawn. The pilot lamp was not on the drawing and is gone.'
+    commit: a822caef0119f91cc68bbe7bb62e4aa83efc4f12
+  - id: jtm45-v3-bass-2026-12-27
+    date: '2026-12-27'
+    amps: ['jtm45']
+    title: 'JTM45 V3 pins, Bass control and uncertain values'
+    description: 'V3''s pin numbers, the Bass control''s strap and direction, and the heater wiring were wrong. The 100 pF capacitor across the volume control is now on the schematic, and a pilot lamp the drawing does not show is gone. Blotted values are given as probable, with the alternatives. The capacitor between the phase inverter''s plates reads 4 or 47 pF.'
+    commit: 365b456c766cc9bb38ec02cd926e002ddc41dc85
+  - id: m1987-bright-2026-12-27
+    date: '2026-12-27'
+    amps: ['m1987']
+    title: '1987 bright capacitors, input resistors and labels'
+    description: 'Two resistors on the page were not on the drawing and are gone. The two bright capacitors and both 1 MΩ input resistors were in the wrong places, the high and low input labels were exchanged, and the bias trim turned opposite ways on the schematic and the board.'
+    commit: 341211febcfdbca7e18f0f9b0174b5a01d9f21ba
+  - id: m2204-screens-taps-2026-12-27
+    date: '2026-12-27'
+    amps: ['m2204']
+    title: '2204 screen resistors and output taps'
+    description: 'The screen resistors are 1 kΩ, 5 W, not 1.5 kΩ. Feedback comes from the 4 Ω tap and the D.I. output from the 8 Ω tap. No simulated voltage changes.'
+    commit: c7945c3b5f9130355bbed497b1103e395340b9ac
+  - id: fender-6g-controls-2026-12-27
+    date: '2026-12-27'
+    amps: ['6g4', '6g5', '6g6b']
+    title: 'Bass and Presence controls on the 6G4, 6G5 and 6G6-B'
+    description: 'The Normal channel''s Bass worked backwards on the board drawing and the schematic of all three, and so did the other channel''s on the 6G4 and 6G5 and on the 6G6-B schematic. On the 6G4 and 6G5 schematics, the Presence wiper was tied to the wrong end. Their preamp supply is +250 V, not +260 V, and the 6G5''s fuse is in the other mains line. On the 6G6-B, the halves of V1 and of V2 were on each other''s pins, and the bias filter is one capacitor, not two.'
+    commit: e5800327fa7e452eef498159b9963df1ef9691ce
+  - id: 5g9-controls-inverter-2026-12-27
+    date: '2026-12-27'
+    amps: ['5g9']
+    title: '5G9 control directions and phase inverter'
+    description: 'Speed worked backwards on both drawings, and Depth and the Mic. volume on the schematic. The phase inverter''s halves were on each other''s pins. Which output tube each half drives is now read from the position of the leads on Fender''s layout page. The amp has no feedback loop, so it works the same either way.'
+    commit: 996a1bfa39e39e9202e40eac275c98fb30e5d88c
+  - id: dr103-v1-v4-2026-12-27
+    date: '2026-12-27'
+    amps: ['dr103']
+    title: 'DR103 V1 and V4 pins, feedback tap and bias supply'
+    description: 'The halves of V1 and of V4 were on each other''s pins, the feedback comes from the 16 Ω tap, and the bias supply''s diode and resistor were in the wrong order. The page now lists where its two published drawings differ. Neither is a factory drawing.'
+    commit: 099be3e15f0e9885a374077768596b5ce00e4ad0
+  - id: 6161-footswitch-2026-12-27
+    date: '2026-12-27'
+    amps: ['6161']
+    title: '6161 footswitch jack, Speed and Tone'
+    description: 'The board drawing grounded the footswitch jack, which the factory drawing wires in series with the tremolo signal. The schematic and the board disagreed on which way Speed and Tone turn. They now agree.'
+    commit: ce47ce1749fec249dcfda6098bd87287b3117c28
+  - id: aa764-vibro-lead-2026-12-27
+    date: '2026-12-27'
+    amps: ['aa764-vibro']
+    title: 'Vibro Champ AA764 missing board lead'
+    description: 'The board drawing left out the lead that joins V2 pin 4 to V4 pin 6. The schematic had it.'
+    commit: c8387b2e0959ef5133e3cdda374a24a35759c865
+  - id: silvertone-speed-2026-12-27
+    date: '2026-12-27'
+    amps: ['s1484', 's1485']
+    title: 'Silvertone 1484 and 1485 Speed control direction'
+    description: 'Tremolo Speed ran slower clockwise and now runs faster. The drawings give no direction, so this is our reading. The 1484 page now names a symbol across the mains leads that it had left out, probably an outlet, live whenever the amplifier is plugged in.'
+    commit: 9d646f99d52f03c3427d2425a022bf1ba95122d4
+  - id: 5f2a-contacts-2026-12-27
+    date: '2026-12-27'
+    amps: ['5f2a']
+    title: '5F2-A input jack contacts and output tube pin 1'
+    description: 'The input jacks now show their switch contacts, and the board shows the output tube''s grounded pin 1. No voltage changes.'
+    commit: 747383ad276f1afd48836ef9085e20e7859d184a
+  - id: or120-source-2026-12-27
+    date: '2026-12-27'
+    amps: ['or120']
+    title: 'OR120 source and control markings'
+    description: 'The page described its source drawing wrongly and did not say which of the FAC markings are ours. The circuit has not changed.'
+    commit: 7835306bff127df4de834f49fa3b5fa72b76bbb7
   - id: control-direction-2026-12-27
     date: '2026-12-27'
     amps: ['5e8a', 'ac30', 'ac30-top', 'dr103']

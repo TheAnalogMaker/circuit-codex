@@ -895,6 +895,19 @@ _RE_UNSTATED = re.compile(
     r"not (?:printed|marked|legible|recorded|stated|given)|no type marked|"
     r"not yet (?:read|documented)|^n/a$", re.I)
 
+# "4 or 47 pF": the source's marks allow two values and nothing settles which.
+_RE_EITHER = re.compile(r"^([\d.]+) or ([\d.]+) ?([pnµu]F)$")
+_FARADS = {"pF": Decimal("1e-12"), "nF": Decimal("1e-9"),
+           "µF": Decimal("1e-6"), "uF": Decimal("1e-6")}
+
+
+def _either(raw: str):
+    """The two capacitances an "A or B" value allows, or None."""
+    m = _RE_EITHER.match(raw.strip())
+    if not m:
+        return None
+    return tuple(sorted(Decimal(x) * _FARADS[m.group(3)] for x in m.groups()[:2]))
+
 
 def _types_compatible(a: Reading, b: Reading) -> bool:
     """Two designations agree if they name the same part under any accepted name.
@@ -923,9 +936,28 @@ def compare(readings: list[Reading]) -> list[dict]:
             # its own honesty rule: the source did not state a figure and this
             # archive refuses to invent one. It is reported separately so it
             # cannot dilute the rows that are genuinely unreadable.
-            kind = "UNSTATED" if _RE_UNSTATED.search(r.raw) else "AMBIGUOUS"
+            # An "A or B" value is the same rule, but it still makes a claim:
+            # every other surface has to state one of the two, or the same pair.
+            pair = _either(r.raw)
+            kind = ("UNSTATED" if pair or _RE_UNSTATED.search(r.raw)
+                    else "AMBIGUOUS")
             out.append({"kind": kind, "surfaces": [r.surface],
                         "values": [r.raw], "detail": r.problem})
+            for o in readings if pair else ():
+                if o is r:
+                    continue
+                other = _either(o.raw)
+                if other:
+                    ok = all(_close(x, y) for x, y in zip(pair, other))
+                elif o.q is not None:
+                    ok = o.dim == "farads" and any(_close(o.q, x) for x in pair)
+                else:
+                    continue
+                if not ok:
+                    out.append({"kind": "MISMATCH",
+                                "surfaces": [r.surface, o.surface],
+                                "values": [r.raw, o.raw],
+                                "detail": f"'{o.raw}' is not one of '{r.raw}'"})
 
     usable = [r for r in readings if not r.problem]
     for i in range(len(usable)):
@@ -1131,6 +1163,10 @@ _SELFTEST = [
     ("6–10 kΩ", "Carbon comp resistor", "6-10k", True),           # a printed range
     ("6–10 kΩ", "Carbon comp resistor", "6-1k", False),           # one end differs
     ("10–6 kΩ", "Carbon comp resistor", "10-6k", False),          # a range rises
+    ("4 or 47 pF", "Capacitor", "4 or 47 pF", True),              # marks allow two
+    ("4 or 47 pF", "Capacitor", "47p", True),
+    ("4 or 47 pF", "Capacitor", "100p", False),                   # neither of them
+    ("4 or 47 pF", "Capacitor", "4 or 100 pF", False),
     ("12AX7", "Preamp tube", "12AX7 norm", True),                 # role note
     ("12AX7 (7025)", "Preamp tube", "7025", True),                # stated alias
     ("12AX7", "Preamp tube", "12AY7", False),                     # different tube

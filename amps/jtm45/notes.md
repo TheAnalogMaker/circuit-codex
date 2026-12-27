@@ -9,8 +9,8 @@ diodes handle the bias supply. Everything downstream — the four inputs, the
 direct-coupled cathode follower feeding a treble-middle-bass tone stack, the
 long-tailed-pair phase inverter — is the Bassman, almost part for part. The
 higher-gain input valve and the KT66 bottles are what turned a clean bass amp
-into the seed of British rock tone. Produced from 1962; the drawing here is
-the mid-1960s revision shared across the tremolo combos and the 1987 head.
+into the seed of British rock tone. Produced from 1962; the drawing here
+carries no date and covers the tremolo combos and the 1987 head.
 
 ## Circuit walkthrough (short form)
 
@@ -26,22 +26,31 @@ TMB tone stack (56 kΩ slope; 270 pF treble, 0.02 µF bass and 0.02 µF middle c
 0.1 µF couplers straight onto the grids (the drawing has no grid stoppers) →
 **KT66 pair**, fixed-biased through 220 kΩ leaks, their screens fed through
 **one shared 1 kΩ · 2 W** and then **a 470 Ω · 1 W per screen** → output
-transformer,
-27 kΩ negative feedback into the tail foot with the 5 kΩ presence control
-and its 0.1 µF wiper-to-ground capacitor.
+transformer, 27 kΩ negative feedback from its second secondary tap (probably
+16 Ω) into the tail foot, with the 5 kΩ presence control and its 0.1 µF
+wiper-to-ground capacitor.
 
 Power: 360-0-360 HT → GZ34 (0.05 µF from its cathode to the return) → standby
 → **+450 V** reservoir → **20 H choke** → **+440 V** node carrying the output
-transformer's centre tap (plates, chart 430 V), the screen feed, a 32 µF filter
+transformer's centre tap (plates, chart 430 V), the screen feed, a second filter
 and the 8.2 kΩ → **+380 V** PI → 10 kΩ → **+310 V** preamp. Fixed bias, as
-drawn: the HT winding end that also feeds a GZ34 anode → a series resistor →
-a diode → an "8" filter → 16 kΩ → the grid-line node, which carries a shunt to
-the return, an unvalued electrolytic and both 220 kΩ leaks.
+drawn: the HT winding end that also feeds a GZ34 anode → a 150 kΩ series resistor →
+a diode → an 8 µF filter → 16 kΩ → the grid-line node, which carries a 56 kΩ shunt to
+the return, a second 8 µF filter and both 220 kΩ leaks (values probable, see below). The reservoir and the
+filter after the choke are listed as 32 µF, but both labels could also read 22.
 
-The one part of the drawing not carried over here is the tremolo: on the
-factory sheet an extra ECC83 (its "V2") drives a 2G374 transistor that shunts
-the V3A mixer/grid signal through a 0.1 µF capacitor, 10 kΩ, the 50 kΩ depth
-control and 33 kΩ. This is signal-amplitude modulation, with no connection to
+Our schematic and board leave out some parts of the supply that the drawing
+shows: the 500 mA slow-blow fuse between the HT centre tap and ground, the
+standby switch, the 2 A slow-blow mains fuse, the single-pole mains switch and
+the four-tap voltage selector (110 to 250 V). They also leave out the switch
+contacts on the input jacks: the upper jack's contact goes to the lower jack's
+tip, and the lower jack's contact goes to ground. The drawing shows no pilot
+lamp.
+
+The one stage of the drawing not carried over here is the tremolo: on the
+factory sheet an extra ECC83 (its "V2") drives a 2G374 transistor that loads
+the wiper of the normal (V1A) volume, ahead of its 270 kΩ mixer, through a
+0.1 µF capacitor, 10 kΩ, the 50 kΩ depth control and 33 kΩ. This is signal-amplitude modulation, with no connection to
 the output-valve bias line. The plain head omits the entire tremolo branch,
 which is why the valve numbering skips from V1 to V3.
 
@@ -59,13 +68,19 @@ The Marshall drawing wires the stack exactly as the Fender 5F6-A sheet it
 copies: the 270 pF treble capacitor and the 56 kΩ slope resistor both leave the
 cathode-follower output; one 0.02 µF runs from the slope foot to the node
 shared by the treble pot's lower lug and the bass pot; the bass pot is a
-rheostat — the drawing loops its wiper to the foot lug — in series down to the
-middle pot's top lug; the 0.02 µF mid capacitor feeds the middle pot's
+rheostat in series down to the middle pot's top lug, its wiper looped to that
+end; the 0.02 µF mid capacitor feeds the middle pot's
 **wiper**; and the stack's output is the treble pot's wiper alone, into the
 0.02 µF phase-inverter coupler. The textbook redrawing of these parts joins the
 treble and bass wipers at one output node and hangs the mid capacitor on a
 rheostat-wired middle pot instead; the schematic, the board diagram and the
 tone-stack lab all follow the drawing.
+
+The drawing marks no clockwise end on any control, so the directions on our
+drawings are our reading: clockwise is louder, and more treble, bass, middle and
+presence. For the bass that puts the strapped end at clockwise, because the
+network passes more bass with more resistance in circuit: by our calculation
+about 13 dB more at 50 Hz with the full 1 MΩ than with none.
 
 ## Verification — against the printed factory chart
 
@@ -77,6 +92,12 @@ junction, whose 5 kΩ track and 27 kΩ feedback resistor both return to ground.
 The largest deviation is 6.5% at the V3A plate, within the chart's ±20%
 tube-pin tolerance. The tail junction carries no numerical chart value:
 the drawing marks the inverter grids only “+”, so it is reported informationally.
+
+The chart also settles two pin questions. It puts V3A on pins 1, 2 and 3 of its
+socket and the cathode follower on pins 6, 7 and 8. It gives the heater pins too:
+4 and 5 together and 9 on the ECC83s, 2 and 7 on the KT66s, from a winding whose
+centre tap is on the chassis. For V1 and V4 it prints the same voltages for both
+halves, so which half takes which pins there is our choice.
 
 The drawing letters the input valve's sections, and that fixes which channel is
 which: V1A's plate feeds the plain volume and V1B's plate feeds the volume
@@ -93,10 +114,11 @@ not standard values, which is elimination rather than a reading.
 
 ## What the drawing does not settle: the bias
 
-The bias network's values are only partly legible. The series resistor prints
-as "1■0K" with a middle digit that could be 5, 6 or 8, and the grid-line shunt as
-"5■K" with its second digit overprinted by a wire. The electrolytic on the grid
-line carries no value, and the "8" and "16K" are probable readings. No type is
+The bias network's values are probable readings, not certain ones. The series
+resistor's middle digit is filled in: 150 kΩ looks likeliest, but it could be 160 or
+180. A wire crosses the second digit of the grid-line shunt: 56 kΩ is likeliest, and
+58, the other reading, is not a standard value. Each of the two electrolytics carries
+one filled-in digit, probably an 8. The "16K" could be 15. No type is
 printed at the diode; the drawing's "1N4007" note is about replacing the GZ34.
 The only voltage printed on the network is a bubble reading "10 5V" on the
 grid-line node, and it cannot be the quiescent bias. The cans there are drawn

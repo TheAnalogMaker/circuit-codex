@@ -4,7 +4,7 @@
 # volume and master volume, 3x ECC83 + 2x EL34, silicon full-wave rectifier.
 # Designators are the drawing's own (R1…R37, C1…C23, VR1…VR6, RV1, D1…D5, T1…T3,
 # J1…J5, F1/F2, S1/S2, SEL1/SEL2, MS1) rather than invented ones.
-notes: "The drawing prints component values with no wattage or voltage rating except where noted (R8 and R29 are marked 1 W), so ratings are not asserted here. Cathode-bypass and coupling capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. Designators C6, C13 and R28 appear nowhere on either 2204 STD sheet — the JM80 board these sheets document is shared with other models, and unused positions are simply absent from this drawing; they are not omitted here by oversight."
+notes: "The drawing prints component values with no wattage or voltage rating except where noted (R8 and R29 are marked 1 W, R33 and R34 5 W), so ratings are not asserted here. Part types are ours, apart from the electrolytics and the pot tapers it marks. Cathode-bypass and coupling capacitor VALUES are open at DC and do not enter the operating-point netlist; they are listed for completeness. Designators C6, C13 and R28 appear nowhere on either 2204 STD sheet. The JM80 board these sheets document is shared with other models, and unused positions are simply absent from this drawing; they are not omitted here by oversight."
 items:
   # --- inputs + V1a, the input stage ---
   - { ref: J1,  part: "Jack socket", value: "¼ in mono", role: "High-sensitivity input" }
@@ -13,7 +13,7 @@ items:
   - { ref: R3,  part: "Carbon film resistor", value: "68 kΩ", role: "Input grid stopper into V1a" }
   - { ref: R4,  part: "Carbon film resistor", value: "100 kΩ", role: "V1a plate load" }
   - { ref: R1,  part: "Carbon film resistor", value: "2.7 kΩ", role: "V1a cathode bias" }
-  - { ref: C1,  part: "Electrolytic capacitor", value: "0.68 µF", role: "V1a cathode bypass" }
+  - { ref: C1,  part: "Film capacitor", value: "0.68 µF", role: "V1a cathode bypass" }
   - { ref: C2,  part: "Ceramic capacitor", value: "100 pF", role: "Across V1a, plate to cathode — high-frequency shunt" }
   # --- preamp volume network, into the cascaded second stage V1b ---
   - { ref: C3,  part: "Coupling capacitor", value: "0.022 µF", role: "V1a plate → preamp-volume network" }
@@ -24,7 +24,8 @@ items:
   - { ref: R7,  part: "Carbon film resistor", value: "100 kΩ", role: "V1b plate load" }
   - { ref: R6,  part: "Carbon film resistor", value: "10 kΩ", role: "V1b cathode bias — unbypassed" }
   - { ref: R8,  part: "Power resistor", value: "10 kΩ · 1 W", role: "Rail dropper, preamp rail → input-stage rail" }
-  - { ref: C21, part: "Electrolytic capacitor", value: "50 µF + 50 µF", role: "Preamp-rail and input-stage-rail filter, one section each side of R8" }
+  - { ref: C21a, part: "Electrolytic capacitor", value: "50 µF", role: "Preamp-rail filter, ahead of R8; one half of the drawing's C21, a 50 + 50 µF can" }
+  - { ref: C21b, part: "Electrolytic capacitor", value: "50 µF", role: "Input-stage-rail filter, after R8; the other half of C21, in the same can" }
   # --- interstage divider into V2a, third gain stage ---
   - { ref: C7,  part: "Coupling capacitor", value: "0.022 µF", role: "V1b plate → interstage divider" }
   - { ref: R10, part: "Carbon film resistor", value: "470 kΩ", role: "Interstage divider, series arm" }
@@ -53,7 +54,7 @@ items:
   - { ref: R20, part: "Carbon film resistor", value: "10 kΩ", role: "PI tail, junction → feedback node" }
   - { ref: C15, part: "Film capacitor", value: "0.1 µF", role: "AC-grounds V3b's grid to the feedback node" }
   # --- feedback + presence ---
-  - { ref: R22, part: "Carbon film resistor", value: "100 kΩ", role: "Negative feedback, output-transformer secondary → feedback node" }
+  - { ref: R22, part: "Carbon film resistor", value: "100 kΩ", role: "Negative feedback, output transformer 4 Ω tap → feedback node" }
   - { ref: R23, part: "Carbon film resistor", value: "4.7 kΩ", role: "Feedback node → ground" }
   - { ref: C17, part: "Film capacitor", value: "0.1 µF", role: "Presence cap, feedback node → presence pot" }
   - { ref: VR6, part: "Potentiometer", value: "22 kΩ", role: "Presence" }
@@ -65,8 +66,8 @@ items:
   - { ref: R25, part: "Carbon film resistor", value: "220 kΩ", role: "V5 grid leak, from the bias node" }
   - { ref: R31, part: "Carbon film resistor", value: "5.6 kΩ", role: "V4 grid stopper" }
   - { ref: R32, part: "Carbon film resistor", value: "5.6 kΩ", role: "V5 grid stopper" }
-  - { ref: R33, part: "Carbon film resistor", value: "1.5 kΩ", role: "V4 screen-grid resistor" }
-  - { ref: R34, part: "Carbon film resistor", value: "1.5 kΩ", role: "V5 screen-grid resistor" }
+  - { ref: R33, part: "Carbon film resistor", value: "1 kΩ · 5 W", role: "V4 screen-grid resistor" }
+  - { ref: R34, part: "Carbon film resistor", value: "1 kΩ · 5 W", role: "V5 screen-grid resistor" }
   # --- fixed-bias supply ---
   - { ref: D1,  part: "Rectifier diode", value: "1N4007", role: "Bias-supply rectifier" }
   - { ref: R30, part: "Carbon film resistor", value: "220 kΩ", role: "Bias-supply series resistor" }
@@ -83,22 +84,22 @@ items:
   - { ref: C23, part: "Electrolytic capacitor", value: "50 µF + 50 µF", role: "HT reservoir" }
   - { ref: F2,  part: "Fuse", value: "T500 mA", role: "HT fuse" }
   - { ref: T3,  part: "Filter choke", value: "choke (value not marked)", role: "Reservoir → screen-supply choke" }
-  - { ref: C22, part: "Electrolytic capacitor", value: "50 µF + 50 µF", role: "Screen-node filter after the choke — both sections of the can land on that node (unlike C21, whose sections straddle R8)" }
+  - { ref: C22, part: "Electrolytic capacitor", value: "50 µF + 50 µF", role: "Screen-node filter after the choke — both sections of the can land on that node (unlike C21, which has one section each side of R8)" }
   - { ref: R29, part: "Power resistor", value: "10 kΩ · 1 W", role: "Rail dropper, screen node → preamp rail" }
-  - { ref: S2,  part: "Toggle switch", value: "DPST", role: "Standby" }
+  - { ref: S2,  part: "Toggle switch", value: "DPST", role: "Standby, one pole in each HT leg" }
   # --- transformers, output, mains ---
-  - { ref: T2,  part: "Output transformer", value: "Marshall 789-139 · 16/8/4 Ω taps", role: "Push-pull EL34 output transformer" }
+  - { ref: T2,  part: "Output transformer", value: "Marshall 789-139 · 16/8/4 Ω taps", role: "Push-pull EL34 output transformer. Leads as printed: red to V4, brown centre tap, white to V5; grey 16 Ω, green 8 Ω, yellow 4 Ω, orange common" }
   - { ref: SEL2, part: "Rotary switch", value: "3-position", role: "Speaker impedance selector" }
   - { ref: J3,  part: "Jack socket", value: "¼ in mono", role: "Speaker output" }
   - { ref: J4,  part: "Jack socket", value: "¼ in mono", role: "Speaker output" }
-  - { ref: R35, part: "Carbon film resistor", value: "2.2 kΩ", role: "DI attenuator, series arm off the secondary" }
+  - { ref: R35, part: "Carbon film resistor", value: "2.2 kΩ", role: "DI attenuator, series arm off the 8 Ω tap" }
   - { ref: R36, part: "Carbon film resistor", value: "100 Ω", role: "DI attenuator, shunt arm" }
   - { ref: R37, part: "Carbon film resistor", value: "560 Ω", role: "DI output series resistor" }
   - { ref: J5,  part: "Jack socket", value: "¼ in mono", role: "DI output" }
-  - { ref: T1,  part: "Power transformer", value: "Marshall 1202-324 · 240/220/120 V primary · HT + 6.3 V heaters", role: "Mains/HT transformer" }
+  - { ref: T1,  part: "Power transformer", value: "Marshall 1202-324 · 240/220/120 V primary · HT + 6.3 V heaters", role: "Mains/HT transformer. Leads as printed: yellow 240 V, orange 220 V, black 120 V, blue common; red, black centre tap, red for HT; black, green centre tap, orange for the heaters" }
   - { ref: SEL1, part: "Voltage selector", value: "240/220/120 V", role: "Mains primary selection" }
-  - { ref: F1,  part: "Fuse", value: "T2 A", role: "Mains fuse (T3 A on 120 V)" }
-  - { ref: S1,  part: "Toggle switch", value: "DPST", role: "Mains switch" }
+  - { ref: F1,  part: "Fuse", value: "T2 A", role: "Mains fuse, after the mains switch" }
+  - { ref: S1,  part: "Toggle switch", value: "DPST", role: "Mains switch, one pole in live and one in neutral, ahead of the fuse" }
   - { ref: MS1, part: "Mains inlet", value: "N / E / L", role: "Mains connector" }
   # --- valves ---
   - { ref: V1, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Input stage + cascaded second stage (V1a/V1b)" }

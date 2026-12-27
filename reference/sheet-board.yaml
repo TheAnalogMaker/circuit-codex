@@ -413,7 +413,7 @@ amps:
       pot_as_resistor: 0
       pot_orientation_flipped: 0
       section_swap: 0
-      sheet_only_declared: 5
+      sheet_only_declared: 7
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
@@ -429,7 +429,9 @@ amps:
     - C11b
     - C12
     - C13
-    - RKCF
+    - CGND
+    - CSB
+    - F1
     sheet_only_undeclared: []
     split: []
     stale_declarations: []
@@ -438,29 +440,25 @@ amps:
     board_only: []
     claimed: false
     counts:
-      anchors: 35
+      anchors: 41
       board_only: 0
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 2
+      pot_orientation_flipped: 0
       section_swap: 0
-      sheet_only_declared: 2
+      sheet_only_declared: 0
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
-      two_terminal_checked: 54
+      two_terminal_checked: 56
       unresolved: 0
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VR2
-    - VR5
+    pot_orientation_flipped: []
     section_swap: []
-    sheet_only_declared:
-    - RG1
-    - RG2
+    sheet_only_declared: []
     sheet_only_undeclared: []
     split: []
     stale_declarations: []
@@ -469,7 +467,7 @@ amps:
     board_only: []
     claimed: true
     counts:
-      anchors: 29
+      anchors: 31
       board_only: 0
       merged: 0
       misplaced: 0
@@ -581,7 +579,7 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 1
+      pot_orientation_flipped: 0
       section_swap: 0
       sheet_only_declared: 8
       sheet_only_undeclared: 0
@@ -592,8 +590,7 @@ amps:
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VRPRES
+    pot_orientation_flipped: []
     section_swap: []
     sheet_only_declared:
     - C10
@@ -617,7 +614,7 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 1
+      pot_orientation_flipped: 0
       section_swap: 0
       sheet_only_declared: 9
       sheet_only_undeclared: 0
@@ -628,8 +625,7 @@ amps:
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VRPRES
+    pot_orientation_flipped: []
     section_swap: []
     sheet_only_declared:
     - CF3
@@ -660,7 +656,7 @@ amps:
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
-      two_terminal_checked: 72
+      two_terminal_checked: 71
       unresolved: 0
     merged: []
     misplaced: []
@@ -751,7 +747,7 @@ amps:
     board_only: []
     claimed: true
     counts:
-      anchors: 25
+      anchors: 26
       board_only: 0
       merged: 0
       misplaced: 0
@@ -953,11 +949,11 @@ amps:
       pot_as_resistor: 0
       pot_orientation_flipped: 0
       section_swap: 0
-      sheet_only_declared: 21
+      sheet_only_declared: 22
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
-      two_terminal_checked: 80
+      two_terminal_checked: 77
       unresolved: 0
     merged: []
     misplaced: []
@@ -969,6 +965,7 @@ amps:
     - C11
     - C12
     - C13
+    - C14
     - CBIAS
     - CBRN
     - CBRV
@@ -1243,14 +1240,14 @@ amps:
     board_only: []
     claimed: true
     counts:
-      anchors: 47
+      anchors: 49
       board_only: 0
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
       pot_orientation_flipped: 0
       section_swap: 0
-      sheet_only_declared: 2
+      sheet_only_declared: 4
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
@@ -1264,6 +1261,8 @@ amps:
     sheet_only_declared:
     - C18
     - CM2
+    - F1
+    - F2
     sheet_only_undeclared: []
     split: []
     stale_declarations: []
@@ -1273,7 +1272,7 @@ amps:
     board_only: []
     claimed: true
     counts:
-      anchors: 48
+      anchors: 49
       board_only: 0
       merged: 0
       misplaced: 0
@@ -1335,7 +1334,7 @@ amps:
     board_only: []
     claimed: true
     counts:
-      anchors: 41
+      anchors: 40
       board_only: 0
       merged: 0
       misplaced: 0
@@ -1346,7 +1345,7 @@ amps:
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
-      two_terminal_checked: 65
+      two_terminal_checked: 67
       unresolved: 0
     merged: []
     misplaced: []
@@ -1377,7 +1376,7 @@ amps:
       pot_as_resistor: 0
       pot_orientation_flipped: 0
       section_swap: 0
-      sheet_only_declared: 7
+      sheet_only_declared: 8
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
@@ -1390,6 +1389,7 @@ amps:
     section_swap: []
     sheet_only_declared:
     - C17
+    - C21
     - R1s
     - R2s
     - R3s
@@ -1415,7 +1415,7 @@ amps:
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
-      two_terminal_checked: 72
+      two_terminal_checked: 71
       unresolved: 0
     merged: []
     misplaced: []
@@ -1447,30 +1447,26 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 1
+      pot_orientation_flipped: 0
       section_swap: 0
-      sheet_only_declared: 11
+      sheet_only_declared: 8
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
-      two_terminal_checked: 59
+      two_terminal_checked: 60
       unresolved: 0
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VR6
+    pot_orientation_flipped: []
     section_swap: []
     sheet_only_declared:
     - C26
     - C5
-    - C6
     - R1s
     - R2s
     - R3s
     - R4s
-    - RB1
-    - RB2
     - RG1
     - RG2
     sheet_only_undeclared: []
@@ -1481,7 +1477,7 @@ amps:
     board_only: []
     claimed: true
     counts:
-      anchors: 34
+      anchors: 38
       board_only: 0
       merged: 0
       misplaced: 0
@@ -1492,7 +1488,7 @@ amps:
       sheet_only_undeclared: 0
       split: 0
       stale_declarations: 0
-      two_terminal_checked: 58
+      two_terminal_checked: 60
       unresolved: 0
     merged: []
     misplaced: []
@@ -1545,17 +1541,17 @@ amps:
 summary:
   amps: 41
   amps_with_findings: 1
-  anchors: 1516
+  anchors: 1531
   board_only: 0
   claimed_amps_with_findings: 1
   merged: 0
   misplaced: 0
   pot_as_resistor: 0
-  pot_orientation_flipped: 9
+  pot_orientation_flipped: 4
   section_swap: 0
-  sheet_only_declared: 396
+  sheet_only_declared: 397
   sheet_only_undeclared: 0
   split: 0
   stale_declarations: 0
-  two_terminal_checked: 2324
+  two_terminal_checked: 2326
   unresolved: 1

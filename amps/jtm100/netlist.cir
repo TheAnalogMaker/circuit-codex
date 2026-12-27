@@ -6,7 +6,8 @@
 *
 * THIS IS THE PLAIN HEAD. The factory sheet is the tremolo version, exactly as
 * the corpus's jtm45 sheet is: its V2 is a tremolo oscillator valve driving a
-* transistor that shunts the V3A grid node through a capacitor, and neither the
+* transistor that loads the wiper of the channel I volume through a capacitor,
+* ahead of that channel's 270 k mixer, and neither the
 * valve nor the shunt network belongs to the non-tremolo 100 W head. Both are
 * omitted here, so the valve numbering follows the drawing and skips V2 —
 * V1 input pair, V3 second stage + cathode follower, V4 phase inverter,
@@ -24,8 +25,8 @@
 * that a later layout net-check can prove their placement; open at DC, they move
 * no operating point. Tone-stack caps and the volume/tone couplers have a lead
 * inside an abstracted network and stay out; the stack is capacitor-coupled at
-* DC throughout. The adjustable fixed-bias supply (HT-tap diode, 470 k trim,
-* 150 k, the 56 k/16 k divider and its 8 uF filters) is replaced by an ideal
+* DC throughout. The adjustable fixed-bias supply (HT-tap diode, 150 k with
+* a 470 k trimming resistor across it, the 16 k/56 k divider and its 8 uF filters) is replaced by an ideal
 * -65 V source — the schematic's own circled figure at that node. Grid-stopper,
 * grid-leak and screen-stopper resistors carry ~0 DC; grids sit at their leak
 * return. Heaters, the mains side and the solid-state HT rectifier bank are not
@@ -45,7 +46,7 @@ RD1 BP2 BP3 8.2k
 RD2 BP3 BP4 10k
 
 * --- V1 (ECC83) input valve: four jacks, two channels, shared cathode ---
-* 100 k plates, one shared 820 ohm cathode with a 25 uF bypass. Each channel's
+* 100 k plates, one shared 820 ohm cathode with a 250 uF bypass (value probable). Each channel's
 * grid returns to ground through its 1 M leak (the 68 k stoppers carry no DC).
 RL1 BP4 P1A 100k
 XV1A P1A G1A KA 12AX7
@@ -54,7 +55,7 @@ RL2 BP4 P1B 100k
 XV1B P1B G1B KA 12AX7
 RG2 G1B 0 1meg
 RK1 KA 0 820
-C3 KA 0 25u
+C3 KA 0 250u
 
 * --- V3A (ECC83) second stage ---
 * Grid returns to ground through the 270 k mixers and the 1 M volume pots;
@@ -103,7 +104,8 @@ RNFB PRES 0 27k
 * --- V5..V8 (KT66) parallel push-pull output, adjustable fixed bias ---
 * Each phase: a 0.1 uF coupler from a PI plate onto a phase node that carries
 * the drawn 220 k grid leak to the bias line. The drawing then feeds ONE valve
-* of each pair through a 15 k grid stopper and takes the other valve's grid
+* of each pair through a grid stopper (15 k here; 1.5 k is also possible, the
+* decimal point being lost on the scan) and takes the other valve's grid
 * straight off the phase node — an asymmetry the sheet draws explicitly and
 * that is reproduced here rather than tidied up. Cathodes grounded; each screen
 * fed from the screen rail through its own 1 k 5 W stopper; plates at B+1.

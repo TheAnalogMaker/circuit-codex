@@ -45,7 +45,7 @@
 * transformer, bridge, reservoir bank and bias rectifier are replaced by the two
 * ideal sources; the HT2/HT3 filter stack below is carried, balancing resistors
 * included. Input grid stoppers carry no DC and are left to the layout
-* gate's series_bridge declaration. Heaters and the pilot neon are not modelled.
+* gate's series_bridge declaration. Heaters and the mains lamp are not modelled.
 .include models/12ax7.inc
 .include models/12at7.inc
 .include models/el34.inc
@@ -55,15 +55,14 @@ VBIAS NBIAS 0 DC -38
 
 * --- supply rails, as the drawings chain them ---
 * HT1 (EL34 plates / OT centre tap) -> 100 R 5 W -> HT2 -> 470 R 10 W -> the
-* EL34 screen bus; HT2 -> 1 k 1 W -> HT3 (preamp); HT3 -> 47 k 2 W -> BP4
+* EL34 screen bus; HT2 -> 1 k 2 W -> HT3 (preamp); HT3 -> 47 k 2 W -> BP4
 * (second-stage plate load) -> 22 k 2 W -> BP5 (input valve and driver).
 RD1 BP1 BP2 100
 RD2 BP2 BSCR 470
 RD3 BP2 BP3 1k
 RD4 BP3 BP4 47k
 RD5 BP4 BP5 22k
-* HT2/HT3 filter stack, as the wiring diagram and the Issue-3 supply sheet both
-* wire it: a two-section 50 uF can with one section on HT2 and one on HT3 and
+* HT2/HT3 filter stack, as the wiring diagram wires it: a two-section 50 uF can with one section on HT2 and one on HT3 and
 * ONE common negative terminal (BMID), stacked on a 220 uF can to ground. The
 * two 220 k resistors across the HT2 section and the lower can are a real DC
 * path (about 1 mA off HT2) and set the joint at half of HT2, so they are
@@ -146,6 +145,8 @@ RT2 JPI 0 2.2k
 RNFB JPI 0 10k
 
 * --- V5..V8 (EL34) parallel push-pull output, fixed bias ---
+* V5-V8 are our numbers; the wiring diagram numbers no output valve. V5/V6 stand
+* for the pair beside the mains transformer, fed from OUTPUT1 (the 82 k plate).
 * Cathodes grounded; each screen fed from the 470 R screen bus through its own
 * 100 R stopper; plates at BP1 (OT primary DCR omitted). Two valves per phase:
 * the PI plates couple in through 47 nF caps (open at DC) onto a phase node

@@ -41,11 +41,11 @@
 * V6 (the tremolo's phase-shift oscillator and its neon/photocell modulator, the
 * 306-2H). V6 is excluded for the reason the corpus excludes every tremolo
 * oscillator: a running oscillator shifted by grid-leak detection has no static
-* operating point worth reporting. V4 and V5 are excluded because the drawing
-* prints no plate voltage this entry can place on V4's second half — see the
-* unplaced "55 V" recorded in voltages.yaml — so the same driven-plate treatment
-* used above cannot be applied to that bottle without guessing which node the
-* figure belongs to.
+* operating point worth reporting. V4 and V5 are excluded because the plate
+* voltage of V4's second half is only a probable reading: the sheet prints "55 V"
+* beside R43, which cannot carry it (voltages.yaml, notes.md). The driven-plate
+* treatment used above would rest that bottle on a figure the sheet does not letter
+* on the node.
 *
 * The output stage is driven the same way, at the three figures the drawing prints
 * on it: 475 V at both plates, 340 V at the screens, -36 V at the bias node. No

@@ -27,7 +27,7 @@ lineage:
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL1A plate load, CK1 cathode bypass)
 sources:
-  - desc: "Fender, \"Pro-Amp\" Model 6G5 schematic and layout (drawing code A-FJ). Supplies the component values and the printed voltages. This copy is the PDF's full resolution. The tube complement (five 7025 and two 6L6GC) is read from the layout page's socket row. The +350 V, +275 V and +260 V rails and the +23 V inverter cathode are lettered on the layout page only, and the Presence capacitor's rating (\".1-200\") is read from the layout sheet, which also draws the 1500 Ω foot resistor. The −55 V fixed bias comes from a small rotated label beside the two output grid leaks, read with a wider margin than the horizontal labels. The sheet's notice: values ±20%, read to ground with an electronic voltmeter; the layout sheet adds that resistors are ½ W 10% and capacitors at least 400 V unless marked. Not reproduced here; archived at Schematic Heaven."
+  - desc: "Fender, \"Pro-Amp\" Model 6G5 schematic and layout (drawing code A-FJ). Supplies the component values and the printed voltages. This copy is the PDF's full resolution. The tube complement (five 7025 and two 6L6GC) is read from the layout page's socket row. The +350 V, +275 V and +250 V rails and the +23 V inverter cathode are lettered on the layout page only, and the Presence capacitor's rating (\".1-200\") is read from the layout sheet, which also draws the 1500 Ω foot resistor. The −55 V fixed bias comes from a small rotated label beside the two output grid leaks, read with a wider margin than the horizontal labels. The voltages were read to ground with an electronic voltmeter. The schematic leaves their tolerance blank; the layout sheet gives ±20% and adds that resistors are ½ W 10% and capacitors at least 400 V unless marked. Not reproduced here; archived at Schematic Heaven."
     url: "https://schematicheaven.net/fenderamps/pro_6g5_schem.pdf"
   - desc: "Mojotone/Ampwares, Fender field guide, \"Brownface Pro\". Supplies the 6G5 production window (1960–1963), the 40 W nominal rating, the 1×15-inch combo format, the front-panel layout (Normal In/In/Bass/Treble/Volume, Bright In/In/Bass/Treble/Volume, shared Speed/Intensity/Presence) and the harmonic vibrato. Used here for the power rating and date range; the circuit is read from the drawing above."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-brownface-pro"
@@ -39,7 +39,7 @@ verification:
                   # vibrato oscillator is excluded (it has no static point),
                   # so the +275 V supply it shares with the splitter
                   # simulates about 9% high by the oscillator's own draw; the
-                  # +350 V, +275 V, +260 V and +23 V figures are lettered on
+                  # +350 V, +275 V, +250 V and +23 V figures are lettered on
                   # the layout page only; the -55 V bias label is a rotated
                   # print read with lower confidence than the horizontal
                   # ones; and `verified` is granted by the maintainer's

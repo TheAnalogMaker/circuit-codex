@@ -110,9 +110,10 @@ divider prints −1.5 V at its tap for the tremolo oscillator's grid return
 offset seen on the 1484.
 
 On the mains side (`117 VAC · 60 CYCLES · 175 WATT · 1.75 AMP.`), the scan
-shows an unlettered circle with two bars directly across the AC plug leads, on
-the cord side of both SW3 (power switch) and the 3 A fuse. It is read here as a
-two-prong convenience outlet, **unswitched and unfused**. The same side has
+shows an unlettered circle with two slots directly across the AC plug leads, on
+the cord side of both SW3 (power switch) and the 3 A fuse. It is probably a
+mains outlet. It is **unswitched and unfused**, so it is live whenever the
+amplifier is plugged in. The same side has
 a two-position SPDT ground switch (SW4, `"GRD SW"`) connecting C31 (`0.05 µF`)
 from either mains lead to chassis (period practice, never fitted in a modern
 build). A No. 47 pilot lamp sits across the centre-tapped heater winding.
@@ -171,6 +172,9 @@ The voltages printed on those stages are recorded here instead:
   about 109 V from V2's printed figures, which puts V4B's plate near 64 V. That
   makes V4B's plate the likeliest owner of the `55 V`, though the scan's
   placement is ambiguous and V4 is excluded from the simulation.
+- **Direction of the controls.** The scan marks no direction of rotation on any
+  control. The drawing on this page makes clockwise louder, brighter, deeper and,
+  for TREM SPEED, faster. That is our reading.
 - **T2 vs. T3 secondary ground.** T2 grounds its lower secondary lead while T3
   grounds its upper secondary lead, with no phase dots printed.
 - **Missing ratings and socket numbers.** Because the title block, notes panel

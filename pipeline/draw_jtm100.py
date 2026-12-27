@@ -5,12 +5,13 @@ Values per the published Marshall 100-watt factory drawing, title block "BASIC
 SCHEMATIC FOR MARSHALL 100 WATT SUPER TREM AMP / TYPE 1959T" — see
 amps/jtm100/meta.yaml. This is the JTM45 front end driving FOUR KT66 beam
 tetrodes in parallel push-pull off a solid-state HT supply: two arms of three
-series silicon diodes into a reservoir of three series 32 uF pairs, a 20 H choke
-to the screen node, then 8.2 k and 10 k rail droppers.
+series silicon diodes into a reservoir of two series 32 uF pairs, a 20 H choke
+to the screen node, where a third series pair sits, then 8.2 k and 10 k rail
+droppers.
 
 THIS IS THE PLAIN HEAD. The sheet is the tremolo version, exactly as the JTM45
 sheet is: its V2 is the tremolo oscillator valve and it drives a transistor that
-shunts the V3A grid node, and neither belongs to the non-tremolo head. Both are
+loads the wiper of the channel I volume, and neither belongs to the non-tremolo head. Both are
 omitted, so the valve numbering follows the drawing and skips V2 — V1 input
 pair, V3 second stage + cathode follower, V4 long-tailed-pair inverter, V5-V8
 the KT66 quartet.
@@ -25,9 +26,10 @@ Two details are drawn as the sheet draws them rather than tidied up:
   valve through a 15 k stopper and takes the other valve's grid straight off the
   node — V5 and V8 stoppered, V6 and V7 not.
 
-Heaters, the mains transformer, the standby switch, the two fuses and the pilot
-lamp are omitted (see netlist.cir); they are named in the notes at the foot of
-the drawing.
+The heaters, the mains side, the standby switch, the two fuses and the input
+jacks' switch contacts are left out; the notes at the foot of the drawing name
+them. The factory drawing shows no pilot lamp and prints no tube types: KT66 and
+ECC83 come from the other sources in meta.yaml.
 """
 from pathlib import Path
 
@@ -47,9 +49,9 @@ V3_Y = 140.0
 # 30,120,250,230 into V1A; channel II pair crop 30,230,250,340, its junction
 # running round to V1B's grid, crop 180,80,330,300). Jack 1 here is the jack
 # carrying the 1M at its tip: the LOWER jack of each pair on the drawing. The
-# drawing does not separate the normalling contacts from the tip lines (the
-# upper jack's line drops onto the lower jack's tip line, the lower jack's line
-# drops to the ground line); the labels here do not draw the contacts. Until
+# drawing also shows a switch contact on each jack, as an arrowhead onto a tip
+# line: the upper jack's contact goes to the lower jack's tip, the lower jack's
+# contact goes to ground. The labels here do not draw the contacts. Until
 # 2026-10-03 this sheet drew one 68k per channel and hung the 1M on the grid
 # side of it (V1 audit cleanup H). The stoppers carry no DC (sch_map
 # series_bridge), so the netlist sees one node either way.
@@ -95,22 +97,30 @@ for ch, (y, jack, sref, gref, vtube, plref, cpref, vref, mref, brC) in enumerate
     s.wire(88, ty + 3.81, ml, ty + 3.81)
     s.wire(mr, ty + 3.81, MIXLINE_X, ty + 3.81)
     s.wire(MIXLINE_X, ty + 3.81, MIXLINE_X, V3_Y)
+    if brC:
+        # Across the channel II mixer. The value marks match the JTM45 drawing's
+        # "56pF"; a decimal point cannot be ruled out.
+        my = ty + 3.81
+        s.sym("C", "C24", "56p", 92, my + 5.08, rot=90, lx=-3.2, ly=4.2)
+        s.wire(ml, my, ml, my + 5.08)
+        s.wire(mr, my, mr, my + 5.08)
+        s.junction(ml, my)
+        s.junction(mr, my)
 s.junction(MIXLINE_X, 88.71)
-s.junction(MIXLINE_X, V3_Y)
-s.text("A capacitor of illegible value parallels the channel II mixer on the "
-       "sheet; it is listed in the parts list and not drawn.", 20, 128, 1.15)
 
-# shared input cathode: one 820 R with a 25 uF bypass under both triodes
+# shared input cathode: one 820 R with a 250 uF bypass under both triodes
 s.wire(54, 67.62, 54, 71)
 s.wire(54, 71, 48, 71)
 s.wire(48, 71, 48, 112)
 s.wire(54, 103.62, 54, 107)
 s.wire(54, 107, 48, 107)
 s.junction(48, 107)
-s.shunt_rc("RK1", "820", "C3", "25u", 48, 112)
+s.shunt_rc("RK1", "820", "C3", "250u", 48, 112)
 
 # ==================== V3A second stage + V3B cathode follower ================
-t3a = s.triode("V3A", "ECC83", 110, V3_Y)
+# Pins from the drawing's valve chart: V3 pins 1/2/3 read 225/0/1.4 (this stage)
+# and pins 6/7/8 read 400/225/225 (the follower).
+t3a = s.triode("V3A", "ECC83", 110, V3_Y, unit=2)
 s.wire(MIXLINE_X, V3_Y, t3a["g"][0], V3_Y)
 s.wire(110, V3_Y + 7.62, 110, 150)
 s.wire(110, 150, 116, 150)
@@ -120,7 +130,7 @@ s.plate_load("RL3", "100k", t3a["p"], "B+4")
 tee = V3_Y - 7.62 - 3.48                             # 128.9
 s.wire(110, tee, 118, tee)
 s.junction(110, tee)
-t3b = s.triode("V3B", "ECC83 CF", 126, V3_Y)
+t3b = s.triode("V3B", "ECC83 CF", 126, V3_Y, unit=1)
 s.wire(118, tee, 118, V3_Y)
 s.wire(118, V3_Y, t3b["g"][0], V3_Y)
 s.wire(126, V3_Y - 7.62, 126, 129.5)
@@ -132,14 +142,15 @@ s.gnd(126, 158.12)
 
 # ======================= TMB tone stack (cathode-follower fed) ===============
 # 56k slope; 270 pF treble / 250k; 0.02 bass / 1M; 0.02 mid / 25k — the JTM45's
-# network with the middle capacitor lettered 0.02 instead of 0.01, so the bass
-# and middle caps read the same value.
+# network, value for value.
 # Wired as the sheet draws it (the ladder the 5F6-A, JTM45, 1987 and 1959 sheets
 # share): node A = the cathode-follower output, carrying the 270 pF to the
 # treble pot AND the slope resistor; node B = the slope's foot, carrying 0.02 uF
 # to the treble-bottom/bass node and 0.02 uF to the MIDDLE POT'S WIPER; the bass
-# pot is a rheostat in series down the ladder; the output is the TREBLE WIPER
-# ALONE.
+# pot is a rheostat in series down the ladder, its wiper strapped to the end at
+# the middle control. The drawing marks no direction; that end is the clockwise
+# one here (pin 1, so the symbol is flipped), because more resistance there is
+# more bass. The output is the TREBLE WIPER ALONE.
 CF = 150.5
 s.wire(126, CF, 133, CF)
 sl, sr = s.series_h("R", "RSL", "56k", 137, CF)
@@ -159,10 +170,11 @@ s.wire(145, 138, bl, 138)
 s.wire(br, 138, 156, 138)
 s.wire(156, 133.62, 156, 138)                        # treble bottom lug -> bass node
 s.junction(156, 138)
-s.sym("POT", "VR4", "1M bass", 156, 141.81)
-s.wire(161.08, 141.81, 165, 141.81)                  # bass wiper strapped (rheostat)
-s.wire(165, 141.81, 165, 138)
-s.wire(165, 138, 156, 138)
+s.sym("POT", "VR4", "1M bass", 156, 141.81, mirror="x")
+s.wire(161.08, 141.81, 165, 141.81)                  # bass wiper strapped to its foot (rheostat)
+s.wire(165, 141.81, 165, 146.8)
+s.wire(165, 146.8, 156, 146.8)
+s.junction(156, 146.8)
 ml, mr = s.series_h("C", "C6", ".02u", 149, 160)
 s.wire(145, 160, ml, 160)
 s.wire(mr, 160, 163.6, 160)
@@ -188,8 +200,10 @@ JY = 186.0           # tail-junction lane, clear below both bottles
 ol, orr = s.series_h("C", "C7", ".02u", 176, 122)
 s.wire(165, 122, ol, 122)
 s.wire(orr, 122, GL, 122)
-t4a = s.triode("V4A", "ECC83", 196, 122)
-t4b = s.triode("V4B", "ECC83", 196, 158)
+# The chart prints 310 V at pin 1 and 300 V at pin 6 without saying which half is
+# V4A. The 82 k side is put on pins 1/2/3: our choice.
+t4a = s.triode("V4A", "ECC83", 196, 122, unit=2)
+t4b = s.triode("V4B", "ECC83", 196, 158, unit=1)
 s.wire(GL, 122, t4a["g"][0], 122)
 s.plate_load("RLA", "82k", t4a["p"], "B+3")          # tone-stack-driven side
 s.plate_load("RLB", "100k", t4b["p"], "B+3")
@@ -255,8 +269,7 @@ s.wire(nr, 176, 150, 176)
 s.wire(nl, 176, 136, 176)
 s.glabel("SPKR", 136, 176, 180)
 s.text("The presence control is IN the tail: the 10 k lands on the TOP of the "
-       "5 k pot and the pot completes the path to ground, so the tail sees "
-       "about 15 k.", 20, 194, 1.2)
+       "5 k pot and the pot completes the path to ground.", 20, 194, 1.2)
 s.text("The drawing circles 16 V at that node, which is what the chart's 52 V "
        "inverter cathodes and the drawn 470 + 10 k require. C8 couples the node "
        "to the V4B grid.", 20, 198, 1.2)
@@ -325,21 +338,16 @@ s.wire(320.89, 125.46, 325, 125.46)
 s.glabel("SPKR", 325, 125.46, 0)
 s.wire(320.89, 130.54, 325, 130.54)
 s.glabel("GND", 325, 130.54, 0)
-s.text("Secondary leads are lettered on the sheet: blue 100 V line, white "
-       "16 ohm, yellow 8 ohm, orange common.", 262, 106, 1.2)
+s.text("Secondary leads lettered on the sheet: blue 100 V line, yellow 8 ohm, "
+       "orange common. The 16 ohm lead's colour is not legible.", 262, 106, 1.2)
 s.text("Feedback is taken from the 16 ohm tap.", 262, 110, 1.2)
 
 # ======================= power supply — silicon HT bank ======================
 PY = 237.0
-s.text("Power — universal-primary mains transformer (110/250 V, 50/60 c/s) and "
-       "a centre-tapped HT winding; each arm rectified by three series silicon "
-       "diodes; reservoir of three series 32 uF pairs;", 20, 208, 1.4)
-s.text("a 20 H choke to the KT66 screen node, then 8.2 k and 10 k rail "
-       "droppers. The mains lead carries a 2 A slow-blow fuse and the HT centre "
-       "tap a 1 A slow-blow; a standby switch sits between", 20, 212.5, 1.4)
-s.text("the diode bank and the reservoir. Fuses, switch, mains transformer, "
-       "heater winding and pilot lamp are omitted here — see the netlist.",
-       20, 217, 1.4)
+s.text("Power: a centre-tapped HT winding, each arm rectified by three series silicon "
+       "diodes; two series 32 µF pairs on the reservoir;", 20, 208, 1.4)
+s.text("a 20 H choke to the KT66 screen node, which has a third series pair; then "
+       "8.2 k and 10 k rail droppers.", 20, 212.5, 1.4)
 for arm_y, ht, dr in [(230, "HT_A", ("D1", "D2", "D3")),
                       (244, "HT_B", ("D4", "D5", "D6"))]:
     s.glabel(ht, 22, arm_y, 180)
@@ -354,24 +362,25 @@ for arm_y, ht, dr in [(230, "HT_A", ("D1", "D2", "D3")),
 s.wire(72, 230, 72, 244)
 s.wire(72, PY, 80, PY)
 s.junction(72, PY)
-# reservoir: three series 32 uF pairs across B+1
-for x, upper, lower in [(92, "C13", "C14"), (104, "C15", "C16"), (116, "C17", "C18")]:
+# HT bypass at the rectifier output, ahead of the (undrawn) standby switch
+s.junction(79, PY)
+s.sym("C", "C25", ".5u", 79, PY + 3.81)
+s.gnd(79, PY + 7.62)
+# two series 32 uF pairs on B+1; the third pair is after the choke, on B+2
+for x, upper, lower in [(92, "C13", "C14"), (104, "C15", "C16"), (142, "C17", "C18")]:
     s.sym("C", upper, "32u", x, PY + 3.81)
     s.sym("C", lower, "32u", x, PY + 11.43)
     s.junction(x, PY)
     s.junction(x, PY + 7.62)
-s.wire(92, PY + 15.24, 116, PY + 15.24)
-s.junction(92, PY + 15.24)
-s.junction(116, PY + 15.24)
-s.gnd(104, PY + 15.24)
-s.wire(80, PY, 130, PY)
+    s.gnd(x, PY + 15.24)
+s.wire(80, PY, 114, PY)
 s.junction(86, PY)
 s.wire(86, PY - 3, 86, PY)
 s.glabel("B+1", 86, PY - 3, 90)
 # 20 H choke -> the KT66 screen node; then the two droppers
-s.wire(130, PY, 134.38, PY)
-s.sym("CHOKE", "L1", "20H", 142, PY, lx=-4.0, ly=-6.4)
-s.wire(149.62, PY, 160, PY)
+s.wire(114, PY, 118.38, PY)
+s.sym("CHOKE", "L1", "20H", 126, PY, lx=-4.0, ly=-6.4)
+s.wire(133.62, PY, 160, PY)
 s.junction(156, PY)
 s.wire(156, PY - 3, 156, PY)
 s.glabel("B+2", 156, PY - 3, 90)
@@ -394,45 +403,51 @@ s.sym("C", "C20", "16u", 206, PY + 3.81, lx=2.2)
 s.gnd(206, PY + 7.62)
 
 # ======================= adjustable negative-bias supply =====================
-# An HT-tap diode behind a 470k trimmer paralleling a 150k, then the 56k/16k
-# divider between two 8 uF filters. The drawing circles -65/-66 V at it.
+# An HT-tap diode behind 150 k ("A O T", adjust on test) with an optional 470 k
+# trimming resistor across it, drawn dashed on the factory drawing; then 8 uF, a
+# series 16 k, and the grid-line node with 56 k to ground and the second 8 uF.
 BY = 254.0
 s.glabel("HT_A", 232, 268, 180)
 s.wire(232, 268, 244, 268)
 bl2, br2 = s.series_h("R", "RB1", "150k", 252, 268)
 s.wire(244, 268, bl2, 268)
 s.wire(br2, 268, 262, 268)
-s.sym("POT", "VR6", "470k trim", 252, 277, rot=90, lx=-6.4, ly=6.2)
-s.wire(248.19, 277, 244, 277)
 s.wire(244, 277, 244, 268)
 s.junction(244, 268)
-s.wire(255.81, 277, 262, 277)
+rl4, rr4 = s.series_h("R", "RB4", "470k", 252, 277)
+s.wire(244, 277, rl4, 277)
+s.wire(rr4, 277, 262, 277)
 s.wire(262, 277, 262, 268)
 s.junction(262, 268)
-s.wire(252, 271.92, 262, 271.92)                     # wiper strapped (rheostat)
-s.junction(262, 271.92)
-s.sym("DIODE_SS", "D7", "IS107", 262, 262, rot=270, lx=2.6, ly=-1.2)
+s.sym("DIODE_SS", "D7", "diode", 262, 262, rot=270, lx=2.6, ly=-1.2)
 s.wire(262, 267.08, 262, 268)                        # cathode toward the HT winding
 s.wire(262, 256.92, 262, BY)                         # anode = the negative rail
 s.wire(262, BY, 288.19, BY)
 s.junction(274, BY)
 s.sym("C", "C21", "8u", 274, BY + 3.81, lx=2.2)
 s.gnd(274, BY + 7.62)
-s.junction(282, BY)
-s.sym("R", "RB2", "56k", 282, BY + 3.81)
-s.gnd(282, BY + 7.62)
 fl, fr = s.series_h("R", "RB3", "16k", 292, BY)
 s.wire(fr, BY, 302, BY)
 s.junction(302, BY)
 s.sym("C", "C22", "8u", 302, BY + 3.81, lx=2.2)
 s.gnd(302, BY + 7.62)
-s.wire(302, BY, 310, BY)
-s.glabel("-BIAS", 310, BY, 0)
-s.text("Bias: the 470 k trimmer parallels the 150 k, so winding it changes "
-       "the series resistance ahead of the diode.", 180, 292, 1.2)
+s.wire(302, BY, 321, BY)
+s.junction(313, BY)
+s.sym("R", "RB2", "56k", 313, BY + 3.81)
+s.gnd(313, BY + 7.62)
+s.glabel("-BIAS", 321, BY, 0)
+s.text("Bias: the 150 k is marked A O T (adjust on test). RB4 is drawn dashed on the "
+       "factory drawing and lettered 470K trim: an optional fixed resistor, not a control.", 180, 292, 1.2)
 
+s.note("Not drawn: the heaters; the switch contacts on the input jacks; the standby switch between the rectifier (C25 side) and the "
+       "reservoir; the 1 A slow-blow fuse between the HT centre tap and ground; and the mains side (2 A slow-blow fuse, single-pole "
+       "switch, 110/250 V voltage selector, earth).")
+s.note("The factory drawing marks no clockwise end on any control. Clockwise here is our reading: louder, more treble, more bass, "
+       "more middle, more presence.")
+s.note("V3's pins follow the factory voltage chart. The chart does not say which half of V1 or of V4 takes which pins; those are our choice.")
+s.note("Not certain on the factory drawing: C3 (250 µF), C24 (56 pF), C25 (0.5 or 0.05 µF), R5s and R8s (15 kΩ or 1.5 kΩ) and RB3 (16 kΩ).")
 s.write(OUT, [
-    "Four KT66s in parallel push-pull on a 560 V solid-state rail — the JTM45 front end with its output section doubled. The tremolo valve of the source sheet is omitted, so the numbering skips V2.",
-    "Channel I and channel II are identical apart from the 100 pF bright cap across channel II's volume control; the chassis carries two jacks per channel, each with its own 68 kohm stopper.",
+    "Four KT66s in parallel push-pull on a 560 V solid-state rail — the JTM45 front end with its output section doubled. The tremolo section of the source sheet is left out, so the numbering skips V2.",
+    "Channel II has two small capacitors that channel I lacks: C23 across its volume control and C24 across its mixer. Otherwise the two are identical; the chassis carries two jacks per channel, each with its own 68 kohm stopper.",
 ])
 print(f"wrote {OUT}")

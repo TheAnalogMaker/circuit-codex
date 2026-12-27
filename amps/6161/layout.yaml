@@ -1,8 +1,8 @@
 # Board layout — DERIVED, not read from a factory layout drawing.
 #
 # Valco published no board-layout drawing for this chassis and none was located:
-# what the factory issued is the circuit drawing whose title block reads "Valco
-# Model 6161", cited below and in meta.yaml. The arrangement here is therefore
+# what the factory issued is the circuit drawing titled "Valco Model 6161"
+# along its left edge, cited below and in meta.yaml. The arrangement here is therefore
 # the Circuit Codex's own — this circuit's parts laid out in signal order along
 # the chassis on the house two-row eyelet grid, ordered to match the valve row
 # beneath it (5Y3-GT · 6973 · 6973 · 12AX7 inverter · 12AX7 tremolo · 12AX7
@@ -43,9 +43,9 @@ heaters_unsourced: >-
   returned to the output valves' shared cathode, and no heater pin at any
   socket, so no factory drawing can establish its heater legs.
 
-caption: "A derived layout: Valco published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's terminal-strip construction. Every value comes from the parts list, which is read from the drawing whose title block reads \"Valco Model 6161\". Parts drawn off the board: the two 500 pF bright caps mount across the volume controls, the input couplers and the Bass-jack mixing resistors at the input jacks, and the tremolo on/off switch and the footswitch jack on the chassis. The pilot is a neon on the MAINS side of the power transformer, not a 6.3 V bulb on the heater chain, so it is drawn as the panel item it is and carries no lead here: one side goes to the primary's cold end and the other to the line-reverse switch, and that whole side of the circuit is outside this drawing's scope. The 6.3 V heater chain (twisted pair, transformer → the two 6973s → the inverter → the tremolo valve → the preamp valve) is likewise derived: with no layout sheet its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour — as is every other lead here, which is why all hookup and transformer leads are drawn in the neutral tone and the transformer pigtails are lettered by function. The circuit drawing takes the heater winding's centre tap to the output valves' shared cathode, not to chassis, so the heaters ride at that cathode's voltage; this board does not draw that lead. The 5Y3-GT is directly heated and takes the 5 V winding, off that chain. Not a trace or a dimensioned reproduction."
+caption: "A derived layout: Valco published no board-layout drawing for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out in signal order along the chassis and drawn on the house eyelet grid, not a record of the factory's terminal-strip construction. Every value comes from the parts list, which is read from the drawing titled \"Valco Model 6161\" along its left edge. Parts drawn off the board: the two 500 pF bright caps mount across the volume controls, the input couplers and the Bass-jack mixing resistors at the input jacks, and the tremolo on/off switch and the footswitch jack on the chassis. The footswitch jack is in series with the tremolo signal: the signal goes in on the tip and out on the sleeve, and a contact inside the jack joins the two when nothing is plugged in. Neither side is grounded, so the jack needs insulating from the chassis. That contact, and the one in each Bass jack that grounds its tip when nothing is plugged in, are not drawn here. The drawing gives no direction for any control: clockwise for louder, brighter and faster is ours. The speaker jack is ours too; the drawing wires its two speakers straight to the output winding, with neither side grounded. The pilot is a neon on the MAINS side of the power transformer, not a 6.3 V bulb on the heater chain, so it is drawn as the panel item it is and carries no lead here: one side goes to the primary's cold end and the other to a crossed switch arrangement lettered HC, and that whole side of the circuit is outside this drawing's scope. The 6.3 V heater chain (twisted pair, transformer → the two 6973s → the inverter → the tremolo valve → the preamp valve) is likewise derived: with no layout sheet its daisy order is the physical socket order and the twisted-pair green is the house heater idiom, not a sourced wire colour — as is every other lead here, which is why all hookup and transformer leads are drawn in the neutral tone and the transformer pigtails are lettered by function. The circuit drawing takes the heater winding's centre tap to the output valves' shared cathode, not to chassis, so the heaters ride at that cathode's voltage; this board does not draw that lead. The 5Y3-GT is directly heated and takes the 5 V winding, off that chain. Not a trace or a dimensioned reproduction."
 source:
-  desc: "Valco factory drawing, title block \"Valco Model 6161\" — layout DERIVED from that circuit drawing; Valco published no board-layout sheet for this chassis and none was located"
+  desc: "Valco factory drawing titled \"Valco Model 6161\" — layout DERIVED from that circuit drawing; Valco published no board-layout sheet for this chassis and none was located"
   url: "https://el34world.com/charts/Schematics/files/Valco/Valco_6161.pdf"
 
 # Board-mounted parts. a / b are eyelet endpoints [row, col]; the body is drawn
@@ -92,7 +92,7 @@ parts:
   - { ref: RTOK, a: [0, 56], b: [1, 56] }   # 1 kΩ oscillator cathode
   - { ref: CTOUT, a: [0, 58], b: [0, 60] }  # 0.01 µF oscillator output coupler
   - { ref: RTOUT, a: [0, 60], b: [0, 62] }  # 1 MΩ series ahead of the footswitch
-  # --- Intensity network and the tremolo follower's grid -------------------
+  # --- fixed filter network and the tremolo follower's grid -------------------
   - { ref: RTI1, a: [0, 65], b: [0, 67] }   # 1 MΩ, first leg after the footswitch
   - { ref: CTI1, a: [0, 67], b: [1, 67] }   # 0.05 µF shunt
   - { ref: RTI2, a: [0, 67], b: [0, 69] }   # 1.5 MΩ, second leg
@@ -144,7 +144,7 @@ offboard:
   - { id: V1, ref: V1, kind: tube, edge: bottom, at: 101, label: "V1 · 12AX7 preamp" }
   - { id: VR4, ref: VR4, kind: pot, edge: top, at: 46, label: "Speed" }
   - { id: SW1, ref: SW1, kind: part, edge: top, at: 60.5, label: "Tremolo on/off" }
-  - { id: JFT, kind: jack, edge: top, at: 65, label: "Footswitch" }
+  - { id: JFT, ref: JFT, kind: jack, edge: top, at: 65, label: "Footswitch (insulated)" }
   - { id: VR3, ref: VR3, kind: pot, edge: top, at: 80, label: "Tone" }
   - { id: VR1, ref: VR1, kind: pot, edge: top, at: 84, label: "Volume · ch 1" }
   - { id: VR2, ref: VR2, kind: pot, edge: top, at: 88.5, label: "Volume · ch 2" }
@@ -208,7 +208,6 @@ runs:
   - { from: V5.pin9, to: T2.pb, via: [[19.6, 3.32], [25.5, 3.32]] }
   - { from: T2.sa, to: SPK.tip, via: [[25.81, 2.05], [30.1, 2.05]] }
   - { from: T2.sb, to: SPK.sleeve, via: [[26.11, 2.36], [30.9, 2.36]] }
-  - { from: SPK.sleeve, to: [1.45, 32], via: [[32, 2.15]] }
 
   # === paraphase inverter =================================================
   - { from: RL3.b, to: V2.pin1, via: [[25.6, 1.15], [29.4, 2.3]] }
@@ -226,8 +225,8 @@ runs:
   # === tremolo oscillator (V3A — the drawing's pins 6/7/8) =================
   - { from: RTO1.b, to: V3.pin6, via: [[42.8, 2.92], [61.6, 2.92], [61.6, 1.82]] }
   - { from: RSPD.a, to: CTO2.a, via: [[44.5, -0.52], [47.5, -0.52]] }
-  - { from: RSPD.b, to: VR4.lug1, via: [[46.5, -0.32]] }
-  - { from: VR4.lug2, to: [1.45, 47.6], via: [[46.24, -0.465]] }
+  - { from: RSPD.b, to: VR4.lug3 }   # clockwise end: less resistance, faster
+  - { from: VR4.lug2, to: [1.45, 47.6], via: [[46.6, -0.4]] }
   - { from: RTOR1.b, to: [1.45, 50] }
   - { from: RTOR2.b, to: [1.45, 52] }
   - { from: RTOG.b, to: V3.pin7, via: [[54.8, 1.15], [62.4, 1.15], [62.4, 2]] }
@@ -236,10 +235,10 @@ runs:
   - { from: RTO1.b, to: CTOUT.a, via: [[42.5, -0.72], [57.5, -0.72]] }
   - { from: RTOUT.b, to: SW1.a, via: [[62.3, -0.52], [60.3, -0.72]] }
   - { from: SW1.b, to: JFT.tip, via: [[61.3, -1.25], [64.3, -1.25]] }
-  - { from: JFT.tip, to: RTI1.a, via: [[65.6, -0.32]] }
-  - { from: JFT.sleeve, to: [1.45, 64.2], via: [[64.2, -0.55]] }
+  # the jack is in series: in on the tip, out on the sleeve, no ground
+  - { from: JFT.sleeve, to: RTI1.a, via: [[65.4, -0.32]] }
 
-  # === Intensity network -> the tremolo follower (V3B, pins 1/2/3) =========
+  # === fixed filter network -> the tremolo follower (V3B, pins 1/2/3) =========
   - { from: CTI1.b, to: [1.45, 67] }
   - { from: RTI.a, to: CTI2.a, via: [[69.5, -0.52], [70.5, -0.52]] }
   - { from: RTI.b, to: [1.45, 69] }
@@ -251,8 +250,8 @@ runs:
   # === summing node, tone control, volume controls =========================
   - { from: CPI.a, to: RG3.a, via: [[75.5, -1.68], [36.5, -1.68]] }
   - { from: CT1.b, to: [1.45, 78] }
-  - { from: CT2.b, to: VR3.lug1, via: [[81.65, -0.32]] }
-  - { from: VR3.lug2, to: [1.45, 81.4], via: [[81.4, -0.38]] }
+  - { from: CT2.b, to: VR3.lug1, via: [[80.3, -0.4]] }   # counter-clockwise end: clockwise is brighter
+  - { from: VR3.lug2, to: [1.45, 81.4], via: [[80.0, -0.62], [81.4, -0.2]] }
   - { from: RM1.a, to: CT1.a, via: [[81.5, -0.72], [78.5, -0.72]] }
   - { from: RM2.a, to: CT1.a, via: [[85.5, -1.18], [82.36, -1.673], [77.3, -1.25]] }
   - { from: RM1.b, to: VR1.lug2, via: [[84.4, -0.32]] }

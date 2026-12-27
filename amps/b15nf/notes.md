@@ -60,8 +60,10 @@ Both channels meet at V3 pin 1, which is also tapped by the **EXT. AMP.** jack.
 **Stacked-cathode driver and global feedback.** V3 is a self-balancing
 (floating) paraphase inverter built from **470 kΩ** and **510 kΩ** resistors in
 series between its two plates (235 V at pin 2, 225 V at pin 5), with the
-midpoint coupled by **0.022 µF** to pin 4 over a **470 kΩ** grid leak. A clear
-difference from the B-15N revision C sits under the two cathodes:
+midpoint coupled by **0.022 µF** to pin 4 over a **470 kΩ** grid leak. The two
+cathodes are stacked, as on the B-15N revision C. The difference is at the
+bottom: there the 1 kΩ goes straight to ground, and here it goes through the
+speaker plug.
 
 - **220 Ω** connects **in series between pin 3 (2.4 V) and pin 6 (2.2 V)**, not
   from pin 3 to ground.

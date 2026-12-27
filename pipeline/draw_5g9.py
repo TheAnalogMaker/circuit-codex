@@ -13,8 +13,8 @@ the 6V6 screens through their own 470 Ohm resistors, and both halves of the
 tremolo bottle), B+3 = +310 (12AY7 plate loads and the phase-inverter plate-load
 junction); -28 V is the fixed-bias line and -69 V the bias rectifier's output.
 Heaters, the pilot lamp, the mains switch/fuse/cap and the tremolo footswitch
-jack are omitted here (annotation layer) — see netlist.cir, meta.yaml, and the
-board layout (layout.yaml).
+jack are omitted here. The board layout (layout.yaml) draws the heaters, the
+pilot lamp and the footswitch jack; neither drawing has the mains parts.
 
 TWO drawing facts worth stating, because both look like mistakes and are not:
 
@@ -25,7 +25,7 @@ TWO drawing facts worth stating, because both look like mistakes and are not:
     grounded end a pot shorts its own channel to ground against the plate's
     source impedance, which is what makes it a volume control. Both the
     schematic page and the layout page say this: on the layout the centre lug
-    carries the coupling cap and the .0005, the left lug goes to the pot case,
+    carries the coupling cap and the .0005, the left lug goes to ground,
     and the right lugs of both volume pots and the tone pot's centre lug are one
     node.
 
@@ -43,7 +43,7 @@ from schematic_lib import Sch
 OUT = Path(__file__).resolve().parent.parent / "amps" / "5g9" / "schematic.kicad_sch"
 s = Sch()
 
-GB = 40          # input grid-bus x
+GB = 39.5        # input grid-bus x
 VX = 52          # 12AY7 x
 XV = 92          # volume-pot column (and the mixing node)
 XT = 78          # tone-pot column
@@ -59,28 +59,40 @@ def cathode_rc(rref, rval, cref, cval, x, ytop, dx=7.62):
     s.gnd(x, ytop + 7.62)
 
 
-def input_stage(y, j1, j2, r1, r2, rleak, vref, vval):
-    """Two-jack channel input: 68k stoppers -> grid (1M leak) -> triode. The
-    cathode is left on a KAY label: both halves share ONE cathode RC (drawing)."""
-    s.glabel(j1, 12, y - 4, 180)
-    s.glabel(j2, 12, y + 4, 180)
-    l, r = s.series_h("R", r1, "68k", 22, y - 4)
-    s.wire(12, y - 4, l, y - 4)
-    s.wire(r, y - 4, GB, y - 4)
-    l, r = s.series_h("R", r2, "68k", 22, y + 4)
-    s.wire(12, y + 4, l, y + 4)
-    s.wire(r, y + 4, GB, y + 4)
-    s.wire(GB, y - 4, GB, y + 4)
+def input_stage(y, ch, j1, j2, r1, r2, rleak, vref, vval):
+    """Two switched jacks, a 68k from each tip to the grid, 1M at jack 1's tip.
+    Jack 2's contact rests on jack 1's tip and jack 1's on ground, as both B-EI
+    pages draw them. The cathode is left on a KAY label: both halves share ONE
+    cathode RC (drawing)."""
+    ja = s.jack_sw(j2, f"{ch} 2", 14, y - 6.54, mirror=True, lx=-8.5, ly=-7.0)
+    jb = s.jack_sw(j1, f"{ch} 1", 14, y + 6.54, mirror=True, lx=-8.5, ly=-7.0)
+    for j in (ja, jb):
+        sx, sy = j["sleeve"]
+        s.wire(sx, sy, 22, sy)
+        s.wire(22, sy, 22, sy + 2.5)
+        s.gnd(22, sy + 2.5)
+    for j, rref in ((ja, r2), (jb, r1)):
+        jy = j["tip"][1]
+        s.wire(j["tip"][0], jy, 26, jy)
+        l, r = s.series_h("R", rref, "68k", 32.5, jy)
+        s.wire(26, jy, l, jy)
+        s.wire(r, jy, GB, jy)
+        s.wire(GB, jy, GB, y)
     s.junction(GB, y)
     # The 1M leak hangs from jack 1's TIP, the jack side of its 68k, as both
-    # B-EI pages draw it (schematic crop (0,1400)-(2550,3500): jack 1 tip -> 1M
-    # -> ground, jack 2's contact -> jack 1's tip; the layout page mounts the
-    # 1M on jack 1). Until 2026-12-09 this sheet hung it on the grid bus. The
-    # stopper carries no DC grid current, so the netlist's leak sees one node
-    # either way (sch_map series_bridge).
-    s.junction(15, y - 4)
-    s.sym("R", rleak, "1M", 15, y - 4 - 3.81, lx=-7.4)
-    s.gnd(15, y - 4 - 7.62, 90)
+    # B-EI pages draw it (schematic crop (0,1400)-(2550,3500); the layout page
+    # mounts the 1M on jack 1).
+    y1 = jb["tip"][1]
+    s.junction(26, y1)
+    s.sym("R", rleak, "1M", 26, y1 + 3.81, lx=2.2, ly=0.0)
+    s.gnd(26, y1 + 7.62)
+    nx, ny = ja["norm"]
+    s.wire(nx, ny, 26, ny)
+    s.wire(26, ny, 26, y1)
+    nx, ny = jb["norm"]
+    s.wire(nx, ny, 22, ny)
+    s.wire(22, ny, 22, jb["sleeve"][1])
+    s.junction(22, jb["sleeve"][1])
     t = s.triode(vref, vval, VX, y)
     s.wire(GB, y, t["g"][0], y)
     s.wire(VX, y + 7.62, VX, y + 11)
@@ -91,20 +103,21 @@ def input_stage(y, j1, j2, r1, r2, rleak, vref, vval):
 # ============================ TITLE ==================================
 s.note('Rails: B+1 +370 (reservoir · OT centre tap) · B+2 +368 (post-choke: 6V6 screens through their own 470 Ω · 1 W, and both halves of the tremolo bottle) · B+3 +310 (12AY7 plate loads · phase-inverter plate-load junction) · bias line -28 V off a -69 V rectifier')
 s.note('Each volume control is driven at its WIPER, one end grounded and the other on the shared mixing node — the drawing\'s own arrangement, on both its pages. The tone control\'s wiper sits on that same node.')
-s.note('Heaters, PT primary/mains, fuse, pilot lamp, the mains capacitor and the tremolo footswitch jack are omitted here — see the netlist, the sources list and the board drawing. The tremolo bottle IS drawn; only its DC operating point is excluded from the netlist (see the circuit story).')
+s.note('Not drawn here: the heaters, the pilot lamp and the tremolo pedal jack, which the board drawing shows; and the AC switch, the 2 A fuse and the 0.05 µF · 600 V mains capacitor, which neither drawing here shows. The tremolo bottle is drawn; only its DC operating point is excluded from the netlist.')
+s.note('Also printed on the factory drawing: tremolo oscillator plate +270 V and cathode +1.7 V, cathode-follower cathode +260 V, inverter tail junction +25.5 V, bias rectifier output -69 V.')
 
 # ============================ INST. CHANNEL ==========================
 YI = 62
 teeI = YI - 11.10
 s.text("Inst. channel", 12, 44, 1.6)
-t1a = input_stage(YI, "INST 1", "INST 2", "R1n", "R2n", "RG1", "V1A", "12AY7")
+t1a = input_stage(YI, "Inst.", "J1", "J2", "R1n", "R2n", "RG1", "V1A", "12AY7")
 s.plate_load("RL1", "100k", t1a["p"], "B+3")
 
 # ============================ MIC. CHANNEL ===========================
 YM = 104
 teeM = YM - 11.10
 s.caption("Mic. channel — the same stage; the two differ only at the panel", 12, 122, 1.5)
-t1b = input_stage(YM, "MIC 1", "MIC 2", "R3n", "R4n", "RG2", "V1B", "12AY7")
+t1b = input_stage(YM, "Mic.", "J3", "J4", "R3n", "R4n", "RG2", "V1B", "12AY7")
 s.plate_load("RL2", "100k", t1b["p"], "B+3")
 
 # --- one 820 Ω / 25 µF pair serves BOTH 12AY7 halves -------------------
@@ -115,8 +128,10 @@ s.text("Both 12AY7 halves share this cathode RC", 80, 133, 1.3)
 
 # ============================ VOLUME + TONE ==========================
 # Inst.: plate tee -> .1u -> VR1's WIPER. VR1's top lug is grounded and its
-# bottom lug is the mixing node; VR2 is the same pot upside down, so the two
-# grounded ends sit at the outside and the mixing node between them.
+# bottom lug, pin 1 (clockwise), is the mixing node. VR2 stands the other way
+# up, pin 1 at the top, so the two grounded ends sit at the outside and the
+# mixing node between them. The layout page grounds the counter-clockwise lug of
+# both, so clockwise is louder.
 s.junction(VX, teeI)
 s.wire(VX, teeI, 60, teeI)
 cl, cr = s.series_h("C", "C1", ".1u", 66, teeI)
@@ -132,7 +147,7 @@ s.wire(VX, teeM, 60, teeM)
 cl, cr = s.series_h("C", "C2", ".1u", 66, teeM)
 s.wire(60, teeM, cl, teeM)
 s.wire(cr, teeM, XV - 5.08, teeM)
-s.sym("POT", "VR2", "1M", XV, teeM, rot=180, lx=3.4, ly=-3.4)
+s.sym("POT", "VR2", "1M", XV, teeM, mirror="y", lx=3.4, ly=-3.4)
 s.wire(XV, teeM - 3.81, XV, 71.90)
 s.wire(XV, teeM + 3.81, XV, teeM + 7.5)
 s.gnd(XV, teeM + 7.5)
@@ -165,8 +180,9 @@ YPH = 62           # hot half
 YPB = 98           # cold half
 JY = 78            # tail junction
 s.text("Long-tailed-pair phase inverter — no feedback loop", 100, 33, 1.5)
-t2a = s.triode("V2A", "12AX7", XPI, YPH)
-t2b = s.triode("V2B", "12AX7", XPI, YPB)
+# Socket basing from the layout page: the 82k half on 1-2-3, the 100k half on 6-7-8.
+t2a = s.triode("V2A", "12AX7", XPI, YPH, unit=2)
+t2b = s.triode("V2B", "12AX7", XPI, YPB, unit=1)
 s.plate_load("RLA", "82k 5%", t2a["p"], "B+3")
 s.plate_load("RLB", "100k 5%", t2b["p"], "B+3")
 # cathodes join on a right-hand stub; 470 Ω from there to the tail junction.
@@ -208,24 +224,27 @@ s.wire(cl, YPB, 104, YPB)
 s.gnd(104, YPB, 180)
 
 # ============================ OUTPUT COUPLERS + 6V6 ==================
+# The 82k plate drives V5 (BROWN plate lead, RED grid lead on the layout page) and
+# the 100k plate V4 (BLUE). The two grid leads share one hole in the chassis
+# there, and the pairing is read from their positions at it.
 teeA = YPH - 11.10
 teeC = YPB - 11.10
 s.junction(XPI, teeA)
 s.wire(XPI, teeA, 164, teeA)
 s.junction(XPI, teeC)
 s.wire(XPI, teeC, 164, teeC)
-cl, cr = s.series_h("C", "C7", ".02u", 172, teeA)
+cl, cr = s.series_h("C", "C8", ".02u", 172, teeA)
 s.wire(164, teeA, cl, teeA)
 s.wire(cr, teeA, 184, teeA)
 s.wire(184, teeA, 184, 44)
-cl, cr = s.series_h("C", "C8", ".02u", 172, teeC)
+cl, cr = s.series_h("C", "C7", ".02u", 172, teeC)
 s.wire(164, teeC, cl, teeC)
 s.wire(cr, teeC, 184, teeC)
 s.wire(184, teeC, 184, 110)
 
 XO = 210
 s.text("Output pair — grounded cathodes, fixed bias, its own screen resistors", 190, 30, 1.5)
-for gy, vref, glref, rsref in [(44, "V4", "RG4", "RS1"), (110, "V5", "RG5", "RS2")]:
+for gy, vref, glref, rsref in [(44, "V5", "RG5", "RS2"), (110, "V4", "RG4", "RS1")]:
     s.wire(184, gy, XO - 7.62, gy)
     p = s.pentode(vref, "6V6GT", XO, gy)
     s.junction(190, gy)
@@ -246,16 +265,24 @@ ot = s.ot_pp("T2", "108", 256, 77, lx=-6.35, ly=-14.5)
 s.wire(XO, 35.745, XO, 32)
 s.wire(XO, 32, ot["pri_a"][0], 32)
 s.wire(ot["pri_a"][0], 32, ot["pri_a"][0], ot["pri_a"][1])
-s.wire(XO, 101.745, XO, 106)
-s.wire(XO, 106, 241, 106)
-s.wire(241, 106, 241, ot["pri_b"][1])
+s.wire(XO, 101.745, XO, 97)
+s.wire(XO, 97, 241, 97)
+s.wire(241, 97, 241, ot["pri_b"][1])
 s.wire(241, ot["pri_b"][1], ot["pri_b"][0], ot["pri_b"][1])
 s.wire(ot["ct"][0], ot["ct"][1], 238, ot["ct"][1])
 s.glabel("B+1", 238, ot["ct"][1], 180)
-s.wire(ot["sec_h"][0], ot["sec_h"][1], 270, ot["sec_h"][1])
-s.glabel("SPKR", 270, ot["sec_h"][1], 0)
-s.wire(ot["sec_c"][0], ot["sec_c"][1], 270, ot["sec_c"][1])
-s.glabel("GND", 270, ot["sec_c"][1], 0)
+# Speaker jack: its contact grounds the tip, so the winding is shorted with no
+# plug in (B-EI schematic page, crop (4300,1850)-(6376,3000)).
+j5 = s.jack_sw("J5", "speaker", 288, ot["sec_h"][1] + 2.54, lx=3.8, ly=-2.5)
+s.wire(ot["sec_h"][0], ot["sec_h"][1], *j5["tip"])
+s.wire(j5["norm"][0], j5["norm"][1], 279, j5["norm"][1])
+s.wire(279, j5["norm"][1], 279, ot["sec_c"][1])
+s.wire(j5["sleeve"][0], j5["sleeve"][1], 279, j5["sleeve"][1])
+s.junction(279, j5["sleeve"][1])
+s.wire(ot["sec_c"][0], ot["sec_c"][1], 279, ot["sec_c"][1])
+s.junction(279, ot["sec_c"][1])
+s.wire(279, ot["sec_c"][1], 279, ot["sec_c"][1] + 3)
+s.gnd(279, ot["sec_c"][1] + 3)
 
 # ============================ TREMOLO ================================
 YT = 215
@@ -265,7 +292,7 @@ s.text("Bias-vary tremolo — V3A phase-shift oscillator, DIRECT-COUPLED to the 
        26, 176, 1.5)
 s.text("Neither half has a static operating point, so both are excluded from the netlist — a DC pass says nothing about oscillation, rate or depth (see the circuit story)",
        26, 181, 1.3)
-# The factory schematic (6518×4128) puts the oscillator on 1/2/3 — its 100k
+# The factory layout page (6518 × 4128) puts the oscillator on 1/2/3 — its 100k
 # plate load runs across the socket from pin 1 to the follower's pin 6, and a
 # strap ties pin 7 to pin 1 — so V3A is unit 2 and the follower V3B unit 1.
 t3a = s.triode("V3A", "12AX7", 100, YT, unit=2)
@@ -288,8 +315,9 @@ s.wire(cr, PT_, 60, PT_)
 s.wire(40, PT_, cl, PT_)                           # node N2 -> grid
 s.junction(40, PT_)
 # N3: the Speed control from the ladder up to ground, its 100k across the
-# wiper-to-ground section
-s.sym("POT", "VR4", "2M", 80, PT_ - 3.81, lx=-9.6, ly=-3.4)
+# wiper-to-ground section. Mirrored so pin 1 (clockwise) is the ladder end: the
+# layout page grounds the counter-clockwise lug, so clockwise is faster.
+s.sym("POT", "VR4", "2M", 80, PT_ - 3.81, mirror="x", lx=-9.6, ly=-3.4)
 s.wire(80, PT_ - 7.62, 80, GRAIL)
 s.junction(80, GRAIL)
 l, r = s.series_h("R", "R9", "100k", 88, GRAIL)
@@ -309,15 +337,14 @@ s.wire(30, YT + 11, 100, YT + 11)
 # N2: 1M grid leak to ground, then on to the grid. Its ground flag used to
 # stand at (40, PT_-12) — ON the wire above that returns R8 to the cathode —
 # which grounded the cathode: the sheet drew 1.5k ‖ 25 µF and the 1M all
-# shorted to ground where the factory prints +1.7 V. The flag now points
-# left from a shorter stub, clear of that wire.
+# shorted to ground where the factory prints +1.7 V. The flag now stands on
+# the resistor's own pin, below that wire.
 s.sym("R", "R7", "1M", 40, PT_ - 3.81)
-s.wire(40, PT_ - 7.62, 40, PT_ - 10)
-s.gnd(40, PT_ - 10, 180)
+s.gnd(40, PT_ - 7.62, 90)
 s.wire(40, PT_, 36, PT_)
 s.wire(36, PT_, 36, YT)
 s.wire(36, YT, t3a["g"][0], YT)
-# oscillator cathode 1.8k || 25 uF
+# oscillator cathode 1.5k || 25 uF
 s.wire(100, YT + 7.62, 100, YT + 11)
 s.junction(100, YT + 11)
 cathode_rc("RK3", "1.5k", "CK3", "25u", 100, YT + 11)
@@ -333,9 +360,9 @@ s.junction(140, YT + 11)
 s.sym("R", "RK4", "220k", 140, YT + 14.81, lx=-9.4, ly=0.0)
 s.gnd(140, YT + 18.62)
 s.text("cathode follower", 150, YT - 12.5, 1.3)
-# follower output -> .1 uF -> 1M -> Depth. The Depth control's COLD end is the
-# -28 V line and its WIPER feeds the output grid leaks, so cx:POT pin 1 has to
-# be the -28 V end for sch_map's series_bridge to join the right section.
+# follower output -> .1 uF -> 1M -> Depth. The -28 V line is on the
+# counter-clockwise lug (pin 3), the 1M on the clockwise one (pin 1), so
+# clockwise is deeper. The WIPER feeds the output grid leaks.
 s.wire(140, YT + 11, 148, YT + 11)
 s.wire(148, YT + 11, 148, YT + 22)
 cl, cr = s.series_h("C", "C12", ".1u", 158, YT + 22)
@@ -344,7 +371,7 @@ s.wire(cr, YT + 22, 168, YT + 22)
 l, r = s.series_h("R", "R10", "1M", 174, YT + 22)
 s.wire(168, YT + 22, l, YT + 22)
 s.wire(r, YT + 22, 184, YT + 22)
-s.sym("POT", "VR5", "250k", 184, YT + 18.19, lx=-11.6, ly=3.2)
+s.sym("POT", "VR5", "250k", 184, YT + 18.19, mirror="x", lx=-11.6, ly=3.2)
 s.wire(184, YT + 14.38, 184, YT + 11.5)
 s.glabel("-28V", 184, YT + 11.5, 90)
 s.wire(189.08, YT + 18.19, 196, YT + 18.19)
@@ -357,7 +384,7 @@ BY = YPW + 6
 s.text("Power supply — 8160 power transformer, 300-0-300 V, 5U4GB full-wave; 14684 choke; 108 output transformer",
        219, 176, 1.5)
 # The 8160 brings out a BIAS TAP on the HT winding between one end and the
-# centre tap: the factory sheet (6518×4128) runs the bias rectifier's + straight
+# centre tap: the factory schematic page (6376 × 4450) runs the bias rectifier's + straight
 # to that fourth winding terminal, and the layout carries a separate lead to
 # "SEL. RECT. +". Drawn 8 mm further left than before so the tap's label has
 # room between HT_A and the centre tap.

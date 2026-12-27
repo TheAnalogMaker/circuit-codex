@@ -4,7 +4,7 @@
 
 anchors:
   T1.1: BP1                # OT primary, V4/V5 plate end — primary DCR omitted
-  T1.2: BP1                # OT primary centre tap (the <B+1> rail)
+  T1.2: BP1                # OT primary centre tap (the <B+1> rail, ahead of the choke)
   T1.3: BP1                # OT primary, V6/V7 plate end
   T1.4: "0"                # OT secondary hot — secondary DCR folded into ground
                            # (RNFB's return); mirrors layout net_map SPK: '0'.
@@ -23,3 +23,15 @@ winding_labels:
   HT_B: ht_b      # the other end; D3 and D5
   BIAS W: bias    # the separate bias winding's hot end: bias rectifier D1
                   # through RBA (the drawing grounds the winding's other end)
+
+series_bridge:
+  # The drawing's choke splits this supply into the output transformer's
+  # centre-tap node and the screen node. It prints no inductance and no
+  # resistance, and no voltage on either side, so the netlist keeps one rail,
+  # BP1, and runs it through the choke.
+  L1: "filter choke, no value printed: netlist rail BP1 runs through it from the OT centre-tap node to the screen node"
+  # Each 1 M input leak hangs from the second jack's tip, ahead of that jack's
+  # 68 k, as the 70-6-11 drawing draws it. The 68 k carries no DC grid current,
+  # so the netlist's RG1 G1A 0 / RG2 G1B 0 run the grid node through it.
+  R2s: "68 k stopper of the lower pair's second jack: netlist node G1A runs through it to the 1 M leak at that jack's tip"
+  R4s: "68 k stopper of the upper pair's second jack: netlist node G1B runs through it to the 1 M leak at that jack's tip"

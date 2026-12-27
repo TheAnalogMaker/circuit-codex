@@ -1,8 +1,11 @@
 # Board layout — redrawn from the published Fender 'Princeton' 5F2-A layout
 # drawing (K-EG), page 1. Part refs are the shared key into bom.yaml; the
 # renderer reads each value and part type from there. A legible, schematic-
-# style redraw of the board's principal components in the order the drawing
-# shows them — never a trace or a dimensioned reproduction.
+# style redraw of the board's principal components, roughly in the order the
+# drawing shows them — never a trace or a dimensioned reproduction. The order
+# differs in three places: the sheet has the driver's 100k (R6) left of the
+# input stage's (R4), stands R6 between the two .02 capacitors, and has the
+# input stage's 25 µF left of its 1500.
 #
 # Board reads left→right: rectifier/filter/output end at the left, 12AX7
 # input stage at the right — matching the tube row on the drawing
@@ -13,15 +16,14 @@
 #   - R3 (1 MΩ grid leak) is drawn standing across jack 1's own lugs, not on
 #     the strip — modelled here as a standing off-board part (kind: part,
 #     two addressable terminals) wired J1 -> R3.a, R3.b -> ground, matching
-#     where the sheet actually shows it. A grid stopper carries no DC grid
-#     current, so R1 (jack 1's 68k stopper) is declared a net_map
-#     series_bridge — the netlist's own abstraction — reconciling R3's
-#     jack-side placement with the grid node the netlist ties it to.
+#     where the sheet actually shows it. With nothing plugged in jack 1's
+#     contact shorts it, so netlist.cir leaves it out (see net_map).
 #   - C3 (.005 µF) and C4 (500 pF) are drawn mounted at/between the tone and
 #     volume pot bodies, not on the strip — declared not_on_board; the Tone
 #     pot's two end lugs, which only those caps reach, are left unwired.
-# The output transformer is not drawn as its own symbol on this sheet (only
-# the power transformer gets one) — T2's position here (opposite the power
+# Neither transformer is drawn as a symbol on this sheet: the power transformer
+# is a ring with coloured leads and the output transformer two rings, one to
+# 6V6 pin 3 and one to the speaker jack. T2's position here (opposite the power
 # transformer, at the right edge) is a reasonable placement for legibility;
 # its wiring (B+1 / plate / secondary) follows the schematic exactly.
 #
@@ -61,7 +63,7 @@ wire_legend:
 heaters:
   - id: h63
     volts: 6.3
-    winding: "6.3 V secondary — the transformer's green pair"
+    winding: "6.3 V secondary: one green lead on the layout page; the other end is grounded on the schematic page, which prints no colour for it"
     grounded_leg: return
     pilot:
       PL1:
@@ -92,7 +94,7 @@ heaters:
       6.3 V chain.
     sockets:
       V3: { feed: [2], return: [8] }        # 5Y3GT directly-heated filament
-caption: "Redrawn from the published Fender 5F2-A layout drawing (K-EG) — principal board components, in the order the drawing shows them. The tone control is a blend, not a treble cut: the coupler's node feeds the Tone pot's wiper, and its two end lugs carry the 0.005 µF to ground and the 500 pF to the Volume pot's wiper. Those two capacitors hang at the pots, so the board leaves the Tone pot's end lugs bare. The 6.3 V heater supply is single-ended: the schematic grounds one lead of the winding and arrows the other to all the heaters and the pilot light, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel with the centre tap at pin 9 to ground, matching the sheet's own ground mark there — no CT resistors are shown or in the BOM; 6V6GT fed at pin 7, pin 2 bowed to the base sleeve at pin 1 and out to ground). The 5Y3GT rectifier is directly heated off the 5 V winding and off this chain. No 5F2-A voltage chart exists, so the operating point is checked against the DC-identical 5F1 Champ rather than a factory 5F2-A chart. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5F2-A layout drawing (K-EG): principal board components, left to right roughly as the drawing has them; the two 100 kΩ plate resistors are the other way round there, with the left one between the two 0.02 µF capacitors, and V1A's 25 µF stands left of its 1.5 kΩ. The long ground rail is this site's simplification: the drawing has three separate ground points. The jack contacts are on the schematic only. The tone control is a blend, not a treble cut: the coupler's node feeds the Tone pot's wiper, and its two end lugs carry the 0.005 µF to ground and the 500 pF to the Volume pot's wiper. Those two capacitors hang at the pots, so the board leaves the Tone pot's end lugs bare. The 6.3 V heater supply is single-ended: the schematic grounds one lead of the winding and arrows the other to all the heaters and the pilot light, so each socket carries a green feed and a grounded return (12AX7 pins 4+5 strapped for 6.3 V parallel with the centre tap at pin 9 to ground, matching the sheet's own ground mark there; no centre-tap resistors are shown or listed; 6V6GT fed at pin 7, pin 2 strapped to the base sleeve at pin 1 and grounded). The 5Y3GT rectifier is directly heated off the 5 V winding and off this chain. No 5F2-A voltage chart exists, so the operating point is checked against the DC-identical 5F1 Champ rather than a factory 5F2-A chart. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Princeton' Model 5F2-A layout drawing (K-EG), page 1 (no 5F2-A voltage chart; operating point checked against the DC-identical 5F1 Champ)"
   url: "https://el34world.com/charts/Schematics/files/Fender/Fender_princeton_5f2a.pdf"
@@ -158,10 +160,10 @@ offboard:
   # distinct, addressable terminals rather than a bare pass-through wire.
   - { id: R3,  ref: R3,  kind: part, edge: top,    at: 27.3, label: "R3" }   # 1M grid leak, standing at jack 1's lugs
 
-# Ground bus — the bare-wire rail the drawing shows joining the filter-cap
-# grounds and R8's ground end; extended the length of the board (as the
-# other returns — cathode grounds, pot grounds, jack 1's grid leak — all tie
-# into the same rail in this small a chassis). Drawn just below the bottom
+# Ground bus — ours, for legibility; the sheet draws no rail. It has three
+# separate returns: the first three filter capacitors to one ground arrow; the
+# fourth filter, the driver's 1500, the 470, its 25 µF and the 220K to a second;
+# and the input stage's 1500 and 25 µF by a wire to jack 1's ground lug. Drawn just below the bottom
 # eyelet row (the house convention set by amps/5e3), not above — the pot/jack
 # leads already own the space above the board.
 bus:
@@ -169,10 +171,9 @@ bus:
 
 # Wiring — read lead-by-lead from the published 5F2-A layout drawing (K-EG).
 # The power-transformer secondary leads carry the colours marked on that
-# drawing (primary black/black remains omitted — it lands on the chassis AC
-# switch, out of this diagram's scope). The 6.3 V heater winding is the green
-# pair; it feeds the pilot lamp and then daisy-chains socket to socket
-# (rendered as a green twisted pair, style: twisted) — 6V6 then 12AX7,
+# drawing (the primary remains omitted, out of this diagram's scope). The sheet
+# draws one green 6.3 V lead; it feeds the pilot lamp and then the sockets,
+# 6V6 then 12AX7,
 # matching the sheet's daisy order (the 5Y3GT rectifier is directly heated
 # off the 5 V winding, so it is not on this chain). The 12AX7's heater centre
 # tap (pin 9) is grounded directly at the socket, matching the sheet's own
@@ -180,7 +181,7 @@ bus:
 # pot-wiper-to-V1B-grid lead is marked RED on the sheet; every other lead is
 # bare hookup wire in the neutral tone. Endpoints reference board eyelets
 # (REF.a/REF.b), tube socket pins (Vn.pinN, validated against reference/tubes
-# basing — heater pins on the twisted runs), pot lugs, jacks, off-board
+# basing), pot lugs, jacks, off-board
 # 2-lead parts (PL1.a/PL1.b), and transformer leads.
 runs:
   # --- power transformer secondary → 5Y3GT rectifier (marked colours) ------
@@ -212,7 +213,7 @@ runs:
   # column, before joining its own deep lane — so no two stacked leads' exit
   # paths read as one wire.
   - { from: C7.a, to: T2.pri_b, via: [[0.5, 2.6], [33.9, 2.6], [33.9, 0.32]] }   # B+1 → OT primary
-  - { from: T2.pri_p, to: V2.pin3, via: [[33.3, 0.44], [33.3, 2.85], [17, 2.85]] }  # OT primary → 6V6 plate
+  - { from: T2.pri_p, to: V2.pin3, via: [[33.3, 0.44], [33.3, 2.85], [15.7, 2.85], [15.7, 1.89]] }  # OT primary → 6V6 plate
   - { from: T2.sec_h, to: SPK, via: [[31.9, 0.56], [31.85, 3.05]] }    # OT secondary → speaker (+ feedback tap)
   - { from: T2.sec_c, to: [1.45, 32.5], via: [[31.7, 0.68], [31.7, 1.62], [32.5, 1.62]] }   # OT secondary common → ground bus
   - { from: SPK, to: R12.b, via: [[22, 2.9], [13, 2.9]] }     # feedback tap → the 22k's speaker end
@@ -261,14 +262,14 @@ runs:
   - { from: C1.a, to: R5.a }
   - { from: C1.b, to: [1.45, 33] }
 
-  # --- 6.3 V heater chain (green twisted pair) ------------------------------
+  # --- 6.3 V heater chain (single-ended) ------------------------------------
   # Read pin by pin off the K-EG sheet; the configuration is stated as data in
   # the `heaters:` block at the head of this file. The schematic page grounds one
   # lead of the 6.3 V winding and arrows the other "TO ALL 6.3 VOLT HTRS. AND
   # PILOT LIGHT", and the layout page gives the pilot light a single terminal
   # with the feed passing through it. So this is NOT a twisted pair: each socket
   # takes a green feed and returns to chassis on its own.
-  - { from: PT.green1, to: [1.45, 1.6], style: heater, via: [[0.213, 1.06]] }       # grounded 6.3 V leg
+  - { from: PT.green1, to: [1.45, 1.6], style: heater, via: [[0.213, 1.06]] }       # grounded 6.3 V leg (its colour is not printed)
   - { from: PT.green2, to: PL1.a, style: heater, via: [[-0.6, 1.28]] }            # 6.3 V feed -> pilot lamp
   - { from: PL1.a, to: V2.pin7, style: heater, via: [[-1.2, 3.1], [17, 3.1]] }    # feed -> 6V6 heater
   - { from: V2.pin7, to: V1.pin4, style: heater, via: [[17, 3.12], [29, 3.12]] }  # 6V6 -> 12AX7 heater
@@ -279,6 +280,7 @@ runs:
   # mark, and the 12AX7's heater centre tap at pin 9 straight up to one -- no CT
   # resistors are shown or in the BOM.
   - { from: V2.pin2, to: [1.45, 16.6], style: heater }
+  - { from: V2.pin1, to: V2.pin2, via: [[16.25, 2.36], [16.02, 2.15]] }   # strap to the base sleeve
   - { from: V1.pin9, to: [1.45, 29.5], style: heater, via: [[30.5, 2.02]] }
 
 # net_map — the reviewable data layer that reconciles the drawn wiring with the
@@ -292,12 +294,10 @@ net_map:
   anchors:
     T2.pri_p: BP1   # OT primary, plate lead — netlist omits OT primary DCR (6V6 plate node = BP1)
     T2.pri_b: BP1   # OT primary, B+ lead — already on the board's B+1 net; anchor makes the bridge explicit
+    J1: "0"         # with nothing plugged in, jack 1's contact grounds its tip and
+    J2: "0"         #   jack 2's rests on jack 1's tip; the board has no terminal for a contact
     SPK: "0"        # speaker jack — the netlist folds the OT-secondary DCR (~0 Ω) into ground,
                     #   so R12's feedback return reads as ground at DC
-  # DC-transparent series parts the netlist omits (no DC grid current -> zero
-  # drop): their two leads are shorted so the netlist node runs through them.
-  series_bridge:
-    R1: "68 kΩ grid stopper, jack 1 — omitted from netlist (no DC grid current); bridges R3's jack-lug placement to the grid node G1A"
   # Netlist elements with no discrete board part — reported in coverage, never a
   # failure (their nodes still have to check out).
   netlist_unplaced:
@@ -305,6 +305,6 @@ net_map:
   # Parts the sheet draws that this board neither places nor wires — each
   # read off the cited layout drawing (sheet ↔ board gate, 2026-10-02).
   not_on_board:
-    C3: "0.005 µF treble shunt — the 5F2-A layout (K-EG, read at 6600 × 5100) draws it ('.005') inside the Tone pot's outline, from a lug to the pot's ground arrow: at the control, not on the eyelet board"
+    C3: "0.005 µF treble shunt — the 5F2-A layout (K-EG, read at 4882 × 4648) draws it ('.005') inside the Tone pot's outline, from a lug to the pot's ground arrow: at the control, not on the eyelet board"
     C4: "500 pF tone cap — the 5F2-A layout letters it '.0005' and strings it from the Tone pot's right lug to the Volume pot's top lug: at the controls, not on the eyelet board"
     C11: "0.05 µF · 600 V line cap — the 5F2-A layout draws it ('.05-600') from the ¾ A fuse holder's lug to a chassis ground arrow at the top-left corner, in the mains wiring and not on the eyelet board"

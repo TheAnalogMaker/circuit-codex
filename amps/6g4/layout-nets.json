@@ -4,16 +4,16 @@
  "amp": "6g4",
  "wiring_claim_verified": true,
  "dc_gate_passes": true,
- "heaters_established": false,
- "heater_pairs": 8,
+ "heaters_established": true,
+ "heater_pairs": 0,
  "coverage": {
-  "nets": 76,
+  "nets": 78,
   "proved_dc": 46,
-  "proved_heater": 0,
+  "proved_heater": 2,
   "not_proved": 30,
-  "runs": 196,
-  "runs_with_net": 187,
-  "runs_proved": 134
+  "runs": 210,
+  "runs_with_net": 210,
+  "runs_proved": 156
  },
  "nets": {
   "0": {
@@ -582,6 +582,22 @@
    "proof": null,
    "why": "outside-dc",
    "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PL1.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
+   "omits_heater_wiring": false
+  },
+  "~PL1.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
    "omits_heater_wiring": false
   },
   "~RSPD.a": {

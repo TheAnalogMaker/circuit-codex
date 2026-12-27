@@ -1,9 +1,9 @@
 # Parts list for the 120-watt Graphic OR120-style amplifier (Musonic Inc.
-# 10 January 1974 distributor-service sheet, titled "ORANGE 120 WATT GRAPHIC
+# sheet of 10 January 1974, titled "ORANGE 120 WATT GRAPHIC
 # Mk II"). The sheet prints NO reference designators on valves, resistors,
 # capacitors, controls, switches or jacks, so all designators below are
 # functional (this archive's own).
-notes: "Values are read from the Musonic Inc. distributor-service sheet titled \"ORANGE 120 WATT GRAPHIC Mk II\" (10 January 1974; archived at Schematic Heaven). The sheet is a low-resolution (1016 × 693) raster with no reference designators, no factory drawing code, no resistor wattages except where printed (1 W and 5 W), no potentiometer tapers except where printed (log or lin), and no stated measurement convention. Where a value is soft, smeared or unprinted on the scan, the parts list records that honestly rather than inventing a figure. The sheet includes a printed note that the 80-watt unit is identical with only two EL34."
+notes: "Values are read from the Musonic Inc. sheet titled \"ORANGE 120 WATT GRAPHIC Mk II\" (10 January 1974; archived at Schematic Heaven). The sheet is a low-resolution (1016 × 693) raster with no reference designators, no factory drawing code, no resistor wattages except where printed (1 W and 5 W), no potentiometer tapers except where printed (log or lin), and no stated measurement convention. Where a value is soft, smeared or unprinted on the scan, the parts list records that honestly rather than inventing a figure. The sheet includes a printed note that the 80-watt unit is identical with only two EL34."
 items:
   # --- Input and V1A (first half of ECC83) ---
   - { ref: JI1, part: "Jack socket", value: "1/4 in", role: "Upper input jack (sheet prints INPUT, no HI/LO labels); its switching contact goes to the lower jack's tip, so a plug in the lower jack alone feeds both 68 kΩ stoppers" }
@@ -83,8 +83,8 @@ items:
   - { ref: CR2, part: "Electrolytic capacitor", value: "100 µF · 450 V", role: "Lower series reservoir capacitor (HT centre-tap midpoint to ground)" }
   - { ref: F2, part: "Fuse", value: "1 A", role: "HT fuse between reservoir capacitor bank and terminal A / choke input" }
   - { ref: L1, part: "Filter choke", value: "not printed", role: "HT filter choke between terminal A and terminal B. The sheet prints no inductance, current rating or DC resistance" }
-  - { ref: CR3, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Upper series filter capacitor on rail B. INFERRED: the scan is cropped here and shows no capacitor symbol, only the lower half of a label that looks like 32/450" }
-  - { ref: CR4, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Lower series filter capacitor on rail B to ground. INFERRED: the scan is cropped here; the first number of its label is unreadable and the ground is out of view" }
+  - { ref: CR3, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Upper series filter capacitor on rail B. INFERRED: the scan is cropped here. Only what is probably the lower edge of the symbol shows, with the lower half of a label that looks like 32/450" }
+  - { ref: CR4, part: "Electrolytic capacitor", value: "32 µF · 450 V", role: "Lower series filter capacitor on rail B to ground. INFERRED: the scan is cropped here. Only what may be the lower edge of the symbol shows, with a mark that is probably its ground, and the first number of its label is unreadable" }
   - { ref: RB1, part: "Resistor", value: "100 kΩ · 1 W", role: "Balancing resistor across CR3. The resistor is drawn; its place across the capacitor is inferred from the cropped scan" }
   - { ref: RB2, part: "Resistor", value: "100 kΩ · 1 W", role: "Balancing resistor across CR4. The resistor is drawn; its place across the capacitor and the ground at its far end are inferred from the cropped scan" }
   - { ref: RD1, part: "Resistor", value: "33 kΩ · 1 W", role: "Rail dropper, rail B (+470 V) to phase-inverter rail (+370 V)" }
@@ -102,16 +102,16 @@ items:
   # --- Iron, mains hardware and valves ---
   - { ref: SEL1, part: "Rotary switch", value: "3-position", role: "Speaker impedance selector: feeds both speaker jacks from the 15 Ω, 7.5 Ω or 3.75 Ω tap (the sheet draws it at 7.5 Ω). The feedback take-off stays on the 15 Ω end. Switch type not printed" }
   - { ref: SEL2, part: "Voltage selector", value: "115/200/220/240 V", role: "Mains primary tap selector, after the fuse" }
-  - { ref: "—", part: "Rotary switch", value: "6-position", role: "FAC selector (annotation; the sheet letters FAC and does not explain it)" }
+  - { ref: "—", part: "Rotary switch", value: "6-position", role: "FAC selector (annotation; the sheet letters FAC and does not explain it). The sheet neither numbers the six contacts nor shows a setting: the numbers 1 to 6 on our schematic are ours" }
   - { ref: "—", part: "Potentiometer", value: "100 Ω", role: "Hum adjustment across the ECC83 heater winding, wiper to ground (annotation)" }
   - { ref: "—", part: "Pilot lamp", value: "not printed", role: "Across the ECC83 heater winding (annotation)" }
   - { ref: SW1A, part: "Switch", value: "DPST", role: "Mains power switch, pole in the fused conductor" }
   - { ref: SW1B, part: "Switch", value: "DPST", role: "Mains power switch, second pole of the same switch, in the other conductor" }
   - { ref: F1, part: "Fuse", value: "5 A slo-blo (110 V) / 3 A A/S", role: "Mains fuse feeding the primary tap selector. The sheet prints a voltage for the 5 A fuse only" }
-  - { ref: T1, part: "Power transformer", value: "OR120 PT", role: "Mains transformer with 115 / 200 / 220 / 240 V primary taps, centre-tapped HT winding (voltage digits soft, 130, 150 or 180 V per half; only about 170 to 180 V gives the 480 V reservoir), 100 V bias winding, and two heater windings (EL34 winding label blobby near \"3.6\"/\"3.15\"; ECC83 winding with pilot lamp and 100 Ω hum pot; the source draws both, our schematic does not). No maker or part number printed" }
+  - { ref: T1, part: "Power transformer", value: "OR120 PT", role: "Mains transformer with 115 / 200 / 220 / 240 V primary taps, centre-tapped HT winding (voltage digits soft, 130, 150 or 180 V per half; only about 170 to 180 V gives the 480 V reservoir), 100 V bias winding, and two heater windings (the two labels on the EL34 winding are unclear: they look like \"3.6\", where half of 6.3 V would be 3.15; ECC83 winding with pilot lamp and 100 Ω hum pot; the source draws both, our schematic does not). A lead from the ground bus ends between the primary and the secondaries, probably on a screen; our schematic leaves it out. No maker or part number printed" }
   - { ref: T2, part: "Output transformer", value: "OT", role: "Push-pull output transformer for the EL34 quartet; primary centre tap to terminal A; secondary taps 3.75 Ω, 7.5 Ω and 15 Ω (negative feedback terminal C off 15 Ω tap). No primary impedance or part number printed" }
-  - { ref: V1, part: "ECC83", value: "ECC83", role: "Input gain stage (V1A) and post-tone-stack gain stage (V1B)" }
-  - { ref: V2, part: "ECC83", value: "ECC83", role: "Driver stage (V2A) and direct-coupled cathodyne phase inverter (V2B)" }
+  - { ref: V1, part: "ECC83", value: "ECC83", role: "Input gain stage (V1A) and post-tone-stack gain stage (V1B). The sheet's heater label gives 7025 as well as ECC83" }
+  - { ref: V2, part: "ECC83", value: "ECC83", role: "Driver stage (V2A) and direct-coupled cathodyne phase inverter (V2B). The sheet's heater label gives 7025 as well as ECC83" }
   - { ref: V3, part: "EL34", value: "EL34", role: "Output pentode (upper phase)" }
   - { ref: V4, part: "EL34", value: "EL34", role: "Output pentode (upper phase)" }
   - { ref: V5, part: "EL34", value: "EL34", role: "Output pentode (lower phase)" }

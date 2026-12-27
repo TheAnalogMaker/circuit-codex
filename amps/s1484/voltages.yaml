@@ -1,7 +1,7 @@
 # Printed voltages read from the published Silvertone 185.11040 drawing. The sheet
 # does not print a tabulated valve-voltage chart of the kind Fender printed; it
 # letters the figures directly on the nodes, and states its measurement condition
-# in note 3 beside the title block: "VOLTAGES MEASURED FROM POINTS INDICATED TO
+# in note 3 at the top left of the sheet: "VOLTAGES MEASURED FROM POINTS INDICATED TO
 # CHASSIS WITH 20,000 OHM/VOLT METER." It prints no tolerance, so the corpus's era
 # convention applies — ±20% at tube pins, tighter on a rail — and every tolerance
 # below is this corpus's, not the sheet's.
@@ -14,13 +14,15 @@
 # and the tube model at the printed plate voltage — a real check, but a narrower
 # one than the rail-down verification the tweed and blackface entries carry.
 #
-# One printed figure cannot be placed on any node at all. The sheet letters "55 V"
+# One printed figure is not lettered on the node it belongs to. The sheet prints "55 V"
 # beside R43, V5's 1 MΩ grid leak — but that resistor runs from V5's grid, which
 # sits behind the 0.01 µF coupler C16 and can only be at 0 V DC, down to the
 # chassis. No DC potential exists anywhere on it. The figure sits in the gap
-# between R43 and the lead rising from V4B's plate. It is recorded here as an
-# unplaced figure rather than forced onto a node; see notes.md.
-source: "Silvertone factory drawing, title block 'SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040', voltages lettered on the nodes and measured (note 3) with a 20,000 Ω/volt meter. Printed: 6L6GC plates 475 V and the rail above them 480 V; 6L6GC screens 340 V; fixed bias −36 V; V1 plates 100 V and shared cathode 1.1 V; V2 plates 93 V and cathodes 1.1 V; V3A plate 100 V and cathode 4 V; V3B plate 225 V and cathode-side tap 125 V; V4A plate 160 V and cathode 1.5 V, V4B cathode 0.8 V; V5 plates 215 V and shared cathode 8.2 V; V6 plate 120 V and cathode 1.5 V; the tremolo network 205 V and −1.5 V; and an unplaced 55 V beside R43."
+# between R43 and the lead rising from V4B's plate, and is probably that plate's
+# voltage: the sheet's other figures put the plate near 64 V before the meter's own
+# loading (0.8 V / 10 k = 80 uA, 45 V in R26, from a mixer node near 109 V). It is
+# a probable reading, so it is not used as a node here; see notes.md.
+source: "Silvertone factory drawing, title block 'SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040', voltages lettered on the nodes and measured (note 3) with a 20,000 Ω/volt meter. Printed: 6L6GC plates 475 V and the rail above them 480 V; 6L6GC screens 340 V; fixed bias −36 V; V1 plates 100 V and shared cathode 1.1 V; V2 plates 93 V and cathodes 1.1 V; V3A plate 100 V and cathode 4 V; V3B plate 225 V and cathode-side tap 125 V; V4A plate 160 V and cathode 1.5 V, V4B cathode 0.8 V; V5 plates 215 V and shared cathode 8.2 V; V6A (oscillator) plate 205 V; V6B (lamp driver) plate 120 V and cathode 1.5 V; the R60/R61 tap −1.5 V; and 55 V beside R43, probably V4B's plate."
 output_plate_chart: 475   # printed at the output plates; see docs/schema.md
 nodes:
   # --- gated: derived by the netlist, compared against the printed figure -------
@@ -45,12 +47,10 @@ nodes:
     tol_pct: 20
     note: "the cathodyne's cathode-side output tap — the junction of R30 68 kΩ (to chassis), R32 2.2 kΩ (to V3B's cathode) and R31 1 MΩ (the grid return), with C14 taking the inverted drive off it to V8's grid. R34 crosses this wire on the drawing without a junction dot and is NOT connected to it"
 
-  # The unplaced 55 V is NOT listed as a node. It has no node to be listed under:
+  # The 55 V is NOT listed as a node. R43, which it is printed beside, cannot carry it:
   # R43 runs from V5's grid — behind the 0.01 µF coupler C16, so at 0 V DC — to the
-  # chassis end of R44, and neither end can carry it. The likeliest reading is that
-  # the figure belongs to V4B's plate, the nearest node the sheet otherwise never
-  # gives a voltage for, but the drawing does not put it there and this entry does
-  # not move it. See notes.md.
+  # chassis end of R44. It is probably V4B's plate voltage, but the drawing does not
+  # letter it there and V4 is outside the netlist. See notes.md.
 
   # --- informational: driven inputs, printed on the drawing ---------------------
   PLATE:

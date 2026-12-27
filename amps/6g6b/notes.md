@@ -23,15 +23,17 @@ its 100 kΩ cathode load is the stage's output, printed +136 V. That cathode
 drives the Bass/Volume network: a 250 pF + 47 kΩ branch up to the top of the
 250 kΩ-L Volume pot, and a 1 MΩ down to a node from which two 0.25 µF caps
 rise — one to the 10 kΩ's foot (the 10 kΩ hangs from the Volume top), which
-is the 25 kΩ-L Bass rheostat's wiper, the other to the rheostat's far lug,
-where an 820 Ω foot goes to ground. The Volume wiper feeds V3A (below).
+is the 25 kΩ-L Bass rheostat's wiper, the other to the rheostat's
+counter-clockwise lug, where an 820 Ω foot goes to ground. The rheostat's
+clockwise lug is free, so turning it up adds resistance and bass. The Volume wiper feeds V3A (below).
 
 **Normal channel**: two inputs → **V2A** (1.5 kΩ cathode, 100 kΩ plate load
 climbing to that channel's own +355 V lane, printed +230 V/+1.9 V) → a
 two-knob ladder on a tapped Treble pot (100 kΩ slope; 250 pF into the hot
 lug of a 350 kΩ Treble pot with a 70 kΩ tap; 0.1 µF from the slope foot to
-that tap, where the 250 kΩ-A Bass rheostat also hangs; 0.05 µF from the
-slope foot to the Bass foot and 6.8 kΩ from there to ground; the Treble
+that tap, where the 250 kΩ-A Bass rheostat's wiper also sits; 0.05 µF from
+the slope foot to the rheostat's counter-clockwise lug and 6.8 kΩ from there
+to ground, its clockwise lug free; the Treble
 pot's cold lug bled to ground through 0.005 µF) → a 1 MΩ-A
 Volume pot → **V2B** recovery (2.7 kΩ cathode, 220 kΩ plate off the same
 +355 V lane, printed +190 V/+1.8 V) → a 470 kΩ resistor into the mixing
@@ -73,6 +75,13 @@ is the primary's own resistance. The 470 Ω 1 W screen stoppers come off the
 other end of the choke: node B, the +428 V node the dropper chain also
 leaves from.
 
+**Which output tube takes which side is not certain.** On the layout page the
+two grid leads pass under the board to one shared hole. Read by position, the
+82 kΩ side goes to the right-hand 5881, with the blue plate lead, and the
+100 kΩ side to the left-hand one, with the brown. The board here pairs them
+the other way round. The pairing matters: with the two exchanged, the
+feedback turns from negative to positive, and the amplifier howls.
+
 **Power**: a centre-tapped HT winding feeds two three-diode series legs — a
 solid-state full-wave rectifier; there is no rectifier tube. Two 20 µF ·
 600 V cans in parallel are the reservoir, and past the standby switch that
@@ -84,10 +93,19 @@ other lane comes off it: 4.7 kΩ · 1 W → +410 V (phase inverter) → 27 kΩ �
 +230 V lane on its own 56 kΩ · 1 W. Each of those nodes carries a
 20 µF · 600 V filter, and the two 470 Ω screen stoppers sit on node B
 alongside the droppers. A small silicon diode off an AC tap, 1 kΩ dropping,
-a 27 kΩ bleeder and a 25/50 µF dual can produce −54 V for the output bias.
+a 27 kΩ bleeder and one 25 µF · 50 V capacitor produce −54 V for the output
+bias. The page letters that capacitor 25-50, which we read as 25 µF and 50 V: a
+rating below the voltage across it.
 Only the two rectifier legs and the bias parts are on the eyelet board; the
 cans, the choke and the three droppers are chassis parts the layout page
 does not draw, and the board takes each lane as a lettered lead.
+
+The factory drawing also shows an AC switch in one mains line and a 3 A fuse
+in the other, a ground switch with 0.05 µF · 600 V to the chassis, the standby
+switch, and switch contacts on the jacks. Input 2's contact rests on input 1's
+tip, and input 1's contact is grounded. The SPKR. jack shorts the output
+transformer's secondary when it is empty; the EXT. SPKR. jack is plain. The
+schematic and board here leave those out.
 
 ## Reading this drawing
 
@@ -117,20 +135,16 @@ look at high magnification.
   +230 V rail instead and the stage's current halves, leaving the cathode a
   third under the printed 1.9 V — the sheet's own figures rule that reading
   out.
-
 - **The Normal channel's tone network is the blackface ladder, on a pot
   with a tap.** The Treble control is lettered 350K-70K TAP and has four
   connections: the 250 pF on its hot lug, the wiper to the Volume pot, the
   0.1 µF from the 100 kΩ slope's foot landing on the *tap*, and the cold lug
-  going to ground through 0.005 µF. The Bass control is a rheostat from that
-  tap node down to the 6.8 kΩ foot, with the 0.05 µF from the slope foot
+  going to ground through 0.005 µF. The Bass control is a rheostat with its
+  wiper on that tap node and its counter-clockwise lug on the 6.8 kΩ foot, with the 0.05 µF from the slope foot
   landing on the same foot — the same six-part shape the AB763 amplifiers
   draw, except that the AB763's bass capacitor lands on the Treble pot's
   cold lug and this one lands on a tap part-way up the element, with the
-  cold lug bled separately. An earlier drawing here ran the 0.05 µF from the
-  plate, had no slope resistor and no 0.1 µF, and tied the tap, the slope
-  foot and the Bass foot into one node; the sheet was read lug by lug and
-  the network redrawn with all six parts.
+  cold lug bled separately.
 
 Both readings are corroborated by arithmetic already on the sheet.
 136 V across 100 kΩ is 1.36 mA; add V1A's 0.43 mA and V3's

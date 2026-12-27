@@ -148,6 +148,9 @@ _RE_QTY = re.compile(rf"^{_NUM}\s*{_UNIT}$")
 # era value-voltage shorthand ("30-450 µF"), which _RE_DASH_PAIR still rejects.
 _RE_RANGE = re.compile(rf"^({_NUM})\s*–\s*({_NUM})\s*(pF|nF|µF)$")
 _RE_OHM_RANGE = re.compile(rf"^({_NUM})\s*–\s*({_NUM})\s*(Ω|kΩ|MΩ)$")
+# "4 or 47 pF": the source's marks allow two values and nothing settles which.
+# Capacitors only; each of the two is banded on its own.
+_RE_EITHER = re.compile(rf"^({_NUM})\s+or\s+({_NUM})\s*(pF|nF|µF)$")
 # A multi-section can is one physical part carrying two values, and the factory
 # drawings write it as such. The house form spells both out — "25 µF + 25 µF" —
 # because the alternatives in use here ("25/25 µF", "50+50 µF dual can",
@@ -205,7 +208,8 @@ def grammar_errors(value: str, cat: str) -> list[str]:
     head = fields[0]
     range_m = _RE_RANGE.match(head)
     ohm_range_m = _RE_OHM_RANGE.match(head)
-    if not (_RE_QTY.match(head) or _RE_MULTI.match(head)
+    either_m = _RE_EITHER.match(head) if cat != "res" else None
+    if not (_RE_QTY.match(head) or _RE_MULTI.match(head) or either_m
             or (ohm_range_m and cat == "res")
             or (range_m and cat != "res" and len(fields) > 1
                 and any(_RE_VOLT_FIELD.match(f) for f in fields[1:]))):
@@ -228,7 +232,10 @@ def grammar_errors(value: str, cat: str) -> list[str]:
         if range_m else
         [f"{ohm_range_m.group(1)} {ohm_range_m.group(3)}",
          f"{ohm_range_m.group(2)} {ohm_range_m.group(3)}"]
-        if ohm_range_m else [s.strip() for s in head.split("+")]
+        if ohm_range_m else
+        [f"{either_m.group(1)} {either_m.group(3)}",
+         f"{either_m.group(2)} {either_m.group(3)}"]
+        if either_m else [s.strip() for s in head.split("+")]
     )
     for section in sections:
         qty = _parse_ohms(section) if cat == "res" else _parse_farads(section)
@@ -256,6 +263,10 @@ GRAMMAR_CASES = [
     ("16 µF · 450 V (×2)", "electro", True),
     ("0.02 µF · 400 V", "film", True),
     ("250 pF", "mica", True),
+    ("4 or 47 pF", "mica", True),                               # marks allow two
+    ("4 or 47 µF", "mica", False),                              # neither fits a mica
+    ("4 or 47 pF", "electro", False),                           # nor a reservoir
+    ("4 or 47 kΩ", "res", False),                               # capacitors only
     ("0.0005 µF (500 pF)", "mica", True),
     ("220 kΩ · ½ W · 5%", "res", True),
     ("4,700 Ω · 1 W", "res", True),
