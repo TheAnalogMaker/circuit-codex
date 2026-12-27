@@ -210,7 +210,7 @@ s.glabel("B+2", 260, 100, 270)
 s.wire(t2["sec_h"][0], t2["sec_h"][1], 286, t2["sec_h"][1])
 s.glabel("SPKR", 286, t2["sec_h"][1], 0)
 s.wire(t2["sec_c"][0], t2["sec_c"][1], 286, t2["sec_c"][1])
-s.glabel("GND", 286, t2["sec_c"][1], 0)
+s.glabel("SPKR RTN", 286, t2["sec_c"][1], 0)
 
 # ============================ POWER SUPPLY ===========================
 s.caption("Power supply — 5Y3GT into a 20 µF reservoir, then 500 Ω, 10 kΩ and "

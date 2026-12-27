@@ -60,7 +60,7 @@ items:
   - { ref: RD3, part: "Carbon comp resistor", value: "22 kΩ", role: "Screen node → the preamp rail the drawing marks +240 V" }
   - { ref: CF4, part: "Electrolytic capacitor", value: "10 µF", role: "Smoothing on the preamp rail" }
   # --- annotation only ---
-  - { ref: "—", part: "Speaker", value: "10 in", role: "Single speaker on the output transformer's secondary (annotation only). The drawing draws one speaker and letters no size or impedance; the 10-inch size is Radiomuseum's" }
+  - { ref: "—", part: "Speaker", value: "10 in", role: "Single speaker on the output transformer's secondary (annotation only). The drawing draws one speaker, shows no ground on either of its leads, and letters no size or impedance; the 10-inch size is Radiomuseum's" }
   - { ref: "—", part: "Film capacitor", value: "0.022 µF", role: "Mains-side capacitor from one line leg to chassis (annotation only). Do not build this: it predates grounded three-wire practice" }
   - { ref: "—", part: "Toggle switch", value: "SPST", role: "Mains on/off, in one line leg (annotation only)" }
   - { ref: "—", part: "Fuse", value: "not printed", role: "Mains fuse, in the other line leg; the drawing prints no rating (annotation only)" }
