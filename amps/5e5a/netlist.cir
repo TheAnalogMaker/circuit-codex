@@ -2,21 +2,27 @@
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published 5E5-A
 * (J-EE) drawing's component values (see meta.yaml); no drawing reproduced.
 *
-* DC conventions: BP1 driven at the printed +390 V (the rectifier output and
-* power-tube plate node, ahead of the choke); downstream nodes DERIVED. Choke
-* DCR estimated at 110 R (the drawing prints +390 -> +385 V across it). OT
-* primary DCR omitted. Bias supply replaced by an ideal -32 V source (its
+* DC conventions: BP1 driven at the printed +390 V (the rectifier output, ahead
+* of the choke); downstream nodes DERIVED. Both screens and the output
+* transformer's centre tap sit after the choke, on BP2, so all of the amp's
+* current runs through it. Two winding resistances are ESTIMATES, because the
+* drawing prints neither: the choke's (RCHOKE), sized to the printed +390 ->
+* +385 V, and the output primary's (ROT, both halves lumped into one), sized to
+* the printed +385 -> +380 V at the plates. Agreement at BP2 and PL is by
+* construction. Bias supply replaced by an ideal -32 V source (its
 * 10k / selenium / 100 uF / 56k network is a rectifier and filter, not an
 * operating point this netlist can solve). DC-open caps are MODELLED where both
-* leads land on a named DC node (the couplers and the cathode-bypass cans): open
+* leads land on a named DC node (the couplers and the cathode-bypass caps): open
 * at DC they move no operating point, but they fix the inter-stage routing in
 * the data. Caps with a lead inside a control network (the Treble branch, the
 * Bass leg, the bright cap, the Presence cap) and the filter cans stay out.
 * Heaters and the pilot lamp are not modelled.
 *
 * Stage chain, as the J-EE sheet draws it. V1 (12AY7) is the two-channel front
-* end, one triode per channel on a shared 820 R cathode — the sheet's two input
-* jacks per channel collapse to one representative grid path each. Both
+* end, one triode per channel on a shared 820 R cathode. With nothing plugged in
+* jack 1's contact grounds its tip and jack 2's rests on jack 1's tip, so each
+* grid sits behind two 68k resistors to ground and both 1 MEG leaks (RG1, RG2)
+* are shorted and left out. Both
 * channels mix through their 1M volume pots and 270k resistors into V2 (12AY7),
 * whose two sections are BOTH used: V2A a cathode-biased gain stage, DC-coupled
 * into V2B, a cathode follower. The follower's cathode drives the tone network,
@@ -31,18 +37,20 @@ VBP1 BP1 0 DC 390
 VBIAS NBIAS 0 DC -32
 
 * rail: choke (DCR estimate) -> screens, then the two printed 10k droppers
-RCHOKE BP1 BP2 110
+RCHOKE BP1 BP2 32
 RD1 BP2 BP3 10k
 RD2 BP3 BP4 10k
 
-* V1 12AY7 — instrument + mic channels, shared 820R cathode (the 25+25 uF can
+* V1 12AY7 — instrument + mic channels, shared 820R cathode (its one 25 uF cap
 * is modelled at the foot of this file; open at DC, it moves no operating point)
 RL1 BP4 PAY1 100k
 XV1A PAY1 GAY1 KAY 12AY7
-RG1 GAY1 0 1meg
+R1s GAY1 0 68k
+R3s GAY1 0 68k
 RL2 BP4 PAY2 100k
 XV1B PAY2 GAY2 KAY 12AY7
-RG2 GAY2 0 1meg
+R2s GAY2 0 68k
+R4s GAY2 0 68k
 RK1 KAY 0 820
 
 * V2A 12AY7 gain stage. Its grid is the mixing node, and the DC reference the
@@ -90,12 +98,15 @@ RKA KPI JPI 1.5k
 RKB JPI 0 56k
 RGPI GPI JPI 1meg
 
-* 6L6GB pair — fixed-biased via 220k leaks from the -32 V supply; screens
-* tied straight to BP2 (the sheet draws no screen resistors)
-RGL1 NBIAS G61 220k
-XV4 BP1 BP2 G61 0 5881
-RGL2 NBIAS G62 220k
-XV5 BP1 BP2 G62 0 5881
+* 6L6GB pair — fixed-biased through 220k from the -32 V supply, each 220k joining
+* its coupler ahead of the 1.5k stopper, as both pages draw it; screens tied
+* straight to BP2 (the sheet draws no screen resistors), plates below BP2 by the
+* output transformer's winding resistance
+ROT BP2 PL 35
+RGL1 NBIAS NG61 220k
+XV4 PL BP2 G61 0 5881
+RGL2 NBIAS NG62 220k
+XV5 PL BP2 G62 0 5881
 * cathodyne -> output-grid drive: 0.1u couplers (DC-open) + 1.5k stoppers,
 * one from the PLATE, one from the CATHODE — the split-load pair of outputs
 C2 PPI NG61 0.1u
@@ -103,5 +114,5 @@ R5s NG61 G61 1.5k
 C3 KPI NG62 0.1u
 R6s NG62 G62 1.5k
 
-* V1's cathode-bypass can (both leads on a named DC node)
+* V1's cathode-bypass cap (both leads on a named DC node)
 C4 KAY 0 25u

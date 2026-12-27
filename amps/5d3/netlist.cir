@@ -5,8 +5,9 @@
 * DC conventions (per the exemplars):
 *  - B+1 driven at 360 V. The 5D3 sheets print no voltage chart; 360 V is the
 *    reservoir figure printed on the immediately preceding wide-panel Deluxe
-*    (5C3) drawing, which carries the same power transformer class, 5Y3GT
-*    rectifier, 16/16/16 µF filter, two 10 kΩ droppers and 6V6GT output pair.
+*    (5C3) drawing, which carries the same 5Y3GT rectifier, 16/16/16 µF filter,
+*    two 10 kΩ droppers and 6V6GT output pair. Neither drawing numbers its power
+*    transformer, so nothing shows that the two were the same.
 *    It is an input assumption, not a claim about this circuit.
 *  - Downstream nodes are DERIVED by simulation, never asserted.
 *  - Output-transformer primary DCR omitted (6V6 plate node = B+1, as voltage
@@ -15,8 +16,11 @@
 *    plates) are MODELLED where both leads land on a named DC node; open at DC,
 *    they move no operating point. Caps with a lead inside the abstracted
 *    volume/tone network stay omitted.
-*  - Input grid stoppers ARE modelled (68 kΩ, channel 2) because they sit in the
-*    grid-leak return path; they carry no DC grid current, so they drop nothing.
+*  - INPUTS are modelled with nothing plugged in: each jack's contact grounds its
+*    tip. So V1A's grid sits on node 0, both channel 2 stoppers (68 kΩ) return
+*    V1B's grid to ground, and the three 1 MΩ leaks (RG1, RG2, RG3) are shorted
+*    and omitted. With a plug in, the leak takes over; no grid current flows, so
+*    the voltages are the same either way.
 *  - No grid-current model (models/METHODOLOGY.md v0), so the paraphase junction
 *    GPI and both output grids idle at exactly 0 V.
 .include models/12ay7.inc
@@ -30,17 +34,14 @@ RD1 BP1 BP2 10k
 RD2 BP2 BP3 10k
 
 * V1 12AY7 — two channels, shared 820 Ω cathode (25 µF bypass is DC-open)
-* Channel 1: one jack, 1 MΩ leak straight to the grid (no stopper on the sheet)
+* Channel 1: one jack straight to the grid (no stopper on the sheet)
 RL1 BP3 PAY1 100k
-XV1A PAY1 GAY1 KAY 12AY7
-RG1 GAY1 0 1meg
-* Channel 2: two jacks, each a 68 kΩ stopper onto its own 1 MΩ leak
+XV1A PAY1 0 KAY 12AY7
+* Channel 2: two jacks, each through its own 68 kΩ stopper
 RL2 BP3 PAY2 100k
 XV1B PAY2 GAY2 KAY 12AY7
-R2S GAY2 J2A 68k
-RG2 J2A 0 1meg
-R3S GAY2 J2B 68k
-RG3 J2B 0 1meg
+R2S GAY2 0 68k
+R3S GAY2 0 68k
 RK1 KAY 0 820
 
 * V2A 12AX7 driver — grid returns to ground through both 1 MΩ volume pots
@@ -53,6 +54,8 @@ RK2 K2A 0 1.5k
 * V2B 12AX7 self-balancing paraphase inverter. Its grid sits on the junction of
 * the two output grid leaks (220 kΩ / 270 kΩ), which returns to ground through
 * 56 kΩ — the "floating" tap that balances the two output signals.
+* Netlist names carry no pin numbers: on the layout page V1A and V2A are pins
+* 1-2-3 of their sockets, V1B and V2B pins 6-7-8.
 RL4 BP3 P2B 100k
 XV2B P2B GPI K2B 12AX7
 RK3 K2B 0 1.5k

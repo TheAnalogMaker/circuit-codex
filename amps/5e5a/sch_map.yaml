@@ -3,9 +3,19 @@
 # against this sheet and against netlist.cir. See docs/schematic-nets.md.
 
 anchors:
-  T2.1: BP1                # OT primary, V4 plate end — primary DCR omitted
-  T2.2: BP1                # OT primary centre tap (the <B+1> rail)
-  T2.3: BP1                # OT primary, V5 plate end
+  T2.1: PL                 # OT primary, V4 plate end; both plate ends share one modelled node
+  T2.2: BP2                # OT primary centre tap, on <B+2> after the choke, with the screens
+  T2.3: PL                 # OT primary, V5 plate end (equal currents, equal volts)
+
+element_pins:
+  # netlist ROT is the winding resistance of both half-primaries lumped into one
+  # resistor, centre tap to plates; the sheet draws the transformer as T2.
+  ROT: [T2.1, T2.2]
+
+# Input jacks JI, JI2, JM and JM2 draw their switch contacts (cx:JACK_SW),
+# closed with nothing plugged in. That puts the two 68 k resistors of each
+# channel from grid to ground, as netlist.cir has them, and shorts the 1 MΩ
+# leaks RG1 and RG2, which the netlist therefore leaves out.
 
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Claimed 2026-09-02 after the drawing went clean against netlist.cir.

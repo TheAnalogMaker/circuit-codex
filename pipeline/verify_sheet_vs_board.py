@@ -1109,9 +1109,18 @@ def _swap_refs(amp_dir: Path, a: str, b: str):
 
 
 def _plant_unit(amp_dir: Path, ref: str, unit):
-    """Give a symbol a Basing_unit property, as a regenerated sheet would carry."""
+    """Give a symbol a Basing_unit property, as a regenerated sheet would carry,
+    in place of the one it has. `None` only takes the property off."""
     p = amp_dir / "schematic.kicad_sch"
     t = p.read_text()
+    i = t.index(f'(property "Reference" "{ref}"')
+    end = t.find("(symbol (lib_id", i)
+    end = len(t) if end < 0 else end
+    t = t[:i] + re.sub(r'\n\s*\(property "' + UNIT_PROPERTY + r'" "[^"]*" \(at [^)]*\)'
+                       r' \(effects \(font \(size [^)]*\)\) hide\)\)', "", t[i:end]) + t[end:]
+    if unit is None:
+        p.write_text(t)
+        return
     key = f'(property "Reference" "{ref}"'
     i = t.index(key)
     j = t.index("\n", i)
@@ -1277,7 +1286,11 @@ def selftest() -> int:
         d = _copy_amp(tmp, "5d3")
         case("BASELINE      5d3 sheet and board agree", "PASS", check_amp("5d3", d))
 
+        # The sheet states its units, and a unit moves with its symbol. Without
+        # them the reference letters alone say which half is which.
         d = _copy_amp(tmp, "5d3")
+        for ref in ("V2A", "V2B"):
+            _plant_unit(d, ref, None)
         _swap_refs(d, "V2A", "V2B")
         r = check_amp("5d3", d)
         case("SECTION-SWAP  5d3 V2's sections exchanged on the sheet (references swapped)",
@@ -1290,14 +1303,14 @@ def selftest() -> int:
             print(f"  FAIL SWAP FOLDED    swaps={r.section_swap} residual score={r.score()}")
 
         d = _copy_amp(tmp, "5d3")
-        _plant_unit(d, "V1A", 2)
-        _plant_unit(d, "V1B", 1)
-        case("SECTION-SWAP  5d3 input pair V1 given Basing_unit 2/1 on the sheet",
+        _plant_unit(d, "V1A", 1)
+        _plant_unit(d, "V1B", 2)
+        case("SECTION-SWAP  5d3 input pair V1 given Basing_unit 1/2 on the sheet",
              "SECTION-SWAP", check_amp("5d3", d), "V1:")
 
         d = _copy_amp(tmp, "5d3")
-        _plant_unit(d, "V1A", 1)
-        _plant_unit(d, "V1B", 2)
+        _plant_unit(d, "V1A", 2)
+        _plant_unit(d, "V1B", 1)
         case("UNIT PROPERTY 5d3 V1 given the units it already draws -> passes",
              "PASS", check_amp("5d3", d))
 

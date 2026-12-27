@@ -8,6 +8,10 @@ anchors:
   T2.2: BP1                # OT primary centre tap (the <B+1> rail)
   T2.3: BP1                # OT primary, V4 plate end
 
+# Input jacks J1, J2 and J3 draw their contacts (cx:JACK_SW), closed with nothing
+# plugged in. Each one grounds its own tip, so the 1 MΩ leaks RG1, RG2 and RG3 are
+# shorted and netlist.cir omits them.
+
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Claimed 2026-09-02 after the drawing went clean against netlist.cir.
 schematic_claim: verified

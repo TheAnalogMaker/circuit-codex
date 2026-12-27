@@ -6,10 +6,9 @@
 # Every figure the schematic page prints is carried below, each on the node it
 # is printed beside. The one figure taken from the layout page instead is the
 # cathodyne's 1.5k/56k junction (JPI), which the schematic leaves unlettered
-# and the layout letters +70 V at that eyelet. The two 6L6G plates read +405 V
-# on both pages; the netlist omits the output transformer's primary DCR, so
-# the plates are node BP2 and that figure is noted there rather than carried
-# as a node of its own.
+# and the layout letters +70 V at that eyelet. -42 V is printed on the bias
+# line of the schematic, and on the layout at the selenium rectifier and at both
+# 6L6G pin 6 ties. Neither page prints a figure at the grid pins (pin 5).
 source: >-
   Fender 5E6-A (A-EE) drawing, printed voltages: rails +420 (first filter,
   after the standby switch), +410 (after the choke: screens and OT centre tap),
@@ -19,7 +18,8 @@ source: >-
   cathode +72, and on the layout page +70 at the cathode resistors' junction.
 nodes:
   BP1:  { chart: 420, tol_pct: 8, note: "first filter can, after the standby switch; the netlist drives this node" }
-  BP2:  { chart: 410, tol_pct: 8, note: "after the choke: both screens and the OT centre tap. The choke's resistance is estimated from this very drop, so agreement here is by construction. The plates read +405 V on the drawing, 5 V under the tap across the primary the netlist does not model" }
+  BP2:  { chart: 410, tol_pct: 8, note: "after the choke: both screens and the OT centre tap. The choke's resistance is estimated from this very drop, so agreement here is by construction" }
+  PL:   { chart: 405, tol_pct: 20, note: "both 6L6G plates (pin 3), printed +405 V on both pages, 5 V under the centre tap. The output transformer's winding resistance is not printed; the model's 62 Ω, both halves lumped together, is estimated from this 5 V drop, so agreement here is by construction" }
   BP3:  { chart: 335, tol_pct: 8, note: "driver and cathodyne supply, after the first 10 kΩ dropper" }
   BP4:  { chart: 275, tol_pct: 8, note: "preamp supply after the second 10 kΩ dropper: both input plate loads, the gain stage's plate load and the cathode follower's plate" }
   PAY1: { chart: 130, tol_pct: 20, note: "input stage, bright-channel plate (12AY7)" }
@@ -33,5 +33,4 @@ nodes:
   PPI:  { chart: 260, tol_pct: 20, note: "cathodyne plate, 56 kΩ load" }
   KPI:  { chart: 72, tol_pct: 20, note: "cathodyne cathode pin, above the 1.5 kΩ + 56 kΩ legs" }
   JPI:  { chart: 70, tol_pct: 20, note: "1.5 kΩ/56 kΩ junction, where the cathodyne's 1 MΩ grid leak returns. The schematic page letters no figure here; the layout page prints +70 V at this eyelet" }
-  G51:  { chart: -42, tol_pct: 8, note: "upper 6L6G grid: 220 kΩ from the bias supply, then the 1.5 kΩ stopper" }
-  G52:  { chart: -42, tol_pct: 8, note: "lower 6L6G grid, the same feed" }
+  NBIAS: { chart: -42, tol_pct: 8, note: "bias supply at the selenium rectifier, printed on both pages; the netlist drives this node, so it is not a test. The layout prints -42 V again at both 6L6G pin 6 ties, after the 220 kΩ leaks and ahead of the 1.5 kΩ stoppers" }

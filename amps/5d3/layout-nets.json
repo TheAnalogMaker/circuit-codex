@@ -4,21 +4,45 @@
  "amp": "5d3",
  "wiring_claim_verified": true,
  "dc_gate_passes": true,
- "heaters_established": false,
- "heater_pairs": 5,
+ "heaters_established": true,
+ "heater_pairs": 0,
  "coverage": {
-  "nets": 31,
+  "nets": 32,
   "proved_dc": 22,
-  "proved_heater": 0,
+  "proved_heater": 1,
   "not_proved": 9,
-  "runs": 77,
-  "runs_with_net": 71,
-  "runs_proved": 61
+  "runs": 83,
+  "runs_with_net": 83,
+  "runs_proved": 73
  },
  "nets": {
   "0": {
    "node": "0",
-   "drawn_nets_for_node": 1,
+   "drawn_nets_for_node": 4,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J1": {
+   "node": "0",
+   "drawn_nets_for_node": 4,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J2": {
+   "node": "0",
+   "drawn_nets_for_node": 4,
+   "proof": "dc",
+   "why": null,
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J3": {
+   "node": "0",
+   "drawn_nets_for_node": 4,
    "proof": "dc",
    "why": null,
    "heater": false,
@@ -40,7 +64,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "BP1~T2.plate": {
+  "BP1~T2.yellow": {
    "node": "BP1",
    "drawn_nets_for_node": 3,
    "proof": "dc",
@@ -88,14 +112,6 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "GAY1": {
-   "node": "GAY1",
-   "drawn_nets_for_node": 1,
-   "proof": "dc",
-   "why": null,
-   "heater": false,
-   "omits_heater_wiring": false
-  },
   "GAY2": {
    "node": "GAY2",
    "drawn_nets_for_node": 1,
@@ -106,22 +122,6 @@
   },
   "GPI": {
    "node": "GPI",
-   "drawn_nets_for_node": 1,
-   "proof": "dc",
-   "why": null,
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "J2A": {
-   "node": "J2A",
-   "drawn_nets_for_node": 1,
-   "proof": "dc",
-   "why": null,
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "J2B": {
-   "node": "J2B",
    "drawn_nets_for_node": 1,
    "proof": "dc",
    "why": null,
@@ -222,6 +222,14 @@
    "proof": null,
    "why": "outside-dc",
    "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PL1.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
    "omits_heater_wiring": false
   },
   "~PT.red1": {

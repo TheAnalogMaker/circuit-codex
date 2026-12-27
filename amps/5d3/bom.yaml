@@ -1,6 +1,9 @@
 # Parts list — reference designators match netlist.cir element names.
-notes: "The 5D3 has three input jacks: one on channel 1 and two on channel 2. The drawing marks no resistor wattages except the 250 Ω 5 W cathode resistor, and prints no transformer impedances or part numbers. The output transformer is numbered T2 under the archive's convention — T1 the power transformer, T2 the output transformer — and no T1 appears because the sheet gives the power transformer neither a part number nor a designator, so it is listed without one."
+notes: "The 5D3 has three input jacks: one on channel 1 and two on channel 2. The only wattage the drawing prints is 5 W on the 250 Ω cathode resistor, and only on the layout page; the ½ W ratings here are this site's choice. The three 1 MΩ input grid leaks appear on the schematic page only. The drawing names one capacitor type, mica on the 500 pF; it marks no pot tapers, no transformer part numbers and no output-transformer primary impedance. The 8 Ω comes from the schematic's extra-speaker label."
 items:
+  - { ref: J1,   part: "Jack socket, switched",     value: "1/4 in",            role: "Channel-1 input; its contact grounds the tip with nothing plugged in" }
+  - { ref: J2,   part: "Jack socket, switched",     value: "1/4 in",            role: "Channel-2 input, upper; same grounded contact" }
+  - { ref: J3,   part: "Jack socket, switched",     value: "1/4 in",            role: "Channel-2 input, lower; same grounded contact" }
   - { ref: RG1,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",        role: "Channel-1 input grid leak (no stopper on this jack)" }
   - { ref: R2S,  part: "Carbon comp resistor",      value: "68 kΩ · ½ W",       role: "Channel-2 grid stopper, upper jack" }
   - { ref: RG2,  part: "Carbon comp resistor",      value: "1 MΩ · ½ W",        role: "Channel-2 input grid leak, upper jack" }
@@ -12,17 +15,17 @@ items:
   - { ref: C1,   part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "Shared 12AY7 cathode bypass" }
   - { ref: C2,   part: "Coupling capacitor",        value: "0.05 µF · 600 V",   role: "V1A → channel-1 volume" }
   - { ref: C3,   part: "Coupling capacitor",        value: "0.05 µF · 600 V",   role: "V1B → channel-2 volume" }
-  - { ref: VR1,  part: "Potentiometer",             value: "1 MΩ",              role: "Channel-1 volume" }
-  - { ref: VR2,  part: "Potentiometer",             value: "1 MΩ",              role: "Channel-2 volume" }
+  - { ref: VR1,  part: "Potentiometer",             value: "1 MΩ",              role: "Channel-1 volume, fed on its wiper; counter-clockwise end grounded" }
+  - { ref: VR2,  part: "Potentiometer",             value: "1 MΩ",              role: "Channel-2 volume, fed on its wiper; counter-clockwise end grounded" }
   - { ref: VR3,  part: "Potentiometer",             value: "1 MΩ",              role: "Tone" }
-  - { ref: C5,   part: "Mica capacitor",            value: "500 pF",            role: "Tone — treble path" }
-  - { ref: C6,   part: "Film capacitor",            value: "0.005 µF · 600 V",  role: "Tone — cut path to ground" }
+  - { ref: C5,   part: "Mica capacitor",            value: "500 pF",            role: "Tone: treble path, clockwise end" }
+  - { ref: C6,   part: "Film capacitor",            value: "0.005 µF · 600 V",  role: "Tone: cut path to ground, counter-clockwise end" }
   - { ref: RL3,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",      role: "V2A driver plate load" }
   - { ref: RK2,  part: "Carbon comp resistor",      value: "1.5 kΩ · ½ W",      role: "V2A cathode bias" }
   - { ref: C4,   part: "Electrolytic capacitor",    value: "25 µF · 25 V",      role: "V2A cathode bypass" }
   - { ref: RL4,  part: "Carbon comp resistor",      value: "100 kΩ · ½ W",      role: "V2B inverter plate load" }
   - { ref: RK3,  part: "Carbon comp resistor",      value: "1.5 kΩ · ½ W",      role: "V2B cathode bias (unbypassed)" }
-  - { ref: C14,  part: "Mica capacitor",            value: "100 pF",            role: "Across the two inverter plates" }
+  - { ref: C14,  part: "Capacitor (type not marked)", value: "100 pF",          role: "Across the two 12AX7 plates; the layout page draws a round body" }
   - { ref: RPA,  part: "Carbon comp resistor",      value: "220 kΩ · ½ W",      role: "V3 grid leak, returned to the paraphase junction" }
   - { ref: RPB,  part: "Carbon comp resistor",      value: "270 kΩ · ½ W",      role: "V4 grid leak, returned to the paraphase junction" }
   - { ref: RPT,  part: "Carbon comp resistor",      value: "56 kΩ · ½ W",       role: "Paraphase junction → ground" }
@@ -37,8 +40,14 @@ items:
   - { ref: C13,  part: "Electrolytic capacitor",    value: "16 µF · 450 V",     role: "Filter, B+3" }
   - { ref: V1,   part: "Preamp tube",               value: "12AY7",             role: "Both input stages (V1A/V1B)" }
   - { ref: V2,   part: "Preamp tube",               value: "12AX7",             role: "Driver + paraphase inverter (V2A/V2B)" }
-  - { ref: V3,   part: "Power tube",                value: "6V6GT",             role: "Push-pull output (upper)" }
-  - { ref: V4,   part: "Power tube",                value: "6V6GT",             role: "Push-pull output (lower)" }
+  - { ref: V3,   part: "Power tube",                value: "6V6GT",             role: "Push-pull output (upper on the schematic, right-hand on the layout page)" }
+  - { ref: V4,   part: "Power tube",                value: "6V6GT",             role: "Push-pull output (lower on the schematic, left-hand on the layout page)" }
   - { ref: V5,   part: "Rectifier tube",            value: "5Y3GT",             role: "Full-wave rectifier (V5A/V5B)" }
-  - { ref: T2,   part: "Output transformer",        value: "push-pull : 8 Ω",   role: "Push-pull output, with a second 8 Ω jack for an extra speaker; the drawing marks no impedances" }
-  - { ref: "—",  part: "Power transformer",         value: "centre-tapped HT · 6.3 V · 5 V (voltages not marked)",      role: "HT + heaters + rectifier filament" }
+  - { ref: T2,   part: "Output transformer",        value: "push-pull : 8 Ω",   role: "Push-pull output: red lead to B+1, green to V3's plate, yellow to V4's; primary impedance not marked" }
+  - { ref: JSPK, part: "Jack socket, switched",     value: "1/4 in",            role: "Speaker jack; its contact shorts the winding to ground with nothing plugged in" }
+  - { ref: JEXT, part: "Jack socket",               value: "1/4 in",            role: "Extra 8 Ω speaker jack, in parallel, no contact; only its tip is drawn" }
+  - { ref: T1,   part: "Power transformer",         value: "centre-tapped HT · 6.3 V · 5 V (voltages not marked)",      role: "HT + heaters + rectifier filament" }
+  - { ref: SW1,  part: "Switch",                    value: "SPST",              role: "Mains switch, in one line" }
+  - { ref: F1,   part: "Fuse",                      value: "2 A",               role: "Mains fuse, in the other line" }
+  - { ref: C10,  part: "Capacitor",                 value: "0.05 µF · 600 V",   role: "Mains line to chassis, on the transformer side of the fuse. Do not build this as drawn" }
+  - { ref: PL1,  part: "Pilot lamp",                value: "6.3 V (bulb type not marked)", role: "On the 6.3 V heater supply; drawn on the layout page only" }

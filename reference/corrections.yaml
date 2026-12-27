@@ -1,6 +1,30 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: tweed-output-pair-2026-12-25
+    date: '2026-12-25'
+    amps: ['5d3', '5e5a', '5e6a']
+    title: 'Output tubes exchanged on three tweed boards'
+    description: 'The board drawings of the 5D3, 5E5-A and 5E6-A had the two output tubes in each other''s places. The schematics were right about which half drives which tube. On the 5E5-A, which has a feedback loop, a transformer wired by the drawn lead colours could make the feedback positive. The heaters on all three were drawn in series; they are in parallel. If you built from an earlier board drawing, check both.'
+    commit: e329ebae40cfe3372edd2e2716be50b13edac5f4
+  - id: 5e5a-supply-treble-2026-12-25
+    date: '2026-12-25'
+    amps: ['5e5a']
+    title: '5E5-A transformer feed, Treble control and bias resistors'
+    description: 'The output transformer''s centre tap was drawn before the choke, at +390 V. It joins the screens at +385 V, after the choke. The Treble control worked backwards on both drawings. The 220 kΩ bias resistors join the capacitor side of the 1.5 kΩ resistors, not the grid side.'
+    commit: 79cbfe4f4e2ee23557ff694147895a13aaa18b27
+  - id: 5d3-tube-halves-2026-12-25
+    date: '2026-12-25'
+    amps: ['5d3']
+    title: '5D3 preamp tube halves on the wrong pins'
+    description: 'Both preamp tubes had their halves on each other''s pins, on the schematic and the board. The single-jack channel is on 12AY7 pins 1, 2 and 3, and the driver is on 12AX7 pins 1, 2 and 3. The jack contacts, extra speaker jack, mains switch, fuse and pilot lamp are now drawn.'
+    commit: 216f5de645816111915d724e1ea8df6bab9be596
+  - id: tweed-control-direction-2026-12-25
+    date: '2026-12-25'
+    amps: ['5d3', '5e4a', '5e5a', '5e6a', '5f4']
+    title: 'Controls drawn backwards on five tweed schematics'
+    description: 'Bass worked backwards on the 5E4-A, 5E5-A, 5E6-A and 5F4 schematics, and so did Presence on the 5E4-A and the second volume control on the 5D3. The lugs now follow Fender''s layout pages. The board drawings already had these controls right.'
+    commit: fd7cb99c3400b386e5c4b148a0650591e5f2c504
   - id: dr504-presence-2026-12-25
     date: '2026-12-25'
     amps: ['dr504']

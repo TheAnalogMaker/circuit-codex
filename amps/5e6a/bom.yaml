@@ -3,9 +3,11 @@
 # pages at their native resolution (schematic 6363 x 4071, layout 6463 x 3809),
 # 2026-09-10. Where the two pages letter one part differently, the schematic's
 # value is entered and the layout's lettering is stated in the role.
-notes: "The two rectifier tubes (V6/V7) are not DC-modelled: an ideal B+ source stands in for the rectifier and power transformer, the corpus convention. The volume controls, the tone network's pots and every capacitor inside that network sit off the DC model's path too (DC-open or pot-dependent), though each carries its own designator. The 47 pF across the Treble control (C8) is lettered on the layout page only; the schematic page does not draw it. Parts with no designator are the mains and supply hardware the schematic draws as annotation."
+notes: "Neither page prints resistor wattages, component types or the jack size: those are this page's choice. The names Bright and Normal are ours too; the drawing names neither channel. The two rectifier tubes (V6/V7) are not DC-modelled: an ideal B+ source stands in for the rectifier and power transformer, the corpus convention. The input grid leaks (shorted by the empty jacks' contacts), the volume controls, the tone network's pots and every capacitor inside that network sit off the DC model's path too (DC-open or pot-dependent), though each carries its own designator. The 47 pF across the Treble control (C8) is lettered on the layout page only; the schematic page does not draw it. Parts with no designator are the mains and supply hardware the schematic draws as annotation."
 items:
   # --- input stage: two channels, one 12AY7 ---------------------------------
+  - { ref: JA,  part: "Jack socket, switched", value: "1/4 in", role: "Bright-channel input, the left-hand jack on the layout page, to V1 pin 7; its switch contact grounds the tip with nothing plugged in" }
+  - { ref: JB,  part: "Jack socket, switched", value: "1/4 in", role: "Normal-channel input, the right-hand jack, to V1 pin 2; the same switch contact" }
   - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W",  role: "Bright-channel input grid leak, mounted at the input jack" }
   - { ref: RG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W",  role: "Normal-channel input grid leak, mounted at the input jack" }
   - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1A (bright) plate load" }
@@ -29,8 +31,8 @@ items:
   - { ref: C3,  part: "Film capacitor",       value: "0.1 µF · 200 V", role: "Tone network — follower cathode → the bass branch's first node" }
   - { ref: RBL, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Tone network — the bass branch's first node → ground" }
   - { ref: RTS, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Tone network — the bass branch's first node → the Bass control's wiper" }
-  - { ref: VR4, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Bass — wiper on the bass branch; one end lug to ground, the other through CBS to ground" }
-  - { ref: CBS, part: "Film capacitor",       value: "0.005 µF · 600 V", role: "Tone network — the Bass control's far end lug → ground (printed .005; the layout letters .005 MFD 600 VOLTS at the pot)" }
+  - { ref: VR4, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Bass — wiper on the bass branch; the counter-clockwise lug to ground, the clockwise lug through CBS to ground" }
+  - { ref: CBS, part: "Film capacitor",       value: "0.005 µF · 600 V", role: "Tone network — the Bass control's clockwise lug → ground (printed .005; the layout letters .005 MFD 600 VOLTS at the pot)" }
   - { ref: RTO, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Tone network — the Bass control's wiper → the Treble control's wiper, which is the driver's grid; strung pot to pot on the layout page" }
   - { ref: C4,  part: "Mica capacitor",       value: "250 pF",        role: "Tone network — follower cathode → one end of the Treble control (printed .00025; the layout letters 250 MMF)" }
   - { ref: VR3, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Treble — one end fed by C4, the other through C7 to ground, the wiper driving the driver's grid" }
@@ -74,11 +76,12 @@ items:
   - { ref: V3,  part: "Preamp tube",          value: "12AX7",          role: "Driver (V3A) feeding a split-load cathodyne phase inverter (V3B)" }
   - { ref: V4,  part: "Power tube",           value: "6L6G",           role: "Push-pull output (upper); simulated on the 5881 family model" }
   - { ref: V5,  part: "Power tube",           value: "6L6G",           role: "Push-pull output (lower); simulated on the 5881 family model" }
-  - { ref: V6,  part: "Rectifier tube",       value: "5U4GA",          role: "Rectifier, tube 1 of 2 (parallel full-wave, not DC-modelled)" }
+  - { ref: V6,  part: "Rectifier tube",       value: "5U4GA",          role: "Rectifier, tube 1 of 2 (parallel full-wave, not DC-modelled). The schematic prints 5U4GA, the layout page 5U4G" }
   - { ref: V7,  part: "Rectifier tube",       value: "5U4GA",          role: "Rectifier, tube 2 of 2 (parallel full-wave, not DC-modelled)" }
   # --- transformers and mains hardware --------------------------------------
   - { ref: T1,  part: "Power transformer",    value: "no number printed", role: "HT winding with centre tap and bias tap, 5 V rectifier filament, 6.3 V heaters" }
-  - { ref: T3,  part: "Output transformer",   value: "no number printed", role: "Push-pull output into four 10-inch speakers" }
+  - { ref: T3,  part: "Output transformer",   value: "no number printed", role: "Push-pull output into four speakers in parallel; neither page prints their size or impedance" }
+  - { ref: SPK, part: "Jack socket, switched", value: "1/4 in", role: "Speaker jack; its switch contact shorts the speaker line to ground with nothing plugged in" }
   - { ref: "—", part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Line bypass through the ground switch to chassis" }
   - { ref: "—", part: "Film capacitor",       value: "0.05 µF · 600 V", role: "HT bypass, rectifier output → ground, ahead of the standby switch" }
   - { ref: "—", part: "Fuse",                 value: "3 A",             role: "AC line fuse" }

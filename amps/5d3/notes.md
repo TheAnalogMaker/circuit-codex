@@ -20,9 +20,28 @@ couplers → **V3/V4** 6V6GT pair (no grid stoppers, shared 250 Ω 5 W cathode
 bypassed by 25 µF) → output transformer with a second jack for an extra 8 Ω
 speaker. No feedback loop anywhere.
 
+Each input jack has a contact that grounds the tip when nothing is plugged in.
+The speaker jack has one too, so the output transformer is shorted, not left
+open, when the speaker is unplugged. The extra-speaker jack has none.
+
+The layout page fixes the tube pins. Channel 1 (one jack) uses pins 1, 2 and 3
+of the 12AY7 and channel 2 pins 6, 7 and 8. The driver uses pins 1, 2 and 3 of
+the 12AX7 and the inverter pins 6, 7 and 8. The left 6V6GT on that page is fed
+from the inverter and takes the yellow output-transformer lead; the right one is
+fed from the driver and takes the green lead.
+
+Both volumes are fed on the wiper, with the counter-clockwise end grounded. The
+tone control has the 0.005 µF to ground at its counter-clockwise end and the
+500 pF from channel 2 at its clockwise end. The drawing letters no directions:
+these come from the lug positions on the layout page, and they give louder and
+brighter clockwise. The three 1 MΩ input leaks appear on the schematic page only.
+
 Power: centre-tapped HT → 5Y3GT → three 16 µF/450 V nodes separated by **two
 10 kΩ droppers**: B+1 (output plates and the transformer centre tap) → B+2
-(screens) → B+3 (all four preamp plate loads).
+(screens) → B+3 (all four preamp plate loads). The mains switch is in one line and
+a 2 A fuse in the other, with 0.05 µF from the fuse's transformer side to the
+chassis. Do not build that capacitor as drawn. One side of the 6.3 V heater supply
+is grounded; the other feeds the pilot lamp and every tube except the 5Y3GT.
 
 ## How the paraphase balances itself
 
@@ -36,16 +55,15 @@ also V2B's grid.
 So V2B is fed a tap of whatever signal is standing on the two output grids. When
 the two sides are unequal, the difference appears at the junction, V2B amplifies
 and inverts it, and its plate pushes the lower grid until the imbalance closes —
-a see-saw that trims itself. The asymmetric 220 kΩ/270 kΩ pair is the trim: the
-inverting side is deliberately fed a slightly smaller share so its extra stage of
-gain does not overshoot. The 100 pF bridging the two plates tames the top end of
-the loop.
+a see-saw that trims itself. The unequal 220 kΩ/270 kΩ pair is the trim. V2B
+needs a small signal left over at the junction to have something to amplify, so its
+own side is fed back through the larger resistor and cancels a little less than the
+driver's side adds. The 100 pF bridging the two plates tames the top end of the loop.
 
 At idle none of this moves a meter. No grid current flows, so the junction, both
 output grids, and both driver grids all sit at zero, and each 12AX7 section
-self-biases on its own 1.5 kΩ. The unbypassed cathode on V2B is the one visible
-asymmetry, and it is deliberate: it holds the inverter's gain down to roughly
-what the driver in front of it produces.
+self-biases on its own 1.5 kΩ. V2A's cathode is bypassed and V2B's is not, which
+lowers the inverter's own gain.
 
 ## What changed on the way to the 5E3
 
@@ -75,17 +93,20 @@ couplers, a different dropper split, and grid stoppers this circuit does without
 
 The published 5D3 sheets supply every component value but print no voltage chart
 — only Fender's ±20 % measurement notice. The 5C3 drawing immediately before it
-does print one, and the two circuits share the power transformer class, the
-5Y3GT, all three 16 µF filter nodes, both 10 kΩ droppers and the whole output
-stage, so its reservoir figure of **360 V** is the value B+1 is driven at here
-and its **+18 V** across the 6V6 cathode resistor is a fair target. Simulation
-puts that cathode at **16.8 V — 6.9 % off**, comfortably inside the era's
-convention.
+does print one, and the two circuits share the 5Y3GT, all three 16 µF filter nodes,
+both 10 kΩ droppers and the output pair on its 250 Ω cathode resistor. So its
+reservoir figure of **360 V** is the value B+1 is driven at here. Neither drawing
+numbers its power transformer, so the 5D3's own supply may have differed.
 
-The rails are reported, not compared. The 5C3 prints +308 V and +280 V for the
-screen and preamp nodes, but it feeds a pair of 6SC7s through 250 kΩ plate loads
-where this circuit feeds four 100 kΩ loads, so more current crosses the same two
-10 kΩ droppers and the rails must land lower: simulation gives **269 V** and
+The 8s on the archived 5C3 copy are filled with ink, which makes its **+18 V** across
+the 6V6 cathode resistor a probable reading. Simulation puts that cathode at
+**16.8 V**, 6.9 % below 18 V. That shows the output stage is plausible; it is not a
+check against a 5D3.
+
+The rails are reported, not compared. The 5C3 appears to print +308 V and +280 V for
+the screen and preamp nodes, with the same doubt about the 8s, but it feeds a pair of
+6SC7s through 250 kΩ plate loads where this circuit feeds four 100 kΩ loads, so more
+current crosses the same two 10 kΩ droppers and the rails must land lower: simulation gives **269 V** and
 **230 V**, with the 12AY7 plates at 120 V and both 12AX7 plates at 149 V. Those
 are consistent, but they are this circuit's numbers checked against a different
 preamp's chart, which does not confirm them.
