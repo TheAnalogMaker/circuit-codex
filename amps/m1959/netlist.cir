@@ -1,14 +1,15 @@
 * Marshall model 1959 "Super Lead" 100 W — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published Marshall
-* 1959 factory drawing's component values (Unicord drawing 70-6-11 rev B, dated
+* 1959 factory drawing's component values (Unicord drawing 70-6-11, marked B, dated
 * July 1970; title block "MARSHALL 1959"; see meta.yaml). No drawing reproduced.
 *
 * VOLTAGE-CHART BASIS. The 1959 drawing itself prints component values only.
 * A factory "MARSHALL 100W. VOLT. CHART" is published with the sibling Unicord
 * sheet of the same drawing number and date (70-6-11, July 1970, "MARSHALL 1959
-* MARK II"), whose preamp is component-for-component the same circuit but whose
-* output quartet is 6550 rather than EL34. Its ECC83 rows (V1/V2/V3) are
-* therefore read as the chart for this circuit's preamp and phase inverter and
+* MARK II"), whose preamp is closely related (its V2A cathode resistor is 1 k with
+* no bypass, and its presence network and feedback tap differ) and whose output
+* quartet is 6550 rather than EL34. Its ECC83 rows (V1/V2/V3) are
+* read as the chart for this circuit's preamp and phase inverter and
 * are gate-compared at the era's printed +/-20% tube-pin tolerance. Its output
 * rows (453 V plate, 450 V screen, -51 V bias) describe the 6550-fitted variant
 * and are NOT claimed for the EL34 version: those nodes carry chart: null.
@@ -16,6 +17,12 @@
 * modelling assumption for a rail the same power supply feeds either way, NOT as
 * a measurement of an EL34 amp — and every downstream rail is DERIVED through
 * the drawn 20 k / 10 k / 10 k dropper chain.
+*
+* ONE HT RAIL. The drawing has a choke between the output transformer's centre-tap
+* node (with the first pair of 100 uF) and the screen node (with the second pair,
+* the 1 k screen stoppers and the 20 k dropper). It prints no inductance, no
+* resistance and no voltage on either side, so both nodes are BP1 here: a drop
+* across the choke would have to be invented.
 *
 * DC conventions (as in the sibling amps): the output-transformer primary DCR is
 * omitted, so each EL34 plate node sits at B+1. DC-open caps whose BOTH leads
@@ -37,7 +44,7 @@
 VBP1 BP1 0 DC 453
 VBIAS NBIAS 0 DC -46
 
-* Rail chain: reservoir/OT centre tap + EL34 screens -> 20k -> phase inverter
+* Rail chain: OT centre tap -> choke (not modelled) -> EL34 screens -> 20k -> phase inverter
 * -> 10k -> second stage / cathode follower -> 10k -> input stage.
 * Dropper values from the drawing (all 1 W).
 RD1 BP1 BP2 20k
@@ -45,13 +52,13 @@ RD2 BP2 BP3 10k
 RD3 BP3 BP4 10k
 
 * --- V1 (ECC83) input valve: two channels ---
-* V1A channel I (high-treble): 100k plate, 820R cathode, 250uF bypass
+* V1A, the lower pair of jacks: 100k plate, 820R cathode, 250uF bypass
 RL1 BP4 P1A 100k
 XV1A P1A G1A K1A 12AX7
 RG1 G1A 0 1meg
 RK1 K1A 0 820
 C1 K1A 0 250u
-* V1B channel II (normal): 100k plate, 2.7k cathode, 0.68uF partial bypass
+* V1B, the upper pair of jacks: 100k plate, 2.7k cathode, 0.68uF partial bypass
 RL2 BP4 P1B 100k
 XV1B P1B G1B K1B 12AX7
 RG2 G1B 0 1meg
@@ -96,7 +103,8 @@ C12 PPIA PPIB 47p
 * Cathodes grounded; each screen fed from B+1 through its own 1k stopper; plates
 * at B+1 (OT primary DCR omitted). Two tubes per phase: the PI plates couple in
 * through 0.022uF caps (open at DC) onto a phase node that carries the drawn
-* 120k grid leak to the bias line and a 5.6k stopper into each grid. g3
+* 120k grid leak (first digit blotted: 120k or 220k; no DC effect in this model)
+* to the bias line and a 5.6k stopper into each grid. g3
 * (suppressor) is tied to the cathode in use; the model's node order is P G2 G1 K.
 * The 0.022uF couplers C15/C16 are modelled — both leads on named DC nodes — so a
 * later layout net-check can prove the push-pull phase natively.
