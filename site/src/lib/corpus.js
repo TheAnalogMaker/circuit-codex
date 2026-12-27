@@ -1116,8 +1116,8 @@ function tubeSmallSignal(tubeId) {
 // time a circuit lands and nobody notices. The notes below say why each of the
 // long-standing absentees is absent; they are reasons, not a census:
 //
-//   ac15   topology.tone_stack: top-cut — a cap and pot across the two phase-inverter
-//          outputs, a differential cut with no counterpart here. Not a variant of the
+//   ac15   topology.tone_stack: top-cut — a cap and pot across the two EL84 grid
+//          lines, a differential cut with no counterpart here. Not a variant of the
 //          single-knob network; it would need its own model.
 //   ac30   the AC15's differential Top Cut again (250 kΩ and 0.0047 µF across the two
 //          inverter outputs). The sheet this page documents is the AC30/6 Normal

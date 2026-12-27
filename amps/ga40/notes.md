@@ -49,7 +49,7 @@ different jobs, is what a paraphase looks like on a drawing.
 The factory chart confirms the reading three ways over. Both anodes print +135 V
 off a +280 V rail, which puts 0.66 mA through each 220 kΩ load; the two currents
 together over one 1 kΩ resistor give 1.32 V against a printed +1.25 V. The
-simulation lands +139 V and +1.28 V — inside 4 %.
+simulation lands +137 V and +1.26 V, inside 2 %.
 
 ## The output stage
 
@@ -98,9 +98,9 @@ page records it node by node. This site's 5879 model is a single-anchor fit
 at Va = 250 V, Vg2 = 100 V, and in this model form
 the screen-current law has no plate-voltage term at all. Run at the screen
 voltage this circuit uses it draws roughly a third of the screen current the real
-valve does, so the 750 kΩ dropper leaves the screen at +130 V instead of +95 V
-and the extra screen volts pull the anode down to +134 V. Anode −24 %, screen
-+37 %, cathode +23 %, all outside the era's ±20 %.
+valve does, so the 750 kΩ dropper leaves the screen at +125 V instead of +95 V
+and the extra screen volts pull the anode down to +132 V. Anode −25 % and screen
++32 % are outside the era's ±20 %; the cathode, at +18 %, is just inside it.
 
 Some of that gap is not the model's. The chart states its own convention —
 *voltages to chassis with 20,000 O.P.V. meter* — and 20,000 ohms per volt on a
@@ -115,68 +115,104 @@ What remains is a limitation of the archive's first-generation tube fits — a
 single-anchor model asked to work far from its anchor. It is left visible rather than hidden
 behind an ungated node.
 
-## Channel 2 and the tremolo — read, not lettered
+## The input jacks
 
-Both are on the drawing and neither is in the netlist or the parts list. This is
-the honest edge of what the surviving scan supports, so here is what is legible
-and what is not.
+Each channel has two jacks, and each jack has its own 51 kΩ resistor to the grid.
+The 1 MΩ grid leak sits on the first jack's tip. Both jacks have a contact that
+rests closed when nothing is plugged in: the first jack's contact goes to ground,
+and the second's goes to the first jack's tip. An empty channel is therefore
+grounded through its two 51 kΩ resistors. With one guitar in the first jack, the
+second jack's 51 kΩ is joined to the same tip, so the two resistors work in
+parallel.
 
-**Channel 2** takes the same input arrangement as channel 1 — two jacks, a 51 kΩ
-series resistor each, one 1 MΩ leak — onto a second 5879 with a 2.2 kΩ cathode
-resistor. Its anode load reads 510 kΩ, and its output runs through a ladder of
-five 0.005 µF series capacitors with 1 MΩ shunts between them before reaching its
-own 1 MΩ volume control and a 100 kΩ mixing resistor into the inverter grid. That
-ladder is a progressive bass cut, and a published bench feature on a 1956 example
-describes this channel's front end as carrying a filter network of the Vox
-AC10/AC15 kind, which is what it is.
+## Channel 2
 
-**The tremolo** is a 6SQ7 phase-shift oscillator with 510 kΩ resistors in its
-anode chain, a 500 kΩ Frequency control and 0.01 µF / 0.05 µF ladder capacitors,
-feeding a 100 kΩ resistor into a 500 kΩ Depth control. It does not gate the signal path.
-It modulates channel 2's **screen and supply** — swinging the gain of a pentode
-by moving the electrode that sets a pentode's gain. Seth Lover designed it.
+Channel 2 starts with the same jacks and a second 5879, but runs it on far less
+current: a 510 kΩ anode load and a 2.2 kΩ cathode resistor. Its screen sits on a
+divider, 1 MΩ from the +265 V node over 150 kΩ to ground, with 0.25 µF across the
+150 kΩ. That divider explains the low screen voltage on the factory chart.
+265 × 150 / 1150 is 34.6 V, and 0.02 mA of screen current pulls it down to the
+printed +32 V.
 
-What is *not* legible is the resistor that feeds channel 2's screen, and how the
-Depth network loads it. The factory chart makes the consequence unmissable:
-channel 2's screen prints **+32 V** where channel 1's prints +95 V, off the same
-+265 V rail. Nothing about channel 2's operating point can be derived without
-that resistor, and this page will not invent it.
+The anode then feeds a ladder of five 0.005 µF capacitors in series, with 1 MΩ to
+ground at each of the four joints. The ladder cuts more and more bass on the way
+to the 1 MΩ volume control. A published bench feature on a 1956 example describes
+this as a filter network of the Vox AC10/AC15 kind. A 100 kΩ resistor takes the
+signal from the volume control to the inverter grid.
 
-The chart's channel-2 row does not close on any reading of the drawing this scan
-supports, and that is worth stating plainly rather than quietly. Take the row as
-printed — anode +130 V, screen +32 V, cathode +1.45 V. The cathode figure over a
-2.2 kΩ resistor is 0.66 mA of total current, but the anode figure off a +265 V
-rail through the 510 kΩ load is only 0.27 mA, which would leave 0.4 mA flowing in
-a screen sitting 30 V above ground — far more screen current than plate current,
-which a sharp-cutoff pentode does not do. Note also that the row shares two of its
-three figures exactly with the 6SQ7 row directly beneath it (+130 and +1.45), the
-kind of coincidence a transcription slip produces. Both possibilities — an
-unresolved screen network, or an error on the chart — stay open here, and neither
-is resolved by guessing.
+## The tremolo
 
-Any future re-reading of this circuit should start with a better scan of the
-channel-2 and tremolo half of the sheet, or with a second published drawing of
-the same revision. Until then, the parts list letters what can be built and says
-so.
+The tremolo is a 6SQ7 phase-shift oscillator. Three 0.05 µF capacitors run from
+its anode back to its grid. The first joint goes to ground through 47 kΩ, the
+500 kΩ Frequency control and the remote-control contact, the second through
+240 kΩ, and the grid itself through 510 kΩ. The factory drawing shows the remote
+control as a dashed box with one open contact. While that contact is open, the
+first joint has no path to ground and the oscillator stops.
+
+It reaches channel 2 in two places:
+
+- **The cathode.** The 6SQ7 has no cathode resistor of its own. Its cathode is
+  joined to channel 2's, on the same 2.2 kΩ and 20 µF. As the oscillator's
+  current rises and falls, so does the 5879's bias.
+- **The anode.** 510 kΩ, 0.01 µF to ground and another 510 kΩ join the two
+  anodes.
+
+It does not work on the screen directly: the parts on that screen are the
+1 MΩ, the 150 kΩ and the 0.25 µF. The bench feature credits the circuit to Seth
+Lover.
+
+Depth is a 500 kΩ control in series with the 6SQ7's 100 kΩ anode resistor, fed
+from the +280 V node. Turning resistance out gives the oscillator more current
+and a deeper tremolo. The factory chart was measured with the tremolo "off" and
+Depth at "min", and its +130 V on the 6SQ7 anode shows which end is minimum. With
+the whole track in circuit the simulation gives +97 V; with none of it, about
++199 V, and a cathode at +1.8 V against the printed +1.45 V.
+
+The chart prints +1.45 V for both the channel 2 and the 6SQ7 cathodes because they
+are one point. Over 2.2 kΩ that is 0.66 mA. The 5879 supplies about 0.29 mA of it
+(0.27 mA through the anode load and 0.02 mA of screen current), which leaves
+0.37 mA for the 6SQ7. The printed anode voltage allows only 0.25 mA through
+600 kΩ, so the chart and the nominal resistors disagree by about 0.1 mA. A track
+nearer 300 kΩ, or a setting a little above minimum, would account for it.
+
+| channel 2 and tremolo | factory chart | simulation |
+|---|---|---|
+| 5879 anode | +130 V | +151 V |
+| 5879 screen | +32 V | +31 V |
+| shared cathode | +1.45 V | +1.16 V |
+| 6SQ7 anode | +130 V | +97 V |
+
+This site has no 6SQ7 model yet, so a 12AX7 model stands in; both tubes are rated
+at µ = 100. Read the 6SQ7 figure as a guide only.
+
+## What the drawing leaves open
+
+The drawing prints no lug numbers and no direction of turn. The schematic and the
+board show each control turning clockwise for louder, brighter, faster or deeper;
+that is this site's reading. No control has a taper printed. The 6SQ7's two diode
+plates are not shown, so what they connect to is not known. Nor does the drawing
+say what connector the remote control used.
+
+One value needed judgement. On the surviving scan the decimal point of channel 2's
+0.25 µF screen capacitor runs into a line. It is read as 0.25 µF and not 25 µF
+because it has no + mark, which the electrolytics on the drawing do.
 
 ## Supply
 
 5Y3GT into a 20 µF reservoir (+315 V at its cathode on the chart), a 3 H choke,
 then 10 µF at the +310 V node that feeds both screens and the output-transformer
 centre tap. From there 10 kΩ to the +280 V inverter rail and another 10 kΩ to the
-+265 V preamp rail with its own 10 µF can. A published restoration records the can
-complement as 20/10/10/10 µF; this reading places three of the four, and the
-fourth most likely sits on the +280 V rail. That gap is recorded in the parts
-list rather than filled in.
++265 V preamp rail. Each of those two rails has its own 10 µF can. That makes four,
+and a published restoration records the same 20/10/10/10 µF.
 
-Because the droppers between those three rails also carry channel 2 and the
-tremolo — neither of them modelled — the netlist drives all three rails at the
-chart's own printed figures instead of deriving a chain that is missing half its load. It is also why none of the three appears as a gated node: a
-driven node proves nothing.
+The simulation is given the +310 V node and works out the other two through the
+10 kΩ droppers. It lands +276 V and +257 V, within 3 % of the chart.
 
 ## Mains
 
 A polarity switch — the era's line-reverse arrangement — chooses which side of
 the 115–125 V line the 0.02 µF capacitor grounds. The on/off switch sits in one
 leg and a 3 A fuse in the other. A 6.3 V pilot lamp hangs on the heater winding.
+That winding's centre tap goes to the 6V6GT cathodes and not to ground, so the
+heaters sit about 18.5 V above the chassis.
 Do not build the mains side as drawn; it predates grounded three-wire practice.

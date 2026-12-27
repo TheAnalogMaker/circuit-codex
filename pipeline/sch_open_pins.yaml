@@ -45,30 +45,15 @@ amps:
       reason: "The Vibrato-channel Bass control is a rheostat: the C-FD layout page wires only its wiper (to the 0.1 uF / Treble CCW node) and its CCW lug (to the 0.047 uF / 6.8k foot), leaving the CW lug bare."
       added: 2026-12-24
   ga40:
-    - pin: V2.1
-      reason: "Channel 2's 5879 is declared in layout.yaml net_map.excluded_tubes: its screen is fed through the tremolo's Depth network, which does not resolve on the only published drawing, so no signal pin of this socket is modelled in netlist.cir and the sheet draws the bottle without asserting wiring."
-      added: 2026-09-02
-    - pin: V2.2
-      reason: "Channel 2's 5879 is declared in layout.yaml net_map.excluded_tubes: its screen is fed through the tremolo's Depth network, which does not resolve on the only published drawing, so no signal pin of this socket is modelled in netlist.cir and the sheet draws the bottle without asserting wiring."
-      added: 2026-09-02
-    - pin: V2.3
-      reason: "Channel 2's 5879 is declared in layout.yaml net_map.excluded_tubes: its screen is fed through the tremolo's Depth network, which does not resolve on the only published drawing, so no signal pin of this socket is modelled in netlist.cir and the sheet draws the bottle without asserting wiring."
-      added: 2026-09-02
-    - pin: V2.4
-      reason: "Channel 2's 5879 is declared in layout.yaml net_map.excluded_tubes: its screen is fed through the tremolo's Depth network, which does not resolve on the only published drawing, so no signal pin of this socket is modelled in netlist.cir and the sheet draws the bottle without asserting wiring."
-      added: 2026-09-02
-    - pin: V3.1
-      reason: "The 6SQ7 tremolo oscillator is declared in layout.yaml net_map.excluded_tubes: a phase-shift oscillator with no static operating point, whose Frequency and Depth networks are not lettered on the published drawing, so it is excluded from netlist.cir and drawn without asserted wiring."
-      added: 2026-09-02
-    - pin: V3.2
-      reason: "The 6SQ7 tremolo oscillator is declared in layout.yaml net_map.excluded_tubes: a phase-shift oscillator with no static operating point, whose Frequency and Depth networks are not lettered on the published drawing, so it is excluded from netlist.cir and drawn without asserted wiring."
-      added: 2026-09-02
-    - pin: V3.3
-      reason: "The 6SQ7 tremolo oscillator is declared in layout.yaml net_map.excluded_tubes: a phase-shift oscillator with no static operating point, whose Frequency and Depth networks are not lettered on the published drawing, so it is excluded from netlist.cir and drawn without asserted wiring."
-      added: 2026-09-02
-    - pin: VR3.3
-      reason: "The Tone control is a rheostat — bom.yaml and layout.yaml both wire only its top lug and its wiper, so its far lug is free in the amplifier as well as on the sheet."
-      added: 2026-09-02
+    - pin: VR3.1
+      reason: "The Tone control is a rheostat: the factory drawing wires one end of the track to the 0.005 µF capacitor and the wiper to ground, and leaves the other end free."
+      added: 2026-12-25
+    - pin: VR4.3
+      reason: "The tremolo Frequency control is a rheostat: the factory drawing wires the wiper to the 47 kΩ resistor and one end to the remote-control contact, and leaves the other end free."
+      added: 2026-12-25
+    - pin: VR5.3
+      reason: "The tremolo Depth control is a rheostat: the factory drawing wires the wiper to the 100 kΩ plate resistor and one end to the +280 V node, and leaves the other end free."
+      added: 2026-12-25
   6g11:
     - pin: VR1.1
       reason: "The Normal-channel Bass control is a rheostat: the I-FA layout page wires only its wiper (to the 70 kΩ tap / 0.1 µF node) and CCW lug (to the 6.8 kΩ / 0.05 µF foot), leaving its CW lug bare, so that end is free in the amplifier as well as on the sheet."

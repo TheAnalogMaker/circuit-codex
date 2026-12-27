@@ -18,10 +18,9 @@ model:
     12AY7 and 12AT7 entries: MU=17 and EX=1.5 are fixed, KP and KG1 are solved so
     the model reproduces the published Ia and gm exactly at the anchor.
   known_limitation: >-
-    This valve appears in the corpus only as the AC15 vibrato modulator, and that
-    channel has no static operating point for the DC netlist to solve (see
-    amps/ac15/notes.md), so the model is anchor-verified in
-    pipeline/test_models.py but is not yet exercised by an amp simulation. A
+    One anchor only. The AC15 and AC30 vibrato modulators run this valve at about
+    80 V on the anode and under 1.5 mA a section, far from the anchor, and the
+    simulated anodes there land within 5% of the printed figures. A
     second published operating point (Va=100 V, Vg=-5 V → 3.7 mA) is available for
     the two-point v1 treatment if a circuit ever puts this valve on a gated node.
 max_ratings:

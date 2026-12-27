@@ -36,7 +36,7 @@ sources:
     url: "https://guitar.com/reviews/1956-gibson-ga-40/"
   - desc: "GuitarPlayer, \"Classic Gear: Gibson Les Paul GA-40 Amp\". The model chronology behind this page's era range and the Gibson GA family page. The GA-40 Les Paul debuted in 1952 and \"remained in the catalog until late 1962 or early '63\", when Les Paul's agreement with Gibson ended. The original version carried \"three octal 6SJ7s and one 6SN7\"; the mid-to-late-1950s version is the one with the 5879 pentode preamp."
     url: "https://www.guitarplayer.com/gear/classic-gear-gibson-les-paul-ga-40-amp"
-  - desc: "The Amp Garage, service thread on the GA-40 Les Paul schematics. The independent naming of the inverter and the tremolo method reported here. It records that the 1954–1956 amplifiers used 6SJ7 preamp tubes and a 6SN7 phase inverter, while from 1956 they used 5879 preamp tubes and a 12AX7 phase inverter with a cathode-biased 6V6 pair. It calls the inverter an \"old fashioned basic paraphase phase splitter\" and describes the tremolo as working by modulating the B+ and screen voltage of the pentode input tube, which is why channel 2's screen sits so far below channel 1's on the factory chart."
+  - desc: "The Amp Garage, service thread on the GA-40 Les Paul schematics. The independent naming of the inverter and the tremolo method reported here. It records that the 1954–1956 amplifiers used 6SJ7 preamp tubes and a 6SN7 phase inverter, while from 1956 they used 5879 preamp tubes and a 12AX7 phase inverter with a cathode-biased 6V6 pair. It calls the inverter an \"old fashioned basic paraphase phase splitter\" and describes the tremolo as working by modulating the B+ and screen voltage of the pentode input tube. The factory drawing shows something else: the 6SQ7 reaches channel 2 at the shared cathode resistor and at the plate."
     url: "https://ampgarage.com/forum/viewtopic.php?t=27749"
   - desc: "Greg Cutshaw, published restoration account of a GA-40 Les Paul. The one place the supply capacitors on this page are corroborated. It records the power-supply capacitors as \"20/10/10/10 µF at 450 WVDC\", the original 6SQ7 oscillator tube, a single tone control working from treble to bass, the tone circuit sitting \"between the phase inverter and power amp tubes\", and 15 W RMS output."
     url: "https://www.gregcutshaw.com/Gibson%20GA-40%20Amp/Gibson%20GA-40%20Amp.html"
@@ -45,26 +45,11 @@ sources:
   - desc: "RCA, 5879 data sheet (Data 1, dated 3-61), \"Sharp-Cutoff Pentode\", 9-pin miniature, \"For Audio-Amplifier Applications Critical as to Microphonics, Leakage Noise, and Hum\". The anchor for the site's open (CC0) 5879 tube model, and the ratings that make it a preamp tube and nothing else: pentode connection, Va = 250 V, Vg2 = 100 V and Vg1 = −3 V give Ia = 1.8 mA, Ig2 = 0.4 mA, gm = 1000 µmho and rp = 2 MΩ; design maximums of 1.25 W plate dissipation, 0.25 W screen input and 330 V plate and screen supply; basing 9AD, with grid 3 \"connected to cathode at socket\". See the 5879 reference page for the model and its method."
     url: "https://frank.pocnet.net/sheets/049/5/5879.pdf"
 verification:
-  status: draft   # Three reasons, all stated rather than tuned away.
-                  # (1) Channel 2 and the whole 6SQ7 tremolo are EXCLUDED from
-                  # the netlist: channel 2's screen is fed through the tremolo's
-                  # Depth network, and neither that network nor the channel-2
-                  # screen dropper resolves on the only published drawing of this
-                  # revision. Verified is earned whole.
-                  # (2) The three channel-1 nodes the chart prints all land
-                  # OUTSIDE the era's ±20% convention (plate −24%, screen +37%,
-                  # cathode +23%) — a v0 tube-model residual, not a circuit
-                  # disagreement: the chart's own arithmetic reproduces every
-                  # resistor this entry reads to within a few percent. See
-                  # voltages.yaml and notes.md.
-                  # (3) The drawing is undated, so the era bracket is an outer
-                  # bound over more than one 5879 revision rather than a
-                  # production record.
+  status: draft   # Channel 1's plate and screen land outside the chart's ±20 %,
+                  # a limit of the 5879 tube model (voltages.yaml, notes.md). The
+                  # 6SQ7 plate is 25 % low and the shared cathode is at the 20 %
+                  # limit; the 6SQ7 runs on a stand-in 12AX7 model (netlist.cir).
 # Day the circuit landed in the corpus (git history, amps/ga40/) — the feed's
 # pubDate for a draft; production builds are shallow clones and cannot ask git.
 added: 2026-08-30
 contributors: [TheAnalogMaker]
-
-sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V2: "excluded — channel 2's 5879: its screen is fed through the tremolo's Depth network, and neither that network nor the channel-2 screen dropper resolves on the only published drawing of this revision"
-  V3: "excluded — the 6SQ7 tremolo oscillator: a running phase-shift oscillator has no static operating point; its plate load taps a driven rail"

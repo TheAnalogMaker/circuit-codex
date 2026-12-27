@@ -18,9 +18,9 @@ lineage:
 conventions:
   designators: functional   # designators carry a role code (RD1 dropper, RL4 plate load, CK1 cathode bypass)
 sources:
-  - desc: "JMI (Jennings Musical Industries), factory drawing OA/031. The title block reads \"JENNINGS MUSICAL INDUSTRIES LTD. / \"VOX AC.15\" AMPLIFIER CIRCUIT No. 3 / DRAWING FOR WORKS USE ONLY / Scale: N/A / DATE 29-4-60\", with a modifications box noting \"C42 ADDED 7-2-61\" and a deletion. This is the revision documented here: the third AC15 circuit, which made the phase-shifting vibrato part of the amplifier again. Supplies the tube complement (EF86 for the Normal channel, ECC83 phase inverter, ECC83 vibrato/tremolo first stage, ECC82 modulator, ECC83 vibrato oscillator, two EL84, EZ81 rectifier), the component values wherever the published scan resolves them, and the annotated working voltages. One of those, +325 V at the reservoir ahead of the choke, lies outside the part of the amplifier this page models. The mains and output transformers are Haddon parts and the choke is a Radiospares part. Asterisks on the drawing mark the alternative values for the AC15 Bass. Not reproduced here; archived at the Vox AC30 history site."
+  - desc: "JMI (Jennings Musical Industries), factory drawing OA/031. The title block reads \"JENNINGS MUSICAL INDUSTRIES LTD. / \"VOX AC.15\" AMPLIFIER CIRCUIT No. 3 / DRAWING FOR WORKS USE ONLY / Scale: N/A / DATE 29-4-60\", with a modifications box noting \"C42 ADDED 7-2-61\" and a deletion. This is the revision documented here: the third AC15 circuit, which made the phase-shifting vibrato part of the amplifier again. Supplies the tube complement (EF86 for the Normal channel, ECC83 phase inverter, ECC83 vibrato/tremolo first stage, ECC82 modulator, ECC83 vibrato oscillator, two EL84, EZ81 rectifier), the component values, all of the wiring including the Vibrato/Tremolo channel, and the annotated working voltages. A few figures are unclear on the available copy; the parts list names each one. The drawing gives no maker or part number for the transformers or the choke. Asterisks on the drawing mark the alternative values for the AC15 Bass. Not reproduced here; archived at the Vox AC30 history site."
     url: "https://www.voxac30.org.uk/vox_ac15_third_circuit.html"
-  - desc: "Hoffman Amplifiers, published redrawn 1960 AC15 schematic. The cross-reference for legibility. It is a modern redraw, not a factory document, but it resolves every value the OA/031 scan leaves ambiguous, and it agrees with the factory drawing wherever both can be read, including the shared 130 Ω output cathode resistor, the 100 Ω screens, the 47 kΩ phase-inverter tail and the annotated working voltages. Where the two differ, it is only in modern preferred values for the same part: 0.0047 µF against the drawing's 0.005 µF Top Cut capacitor, 47 µF against the drawing's 50 µF cathode capacitor, and 220 pF against the drawing's 250 pF Brilliance capacitor. This page records the factory value."
+  - desc: "Hoffman Amplifiers, published redrawn 1960 AC15 schematic. A modern redraw, not a factory document, used only to help read unclear figures. It is not the same circuit in every part: it adds a single-jack input with a 33 kΩ stopper, a standby switch, a pilot lamp and speaker jacks, a 2 A fuse where the drawing prints 3 A, and a Speed pot and a 1 MΩ Depth pot where the drawing has a three-position switch and a 500 kΩ preset. It also prints modern preferred values such as 0.0047 µF for 0.005 µF, 47 µF for 50 µF and 220 pF for 250 pF. This page records the factory drawing."
     url: "https://el34world.com/Hoffman/files/AC15_schematic.png"
   - desc: "Vox AC30 history archive, \"The Vox AC/15 - third circuit, mid 1960 on\". The dating and identity evidence for this revision: OA/031 was drawn on 29 April 1960 and signed off by Dick Denney, alongside the AC30/4 and AC30/6 drawings OA/032 and OA/026 of the same date; production ran from serial numbers around 4060 into the 5000s; the EL84 cathode resistor is named R22 on the drawing and given as 130 Ω, a value chosen in late 1957; the transformers came from Haddon and the choke from Radiospares; and the \"Normal\" and \"Bass\" voicings are marked on the drawing with asterisks."
     url: "https://www.voxac30.org.uk/vox_ac15_third_circuit.html"
@@ -36,7 +36,7 @@ sources:
     url: "https://frank.pocnet.net/sheets/010/e/EZ81.pdf"
 verification:
   status: draft   # Two independent reasons, both stated rather than tuned away.
-                  # (1) The drawing annotates five working voltages but prints no
+                  # (1) The drawing annotates its working voltages but prints no
                   # tabulated valve-voltage chart, so there is no per-pin reference
                   # and no stated measurement convention to verify against.
                   # (2) The EF86 anode simulates about a quarter low against the
@@ -49,6 +49,4 @@ added: 2026-08-02
 contributors: [TheAnalogMaker]
 
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V5: "excluded — the Vibrato/Tremolo channel's two gain stages (both sections), left out with the whole channel: they share one derived supply node with the oscillator, which has no static operating point"
-  V6: "excluded — the Vibrato/Tremolo modulator, left out with the whole channel (see V5)"
-  V7: "excluded — the Vibrato/Tremolo phase-shift oscillator (one section) and the section that feeds Depth (the other): a running oscillator has no static operating point"
+  V7A: "excluded — the Vibrato/Tremolo phase-shift oscillator: a running oscillator has no static operating point"

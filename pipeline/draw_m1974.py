@@ -173,16 +173,16 @@ s.glabel("TREM-NET pB", 76, 112, 90)
 s.wire(76, 131.62, 76, 138)
 s.glabel("TREM-NET k", 76, 138, 270)
 
-v2a = s.triode("V2A", "ECC83 osc", 120, 124)
-s.wire(120, 116.38, 120, 108)
-s.glabel("TREM-NET pA", 120, 108, 90)
-s.wire(112.38, 124, 104, 124)
-s.glabel("TREM-NET gA", 104, 124, 180)
-s.wire(120, 131.62, 120, 138)
-s.glabel("TREM-NET k", 120, 138, 270)
+v2a = s.triode("V2A", "ECC83 osc", 132, 124)
+s.wire(132, 116.38, 132, 108)
+s.glabel("TREM-NET pA", 132, 108, 90)
+s.wire(124.38, 124, 116, 124)
+s.glabel("TREM-NET gA", 116, 124, 180)
+s.wire(132, 131.62, 132, 138)
+s.glabel("TREM-NET k", 132, 138, 270)
 
-s.wire(152, 124, 160, 124)
-s.glabel("TREM VOL", 160, 124, 0)
+s.wire(156, 124, 164, 124)
+s.glabel("TREM VOL", 164, 124, 0)
 s.text(
     "68k ×2 from the jacks · ladder 3 × 10n · rate 2M · depth 1k · tone/volume "
     "500k — parts list; not asserted",
@@ -275,7 +275,8 @@ s.wire(r, g2y4, 358, g2y4)
 s.glabel("B+1", 358, g2y4, 0)
 s.wire(338, g2y4, 338, g2y4 + 6)
 s.glabel("SCREENS", 338, g2y4 + 6, 270)
-s.glabel("SCREENS", 338, g2y5, 0)
+s.wire(338, g2y5, 343, g2y5)
+s.glabel("SCREENS", 343, g2y5, 0)
 
 # shared cathode: 1?0 Ohm lettered (middle digit illegible); 130 = modelling value; see notes
 s.wire(p4["k"][0], p4["k"][1], p4["k"][0], 56)
@@ -333,10 +334,13 @@ s.text(
     "T1 also carries the 6.3 V heater winding (heaters not drawn)",
     16, 202, 1.15,
 )
-s.junction(64, 182.92)
-s.wire(64, 182.92, 64, 186.81 - 3.81)  # land on CM1's top pin
-s.sym("C", "CM1", "50n 600V", 64, 186.81, lx=-4.0)
-s.gnd(64, 190.62)   # the sheet's earth conductor (earth symbol), line to earth
+s.junction(56, 182.92)
+s.wire(56, 182.92, 56, 173)
+clm, crm = s.series_h("C", "CM1", "50n 600V", 62, 173)
+s.wire(56, 173, clm, 173)
+s.wire(crm, 173, 68, 173)
+s.wire(68, 173, 68, 175.5)
+s.gnd(68, 175.5)   # the sheet's earth conductor (earth symbol), line to earth
 
 for pin, label in [("ht_a", "HT_A"), ("ht_ct", "GND"), ("ht_b", "HT_B")]:
     x, y = t1[pin]

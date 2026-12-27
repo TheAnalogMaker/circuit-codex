@@ -1,6 +1,18 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: ac15-oa031-2026-12-25
+    date: '2026-12-25'
+    amps: ['ac15']
+    title: 'AC15 inputs, Top Cut and vibrato channel follow the Vox drawing'
+    description: 'The page showed details from a later redraw as if they were on Vox drawing OA/031. Each channel has two input jacks through 68 kΩ, not a 33 kΩ one. Top Cut joins the output grid lines, not the phase inverter anodes. Speed is a three-position switch, the fuse is 3 A, and there is no standby switch. The vibrato channel, once called unreadable, is now drawn. If you built from the earlier board drawing, check Top Cut and pins 1-2-3 and 6-7-8 of the phase inverter.'
+    commit: 4283637665e5aed1cd9b89683828a3b8064a930e
+  - id: ga40-channel-2-2026-12-25
+    date: '2026-12-25'
+    amps: ['ga40']
+    title: 'GA-40 channel 2 and tremolo now drawn'
+    description: 'The page said channel 2 and the 6SQ7 tremolo could not be read. They can, and both are now on the schematic and the board. The tremolo works through a cathode resistor shared with channel 2 and through its plate, not through its screen. The two channel 1 jacks were drawn as one connection, and a 10 µF supply capacitor was missing.'
+    commit: 7c9056270f63c934af73a16e6c51f9c81b01de8f
   - id: 6g2-grid-leak-drawing-2026-12-25
     date: '2026-12-25'
     amps: ['6g2']
