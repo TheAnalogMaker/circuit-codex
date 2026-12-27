@@ -15,7 +15,10 @@
 *    tone/volume network is capacitor-coupled, so caps with a lead inside it
 *    (C2 into the tone/volume net, the tone caps) stay omitted; V1B's grid
 *    returns to ground only through the 1 M volume pot at DC.
-*  - Input 68k grid stoppers omitted (carry no DC grid current).
+*  - INPUTS are modelled with nothing plugged in: jack 1's contact grounds its tip
+*    and jack 2's rests on jack 1's tip. So both 68k input resistors return V1A's
+*    grid to ground and the 1 MEG leak R3 is shorted and omitted. No grid current
+*    flows, so the voltages are the same with a plug in.
 *  - Feedback resistor R12 (22k) included: it parallels V1B's UNbypassed 1.5k
 *    cathode at DC through the speaker secondary's ~0 ohm DCR.
 .include models/12ax7.inc
@@ -30,7 +33,8 @@ R11 BP2 BP3 22k
 * V1A input stage
 R4  BP3 P1A 100k
 XV1A P1A G1A K1A 12AX7
-R3  G1A 0 1meg
+R1  G1A 0 68k
+R2  G1A 0 68k
 R5  K1A 0 1.5k
 
 * V1B driver stage (grid returned to ground through the 1M volume pot at DC)

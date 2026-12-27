@@ -8,6 +8,10 @@ anchors:
   T2.3: "0"                # OT secondary hot — secondary DCR folded into ground
                            # (R12's feedback return); mirrors layout net_map SPK: '0'.
 
+# Input jacks J1 and J2 draw their contacts (cx:JACK_SW), closed with nothing
+# plugged in. That puts both 68 k resistors from V1A's grid to ground, as
+# netlist.cir has them, and shorts the 1 MΩ leak R3, which the netlist leaves out.
+
 # Hard-gated: verify_schematic_nets.py fails CI on any finding for this sheet.
 # Claimed 2026-09-02 after the drawing went clean against netlist.cir.
 schematic_claim: verified

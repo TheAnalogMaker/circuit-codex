@@ -28,6 +28,13 @@ the next stage; turned the other, it bleeds treble to ground. Both pots are
 marked linear. The network is entirely capacitor-coupled, so at DC V1B's grid
 simply returns to ground through the Volume pot.
 
+Both input jacks have a switch contact. Jack 1's contact grounds its tip when
+nothing is plugged in, and jack 2's contact rests on jack 1's tip. So a guitar in
+jack 1 reaches the grid through both 68 kΩ resistors in parallel. A guitar in
+jack 2 sees one 68 kΩ in series and the other to ground, which halves the signal.
+The layout page draws the lead between the jacks but leaves jack 1's switch lug
+bare; the schematic page grounds it, and this page follows the schematic.
+
 Negative feedback: 22 kΩ from the speaker output into V1B's cathode. Because
 that cathode is left unbypassed, the feedback has something to push against.
 
@@ -75,9 +82,9 @@ signal path is identical to the tweed 6V6 single-ended Champ (the tone control i
 capacitor-coupled and idles at nothing), simulation is checked against Rob
 Robinette's published DC measurements for that circuit: B+ 360 / 325 / 250 V,
 a ~19 V drop across the 6V6's 470 Ω cathode resistor, and 12AX7 plates near
-170 V. Driving B+1 at 360 V, every compared node lands within about 8 %: the
-6V6 cathode within about 2 % (19.4 V vs ~19 V, 2.1 %), the screen and preamp rails within
-5–8 %, and both 12AX7 plates within 7 %.
+170 V. Driving B+1 at 360 V, every compared node lands within about 7 %: the
+6V6 cathode at 19.3 V against about 19 V (1.5 %), the screen and preamp rails within
+5–7 %, and both 12AX7 plates within 2.5 %.
 
 The match is well inside Fender's ±20 % convention, but the reference is a sibling
 model rather than the 5F2-A itself — a different power transformer could shift the

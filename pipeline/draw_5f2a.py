@@ -12,30 +12,38 @@ from schematic_lib import Sch
 OUT = Path(__file__).resolve().parent.parent / "amps" / "5f2a" / "schematic.kicad_sch"
 s = Sch()
 
-# ---- input: two jacks (high/low), 68k stoppers, shared 1M leak ----------
-s.glabel("INPUT-1", 24, 94, 180)
-s.wire(24, 94, 28.48, 94)
-la, ra = s.series_h("R", "R1", "68k", 32.29, 94)
-s.wire(28.48, 94, la, 94)
-s.wire(ra, 94, 44, 94)
-
-s.glabel("INPUT-2", 24, 106, 180)
-s.wire(24, 106, 28.48, 106)
-lb, rb = s.series_h("R", "R2", "68k", 32.29, 106)
-s.wire(28.48, 106, lb, 106)
-s.wire(rb, 106, 44, 106)
-
-# vertical bus x=44 collects both jacks; grid taps the middle at y=100
-s.wire(44, 94, 44, 106)
-s.junction(44, 94)
-s.junction(44, 106)
+# ---- input: two switched jacks, 68k resistors, shared 1M leak ------------
+# Both contacts as the K-EG schematic page draws them (crop (0,800)-(1200,2500)):
+# jack 2's rests on jack 1's tip and jack 1's on ground. The layout page draws the
+# same lead from jack 2 to jack 1's tip but leaves jack 1's switch lug bare.
+j2 = s.jack_sw("J2", "input 2", 18, 93.46, mirror=True, lx=-8.5, ly=-7.0)
+j1 = s.jack_sw("J1", "input 1", 18, 106.54, mirror=True, lx=-8.5, ly=-7.0)
+for j in (j2, j1):
+    sx, sy = j["sleeve"]
+    s.wire(sx, sy, 26, sy)
+    s.wire(26, sy, 26, sy + 2.5)
+    s.gnd(26, sy + 2.5)
+for j, ref in ((j2, "R2"), (j1, "R1")):
+    jy = j["tip"][1]
+    s.wire(j["tip"][0], jy, 30, jy)
+    l, r = s.series_h("R", ref, "68k", 36.5, jy)
+    s.wire(30, jy, l, jy)
+    s.wire(r, jy, 44, jy)
+    s.wire(44, jy, 44, 100)
 s.junction(44, 100)
-# 1M grid leak R3 stands at JACK 1, tip node to ground — the jack side of the
-# 68k stopper, as the factory sheet draws it (and as the board mounts it).
-# Drawn upward off the jack-1 line: the jack-2 line runs 12 mm below it.
-s.junction(26, 94)
-s.sym("R", "R3", "1M", 26, 90.19, lx=-7.4)
-s.gnd(26, 86.38, 90)
+# 1M grid leak R3 at JACK 1, tip node to ground: the jack side of the 68k, as
+# the factory sheet draws it (and as the board mounts it).
+y1 = j1["tip"][1]
+s.junction(30, y1)
+s.sym("R", "R3", "1M", 30, y1 + 3.81, lx=2.2, ly=0.0)
+s.gnd(30, y1 + 7.62)
+nx, ny = j2["norm"]
+s.wire(nx, ny, 30, ny)
+s.wire(30, ny, 30, y1)
+nx, ny = j1["norm"]
+s.wire(nx, ny, 26, ny)
+s.wire(26, ny, 26, j1["sleeve"][1])
+s.junction(26, j1["sleeve"][1])
 
 # ---- V1A input stage ----------------------------------------------------
 # The factory layout wires the input stage to this socket's pins 1-2-3 and the
@@ -134,8 +142,10 @@ s.wire(190.89, 92.54, 195, 92.54)     # SEC_C -> gnd
 s.glabel("GND", 195, 92.54, 0)
 
 # ---- power supply -------------------------------------------------------
-s.note('Power supply — 66079 PT, 5Y3GT full-wave. Heaters, PT primary, fuse and switch omitted — see the netlist and the sources list')
-# 0.05 uF line cap (C11) to chassis after the fuse/switch
+s.note('Power supply: 66079 power transformer, 5Y3GT full-wave rectifier. Not drawn: the transformer itself, whose HT centre tap goes to ground and whose separate 5 V winding heats the 5Y3GT; the 6.3 V heaters and pilot light; the 3/4 A fuse in one mains lead and the on-off switch in the other.')
+s.note('The output transformer is part 265. The drawing prints no impedance: 5 kΩ to 8 Ω is a typical figure for one 6V6, chosen by this site.')
+# 0.05 uF line cap (C11) to chassis, from the transformer side of the fuse. The
+# switch is in the other mains lead.
 s.glabel("AC", 32, 156, 90)
 s.wire(32, 156, 32, 159)
 s.sym("C", "C11", ".05u", 32, 162.81)
@@ -175,6 +185,6 @@ s.sym("C", "C10", "8u", 157, 177.81)
 s.gnd(157, 181.62)
 
 s.write(OUT, [
-    "Single-ended 6V6; tone control + speaker-to-V1B-cathode feedback. Heaters and PT primary omitted — see the netlist and the sources list",
+    "Single-ended 6V6 with a tone control and feedback from the speaker to V1B's cathode. The jack contacts are shown with nothing plugged in.",
 ])
 print(f"wrote {OUT}")
