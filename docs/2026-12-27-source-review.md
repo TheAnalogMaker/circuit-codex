@@ -214,3 +214,17 @@ wiring diagram of another, and neither is a factory drawing. So it does not carr
 drawing" label. The halves of V1 and V4 were on each other's pins, the feedback comes from the 16 Ω tap, and the
 bias supply's diode and resistor were in the wrong order. The page now lists every difference between the two
 drawings.
+
+## Later correction, 2026-12-27: control directions on seven more circuits
+
+Earlier comparisons missed some controls whose ends were numbered backwards. The connections were right. Only
+these controls were looked at again.
+
+- **6G6 and 6G6-A, Bass-channel Bass; 5F10 and 6G2, Tone; 6G2, Intensity:** our schematics had them turning
+  the wrong way. Fender's layout pages show which lug each wire goes to, and the schematics now follow them. The
+  5F10 and 6G2 board drawings were already right.
+- **R-12-R and J-12, Speed:** clockwise made the tremolo slower. The drawings mark no direction, so faster
+  clockwise is our reading.
+- **AA864 Bassman, bias control:** our schematic and board drawing disagreed. The factory pages do not say which
+  way it turns. We chose clockwise for a more negative bias, as on our other pages, and changed the board
+  drawing to match.

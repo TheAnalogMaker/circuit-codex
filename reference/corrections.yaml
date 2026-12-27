@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: control-directions-2026-12-27
+    date: '2026-12-27'
+    amps: ['6g6', '6g6a', '5f10', '6g2', 'aa864-bassman', 'r12r', 'j12']
+    title: 'Control directions on seven circuits'
+    description: 'Some controls turned the wrong way on our schematics: Bass on the 6G6 and 6G6-A Bass channel, Tone on the 5F10 and 6G2, Intensity on the 6G2, and Speed on the R-12-R and J-12. The AA864 Bassman''s board drawing now turns its bias control the same way as the schematic: clockwise for a more negative bias. If you built the AA864 from the earlier board drawing, its bias control turns the other way, so go by the meter. The Speed and bias directions are our choice, because the factory pages mark none.'
+    commit: 2f30562ded8c6df0ae38c49b831e374a36d7136d
   - id: g12-pins-polarity-2026-12-27
     date: '2026-12-27'
     amps: ['g12']
