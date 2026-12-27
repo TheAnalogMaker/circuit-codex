@@ -24,7 +24,7 @@
 #         reason: <one sentence>
 #         added: YYYY-MM-DD
 
-updated: 2026-12-25
+updated: 2026-12-26
 amps:
   ac50:
     - pin: VR4.3
@@ -299,3 +299,10 @@ amps:
     - pin: PL2.2
       reason: "Neon lamp NE2 hangs on the standby throw of SW1c; the switch symbol has two pins, so the second throw is drawn as an open wire end beside its contact."
       added: 2026-12-25
+  m1974:
+    - pin: VR5.3
+      reason: "The tremolo rate control is a rheostat: the archived drawing shows a two-lead variable resistor from the 470 kΩ resistor to the Tremolo jacks' frame line, so the third lug is unused."
+      added: 2026-12-26
+    - pin: VR6.1
+      reason: "The tremolo depth control is a rheostat: the archived drawing shows a two-lead variable resistor from the cathode network to chassis, so the third lug is unused."
+      added: 2026-12-26

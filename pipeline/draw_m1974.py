@@ -285,9 +285,9 @@ JY = KY + 7.62
 s.wire(246, OY + 7.62, 246, JY)
 s.wire(246, JY, 266, JY)
 s.junction(266, JY)
-s.wire(266, JY, 266, 178)
-s.sym("POT", "VR6", "1k depth", 260.92, 178, lx=-13.6, ly=0.4)
-s.gnd(260.92, 181.81)
+s.wire(266, JY, 266, 184)
+s.sym("POT", "VR6", "1k depth", 260.92, 184, lx=-13.6, ly=0.4)
+s.gnd(260.92, 187.81)
 
 # ================= PHASE INVERTER — ECC83 long-tailed pair =================
 s.caption(

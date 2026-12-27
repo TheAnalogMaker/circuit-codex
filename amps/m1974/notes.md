@@ -81,9 +81,8 @@ printed.
 **Power.** An **EZ81** rectifier off a centre-tapped HT winding lettered
 "300 A.C.". The sheet does not say whether that is 300 V each half or end to
 end; the later redraw letters 300 V on each half (corroboration only). A switch
-sits between its cathode and the 32 µF
-reservoir (the sheet circles +325 V), then a 1.5 kΩ dropper to the
-output/screen rail, whose own smoothing value is illegible. That rail's circle
+sits between the EZ81's cathode and the 32 µF reservoir (the sheet circles
++325 V). A 1.5 kΩ dropper then feeds the output/screen rail, whose own smoothing value is illegible. That rail's circle
 is soft: only "3…V" is legible, and it is read as +300 V. An 8.2 kΩ dropper
 then feeds the preamp rail (circled +280 V, 16 µF smoothed). The mains is
 lettered 200–245 V 50/60 Hz with primary taps at 200 / 220 / 240 V. A switch
