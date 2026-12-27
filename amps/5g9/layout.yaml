@@ -3,8 +3,8 @@
 # `source:` (page 2 of the Schematic Heaven copy). Part refs
 # are the shared key into bom.yaml; the renderer reads each value and part type
 # from there. A legible, schematic-style redraw of the board's principal
-# components in the order the drawing shows them — never a trace or a
-# dimensioned reproduction.
+# components, in an order adapted from the drawing's (see below), never a trace
+# or a dimensioned reproduction.
 #
 # The board reads left→right: the bias divider and its two
 # 8 µF cans with the 10 kΩ · 1 W dropper at the left end, then the output
@@ -80,9 +80,9 @@ board:
   rows: 2
   cols: 90
   title: "5G9 · eyelet board layout"
-caption: "Redrawn from the published Fender 5G9 'Tremolux' layout drawing (B-EI; page 1 of the EL34World copy, page 2 of Schematic Heaven's) — the principal board components and their hookup. Deviations from that drawing, stated plainly: it mounts each 6V6GT's 470 Ω · 1 W screen resistor on the valve socket (pin 4 to the +368 V tie on pin 6) and the tremolo's 100 kΩ plate load across its 12AX7's two plates at the socket, and it seats the tremolo group at the board's left end beside the bias supply, its 12AX7 the socket next to the output pair with the phase inverter's after it; this redraw draws those three resistors on the board and the phase inverter's parts and socket ahead of the tremolo's. Off the board: the four 20 µF · 500 V filter cans sit in the condenser box on the back of the chassis and the bias rectifier in its own small housing, both drawn here as stubs so every supply rail stays traceable; the tone capacitors and the Speed control's 100 kΩ end resistor mount at their pots. The four 68 kΩ grid stoppers sit on the board's right end, one pair per channel, each pair running from that channel's two jacks to one eyelet that feeds the 12AY7 grid; only the two 1 MΩ input grid leaks mount at the jacks. The bias rectifier takes a lead of its own from the power transformer — the tap between an HT end and the centre tap — straight to its \"+\" terminal. In the tremolo bottle the oscillator sits on pins 1–3 and the cathode follower on pins 6–8, with the 100 kΩ plate load between the two plates and the follower's grid strapped to the oscillator's plate. The 6.3 V heaters are single-ended: one green lead of the winding is grounded with the high-voltage centre tap, and the other feeds the pilot light's one terminal and the heaters. Each noval straps pins 4 and 5 and grounds pin 9; each 6V6GT is fed on pin 7 and grounds pin 2. The drawing marks each socket's feed rather than routing the chain, so the order drawn here is not the factory's. The 5U4GB is off that chain — it takes the 5 V winding. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender 5G9 'Tremolux' layout drawing (B-EI): the principal board components and their hookup, in an order of our own. The sheet puts the tremolo group at the board's left end beside the bias supply, with its 12AX7 next to the output pair and the phase inverter's after it; here the inverter's parts and socket come ahead of the tremolo's. The sheet mounts each 6V6GT's 470 Ω · 1 W screen resistor on the tube socket (pin 4 to the +368 V tie on pin 6) and the tremolo's 100 kΩ plate load across its 12AX7's two plates; those three are drawn on the board here. The four 20 µF · 500 V filter capacitors sit in the condenser box on the back of the chassis and the bias rectifier in its own small housing; both are drawn off the board so every supply rail stays traceable, and the leads between those capacitors are not the factory's. The sheet's +370 V lead to the box is lettered red. The tone capacitors and the Speed control's 100 kΩ mount at their pots, and the two 1 MΩ input grid leaks at the jacks. The four 68 kΩ grid stoppers sit at the board's right end, one pair per channel, each pair meeting at one eyelet that feeds the 12AY7 grid. In the phase inverter the 82 kΩ side is on pins 1-2-3 and the 100 kΩ side on 6-7-8; in the tremolo tube the oscillator is on 1-2-3 and the cathode follower on 6-7-8, with the follower's grid strapped to the oscillator's plate. The 100 kΩ side drives the 6V6GT on the blue lead and the 82 kΩ side the one on the brown lead, through a grid lead the sheet letters red; both grid leads share one hole in the chassis, and the pairing is read from their positions there. The bias rectifier takes its own lead from the power transformer, a tap between an HT end and the centre tap, straight to its \"+\" terminal. The 6.3 V heaters have one side grounded: one green lead of the winding is grounded with the high-voltage centre tap, and the other feeds the pilot light's one terminal and the heaters. Each 9-pin socket straps pins 4 and 5 and grounds pin 9; each 6V6GT is fed on pin 7 and grounds pin 2. The sheet marks each socket's feed and draws no route, so the order of the heater chain is this site's. The 5U4GB has its own 5 V winding. The sheet shows one lead to the speaker jack, with no colour; the ground side here is from the schematic page. Not drawn here: the AC switch, the 2 A fuse and its 0.05 µF · 600 V to ground; and the ground lugs and contacts of the input jacks and the speaker jack's contact, which the schematic shows. Not a trace or a dimensioned reproduction."
 source:
-  desc: "Fender 'Tremolux' Model 5G9 drawing (B-EI) — the factory LAYOUT page (page 1 of the el34world copy; the schematic page is the one redrawn in this amp's schematic.kicad_sch). This board order is read from that layout page, not derived from the schematic. Read at its native 6518 x 4128 raster (701 ppi) via the Wayback Machine, el34world.com being unreachable"
+  desc: "Fender 'Tremolux' Model 5G9 drawing (B-EI), the factory layout page (page 1 of the EL34World copy). The parts and their connections are read from that layout page; the left-to-right order here is adapted from it. Read at its native 6518 x 4128 raster (701 ppi), from the Wayback Machine copy"
   url: "https://web.archive.org/web/20150316142123/http://el34world.com/charts/Schematics/files/fender/Fender_TREMOLUX_5G9.pdf"
 
 # Electrolytic lead declarations: see docs/electrolytic-polarity.md for the
@@ -100,12 +100,13 @@ parts:
   - { ref: RS1, a: [0, 16], b: [1, 16] }    # 470 Ω · 1 W V4 screen
   - { ref: RS2, a: [0, 18], b: [1, 18] }    # 470 Ω · 1 W V5 screen
   - { ref: RG4, a: [0, 21], b: [1, 21] }    # 220k V4 grid leak (Depth wiper → G61)
-  - { ref: C7, a: [1, 21], b: [1, 24] }     # 0.02 µF PI hot plate → V4 grid
+  - { ref: C7, a: [1, 21], b: [1, 24] }     # 0.02 µF PI 100k plate → V4 grid
   - { ref: RG5, a: [0, 26], b: [1, 26] }    # 220k V5 grid leak
-  - { ref: C8, a: [1, 26], b: [1, 29] }     # 0.02 µF PI cold plate → V5 grid
+  - { ref: C8, a: [1, 26], b: [1, 29] }     # 0.02 µF PI 82k plate → V5 grid
   # --- phase inverter -----------------------------------------------------
-  - { ref: RLA, a: [0, 32], b: [1, 32] }    # 82k-5% hot plate load (+310 → PPIA)
-  - { ref: RLB, a: [0, 34], b: [1, 34] }    # 100k-5% cold plate load (+310 → PPIB)
+  # the sheet stands the 100k to the left of the 82k, as here
+  - { ref: RLB, a: [0, 32], b: [1, 32] }    # 100k-5% cold plate load (+310 → PPIB)
+  - { ref: RLA, a: [0, 34], b: [1, 34] }    # 82k-5% hot plate load (+310 → PPIA)
   - { ref: C5, a: [0, 37], b: [1, 37] }     # 0.02 µF mixing node → hot grid
   - { ref: RGA, a: [0, 39], b: [1, 39] }    # 1M hot grid leak (GPIA → JPI)
   - { ref: RTAIL, a: [0, 41], b: [1, 41] }  # 470 Ω inverter cathode resistor
@@ -168,10 +169,10 @@ offboard:
   - { id: V4, ref: V4, kind: tube, edge: bottom, at: 9, label: "V4 · 6V6GT" }
   - { id: V5, ref: V5, kind: tube, edge: bottom, at: 14, label: "V5 · 6V6GT" }
   - { id: T2, ref: T2, kind: xfmr, edge: bottom, at: 19, label: "Output trans" }
-  - { id: SPK, kind: jack, edge: bottom, at: 23.5, label: "Spkr" }
+  - { id: J5, kind: jack, edge: bottom, at: 23.5, label: "Spkr" }
   - { id: V2, ref: V2, kind: tube, edge: bottom, at: 40, label: "V2 · 12AX7 inverter", label_nudge: [0, 26] }
   - { id: JTR, kind: jack, edge: bottom, at: 47.5, label: "Tremolo pedal" }
-  - { id: V3, ref: V3, kind: tube, edge: bottom, at: 58, label: "V3 · 12AX7 tremolo" }
+  - { id: V3, ref: V3, kind: tube, edge: bottom, at: 58, label: "V3 · 12AX7 tremolo", label_nudge: [0, 60] }
   - { id: V1, ref: V1, kind: tube, edge: bottom, at: 83, label: "V1 · 12AY7", label_nudge: [0, 26] }
   # --- front-panel controls and jacks --------------------------------------
   - { id: VR5, ref: VR5, kind: pot, edge: top, at: 23.5, label: "Depth" }
@@ -182,11 +183,13 @@ offboard:
   - { id: C4, ref: C4, kind: part, edge: top, at: 74.6, label: "C4" }
   - { id: VR1, ref: VR1, kind: pot, edge: top, at: 78, label: "Inst. volume" }
   - { id: VR2, ref: VR2, kind: pot, edge: top, at: 82, label: "Mic. volume" }
-  # both jacks of each channel, as B-EI draws them (jack 1 above jack 2)
-  - { id: JI, kind: jack, edge: top, at: 84.4, label: "Inst. 1" }
-  - { id: JI2, kind: jack, edge: top, at: 85.9, label: "Inst. 2" }
-  - { id: JM, kind: jack, edge: top, at: 87.4, label: "Mic. 1" }
-  - { id: JM2, kind: jack, edge: top, at: 88.9, label: "Mic. 2" }
+  # both jacks of each channel, with the 1M leak at jack 1 as B-EI draws it
+  - { id: RG1, ref: RG1, kind: part, edge: top, at: 83.8, label: "RG1", label_nudge: [6, 0] }
+  - { id: J1, kind: jack, edge: top, at: 85.3, label: "Inst. 1" }
+  - { id: J2, kind: jack, edge: top, at: 86.5, label: "Inst. 2" }
+  - { id: RG2, ref: RG2, kind: part, edge: top, at: 87.7, label: "RG2", label_nudge: [6, 0] }
+  - { id: J3, kind: jack, edge: top, at: 89.2, label: "Mic. 1" }
+  - { id: J4, kind: jack, edge: top, at: 90.5, label: "Mic. 2" }
 
 # Ground bus — the bare rail just below the bottom eyelet row; cathode, filter,
 # grid-leak and pot grounds tie to it.
@@ -195,7 +198,7 @@ bus:
 
 # Wiring — the hookup the two pages of the drawing describe between them, drawn
 # lead by lead. Endpoints reference board eyelets (REF.a/REF.b), tube socket
-# pins (Vn.pinN, validated against the basing data — heater pins on the twisted
+# pins (Vn.pinN, validated against the basing data; heater pins on the heater
 # runs), pot lugs, jacks, off-board 2-lead parts and transformer / choke leads.
 runs:
   # === power transformer -> 5U4GB -> the rail chain (annotation layer) ======
@@ -204,17 +207,17 @@ runs:
   - { from: T1.red-yellow, to: [1.45, 0.4], via: [[-0.267, 0.737]] }
   - { from: V6.pin8, to: C15.a, via: [[4.464, 2.888], [10.373, 2.888], [10.333, -1.319], [4.811, -1.319]] }
   # === B+1 (+370 V): the reservoir cans, the OT centre tap, the choke ======
-  # B-EI letters a colour on only three of the leads this rail chain stands
-  # for: the two leads from the board's +370 V and +368 V eyelets to the
-  # condenser box are BLACK, and the output transformer's centre-tap lead is
-  # RED (layout crop (2100,1450)-(4150,2900)). The board here routes the chain
-  # through the off-board cans rather than lead for lead, so its runs carry no
-  # colour; the centre-tap run inherits T2.red's.
+  # B-EI letters both choke leads BLACK (+370 V and +368 V), the output
+  # transformer's centre-tap lead RED, and the +370 V lead up to the condenser
+  # box RED; the box's +368 V and +310 V leads carry no colour (layout crops
+  # (2150,2100)-(3200,3000) and (2650,1400)-(4150,1850)). The board here routes
+  # the chain through the off-board cans rather than lead for lead, so only the
+  # choke and centre-tap runs take a colour.
   - { from: C15.a, to: C16.a, via: [[5.389, -1.181], [8.011, -1.181]] }
-  - { from: C15.a, to: L1.hi, via: [[5.083, -0.681], [9.406, -0.681]] }
+  - { from: C15.a, to: L1.hi, color: black, via: [[5.083, -0.681], [9.406, -0.681]] }
   - { from: C16.a, to: T2.red, via: [[8.011, -0.474], [20.056, -0.474], [20.056, 1.509], [18.417, 1.509]] }
   # === B+2 (+368 V): post-choke — screens, the dropper, the tremolo bottle ==
-  - { from: L1.lo, to: C17.a, via: [[9.794, -0.612], [11.211, -0.612]] }
+  - { from: L1.lo, to: C17.a, color: black, via: [[9.794, -0.612], [11.211, -0.612]] }
   - { from: C17.a, to: RD1.a, via: [[10.611, -0.405], [10, -0.405]] }
   - { from: RD1.a, to: RS1.a, via: [[11.167, -0.267], [16, -0.267]] }
   - { from: RS1.a, to: RS2.a }
@@ -222,9 +225,9 @@ runs:
   - { from: RL3.a, to: V3.pin6, via: [[49.222, -0.405], [60.611, -0.405], [60.611, 2.2], [58.526, 2.251]] }
   # === B+3 (+310 V): the inverter plate loads and both channel plate loads ==
   - { from: RD1.b, to: C18.a, via: [[13, -0.06], [14.411, -0.06]] }
-  - { from: RD1.b, to: RLA.a, via: [[13.944, -0.129], [32, -0.129]] }
-  - { from: RLA.a, to: RLB.a }
-  - { from: RLB.a, to: RL1.a, via: [[34, -0.129], [74, -0.129]] }
+  - { from: RD1.b, to: RLB.a, via: [[13.944, -0.129], [32, -0.129]] }
+  - { from: RLB.a, to: RLA.a }
+  - { from: RLA.a, to: RL1.a, via: [[34, -0.129], [74, -0.129]] }
   - { from: RL1.a, to: RL2.a, via: [[74.3, -0.12], [78.7, -0.12]] }
   # --- the four condenser-box cans return to the ground bus ---
   - { from: C15.b, to: [1.45, 5.9], via: [[5.589, -0.612], [5.9, -0.612]] }
@@ -246,7 +249,7 @@ runs:
   - { from: C14.b, to: [1.45, 7] }
   # === the Depth control sits in the bias line ==========================
   - { from: C14.a, to: VR5.lug1, via: [[7.556, -0.336], [23.194, -0.336]] }
-  - { from: R10.b, to: VR5.lug3, color: brown, via: [[71.657, -0.302], [23.227, -0.302], [22.024, -0.583]] }
+  - { from: R10.b, to: VR5.lug3, via: [[71.657, -0.302], [23.227, -0.302], [22.024, -0.583]] }
   - { from: VR5.lug2, to: RG4.a, via: [[23.136, -0.504], [21, -0.612]] }
   - { from: RG4.a, to: RG5.a }
   # === output stage: screens, grids, plates, cathodes ====================
@@ -258,15 +261,16 @@ runs:
   - { from: V5.pin8, to: [1.45, 14.463] }
   - { from: T2.blue, to: V4.pin3, via: [[18.806, 2.326], [7.278, 2.241]] }
   - { from: T2.brown, to: V5.pin3, via: [[19.194, 2.379], [12.278, 2.379]] }
-  - { from: T2.green, to: SPK.tip, via: [[19.583, 1.81], [23.361, 1.81]] }
-  - { from: SPK.sleeve, to: [1.45, 23.9], via: [[23.639, 1.81], [23.9, 1.81]] }
+  # one secondary lead on the layout page, no colour lettered
+  - { from: T2.sec, to: J5.tip, via: [[19.583, 1.81], [23.361, 1.81]] }
+  - { from: J5.sleeve, to: [1.45, 23.9], via: [[23.639, 1.81], [23.9, 1.81]] }
   # === phase inverter: plates, grids, cathodes, tail =====================
-  - { from: RLA.b, to: C7.b, via: [[32, 1.198], [24, 1.198]] }
-  - { from: RLA.b, to: V2.pin6, via: [[32.833, 1.267], [40.321, 1.267]] }
-  - { from: RLB.b, to: C8.b, via: [[34, 1.336], [29, 1.336]] }
-  - { from: RLB.b, to: V2.pin1, via: [[34.833, 1.388], [37.833, 1.388], [37.833, 2.328], [39.536, 2.328]] }
+  - { from: RLB.b, to: C7.b, via: [[32, 1.198], [24, 1.198]] }
+  - { from: RLB.b, to: V2.pin6, via: [[32.833, 1.267], [40.321, 1.267]] }
+  - { from: RLA.b, to: C8.b, via: [[34, 1.336], [29, 1.336]] }
+  - { from: RLA.b, to: V2.pin1, via: [[34.833, 1.388], [37.833, 1.388], [37.833, 2.328], [39.536, 2.328]] }
   - { from: C5.b, to: RGA.a, via: [[37, 1.147], [38, 1.147], [38, -0.06], [39, -0.06]] }
-  - { from: RGA.a, to: V2.pin7, via: [[40.056, -0.06], [42.278, 0.32], [42.278, 1.994]] }
+  - { from: C5.b, to: V2.pin2, via: [[36.4, 1.2], [36.4, 2.716], [39.029, 2.716]] }
   - { from: RGA.b, to: RTAIL.b }
   - { from: RTAIL.b, to: RT2.a, via: [[41.722, 1.147], [43.944, 1.147], [43.944, -0.06], [43, -0.06]] }
   - { from: RT2.a, to: RGB.b }
@@ -274,7 +278,7 @@ runs:
   - { from: RTAIL.a, to: V2.pin8, via: [[40.333, -0.267], [38.5, -0.267], [38.5, 2.802], [40.464, 2.802]] }
   - { from: V2.pin8, to: V2.pin3, via: [[39.5, 2.612], [38.111, 2.612], [38.111, 2.371]] }
   - { from: RGB.a, to: C6.a }
-  - { from: RGB.a, to: V2.pin2, via: [[42.43, -0.682], [35.889, -0.095], [35.889, 2.716], [39.029, 2.716]] }
+  - { from: RGB.a, to: V2.pin7, via: [[44.45, 0.15], [44.45, 1.994]] }
   - { from: C6.b, to: [1.45, 47] }
   # === tremolo oscillator and its cathode follower (annotation layer) =====
   # B-EI (6518 x 4128): the oscillator sits on pins 1/2/3 and the cathode
@@ -284,8 +288,8 @@ runs:
   # circuit is built around, which the board had left out.
   - { from: RL3.b, to: V3.pin1, via: [[53.293, 1.147], [56.329, 1.759], [56.9, 2.6]] }
   - { from: V3.pin7, to: V3.pin1, via: [[59.784, 2.576], [59.2, 2.95], [57.07, 2.95]] }
-  - { from: C9.b, to: VR4.lug1, color: blue, via: [[53, -0.474], [53.694, -0.474]] }
-  - { from: VR4.lug3, to: [1.45, 52.4], via: [[53.786, -0.543], [52.4, -0.543]] }
+  - { from: C9.b, to: VR4.lug3, via: [[53, -0.474], [53.694, -0.474]] }   # clockwise end, so clockwise is faster
+  - { from: VR4.lug1, to: [1.45, 52.4], via: [[54.306, -0.53], [52.4, -0.53]] }
   - { from: VR4.lug2, to: R9.a, via: [[54, -0.612], [57.611, -0.612]] }
   - { from: R9.b, to: [1.45, 59.9], via: [[58.389, -0.681], [59.9, -0.681]] }
   - { from: R8.a, to: RK3.a, via: [[56, -0.06], [61, -0.06]] }
@@ -308,11 +312,15 @@ runs:
   - { from: RK1.b, to: [1.45, 85] }
   - { from: CK1.b, to: [1.45, 87] }
   # each channel's two jacks -> its pair of 68k stoppers -> one eyelet -> grid
-  - { from: JI.tip, to: R1n.a, via: [[84.4, -0.55], [75.3, -0.55]] }
-  - { from: JI2.tip, to: R2n.a, via: [[85.9, -0.64], [77.3, -0.64]] }
+  - { from: J1.tip, to: R1n.a, via: [[85.17, -0.55], [75.3, -0.55]] }
+  - { from: RG1.b, to: J1.tip }
+  - { from: RG1.a, to: [1.45, 84.4], via: [[83.41, -0.75], [84.4, -0.75]] }
+  - { from: J2.tip, to: R2n.a, via: [[86.37, -0.64], [77.3, -0.64]] }
   - { from: R1n.b, to: V1.pin7, via: [[76.3, 0.35], [78, 0.5], [78, 2.02], [84.4, 2.343], [84.4, 2.35]] }
-  - { from: JM.tip, to: R3n.a, via: [[87.4, -0.3], [80.3, -0.3]] }
-  - { from: JM2.tip, to: R4n.a, via: [[88.9, -0.4], [82.3, -0.4]] }
+  - { from: J3.tip, to: R3n.a, via: [[89.07, -0.3], [80.3, -0.3]] }
+  - { from: RG2.b, to: J3.tip }
+  - { from: RG2.a, to: [1.45, 88.5], via: [[87.31, -0.75], [88.5, -0.75]] }
+  - { from: J4.tip, to: R4n.a, via: [[90.37, -0.4], [82.3, -0.4]] }
   - { from: R3n.b, to: V1.pin2, via: [[81.3, 0.35], [83.77, 0.5], [83.6, 1.12], [81.596, 1.92], [81.87, 2.6]] }
   # === volume and tone controls =========================================
   # Each coupler lands on its pot's WIPER; one end of each volume pot is
@@ -363,7 +371,7 @@ runs:
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
 net_map:
   excluded_tubes:
-    V3: "12AX7 tremolo — a phase-shift oscillator direct-coupled to a cathode follower. Neither half has a static DC operating point (both excluded from netlist.cir); the oscillator's plate load and the follower's cathode resistor are drawn on the board and its Speed network mounts at the pot. Its 6.3 V heater is on the twisted chain; no signal pin is DC-checked."
+    V3: "12AX7 tremolo — a phase-shift oscillator direct-coupled to a cathode follower. Neither half has a static DC operating point (both excluded from netlist.cir); the oscillator's plate load and the follower's cathode resistor are drawn on the board and its Speed network mounts at the pot. Its 6.3 V heater is on the heater chain; no signal pin is DC-checked."
   # The push-pull output transformer: the netlist omits winding DCR, so both
   # 6V6 plate leads and the centre tap collapse onto the reservoir node BP.
   # The speaker jack: OT-secondary DCR is likewise omitted, and this circuit
@@ -373,20 +381,25 @@ net_map:
   # −28 V line the 82k/56k divider makes, and its wiper feeds the joined 220 kΩ
   # output grid leaks; the output grids draw no grid current, so no DC flows
   # through the pot and netlist.cir returns both leaks straight to NBIAS. Same
-  # claim as sch_map.yaml's series_bridge on VR5.
+  # claim as sch_map.yaml's anchors on VR5.
   anchors:
     T2.red: BP        # OT primary centre tap → reservoir node
     T2.blue: BP       # OT primary, V4 plate lead
     T2.brown: BP      # OT primary, V5 plate lead
-    SPK.tip: "0"      # OT-secondary DCR folded into ground
+    J5.tip: "0"       # speaker jack: OT-secondary DCR folded into ground
+    # With nothing plugged in, each channel's jack 1 contact grounds its tip and
+    # jack 2's contact rests on jack 1's tip. The board has no terminal for a
+    # contact, so the four tips are declared on ground, as netlist.cir has them.
+    J1.tip: "0"
+    J2.tip: "0"
+    J3.tip: "0"
+    J4.tip: "0"
     VR5.lug1: NBIAS   # Depth cold end — the −28 V bias line itself
     VR5.lug2: NBIAS   # Depth wiper — the same node at DC (no grid current)
   # Netlist elements with no discrete same-named board part — reported in
   # coverage, never a failure (their nodes still have to check out):
   netlist_unplaced:
     RCHOKE: "filter choke DCR (an estimate, 130 Ω BP→BS — see the netlist header) — realised as the off-board chassis choke L1 (leads hi/lo, kind: choke), not a board 2-lead part; its two rails are anchored independently (BP by the reservoir can and the OT centre tap, BS by the screen resistors and RD1)"
-    RG1: "1 MΩ Inst.-channel input grid leak — mounted at the input jacks, not on the eyelet board"
-    RG2: "1 MΩ Mic.-channel input grid leak — mounted at the input jacks"
   # Sheet terminal -> board terminal: the sheet numbers the transformer's bias
   # tap as T1 pin 6 (label HT_TAP); the board names that lead by its place on
   # the winding, since B-EI letters no colour on it.

@@ -1,12 +1,18 @@
-# Parts list — read from the published 5G9 Tremolux drawing (page 1 schematic,
-# page 2 layout; both carry the same values). Reference designators follow the
+# Parts list, read from the published 5G9 Tremolux drawing (in the copy cited
+# first, page 1 is the layout and page 2 the schematic; they agree on values). Reference designators follow the
 # DC netlist where a part is modelled and are descriptive otherwise; every one
 # of them is cross-checked against the redrawn schematic (schematic.kicad_sch)
 # by pipeline/validate.py, in both directions. The drawing's notice sets
 # ½ W · 10 % resistors unless a part is marked otherwise, and every value below
 # is the drawing's own.
-notes: "The chassis carries two Inst. and two Mic. jacks, each channel's pair on its own two 68 kΩ stoppers over one 1 MΩ leak. The rectifier is lettered 5U4GB, as the drawing prints it; this corpus's 5U4G model is a 5U4G/5U4GA/5U4GB class approximation and nothing in the DC netlist instantiates it (see the netlist header). The tremolo bottle's parts are listed in full, but neither half's DC operating point is in the netlist (see the circuit story). Parts drawn only as annotations — mains cap, fuse, power switch, pilot lamp, jacks — are listed without designators. The transformers are numbered T1 (power) and T2 (output) under the archive's convention; the drawing letters them only by factory number, 8160 and 108, with the choke 14684."
+notes: "The chassis carries two Inst. and two Mic. jacks, each channel's pair on its own two 68 kΩ stoppers over one 1 MΩ leak. The drawing names no resistor or capacitor types; the types here are this site's choice. The rectifier is lettered 5U4GB, as the drawing prints it; this corpus's 5U4G model is a 5U4G/5U4GA/5U4GB class approximation and nothing in the DC netlist instantiates it (see the netlist header). The tremolo bottle's parts are listed in full, but neither half's DC operating point is in the netlist (see the circuit story). The fuse and the tremolo pedal jack are listed without designators. The AC switch, the pilot lamp and the 0.05 µF · 600 V mains capacitor are on the drawing but not in this list. The transformers are numbered T1 (power) and T2 (output) under the archive's convention; the drawing letters them only by factory number, 8160 and 108, with the choke 14684."
 items:
+  # --- Jacks ---
+  - { ref: J1,  part: "Jack socket, switched", value: "1/4 in", role: "Inst. input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: J2,  part: "Jack socket, switched", value: "1/4 in", role: "Inst. input 2; its contact rests on jack 1's tip" }
+  - { ref: J3,  part: "Jack socket, switched", value: "1/4 in", role: "Mic. input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: J4,  part: "Jack socket, switched", value: "1/4 in", role: "Mic. input 2; its contact rests on jack 1's tip" }
+  - { ref: J5,  part: "Jack socket, switched", value: "1/4 in", role: "Speaker; its contact shorts the output winding with nothing plugged in" }
   # --- Inst. channel input (V1A) ---
   - { ref: R1n, part: "Carbon comp resistor", value: "68 kΩ · ½ W",   role: "Inst. input grid stopper (jack 1)" }
   - { ref: R2n, part: "Carbon comp resistor", value: "68 kΩ · ½ W",   role: "Inst. input grid stopper (jack 2)" }
@@ -26,7 +32,7 @@ items:
   - { ref: VR1, part: "Potentiometer", value: "1 MΩ",   role: "Inst. volume — signal on the wiper, one end grounded, the other on the mixing node. Neither page prints a taper" }
   - { ref: VR2, part: "Potentiometer", value: "1 MΩ",   role: "Mic. volume — wired the same way. No taper printed" }
   - { ref: VR3, part: "Potentiometer", value: "1 MΩ",   role: "Tone — its wiper feeds the mixing node. No taper printed" }
-  - { ref: C3,  part: "Mica capacitor",       value: "500 pF",        role: "Inst. coupler node → the tone control's hot end. The sheet letters it .0005-400, so the drawing does give it a 400 V rating; house units carry sub-nanofarad parts in picofarads and without a working voltage" }
+  - { ref: C3,  part: "Capacitor",            value: "500 pF",        role: "Inst. coupler node → the tone control's clockwise end. The sheet letters it .0005-400 and prints no type" }
   - { ref: C4,  part: "Film capacitor",       value: "0.005 µF · 400 V", role: "Tone control's cold end → ground" }
   - { ref: C5,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "Mixing node → phase-inverter hot grid" }
   # --- V2 long-tailed-pair phase inverter ---
@@ -38,8 +44,8 @@ items:
   - { ref: RT2, part: "Carbon comp resistor", value: "10 kΩ · ½ W",   role: "Inverter tail resistor (junction → ground)" }
   - { ref: C6,  part: "Film capacitor",       value: "0.1 µF · 200 V", role: "V2B grid to ground — the cold grid's signal reference" }
   # --- Output stage ---
-  - { ref: C7,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "V2A plate → V4 grid" }
-  - { ref: C8,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "V2B plate → V5 grid" }
+  - { ref: C7,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "V2B plate → V4 grid" }
+  - { ref: C8,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "V2A plate → V5 grid" }
   - { ref: RG4, part: "Carbon comp resistor", value: "220 kΩ · ½ W",  role: "V4 grid leak to the −28 V bias line" }
   - { ref: RG5, part: "Carbon comp resistor", value: "220 kΩ · ½ W",  role: "V5 grid leak to the −28 V bias line" }
   - { ref: RS1, part: "Carbon comp resistor", value: "470 Ω · 1 W",   role: "V4 screen resistor" }
@@ -59,7 +65,7 @@ items:
   - { ref: C12, part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "V3B cathode → the Depth control's feed resistor" }
   - { ref: R10, part: "Carbon comp resistor", value: "1 MΩ · ½ W",    role: "Tremolo output feed into the Depth control" }
   - { ref: VR5, part: "Potentiometer", value: "250 kΩ",      role: "Depth — sits in the −28 V bias line, carries no DC. No taper printed" }
-  - { ref: "—", part: "Jack",                 value: "closed-circuit", role: "Tremolo footswitch jack — shorts the oscillator's middle phase-shift node when plugged in and closed (annotation only)" }
+  - { ref: "—", part: "Jack",                 value: "open-circuit, two-contact", role: "Tremolo pedal jack: the foot switch grounds the oscillator's middle phase-shift node when closed. On the board drawing, not on the schematic" }
   # --- Power supply ---
   - { ref: L1,  part: "Filter choke",         value: "Fender 14684",  role: "Reservoir → screen node (+370 V → +368 V)" }
   - { ref: RD1, part: "Power resistor",       value: "10 kΩ · 1 W",   role: "Rail dropper +368 V → +310 V (preamp and phase inverter)" }
@@ -77,13 +83,13 @@ items:
   - { ref: V1,  part: "Preamp tube",          value: "12AY7",         role: "Both channel input stages (V1A/V1B)" }
   - { ref: V2,  part: "Preamp tube",          value: "12AX7",         role: "Long-tailed-pair phase inverter (V2A/V2B)" }
   - { ref: V3,  part: "Preamp tube",          value: "12AX7",         role: "Tremolo oscillator + cathode follower (V3A/V3B)" }
-  - { ref: V4,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output (hot side)" }
-  - { ref: V5,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output (cold side)" }
+  - { ref: V4,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output, on the 100 kΩ side of the inverter" }
+  - { ref: V5,  part: "Power tube",           value: "6V6GT",         role: "Push-pull output, on the 82 kΩ side of the inverter" }
   - { ref: V6,  part: "Rectifier tube",       value: "5U4GB",         role: "Full-wave rectifier (V6A/V6B)" }
   # --- Transformers and chassis hardware ---
   - { ref: T1,  part: "Power transformer",    value: "Fender 8160 · 300-0-300 V AC", role: "HT + heaters + rectifier filament — the drawing letters the HT winding 300 V AC each side of the centre tap, and the heater windings only as 'to all 6.3 volt heaters and pilot light'" }
   - { ref: T2,  part: "Output transformer",   value: "Fender 108",    role: "Push-pull output" }
-  - { ref: "—", part: "Fuse",                 value: "2 A",           role: "AC mains fuse (annotation only)" }
+  - { ref: "—", part: "Fuse",                 value: "2 A",           role: "AC mains fuse (not on either drawing here)" }
   - { ref: "—", part: "Switch",               value: "SPST",          role: "AC power switch (annotation only)" }
   - { ref: "—", part: "Film capacitor",       value: "0.05 µF · 600 V", role: "Mains-to-chassis cap (annotation only)" }
   - { ref: "—", part: "Pilot lamp",           value: "6.3 V",         role: "Pilot light (annotation only)" }

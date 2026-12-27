@@ -40,6 +40,11 @@
 *   output grids draw no grid current, so no DC flows through it and the two
 *   leaks are returned straight to NBIAS here (declared in layout.yaml net_map).
 *
+* INPUTS are modelled with nothing plugged in: each channel's jack 1 contact
+* grounds its tip and jack 2's contact rests on jack 1's tip. So both 68k input
+* resistors return each grid to ground, and the 1 MEG leaks RG1 and RG2 are
+* shorted and omitted. No grid current flows, so a plug moves no voltage.
+*
 * DC-open caps are MODELLED where BOTH leads land on a named DC node (the shared
 * 12AY7 cathode can, the cold inverter grid's .1 uF to ground, and the two
 * inverter-to-output couplers) so their board placement is layout-checked; open
@@ -75,19 +80,20 @@ R12 NBIAS 0 56k
 
 * --- V1 (12AY7), both channel input stages: 100k plate loads off the +310 V
 *     rail, ONE shared 820 Ohm cathode with a 25 uF / 25 V can, grids returned to
-*     ground through the input jacks' 1M leaks. The 68k jack stoppers carry no
-*     grid current and are DC-transparent (declared as series bridges).
+*     ground through the 68k input resistors and the closed jack contacts.
 RL1 BC PAY1 100k
 XV1A PAY1 GAY1 KAY 12AY7
-RG1 GAY1 0 1meg
+R1n GAY1 0 68k
+R2n GAY1 0 68k
 RL2 BC PAY2 100k
 XV1B PAY2 GAY2 KAY 12AY7
-RG2 GAY2 0 1meg
+R3n GAY2 0 68k
+R4n GAY2 0 68k
 RK1 KAY 0 820
 CK1 KAY 0 25u
 
-* --- V2 phase inverter (12AX7 long-tailed pair): 82k-5% (hot) and 100k-5%
-*     (cold) plate loads, fed at their junction from BC; cathodes joined at KPI,
+* --- V2 phase inverter (12AX7 long-tailed pair): V2A on pins 1-2-3 with the
+*     82k-5% plate load, V2B on 6-7-8 with the 100k-5%; loads fed at their junction from BC; cathodes joined at KPI,
 *     470 Ohm to the tail junction JPI, 10k from JPI to ground. Both 1M grid
 *     leaks return to JPI. The cold grid's own signal reference is the .1 uF /
 *     200 V to ground (C6) — this circuit has no negative-feedback loop.
@@ -103,12 +109,15 @@ C6 GPIB 0 0.1u
 
 * --- Output pair 6V6GT (fixed bias): grids to the -28 V line through 220k
 *     leaks, screens fed from BS through their own 470 Ohm - 1W resistors,
-*     cathodes grounded, plates on BP (OT primary DCR omitted).
+*     cathodes grounded, plates on BP (OT primary DCR omitted). V4 is the tube on
+*     the BLUE primary lead, V5 the one on BROWN. The 100k plate drives V4 and the
+*     82k plate V5, read from the position of the two grid leads at the chassis hole
+*     they share on the layout page.
 RS1 BS SG1 470
 RS2 BS SG2 470
 RG4 NBIAS G61 220k
 RG5 NBIAS G62 220k
 XV4 BP SG1 G61 0 6V6GT
 XV5 BP SG2 G62 0 6V6GT
-C7 PPIA G61 0.02u
-C8 PPIB G62 0.02u
+C7 PPIB G61 0.02u
+C8 PPIA G62 0.02u

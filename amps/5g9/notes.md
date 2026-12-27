@@ -19,7 +19,7 @@ files a circuit under the designation its own title block prints — the rule th
 
 **Two channels into one bottle.** The chassis takes two Inst. and two Mic.
 jacks; each channel's pair sits on its own two 68 kΩ stoppers over a single
-1 MΩ grid leak, and each drives one half of a **12AY7** — 100 kΩ plate load, and
+1 MΩ grid leak at jack 1, and each drives one half of a **12AY7** — 100 kΩ plate load, and
 one 820 Ω cathode resistor with a 25 µF · 25 V bypass serving both halves. The
 two channels are electrically identical. Nothing voices one against the other:
 the difference is the panel.
@@ -31,7 +31,7 @@ own 1 MΩ pot's **wiper**. One end of each pot is grounded; the other end joins 
 shared mixing node, and that node — not a wiper — is what feeds the phase
 inverter through a 0.02 µF coupler. The layout sheet says the same thing in
 hardware: the coupling capacitor lands on the centre lug, the outer lug goes to
-the pot case, and the two volume pots' remaining lugs are strapped together with
+ground, and the two volume pots' remaining lugs are strapped together with
 the tone control's centre lug.
 
 It works because the plate is not an ideal source. Turned toward its grounded
@@ -42,7 +42,7 @@ arrangement mixes the two channels the same way, and — as on the tweed Deluxe 
 each control loads the other, which is why the two interact.
 
 **Tone.** One 1 MΩ control serves both channels, hung on the Inst. channel's
-coupling node: a 500 pF mica in at its hot end, a 0.005 µF · 400 V out of its
+coupling node: a 500 pF capacitor in at its clockwise end, a 0.005 µF · 400 V out of its
 cold end to ground, and its wiper on the mixing node.
 
 **Phase inverter.** A 12AX7 **long-tailed pair** with 82 kΩ and 100 kΩ · 5 %
@@ -57,6 +57,17 @@ of its topology.
 grounded, whose screens each sit behind their own 470 Ω · 1 W resistor on the
 post-choke +368 V node, and whose grids hang on the −28 V bias line through
 220 kΩ leaks.
+
+The 100 kΩ side of the inverter drives the 6V6GT on the output transformer's
+**blue** lead, and the 82 kΩ side the one on the **brown** lead. That pairing is
+read by position: on the layout page both grid leads pass through one hole in the
+chassis, and the sheet does not settle which is which beyond that. With no
+feedback loop, the amp works the same either way; swapping the two would only
+reverse the polarity at the speaker.
+
+**Which way the controls turn.** The layout page numbers its socket pins
+clockwise, so it shows the wiring side. Seen that way, every control does more
+when turned clockwise: louder, brighter, faster on Speed, deeper on Depth.
 
 ## The tremolo modulates the bias
 
