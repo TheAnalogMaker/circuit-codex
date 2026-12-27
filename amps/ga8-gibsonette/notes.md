@@ -84,6 +84,9 @@ the two. Because the treble path bridges the volume control, the tone control
 does more at low volume settings. The drawing doesn't say which way either control
 turns. Louder and brighter clockwise are our reading.
 
+It prints no tube pin numbers either. Ours come from the data sheets, and which
+half of the 12AX7 does which job is our choice.
+
 The first triode's cathode resistor is bypassed by 20 µF. The second triode's is
 not.
 

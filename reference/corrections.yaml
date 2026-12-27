@@ -1,6 +1,18 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: g12-pins-polarity-2026-12-27
+    date: '2026-12-27'
+    amps: ['g12']
+    title: 'G-12 tube pin numbers, polarity switch and control directions'
+    description: 'The two halves of V4, V5, V6 and V7 had each other''s pin numbers. The halves are alike, so an amp wired from the earlier drawing works the same. The polarity switch now has both of its positions. Intensity and Speed ran backwards; the factory drawing marks no clockwise end, so the directions are our reading.'
+    commit: 350aba1e4ced6201591fd52602e6b02182ff2002
+  - id: ga8-gibsonette-inputs-2026-12-27
+    date: '2026-12-27'
+    amps: ['ga8-gibsonette']
+    title: 'GA-8 input jacks and speaker leads'
+    description: 'The input jacks'' switch contacts are now drawn. A guitar in input 1 alone drives both 82 kΩ resistors, and a guitar in input 2 drives only its own; the page had said that either jack drives both. The speaker leads no longer show a ground, because the factory drawing has none there.'
+    commit: 350aba1e4ced6201591fd52602e6b02182ff2002
   - id: b15n-driver-2026-12-27
     date: '2026-12-27'
     amps: ['b15n']
