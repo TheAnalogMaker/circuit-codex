@@ -14,7 +14,8 @@
 * derived supply node, and the oscillator has no static DC operating point.
 * Solving the gain stage statically while the oscillator is omitted would report
 * a rail no instrument would ever read, so the channel is declared excluded
-* rather than half-modelled. Its plate load returns to the same 280 V preamp
+* rather than half-modelled. The sheet also gives its cathode resistor no value.
+* The channel is drawn on the schematic. Its plate load returns to the same 280 V preamp
 * rail that is DERIVED here, so the exclusion moves that rail by the small idle
 * current of one omitted bottle; the gated comparison is against the sheet's
 * circled supply figures, not against a per-pin chart. See notes.md.

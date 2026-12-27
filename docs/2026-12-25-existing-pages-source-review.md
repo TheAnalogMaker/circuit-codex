@@ -118,3 +118,23 @@ Fixed:
 Open: the output winding's resistance is our estimate. The drawing does not make clear which heater wire goes
 to which pin of the 6L6Gs. The left output tube's wire stops just short of its eyelet on the layout page. That
 eyelet is the only one left for it.
+
+### Marshall 1974 (Marshall drawing "18 WATT AMPLIFIER", one page, no layout), compared 2026-12-26
+
+Fixed:
+
+- The tremolo channel was only a list of parts beside two unconnected tube halves. Every line can be followed,
+  and the whole channel is now on the schematic. It is still not simulated.
+- A switch between the EZ81 and the first filter capacitor was missing.
+- The 0.05 µF mains capacitor was drawn on one conductor. A two-way switch, now drawn, puts it on either one.
+- The Normal channel's Tone control worked backwards on the schematic. The drawing marks no direction. A
+  simulation of the network shows which end is bright, and that end is now clockwise.
+- The contacts on all four input jacks are now drawn. The heater winding's centre tap goes to chassis, which
+  the page did not say.
+
+Open: the scan is small. The output tubes' cathode resistor reads 1?0 Ω, and two capacitor values are filled
+with ink. Three parts have no value on the drawing: the tremolo tube's cathode resistor, the capacitor at its
+anode, and the capacitor after the Normal volume control. The line that joins the Tremolo jacks to the foot of
+the rate control does not reach the chassis line; we draw it as chassis. We could not settle which way the
+Depth control turns. The drawing shows no capacitor between the Tremolo volume control and the phase inverter,
+without which the inverter could not work; the page explains this.

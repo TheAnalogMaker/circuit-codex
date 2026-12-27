@@ -24,17 +24,34 @@ load on the preamp rail and the cathodes share one 820 Ω resistor with a 25 µF
 bypass. From the paralleled anode, 0.005 µF runs straight to the top of the
 500 kΩ volume pot. A second path takes 0.1 µF into one end of the 500 kΩ tone
 pot, whose other end returns to the volume top through 100 kΩ and whose wiper
-goes to chassis. The volume wiper drives **V3B**'s grid through a capacitor
+goes to chassis. The sheet marks no direction of turn. With the wiper at the
+0.1 µF end that capacitor shunts the anode and the sound is dull; at the
+100 kΩ end the bass is cut instead, so that end is drawn as clockwise. The volume wiper drives **V3B**'s grid through a capacitor
 the sheet draws with no value lettered, so none is given.
 
 **Tremolo channel.** Its own pair of input jacks, each through 68 kΩ, feeds
-**V2B**, the gain stage. **V2A** is the phase-shift oscillator: three 0.01 µF
-capacitors feed its anode back to its grid. The two halves share a cathode,
-and a 1 kΩ control in the cathode return sets the depth; a 2 MΩ control in the
-ladder sets the rate. The sheet draws no footswitch. The channel has its own
-500 kΩ tone and volume pots. That whole channel is outside the DC
-operating-point model on this page: a running oscillator has no static
-operating point, and the gain stage shares its supply node with it.
+**V2B**, the gain stage. With nothing plugged in, the upper jack's contact
+joins the lower jack's tip, which has the one 1 MΩ leak. **V2A** is the
+phase-shift oscillator: three 0.01 µF capacitors feed its anode back to its
+grid. The tremolo reaches V2B in two ways. V2B's anode is fed through 220 kΩ
+from V2A's anode, not from the supply, and the two halves share a cathode. The
+cathode returns to chassis through a resistor with no value lettered and a
+1 kΩ control, which this page calls Depth. A 2 MΩ control in the ladder sets
+the rate. The sheet draws no footswitch.
+
+The channel has its own 500 kΩ tone and volume pots, with their wipers joined.
+The signal enters the volume pot at its wiper and leaves at the top of its
+track.
+
+The sheet draws the foot of the rate control and the frames of the two Tremolo
+jacks on one line, and that line does not join the chassis line. The schematic
+here draws it as chassis, because the jacks mount there. Which way the Depth
+control turns is not settled.
+
+The whole channel is on the schematic but outside the DC operating-point model
+on this page: a running oscillator has no static operating point, the gain
+stage draws its supply through that oscillator, and the cathode resistor has no
+value on the sheet.
 
 **Phase inverter.** An ECC83 **long-tailed pair** (**V3**) with matched
 100 kΩ anode loads, a shared 820 Ω cathode resistor over a 56 kΩ tail, and
@@ -63,15 +80,17 @@ printed.
 
 **Power.** An **EZ81** rectifier off a centre-tapped HT winding lettered
 "300 A.C.". The sheet does not say whether that is 300 V each half or end to
-end; the later redraw letters 300 V on each half (corroboration only). It feeds a 32 µF
+end; the later redraw letters 300 V on each half (corroboration only). A switch
+sits between its cathode and the 32 µF
 reservoir (the sheet circles +325 V), then a 1.5 kΩ dropper to the
 output/screen rail, whose own smoothing value is illegible. That rail's circle
 is soft: only "3…V" is legible, and it is read as +300 V. An 8.2 kΩ dropper
 then feeds the preamp rail (circled +280 V, 16 µF smoothed). The mains is
 lettered 200–245 V 50/60 Hz with primary taps at 200 / 220 / 240 V. A switch
-sits in one conductor and a slow-blow fuse in another, and a
-0.05 µF · 600 VAC capacitor runs from the switched conductor to the earthed
-one: line to earth, not across the primary.
+sits in one conductor and a slow-blow fuse in another. A 0.05 µF · 600 VAC
+capacitor runs from the earth conductor to a two-way switch, which connects it
+to either of the other two: line to earth, not across the primary. The 6.3 V
+heater winding has a centre tap to chassis.
 
 **The drawn supply does not add up.** As drawn, the output-transformer centre
 tap hangs off the rail *after* the 1.5 kΩ dropper, together with the screen

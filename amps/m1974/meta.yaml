@@ -59,4 +59,4 @@ added: 2026-12-19
 contributors: [TheAnalogMaker]
 
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate
-  V2: "excluded — the Tremolo channel's gain stage (V2B) and phase-shift oscillator (V2A), both sections of the bottle: a running oscillator has no static operating point, and the gain stage shares its derived supply node with that oscillator"
+  V2: "excluded — the Tremolo channel's gain stage (V2B) and phase-shift oscillator (V2A), both sections of the bottle: a running oscillator has no static operating point, the gain stage draws its supply through that oscillator's anode load, and the sheet gives the shared cathode resistor no value. The channel is drawn on the schematic"

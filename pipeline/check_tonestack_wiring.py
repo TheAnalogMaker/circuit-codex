@@ -295,7 +295,8 @@ UNCHECKED_NETWORKS = {
              "paralleled V1 anodes straight to the top of the 500 k volume pot, and 0.1 uF "
              "from the same anodes into one end of the 500 k tone pot, whose other end "
              "returns to the volume top through 100 k and whose wiper goes to chassis. The "
-             "Tremolo channel carries its own tone + volume as annotation only. No shared "
+             "Tremolo channel carries its own 500 k tone and volume pots with joined wipers, "
+             "fed through 0.005 uF capacitors, with 470 pF to the tone pot's top. No shared "
              "FMV stack and no lab model.",
     "dr504": "Plate-driven Hiwatt passive tone stack from the DR504 preamp page: "
              "100 kOhm slope resistor into two 0.047 uF caps (one to the middle/bass "
