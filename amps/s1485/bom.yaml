@@ -138,7 +138,7 @@ items:
   - { ref: C22, part: "Capacitor", value: "0.02 µF", role: "Tremolo phase-shift ladder, first section off V6A's plate" }
   - { ref: R49, part: "Resistor", value: "2.2 MΩ", role: "V6A grid return to the −1.5 V bias-divider tap" }
   - { ref: R50, part: "Resistor", value: "560 kΩ", role: "Tremolo phase-shift ladder shunt to ground" }
-  - { ref: R51, part: "Potentiometer", value: "1 MΩ", role: "TREM SPEED rheostat: wiper to the C21/C22 junction, lower end through R52 to ground, upper lug unconnected" }
+  - { ref: R51, part: "Potentiometer", value: "1 MΩ", role: "TREM SPEED rheostat: wiper to the C21/C22 junction, lower end through R52 to ground, upper lug unconnected. The scan marks no direction; clockwise for faster is our reading" }
   - { ref: R52, part: "Resistor", value: "68 kΩ", role: "Foot resistor from R51 to ground" }
   - { ref: R53, part: "Resistor", value: "330 kΩ", role: "V6A plate load from the 370 V node" }
   - { ref: C24, part: "Capacitor", value: "0.05 µF", role: "Couples V6A's plate toward the lamp driver" }
@@ -170,5 +170,5 @@ items:
   - { ref: SW4, part: "Switch", value: "SPDT", role: "Two-position ground (polarity) switch, lettered SW4 / \"GRD SW\", connecting C31 to either mains lead on the cord side of SW3 and F1" }
   - { ref: C31, part: "Capacitor", value: "0.05 µF", role: "Line-to-chassis capacitor on SW4, lettered C31 — period practice, never fitted in a modern build" }
   - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse on the second mains lead into T1 primary, printed \"3 AMP FUSE\"" }
-  - { ref: "—", part: "AC outlet", value: "Unswitched convenience", role: "Unlettered symbol, a circle with two bars, drawn directly across the AC plug leads on the cord side of both SW3 and the 3 A fuse. Read here as a two-prong receptacle, unswitched and unfused (annotation only)" }
+  - { ref: "—", part: "AC outlet", value: "not printed", role: "Probably a mains outlet: an unlettered circle with two slots, drawn directly across the AC plug leads on the cord side of both SW3 and the 3 A fuse, so it is live whenever the amplifier is plugged in (annotation only)" }
   - { ref: PL1, part: "Pilot lamp", value: "No. 47", role: "Pilot lamp across the 6.3 V heater winding, printed \"PL 47\"" }

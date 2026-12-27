@@ -25,7 +25,7 @@ The power transformer is not drawn as a symbol: it has two separate HT windings
 and a bias winding, and each is lettered here by its two leads (HT1_A / HT1_B,
 HT2_A / HT2_B, BIAS_AC with its other end on the chassis). Heaters, the pilot
 lamp, the mains side (power switch, 2 A fuse, ground switch and its 0.05 µF
-capacitor), the input jacks, the footswitch jack and the speakers are omitted
+capacitor, and an unlettered symbol across the line, probably a mains outlet), the input jacks, the footswitch jack and the speakers are omitted
 here (annotation layer) — see netlist.cir, bom.yaml, meta.yaml and the board
 layout (layout.yaml).
 
@@ -163,14 +163,15 @@ def channel(y, name, v1, u1, v2, u2, rj, rleak, rl, cc, rser,
 
 # ============================ NOTES ==================================
 s.note("Rails: BP1 top of the rectifier stack and the output-transformer centre tap (printed 480 V; the 6L6GC plates 475 V) — BP2 behind the choke: the 6L6GC screens (printed 340 V), and also V3's two plate loads, the reverb driver's and the tremolo oscillator's — BP3 one 68 k below it, feeding the mixer node — BP4 a second 68 k below that, feeding V1, the reverb send stage and the tremolo lamp. The drawing prints no figure on BP3 or BP4.")
-s.note("Not drawn here: heaters and the No. 47 pilot lamp (one 6.3 V winding, centre tap to chassis), the mains side (power switch, 2 A fuse, ground switch and its .05 capacitor), the four input jacks, the dual footswitch jack and the two 12-inch 8 ohm speakers. The power transformer is drawn by its lettered leads: two separate HT windings (HT1, HT2) and a bias winding whose other end is on the chassis — see the parts list and the board drawing.")
+s.note("Not drawn here: heaters and the No. 47 pilot lamp (one 6.3 V winding, centre tap to chassis), the mains side (power switch, 2 A fuse, ground switch and its .05 capacitor, and an unlettered symbol across the line on the plug side of the switch and the fuse, probably a mains outlet, live whenever the amplifier is plugged in), the four input jacks, the dual footswitch jack and the two 12-inch 8 ohm speakers. The power transformer is drawn by its lettered leads: two separate HT windings (HT1, HT2) and a bias winding whose other end is on the chassis — see the parts list and the board drawing.")
 s.note("The two 1 M input grid leaks carry no designator on the factory drawing; they are lettered R0a and R0b here. The spring reverberation unit (CS55) and the light-operated tremolo unit (306-2H) are named on the drawing by part number only; they are TANK1 and OPTO1 here.")
 s.note("FS REVERB and FS TREMOLO are the two contacts of the dual footswitch jack: each one grounds its node when the footswitch is closed.")
 # The reverb unit's second terminal. Factory scan (4536 x 3052) crop
 # 1480, 2260, 1900, 2760; reproduction page 4 turned 90 degrees clockwise
 # (6600 x 5100) crop 2330, 3620, 2800, 4300. Both print the chassis line and
 # the SW1 lead on the one terminal.
-s.note("Reverb unit: the factory drawing shows it as one coil between two terminals. C18 and C19 both meet the first; two lines leave the second, one to the chassis bus and one to SW1. Read literally, V5's two plates would cancel and the recovery stage (V4B) would have no input. Each terminal is drawn here as two contacts: a push-pull input, and an output with its return. Neither published copy letters this: it is a reading.")
+s.note("Reverb unit: the factory drawing shows it as one coil between two terminals. C18 and C19 both meet the first; two lines leave the second, one to the chassis bus and one to SW1. Read literally, V5's two plates would work against each other and the recovery stage (V4B) would have no input. Each terminal is drawn here as two contacts: a push-pull input, and an output with its return. Neither published copy letters this. It is our reading, and the input side is the less certain half.")
+s.note("The factory drawing marks no direction of rotation on any control. Clockwise is louder, brighter, deeper and, for TREM SPEED, faster in this drawing: that is our reading. V7 and V8, and the oscillator's plate on pin 6 and cathode on pin 8, follow the reproduction, not the factory sheet.")
 
 # ============================ CHANNEL 1 ==============================
 s.caption("Channel 1 — a 1 M feedback resistor from the far side of the coupler back to the grid", 12, 22, 1.6)
@@ -448,6 +449,9 @@ s.wire(r, TT, XC_, TT)
 s.wire(l, TT, XB_, TT)
 l, r = h("C", "C20", ".01u", 256, TT)
 s.wire(r, TT, XB_, TT)
+# the printed joints of the ladder
+s.junction(XB_, TT)
+s.junction(XC_, TT)
 s.wire(l, TT, XA_, TT)
 s.wire(XA_, TT, XA_, YT)
 s.junction(XA_, YT)
@@ -461,9 +465,11 @@ s.glabel("NB2", XA_, YT + 17, 270)
 s.wire(XB_, TT, XB_, YT + 6.19)
 s.sym("R", "R50", "560k", XB_, YT + 10)
 s.gnd(XB_, YT + 13.81)
-# node c -> Speed (a rheostat: wiper to the node, far lug free) -> 68k -> ground
+# node c -> Speed (a rheostat: wiper to the node, one lug free) -> 68k -> ground.
+# Mirrored, so pin 1 (clockwise) is the lower end, on R52: clockwise takes
+# resistance out and the tremolo speeds up. The direction is ours.
 s.wire(XC_, TT, XC_, YT + 10)
-s.sym("POT", "R51", "1M speed", XC_ - 5.08, YT + 10, lx=-18.0, ly=3.0)
+s.sym("POT", "R51", "1M speed", XC_ - 5.08, YT + 10, mirror="x", lx=-18.0, ly=3.0)
 s.wire(XC_ - 5.08, YT + 13.81, XC_ - 5.08, YT + 16.19)
 s.sym("R", "R52", "68k", XC_ - 5.08, YT + 20)
 s.gnd(XC_ - 5.08, YT + 23.81)

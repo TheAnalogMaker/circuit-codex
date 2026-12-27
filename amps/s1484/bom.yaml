@@ -53,11 +53,18 @@
 #                            2330, 3620, 2800, 4300)
 #   doublers, choke, can     2650, 1650, 4200, 2980
 #   printed 55 V             992, 2298, 1040, 2322
+#   R31 "1M"                 1890, 1380, 1990, 1450  (first digit under a
+#                            thickened wire; the parts list has R31 at 1 megohm)
+#   C23 ".5"                 2180, 2640, 2280, 2700  (the decimal point has run
+#                            into the junction dot)
 #   TUBE LAYOUT panel        840, 0, 4440, 700
+#
+# TAPERS. The schematic prints no taper on any control; the tapers below do not
+# come from it.
 #
 # Parts the drawing resolves as values whose wiring this entry does not draw —
 # the input jacks, the footswitch jack J2, the mains side (SW3, SW4, C31, the
-# fuse), the pilot lamp, the speakers — carry ref "—" as annotation only, the
+# fuse, the unlettered symbol across the line, probably a mains outlet), the pilot lamp, the speakers — carry ref "—" as annotation only, the
 # same convention the tweed, Marshall and Vox entries use; where the factory
 # drawing letters one, the row's role says so. The power transformer T1 is
 # annotation too: the schematic here draws it by its lettered leads, as the
@@ -85,7 +92,7 @@ items:
   - { ref: "—", part: "Power transformer", value: "Sears DD-50", role: "Mains transformer, lettered T1 on the drawing; 117 V 60 Hz. The drawing prints winding RESISTANCES rather than voltages: 3.7 Ω primary, 5.75 Ω and 6.2 Ω on the two separate HT windings that feed the two stacked doublers, 3.7 Ω on the bias winding (one end on the chassis), plus a centre-tapped heater winding with the tap on the chassis (annotation: drawn here by its lettered leads)" }
   - { ref: T2, part: "Output transformer", value: "Sears O50", role: "Output transformer, centre-tapped primary; the drawing prints 85 Ω for each primary half and takes the centre tap to the 480 V rail. Secondary drives two 8 Ω speakers" }
   - { ref: CH1, part: "Choke", value: "Sears L480", role: "Supply choke, from the C26/C27 junction — three cans up the four-can stack — to the 340 V screen node. The drawing prints no inductance and no DC resistance" }
-  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven push-pull by V5, with neither side of its input grounded. The drawing shows it as one coil between two terminals. C18 and C19 both meet the first; two lines leave the second, one to the chassis bus and one to SW1. Read literally, that leaves the recovery stage with no input, so the two lines are read here as the unit's return and its output, and the first terminal as the two contacts of its input. Neither published copy letters this (see the circuit story). The drawing labels the unit with its Sears part number rather than a reference designator" }
+  - { ref: TANK1, part: "Reverb pan", value: "Sears CS55", role: "Spring reverberation unit, driven push-pull by V5, with neither side of its input grounded. The drawing shows it as one coil between two terminals. C18 and C19 both meet the first; two lines leave the second, one to the chassis bus and one to SW1. Read literally, that leaves the recovery stage with no input, so the two lines are read here as the unit's return and its output. The first terminal is read as the two contacts of its input, which is probable rather than certain. Neither published copy letters this (see the circuit story). The drawing labels the unit with its Sears part number rather than a reference designator" }
   - { ref: OPTO1, part: "Tremolo modulator", value: "Sears 306-2H", role: "Light-operated tremolo unit — a neon lamp between the last supply node and V6B's plate, facing a photocell that shunts channel 2 to ground at the junction of R9, R15 and C9. Drawn inside a dashed outline with its Sears part number, no reference designator" }
   # --- inputs (annotation only) --------------------------------------------------
   - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Channel 1 input, first jack" }
@@ -180,7 +187,7 @@ items:
   - { ref: R49, part: "Carbon comp resistor", value: "2.2 MΩ · ½ W · 20%", role: "V6A grid return — not to the ground bus but to the R60/R61 tap of the bias supply, the node the drawing letters −1.5 V" }
   - { ref: R50, part: "Carbon comp resistor", value: "560 kΩ · ½ W · 20%", role: "Tremolo phase-shift ladder shunt, from the C20/C21 junction to the ground bus" }
   - { ref: R52, part: "Carbon comp resistor", value: "68 kΩ · ½ W · 20%", role: "From the foot of TREMOLO SPEED to the ground bus — the least the ladder's second shunt can be" }
-  - { ref: R51, part: "Linear-taper potentiometer", value: "1 MΩ", role: "TREMOLO SPEED — a rheostat: wiper on the C21/C22 junction, one end through R52 to the ground bus, the other end drawn with no lead" }
+  - { ref: R51, part: "Linear-taper potentiometer", value: "1 MΩ", role: "TREMOLO SPEED — a rheostat: wiper on the C21/C22 junction, one end through R52 to the ground bus, the other end drawn with no lead. The drawing marks no direction; clockwise for faster is our reading" }
   - { ref: R53, part: "Carbon comp resistor", value: "330 kΩ · ½ W · 20%", role: "V6A plate load, from the 340 V node" }
   - { ref: R54, part: "Carbon comp resistor", value: "560 kΩ · ½ W · 20%", role: "In series from C24 to the top of TREMOLO STRENGTH" }
   - { ref: C23, part: "Film capacitor", value: "0.5 µF · 200 V", role: "From the top of TREMOLO STRENGTH to the ground bus — the largest film capacitor in the amplifier" }
@@ -208,7 +215,8 @@ items:
   - { ref: R61, part: "Carbon comp resistor", value: "2.2 kΩ · ½ W · 20%", role: "From that tap to the ground bus" }
   # --- mains side (annotation only) --------------------------------------------------
   - { ref: "—", part: "Switch", value: "SPST", role: "AC power switch, lettered SW3 on the drawing (annotation only)" }
-  - { ref: "—", part: "Switch", value: "SPDT", role: "Ground (polarity) switch, lettered SW4 on the drawing — period practice, not built today (annotation only)" }
+  - { ref: "—", part: "Switch", value: "SPDT", role: "Ground (polarity) switch, lettered SW4 on the drawing. It is drawn touching neither side of the line, so it may have a centre-off position. Period practice, not built today (annotation only)" }
   - { ref: "—", part: "Film capacitor", value: "0.05 µF · 600 V", role: "Line-to-chassis capacitor on the ground switch, lettered C31 on the drawing — the era's 'death cap'; period practice, never fitted in a modern build (annotation only)" }
   - { ref: "—", part: "Fuse", value: "2 A", role: "Mains fuse in the Sears 68 fuse holder (annotation only)" }
+  - { ref: "—", part: "AC outlet", value: "not printed", role: "Probably a mains outlet: an unlettered circle with two slots, drawn across the line on the plug side of the power switch and the fuse, so it is live whenever the amplifier is plugged in (annotation only)" }
   - { ref: "—", part: "Pilot lamp", value: "No. 47", role: "Pilot lamp across the heater winding (annotation only)" }

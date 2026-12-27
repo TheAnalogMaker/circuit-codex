@@ -8,7 +8,8 @@
 # or capacitor goes. The arrangement here is therefore the Circuit Codex's own —
 # this circuit's parts laid out stage by stage on the house two-row eyelet
 # grid, with the sockets in the left-to-right order the TUBE LAYOUT panel gives
-# them (V6, the output pair, V3, V2, V1, V4, V5). It is a builder's diagram
+# them (V6, the output pair, V3, V2, V1, V4, V5). The panel does not number the
+# two 6L6GCs, so V7 to the left of V8 is this board's choice. It is a builder's diagram
 # of THIS circuit, not a record of how the factory dressed its chassis, which
 # was wired point to point. The caption says so and `board.title` carries
 # "(derived)".
@@ -67,7 +68,7 @@ heaters:
       V4: { feed: [4, 5], return: [9] }
       V5: { feed: [4], return: [5] }
 
-caption: "A derived layout: no board-layout drawing was published for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out stage by stage and drawn on the house eyelet grid, not a record of the factory's point-to-point construction. The sockets stand in the left-to-right order of the factory drawing's TUBE LAYOUT panel; nothing else about where a part sits comes from the factory. Every value comes from the parts list, which is read from the drawing titled \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\". The power transformer has two separate high-voltage windings, a bias winding and a centre-tapped heater winding, and each lead is lettered by what it does: with no factory layout sheet this drawing asserts no wire colours. The spring reverberation unit is drawn as two connections, its input and its output, each with a return to the chassis. The factory drawing shows it as one coil between two terminals and prints both a chassis line and the reverb switch's lead on the second; read literally, the recovery stage would have no input, so the second terminal is read here as the unit's output and the chassis line as its return. Neither published copy letters this (see the circuit story). The light-operated tremolo unit is drawn as its lamp and its photocell. The dual footswitch jack is not drawn: one of its contacts grounds the reverb switch's output lead and the other grounds the wiper of Tremolo strength. The mains side — power switch, fuse, ground switch and its capacitor — is not drawn either. The heater wiring is read from the same circuit drawing: one winding, its centre tap on the chassis, the pilot lamp and every valve across it. Not a trace or a dimensioned reproduction."
+caption: "A derived layout: no board-layout drawing was published for this chassis, so the arrangement below is the Circuit Codex's own — this circuit's parts laid out stage by stage and drawn on the house eyelet grid, not a record of the factory's point-to-point construction. The sockets stand in the left-to-right order of the factory drawing's TUBE LAYOUT panel, which does not number the two 6L6GCs: V7 on the left and V8 on the right is our choice. Nothing else about where a part sits comes from the factory. Every value comes from the parts list, which is read from the drawing titled \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\". The power transformer has two separate high-voltage windings, a bias winding and a centre-tapped heater winding, and each lead is lettered by what it does: with no factory layout sheet this drawing asserts no wire colours. The spring reverberation unit is drawn as two connections, its input and its output. Only the output has a return to the chassis; the input is driven on both contacts, so its jack must be insulated from the chassis. The factory drawing shows it as one coil between two terminals and prints both a chassis line and the reverb switch's lead on the second; read literally, the recovery stage would have no input, so the second terminal is read here as the unit's output and the chassis line as its return. The first terminal is read as the two contacts of the input, which is probable rather than certain. Neither published copy letters this (see the circuit story). The light-operated tremolo unit is drawn as its lamp and its photocell. The dual footswitch jack is not drawn: one of its contacts grounds the reverb switch's output lead and the other grounds the wiper of Tremolo strength. The mains side is not drawn either: power switch, fuse, ground switch and its capacitor, and an unlettered symbol across the line on the plug side of the switch and the fuse, probably a mains outlet, live whenever the amplifier is plugged in. The factory drawing wires the two speakers straight across the output transformer's secondary; the speaker jack here is ours. It marks no direction of rotation on any control: clockwise for louder, brighter, deeper and faster is our reading. The heater wiring is read from the same circuit drawing: one winding, its centre tap on the chassis, the pilot lamp and every valve across it. Not a trace or a dimensioned reproduction."
 source:
   desc: "Silvertone factory drawing, title block \"SCHEMATIC DIAGRAM OF SILVERTONE CHASSIS 185.11040\" — layout DERIVED from that circuit drawing; no board-layout sheet was published for this chassis and none was located. The drawing's TUBE LAYOUT panel gives the socket order only"
   url: "https://schematicheaven.net/bargainbin/silvertone1484.pdf"
@@ -335,7 +336,7 @@ runs:
   - { from: [0, 54], to: R55.lug3, via: [[53.58, -0.14], [53.58, -0.5], [52.694, -0.5]] }   # top of Strength
   - { from: R55.lug1, to: [1.45, 55], via: [[53.306, -0.62], [55, -0.62]] }   # Strength foot to the bus
   - { from: [0, 56], to: R51.lug2, via: [[56.42, -0.14], [56.42, -0.43], [60.6, -0.43]] }   # Speed wiper
-  - { from: [0, 64], to: R51.lug1, via: [[63.58, -0.14], [63.58, -0.43], [60.906, -0.43]] }   # Speed foot, to the 68 k
+  - { from: [0, 64], to: R51.lug3, via: [[63.58, -0.14], [63.58, -0.6], [59.95, -0.6], [59.95, -0.82]] }   # Speed's clockwise end, to the 68 k; lug 1 is free (our direction: clockwise = faster)
   # === output pair ===========================================================
   - { from: [1, 74], to: V7.pin5, via: [[74, 1.5]] }
   - { from: [1, 74], to: [1, 76], via: [[74.3, 1.14], [75.7, 1.14]] }
@@ -471,7 +472,7 @@ net_map:
   # `sections:` gives. Their networks are drawn on the board and compared with
   # the schematic part by part; only their DC operating points are unchecked.
   excluded_tubes:
-    V4: "12AX7 reverb send and recovery stages — excluded from netlist.cir: the drawing prints no plate voltage this page can place on the recovery half (meta.yaml sections)"
+    V4: "12AX7 reverb send and recovery stages, excluded from netlist.cir: the recovery half's plate voltage is only a probable reading (meta.yaml sections)"
     V5: "6CG7 reverb driver — excluded from netlist.cir with V4 (meta.yaml sections)"
     V6: "12AX7 tremolo oscillator and lamp driver — a running phase-shift oscillator has no static DC operating point (excluded from netlist.cir)"
   anchors:
