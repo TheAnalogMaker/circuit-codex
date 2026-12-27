@@ -1,4 +1,4 @@
-# Boxed DC voltages read from the Musonic Inc. distributor-service sheet
+# Boxed DC voltages read from the Musonic Inc. sheet
 # titled "ORANGE 120 WATT GRAPHIC Mk II" (10 January 1974). No tabulated pin
 # voltage chart and no measurement convention are printed; the era's ±20%
 # tolerance is used on clearly legible derived nodes.
@@ -7,7 +7,7 @@
 #   A (+480 V — soft/blobby box reading 480 or 490 V),
 #   B (+470 V — boxed 470 V, first digit filled in; choke DCR not printed),
 #   D (−37 V — from the printed "ADJUST BIAS To −37 VDC"; the box's last digit is merged).
-source: "Musonic Inc., \"ORANGE 120 WATT GRAPHIC Mk II\" distributor-service sheet (10 January 1974) — boxed DC voltages beside the rails and valve pins. No tabulated voltage chart and no stated measurement convention. The scan is a 1016 × 693 raster, so several boxes are soft or illegible."
+source: "Musonic Inc., \"ORANGE 120 WATT GRAPHIC Mk II\" sheet (10 January 1974) — boxed DC voltages beside the rails and valve pins. No tabulated voltage chart and no stated measurement convention. The scan is a 1016 × 693 raster, so several boxes are soft or illegible."
 nodes:
   BPI:   { chart: 370, tol_pct: 20, note: "phase-inverter rail after first 33 kΩ 1 W dropper from rail B (+470 V), smoothed by 16 µF" }
   BP12:  { chart: 330, tol_pct: 20, note: "preamp rail after second 33 kΩ 1 W dropper from +370 V rail, smoothed by 16 µF" }
