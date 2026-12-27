@@ -4,8 +4,8 @@ Fender's smallest amp gains a trem foot. The Vibro Champ is the AA764 drawing
 family's tremolo-equipped sibling: the same five-watt, single-12AX7-preamp,
 single-ended-6V6 recipe as the plain [Champ](/amps/aa764/), plus a second,
 dedicated 12AX7 running a tremolo whose output lands on the second preamp
-stage's cathode. Fender's own drawing prints **"VIBRO-CHAMP AA764"** — the
-identical designation the non-tremolo Champ sheet carries — so this circuit
+stage's cathode. Fender's own schematic is titled **"VIBRO-CHAMP AMP AA764"** and carries the
+same AA764 designation as the non-tremolo Champ sheet, so this circuit
 is filed under the qualified id `aa764-vibro`, leaving the plain Champ's
 `aa764` to the drawing that carries no tremolo. Two print runs of the
 drawing exist (an earlier "Fender
@@ -17,11 +17,13 @@ same component values, and the earlier printing is the one cited here.
 
 Identical to the [Champ](/amps/aa764/), component-for-component. Two input jacks (high and
 low) each sit behind a **68 kΩ** grid stopper and share a **1 MΩ** leak to
-ground. From there:
+ground. The jacks have switching contacts, which our drawings leave out: with
+nothing plugged in, jack 1's contact grounds its tip, and jack 2's contact
+joins its tip to jack 1's. From there:
 
 **V1A** — 12AX7, **100 kΩ** plate load, **1.5 kΩ** cathode with a **25 µF**
-bypass. Its plate feeds the tone stack directly; both stack legs start with a
-capacitor, so no DC reaches the controls.
+bypass. Its plate feeds the tone stack directly; every path from there to the
+controls passes through a capacitor, so no DC reaches them.
 
 **Tone stack** — the blackface treble-bass network. A **250 pF** cap carries
 the top end onto the **250 kΩ Treble** control; a **100 kΩ** slope resistor
@@ -164,9 +166,11 @@ labelled onto V1B's cathode. The factory layout page mounts the ladder, the
 oscillator's cathode network, both 1 MΩs and the follower's 68 kΩ on the
 eyelet board between the 6V6's cathode network and the feedback divider, the
 470 kΩ plate load across V4's own socket, and the Speed control's 100 kΩ on
-its pot. The board drawing on this page draws all of that except the 470 kΩ,
-with the ladder's single factory column folded over the two eyelet rows and
-the audio path from the feedback divider rightward shifted five columns to
+its pot. The board drawing on this page draws the +340 V lead from the 6V6's
+screen to V4's pin 6, and everything else except the 470 kΩ, which hangs
+between pins 1 and 6. The ladder's single factory column is folded over the two
+eyelet rows, and the audio path from the feedback divider rightward is shifted
+five columns to
 make room; it otherwise reuses the
 Champ's arrangement verbatim, since the two circuits' audio paths are
 component-for-component identical (see above). The drawn wiring is proved

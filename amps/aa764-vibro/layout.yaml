@@ -9,7 +9,7 @@
 # part type from there. A legible, schematic-style redraw — never a trace or
 # a dimensioned reproduction.
 #
-# What is ADDED for the "VIBRO-CHAMP AA764" drawing is the tremolo: its
+# What is ADDED for the "VIBRO-CHAMP-AMP AA764" layout page is the tremolo: its
 # network on the board where the factory layout page mounts it, between the
 # 6V6 cathode and the feedback divider (the 68k, the .02/.01/.01 ladder, both
 # 1 MΩs, the 4.7k and the 25 µF), and as off-board stubs the Vibrato Pedal
@@ -17,7 +17,8 @@
 # control's 100k, R25, riding on its pot) and the tremolo tube (V4). The
 # board's audio-path columns from the feedback divider rightward sit five
 # columns further right than amps/aa764's to make room. Only the 470k plate
-# load (R22), soldered across V4's own socket, is not drawn. V4 is a running
+# load (R22), soldered across V4's own socket from pin 1 to pin 6, is not drawn;
+# the +340 V lead that feeds pin 6 is. V4 is a running
 # oscillator with no static DC operating point (notes.md) and is DECLARED
 # EXCLUDED below; its heater pins extend the same single-ended daisy chain
 # amps/aa764 uses.
@@ -96,9 +97,9 @@ board:
 wire_legend:
   heater: "green — 6.3 V heaters (single-ended; one leg grounded at the transformer)"
 
-caption: "The audio path (input stoppers, both 12AX7 gain stages, the treble-bass tone stack, the negative-feedback divider and the 6V6GT output stage) reuses amps/aa764's board order and wiring verbatim — the two entries' audio paths are component-for-component identical (notes.md), so the same redrawn arrangement, read from the published Fender 'Champ-Amp AA764' layout drawing (I-FD), is the honest redraw here too. Added for the Vibro Champ: the tremolo network, on the board between the 6V6 cathode and the feedback divider where the factory layout page mounts it — the follower's 68 kΩ, the .02/.01/.01 phase-shift ladder (which the factory stacks in one column on two intermediate solder points, folded here over the two eyelet rows), the 1 MΩ grid leak, the 1 MΩ from the pedal node to the cathode, and the 4.7 kΩ and 25 µF at the cathode — with the Vibrato Pedal jack (J1) and the Intensity (R27) and Speed (R24) controls above it, the Speed control's 100 kΩ (R25) on its pot, and the tremolo tube (V4) beneath; the audio path from the feedback divider rightward is shifted five columns right of amps/aa764's to make room. The 470 kΩ plate load, soldered across V4's socket, is not drawn. V4 has no static DC operating point and is excluded from the simulated circuit; its 6.3 V heater pins are wired, extending the single-ended daisy chain (one green transformer lead grounded, the other feeding the pilot lamp and every heater in turn: 12AX7 V1 pins 4+5 strapped, centre tap at pin 9 to ground; 6V6GT V2 pin 2 fed, pin 7 to ground; 12AX7 V4 pins 4+5 strapped, centre tap at pin 9 to ground). The board's chassis-ground returns are drawn as one ground bus, and the three 20 µF filter sections — a chassis can on the sheet — are drawn in the board row beneath the droppers they filter. The 1 MΩ grid leak sits at the input jack and the 15 kΩ bass leg at the Bass control, as the sheet shows them. Not a trace or a dimensioned reproduction."
+caption: "The audio path (input stoppers, both 12AX7 gain stages, the treble-bass tone stack, the negative-feedback divider and the 6V6GT output stage) reuses amps/aa764's board order and wiring verbatim — the two entries' audio paths are component-for-component identical (notes.md), so the same redrawn arrangement, read from the published Fender 'Champ-Amp AA764' layout drawing (I-FD), is the honest redraw here too. Added for the Vibro Champ: the tremolo network, on the board between the 6V6 cathode and the feedback divider where the factory layout page mounts it — the follower's 68 kΩ, the .02/.01/.01 phase-shift ladder (which the factory stacks in one column on two intermediate solder points, folded here over the two eyelet rows), the 1 MΩ grid leak, the 1 MΩ from the pedal node to the cathode, and the 4.7 kΩ and 25 µF at the cathode — with the Vibrato Pedal jack (J1) and the Intensity (R27) and Speed (R24) controls above it, the Speed control's 100 kΩ (R25) on its pot, and the tremolo tube (V4) beneath; the audio path from the feedback divider rightward is shifted five columns right of amps/aa764's to make room. The +340 V lead runs from the 6V6's screen to V4's pin 6. The 470 kΩ plate load, soldered across V4's socket from pin 1 to pin 6, is not drawn. The input jacks' contacts are not drawn either: with nothing in jack 1 its contact grounds the tip, and with nothing in jack 2 its contact joins the two tips. V4 has no static DC operating point and is excluded from the simulated circuit; its 6.3 V heater pins are wired, extending the single-ended daisy chain (one green transformer lead grounded, the other feeding the pilot lamp and every heater in turn: 12AX7 V1 pins 4+5 strapped, centre tap at pin 9 to ground; 6V6GT V2 pin 2 fed, pin 7 to ground; 12AX7 V4 pins 4+5 strapped, centre tap at pin 9 to ground). The board's chassis-ground returns are drawn as one ground bus, and the three 20 µF filter sections — a chassis can on the sheet — are drawn in the board row beneath the droppers they filter. The 1 MΩ grid leak sits at the input jack and the 15 kΩ bass leg at the Bass control, as the sheet shows them. Not a trace or a dimensioned reproduction."
 source:
-  desc: "Fender 'VIBRO-CHAMP AA764' drawing (I-FD), schematic + layout sheets"
+  desc: "Fender 'VIBRO-CHAMP AMP AA764' drawing (I-FD), schematic + layout sheets"
   url: "https://el34world.com/charts/Schematics/Files/Fender/Fender_vibro_champ_aa764.pdf"
 
 # Board-mounted parts. a / b are eyelet endpoints [row, col]; the body is drawn
@@ -110,11 +111,11 @@ parts:
   # --- supply droppers (row 0) over their filter sections (row 1) -----------
   - { ref: R15, a: [0, 1],  b: [0, 4] }    # 10 kΩ 1 W dropper, B+2 → B+3
   - { ref: R14, a: [0, 4],  b: [0, 7] }    # 1 kΩ 1 W dropper, B+1 → B+2
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C10.a: BP3 = +326.9 V (op-points); lead C10.b: 0 = +0.0 V (ground); more-positive lead is C10.a.
+  # Polarity: printed '+' on the schematic page; lead C10.a: BP3 = +326.9 V (op-points); lead C10.b: 0 = +0.0 V (ground); more-positive lead is C10.a.
   - { ref: C10, a: [1, 1],  b: [1, 2] , plus: a }    # 20 µF filter, B+3 (preamp rail)
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C9.a: BP2 = +349.1 V (op-points); lead C9.b: 0 = +0.0 V (ground); more-positive lead is C9.a.
+  # Polarity: printed '+' on the schematic page; lead C9.a: BP2 = +349.1 V (op-points); lead C9.b: 0 = +0.0 V (ground); more-positive lead is C9.a.
   - { ref: C9,  a: [1, 4],  b: [1, 5] , plus: a }    # 20 µF filter, B+2 (screen rail)
-  # Polarity: DC sign (source read; no legible printed capacitor + used); lead C8.a: BP1 = +355.0 V (ideal source VBP1); lead C8.b: 0 = +0.0 V (ground); more-positive lead is C8.a.
+  # Polarity: printed '+' on the schematic page; lead C8.a: BP1 = +355.0 V (ideal source VBP1); lead C8.b: 0 = +0.0 V (ground); more-positive lead is C8.a.
   - { ref: C8,  a: [1, 7],  b: [1, 8] , plus: a }    # 20 µF filter, B+1 (reservoir)
   # --- 6V6GT output stage ---------------------------------------------------
   - { ref: R13, a: [0, 11], b: [1, 11] }   # 470 Ω 1 W cathode bias
@@ -165,10 +166,10 @@ parts:
 # transformer and speaker jack along the bottom, the controls and input jacks
 # up top, the power transformer and pilot lamp at the left — the same
 # positions amps/aa764 uses (see the header note above). Added for this entry:
-# the Vibrato Pedal jack + its 1 MΩ and the Speed/Intensity controls, in the
-# board's otherwise-empty top-left margin (cols 0-27, clear of the Bass control
-# at 28), and the oscillator tube along the bottom edge beneath them (cols
-# 15.5-43.5 is clear between the 6V6 and V1). The audio-path input jacks are
+# the Vibrato Pedal jack and the Speed/Intensity controls, along the top edge
+# above the tremolo's part of the board (cols 14-24, clear of the Bass control
+# at 33), and the oscillator tube along the bottom edge beneath them (col 19.5,
+# between the 6V6 at 15 and V1 at 49). The audio-path input jacks are
 # renamed JIN1/JIN2 here (amps/aa764 uses the bare ids J1/J2) because this
 # entry's own bom.yaml already assigns J1 to the Vibrato Pedal jack.
 offboard:
@@ -209,7 +210,10 @@ bus:
 # the two greens of the 6.3 V heater winding (one grounded, one feeding the
 # pilot lamp and every heater in turn). The output transformer's plate lead is
 # marked BLUE and its secondary leads BLACK (ground) and YELLOW (speaker); the
-# control leads to the board are marked BROWN, BLUE and WHITE. Endpoints
+# tone-control leads to the board are marked BROWN, BLUE and WHITE. The tremolo's
+# leads are marked too: Intensity's centre lug BROWN and right lug YELLOW, Speed's
+# right lug BLUE, the pedal jack BLUE; the grid leads at V1 pin 2 and V4 pin 2 are
+# RED. Endpoints
 # reference board eyelets (REF.a/REF.b), tube socket pins (Vn.pinN, validated
 # against reference/tubes basing), pot lugs, jacks, off-board 2-lead parts
 # (R3.a/R7.a/R25.a/PL1.a) and transformer leads.
@@ -286,7 +290,7 @@ runs:
   - { from: JIN2, to: R2.a, via: [[44.8, -1.02], [45, -0.42]] }
   - { from: JIN1, to: R1.a, via: [[47.3, -1.02], [47, -0.42]] }
   - { from: R2.b, to: R1.b }                                        # the two stoppers meet
-  - { from: R1.b, to: V1.pin2, via: [[47.6, 1.4]] }               # → V1A grid
+  - { from: R1.b, to: V1.pin2, color: red, via: [[47.6, 1.4]] }               # → V1A grid
   - { from: R3.a, to: JIN1, via: [[52.21, -1.44], [48.4, -1.44]] }  # 1 MΩ grid leak at jack 1
   - { from: R3.b, to: [1.45, 54.3], via: [[54.3, -0.5]] }        # grid leak → ground bus
 
@@ -303,23 +307,24 @@ runs:
   # cathode (the 1.5 kΩ). Speed: the 100k from its left lug to chassis, that
   # lug strapped to the wiper, the right lug down to the ladder's Speed node.
   # The pedal jack's tip is the ladder's pedal node.
-  - { from: R27.lug2, to: R26.a, via: [[18.5, -0.29], [14.6, -0.55]] }                     # Intensity wiper -> 68k
+  - { from: R27.lug2, to: R26.a, color: brown, via: [[18.5, -0.29], [14.6, -0.55]] }                     # Intensity wiper -> 68k
   - { from: R27.lug1, to: [1.45, 15.3], via: [[18.5, -0.7], [15.3, -0.7]] }              # Intensity left lug -> chassis
-  - { from: R27.lug3, to: R9.b, via: [[18.32, -0.27], [24.4, -0.62], [24.39, 1]] }       # Intensity right lug -> V1B cathode (K1B)
+  - { from: R27.lug3, to: R9.b, color: yellow, via: [[18.32, -0.27], [24.4, -0.62], [24.39, 1]] }       # Intensity right lug -> V1B cathode (K1B)
   - { from: R25.b, to: R24.lug1, via: [[23.682, -0.762]] }                                                            # 100k on the pot: left lug ...
   - { from: R25.a, to: [1.45, 22.2], via: [[21.2, -0.62], [22.2, -0.62]] }                 # ... -> chassis
   - { from: R24.lug1, to: R24.lug2, via: [[23.37, -0.84]] }                  # Speed: left lug strapped to the wiper
-  - { from: R24.lug3, to: C15.a, via: [[23.8, -0.3], [16, -0.3]] }                     # Speed right lug -> Speed node
-  - { from: J1.tip, to: R20.a, via: [[14.4, -0.18], [18, -0.18]] }                       # pedal tip -> pedal node
+  - { from: R24.lug3, to: C15.a, color: blue, via: [[23.8, -0.3], [16, -0.3]] }                     # Speed right lug -> Speed node
+  - { from: J1.tip, to: R20.a, color: blue, via: [[14.4, -0.18], [18, -0.18]] }                       # pedal tip -> pedal node
   - { from: C16.a, to: V4.pin1, via: [[16, 1.3], [17.8, 2.3]] }                      # ladder foot -> V4A plate (strapped to V4B grid)
   - { from: V4.pin1, to: V4.pin7 }                                                           # V4A plate tied to V4B grid at the socket, as the layout draws 1-7
-  - { from: C17.b, to: V4.pin2, via: [[18, 1.3], [17.7, 2.35]] }                      # ladder top -> V4A grid
+  - { from: C17.b, to: V4.pin2, color: red, via: [[18, 1.3], [17.7, 2.35]] }                      # ladder top -> V4A grid
   - { from: R20.b, to: R23.a, via: [[20, -0.2], [21.4, -0.2]] }                        # cathode eyelet -> 4.7k
   - { from: R23.b, to: [1.45, 21.4] }
   - { from: R21.b, to: [1.45, 20] }                                                          # grid-leak / bypass ground eyelet
   - { from: V4.pin3, to: R23.a, via: [[18.4, 1.62], [20.7, 1.62], [20.7, 0]] }        # V4A cathode -> cathode eyelet
-  - { from: V4.pin8, to: R26.b, via: [[14.6, 1.7]] }                                       # V4B cathode -> 68k
-  - { from: J1.sleeve, to: [1.45, 12.6], via: [[12.6, -0.7]] }
+  - { from: V2.pin4, to: V4.pin6, via: [[14.78, 1.57], [17.42, 1.57], [17.42, 2.95], [20.86, 2.95], [20.86, 1.82]] }                    # +340 V, screen -> V4B plate; the 470k (not drawn) hangs from this pin
+  - { from: V4.pin8, to: R26.b, via: [[20.3, 2.2], [20.3, 2.75], [17.12, 2.75], [17.12, 1.19], [14.6, 1.19]] }                                       # V4B cathode -> 68k
+  - { from: J1.sleeve, to: [1.45, 12.6], via: [[12.6, -0.7]] }     # the page draws no ground at this jack; this lead is ours
 
   # === 6.3 V heaters — single-ended, one leg grounded (annotation layer) ====
   # The sheet grounds one green transformer lead and runs the other to the pilot
