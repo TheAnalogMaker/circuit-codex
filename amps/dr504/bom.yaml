@@ -57,10 +57,10 @@ items:
   - { ref: RTAIL, part: "Resistor", value: "22 kΩ", role: "PI shared cathode → feedback junction" }
   - { ref: RT2, part: "Resistor", value: "2.2 kΩ", role: "Feedback junction → ground" }
   # --- presence and negative feedback ---
-  - { ref: C12, part: "Capacitor", value: "0.001 µF", role: "V3A plate → presence pot left lug (\"1000p\")" }
-  - { ref: VR7, part: "Linear potentiometer", value: "100 kΩ", role: "Presence (\"100K LIN\")" }
+  - { ref: C12, part: "Capacitor", value: "0.001 µF", role: "V3A plate → counter-clockwise end of Presence (\"1000p\")" }
+  - { ref: VR7, part: "Linear potentiometer", value: "100 kΩ", role: "Presence (\"100K LIN\"; the page prints no direction, clockwise is our reading)" }
   - { ref: RPG, part: "Resistor", value: "470 Ω", role: "Presence wiper → ground" }
-  - { ref: C13, part: "Film capacitor", value: "0.1 µF", role: "Presence pot right lug → feedback junction (\"100n\")" }
+  - { ref: C13, part: "Film capacitor", value: "0.1 µF", role: "Clockwise end of Presence → feedback junction (\"100n\")" }
   - { ref: RNFB, part: "Resistor", value: "10 kΩ", role: "Negative feedback, 16 Ω OT tap → feedback junction. ASSUMED value: only a \"1\" and part of a round digit survive at the page edge; 10 kΩ is taken from the DR103 S/N 903 drawing" }
   - { ref: RPD, part: "Resistor", value: "470 Ω", role: "Feedback-junction shunt leg, in series with C14" }
   - { ref: C14, part: "Film capacitor", value: "0.01 µF", role: "Feedback-junction shunt leg to ground (\"10n\")" }

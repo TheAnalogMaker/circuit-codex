@@ -93,9 +93,9 @@ items:
   - { ref: CF2, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Preamp rail filter capacitor (+330 V)" }
   - { ref: D9, part: "Silicon diode", value: "1N4005", role: "Negative-bias half-wave rectifier diode from 100 V winding (cathode to winding)" }
   - { ref: RBD1, part: "Resistor", value: "22 kΩ", role: "First bias-supply filter resistor" }
-  - { ref: CBD1, part: "Electrolytic capacitor", value: "10 µF · 160 V", role: "First bias-supply filter capacitor (positive to ground)" }
+  - { ref: CBD1, part: "Electrolytic capacitor", value: "10 µF · 160 V", role: "First bias-supply filter capacitor (+ to ground)" }
   - { ref: RBD2, part: "Resistor", value: "15 kΩ", role: "Second bias-supply filter resistor" }
-  - { ref: CBD2, part: "Electrolytic capacitor", value: "10 µF · 160 V", role: "Second bias-supply filter capacitor (positive to ground)" }
+  - { ref: CBD2, part: "Electrolytic capacitor", value: "10 µF · 160 V", role: "Second bias-supply filter capacitor (+ to ground)" }
   - { ref: RBD3, part: "Resistor", value: "100 kΩ", role: "Fixed resistor in parallel with bias potentiometer VR5" }
   - { ref: VR5, part: "Potentiometer", value: "100 kΩ", role: "Bias-adjust potentiometer (sheet notes \"ADJUST BIAS To −37 VDC\"); wiper feeds terminal D" }
   - { ref: RBD4, part: "Resistor", value: "33 kΩ", role: "Lower bias-divider resistor to ground" }

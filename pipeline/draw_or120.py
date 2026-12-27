@@ -109,10 +109,8 @@ s.gnd(58, GY1 + 7.62)
 v1a = s.triode("V1A", "ECC83", 74, GY1, unit=2)
 s.wire(58, GY1, v1a["g"][0], GY1)
 s.plate_load("RL1A", "220k HS", v1a["p"], "B+12")
-s.text("+170 V", 76, v1a["p"][1] - 1.5, 1.05)
 s.wire(v1a["k"][0], v1a["k"][1], v1a["k"][0], 70)
 s.shunt_rc("RK1A", "2k2", "CK1A", "47u", 74, 70, dx=10.16)
-s.text("+1.4 V", 62, 68, 1.05)
 
 # ================== JAMES/BAXANDALL TONE STACK + VOLUME ====================
 TEE1 = v1a["p"][1] - 3.48
@@ -187,10 +185,8 @@ s.junction(194, 56)
 v1b = s.triode("V1B", "ECC83", 210, 56, unit=1)
 s.wire(194, 56, v1b["g"][0], 56)
 s.plate_load("RL1B", "220k", v1b["p"], "B+12")
-s.text("+170 V", 212, v1b["p"][1] - 1.5, 1.05)
 s.wire(v1b["k"][0], v1b["k"][1], v1b["k"][0], 70)
 s.shunt_rc("RK1B", "2k2", "CK1B", "47u", 210, 70, dx=10.16)
-s.text("+1.4 V", 198, 68, 1.05)
 
 # ================== 6-POS FAC SWITCH + ECHO / SLAVE LOOP ===================
 TEE2 = v1b["p"][1] - 3.48
@@ -225,28 +221,28 @@ s.wire(238, TEE2, 238, FAC_Y)
 s.wire(298, FAC_Y, 298, TEE2)
 
 # Echo Out / link / Echo In / Slave O/P
-s.wire(298, TEE2, 308, TEE2)
-s.wire(308, TEE2, 308, 56)
-s.junction(308, 56)
-s.sym("R", "REO", "100k", 308, 59.81, lx=-10.0)
-je1 = s.jack("JE1", "ECHO OUT", 316, 70)
-s.wire(308, 63.62, 308, je1["tip"][1])
-s.wire(308, je1["tip"][1], je1["tip"][0], je1["tip"][1])
-s.wire(je1["sleeve"][0], je1["sleeve"][1], 308, je1["sleeve"][1])
-s.gnd(308, je1["sleeve"][1])
+s.wire(298, TEE2, 302, TEE2)
+s.wire(302, TEE2, 302, 56)
+s.junction(302, 56)
+s.sym("R", "REO", "100k", 302, 59.81, lx=-10.0)
+je1 = s.jack("JE1", "ECHO OUT", 310, 70)
+s.wire(302, 63.62, 302, je1["tip"][1])
+s.wire(302, je1["tip"][1], je1["tip"][0], je1["tip"][1])
+s.wire(je1["sleeve"][0], je1["sleeve"][1], 302, je1["sleeve"][1])
+s.gnd(302, je1["sleeve"][1])
 
-rekl, rekr = s.series_h("R", "REK", "100k", 319, 56)
-s.wire(308, 56, rekl, 56)
-s.wire(rekr, 56, 330, 56)
-s.junction(330, 56)
-s.sym("R", "REI", "100k", 330, 59.81, lx=-10.0)
-je2 = s.jack("JE2", "ECHO IN", 338, 70)
-s.wire(330, 63.62, 330, je2["tip"][1])
-s.wire(330, je2["tip"][1], je2["tip"][0], je2["tip"][1])
-s.wire(je2["sleeve"][0], je2["sleeve"][1], 330, je2["sleeve"][1])
-s.gnd(330, je2["sleeve"][1])
+rekl, rekr = s.series_h("R", "REK", "100k", 314, 56)
+s.wire(302, 56, rekl, 56)
+s.wire(rekr, 56, 326, 56)
+s.junction(326, 56)
+s.sym("R", "REI", "100k", 326, 59.81, lx=-10.0)
+je2 = s.jack("JE2", "ECHO IN", 334, 70)
+s.wire(326, 63.62, 326, je2["tip"][1])
+s.wire(326, je2["tip"][1], je2["tip"][0], je2["tip"][1])
+s.wire(je2["sleeve"][0], je2["sleeve"][1], 326, je2["sleeve"][1])
+s.gnd(326, je2["sleeve"][1])
 
-s.wire(330, 56, 344, 56)
+s.wire(326, 56, 344, 56)
 s.junction(344, 56)
 js1 = s.jack("JS1", "SLAVE O/P", 352, 70)
 s.wire(344, 56, 344, js1["tip"][1])
@@ -256,13 +252,13 @@ s.gnd(344, js1["sleeve"][1])
 
 # ================== V2A DRIVER + V2B CATHODYNE PI ==========================
 s.caption("Driver (V2A) and direct-coupled cathodyne (V2B)", 354, 20, 1.5)
-s.wire(344, 56, 356, 56)
-s.junction(356, 56)
-s.sym("R", "RG2A", "1M", 356, 59.81, lx=-8.4)
-s.gnd(356, 63.62)
+s.wire(344, 56, 361, 56)
+s.junction(361, 56)
+s.sym("R", "RG2A", "1M", 361, 59.81, lx=-8.4)
+s.gnd(361, 63.62)
 
 v2a = s.triode("V2A", "ECC83", 372, 56, unit=2)
-s.wire(356, 56, v2a["g"][0], 56)
+s.wire(361, 56, v2a["g"][0], 56)
 # V2A plate load RL2A 390k + parallel CS2A 1n 650V
 s.plate_load("RL2A", "390k", v2a["p"], "B+PI")
 TEE_2A = v2a["p"][1] - 3.48
@@ -275,7 +271,7 @@ s.glabel("B+PI", 360, TEE_2A - 13.0, 90)
 s.text("87 V? (or 57)", 374, v2a["p"][1] - 1.5, 1.0)
 
 # V2A cathode: RK2A 1k5 || VR4 1k lin BOOST (wiper -> CBST 470n -> GND) || RNFB 15k -> C
-K2A_Y = 72.0
+K2A_Y = 84.0
 s.wire(v2a["k"][0], v2a["k"][1], v2a["k"][0], K2A_Y)
 s.text("+0.4 V?", 374, K2A_Y - 3.0, 1.0)
 s.junction(372, K2A_Y)
@@ -302,7 +298,6 @@ s.glabel("NFB_C", 386, K2A_Y + 10.5, 270)
 v2b = s.triode("V2B", "ECC83", 412, TEE_2A, unit=1)
 s.wire(372, TEE_2A, v2b["g"][0], TEE_2A)
 s.plate_load("RL2B", "100k", v2b["p"], "B+PI")
-s.text("+275 V", 414, v2b["p"][1] - 1.5, 1.05)
 TEE_2BP = v2b["p"][1] - 3.48
 s.wire(v2b["k"][0], v2b["k"][1], v2b["k"][0], v2b["k"][1] + 10.0)
 TEE_2BK = v2b["k"][1] + 4.0
@@ -410,8 +405,6 @@ s.gnd(jo1["sleeve"][0], jo1["sleeve"][1])
 s.gnd(jo2["sleeve"][0], jo2["sleeve"][1])
 s.wire(530.89, 78.54, 536, 78.54)
 s.gnd(536, 78.54)
-s.text("SEL1 picks the 15, 7.5 or 3.75 Ω tap of T2 (OT_TAP)", 514, 102, 1.05)
-s.text("Feedback C stays on the 15 Ω end", 514, 106, 1.05)
 
 # ======================= POWER SUPPLY ======================================
 PY = 160.0
@@ -546,7 +539,6 @@ s.text("+330 V", 390, BY_TOP + 4.5, 1.05)
 # ======================= NEGATIVE-BIAS SUPPLY ==============================
 NBY = 186.0
 s.glabel("BIAS_100V", 354, NBY, 0)
-s.text("100 V winding on T1, other end grounded", 354, NBY + 5, 1.05)
 # D9 (1N4005): rot=0 has A left (negative DC), K right (AC winding)
 s.sym("DIODE_SS", "D9", "1N4005", 342, NBY, rot=0, lx=-4.0, ly=-5.0)
 s.wire(347.08, NBY, 354, NBY)
