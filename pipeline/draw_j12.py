@@ -289,10 +289,11 @@ l2, r2 = s.series_h("C", "C6", ".05u", 34, TY)
 s.wire(20, TY, l2, TY)
 s.wire(r2, TY, 48, TY)
 s.junction(48, TY)
-# R9 (120k) -> VR3 (500k Speed rheostat: wiper left, foot grounded, top open)
+# R9 (120k) -> VR3 (500k Speed rheostat: wiper left, foot (pin 1) grounded, top open).
+# The sheet marks no direction; clockwise for faster is our reading.
 s.sym("R", "R9", "120k", 48, TY + 3.81, lx=-9.2, ly=-0.6)
 s.wire(48, TY + 7.62, 48, TY + 16)
-s.sym("POT", "VR3", "500k", 60, TY + 16, mirror="y", lx=2.6, ly=2.0)
+s.sym("POT", "VR3", "500k", 60, TY + 16, rot=180, lx=2.6, ly=2.0)
 s.wire(48, TY + 16, 60 - 5.08, TY + 16)
 s.gnd(60, TY + 16 + 3.81)
 

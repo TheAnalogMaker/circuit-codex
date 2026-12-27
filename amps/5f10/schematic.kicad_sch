@@ -406,7 +406,7 @@
   (wire (pts (xy 85.78 38.51) (xy 98.7 38.51))
     (stroke (width 0) (type default)) (uuid "57316359-bc78-5417-bf06-65846b6496cb"))
   (junction (at 85.78 38.51) (diameter 1) (color 0 0 0 0) (uuid "0ec185e3-e81d-5167-ae3e-b7ae2f0a095c"))
-  (symbol (lib_id "cx:POT") (at 102.7 28.7 0) (unit 1)
+  (symbol (lib_id "cx:POT") (at 102.7 28.7 0) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (uuid "346629f8-0d0f-577f-90da-74e88ea473ad")
     (property "Reference" "VR2" (at 90.2 25.5 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "1M tone" (at 90.2 27.9 0) (effects (font (size 1.27 1.27)) (justify left))))

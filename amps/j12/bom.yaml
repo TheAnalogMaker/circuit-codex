@@ -46,7 +46,7 @@ items:
   - { ref: R8, part: "Resistor", value: "120 kΩ", role: "Phase-shift network shunt resistor 1 (C5/C6 node to ground)" }
   - { ref: C6, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 2 (C5/R8 node to R9/C7 node)" }
   - { ref: R9, part: "Resistor", value: "120 kΩ", role: "Phase-shift network series resistor 2 (C6/C7 node to Speed wiper)" }
-  - { ref: VR3, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Speed rheostat (SPEED .5M); top lug unused, foot grounded, no taper printed" }
+  - { ref: VR3, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Speed rheostat (SPEED .5M); top lug unused, foot grounded, no taper printed. The sheet marks no direction; clockwise for faster is our reading" }
   - { ref: C7, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 3 (C6/R9 node to V1B grid)" }
   - { ref: R10, part: "Resistor", value: "270 kΩ", role: "V1B grid leak" }
   - { ref: R11, part: "Resistor", value: "1 kΩ", role: "V1B cathode resistor, grounded through SW2 (TREMOLO SW.)" }

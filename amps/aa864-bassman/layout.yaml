@@ -320,9 +320,9 @@ runs:
   - { from: TR1.red-blue, to: RBIAS.a, via: [[-0.093, 0.15], [2.593, -4.1], [25.2, -4.1]] }
   - { from: RBIAS.b, to: DBIAS.a, via: [[26.8, -1.15]] }
   - { from: DBIAS.b, to: CB1.a, via: [[30.4, -0.85]] }
-  - { from: CB1.a, to: VRBIAS.lug1, via: [[31.8, -1.8], [33.85, -1.8], [34.65, -0.62], [36.545, -0.295]] }
+  - { from: CB1.a, to: VRBIAS.lug3, via: [[31.8, -1.8], [33.85, -1.8]] }
   - { from: CB1.b, to: [1.45, 29.4], via: [[39.06, -0.232], [48.587, 1.258], [47.9, 8.1], [29.4, 8.1]] }
-  - { from: VRBIAS.lug3, to: RBIAS2.a, via: [[34.548, -1.048], [36.57, -1.75]] }
+  - { from: VRBIAS.lug1, to: RBIAS2.a }
   - { from: RBIAS2.b, to: [1.45, 41.4], via: [[39.8, -1.05], [46.4, -1.05], [46.4, 5.9], [41.4, 5.9]] }
   # === mains (annotation layer) ===========================================
   # H-FD puts the fuse and the AC switch on OPPOSITE legs: one ground-switch
