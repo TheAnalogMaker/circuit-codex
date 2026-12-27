@@ -42,11 +42,14 @@ The tone network is not the blackface ladder. From the coupler, a 250 pF treble 
 a 250 kΩ-L Treble pot and a 100 kΩ slope resistor drops to the slope foot,
 where the Treble pot's cold lug also sits. (In the AB763 a 0.1 µF capacitor separates those two points.) The
 Bass control is different: a 250 kΩ-A pot wired as a **divider** from the
-slope foot to ground, with the 0.01 µF bass capacitor across its upper
-section (hot lug to wiper) and a 10 kΩ foot resistor across its lower (wiper
-to ground). Turned up, the wiper shorts the capacitor out and the slope foot
-sees the 10 kΩ; turned down, the capacitor goes straight to ground and the
-lows go with it. The Treble wiper alone is the network's output.
+slope foot to ground. The 0.01 µF bass capacitor runs from the slope foot to
+the wiper, and a 10 kΩ foot resistor from the wiper to ground. The clockwise
+end is the grounded one. Turned fully clockwise, the control shorts out the
+10 kΩ and leaves only the 0.01 µF from the slope foot to ground: the
+capacitor takes the highs and leaves the lows, so this is full bass. Turned
+fully the other way, it shorts out the capacitor, and the 10 kΩ to ground
+pulls everything down, lows included. The Treble wiper alone is the
+network's output.
 
 **The two second stages are loaded differently**, which is what the chart's
 **+160 V** and **+120 V** record. Channel 1's plate returns to its supply
@@ -76,7 +79,8 @@ oscillator — a ladder of 0.02, 0.01 and 0.01 µF from its plate back to its
 grid, with the 4 MΩ reverse-audio **Speed** control and a 100 kΩ to ground on
 the first node, a 1 MΩ to the cathode on the second, and a 1 MΩ grid leak.
 Its 470 kΩ plate load and 4.7 kΩ / 25 µF cathode print **+130 V** and
-**+1.3 V**. The vibrato pedal's jack sits on the ladder's second node: the
+**+1.3 V**. The middle digit of the plate figure is blotted on both pages and
+could be an 8, but the cathode figure fits 130 V better. The vibrato pedal's jack sits on the ladder's second node: the
 footswitch grounds it and the oscillation stops. The oscillator's output
 leaves through 4.7 MΩ and 0.005 µF onto the 10 MΩ-L **Intensity** control,
 and the wiper feeds the low-band grid of V4 through 1 MΩ.
@@ -105,13 +109,21 @@ A 7025 **long-tailed pair** — 82 kΩ (hot) and 100 kΩ (cold) 5 % plate loads,
 printed **+315 V / +310 V**, with 47 pF across the two plates and an 820 Ω
 shared cathode (**+23 V**) into a 6.8 kΩ tail — drives the **6L6GC pair**
 through 0.05 µF couplers, fixed-biased at **−55 V** through 220 kΩ · 5 %
-leaks, with 470 Ω · 1 W screen resistors. The tail lands on a foot node
+leaks, with 470 Ω · 1 W screen resistors. (The layout page letters those 470;
+the schematic letters them 470K, which would starve the screens.) The tail lands on a foot node
 carrying a **1.5 kΩ** resistor to ground, the **10 kΩ** negative-feedback
 resistor from the output transformer's secondary, the 0.1 µF that grounds the
 cold grid for signal, and the **5 kΩ-L Presence** control in series with a
 **0.1 µF** capacitor, which makes that branch AC-only. The 6G3 Deluxe shares
 that foot, a bare 1.5 kΩ to ground with the feedback return landing on it,
 but carries no Presence control at all and takes its feedback through 56 kΩ.
+
+**Which output tube takes which side is not certain.** On the layout page the
+two grid leads pass under the board to one shared hole. Read by position, the
+82 kΩ side goes to the tube with the brown plate lead and the 100 kΩ side to
+the tube with the blue one. The drawings here pair them the other way round.
+The pairing matters: with the two exchanged, the feedback turns from negative
+to positive, and the amplifier howls.
 
 ## Power
 
@@ -124,17 +136,24 @@ each rail has its own dropper and its own 20 µF can:
 | Rail | Printed | Fed through | Feeds |
 |---|---|---|---|
 | Phase-inverter supply | +430 V | 4.7 kΩ · 1 W from +458 V | the inverter's two plate loads |
-| Rail A | +260 V | 56 kΩ · 1 W from +430 V | all four channel plate loads |
+| Rail A | +250 V | 56 kΩ · 1 W from +430 V | all four channel plate loads |
 | Vibrato-pair supply | +350 V | 56 kΩ · 1 W from +458 V | V4's plate loads |
 | Oscillator supply | +275 V | 56 kΩ · 1 W from +350 V | the oscillator's and splitter's plate loads |
 
-The last three figures are lettered on the layout page only. The model drives
+The last three figures, and the +460 V ahead of the choke, are lettered on
+the layout page only. The model drives
 the +460 V and +458 V nodes either side of the choke, whose resistance is
 not printed, and the bias line, and solves every other rail through these
 resistors, each landing within a few percent of its printed value — the
 oscillator supply excepted, for the reason above. A separate bias-tap
 rectifier, 8 µF, 10 kΩ, then 8 µF with a 56 kΩ bleeder deliver the fixed
 **−55 V**.
+
+The factory drawing also shows an AC switch in one mains line and a 3 A fuse
+in the other, a ground switch with 0.05 µF · 600 V to the chassis, and switch
+contacts on the input jacks. Input 2's contact rests on input 1's tip, and
+input 1's contact is grounded. The schematic and board here leave those out,
+along with the standby switch.
 
 ## What is still open
 

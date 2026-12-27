@@ -43,9 +43,11 @@ channel 2.
 part for part. From the coupler, a 250 pF treble capacitor feeds the hot lug
 of a 250 kΩ-L Treble pot and a 100 kΩ slope resistor drops to the slope foot,
 where the Treble pot's cold lug also sits. The Bass control is a 250 kΩ-A pot
-wired as a divider from the slope foot to ground, with the 0.01 µF bass
-capacitor across its upper section (hot lug to wiper) and a 10 kΩ foot
-resistor across its lower (wiper to ground); the Treble wiper alone is the
+wired as a divider from the slope foot to ground. The 0.01 µF bass capacitor
+runs from the slope foot to the wiper, and a 10 kΩ foot resistor from the
+wiper to ground. The clockwise end is the grounded one: turned fully
+clockwise, the control shorts out the 10 kΩ and leaves only the 0.01 µF from
+the slope foot to ground, which is full bass. The Treble wiper alone is the
 output. The pot values are what both pages of the drawing letter — Treble
 250K-L, Bass 250K-A, Volume 500K-L.
 
@@ -69,7 +71,8 @@ oscillator — a ladder of 0.02, 0.01 and 0.01 µF from its plate back to its
 grid, with the 4 MΩ reverse-audio **Speed** control and a 100 kΩ to ground on
 the first node, a 1 MΩ to the cathode on the second, and a 1 MΩ grid leak.
 Its 470 kΩ plate load and 4.7 kΩ / 25 µF cathode print **+130 V** and
-**+1.3 V**. The vibrato pedal's jack sits on the ladder's second node: the
+**+1.3 V**. The middle digit of the plate figure is blotted on both pages and
+could be an 8, but the cathode figure fits 130 V better. The vibrato pedal's jack sits on the ladder's second node: the
 footswitch grounds it and the oscillation stops. The oscillator's output
 leaves through 4.7 MΩ and 0.005 µF onto the 10 MΩ-L **Intensity** control,
 and the wiper feeds the low-band grid of V4 through 1 MΩ.
@@ -106,7 +109,16 @@ resistor from the output transformer's secondary, the 0.1 µF that grounds the
 cold grid for signal, and the **5 kΩ-L Presence** control in series with a
 **0.1 µF** capacitor, which makes that branch AC-only. The output tubes run
 **fixed, non-adjustable bias**: grounded cathodes, 220 kΩ · 5 % grid leaks to
-the bias line and individual 470 Ω · 1 W screen stoppers.
+the bias line and individual 470 Ω · 1 W screen stoppers. (The layout page
+letters those 470; the schematic letters them 470K, which would starve the
+screens.)
+
+**Which output tube takes which side is not certain.** On the layout page the
+two grid leads pass under the board to one shared hole. Read by position, the
+82 kΩ side goes to the tube with the brown plate lead and the 100 kΩ side to
+the tube with the blue one. The drawings here pair them the other way round.
+The pairing matters: with the two exchanged, the feedback turns from negative
+to positive, and the amplifier howls.
 
 ## Power
 
@@ -119,7 +131,7 @@ through the output transformer, print **+456 V**. From there each rail has its o
 | Rail | Printed | Fed through | Feeds |
 |---|---|---|---|
 | Phase-inverter supply | +430 V | 4.7 kΩ · 1 W from +458 V | the inverter's two plate loads |
-| Rail A | +260 V | 56 kΩ · 1 W from +430 V | all four channel plate loads |
+| Rail A | +250 V | 56 kΩ · 1 W from +430 V | all four channel plate loads |
 | Vibrato-pair supply | +350 V | 56 kΩ · 1 W from +458 V | V4's plate loads |
 | Oscillator supply | +275 V | 56 kΩ · 1 W from +350 V | the oscillator's and splitter's plate loads |
 
@@ -131,6 +143,12 @@ oscillator supply excepted, for the reason above. Fixed bias reads **−55 V**
 off a small rotated label beside the two output grid leaks, from a
 bias-tap rectifier, 8 µF, 10 kΩ, then 8 µF with a 56 kΩ bleeder; that one
 figure is read with a wider margin than the horizontal prints.
+
+The factory drawing puts the AC switch in one mains line and a 3 A fuse in the
+other. It also shows a ground switch with 0.05 µF · 600 V to the chassis, and
+switch contacts on the input jacks. Input 2's contact rests on input 1's tip,
+and input 1's contact is grounded. The schematic and board here leave out the
+ground switch, the jack contacts and the standby switch.
 
 ## What is still open
 

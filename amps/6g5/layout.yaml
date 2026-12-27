@@ -29,14 +29,40 @@
 # verified electrically equivalent to the simulated netlist (netlist.cir) by
 # pipeline/verify_layout_nets.py — see the net_map block at the foot of this
 # file and docs/layout-schema.md. Heaters, the pilot lamp and the pre-BP1
-# power supply are an excluded annotation layer.
+# power supply are an excluded annotation layer. The page also draws the AC
+# switch, the fuse, the ground switch with its .05-600, the standby switch and
+# the input jacks' switch contacts; none of them is drawn here.
 wiring_claim: verified
+
+heaters:
+  - id: h63
+    volts: 6.3
+    winding: "6.3 V secondary — the transformer's green pair, with a grounded GREEN-YELLOW centre tap"
+    grounded_leg: winding-ct
+    winding_ct: TR1.green-yellow
+    source: >-
+      A-FJ page 2 (layout) runs the two GREEN leads to the pilot lamp, one to
+      each terminal, and from each terminal an arrow for all the heaters; no
+      lead is drawn from the lamp to any socket. The GREEN-YELLOW lead joins the
+      RED-YELLOW one at a dot and goes to ground. At all five 7025 sockets a
+      link outside the rim joins pins 4 and 5, the 6.3 V parallel arrangement,
+      and pin 9 is bare. At both 6L6GC sockets pins 2 and 7 are bare. The route,
+      the socket order, pin 9 and the 6L6GC pins are ours, from the valves'
+      basing, and so is which leg is called feed.
+    sockets:
+      V7: { feed: [7], return: [2] }
+      V8: { feed: [7], return: [2] }
+      V5: { feed: [4, 5], return: [9] }
+      V4: { feed: [4, 5], return: [9] }
+      V3: { feed: [4, 5], return: [9] }
+      V2: { feed: [4, 5], return: [9] }
+      V1: { feed: [4, 5], return: [9] }
 
 board:
   rows: 2
   cols: 99
   title: "6G5 · eyelet board layout"
-caption: "Redrawn from the published Fender Pro-Amp Model 6G5 layout drawing — the eyelet board in the order the page shows it: output couplers and grid leaks at the power end, the phase inverter, the harmonic vibrato's pair and filters, the oscillator and splitter, the two stages of each channel on V2 and V1, and the 68 kΩ input stoppers at the input end. Parts the page mounts at the controls are drawn there — each channel's tone network, the Speed control's 100 kΩ, the Intensity wiper's 0.05 µF, and the Presence control's 1.5 kΩ tail-foot resistor and 0.1 µF. The four dropper resistors ride with the filter cans in the filter pack, which the page does not draw; they are shown off the board, the cans are not. The rectifier and bias sub-board, which the page boxes beside the power transformer, is drawn at the power end next to it: each red high-voltage lead through a leg of three silicon diodes to the B+ lead, and the red-blue bias tap through the bias rectifier, 8 µF and 10 kΩ to the −55 V line, which carries a second 8 µF and the 56 kΩ bleeder. The output transformer's red centre-tap lead lands with the B+ ahead of the choke, as the page draws it. Not a trace or a dimensioned reproduction."
+caption: "Redrawn from the published Fender Pro-Amp Model 6G5 layout drawing — the eyelet board in the order the page shows it: output couplers and grid leaks at the power end, the phase inverter, the harmonic vibrato's pair and filters, the oscillator and splitter, the two stages of each channel on V2 and V1, and the 68 kΩ input stoppers at the input end. Parts the page mounts at the controls are drawn there — each channel's tone network, the Speed control's 100 kΩ, the Intensity wiper's 0.05 µF, and the Presence control's 1.5 kΩ tail-foot resistor and 0.1 µF. The four dropper resistors ride with the filter cans in the filter pack, which the page does not draw; they are shown off the board, the cans are not. The rectifier and bias sub-board, which the page boxes beside the power transformer, is drawn at the power end next to it: each red high-voltage lead through a leg of three silicon diodes to the B+ lead, and the red-blue bias tap through the bias rectifier, 8 µF and 10 kΩ to the −55 V line, which carries a second 8 µF and the 56 kΩ bleeder. The output transformer's red centre-tap lead lands with the B+ ahead of the choke, as the page draws it. The page joins heater pins 4 and 5 on each 7025 and sends the two green leads from the pilot lamp only to an arrow for all the heaters: the heater route, pin 9 and the output tubes' heater pins are our addition. Left out: the AC switch, the 3 A fuse, the ground switch with its 0.05 µF · 600 V capacitor, the standby switch between the diodes and the choke, and the switch contacts on the input jacks. Not a trace or a dimensioned reproduction."
 source:
   desc: "Fender 'Pro-Amp' Model 6G5 layout drawing (A-FJ), page 2 of the archived PDF"
   url: "https://schematicheaven.net/fenderamps/pro_6g5_schem.pdf"
@@ -223,8 +249,8 @@ runs:
   - { from: CBIAS2.a, to: RBIAS1.b, via: [[14.6, -0.22]] }
   - { from: RBIAS1.b, to: [1.45, 15] }
   - { from: RBIAS1.a, to: RGL1.a, color: yellow, via: [[14, 1.24], [16.5, 1.24], [16.5, 0]] }
-  # === BP1: the post-choke node — screens, the OT centre tap, and the two
-  # droppers that start the chain ===========================================
+  # === the OT centre tap on the +460 V node ahead of the choke, then BP1, the
+  # +458 V node after it: the screens and the two droppers that start the chain
   - { from: TR2.red, to: L1.hi, color: red, via: [[11.986, -1.478]] }
   - { from: L1.lo, to: RSC1.a, color: red }
   - { from: RSC1.a, to: RSC2.a, color: red, via: [[19.4, -0.3], [23.6, -0.3]] }
@@ -248,6 +274,7 @@ runs:
   - { from: TR2.blue, to: V7.pin3, via: [[21.5, -0.2], [21.5, 1.785]] }
   - { from: TR2.brown, to: V8.pin3, via: [[26, -0.06], [26, 1.76]] }
   - { from: TR2.green, to: JSPK.tip, via: [[30, -0.107], [30, 1.113]] }
+  - { from: TR2.black, to: JSPK.sleeve, via: [[30.6, -0.2], [30.6, 1.16]] }
   - { from: JSPK.sleeve, to: [1.45, 28.2] }
   - { from: RSC1.b, to: V7.pin4 }
   - { from: RSC2.b, to: V8.pin4 }
@@ -272,11 +299,13 @@ runs:
   - { from: CGB.b, to: RGB.b, via: [[35.6, 1.32], [33.4, 1.32]] }
   - { from: CGB.a, to: RNFB.a }
   - { from: RNFB.b, to: JSPK.tip, via: [[34.067, 1.258], [31.2, 1.25]] }
-  - { from: RT2.b, to: VRPRES.lug1, via: [[33.19, -0.3]] }
+  # Presence, as the page wires its lugs: the clockwise lug on the foot node
+  # with the 1500, the counter-clockwise lug and the wiper to the .1-200.
+  - { from: RT2.b, to: VRPRES.lug3, via: [[33.19, -0.3]] }
   - { from: RPRES.a, to: RT2.b, via: [[34.51, -0.45], [35, -0.45]] }
   - { from: RPRES.b, to: [1.45, 36.5], via: [[35.6, -0.28], [36.5, -0.28], [36.5, 1.2]] }
   - { from: VRPRES.lug2, to: VRPRES.lug1 }
-  - { from: VRPRES.lug3, to: CPRES.a, via: [[33.81, -0.62], [35.91, -0.62]] }
+  - { from: VRPRES.lug1, to: CPRES.a, via: [[33.81, -0.62], [35.91, -0.62]] }
   - { from: CPRES.b, to: [1.45, 38], via: [[36.69, -0.2], [38, -0.2], [38, 1.2]] }
 
   # === vibrato pair ============================================================
@@ -394,20 +423,20 @@ runs:
   # === channel-1 tone network, as the A-FJ page mounts it ======================
   # The .05 coupler leaves the board for the Treble pot, where the 250MM and
   # the 100K meet it (the stack input). The 100K's far end is the slope foot:
-  # the Treble pot's cold lug and the Bass pot's hot lug. The Bass pot is a
-  # divider to ground — .01 across its upper section (hot lug to wiper), 10K
-  # across the lower (wiper to ground). Treble wiper -> Volume hot lug, 47MM
-  # from that lug to the Volume wiper, which is V2A's grid.
+  # the Treble pot's cold lug and the Bass pot's counter-clockwise lug. The
+  # Bass pot is a divider to ground, its clockwise lug grounded: .01 from the
+  # slope foot to the wiper, 10K from the wiper to ground. Treble wiper ->
+  # Volume hot lug, 47MM from that lug to the Volume wiper, which is V2A's grid.
   - { from: CC1T.b, to: RS1T.a, via: [[89.4, -0.33], [73.01, -0.33]] }
   - { from: RS1T.a, to: CT1.a, via: [[72.71, -0.72], [70.71, -0.72]] }
   - { from: CT1.b, to: VRT1.lug3, via: [[71.19, -0.62], [72.052, -0.62]] }
   - { from: RS1T.b, to: VRT1.lug1, via: [[73.79, -0.5]] }
-  - { from: VRT1.lug1, to: VRB1.lug3, via: [[72.554, -0.55], [72.69, -0.28], [74.684, -0.28]] }
-  - { from: VRB1.lug3, to: CF1.a, via: [[75.45, -0.62], [75.61, -0.62]] }
+  - { from: VRT1.lug1, to: VRB1.lug1, via: [[72.554, -0.55], [72.69, -0.28], [74.684, -0.28]] }
+  - { from: VRB1.lug1, to: CF1.a, via: [[75.45, -0.62], [75.61, -0.62]] }
   - { from: CF1.b, to: RF1.a, via: [[76.39, -0.75], [79.16, -0.75]] }
   - { from: VRB1.lug2, to: RF1.a, via: [[74.7, -0.45], [79.51, -0.45]] }
   - { from: RF1.b, to: [1.45, 80.5], via: [[80.29, -0.5], [80.5, -0.5]] }
-  - { from: VRB1.lug1, to: [1.45, 73.6], via: [[74.77, -0.45], [73.6, -0.15]] }
+  - { from: VRB1.lug3, to: [1.45, 73.6], via: [[74.77, -0.45], [73.6, -0.15]] }
   - { from: VRT1.lug2, to: VRV1.lug3, via: [[72.1, -0.4], [69.01, -0.4]] }
   - { from: VRV1.lug3, to: CBR1.a, via: [[68.864, -0.653], [67.91, -0.62]] }
   - { from: CBR1.b, to: VRV1.lug2, via: [[68.69, -0.55], [69.1, -0.39]] }
@@ -417,27 +446,39 @@ runs:
   - { from: RS2T.a, to: CT2.a, via: [[85.01, -0.72], [83.01, -0.72]] }
   - { from: CT2.b, to: VRT2.lug3, via: [[83.49, -0.62], [84.17, -0.62]] }
   - { from: RS2T.b, to: VRT2.lug1, via: [[85.506, -0.349], [84.09, -0.5]] }
-  - { from: VRT2.lug1, to: VRB2.lug3, via: [[84.638, -0.55], [84.99, -0.28], [86.919, -0.28]] }
-  - { from: VRB2.lug3, to: CF2.a, via: [[87.75, -0.62], [87.91, -0.62]] }
+  - { from: VRT2.lug1, to: VRB2.lug1, via: [[84.638, -0.55], [84.99, -0.28], [86.919, -0.28]] }
+  - { from: VRB2.lug1, to: CF2.a, via: [[87.75, -0.62], [87.91, -0.62]] }
   - { from: CF2.b, to: RF2.a, via: [[88.69, -0.75], [91.46, -0.75]] }
   - { from: VRB2.lug2, to: RF2.a, via: [[87.39, -0.4], [91.81, -0.5]] }
   - { from: RF2.b, to: [1.45, 92.8], via: [[92.59, -0.5], [92.8, -0.5]] }
-  - { from: VRB2.lug1, to: [1.45, 86.5], via: [[87.481, -0.429], [86.5, -0.158]] }
+  - { from: VRB2.lug3, to: [1.45, 86.5], via: [[87.481, -0.429], [86.5, -0.158]] }
   - { from: VRT2.lug2, to: VRV2.lug3, via: [[84.002, -0.4], [81.388, -0.4]] }
 
-  # === 6.3 V heater chain (twisted pair) =======================================
-  # PT green pair -> pilot lamp -> V7 -> V8 -> V5 -> V4 -> V3 -> V2 -> V1, the
-  # board's own left-to-right order. Octal power-tube heater pins 2/7; noval
-  # preamp-tube heater pins 4/5.
-  - { from: TR1.green1, to: PL1.a, style: twisted }
-  - { from: PL1.b, to: V7.pin7, style: twisted, via: [[-1, 3.4], [19, 3.4]] }
-  - { from: V7.pin2, to: V8.pin7, style: twisted, via: [[19, 3.4], [23.5, 3.4]] }
-  - { from: V8.pin2, to: V5.pin4, style: twisted, via: [[23.5, 3.4], [32, 3.4]] }
-  - { from: V5.pin5, to: V4.pin4, style: twisted, via: [[32, 3.42], [44.5, 3.42]] }
-  - { from: V4.pin5, to: V3.pin4, style: twisted, via: [[44.5, 3.44], [64, 3.44]] }
-  - { from: V3.pin5, to: V2.pin4, style: twisted, via: [[64, 3.46], [80, 3.46]] }
-  - { from: V2.pin5, to: V1.pin4, style: twisted, via: [[80, 3.48], [89.5, 3.48]] }
-  - { from: V1.pin4, to: V1.pin5, style: twisted }
+  # === 6.3 V heaters, one lead per leg, as the h63 block above declares ======
+  # The page draws the two greens to the lamp, the 4-5 links and the grounded
+  # centre tap; the rest of the route is ours.
+  - { from: TR1.green1, to: PL1.a, style: heater }
+  - { from: PL1.a, to: V7.pin7, style: heater, via: [[-0.9, 2.42], [19.9, 2.42]] }
+  - { from: V7.pin7, to: V8.pin7, style: heater }
+  - { from: V8.pin7, to: V5.pin4, style: heater }
+  - { from: V5.pin4, to: V5.pin5, style: heater }
+  - { from: V5.pin4, to: V4.pin4, style: heater }
+  - { from: V4.pin4, to: V4.pin5, style: heater }
+  - { from: V4.pin4, to: V3.pin4, style: heater }
+  - { from: V3.pin4, to: V3.pin5, style: heater }
+  - { from: V3.pin4, to: V2.pin4, style: heater }
+  - { from: V2.pin4, to: V2.pin5, style: heater }
+  - { from: V2.pin4, to: V1.pin4, style: heater }
+  - { from: V1.pin4, to: V1.pin5, style: heater }
+  - { from: TR1.green2, to: PL1.b, style: heater }
+  - { from: PL1.b, to: V7.pin2, style: heater, via: [[-1.2, 2.55], [18.1, 2.55]] }
+  - { from: V7.pin2, to: V8.pin2, style: heater }
+  - { from: V8.pin2, to: V5.pin9, style: heater }
+  - { from: V5.pin9, to: V4.pin9, style: heater }
+  - { from: V4.pin9, to: V3.pin9, style: heater }
+  - { from: V3.pin9, to: V2.pin9, style: heater }
+  - { from: V2.pin9, to: V1.pin9, style: heater }
+  - { from: TR1.green-yellow, to: [1.45, 0.3], style: heater, via: [[-0.4, 1.0]] }
 
 # net_map — reviewable reconciliation of the drawn wiring with the DC netlist
 # (netlist.cir) for pipeline/verify_layout_nets.py. See docs/layout-schema.md.
@@ -467,7 +508,7 @@ net_map:
     CF6: "20 µF can at rail A — in the filter pack"
     CF7: "20 µF can at the vibrato-pair supply — in the filter pack"
     CF8: "20 µF can at the oscillator supply — in the filter pack"
-    F1: "mains fuse — chassis-mounted"
+    F1: "mains fuse — on the chassis, in one mains line"
   # Sheet terminal -> board lead: the two HT ends (sheet pins 3 and 5, the
   # page's two RED leads) and the bias tap (sheet pin 6, lettered RED-BLUE).
   leads:

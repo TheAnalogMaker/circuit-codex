@@ -8,9 +8,10 @@ below match it). Two full channels (Bass, Normal), each with its own
 Bass/Treble/Volume tone network, mix through a 470k from each (V3B's plate,
 V2B's plate) at one node, which a .0005 couples into a long-tailed-pair phase
 inverter (V4) ahead of a fixed-bias 5881 pair (V5/V6) off a solid-state
-bridge rectifier — there is no rectifier tube.
+full-wave rectifier (centre-tapped winding, two legs of three diodes) — there
+is no rectifier tube.
 
-Valve numbering follows the drawing: V1 = Bass channel input + cathode
+The drawing prints no valve numbers; the numbering here is ours: V1 = Bass channel input + cathode
 follower, V2 = Normal channel (both stages), V3 = the Bass channel's later two
 stages with its own Treble control between them, V4 = phase inverter, V5/V6 =
 output pair.
@@ -22,9 +23,9 @@ interstage coupler and no grid leak; V2A's 100 kOhm plate load climbs to the
 +355 V lane (the sheet's "+230 V." at that plate is a plate voltage, not a
 rail); and the phase-inverter tail's foot is drawn from the sheet's own
 lettering (RT2 6.8k -> the presence/feedback node, RPF 4.7k to ground, RNFB
-56k back from the speaker line, VR7 across RPF). Heaters, the PT primary, the
-ground switch, the 3 A fuse and the standby switch are omitted (see
-netlist.cir / meta.yaml).
+56k back from the speaker line, VR7 in series with CPR from that node to ground). Heaters, the PT primary, the
+AC switch, the 3 A fuse, the ground switch, the standby switch, the speaker
+jacks and the input jacks' switch contacts are omitted (see the sheet's note).
 
 Normal-channel tone network re-read from the E-FB schematic page on
 2026-09-10: it is the blackface ladder on a tapped Treble pot (100k slope,
@@ -42,7 +43,7 @@ MIXG_X = 225.0  # vertical bus carrying the Bass Volume's wiper to V3A's grid
 
 # ============================ BASS CHANNEL (V1A/V1B) =========================
 BY = 40.0
-t1a = s.triode("V1A", "7025", 54, BY)
+t1a = s.triode("V1A", "7025", 54, BY, unit=2)   # E-FB layout: input stage on pins 1/2/3
 gx = t1a["g"][0]
 s.glabel("BASS2", 20, BY - 4, 180)
 s.wire(20, BY - 4, 26, BY - 4)
@@ -67,16 +68,16 @@ s.wire(gx - 3.81, BY, gx, BY)
 s.junction(24, BY + 6)
 s.sym("R", "RG1A", "1M", 24, BY + 6 + 3.81, lx=2.2, ly=0.0)
 s.gnd(24, BY + 6 + 7.62)
-# V1A cathode: 2700 || 25uF dual-can (drawn as one equivalent cap)
+# V1A cathode: 2700 || 25 uF, 25 V (lettered 25-25)
 s.wire(54, BY + 7.62, 54, BY + 10)
 s.wire(54, BY + 10, 60, BY + 10)
-s.shunt_rc("RK1A", "2.7k", "CK1A", "25u", 60, BY + 10)
+s.shunt_rc("RK1A", "2.7k", "CK1A", "25u 25V", 60, BY + 10)
 # V1A plate -> 220k -> shared +230V rail
 s.plate_load("RL1A", "220k", t1a["p"], "BP230")
 P1A_Y = BY - 7.62 - 3.48
 
 # V1A plate -> V1B grid, DIRECT-COUPLED (no cap, no grid leak on the sheet)
-t1b = s.triode("V1B", "7025", 92, BY)
+t1b = s.triode("V1B", "7025", 92, BY, unit=1)   # E-FB layout: follower on pins 6/7/8
 gx1b = t1b["g"][0]
 s.junction(54, P1A_Y)
 s.wire(54, P1A_Y, gx1b - 3.81, P1A_Y)
@@ -96,8 +97,8 @@ s.junction(92, NA_Y)
 # --- Bass tone network, as both E-FB pages draw it. NA (V1B's cathode) feeds
 # the .00025 + 47k branch up to NT, the Volume pot's top, and the 1M down to NX;
 # from NX one .25 climbs to NB and the other to NC. The 10k joins NT to NB; the
-# Bass control is a 25k rheostat from NB (wiper) to NC (its far lug — the
-# third lug is free on the layout page); NC -> 820 -> ground.
+# Bass control is a 25k rheostat from NB (wiper) to NC (its counter-clockwise
+# lug; the clockwise lug is free on the layout page); NC -> 820 -> ground.
 s.wire(92, NA_Y, 108, NA_Y)
 s.junction(108, NA_Y)
 # treble branch: NA -> 250p -> 47k -> NT
@@ -132,9 +133,10 @@ s.wire(108, NC_Y, bl2, NC_Y)
 s.wire(br2, NC_Y, 138, NC_Y)
 NC = (138, NC_Y)
 s.junction(*NC)
-# Bass rheostat (25k-L), drawn turned over: its wiper (left) on NB, lug 1
-# (bottom) on NC, lug 3 (top) free — the layout page wires no third lug
-s.sym("POT", "VR1", "25k-L", 138, NX_Y, rot=180, lx=2.4, ly=-1.5)
+# Bass rheostat (25k-L), mirrored: its wiper (left) on NB, pin 3 (bottom,
+# counter-clockwise) on NC, pin 1 (top, clockwise) free, as the layout page
+# wires the lugs. Clockwise adds resistance, and bass.
+s.sym("POT", "VR1", "25k-L", 138, NX_Y, mirror="y", lx=2.4, ly=-1.5)
 s.wire(138 - 5.08, NX_Y, 128, NX_Y)
 s.wire(138, NX_Y + 3.81, 138, NC_Y)
 # foot: NC -> 820 -> ground
@@ -155,7 +157,7 @@ s.text("modelled in the netlist (control island).", 160, 85, 1.15)
 
 # ============================ NORMAL CHANNEL (V2A/V2B) ========================
 NY0 = 130.0
-t2a = s.triode("V2A", "7025", 54, NY0)
+t2a = s.triode("V2A", "7025", 54, NY0, unit=2)   # E-FB layout: input stage on pins 1/2/3
 gx2 = t2a["g"][0]
 s.glabel("NORM2", 20, NY0 - 4, 180)
 s.wire(20, NY0 - 4, 26, NY0 - 4)
@@ -178,7 +180,7 @@ s.sym("R", "RG2A", "1M", 24, NY0 + 6 + 3.81, lx=2.2, ly=0.0)
 s.gnd(24, NY0 + 6 + 7.62)
 s.wire(54, NY0 + 7.62, 54, NY0 + 10)
 s.wire(54, NY0 + 10, 60, NY0 + 10)
-s.shunt_rc("RK2A", "1.5k", "CK2A", "25u", 60, NY0 + 10)
+s.shunt_rc("RK2A", "1.5k", "CK2A", "25u 25V", 60, NY0 + 10)
 s.plate_load("RL2A", "100k", t2a["p"], "BP355")
 P2A_Y = NY0 - 7.62 - 3.48
 s.junction(54, P2A_Y)
@@ -186,9 +188,10 @@ s.junction(54, P2A_Y)
 # --- Normal tone network, as the E-FB schematic page draws it: the blackface
 # ladder on a TAPPED Treble pot. From the V2A plate node (IN): RTN5 100k slope
 # down to node A; CTN4 .00025 to the Treble pot's hot lug. From A: CTN7 .1 to
-# node B, which is the Treble pot's 70k TAP and the Bass pot's hot lug; CTN5
-# .05 to node C, the Bass pot's foot, with RTN4 6800 from C to ground. The Bass
-# pot is a rheostat (wiper strapped to its foot lug). The Treble pot's cold
+# node B, which is the Treble pot's 70k TAP and the Bass pot's wiper; CTN5
+# .05 to node C, the Bass pot's counter-clockwise lug, with RTN4 6800 from C to
+# ground. The Bass pot is a rheostat: its clockwise lug is free on the layout
+# page, so clockwise adds resistance, and bass. The Treble pot's cold
 # lug is bled to ground through CTN6 .005 — it is NOT node B. Wiper -> Volume.
 #
 # Until 2026-09-10 this sheet had no slope resistor and no .1, ran the .05
@@ -215,20 +218,17 @@ s.wire(100, A_Y, 108, A_Y)                       # node A line, out to the .05 a
 s.junction(108, A_Y)
 s.wire(108, A_Y, 119.19, A_Y)
 cl7, cr7 = s.series_h("C", "CTN7", ".1u", 123, A_Y)
-s.wire(cr7, A_Y, 134, A_Y)                       # -> node B: Bass pot pin 1 (hot lug)
+s.wire(cr7, A_Y, 134.92, A_Y)                    # -> node B: the Bass pot's wiper
 s.junction(131, A_Y)
 s.wire(131, A_Y, 131, TAP_Y)                     # node B riser to the Treble TAP
 s.wire(131, TAP_Y, 146.92, TAP_Y)
 # .05: node A -> node C
 s.sym("C", "CTN5", ".05u", 108, A_Y + 3.81, lx=-8.6, ly=0.0)
-# Bass pot (rheostat): pin 1 on B, pin 3 on C, wiper strapped to pin 3
-VR4_CY = A_Y + 3.81
-s.sym("POT", "VR4", "250k-A", 134, VR4_CY, lx=2.4, ly=-1.5)
-s.wire(139.08, VR4_CY, 139.6, VR4_CY)
-s.wire(139.6, VR4_CY, 139.6, C_Y)
-s.wire(139.6, C_Y, 134, C_Y)
-s.junction(134, C_Y)
-s.wire(108, C_Y, 134, C_Y)                       # node C line
+# Bass pot (rheostat), mirrored: wiper (left) on B, pin 3 (bottom) on C, pin 1
+# (top) free
+s.sym("POT", "VR4", "250k-A", 140, A_Y, mirror="y", lx=2.4, ly=-1.5)
+s.wire(140, A_Y + 3.81, 140, C_Y)
+s.wire(108, C_Y, 140, C_Y)                       # node C line
 s.junction(121, C_Y)
 s.sym("R", "RTN4", "6.8k", 121, C_Y + 3.81, lx=2.4, ly=1.0)
 s.gnd(121, C_Y + 7.62)
@@ -238,12 +238,12 @@ s.sym("C", "CTN6", ".005u", 152, P2A_Y + 5.81, lx=2.4, ly=0.0)
 s.gnd(152, A_Y)
 s.note("Normal ch. tone network: 100 kΩ slope; 250 pF into the hot lug of a 350 kΩ "
        "Treble pot with a 70 kΩ tap; 0.1 µF from the slope foot to that tap, where the "
-       "250 kΩ-A Bass rheostat hangs; 0.05 µF from the slope foot to the Bass foot and "
+       "wiper of the 250 kΩ-A Bass rheostat sits; 0.05 µF from the slope foot to the Bass foot and "
        "6.8 kΩ from there to ground; the Treble pot's cold lug bled to ground through "
        "0.005 µF. Wiper into a 1 MΩ-A Volume pot ahead of V2B. Not modelled in the "
        "netlist (control island).")
 # Treble wiper -> Volume pot top; Volume wiper -> V2B grid
-t2b = s.triode("V2B", "7025", 190, NY0)
+t2b = s.triode("V2B", "7025", 190, NY0, unit=1)   # E-FB layout: second stage on pins 6/7/8
 gx2b = t2b["g"][0]
 W_Y = VR3_CY                                     # the Treble wiper's y
 s.wire(157.08, W_Y, 172, W_Y)                    # -> Volume pin 1
@@ -259,7 +259,7 @@ s.wire(gx2b - 3.81, NY0, gx2b, NY0)
 # V2B cathode + plate off dedicated +355V rail
 s.wire(190, NY0 + 7.62, 190, NY0 + 10)
 s.wire(190, NY0 + 10, 196, NY0 + 10)
-s.shunt_rc("RK2B", "2.7k", "CK2B", "25u", 196, NY0 + 10)
+s.shunt_rc("RK2B", "2.7k", "CK2B", "25u 25V", 196, NY0 + 10)
 s.plate_load("RL2B", "220k", t2b["p"], "BP355")
 P2B_Y = NY0 - 7.62 - 3.48
 s.junction(190, P2B_Y)
@@ -276,11 +276,11 @@ DY = 152.0
 t3a = s.triode("V3A", "7025", 240, DY, unit=2)   # E-FB layout: V3A on pins 1/2/3
 s.wire(MIXG_X, DY, t3a["g"][0], DY)
 # No grid leak at V3A either: the Bass Volume's wiper is its DC return
-# (sch_map element_pins RG3A). Its cathode is 1500 bypassed by the dual 25
-# can, "+1.2 V" (schematic crop (1650,600)-(3350,1900); layout right end).
+# (sch_map element_pins RG3A). Its cathode is 1500 bypassed by 25 uF, 25 V,
+# "+1.2 V" (schematic crop (1650,600)-(3350,1900); layout right end).
 s.wire(240, DY + 7.62, 240, DY + 10)
 s.wire(240, DY + 10, 246, DY + 10)
-s.shunt_rc("RK3A", "1.5k", "CK3A", "25u", 246, DY + 10)
+s.shunt_rc("RK3A", "1.5k", "CK3A", "25u 25V", 246, DY + 10)
 s.plate_load("RL3A", "100k", t3a["p"], "BP230")
 P3A_Y = DY - 7.62 - 3.48
 s.wire(240, P3A_Y, 250, P3A_Y)
@@ -335,7 +335,7 @@ s.junction(GL, PIY_A)
 t4b = s.triode("V4B", "7025", 348, PIY_B, unit=1)
 s.plate_load("RL4A", "82k 5%", t4a["p"], "BP410")
 s.plate_load("RL4B", "100k 5%", t4b["p"], "BP410")
-# shared tail: cathodes -> 820 -> J -> 10k (est) -> gnd
+# shared tail: cathodes -> 820 -> J -> 6.8k -> 4.7k -> ground
 s.wire(348, PIY_A + 7.62, 348, PIY_A + 10)
 s.wire(348, PIY_A + 10, 364, PIY_A + 10)
 s.wire(348, PIY_B + 7.62, 348, PIY_B + 10)
@@ -352,7 +352,7 @@ s.wire(320, 282, 320, TAIL_Y)
 s.junction(320, TAIL_Y)
 # tail foot, lettered in full on the sheet: JPI -> 6.8k -> presence/feedback
 # node -> 4.7k -> ground, with the 56k speaker feedback returning to the same
-# node and the Presence pot bridging the 4.7k end to end.
+# node and the Presence rheostat, in series with .1-200, beside the 4.7k.
 s.sym("R", "RT2", "6.8k", TAIL_X, TAIL_Y + 3.81)
 NFB_Y = TAIL_Y + 7.62
 s.junction(TAIL_X, NFB_Y)
@@ -360,7 +360,7 @@ s.sym("R", "RPF", "4.7k", TAIL_X, NFB_Y + 8.81)
 s.gnd(TAIL_X, NFB_Y + 12.62)
 s.wire(TAIL_X, NFB_Y, TAIL_X, NFB_Y + 5)
 s.wire(TAIL_X, NFB_Y, TAIL_X - 14, NFB_Y)
-fl, fr = s.series_h("R", "RNFB", "56k 1W", TAIL_X - 20, NFB_Y)
+fl, fr = s.series_h("R", "RNFB", "56k", TAIL_X - 20, NFB_Y)
 s.wire(TAIL_X - 14, NFB_Y, fr, NFB_Y)
 s.wire(fl, NFB_Y, TAIL_X - 30, NFB_Y)
 s.junction(TAIL_X - 7, NFB_Y)
@@ -465,9 +465,8 @@ s.wire(478.89, 225.46, 486, 225.46)
 s.glabel("SPKR", 486, 225.46, 0)
 s.wire(478.89, 230.54, 486, 230.54)
 s.glabel("GND", 486, 230.54, 0)
-s.text("16 / 8 ohm secondary taps.", 466, 243, 1.4)
 
-# ============================ POWER SUPPLY (solid-state bridge) ==============
+# ============================ POWER SUPPLY (solid-state full-wave) ===========
 PY = 320.0
 pt = s.pt("T1", "125P7A", 22, PY - 20, lx=-6.35, ly=-11.9, tap=True)
 s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 2, pt["tap"][1])
@@ -478,7 +477,7 @@ s.wire(pt["ht_a"][0], pt["ht_a"][1], pt["ht_a"][0] + 3, pt["ht_a"][1])
 s.glabel("HT_A", pt["ht_a"][0] + 3, pt["ht_a"][1], 0)
 s.wire(pt["ht_b"][0], pt["ht_b"][1], pt["ht_b"][0] + 3, pt["ht_b"][1])
 s.glabel("HT_B", pt["ht_b"][0] + 3, pt["ht_b"][1], 0)
-s.note('Power — universal power transformer (TR1, 125P7A), centre-tapped HT winding; two 3-diode series legs form a silicon full-wave bridge (no rectifier tube); a 20 uF/600 V filter on every node of the chain, two of them in parallel at the reservoir. The reservoir node also feeds the output transformer primary centre tap, so the 5881 plates hang on it; the choke (TR2, 125C1A) carries it on to node B, where the two 470 ohm screen stoppers and the 4.7 k/1 W, 27 k/1 W and 56 k/1 W droppers for the phase inverter, the Normal channel and the Bass row all begin.')
+s.note('Power: a centre-tapped HT winding and two legs of three silicon diodes make a full-wave rectifier; there is no rectifier tube. Every node of the chain has a 20 µF · 600 V filter, and the reservoir has two in parallel. The reservoir node also feeds the output transformer primary centre tap, so the 5881 plates hang on it. The choke (TR2, 125C1A) carries it on to node B, where the two 470 Ω screen stoppers and the 4.7 kΩ and 56 kΩ droppers begin; the 27 kΩ follows the 4.7 kΩ.')
 # Each leg: HT_A (or HT_B) at top -> 3 series diodes -> joins the other leg's
 # output at the bottom = B+1 (first filter node). The PT's HT centre tap
 # (grounded) is the rectifier's return path, not the diode string itself.
@@ -509,7 +508,7 @@ s.wire(44, PY + 32, 64, PY + 32)
 s.junction(54, PY + 32)
 s.wire(54, PY + 32, 54, PY + 40)
 s.wire(54, PY + 40, 90, PY + 40)
-s.sym("C", "C10", "20u 600V", 96, PY + 43.81)
+s.sym("C", "C10", "20u 600V (×2)", 96, PY + 43.81)
 s.gnd(96, PY + 47.62)
 s.junction(96, PY + 40)
 s.wire(90, PY + 40, 96, PY + 40)
@@ -565,7 +564,7 @@ s.wire(dr4, BSY, 239.92, BSY)
 s.sym("DIODE_SS", "DB1", "Si", 245, BSY, rot=180, lx=-2.4, ly=-5.4, label_rot=0)
 s.wire(250.08, BSY, 270, BSY)
 s.junction(270, BSY)
-s.sym("C", "C13", "25/50u", 270, BSY + 3.81, lx=2.2)
+s.sym("C", "C13", "25u 50V", 270, BSY + 3.81, lx=2.2)
 s.gnd(270, BSY + 7.62)
 dl5, dr5 = s.series_h("R", "RB2", "27k 1W 5%", 280, BSY)
 s.wire(270, BSY, dl5, BSY)
@@ -574,10 +573,10 @@ s.gnd(292, BSY)
 s.wire(270, BSY, 270, BSY - 8)
 s.glabel("NBIAS", 270, BSY - 8, 90)
 s.text("Bias supply: silicon diode off an AC tap through a 1 k/1 W, with a "
-       "27 k bleeder and a dual 25/50 uF can -> -54 V.", 220, 312, 1.15)
+       "27 k bleeder and a 25 µF · 50 V filter: −54 V.", 220, 312, 1.15)
 
 s.write(OUT, [
-    "Two full channels (Bass, Normal), each with its own Bass/Treble/Volume tone network, mixing through a 470k from each at the node that feeds a long-tailed-pair phase inverter, ahead of a fixed-bias 5881 pair off a solid-state bridge — no rectifier tube.",
-    "The Bass channel runs on through V3 (V3A -> its own Treble control VR6 -> V3B) before it meets the Normal channel at MIX. Heaters, PT primary, ground switch, fuse and standby switch omitted.",
+    "Two full channels (Bass, Normal), each with its own Bass/Treble/Volume tone network, mixing through a 470k from each at the node that feeds a long-tailed-pair phase inverter, ahead of a fixed-bias 5881 pair off a solid-state full-wave supply with no rectifier tube.",
+    "The Bass channel runs on through V3 (V3A -> its own Treble control VR6 -> V3B) before it meets the Normal channel at MIX. The factory drawing also shows these, left out here: the heaters, the mains side with its AC switch, 3 A fuse and ground switch with 0.05 µF · 600 V, the standby switch, the SPKR. jack (whose contact shorts the secondary when the jack is empty), the EXT. SPKR. jack, and the switch contacts on the input jacks.",
 ])
 print(f"wrote {OUT}")

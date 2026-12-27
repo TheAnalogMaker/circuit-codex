@@ -14,13 +14,14 @@ its phase splitter V3B run along the bottom left; the phase inverter V5, the
 dropper chain along the bottom right.
 
 Redrawn from circuit facts — never a trace of a factory drawing. Rails:
-BP1 +456 (6L6GC plates, and the screens and every dropper at the drawing's
-+458 V post-choke node — choke and OT resistance omitted), BC +430 (phase
-inverter, through 4700 1W), BA +260 (both channels, through 56k 1W from BC),
+BR +460 (ahead of the choke; the 6L6GC plates run from it and print +456),
+BP1 +458 (after the choke; the screens and every dropper), choke and OT
+resistance omitted, BC +430 (phase inverter, through 4700 1W), BA +250 (both
+channels, through 56k 1W from BC),
 BV +350 (vibrato pair, through 56k 1W from BP1), BL +275 (oscillator and
 splitter, through a further 56k 1W). -55 V is the fixed-bias line, an ideal
-source in the DC model. Heaters and the standby switch are omitted here (see
-the board drawing).
+source in the DC model. Heaters, the ground switch, the standby switch and the
+input jacks' switch contacts are omitted.
 
 Every dual-triode section states the datasheet unit the layout page's socket
 voltages put it on: V1A pins 6-8 and V1B 1-3; V2A 1-3 (+160 V at pin 1) and
@@ -71,9 +72,10 @@ def tone_stack(y, cc, rs, ct, vrt, vrb, cf, rf, vrv, cbr):
     The network as the A-FJ sheet draws it: the plate feeds the stack through
     CC (.05) to the stack input T; from T, CT (250MM) to the Treble pot's hot
     lug and RS (100k) down to node A, the slope foot, which also carries the
-    Treble pot's cold lug and the Bass pot's hot lug. The Bass control is a
-    DIVIDER from A to ground: CF (.01) bridges its upper section (A to the
-    wiper, node B) and RF (10k) bridges its lower (B to ground). Treble wiper
+    Treble pot's cold lug and the Bass pot's counter-clockwise lug. The Bass
+    control is a DIVIDER from A to ground, its clockwise lug grounded: CF (.01)
+    bridges A to the wiper, node B, and RF (10k) bridges B to ground. Clockwise
+    shorts RF and leaves CF alone on A, which is full bass. Treble wiper
     -> Volume hot lug. Channel 1 alone carries CBR (47MM) from that lug to
     the Volume wiper; neither page draws one on channel 2."""
     tee = y - 7.62 - 3.48
@@ -97,10 +99,11 @@ def tone_stack(y, cc, rs, ct, vrt, vrb, cf, rf, vrv, cbr):
     s.wire(79, ay, 88, ay)
     s.wire(88, ty + 3.81, 88, ay)             # treble cold lug (pin 3) -> node A
     s.junction(88, ay)
-    # Bass pot, mirrored so its wiper faces the capacitor and the foot: pin 1
-    # (hot) on node A, pin 3 (foot) grounded, wiper = node B.
+    # Bass pot, turned half round so its wiper faces the capacitor and the foot:
+    # pin 3 (counter-clockwise) on node A, pin 1 (clockwise) grounded, as the
+    # layout page wires the lugs; wiper = node B.
     bay = ay + 7.62
-    s.sym("POT", vrb, "250k-A", 88, bay, mirror="y", lx=2.4, ly=-1.5)
+    s.sym("POT", vrb, "250k-A", 88, bay, rot=180, lx=2.4, ly=-1.5)
     s.wire(88, ay, 88, bay - 3.81)
     s.gnd(88, bay + 3.81)
     s.sym("C", cf, ".01u", 79, ay + 3.81, lx=-8.6, ly=0.0)   # CF: node A -> node B
@@ -146,10 +149,10 @@ def cathode_pair(x, y, rref, cref, name, bypass="25u 25V", rval="820"):
 
 
 # ============================ TITLE ==================================
-s.note('Rails: BR +460 (ahead of the choke; feeds the 6L6GC plates, printed +456) · BP1 +458 (after the choke; the screens and every dropper), choke and transformer resistance omitted · BC +430 (phase inverter) · BA +260 (both channels) · BV +350 (vibrato pair) · BL +275 (oscillator and splitter) · bias -55 V')
+s.note('Rails: BR +460 (ahead of the choke; feeds the 6L6GC plates, printed +456) · BP1 +458 (after the choke; the screens and every dropper), choke and transformer resistance omitted · BC +430 (phase inverter) · BA +250 (both channels) · BV +350 (vibrato pair) · BL +275 (oscillator and splitter) · bias -55 V')
 s.note('K1 and K2 are the two shared cathode pairs the factory sheet letters C and D: both first stages (V1) sit on one 820 Ω / 25 µF, both second stages (V2) on another.')
 s.note('The vibrato oscillator V3A is drawn in full and excluded from the DC model — a running phase-shift oscillator has no static operating point. The splitter V3B and the vibrato pair V4 are modelled.')
-s.note('Heaters, the standby switch and the second of the two 20 µF reservoir cans are omitted here — see the sources list and the board drawing.')
+s.note('The factory drawing also shows these, left out here: the heaters, the ground switch with 0.05 µF · 600 V, the standby switch ahead of the choke, the second 20 µF reservoir can, and the switch contacts on the input jacks.')
 
 # ============================ CHANNEL 1 (top) =========================
 Y1 = 62
@@ -464,11 +467,13 @@ s.sym("R", "RPRES", "1.5k", NFX, TAP + 7.31, lx=2.8, ly=0.0)
 s.wire(NFX, TAP + 11.12, NFX, FGY)
 s.gnd(NFX, FGY)
 PX = NFX - 8
-s.wire(NFX, TAP, PX + 5.08, TAP)
-s.wire(PX + 5.08, TAP, PX, TAP)
+s.wire(NFX, TAP, PX, TAP)
 s.sym("POT", "VRPRES", "5k-L", PX, TAP + 3.81, lx=-9.6, ly=0.0)
-s.wire(PX + 5.08, TAP + 3.81, PX + 5.08, TAP)
-s.junction(PX + 5.08, TAP)
+# The clockwise end (pin 1) is on the foot node and the wiper is strapped to the
+# counter-clockwise end (pin 3), as the layout page wires the lugs.
+s.wire(PX + 5.08, TAP + 3.81, PX + 5.08, TAP + 7.62)
+s.wire(PX + 5.08, TAP + 7.62, PX, TAP + 7.62)
+s.junction(PX, TAP + 7.62)
 s.sym("C", "CPRES", ".1u 200V", PX, TAP + 11.43, lx=-10.8, ly=0.0)
 s.wire(PX, TAP + 15.24, PX, FGY)
 s.wire(PX, FGY, NFX, FGY)
@@ -543,7 +548,7 @@ for yy, refs, net, ly in ((BY - 16, ("D1", "D2", "D3"), "HT_A", -5.4),
     s.glabel(net, 196, yy, 180)
     s.wire(196, yy, 200.92, yy)
     for k, ref in enumerate(refs):
-        s.sym("DIODE_SS", ref, "1N4007", 206 + 10.16 * k, yy, lx=-2.0, ly=ly)
+        s.sym("DIODE_SS", ref, "Si", 206 + 10.16 * k, yy, lx=-2.0, ly=ly)
     s.wire(206 + 10.16 * 2 + 5.08, yy, 240, yy)
 s.wire(240, BY - 16, 240, BY)
 s.junction(240, BY - 8)
@@ -586,7 +591,7 @@ s.wire(r, BY2, 294, BY2)
 s.text("+460 V", 234, BY - 20, 1.1)
 s.text("+458 V", 266, BY - 9, 1.1)
 
-# mains / AC switch / fuse / pilot lamp
+# mains: the AC switch in one line and the fuse in the other; pilot lamp
 PTX, PTY = 372, 222
 pt = s.pt("TR1", "n/a", PTX, PTY, lx=-6.35, ly=-11.9, tap=True)
 s.wire(pt["tap"][0], pt["tap"][1], pt["tap"][0] + 2, pt["tap"][1])
@@ -594,10 +599,10 @@ s.glabel("HT_TAP", pt["tap"][0] + 2, pt["tap"][1], 0)
 sw_l, sw_r = s.switch("SW1", "AC", 344, PTY - 5.08)
 s.wire(330, PTY - 5.08, sw_l, PTY - 5.08)
 s.glabel("MAINS", 330, PTY - 5.08, 180)
-fl, fr = s.fuse("F1", "3A", 356, PTY - 5.08)
-s.wire(sw_r, PTY - 5.08, fl, PTY - 5.08)
-s.wire(fr, PTY - 5.08, *pt["pri1"])
-s.wire(*pt["pri2"], 330, PTY + 5.08)
+s.wire(sw_r, PTY - 5.08, *pt["pri1"])
+fl, fr = s.fuse("F1", "3A", 344, PTY + 5.08)
+s.wire(330, PTY + 5.08, fl, PTY + 5.08)
+s.wire(fr, PTY + 5.08, *pt["pri2"])
 s.glabel("MAINS N", 330, PTY + 5.08, 180)
 s.wire(*pt["ht_a"], PTX + 20, PTY - 5.08)
 s.glabel("HT_A", PTX + 20, PTY - 5.08, 0)
