@@ -928,7 +928,7 @@
   (junction (at 369.2 63.82) (diameter 1.7) (color 0 0 0 0) (uuid "e914a010-3f75-5305-bd1b-bb7cf9277ed6"))
   (wire (pts (xy 361.2 63.82) (xy 361.2 66.01))
     (stroke (width 0) (type default)) (uuid "5065ce96-7f5b-57cd-83e0-a0a61215d1ea"))
-  (symbol (lib_id "cx:POT") (at 361.2 69.82 0) (unit 1)
+  (symbol (lib_id "cx:POT") (at 361.2 69.82 0) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (uuid "a161ae27-fd04-5013-bdeb-fe6c6c7f9941")
     (property "Reference" "VR3" (at 351.6 66.62 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "250k cut" (at 351.6 69.02 0) (effects (font (size 1.27 1.27)) (justify left))))

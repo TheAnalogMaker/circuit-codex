@@ -41,7 +41,7 @@ items:
   - { ref: C3, part: "Film capacitor", value: "0.1 µF · 200 V", role: "Tone network — follower cathode → the bass branch's first node" }
   - { ref: RBL, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Tone network — the bass branch's first node → ground" }
   - { ref: RTS, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Tone network — the bass branch's first node → the Bass control's wiper" }
-  - { ref: VR4, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Bass — wiper on the bass branch; one end lug to ground, the other through CBS to ground" }
+  - { ref: VR4, part: "Potentiometer (taper not marked on the drawing)", value: "1 MΩ", role: "Bass — wiper on the bass branch; counter-clockwise lug to ground, clockwise lug through CBS to ground, as the layout page draws them" }
   - { ref: CBS, part: "Film capacitor", value: "0.005 µF · 600 V", role: "Tone network — the Bass control's far end lug → ground (printed \".005-600\" on the schematic and \".005 MF. 600 V.\" on the layout)" }
   - { ref: RTO, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Tone network — the Bass control's wiper → the Treble control's wiper, which feeds V4A's grid; strung pot to pot on the layout" }
   - { ref: C4, part: "Mica capacitor", value: "250 pF", role: "Tone network — follower cathode → one end of the Treble control (printed \".00025\" on the schematic and \"250 MMF.\" on the layout)" }

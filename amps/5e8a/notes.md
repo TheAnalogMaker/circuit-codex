@@ -21,7 +21,7 @@ across the bright volume) → 270 kΩ mixers → **V3A** 12AY7 (100 kΩ plate,
 1.5 kΩ / 25 µF cathode) → **V3B cathode follower, DC-coupled** (100 kΩ cathode
 load) → split treble/bass network (250 pF and 0.01 µF around a 1 MΩ treble
 pot; 0.1 µF, 220 kΩ to ground, 10 MΩ back to V3A's grid, 220 kΩ to a 1 MΩ bass
-pot with one end grounded and the other through 0.005 µF to ground, and 220 kΩ to the treble wiper; layout adds
+pot with its counter-clockwise end grounded and its clockwise end through 0.005 µF to ground, and 220 kΩ to the treble wiper; layout adds
 47 pF across the treble pot) → **V4A** 12AX7 driver (100 kΩ plate, 1.5 kΩ
 cathode, 56 kΩ negative feedback and 5 kΩ presence pot with 0.1 µF to ground)
 → 0.02 µF · 600 V → **V4B** split-load cathodyne (56 kΩ plate, 1.5 kΩ + 56 kΩ

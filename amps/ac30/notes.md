@@ -73,7 +73,8 @@ log pot, wired as a variable resistor, in series with a 0.0047 µF capacitor.
 The pair bridges the two output-valve grid lines, after the inverter's 0.15 µF
 coupling capacitors. Turning it up shunts treble differentially between the two phases, so it
 darkens all three channels at once, downstream of everything that makes the
-amplifier distort.
+amplifier distort. OS/065 marks no direction of turn; clockwise for more cut is
+our reading.
 
 **Output.** Four **EL84s** in parallel push-pull, two per phase, each with its own
 1.5 kΩ grid stopper and 100 Ω screen stopper. The two grid lines return to
