@@ -1,22 +1,22 @@
 # Parts list — reference designators match schematic.kicad_sch exactly.
 notes: >-
   This is the plain (non-tremolo) head read off the factory sheet for the tremolo
-  version, the same relationship the corpus's jtm45 entry has with its drawing:
-  the sheet's V2 tremolo valve, its transistor, and the depth network that shunts
-  the V3A grid node are omitted, so the valve numbering follows the drawing and
-  skips V2 (V1 input pair, V3 second stage + cathode follower, V4 phase inverter,
-  V5-V8 the KT66 quartet). The drawing shows four input jacks, two per channel,
-  each with its own 68 kOhm stopper (R1s/R3s channel I into V1A, R2s/R4s channel II
-  into V1B), and hangs each channel's 1 MOhm leak from jack 1's tip (jack 1 = the
-  jack carrying the leak, the lower jack of each pair on the drawing). Capacitor working voltages are NOT given: this drawing prints
-  none for the signal-path parts, and the corpus does not invent ratings. The
-  drawing's own footnote — "all resistors are half watt unless otherwise stated"
-  — supplies the wattage for every resistor the sheet does not letter, including
-  the 8.2 kOhm dropper. The factory sheet numbers almost nothing, so every
-  designator here is the corpus's own; the only parts left without one are those
-  no drawing in this entry places: the power transformer, the two mains/HT fuses
-  and the capacitor paralleling the channel II mixer, whose value the archived
-  scan does not render.
+  version, the same relationship this site's jtm45 entry has with its drawing:
+  the sheet's V2 tremolo valve, its transistor, and the depth network that loads
+  the wiper of the channel I volume are omitted, so the valve numbering follows the
+  drawing and skips V2 (V1 input pair, V3 second stage + cathode follower, V4 phase
+  inverter, V5-V8 the output quartet). The sheet prints no valve types: ECC83 and
+  KT66 come from the other sources cited on this page. The drawing shows four input
+  jacks, two per channel, each with its own 68 kOhm stopper (R1s/R3s channel I into
+  V1A, R2s/R4s channel II into V1B), and hangs each channel's 1 MOhm leak from jack
+  1's tip (jack 1 = the jack carrying the leak, the lower jack of each pair on the
+  drawing). No capacitor working voltages are given, because the drawing prints
+  none. Its own footnote, that all resistors are half watt unless stated, supplies
+  the wattage for every resistor the sheet does not letter, including the 8.2 kOhm
+  dropper. Pot tapers and the resistor and capacitor types (carbon comp, mica, film)
+  are our choices: the drawing prints none. The factory sheet numbers almost
+  nothing, so every designator here is ours. The power transformer and the two
+  fuses carry none.
 items:
   - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Channel I grid stopper, jack 1 (V1A)" }
   - { ref: R3s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Channel I grid stopper, jack 2 (V1A)" }
@@ -27,7 +27,7 @@ items:
   - { ref: RL1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1A plate load" }
   - { ref: RL2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V1B plate load" }
   - { ref: RK1, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "Shared ECC83 input cathode bias" }
-  - { ref: C3,  part: "Electrolytic capacitor", value: "25 µF",      role: "Shared input cathode bypass" }
+  - { ref: C3,  part: "Electrolytic capacitor", value: "250 µF",     role: "Shared input cathode bypass. Printed as three digits, the last one against the capacitor's plate: value probable, not certain" }
   - { ref: C1,  part: "Coupling capacitor",   value: "0.02 µF",      role: "V1A → channel I volume" }
   - { ref: C2,  part: "Coupling capacitor",   value: "0.02 µF",      role: "V1B → channel II volume" }
   - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Channel I volume" }
@@ -35,6 +35,7 @@ items:
   - { ref: C23, part: "Mica capacitor",       value: "100 pF",       role: "Bright cap across the channel II volume (VR2)" }
   - { ref: RM1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Channel I mixer" }
   - { ref: RM2, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Channel II mixer" }
+  - { ref: C24, part: "Mica capacitor",       value: "56 pF",        role: "Across the channel II 270 kΩ mixer (RM2). The marks match the 56 pF on the JTM45 drawing; they are blotted and a decimal point cannot be ruled out: value probable, not certain" }
   - { ref: RL3, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3A plate load" }
   - { ref: RK2, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "V3A cathode bias (unbypassed on this sheet)" }
   - { ref: RKCF, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Cathode-follower load" }
@@ -62,8 +63,8 @@ items:
   - { ref: C10, part: "Coupling capacitor",   value: "0.1 µF",       role: "PI → phase-B output grids (V7/V8)" }
   - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Phase-A output grid leak, from the bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "Phase-B output grid leak, from the bias line" }
-  - { ref: R5s, part: "Carbon comp resistor", value: "15 kΩ · ½ W",  role: "V5 grid stopper (the sheet gives V6's grid no stopper)" }
-  - { ref: R8s, part: "Carbon comp resistor", value: "15 kΩ · ½ W",  role: "V8 grid stopper (the sheet gives V7's grid no stopper)" }
+  - { ref: R5s, part: "Carbon comp resistor", value: "15 kΩ · ½ W",  role: "V5 grid stopper (the sheet gives V6's grid no stopper). Printed as a 1 and a 5 with a gap between them and no visible decimal point, so it could be 15 kΩ or 1.5 kΩ: value not certain" }
+  - { ref: R8s, part: "Carbon comp resistor", value: "15 kΩ · ½ W",  role: "V8 grid stopper (the sheet gives V7's grid no stopper). Could be 15 kΩ or 1.5 kΩ, as R5s: value not certain" }
   - { ref: RS1, part: "Carbon comp resistor", value: "1 kΩ · 5 W",   role: "V5 screen resistor" }
   - { ref: RS2, part: "Carbon comp resistor", value: "1 kΩ · 5 W",   role: "V6 screen resistor" }
   - { ref: RS3, part: "Carbon comp resistor", value: "1 kΩ · 5 W",   role: "V7 screen resistor" }
@@ -75,8 +76,9 @@ items:
   - { ref: C14, part: "Electrolytic capacitor", value: "32 µF",      role: "HT reservoir, series pair 1 (lower)" }
   - { ref: C15, part: "Electrolytic capacitor", value: "32 µF",      role: "HT reservoir, series pair 2 (upper)" }
   - { ref: C16, part: "Electrolytic capacitor", value: "32 µF",      role: "HT reservoir, series pair 2 (lower)" }
-  - { ref: C17, part: "Electrolytic capacitor", value: "32 µF",      role: "HT reservoir, series pair 3 (upper)" }
-  - { ref: C18, part: "Electrolytic capacitor", value: "32 µF",      role: "HT reservoir, series pair 3 (lower)" }
+  - { ref: C17, part: "Electrolytic capacitor", value: "32 µF",      role: "KT66 screen node, after the choke, series pair 3 (upper)" }
+  - { ref: C18, part: "Electrolytic capacitor", value: "32 µF",      role: "KT66 screen node, after the choke, series pair 3 (lower)" }
+  - { ref: C25, part: "Film capacitor",       value: "0.5 µF",       role: "HT bypass, rectifier output to ground, ahead of the standby switch. The decimal point is lost on the scan, so 0.05 µF cannot be ruled out: value probable, not certain" }
   - { ref: C19, part: "Electrolytic capacitor", value: "32 µF",      role: "Phase-inverter rail filter" }
   - { ref: C20, part: "Electrolytic capacitor", value: "16 µF",      role: "Preamp rail filter" }
   - { ref: D1,  part: "Rectifier diode",      value: "IS107",        role: "HT rectifier, arm A (three in series; the sheet letters them 'DIODES IS107')" }
@@ -85,11 +87,11 @@ items:
   - { ref: D4,  part: "Rectifier diode",      value: "IS107",        role: "HT rectifier, arm B (three in series; the sheet letters them 'DIODES IS107')" }
   - { ref: D5,  part: "Rectifier diode",      value: "IS107",        role: "HT rectifier, arm B (three in series; the sheet letters them 'DIODES IS107')" }
   - { ref: D6,  part: "Rectifier diode",      value: "IS107",        role: "HT rectifier, arm B (three in series; the sheet letters them 'DIODES IS107')" }
-  - { ref: D7,  part: "Rectifier diode",      value: "IS107",        role: "Bias supply rectifier" }
-  - { ref: VR6, part: "Trimmer potentiometer", value: "470 kΩ",      role: "Bias trim" }
-  - { ref: RB1, part: "Carbon comp resistor", value: "150 kΩ · ½ W", role: "Bias supply series resistor" }
-  - { ref: RB2, part: "Carbon comp resistor", value: "56 kΩ · ½ W",  role: "Bias divider to ground" }
-  - { ref: RB3, part: "Carbon comp resistor", value: "16 kΩ · ½ W",  role: "Bias filter series resistor" }
+  - { ref: D7,  part: "Rectifier diode",      value: "not printed",  role: "Bias supply rectifier (the IS107 lettering stands beside the two HT strings only)" }
+  - { ref: RB4, part: "Carbon comp resistor", value: "470 kΩ · ½ W", role: "Bias trim: an optional fixed resistor across RB1. Drawn dashed on the factory sheet and lettered 470K trim, with no wiper" }
+  - { ref: RB1, part: "Carbon comp resistor", value: "150 kΩ · ½ W", role: "Bias supply series resistor, marked A O T on the sheet (adjust on test)" }
+  - { ref: RB2, part: "Carbon comp resistor", value: "56 kΩ · ½ W",  role: "Bias divider, grid-line node to ground" }
+  - { ref: RB3, part: "Carbon comp resistor", value: "16 kΩ · ½ W",  role: "Bias filter series resistor. The second digit is blotted (5, 6 or 8): value probable, not certain" }
   - { ref: C21, part: "Electrolytic capacitor", value: "8 µF",       role: "Bias filter (supply side)" }
   - { ref: C22, part: "Electrolytic capacitor", value: "8 µF",       role: "Bias filter (grid-line side)" }
   - { ref: V1,  part: "Preamp tube",          value: "ECC83 (12AX7)", role: "Both input stages (V1A/V1B)" }
@@ -99,8 +101,8 @@ items:
   - { ref: V6,  part: "Power tube",           value: "KT66",          role: "Parallel push-pull output, phase A" }
   - { ref: V7,  part: "Power tube",           value: "KT66",          role: "Parallel push-pull output, phase B" }
   - { ref: V8,  part: "Power tube",           value: "KT66",          role: "Parallel push-pull output, phase B" }
-  - { ref: T1,  part: "Output transformer",   value: "Push-pull, 4x KT66 primary", role: "Output to the speaker; secondary leads lettered on the sheet — blue 100 V line, white 16 Ω, yellow 8 Ω, orange common" }
-  - { ref: "—", part: "Power transformer",    value: "110/250 V universal primary · HT + 6.3 V heaters", role: "HT and heater supply" }
-  - { ref: "—", part: "Film capacitor",       value: "value illegible on the archived scan", role: "Capacitor drawn in parallel with the channel II mixer RM2 (annotation only)" }
-  - { ref: "—", part: "Fuse",                 value: "2 A slow-blow", role: "Mains fuse" }
-  - { ref: "—", part: "Fuse",                 value: "1 A slow-blow", role: "HT centre-tap fuse" }
+  - { ref: T1,  part: "Output transformer",   value: "Push-pull, 4x KT66 primary", role: "Output to the speaker; secondary leads lettered on the sheet — blue 100 V line, yellow 8 Ω, orange common; the 16 Ω lead's colour is not legible" }
+  - { ref: "—", part: "Power transformer",    value: "110/250 V universal primary · centre-tapped HT · 6.3 V centre-tapped heaters", role: "HT and heater supply (heater centre tap to chassis)" }
+
+  - { ref: "—", part: "Fuse",                 value: "2 A slow-blow", role: "Mains fuse (not drawn on our schematic or board)" }
+  - { ref: "—", part: "Fuse",                 value: "1 A slow-blow", role: "HT centre-tap fuse (not drawn on our schematic or board)" }

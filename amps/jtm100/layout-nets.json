@@ -4,16 +4,16 @@
  "amp": "jtm100",
  "wiring_claim_verified": true,
  "dc_gate_passes": true,
- "heaters_established": false,
- "heater_pairs": 8,
+ "heaters_established": true,
+ "heater_pairs": 0,
  "coverage": {
-  "nets": 54,
+  "nets": 56,
   "proved_dc": 32,
-  "proved_heater": 0,
+  "proved_heater": 2,
   "not_proved": 22,
-  "runs": 127,
-  "runs_with_net": 118,
-  "runs_proved": 90
+  "runs": 138,
+  "runs_with_net": 138,
+  "runs_proved": 111
  },
  "nets": {
   "0": {
@@ -328,6 +328,14 @@
    "heater": false,
    "omits_heater_wiring": false
   },
+  "~C24.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "outside-dc",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
   "~C4.b": {
    "node": null,
    "drawn_nets_for_node": null,
@@ -424,6 +432,22 @@
    "heater": false,
    "omits_heater_wiring": false
   },
+  "~PT.h1": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
+   "omits_heater_wiring": false
+  },
+  "~PT.h2": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
+   "omits_heater_wiring": false
+  },
   "~RM1.a": {
    "node": null,
    "drawn_nets_for_node": null,
@@ -432,15 +456,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "~RM2.a": {
-   "node": null,
-   "drawn_nets_for_node": null,
-   "proof": null,
-   "why": "outside-dc",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "~VR4.lug1": {
+  "~VR4.lug2": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,

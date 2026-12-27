@@ -21,9 +21,9 @@ other common name, JTM45/100.
 
 Four jacks across two channels (a 68 kΩ stopper per jack, each channel's 1 MΩ
 leak at its jack-1 tip) → **V1** ECC83
-(100 kΩ plates, one shared 820 Ω cathode with a 25 µF bypass) → 0.02 µF
+(100 kΩ plates, one shared 820 Ω cathode with a 250 µF bypass) → 0.02 µF
 couplers → 1 MΩ volume pots (100 pF bright cap across the second) → 270 kΩ
-mixers → **V3A** ECC83 (100 kΩ plate, unbypassed 820 Ω cathode) → **V3B
+mixers, the second one bridged by a small capacitor (probably 56 pF) → **V3A** ECC83 (100 kΩ plate, unbypassed 820 Ω cathode) → **V3B
 cathode follower, DC-coupled** (100 kΩ load) → TMB stack (56 kΩ slope; 270 pF,
 0.02 µF and 0.02 µF; 250 kΩ / 1 MΩ / 25 kΩ pots) → 0.02 µF → **long-tailed-pair
 PI**: 82 kΩ and 100 kΩ plates, 47 pF across them, 470 Ω from the joined cathodes
@@ -31,18 +31,28 @@ to the tail junction where both 1 MΩ leaks return, then 10 kΩ down to the
 presence pot → 0.1 µF couplers onto two phase nodes, each with a 220 kΩ grid
 leak to the bias line → **four KT66s**, 1 kΩ · 5 W screen stoppers on all four →
 output transformer, whose secondary leads the sheet letters by colour — blue for
-a 100 V line tap, white 16 Ω, yellow 8 Ω, orange common — with 27 kΩ of negative
-feedback from the 16 Ω tap.
+a 100 V line tap, yellow 8 Ω, orange common, and a 16 Ω lead whose colour is not
+legible, with 27 kΩ of negative feedback from the 16 Ω tap.
 
 Power: a universal-primary mains transformer (110/250 V), two arms of three
-series silicon diodes and a standby switch into a reservoir of three series
-32 µF pairs — a 2 A slow-blow fuse in the mains lead, a 1 A slow-blow in the HT
-centre-tap return — **560 V**, feeding the output plates
-through the transformer primary. A **20 H choke** takes that to the **559 V**
-screen node; 8.2 kΩ and a 32 µF drop to the **470 V** inverter rail; 10 kΩ · 1 W
-and 16 µF drop again to the **390 V** preamp rail. The negative grid bias has
-its own diode, a 470 kΩ trim, 150 kΩ, a 56 kΩ / 16 kΩ divider and two 8 µF
-filters, and the drawing circles **−65/−66 V** at it.
+series silicon diodes with a small capacitor to ground (probably 0.5 µF) at their
+output, and a standby switch into a reservoir of two series 32 µF pairs:
+**560 V**, feeding the output plates through the transformer primary. A **20 H
+choke** takes that to the **559 V** screen node, which has a third series 32 µF
+pair; 8.2 kΩ and a 32 µF drop to the **470 V** inverter rail; 10 kΩ · 1 W and
+16 µF drop again to the **390 V** preamp rail. The negative grid bias has its own
+diode, fed through a 150 kΩ marked for adjustment on test. A 470 kΩ "trim"
+resistor is drawn dashed across that 150 kΩ: an optional fixed part, not a
+control. After the diode come an 8 µF filter, a series resistor (probably 16 kΩ)
+and the grid-line node, which has a 56 kΩ to ground and a second 8 µF. The
+drawing circles **−65/−66 V** there.
+
+Our schematic and board leave out some things the drawing shows: the switch
+contacts on the input jacks (the upper jack's to the lower jack's tip, the lower
+jack's to ground), the standby switch, the 1 A slow-blow fuse between the HT
+centre tap and ground, the 2 A slow-blow mains fuse, the mains switch, the voltage
+selector and the earth. The drawing shows no pilot lamp and prints no valve types.
+KT66 is the type the schematic archive gives for the early JTM100s.
 
 ## Two things the drawing does that a tidy redrawing would not
 
@@ -61,7 +71,8 @@ the sheet draws plainly and a redrawing can easily lose.
 
 **Only half the output valves get a grid stopper.** Each phase node feeds one
 valve through a 15 kΩ stopper and the other valve's grid directly off the node —
-V5 and V8 stoppered, V6 and V7 not. That is what the sheet draws, at every
+V5 and V8 stoppered, V6 and V7 not. (The value prints as a 1 and a 5 with a gap
+between them and no visible decimal point, so 1.5 kΩ is also possible.) That is what the sheet draws, at every
 zoom level, and it is reproduced rather than symmetrised. It costs nothing at
 DC (no grid current, so all four grids sit on the bias line either way) and it
 is exactly the sort of detail a redrawing quietly "fixes" into something the
@@ -80,7 +91,10 @@ model 1987.
 ## The tone network, as the drawing wires it
 
 The stack is the JTM45's, value for value: 56 kΩ slope resistor,
-270 pF across the treble pot, 250 kΩ treble, 1 MΩ bass, 25 kΩ middle. Both the bass and the middle capacitor are **0.02 µF**. The later cataloged 1959 drawing
+270 pF across the treble pot, 250 kΩ treble, 1 MΩ bass, 25 kΩ middle. Both the bass and the middle capacitor are **0.02 µF**. The drawing straps the
+bass pot's wiper to the end at the middle control and marks no clockwise end on
+any control. The directions on our drawings are our reading: clockwise is louder,
+and more treble, bass, middle and presence. The later cataloged 1959 drawing
 replaces the whole front of the stack with 500 pF and 33 kΩ; that change is not
 in this sheet.
 
@@ -108,11 +122,18 @@ no screen current here at all, so the 1 kΩ stoppers show no drop and the screen
 nodes read exactly the rail), but output valves that simulate at 160%
 of their rating show the model is out of its range here.
 
-The second is the chart's own two silent cells. The inverter grids are printed
-as "+" rather than a number, and the KT66 control-grid cell is a hand-lettered
-range that the archived scan does not render legibly, so the modelled bias comes
-from the schematic's circled −65/−66 V instead of from the chart. Both nodes are
+The second is two cells of the chart. The inverter grids are printed as "+"
+rather than a number, and the output valves' control-grid cell is a hand-lettered
+range, probably "−64 to −80" with two blotted digits. The modelled bias comes from
+the schematic's circled −65/−66 V, which that range allows. Both nodes are
 reported informationally rather than gated.
+
+The chart also gives the pins. It puts V3A on pins 1, 2 and 3 of its socket and
+the cathode follower on pins 6, 7 and 8, and it lists the heaters at pins 4 and 5
+together and pin 9 on the small valves, pins 2 and 7 on the output valves, from a
+winding whose centre tap is on the chassis. It prints 310 V and 300 V for the two
+inverter plates without saying which half is which; we put the 82 kΩ side on
+pins 1, 2 and 3. The two halves of V1 read the same, so their pins are our choice.
 
 ## A naming note
 
@@ -120,7 +141,7 @@ The title block reads "BASIC SCHEMATIC FOR MARSHALL 100 WATT SUPER TREM AMP /
 TYPE 1959T", and it is the tremolo version of the head — the same relationship
 this site's `jtm45` page has to its own factory sheet, which is likewise a
 trem drawing read for the plain head. The sheet's V2 tremolo valve and the
-transistor-driven depth network that shunts the V3A grid node are omitted here,
+transistor-driven depth network that loads the channel I volume's wiper are omitted here,
 which is why the valve numbering skips from V1 to V3. The circuit is filed under
 the era designation the schematic archives use for the 1965–67 100-watt heads,
 JTM100, because the bare `1959` designation belongs to the cataloged EL34 head
