@@ -36,6 +36,10 @@ Tremolo is a phase-shift oscillator on the other half of that 12AX7, driving a C
 
 The PEC packs are drawn as dashed outlines of discrete parts. The factory sheet letters the values and the pin numbers, and does not letter designators on those internals; this page assigns sequential numbers and says so in the parts list. The lamp/LDR is a sealed optical module: it is drawn and listed, and it is not given a SPICE model. The reverb tank is drawn as the 'C' UNIT with IN and OUT terminals. Heaters, the hum-balance pot, the polarity switch and the mains side are listed and not simulated.
 
+The drawing marks no clockwise end on any control, so the directions in our schematic are our reading: clockwise gives more volume, bass, treble and reverb, a deeper Intensity and a faster Speed.
+
+The polarity switch connects C24, a 0.047 µF · 1000 V capacitor to ground, to either mains lead. It predates grounded three-wire practice. Do not build it.
+
 No board layout is published with this drawing, so this page has no layout drawing.
 
 ## Operating point

@@ -7,7 +7,7 @@ already on the site when they were compared.
 
 1. An AI reader transcribed each amp's drawing without opening our files.
 2. The same reader then compared that transcript with our schematic, board drawing, parts list, netlist,
-   voltages and text.
+   voltages and text. For the G-12 and the GA-8, a second AI pass made that comparison.
 3. The largest corrections were checked on the factory drawing again, separately.
 4. The findings that held were fixed, and every automatic check was run.
 
@@ -185,6 +185,27 @@ Fixed: the page described its source wrongly and did not say which of the FAC co
 circuit was right.
 
 Open: the control directions are our reading.
+
+### G-12 (Ampeg schematic dated 6-68, no layout)
+
+Fixed:
+
+- On V4, V5, V6 and V7 the two halves of each tube had each other's pin numbers. The halves are alike, so the
+  circuit worked the same either way.
+- The polarity switch had one position. It connects its capacitor to either mains lead.
+- The Intensity and Speed controls ran backwards. The drawing marks no clockwise end, so the directions are our
+  reading.
+
+Open: the first 500 pF capacitor's part number is worn away, and the drawing gives switch SW8 no name.
+
+### GA-8 Gibsonette (Gibson schematic, no layout)
+
+Fixed: the page joined both input resistors to both jacks at all times. The jacks switch: a guitar in input 1 alone
+drives both resistors, and a guitar in input 2 drives only its own. The page also showed one speaker lead grounded,
+which the drawing does not.
+
+Open: the drawing leaves two joints in the output stage unmarked, and the page says how we read them. The control
+directions are our reading.
 
 ## DR103: compared, but not with a factory drawing
 

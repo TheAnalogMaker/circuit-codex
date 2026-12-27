@@ -23,9 +23,8 @@ RAILS. B+1 is the reservoir at the rectifier (the drawing marks it 350 v), B+2
 the output-transformer node below the 500 Ω dropper, B+3 the screen node below
 the 10 kΩ (marked 250 v), B+4 the preamp rail below the 22 kΩ (marked 240 v).
 
-Heaters, the transformer's filament and heater windings, the pilot lamp, the
-jack contacts and the mains side beyond the transformer are the annotation
-layer — see bom.yaml and notes.md.
+Heaters, the transformer's filament and heater windings, the pilot lamp and
+the mains side beyond the transformer are the annotation layer — see bom.yaml and notes.md.
 
 The drawing letters NO reference designators, on the bottles or the passives, so
 the designators here are this corpus's own (functional: RL plate load, RK
@@ -61,37 +60,47 @@ s.note("Heaters, the transformer's rectifier-filament and heater windings, the "
        "supply leaves from its filament; it is drawn as two diodes with one "
        "cathode node. Do not build the mains side as the factory sheet draws "
        "it; it predates grounded three-wire practice.")
-s.note("Both input jacks are drawn with switching contacts. Input 1's grounds "
-       "its tip when nothing is plugged in. Input 2's tip, its contact and the "
-       "lead from input 1 all meet at one joint ahead of the second 82 kΩ. The "
-       "contacts are not drawn on this sheet.")
+s.note("Both jacks switch. With nothing plugged in, input 1's contact grounds "
+       "its tip and input 2's contact joins its tip to input 1's. A guitar in "
+       "input 1 alone drives both 82 kΩ; in input 2 it drives one, and input 1 "
+       "grounds the other.")
 s.note("The factory drawing lets V2's grid lead cross the coupler's lead with "
        "no dot. It is drawn joined here: apart, V2 has no signal and V3's grid "
-       "no path to ground.")
+       "no path to ground. V3's plate lead stops just short of the transformer "
+       "lead there; it is joined here too.")
 s.note("Designators are this archive's own; the factory drawing letters none. "
        "RL is a plate load, RK a cathode resistor, RD a rail dropper, CF a "
        "filter can.")
 
 # ============================ INPUTS + V1A ===========================
 s.caption("First stage — half the 12AX7 on a 100 kΩ load, cathode bypassed", 14, 60, 1.6)
-s.glabel("INPUT 1", 16, 92, 180)
-s.glabel("INPUT 2", 16, 104, 180)
-s.wire(16, 92, 34, 92)
-s.wire(16, 104, 34, 104)
-s.wire(34, 92, 34, 104)
-s.junction(34, 92)
-s.junction(34, 104)
-# One 1 MΩ leak at the jack end; each 82 kΩ runs from that joint to the grid.
-s.sym("R", "RG1", "1M", 34, 107.81)
-s.gnd(34, 111.62)
-l, r = s.series_h("R", "RIN1", "82k", 48, 92)
-s.wire(34, 92, l, 92)
+# Input 1: the contact rests on the tip and grounds it. Input 2: the contact's
+# lead goes to input 1's tip, and crosses input 2's own tip lead without joining.
+j1 = s.jack_sw("J1", "input 1", 10, 94.54, mirror=True, lx=-6.0, ly=-6.4)
+j2 = s.jack_sw("J2", "input 2", 10, 114.54, mirror=True, lx=-6.0, ly=-6.4)
+s.wire(j1["norm"][0], j1["norm"][1], 22, j1["norm"][1])
+s.wire(j1["sleeve"][0], j1["sleeve"][1], 22, j1["sleeve"][1])
+s.wire(22, j1["norm"][1], 22, 101)
+s.junction(22, j1["sleeve"][1])
+s.gnd(22, 101)
+s.wire(j2["sleeve"][0], j2["sleeve"][1], 22, j2["sleeve"][1])
+s.wire(22, j2["sleeve"][1], 22, 121)
+s.gnd(22, 121)
+# One 1 MΩ leak, at input 1's tip.
+s.sym("R", "RG1", "1M", 32, 95.81)
+s.gnd(32, 99.62)
+s.junction(32, 92)
+l, r = s.series_h("R", "RIN1", "82k", 50, 92)
+s.wire(j1["tip"][0], 92, l, 92)
 s.wire(r, 92, 62, 92)
-l, r = s.series_h("R", "RIN2", "82k", 48, 104)
-s.wire(34, 104, l, 104)
-s.wire(r, 104, 62, 104)
-s.wire(62, 92, 62, 104)
+l, r = s.series_h("R", "RIN2", "82k", 50, 112)
+s.wire(j2["tip"][0], 112, l, 112)
+s.wire(r, 112, 62, 112)
+s.wire(62, 92, 62, 112)
 s.junction(62, 98)
+s.wire(j2["norm"][0], j2["norm"][1], 41, j2["norm"][1])
+s.wire(41, j2["norm"][1], 41, 92)
+s.junction(41, 92)
 
 v1a = s.triode("V1A", "12AX7", 76, 98)
 s.wire(62, 98, v1a["g"][0], 98)
@@ -121,7 +130,9 @@ s.gnd(124, 103)
 # Tone: the WIPER sits on the coupler's output. One end of the track bleeds to
 # ground through 0.0047 µF; the other reaches the volume wiper through 500 pF.
 TY = 124.0
-s.sym("POT", "VR2", "1M tone", 112, TY, rot=90, lx=-7.0, ly=4.6, label_rot=0)
+# The sheet marks no clockwise end; pin 1 (clockwise) is the 500 pF end, so
+# turning up is brighter.
+s.sym("POT", "VR2", "1M tone", 112, TY, rot=90, mirror="x", lx=-7.0, ly=4.6, label_rot=0)
 s.wire(112, TEE, 112, TY - 5.08)
 s.wire(108.19, TY, 98, TY)
 s.sym("C", "CT1", ".0047u", 98, TY + 3.81)
@@ -199,7 +210,7 @@ s.glabel("B+2", 260, 100, 270)
 s.wire(t2["sec_h"][0], t2["sec_h"][1], 286, t2["sec_h"][1])
 s.glabel("SPKR", 286, t2["sec_h"][1], 0)
 s.wire(t2["sec_c"][0], t2["sec_c"][1], 286, t2["sec_c"][1])
-s.glabel("GND", 286, t2["sec_c"][1], 0)
+s.glabel("SPKR RTN", 286, t2["sec_c"][1], 0)
 
 # ============================ POWER SUPPLY ===========================
 s.caption("Power supply — 5Y3GT into a 20 µF reservoir, then 500 Ω, 10 kΩ and "

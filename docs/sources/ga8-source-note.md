@@ -84,6 +84,15 @@ The other reading is falsified by the circuit: unjoined, the first 6V6 has a
 220 kΩ grid resistor and no signal, and the second 6V6's grid has no DC path to
 ground. A draws the same node with dots, which agrees but is not the basis.
 
+B also leaves a small gap between the second 6V6's plate lead and the lead from
+the top of the output transformer. The entry reads the two as one connection.
+
+## The input jacks
+
+B draws both jacks with switching contacts. Input 1's contact grounds its tip.
+Input 2's contact joins its tip to input 1's tip, by a lead that hops over input
+2's own tip lead. An earlier version of this note read that hop as a joint.
+
 ## Where each fact on B was read
 
 Positions are crop boxes (left, top, right, bottom) on a 400 pixels-per-inch
@@ -92,7 +101,7 @@ render of drawing B, 4673 × 3306 pixels.
 | Fact | Crop box |
 |---|---|
 | Inputs, both 82 kΩ, the 1 MΩ, first triode, 1.5 kΩ and 20 µF, "160v", "1.2v" | 340, 1020, 1290, 1600 |
-| Jack contacts and the joint ahead of the second 82 kΩ | 400, 1150, 780, 1560 |
+| Jack contacts, and the hop where input 2's contact lead crosses its tip lead | 400, 1150, 780, 1560 |
 | First 100 kΩ, 0.022 µF, "1M AUD.", "1M LIN.", ".0047", "500 µµF" | 1060, 1020, 1930, 1870 |
 | Second triode, 1.5 kΩ with no bypass, second 100 kΩ, 0.022 µF, "160v", "1.2v" | 1900, 1020, 2700, 1600 |
 | 220 kΩ, 470 Ω, 200 Ω and 20 µF, and the undotted crossing | 2850, 1050, 3450, 1750 |
@@ -125,9 +134,6 @@ first is heavier but shows the same foot. B reads 1.2 at both.
 
 - **Dates.** Both A and B are undated. The entry's 1954–1961 bracket is
   Radiomuseum's for the tone-control model, printed there with a question mark.
-- **The input jacks.** B draws both jacks with switching contacts and brings
-  input 2's tip, its contact and the lead from input 1 to one joint. The entry
-  records that as drawn and does not model the contacts.
 - **Board layout.** No factory layout drawing was located, so the entry has no
   layout and no machine-checked heater declaration. B shows the heater winding
   with one end grounded, the other arrowed "HTRS.", and the pilot lamp across

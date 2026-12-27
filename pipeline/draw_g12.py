@@ -100,7 +100,7 @@ def channel(Y, R, tremolo=False):
     s.sym("R", R["Rg"], "5.6M", 46, Y + 10.81, lx=2.4, ly=-0.8)
     s.gnd(46, Y + 14.62)
 
-    ta = s.triode(R["Va"], "12AX7", 62, Y, unit=1)
+    ta = s.triode(R["Va"], "12AX7", 62, Y, unit=2)
     s.wire(46, Y, ta["g"][0], Y)
     s.wire(62, ta["p"][1], 62, tee1)
     s.junction(62, tee1)
@@ -127,7 +127,7 @@ def channel(Y, R, tremolo=False):
     s.wire(99.08, gy, 140, gy)
     s.junction(140, gy)
 
-    tb = s.triode(R["Vb"], "12AX7", 156, gy, unit=2)
+    tb = s.triode(R["Vb"], "12AX7", 156, gy, unit=1)
     s.wire(140, gy, tb["g"][0], gy)
     s.wire(156, tb["p"][1], 156, tee2)
     s.junction(156, tee2)
@@ -146,7 +146,9 @@ def channel(Y, R, tremolo=False):
         s.junction(196, tee2)
         s.glabel("X", 196, tee2 - 6, 90)
         s.wire(196, tee2, 196, tee2 - 6)
-        s.sym("POT", "VR7", "4M-L", 196, tee2 + 3.81, lx=-12.0, ly=6.6)
+        # The sheet marks no clockwise end. Pin 1 (clockwise) is the strapped I/Y
+        # end, so turning up leaves more track across the LDR: deeper tremolo.
+        s.sym("POT", "VR7", "4M-L", 196, tee2 + 3.81, mirror="x", lx=-12.0, ly=6.6)
         iy = tee2 + 7.62
         s.junction(196, iy)
         # Wiper strapped to the I/Y lug, routed clear of the pot body.
@@ -353,7 +355,7 @@ RY = 268
 s.caption("Reverb — V6 6CG7 from channel 1, tank, V7A recovery.", 8, 232, 1.4)
 s.glabel("TO", 16, RY, 180)
 s.wire(16, RY, 28.38, RY)
-v6a = s.triode("V6A", "6CG7", 36, RY, unit=1)
+v6a = s.triode("V6A", "6CG7", 36, RY, unit=2)
 s.wire(28.38, RY, v6a["g"][0], RY)
 s.wire(36, v6a["p"][1], 36, RY - 16)
 s.junction(36, RY - 16)
@@ -370,7 +372,7 @@ s.wire(68, RY - 16, 68, RY)
 s.junction(68, RY)
 s.sym("R", "R47", "47k", 68, RY + 3.81)
 s.gnd(68, RY + 7.62)
-v6b = s.triode("V6B", "6CG7", 84, RY, unit=2)
+v6b = s.triode("V6B", "6CG7", 84, RY, unit=1)
 s.wire(68, RY, v6b["g"][0], RY)
 s.wire(84, v6b["p"][1], 84, RY - 16)
 s.junction(84, RY - 16)
@@ -409,7 +411,7 @@ s.wire(188, RY, 200, RY)
 s.junction(200, RY)
 l, r = s.series_h("R", "R50", "10k", 208, RY)
 s.wire(200, RY, l, RY)
-v7a = s.triode("V7A", "12AX7", 220, RY, unit=2)
+v7a = s.triode("V7A", "12AX7", 220, RY, unit=1)
 s.wire(r, RY, v7a["g"][0], RY)
 s.wire(220, v7a["k"][1], 220, RY + 12)
 s.junction(220, RY + 12)
@@ -452,7 +454,7 @@ s.junction(MIX, GY)
 # ===================== tremolo =======================================
 TY = 268
 s.caption("Tremolo — V7B oscillator, CL1110-M lamp, after-beat.", 390, TY - 44, 1.4)
-v7b = s.triode("V7B", "12AX7", 410, TY, unit=1)
+v7b = s.triode("V7B", "12AX7", 410, TY, unit=2)
 s.wire(410, v7b["p"][1], 410, TY - 16)
 s.junction(410, TY - 16)
 s.sym("R", "R56", "470k", 410, TY - 19.81)
@@ -482,8 +484,9 @@ s.wire(r, TY - 16, 474, TY - 16)
 s.junction(474, TY - 16)
 s.sym("R", "R61", "120k", 474, TY - 12.19)
 s.wire(474, TY - 8.38, 474, TY - 4)
-# Speed rheostat: wiper from R61, foot grounded, top lug open.
-s.sym("POT", "VR8", "500k-L", 474, TY, lx=-11, ly=4)
+# Speed rheostat: wiper from R61, foot grounded, top lug open. The sheet marks
+# no clockwise end; pin 1 (clockwise) is the grounded foot, so turning up is faster.
+s.sym("POT", "VR8", "500k-L", 474, TY, mirror="x", lx=-11, ly=4)
 # Wiper feed stays off the pot column so it cannot land on the open top lug.
 s.wire(474, TY - 8.38, 474, TY - 6)
 s.wire(474, TY - 6, 484, TY - 6)
@@ -536,6 +539,9 @@ fl, fr = s.fuse("F1", "3A", 28, PY)
 s.wire(4, PY, fl, PY)
 swl, swr = s.switch("SW7", "SPST", 48, PY)
 s.wire(fr, PY, swl, PY)
+s.junction(38, PY)
+s.wire(38, PY, 38, PY - 5)
+s.glabel("AC FUSED", 38, PY - 5, 90)
 pt = s.pt("T1", "PT", 84, PY + 6)
 s.wire(swr, PY, pt["pri1"][0], PY)
 s.wire(pt["pri1"][0], PY, pt["pri1"][0], pt["pri1"][1])
@@ -626,10 +632,13 @@ s.gnd(280, PY + 23.62)
 s.glabel("E", 280, PY + 11, 90)
 s.wire(280, PY + 11, 280, PY + 16)
 
-s.glabel("AC N", 4, PY + 28, 180)
-swl, swr = s.switch("SW6", "SPDT", 28, PY + 28)
-s.wire(4, PY + 28, swl, PY + 28)
-s.wire(swr, PY + 28, 44, PY + 28)
+# Polarity: the pole goes to C24. One throw is the RED/BLK mains lead, where the
+# sheet draws the blade resting; the other is the joint between the fuse and SW7.
+sw6 = s.switch_throws("SW6", "SPDT", 28, PY + 28, throws=2, mirror=True)
+for lab, (tx_, ty_) in zip(("AC N", "AC FUSED"), sw6["throws"]):
+    s.wire(tx_, ty_, 16, ty_)
+    s.glabel(lab, 16, ty_, 180)
+s.wire(sw6["pole"][0], PY + 28, 44, PY + 28)
 s.sym("C", "C24", ".047u 1000V", 44, PY + 31.81)
 s.gnd(44, PY + 35.62)
 

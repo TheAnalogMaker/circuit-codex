@@ -61,8 +61,8 @@ test('a factory comparison comes only from its record, and says when the circuit
   assert.equal(factoryComparison('x2', r(false)), null);
   const published = loadVerificationReports()['source-reviews'].reviews;
   for (const a of amps) assert.equal(comparedFact(a.id).ok || comparedFact(a.id).label.endsWith('changed since'), a.id in published, a.id);
-  // G-12 passes the chart gate, but nobody has compared it: the two never merge
-  assert.equal(comparedFact('g12').ok, false);
+  // DR103 was checked against a published redraw, not a factory drawing, so it has no record
+  assert.equal(comparedFact('dr103').ok, false);
 });
 test('a voltage label claims a match only when every published voltage was compared and fits', () => {
   const n = { gated:true, disputed:false, chart:100, sim:101, within:true };

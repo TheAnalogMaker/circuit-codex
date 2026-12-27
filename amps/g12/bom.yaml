@@ -41,7 +41,7 @@ items:
   - { ref: R42, part: "Power resistor", value: "1 kΩ · 10 W", role: "Rail A to rail C" }
   - { ref: R43, part: "Power resistor", value: "10 kΩ · 2 W", role: "Rail C to rail D" }
   - { ref: R44, part: "Power resistor", value: "10 kΩ · 1 W", role: "Rail D to preamp rail E" }
-  - { ref: C24, part: "Film capacitor", value: "0.047 µF · 1000 V", role: "Polarity-switch capacitor from the chassis switch network to ground" }
+  - { ref: C24, part: "Film capacitor", value: "0.047 µF · 1000 V", role: "Polarity-switch capacitor, from the switch's common contact to ground" }
   - { ref: VR10, part: "Potentiometer", value: "100 Ω", role: "Hum balance across the heater winding, wiper to chassis. The sheet prints 100Ω and HUM CONT. with no taper (every other pot on it is lettered LIN or LOG)" }
   # --- channel 1 ---
   - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Channel 1 Bright input" }
@@ -60,7 +60,7 @@ items:
   - { ref: R9, part: "Carbon comp resistor", value: "3.3 kΩ", role: "V5B cathode" }
   - { ref: C7, part: "Capacitor", value: "0.1 µF · 250 V", role: "V5B cathode bypass. Drawn with no + mark (the sheet's electrolytics carry one), so not an electrolytic; no dielectric printed" }
   - { ref: C6, part: "Film capacitor", value: "0.1 µF", role: "V5B plate to the Intensity / LDR node" }
-  - { ref: VR7, part: "Linear potentiometer", value: "4 MΩ-L", role: "Tremolo Intensity, rheostat across the LDR" }
+  - { ref: VR7, part: "Linear potentiometer", value: "4 MΩ-L", role: "Tremolo Intensity, rheostat across the LDR. The sheet marks no clockwise end; deeper clockwise is our reading" }
   - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ-A", role: "Channel 1 Bass, on PEC pins 3/5/4" }
   - { ref: VR3, part: "Audio-taper potentiometer", value: "1 MΩ-A", role: "Channel 1 Treble, on PEC pins 2/6" }
   - { ref: R10, part: "Carbon comp resistor", value: "120 kΩ", role: "Channel 1 Bass-wiper node to Treble-wiper node" }
@@ -115,8 +115,8 @@ items:
   - { ref: R52, part: "Carbon comp resistor", value: "1 kΩ", role: "V7A cathode" }
   - { ref: C32, part: "Electrolytic capacitor", value: "10 µF · 12 V", role: "V7A cathode bypass" }
   - { ref: R53, part: "Carbon comp resistor", value: "270 kΩ", role: "V7A plate load, off rail E" }
-  - { ref: C33, part: "Film capacitor", value: "0.005 µF", role: "V7A plate to the Dim control" }
-  - { ref: VR9, part: "Linear potentiometer", value: "500 kΩ-L", role: "Reverb Dim" }
+  - { ref: C33, part: "Film capacitor", value: "0.005 µF", role: "V7A plate to the Dim control's wiper" }
+  - { ref: VR9, part: "Linear potentiometer", value: "500 kΩ-L", role: "Reverb Dim. The signal enters at the wiper and leaves at the top of the track, as the sheet draws it" }
   - { ref: C34, part: "Film capacitor", value: "0.002 µF", role: "Dim control to the reverb return network" }
   - { ref: R55, part: "Carbon comp resistor", value: "150 kΩ", role: "Reverb return node to ground" }
   - { ref: R54, part: "Carbon comp resistor", value: "150 kΩ", role: "Reverb return into the 7199 pentode grid" }
@@ -150,7 +150,7 @@ items:
   - { ref: R60, part: "Carbon comp resistor", value: "120 kΩ", role: "Tremolo phase-shift, first node to ground" }
   - { ref: C37, part: "Film capacitor", value: "0.047 µF · 250 V", role: "Tremolo phase-shift, first node to node T" }
   - { ref: R61, part: "Carbon comp resistor", value: "120 kΩ", role: "Tremolo phase-shift, node T to the Speed control" }
-  - { ref: VR8, part: "Linear potentiometer", value: "500 kΩ-L", role: "Tremolo Speed, used as a variable resistor to ground" }
+  - { ref: VR8, part: "Linear potentiometer", value: "500 kΩ-L", role: "Tremolo Speed, used as a variable resistor to ground. One end lug is unused. The sheet marks no clockwise end; faster clockwise is our reading" }
   - { ref: C36, part: "Film capacitor", value: "0.047 µF · 250 V", role: "Tremolo phase-shift, node T to V7B grid" }
   - { ref: R59, part: "Carbon comp resistor", value: "270 kΩ", role: "V7B grid leak" }
   - { ref: R57, part: "Carbon comp resistor", value: "390 kΩ", role: "Tremolo plate to the lamp node" }
@@ -164,7 +164,7 @@ items:
   - { ref: SW7, part: "Toggle switch", value: "SPST", role: "Mains power switch" }
   - { ref: F1, part: "Fuse", value: "3 A", role: "Mains fuse, lettered 3AMP" }
   - { ref: PL1, part: "Pilot lamp", value: "P.L.", role: "Pilot lamp across the mains primary" }
-  - { ref: SW6, part: "Toggle switch", value: "SPDT", role: "Polarity switch" }
+  - { ref: SW6, part: "Toggle switch", value: "SPDT", role: "Polarity switch: C24 to either mains lead. One position is the RED/BLK lead; the other is the joint between the fuse and the power switch" }
   - { ref: SW8, part: "Switch", value: "SPST", role: "Bridge negative return to chassis; the sheet prints SW8 and no function name" }
   - { ref: "—", part: "Mains outlet", value: "A.C. OUTLET", role: "Convenience outlet on the plug side of the 3AMP fuse (annotation only — no designator printed)" }
   - { ref: "—", part: "Speaker", value: "8 Ω", role: "Speaker on the OT 151A secondary (annotation only — the sheet letters SPEAKER 8Ω and gives no designator)" }
