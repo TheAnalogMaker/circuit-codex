@@ -19,9 +19,9 @@ nodes:
   BP3:  { chart: null, note: "phase-inverter supply node" }
   BP4:  { chart: null, note: "second-stage / cathode-follower supply node, after a 10 kΩ dropper" }
   BP5:  { chart: null, note: "input-stage supply node, after the 10 kΩ dropper" }
-  P1A:  { chart: null, note: "V1A plate — channel I (high-treble) input, 100 kΩ load, 820 Ω cathode" }
+  P1A:  { chart: null, note: "V1A plate, normal channel, 100 kΩ load, 820 Ω cathode" }
   K1A:  { chart: null, note: "V1A cathode (820 Ω; 320 µF bypass)" }
-  P1B:  { chart: null, note: "V1B plate — channel II (normal) input, 100 kΩ load, 2.7 kΩ cathode" }
+  P1B:  { chart: null, note: "V1B plate, bright channel, 100 kΩ load, 2.7 kΩ cathode" }
   K1B:  { chart: null, note: "V1B cathode (2.7 kΩ; 0.68 µF bypass) — the colder-biased channel" }
   P2A:  { chart: null, note: "V2A plate — second gain stage (100 kΩ load), DC-coupled to the cathode follower" }
   K2A:  { chart: null, note: "V2A cathode (820 Ω; 0.68 µF bypass)" }

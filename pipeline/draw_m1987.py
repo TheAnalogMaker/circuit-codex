@@ -9,13 +9,15 @@ beam tetrodes and a silicon full-wave rectifier for the GZ34.
 
 Valve numbering follows the drawing: V1 input (two channels, one triode each),
 V2 second stage + cathode follower, V3 long-tailed-pair phase inverter, V4/V5
-EL34 output. The two input channels are deliberately unmatched — the bright
-channel runs an 820R cathode fully bypassed (320uF), the normal channel a colder
-2.7k with a 0.68uF partial bypass.
+EL34 output. The two input channels are deliberately unmatched: one runs an
+820R cathode fully bypassed (320uF) into a .022 coupler, the other a colder 2.7k
+with a 0.68uF partial bypass into a .0022, with .005 across its volume pot and
+500pF across its mixer. The drawing names neither; "normal" and "bright" are ours.
 
-Heaters, the PT primary and the pilot lamp are omitted (see netlist.cir); the
-power section shows the silicon rectifier, reservoir, choke, dropper chain and the
-diode/220k/15k/25k negative-bias supply.
+Omitted, and said so on the sheet: heaters, the PT primary, the pilot lamp, the
+two-pole standby switch, the HT fuse, the 16 and 4 ohm taps with their selector,
+and the input-jack contacts. The power section shows the silicon rectifier,
+reservoir, choke, dropper chain and the diode/220k/15k/47k/25k bias supply.
 """
 from pathlib import Path
 
@@ -31,38 +33,42 @@ def slide(since: int, dx: float, dy: float = 0.0) -> None:
 
 
 # ============================ V1 input — two channels =======================
-# Each channel: high + low input jacks -> 68k stoppers -> grid (1M leak); 100k
-# plate load to B+5; its own cathode bias; plate -> coupler -> 1M volume (bright
-# cap + 470k bright resistor) -> 470k mixer into the shared V2A grid line.
+# Each channel: two input jacks -> 68k stoppers -> grid; 100k plate load to B+5;
+# its own cathode bias; plate -> coupler -> 1M volume -> 470k mixer into the
+# shared V2A grid line. The 1M leak hangs from the tip of the second jack of each
+# pair, ahead of its 68k. The second jack is the high-sensitivity one: with a plug
+# in it alone, the first jack's contact puts both 68k in parallel; with a plug in
+# the first alone, the second's 68k is grounded and halves the signal. Only the
+# .0022 channel has treble parts: .005 across its volume, 500p across its mixer.
 MIXLINE_X = 100.0
-for (y, hi, lo, sHi, sLo, gref, pref, plref, kref, kval, cbref, cbval,
-     cpref, cpval, vref, brC, brCval, brR, mref) in [
-        (92, "BRIGHT HI", "BRIGHT LO", "R1s", "R2s", "RG1", "V1A", "RL1",
-         "RK1", "820", "C1", "320u", "C3", ".022u", "VR1", "C5", ".005u", "RB1", "RM1"),
-        (140, "NORMAL HI", "NORMAL LO", "R3s", "R4s", "RG2", "V1B", "RL2",
-         "RK2", "2.7k", "C2", ".68u", "C4", ".0022u", "VR2", "C6", "500p", "RB2", "RM2")]:
+for (y, lo, hi, sLo, sHi, gref, pref, plref, kref, kval, cbref, cbval,
+     cpref, cpval, vref, mref, bright) in [
+        (92, "NORMAL LO", "NORMAL HI", "R1s", "R2s", "RG1", "V1A", "RL1",
+         "RK1", "820", "C1", "320u", "C3", ".022u", "VR1", "RM1", False),
+        (140, "BRIGHT LO", "BRIGHT HI", "R3s", "R4s", "RG2", "V1B", "RL2",
+         "RK2", "2.7k", "C2", ".68u", "C4", ".0022u", "VR2", "RM2", True)]:
     t = s.triode(pref, "ECC83", 54, y)
     gx = t["g"][0]
-    # high input -> 68k stopper -> grid
-    s.glabel(hi, 20, y - 4, 180)
+    # first jack (low) -> 68k stopper -> grid
+    s.glabel(lo, 20, y - 4, 180)
     s.wire(20, y - 4, 26, y - 4)
-    hl, hr = s.series_h("R", sHi, "68k", 31, y - 4)
+    hl, hr = s.series_h("R", sLo, "68k", 31, y - 4)
     s.wire(26, y - 4, hl, y - 4)
     s.wire(hr, y - 4, gx - 5.5, y - 4)
     s.wire(gx - 5.5, y - 4, gx - 5.5, y)
-    # low input -> 68k stopper -> grid
-    s.glabel(lo, 20, y + 6, 180)
+    # second jack (high) -> 68k stopper -> grid
+    s.glabel(hi, 20, y + 6, 180)
     s.wire(20, y + 6, 26, y + 6)
-    ll, lr = s.series_h("R", sLo, "68k", 31, y + 6)
+    ll, lr = s.series_h("R", sHi, "68k", 31, y + 6)
     s.wire(26, y + 6, ll, y + 6)
     s.wire(lr, y + 6, gx - 5.5, y + 6)
     s.wire(gx - 5.5, y + 6, gx - 5.5, y)
     s.junction(gx - 5.5, y)
     s.wire(gx - 5.5, y, gx, y)
-    # 1M grid leak to ground
-    s.sym("R", gref, "1M", gx - 5.5, y + 9.81, lx=-9.4)
-    s.junction(gx - 5.5, y + 6)
-    s.gnd(gx - 5.5, y + 13.62)
+    # 1M from the second jack's tip to ground
+    s.sym("R", gref, "1M", 24, y + 9.81, lx=2.2)
+    s.junction(24, y + 6)
+    s.gnd(24, y + 13.62)
     # plate load 100k to B+5
     s.plate_load(plref, "100k", t["p"], "B+5")
     # cathode bias R + bypass cap
@@ -81,25 +87,25 @@ for (y, hi, lo, sHi, sLo, gref, pref, plref, kref, kval, cbref, cbval,
     s.sym("POT", vref, "1M vol", 80, ty + 3.81)
     s.wire(80, ty + 7.62, 80, ty + 9.5)
     s.gnd(80, ty + 9.5)
-    # Bright network across the volume pot: the cap and the resistor bridge the
-    # SAME two nodes, the pot's top lug and its wiper, so each gets its own row
-    # between an A-riser at the top lug and a B-riser on the wiper lane. Drawn
-    # on one row, the resistor stood ON the wire that joined those two nodes and
-    # was shorted out of the circuit — 470k and .005u both, on both channels.
     XA, XB = 80.0, 88.0                      # top-lug riser / wiper-lane riser
-    YC, YR = ty - 4.5, ty - 11.0             # cap row, resistor row
-    s.junction(XA, ty)
-    s.wire(XA, ty, XA, YR)
-    s.wire(XB, ty + 3.81, XB, YR)
-    s.junction(XA, YC)
-    s.junction(XB, YC)
-    s.junction(XB, ty + 3.81)
-    s.sym("C", brC, brCval, 84, YC, rot=90, lx=-3.2, ly=4.8)   # hint; place_labels() settles it
-    s.wire(XA, YC, 80.19, YC)
-    s.wire(87.81, YC, XB, YC)
-    s.sym("R", brR, "470k", 84, YR, rot=90, lx=-3.2, ly=-6.0)
-    s.wire(XA, YR, 80.19, YR)
-    s.wire(87.81, YR, XB, YR)
+    if bright:
+        # .005 from the pot's top lug to its wiper, on a row above the pot
+        YC = ty - 5.5
+        s.junction(XA, ty)
+        s.wire(XA, ty, XA, YC)
+        s.wire(XB, ty + 3.81, XB, YC)
+        s.sym("C", "C5", ".005u", 84, YC, rot=90, lx=-3.2, ly=-4.8)
+        s.wire(XA, YC, 80.19, YC)
+        s.wire(87.81, YC, XB, YC)
+        # 500p across the 470k mixer, wiper to V2A grid line, on a row below it
+        YM = ty + 13.0
+        s.junction(XB, ty + 3.81)
+        s.wire(XB, ty + 3.81, XB, YM)
+        s.sym("C", "C6", "500p", 94, YM, rot=90, lx=-3.2, ly=4.8)
+        s.wire(XB, YM, 90.19, YM)
+        s.wire(97.81, YM, MIXLINE_X, YM)
+        s.wire(MIXLINE_X, YM, MIXLINE_X, ty + 3.81)
+        s.junction(MIXLINE_X, ty + 3.81)
     # wiper -> 470k mixer -> shared V2A grid line
     s.wire(85.08, ty + 3.81, XB, ty + 3.81)
     ml, mr = s.series_h("R", mref, "470k", 92, ty + 3.81)
@@ -252,7 +258,7 @@ s.gnd(120, 155.62)
 s.wire(125.08, 151.81, 130, 151.81)
 s.sym("C", "C26", ".1u", 130, 155.62)
 s.gnd(130, 159.43)
-s.text("NFB: 8 ohm tap; 100 k variant on factory sheet.", 91, 168, 1.05)
+s.text("Feedback: from the 8 Ω tap, ahead of the impedance selector. The drawing also prints 100K.", 91, 168, 1.05)
 
 # ======================= EL34 pair, fixed bias ==============================
 plate: dict[str, tuple] = {}
@@ -285,6 +291,8 @@ for gy, pref, cref, glref in [(88, "V4", "C13", "RGL1"), (140, "V5", "C14", "RGL
     s.gnd(222, p["k"][1])
 
 # ---- output transformer ----------------------------------------------------
+# One secondary lead: the 8 ohm tap. The 16 and 4 ohm taps and the selector are
+# left out, and the notes say so.
 ot = s.ot_pp("T1", "OT", 250, 114)
 XPRI = ot["pri_a"][0]                         # 241.11 — the primary pin column
 s.wire(*plate["V4"], plate["V4"][0], 77.5)
@@ -304,17 +312,17 @@ s.glabel("GND", 261.4, ot["sec_c"][1], 0)
 slide(pi, PI_DX)
 
 # ======================= power supply — silicon rectifier ===================
-s.note('Power — universal-primary PT (110/120/200/225/245 V) + HT winding; silicon full-wave rectifier; 50u+80u reservoir; choke; 20k (two series 10k/1W)/10k/10k droppers')
+s.note("Power: transformer with 110/120/200/225/245 V mains taps; silicon full-wave rectifier; two-section reservoir; choke; 20K (two 10K 1W in series), 10K and 10K droppers.")
 psu = len(s.items)
 # HT winding (global labels) -> two rectifier diodes -> reservoir B+1
 s.glabel("HT_A", 26, 170, 180)
-s.wire(26, 170, 38.92, 170)
-s.sym("DIODE_SS", "D2", "1N4007", 44, 170, lx=-2.0, ly=-5.4)
+s.wire(26, 170, 34.92, 170)
+s.sym("DIODE_SS", "D2", "silicon", 40, 170, lx=-2.0, ly=-5.4)
 s.glabel("HT_B", 26, 178, 180)
-s.wire(26, 178, 38.92, 178)
-s.sym("DIODE_SS", "D3", "1N4007", 44, 178, lx=-2.0, ly=5.0)
-s.wire(49.08, 170, 53, 170)
-s.wire(49.08, 178, 53, 178)
+s.wire(26, 178, 34.92, 178)
+s.sym("DIODE_SS", "D3", "silicon", 40, 178, lx=-2.0, ly=5.0)
+s.wire(45.08, 170, 53, 170)
+s.wire(45.08, 178, 53, 178)
 s.wire(53, 170, 53, 178)
 s.junction(53, 174)
 # HT-winding snubbers: 70-19-11 draws a 0.22 µF from each switched HT end to
@@ -325,7 +333,8 @@ s.gnd(28, 162.38, rot=90)
 s.junction(28, 178)
 s.sym("C", "C24", ".22u", 28, 181.81, lx=2.2)       # HT_B end -> centre tap (ground)
 s.gnd(28, 185.62)
-# reservoir: 50u + 80u to ground, B+1
+# reservoir: two 50u sections to ground, B+1. The second one's first digit is
+# smudged on 70-19-11: 5 is likelier than 8, and the notes say it is in doubt.
 s.junction(61, 174)
 s.wire(61, 174, 61, 171.46)
 s.glabel("B+1", 61, 171.46, 90)
@@ -333,7 +342,7 @@ s.junction(70, 174)
 s.sym("C", "C17", "50u", 70, 177.81)
 s.gnd(70, 181.62)
 s.junction(79, 174)
-s.sym("C", "C18", "80u", 79, 177.81, lx=2.2)
+s.sym("C", "C18", "50u", 79, 177.81, lx=2.2)
 s.gnd(79, 181.62)
 # choke -> B+2 (screens)
 chl, chr = s.choke("L1", "choke", 97, 174)
@@ -356,9 +365,9 @@ for x, rail, can, rref, rval in [(114, "B+2", "C19", "RD1", "20k 2W"), (141, "B+
         s.wire(r, 174, x + 32, 174)
 
 # ======================= negative-bias supply ===============================
-# HT winding end -> 220k(RBA) -> D1 -> supply node (C15 8u filter); the 15k(RBB) / 25k
-# trim(VR6) / 47k(RBC) divider bleeds that node to ground and the trim wiper sets
-# -BIAS (C16 8u). Drawn on the power supply's own row.
+# HT winding end -> 220k(RBA) -> D1 -> C15 8u -> 15k(RBB) -> the -BIAS node with
+# C16 8u, bled to ground through 47k(RBC) and the 25k trimmer(VR6). Drawn on the
+# power supply's own row.
 BY = 174
 # 70-19-11: the HT winding's switched top end (HT_A, the upper diode's end)
 # runs through the 220k IN SERIES into the bias diode, whose bar faces the
@@ -366,12 +375,14 @@ BY = 174
 # anode on the first 8 µF. The 15k runs from there to the bias node, which
 # carries the second 8 µF, feeds both grid leaks as -BIAS, and is bled to
 # ground through the 47k and the 25k trimmer drawn as a variable resistor
-# (arrow through the body; its wiper strapped here to the end the 47k feeds).
+# (arrow through the body). The drawing gives it no direction. Ours: the wiper is
+# strapped to the counter-clockwise end, which the 47k feeds, so clockwise takes
+# resistance out, makes the bias less negative and raises output-valve current.
 s.glabel("HT_A", 228, BY, 180)
 l, r = s.series_h("R", "RBA", "220k", 235, BY)
 s.wire(228, BY, l, BY)
 s.wire(r, BY, 244.92, BY)
-s.sym("DIODE_SS", "D1", "1N4007", 250, BY, rot=180, lx=-2.0, ly=-5.4, label_rot=0)
+s.sym("DIODE_SS", "D1", "10D8", 250, BY, rot=180, lx=-2.0, ly=-5.4, label_rot=0)
 s.wire(255.08, BY, 260, BY)
 s.junction(260, BY)
 s.sym("C", "C15", "8u", 260, BY + 3.81)                 # first filter, at the diode's anode
@@ -386,14 +397,17 @@ s.junction(293, BY)
 s.wire(293, BY, 301, BY)
 s.glabel("-BIAS", 301, BY, 0)                             # -> both grid leaks
 s.sym("R", "RBC", "47k", 293, BY + 3.81)                 # bleeder: bias node -> trimmer
-s.sym("POT", "VR6", "25k adj", 293, BY + 11.43)          # trimmer as a variable resistor
-s.wire(298.08, BY + 11.43, 298.08, BY + 7.62)               # wiper strapped to the end the 47k feeds
-s.wire(298.08, BY + 7.62, 293, BY + 7.62)
+s.sym("POT", "VR6", "25k adj", 293, BY + 11.43, rot=180, label_rot=0, lx=2.4)  # pin 3 (CCW) up, at the 47k
+s.wire(287.92, BY + 11.43, 287.92, BY + 7.62)               # wiper strapped to that end
+s.wire(287.92, BY + 7.62, 293, BY + 7.62)
 s.junction(293, BY + 7.62)
 s.gnd(293, BY + 15.24)
 slide(psu, 0, 12.0)                     # the whole row, clear of the preamp above it
 
 s.write(OUT, [
-    "EL34 evolution of the JTM45 — silicon rectifier, dual EL34 output. Heaters, PT primary and pilot lamp omitted — see the netlist and the sources list",
+    "Not drawn: heaters, mains side and pilot lamp; the two-pole standby switch in the HT winding's legs, ahead of the rectifier; the ½ A fuse between the reservoir and the feed to choke and output transformer.",
+    "Also not drawn: the 16 and 4 Ω taps with the impedance selector; the input-jack contacts, which link the first jack of each pair to the second and ground the second while it is empty.",
+    "C18's first digit is smudged on the factory drawing: 50 µF or 80 µF. The channel names are ours: the drawing prints none.",
+    "Bias trim: clockwise raises output-valve current. The drawing gives no direction, so this is our reading.",
 ])
 print(f"wrote {OUT}")
