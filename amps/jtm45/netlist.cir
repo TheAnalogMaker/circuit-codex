@@ -14,15 +14,15 @@
 * land on a named DC node (the PI->output couplers C9/C10, the tail-bootstrap
 * C8, and the shared-input cathode-bypass C3) so their board placement is
 * layout-checked; open at DC, they move no operating point. The PI plate-to-plate
-* cap C20 is drawn with an illegible value and is not modelled (DC-open; no value
-* is invented for it). Tone-stack caps (a lead inside the abstracted tone
+* cap C20 (4 or 47 pF on the drawing) and the 100 pF bright cap C21 are not
+* modelled (DC-open). Tone-stack caps (a lead inside the abstracted tone
 * network) stay omitted; the tone stack is fully capacitor-coupled at DC.
 *
 * THE BIAS VOLTAGE IS ASSUMED, NOT READ. The drawn fixed-bias network (HT
-* winding end -> series resistor of illegible value -> diode -> "8" cap -> 16k
-* -> grid-line node with a shunt of illegible value and an unvalued
+* winding end -> series resistor (150k probable) -> diode -> "8" cap -> 16k
+* -> grid-line node with a shunt (56k probable) and an
 * electrolytic -> the 220k leaks) rectifies AC, so it cannot be DC-modelled, and
-* two of its resistor values are not legible. Its only printed figure, the
+* its values are probable readings only. Its only printed figure, the
 * "10 5V" bubble on the grid-line node, is disputed (voltages.yaml NBIAS: as
 * -105 V it is far past KT66 cutoff at these screen volts). The chart's KT66
 * pin-5 cell is unreadable. So the grid line NBIAS is an ideal -50 V source, a

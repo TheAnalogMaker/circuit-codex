@@ -4,16 +4,16 @@
  "amp": "jtm45",
  "wiring_claim_verified": true,
  "dc_gate_passes": true,
- "heaters_established": false,
- "heater_pairs": 6,
+ "heaters_established": true,
+ "heater_pairs": 0,
  "coverage": {
-  "nets": 45,
+  "nets": 47,
   "proved_dc": 29,
-  "proved_heater": 0,
+  "proved_heater": 2,
   "not_proved": 16,
-  "runs": 113,
-  "runs_with_net": 106,
-  "runs_proved": 84
+  "runs": 120,
+  "runs_with_net": 120,
+  "runs_proved": 98
  },
  "nets": {
   "0": {
@@ -336,6 +336,22 @@
    "heater": false,
    "omits_heater_wiring": false
   },
+  "~PT.h1": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
+   "omits_heater_wiring": false
+  },
+  "~PT.h2": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": "heater",
+   "why": null,
+   "heater": true,
+   "omits_heater_wiring": false
+  },
   "~PT.ht1": {
    "node": null,
    "drawn_nets_for_node": null,
@@ -368,7 +384,7 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "~VR4.lug1": {
+  "~VR4.lug2": {
    "node": null,
    "drawn_nets_for_node": null,
    "proof": null,

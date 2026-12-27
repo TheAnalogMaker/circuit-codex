@@ -44,11 +44,10 @@ for ch, (y, jack, gref, pref, plref, cref, vref, mref) in enumerate([
     # 90,350,420,500 into V1A; bright pair crop 90,570,420,720, its junction
     # running round to V1B's grid, crop 380,330,680,680). Jack 1 here is the
     # jack carrying the 1M at its tip: the LOWER jack of each pair on the
-    # drawing. The drawing does not separate the normalling contacts from the
-    # tip lines (the upper jack's line drops onto the lower jack's tip line,
-    # the lower jack's line drops to the ground line); the labels here do not
-    # draw the contacts. Until 2026-10-03 this sheet drew one 68k per channel
-    # (V1 audit cleanup H, jtm45.md).
+    # drawing. The drawing also shows a switch contact on each jack, as an
+    # arrowhead onto a tip line: the upper jack's contact goes to the lower
+    # jack's tip, the lower jack's contact goes to ground. The labels here do
+    # not draw the contacts; the notes under the drawing say so.
     s.glabel(f"{jack} 2", 26, y - 8, 180)
     s.wire(26, y - 8, 30.48, y - 8)
     l2, r2 = s.series_h("R", f"R{ch + 3}s", "68k", 34.29, y - 8)
@@ -79,15 +78,23 @@ for ch, (y, jack, gref, pref, plref, cref, vref, mref) in enumerate([
     s.wire(91.44, ty + 3.81, 91.44, 109)
     if vref == "VR2":
         # The drawing hangs a capacitor across the bright channel's 270k, its
-        # value printed "56pF" (first glyph partly overdrawn by the cap's lead).
+        # value printed "56pF". The cap's lead passes between the two digits, so
+        # a decimal point under it cannot be ruled out.
         my = ty + 3.81
         s.sym("C", "C19", "56p", 85.09, my + 5.08, rot=90, lx=-3.2, ly=4.2)
         s.wire(ml, my, ml, my + 5.08)
         s.wire(mr, my, mr, my + 5.08)
         s.junction(ml, my)
         s.junction(mr, my)
+        # The 100 pF bright capacitor, from the top of this volume to its wiper
+        # (printed "100pF", crop 720,500,960,660 of the 2194x1539 scan).
+        s.sym("C", "C21", "100p", 73.66, ty - 4.5, lx=2.4)
+        s.wire(73.66, ty, 73.66, ty - 0.69)
+        s.wire(73.66, ty - 8.31, 80, ty - 8.31)
+        s.wire(80, ty - 8.31, 80, my)
+        s.junction(73.66, ty)
+        s.junction(80, my)
 s.junction(91.44, 109)
-s.text("100 pF bright cap across VR2 omitted (AC only)", 58, 104, 1.1)
 
 # shared cathode
 s.wire(49.53, 99.62, 49.53, 103)
@@ -101,7 +108,9 @@ s.junction(56.13, 146)
 s.junction(56.13, 153.62)
 
 # ---- V3A + DC-coupled cathode follower ---------------------------------
-t3a = s.triode("V3A", "ECC83", 101.6, 109)
+# Pins from the drawing's valve chart: V3 pins 1/2/3 read 190/0/1.1 (this stage)
+# and pins 6/7/8 read 310/190/190 (the follower).
+t3a = s.triode("V3A", "ECC83", 101.6, 109, unit=2)
 s.wire(91.44, 109, t3a["g"][0], 109)
 s.wire(101.6, 116.62, 101.6, 119)
 s.sym("R", "RK2", "820", 101.6, 122.81)
@@ -113,7 +122,7 @@ CF_DX = 8.0                             # room for V3A's lettering before the fo
 s.wire(101.6, tee, 108.9 + CF_DX, tee)
 s.junction(101.6, tee)
 cf = len(s.items)
-tcf = s.triode("V3B", "ECC83 CF", 116.84, 109)
+tcf = s.triode("V3B", "ECC83 CF", 116.84, 109, unit=1)
 s.wire(108.9, tee, 108.9, 109)
 s.wire(108.9, 109, tcf["g"][0], 109)
 s.wire(116.84, 101.38, 116.84, 98.5)
@@ -129,7 +138,10 @@ s.gnd(116.84, 127.12)
 #   node A = cathode-follower output: 270 pF to the treble pot AND the 56k slope;
 #   node B = the slope's foot: 0.02 uF to the treble-bottom/bass node, 0.02 uF
 #            to the MIDDLE POT'S WIPER;
-#   the bass pot is a rheostat (wiper strapped) in series down the ladder, and
+#   the bass pot is a rheostat in series down the ladder, its wiper strapped to
+#            the end at the middle control. The drawing marks no direction; that
+#            end is the clockwise one here (pin 1, so the symbol is flipped),
+#            because more resistance there is more bass; and
 #   the stack's output is the TREBLE WIPER ALONE.
 ST_DX = 11.0                            # and for the follower's, before the stack
 s.wire(116.84, 119.5, 124.46 + ST_DX, 119.5)
@@ -152,8 +164,8 @@ s.wire(135.89, 108, bl, 108)
 s.wire(br, 108, 147.32, 108)
 s.wire(147.32, 103.62, 147.32, 108)     # treble bottom lug -> bass node
 s.junction(147.32, 108)
-s.sym("POT", "VR4", "1M bass", 147.32, 111.81)
-s.wire(152.4, 111.81, 156.21, 111.81)   # bass wiper strapped to its foot lug, as
+s.sym("POT", "VR4", "1M bass", 147.32, 111.81, mirror="x")
+s.wire(152.4, 111.81, 156.21, 111.81)   # bass wiper strapped to its foot, as
 s.wire(156.21, 111.81, 156.21, 118)     # the published drawing loops it (rheostat)
 s.wire(156.21, 118, 147.32, 118)
 s.junction(147.32, 118)
@@ -203,10 +215,11 @@ s.sym("R", "RT2", "10k", 182.88, JY + 3.81)
 s.wire(182.88, JY + 7.62, 182.88, JY + 10)
 s.glabel("PRES", 182.88, JY + 10, 270)
 # PI plate-to-plate capacitor: drawn between the V4A and V4B plate lines on the
-# factory sheet; its value marks are not legible, so no value is lettered.
+# factory sheet. Its value is blotted (crop 1530,420,1680,480): a 4, then a
+# mark that runs into the unit, so 4 or 47 pF.
 s.wire(191.77, 80.9, 191.77, 94.09)
 s.junction(191.77, 80.9)
-s.sym("C", "C20", "C", 191.77, 97.9, lx=1.6, ly=-1.2)
+s.sym("C", "C20", "4 or 47 pF", 191.77, 97.9, lx=1.6, ly=-1.2)
 s.wire(191.77, 101.71, 191.77, 118.9)
 s.junction(191.77, 118.9)
 # both grid leaks to the junction
@@ -339,13 +352,13 @@ l, r = s.series_h("R", "RD2", "10k", 156, 177.8)
 s.wire(151, 177.8, l, 177.8)
 s.wire(r, 177.8, 171, 177.8)
 # bias supply, as the drawing chains it: the HT winding end (shared with a
-# GZ34 anode) -> series R (printed 1?0K, not legible) -> diode, cathode toward
-# the R -> node A ("8" can) -> 16k -> node B (shunt "5?K", not legible, and an
-# unvalued electrolytic) -> -BIAS, the 220k leaks. Node B is the netlist's
+# GZ34 anode) -> series R (printed 1?0K, 150k probable) -> diode, cathode toward
+# the R -> node A ("8" can) -> 16k -> node B (shunt "5?K", 56k probable, and an
+# electrolytic whose one digit is filled in, 8 probable) -> -BIAS, the 220k leaks. Node B is the netlist's
 # NBIAS, an ASSUMED ideal source: the drawing's only figure there, "10 5V", is
 # disputed (voltages.yaml).
 s.glabel("HT_B", 196, 177.8, 180)
-l, r = s.series_h("R", "RB1", "R", 203, 177.8)
+l, r = s.series_h("R", "RB1", "150k", 203, 177.8)
 s.wire(196, 177.8, l, 177.8)
 s.wire(r, 177.8, 212.92, 177.8)
 s.sym("DIODE_SS", "D1", "diode", 218, 177.8, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
@@ -357,16 +370,27 @@ l, r = s.series_h("R", "RB3", "16k", 236, 177.8)
 s.wire(228, 177.8, l, 177.8)
 s.wire(r, 177.8, 262, 177.8)
 s.junction(245, 177.8)
-s.sym("R", "RB2", "R", 245, 181.61, lx=2.2)
+s.sym("R", "RB2", "56k", 245, 181.61, lx=2.2)
 s.gnd(245, 185.42)
 s.junction(254, 177.8)
-s.sym("C", "C16", "elec", 254, 181.61, lx=2.2)
+s.sym("C", "C16", "8u", 254, 181.61, lx=2.2)
 s.gnd(254, 185.42)
 s.glabel("-BIAS", 262, 177.8, 0)
 slide(psu, 0, 10.0)                     # the whole row, clear of the preamp above it
-s.note('standby switch between the GZ34 cathode (C15 side) and the +450 V reservoir B+1 (omitted)')
+s.note("Not drawn: the heaters; the switch contacts on the input jacks; "
+       "the 500 mA slow-blow fuse between the HT centre tap and ground; the standby switch between the GZ34 cathode "
+       "(C15 side) and the +450 V reservoir B+1; and the mains side (2 A slow-blow fuse, single-pole switch, four-tap voltage selector).")
+s.note("Feedback (SPKR) leaves the second of the output transformer's three live taps, probably 16 Ω. "
+       "The 100 V tap above it and the tap below it, probably 8 Ω, are not drawn.")
+s.note("The factory drawing marks no clockwise end on any control. Clockwise here is our reading: louder, more treble, "
+       "more bass, more middle, more presence.")
+s.note("V3's pins follow the factory voltage chart. The chart reads the same for both halves of V1 and of V4, "
+       "so which half takes which pins there is our choice.")
+s.note("Probable, not certain, on the factory drawing: RB1 150 k (could be 160 or 180), RB2 56 k (58), RB3 16 k (15), C16 and C18 8 µF (6), "
+       "C11 and C12 32 µF (22), C19 56 pF (5.6). C20 reads 4 or 47 pF: not certain.")
+s.note("Capacitor voltage ratings are ours; none is printed.")
 
 s.write(OUT, [
-    "Heaters, PT primary, standby and the tremolo section omitted — see the netlist and the sources list",
+    "The tremolo section of the factory drawing is left out, so the valve numbering skips V2.",
 ])
 print(f"wrote {OUT}")

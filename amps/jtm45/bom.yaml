@@ -1,5 +1,5 @@
 # Parts list — reference designators match schematic.kicad_sch exactly.
-notes: "The factory drawing shows four input jacks, two per channel, each with its own 68 kΩ stopper (R1s/R3s Normal into V1A, R2s/R4s Bright into V1B), and hangs each channel's 1 MΩ leak from jack 1's tip (jack 1 = the jack carrying the leak, the lower jack of each pair on the drawing). This is the plain (non-tremolo) head: the factory drawing's V2 tremolo valve and its 2G374 transistor signal-shunt network are omitted, so the valve numbering follows the drawing (V1 input, V3 second stage + cathode follower, V4 phase inverter, V5/V6 KT66, V7 GZ34). The bright cap is annotated and listed without a designator."
+notes: "The factory drawing shows four input jacks, two per channel, each with its own 68 kΩ stopper (R1s/R3s Normal into V1A, R2s/R4s Bright into V1B), and hangs each channel's 1 MΩ leak from jack 1's tip (jack 1 = the jack carrying the leak, the lower jack of each pair on the drawing). This is the plain (non-tremolo) head: the factory drawing's V2 tremolo valve and its 2G374 transistor signal-shunt network are omitted, so the valve numbering follows the drawing (V1 input, V3 second stage + cathode follower, V4 phase inverter, V5/V6 KT66, V7 GZ34). The drawing prints no capacitor voltage ratings (the 6 V, 400 V, 450 V and 500 V here), no pot tapers and no resistor or capacitor types: those are our choices. The wattages it does print are a general ½ W and the 1 W and 2 W marks on the rail droppers and screen resistors."
 items:
   - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Normal-channel grid stopper, jack 1 (V1A)" }
   - { ref: R3s, part: "Carbon comp resistor", value: "68 kΩ · ½ W",  role: "Normal-channel grid stopper, jack 2 (V1A)" }
@@ -14,10 +14,11 @@ items:
   - { ref: C1,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "V1A → normal volume" }
   - { ref: C2,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "V1B → bright volume" }
   - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Normal volume (fed by V1A)" }
-  - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Bright volume, fed by V1B (100 pF bright cap across it)" }
+  - { ref: VR2, part: "Audio-taper potentiometer", value: "1 MΩ",    role: "Bright volume, fed by V1B" }
+  - { ref: C21, part: "Mica capacitor",       value: "100 pF",         role: "Bright cap across the bright volume (VR2), top to wiper" }
   - { ref: RM1, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Normal-channel mixer" }
   - { ref: RM2, part: "Carbon comp resistor", value: "270 kΩ · ½ W", role: "Bright-channel mixer" }
-  - { ref: C19, part: "Mica capacitor",       value: "56 pF",          role: "Across the bright-channel 270 kΩ mixer (RM2). Printed '56pF', the first glyph partly overdrawn by the capacitor's lead: value probable, not certain" }
+  - { ref: C19, part: "Mica capacitor",       value: "56 pF",          role: "Across the bright-channel 270 kΩ mixer (RM2). Printed '56pF', with the capacitor's lead passing between the two digits, so a decimal point there cannot be ruled out: value probable, not certain" }
   - { ref: RL3, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "V3A plate load" }
   - { ref: RK2, part: "Carbon comp resistor", value: "820 Ω · ½ W",  role: "V3A cathode bias" }
   - { ref: RKCF, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Cathode-follower load" }
@@ -33,7 +34,7 @@ items:
   - { ref: RGB, part: "Carbon comp resistor", value: "1 MΩ · ½ W",   role: "PI grid leak (V4B), returned to tail junction" }
   - { ref: RLA, part: "Carbon comp resistor", value: "82 kΩ · ½ W",  role: "PI plate load (V4A)" }
   - { ref: RLB, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "PI plate load (V4B)" }
-  - { ref: C20, part: "Capacitor",            value: "value not legible", role: "PI plate-to-plate capacitor, V4A plate to V4B plate. Drawn on the factory sheet; its value marks match no digit on the drawing, so no value is given. DC-open, so not in the DC model" }
+  - { ref: C20, part: "Mica capacitor",       value: "4 or 47 pF",     role: "PI plate-to-plate capacitor, V4A plate to V4B plate. The marks are blotted: the first digit is filled in like the drawing's other 4s, and what follows runs into the unit, so a 7 there cannot be told from the start of 'pF'. Value not certain. DC-open, so not in the DC model" }
   - { ref: RTAIL, part: "Carbon comp resistor", value: "470 Ω · ½ W", role: "PI tail bias" }
   - { ref: RT2, part: "Carbon comp resistor", value: "10 kΩ · ½ W",  role: "PI tail (junction → foot)" }
   - { ref: C8,  part: "Film capacitor",       value: "0.1 µF · 400 V", role: "V4B grid AC-coupled to the presence/feedback node" }
@@ -47,16 +48,16 @@ items:
   - { ref: RD1, part: "Power resistor",       value: "8.2 kΩ · 1 W", role: "Rail dropper B+2 → B+3" }
   - { ref: RD2, part: "Power resistor",       value: "10 kΩ · 1 W",  role: "Rail dropper B+3 → B+4" }
   - { ref: L1,  part: "Filter choke",         value: "20 H",         role: "B+1 → B+2 (output-transformer centre tap, screen feed, PI dropper)" }
-  - { ref: C11, part: "Electrolytic capacitor", value: "32 µF · 500 V", role: "Reservoir filter, B+1 (the 450 V node after the standby switch)" }
-  - { ref: C12, part: "Electrolytic capacitor", value: "32 µF · 500 V", role: "Filter, B+2 (the node the OT centre tap sits on). Its label is the same glyph pair as the reservoir's '32': value probable" }
+  - { ref: C11, part: "Electrolytic capacitor", value: "32 µF · 500 V", role: "Reservoir filter, B+1 (the 450 V node after the standby switch). Its label could read 32 or 22: value not certain" }
+  - { ref: C12, part: "Electrolytic capacitor", value: "32 µF · 500 V", role: "Filter, B+2 (the node the OT centre tap sits on). Its label looks the same as the reservoir's and could read 32 or 22: value not certain" }
   - { ref: C13, part: "Electrolytic capacitor", value: "16 µF · 500 V", role: "Filter, B+3" }
   - { ref: C14, part: "Electrolytic capacitor", value: "16 µF · 450 V", role: "Filter, B+4" }
-  - { ref: RB1, part: "Carbon comp resistor", value: "not legible", role: "Bias supply series resistor, from the HT winding end it shares with a GZ34 anode to the diode. Printed '1■0K': the middle digit is a solid blob (5, 6 or 8); no value is claimed" }
+  - { ref: RB1, part: "Carbon comp resistor", value: "150 kΩ · ½ W", role: "Bias supply series resistor, from the HT winding end it shares with a GZ34 anode to the diode. The middle digit is filled in and looks most like a 5: value probable, not certain (it could be 160 or 180 kΩ)" }
   - { ref: D1,  part: "Rectifier (bias)",     value: "not printed", role: "Bias supply rectifier, cathode toward the series resistor (the drawing prints no type at the symbol; its '1N4007' note is about replacing the GZ34)" }
   - { ref: C18, part: "Electrolytic capacitor", value: "8 µF",         role: "Bias filter at the diode node (node A), − at the node. Printed '8' (probable); no voltage rating printed" }
   - { ref: RB3, part: "Carbon comp resistor", value: "16 kΩ · ½ W",  role: "Bias filter series resistor, node A → the grid-line node (node B). Printed '16K' (probable)" }
-  - { ref: RB2, part: "Carbon comp resistor", value: "not legible", role: "Bias shunt, grid-line node (node B) → return. Printed '5■K': the second digit is overprinted by a wire; no value is claimed" }
-  - { ref: C16, part: "Electrolytic capacitor", value: "not printed", role: "Bias filter on the grid-line node (node B), − at the node and + at the return as printed" }
+  - { ref: RB2, part: "Carbon comp resistor", value: "56 kΩ · ½ W", role: "Bias shunt, grid-line node (node B) → return. A wire crosses the second digit: value probable, not certain (it could be 58, which is not a standard value)" }
+  - { ref: C16, part: "Electrolytic capacitor", value: "8 µF",         role: "Bias filter on the grid-line node (node B), − at the node and + at the return as printed. Its one digit is filled in and touches the capacitor; it has the shape and size of the '8' at C18: value probable, not certain (it could be 6). No voltage rating printed" }
   - { ref: C15, part: "Film capacitor",       value: "0.05 µF",       role: "HT bypass, GZ34 cathode → return, on the rectifier side of the standby switch (not a bias part)" }
   - { ref: V1,  part: "Preamp tube",          value: "ECC83 (12AX7)",  role: "Both input stages (V1A/V1B)" }
   - { ref: V3,  part: "Preamp tube",          value: "ECC83 (12AX7)",  role: "Second stage + cathode follower (V3A/V3B)" }
@@ -64,9 +65,10 @@ items:
   - { ref: V5,  part: "Power tube",           value: "KT66",           role: "Push-pull output (upper)" }
   - { ref: V6,  part: "Power tube",           value: "KT66",           role: "Push-pull output (lower)" }
   - { ref: V7,  part: "Rectifier tube",       value: "GZ34",           role: "Full-wave rectifier (V7A/V7B)" }
-  - { ref: T3,  part: "Output transformer",   value: "Push-pull, KT66 primary", role: "Push-pull output to the speaker; centre tap on B+2, after the choke" }
-  - { ref: "—", part: "Power transformer",    value: "360-0-360 V HT · 6.3 V heaters", role: "HT + heaters + rectifier filament" }
-  - { ref: "—", part: "Mica capacitor",       value: "100 pF",         role: "Bright cap across VR2, the volume V1B feeds (annotation only on schematic)" }
-  - { ref: RNFB, part: "Carbon comp resistor", value: "27 kΩ · ½ W", role: "Negative feedback, speaker → tail foot" }
+  - { ref: T3,  part: "Output transformer",   value: "Push-pull, KT66 primary", role: "Push-pull output to the speaker; centre tap on B+2, after the choke. The secondary has three live taps and a grounded common: one marked 100 V (probable) and two marked in ohms, probably 16 and 8. Only the 16 Ω tap, which feeds the feedback resistor, is drawn" }
+  - { ref: "—", part: "Power transformer",    value: "360-0-360 V HT · 6.3 V centre-tapped heaters", role: "HT + heaters (centre tap to chassis) + rectifier heater. Four-tap primary selector, 110 to 250 V" }
+  - { ref: RNFB, part: "Carbon comp resistor", value: "27 kΩ · ½ W", role: "Negative feedback, second secondary tap (probably 16 Ω) → tail foot" }
   - { ref: VR6, part: "Linear potentiometer", value: "5 kΩ", role: "Presence track, tail foot → ground" }
   - { ref: C17, part: "Film capacitor", value: "0.1 µF · 400 V", role: "Presence wiper → ground" }
+  - { ref: "—", part: "Fuse", value: "500 mA slow-blow", role: "Between the HT centre tap and ground (not drawn on our schematic or board)" }
+  - { ref: "—", part: "Fuse", value: "2 A slow-blow", role: "Mains fuse (not drawn on our schematic or board)" }
