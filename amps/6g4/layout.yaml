@@ -232,9 +232,9 @@ bus:
 runs:
   - { from: T1.red1, to: V9.pin4, via: [[4.187, 0.32]] }
   - { from: T1.red2, to: V9.pin6, via: [[4.337, 0.809]] }
-  - { from: T1.red-yellow, to: [1.45, 3.2], via: [[-0.051, 0.922]] }
-  - { from: T1.yellow1, to: V9.pin2, via: [[-1.855, 0.457], [3.431, 1.281]] }
-  - { from: T1.yellow2, to: V9.pin8, via: [[-2.299, 0.506], [1.506, 1.485], [3.15, 2.62]] }
+  - { from: T1.red-yellow, to: [1.45, 3.2], via: [[-1.778, 0.314], [-0.051, 0.922]] }
+  - { from: T1.yellow1, to: V9.pin2, via: [[-0.744, 0.250], [3.431, 1.281]] }
+  - { from: T1.yellow2, to: V9.pin8, via: [[-2.299, 0.437], [1.506, 1.485], [3.150, 2.620]] }
   - { from: V9.pin8, to: CH1.hi, color: red, via: [[6.3, 1.72]] }
   - { from: CH1.lo, to: RS1.a, color: red }
   - { from: T1.blue-red, to: DBIAS.a }
@@ -261,9 +261,9 @@ runs:
   - { from: RD4.b, to: RTOP.a, color: red, via: [[19.19, -0.72], [47.6, -0.72], [47.6, 1.22]] }
   - { from: RTOP.a, to: RLS.a, color: red, via: [[48.4, 1.22], [55.6, 1.22]] }
   - { from: T2.blue, to: V7.pin3, via: [[11.5, -0.2], [11.5, 1.785]] }
-  - { from: T2.brown, to: V8.pin3, via: [[16, -0.06], [16, 1.804]] }
-  - { from: T2.green, to: SPK.tip, via: [[20, -0.113], [20, 1.111]] }
-  - { from: T2.black, to: SPK.sleeve, via: [[20.6, -0.2], [20.6, 1.16]] }
+  - { from: T2.brown, to: V8.pin3, via: [[10.528, -0.681], [16.000, -0.060], [16.000, 1.804]] }
+  - { from: T2.green, to: SPK.tip, via: [[10.833, -0.681], [20.000, -0.113], [20.000, 1.111]] }
+  - { from: T2.black, to: SPK.sleeve, via: [[20.378, -0.200], [20.600, 1.160]] }
   - { from: SPK.sleeve, to: [1.45, 18.2] }
   - { from: RS1.b, to: V7.pin4 }
   - { from: RS2.b, to: V8.pin4 }

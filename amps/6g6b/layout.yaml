@@ -222,9 +222,9 @@ runs:
   - { from: RB2.a, to: RGL5.b, via: [[4.4, 1.85], [38.6, 1.85]] }
 
   # --- silicon HT rectifier legs -----------------------------------------
-  - { from: PT.ht1, to: DR1.a, via: [[-2.426, 0.607], [-2.4, 1.7], [8.2, 1.7], [8.4, 1.62]] }
+  - { from: PT.ht1, to: DR1.a, via: [[-2.426, 0.400], [-2.400, 1.700], [8.200, 1.700], [8.400, 1.620]] }
   - { from: DR3.b, to: DR6.b, via: [[11.4, 1.28]] }
-  - { from: PT.ht3, to: DR4.a, via: [[-3.2, 1.2], [-3.2, 3.4], [13.2, 3.4], [13.4, 1.62]] }
+  - { from: PT.ht3, to: DR4.a, via: [[-2.533, 1.269], [-3.200, 3.400], [13.200, 3.400], [13.400, 1.620]] }
 
   # +428 V screen lane: node B arrives from the cans by its own lead (the
   # layout page letters it "+428 V." at the socket, on the pin-6 tie the
@@ -358,8 +358,8 @@ runs:
   - { from: JB, to: R1s.a, via: [[182, -0.7], [160, -0.7], [156.4, -0.4]] }
   - { from: JB, to: R2s.a, via: [[182, -2], [159.5, -2], [159.5, -0.4], [158.4, 0.6]] }
   # V1 likewise: the input stage on pins 1/2/3, the follower on 6/7/8.
-  - { from: R2s.b, to: V1.pin2, via: [[159.4, 1.75], [163.5, 1.75]] }
-  - { from: R2s.b, to: R1s.b, via: [[159.1, 1.25], [157.7, 1.25]] }
+  - { from: R2s.b, to: V1.pin2, via: [[160.511, 1.681], [163.500, 1.750]] }
+  - { from: R2s.b, to: R1s.b, via: [[158.433, 1.112], [157.700, 1.250]] }
   - { from: JB, to: RG1A.a }                               # 1M at jack 1's tip ...
   - { from: RG1A.b, to: [1.45, 184.8], via: [[184.8, -0.4]] }   # ... to chassis
   - { from: RL1A.b, to: V1.pin1, via: [[162.5, 0.4], [162.5, 2.4], [163.6, 2.4]] }

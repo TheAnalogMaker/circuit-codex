@@ -237,12 +237,12 @@ bus:
 # follow this era's standard Fender convention (red = B+, blue/brown = OT
 # primary, green = heaters/OT secondary).
 runs:
-  - { from: TR1.red1, to: D1.a }
-  - { from: TR1.red2, to: D4.a, via: [[-0.2, 1.22], [4.6, 1.22]] }
-  - { from: TR1.red-yellow, to: [1.45, -0.2], via: [[-0.764, 0.748]] }
+  - { from: TR1.red1, to: D1.a, via: [[-1.139, 0.219]] }
+  - { from: TR1.red2, to: D4.a, via: [[-1.139, 0.282], [-0.200, 1.220], [4.600, 1.220]] }
+  - { from: TR1.red-yellow, to: [1.45, -0.2], via: [[-1.208, 0.541]] }
   - { from: D3.b, to: D6.b, color: red, via: [[3.3, -0.35], [8.35, -0.35]] }
   - { from: D6.b, to: L1.hi, color: red, via: [[8.55, 0.55], [8.55, -0.7]] }
-  - { from: TR1.red-blue, to: DBIAS.a, via: [[-0.2, 1.32], [9.6, 1.32]] }
+  - { from: TR1.red-blue, to: DBIAS.a, via: [[-0.422, 1.527], [9.600, 1.320]] }
   - { from: CBIAS.b, to: RBIAS2.a }
   - { from: RBIAS2.b, to: RBIAS1.a }
   - { from: CBIAS.a, to: CBIAS2.a, via: [[11.5, -0.22], [12.5, -0.22]] }
@@ -272,9 +272,9 @@ runs:
 
   # === output stage ============================================================
   - { from: TR2.blue, to: V7.pin3, via: [[21.5, -0.2], [21.5, 1.785]] }
-  - { from: TR2.brown, to: V8.pin3, via: [[26, -0.06], [26, 1.76]] }
-  - { from: TR2.green, to: JSPK.tip, via: [[30, -0.107], [30, 1.113]] }
-  - { from: TR2.black, to: JSPK.sleeve, via: [[30.6, -0.2], [30.6, 1.16]] }
+  - { from: TR2.brown, to: V8.pin3, via: [[20.528, -0.681], [26.000, -0.060], [26.000, 1.760]] }
+  - { from: TR2.green, to: JSPK.tip, via: [[20.833, -0.681], [30.000, -0.107], [30.000, 1.113]] }
+  - { from: TR2.black, to: JSPK.sleeve, via: [[30.378, -0.200], [30.600, 1.160]] }
   - { from: JSPK.sleeve, to: [1.45, 28.2] }
   - { from: RSC1.b, to: V7.pin4 }
   - { from: RSC2.b, to: V8.pin4 }
