@@ -71,8 +71,9 @@ the HT2 section and another across the lower can: the same trick as the
 reservoir, so no 350 V part sees the whole rail. HT3 then drops hard — 47 kΩ · 2 W to the
 second-stage plate load, another 22 kΩ · 2 W to the input valve and the driver —
 which is why the first stages idle around 160 V off a rail that starts near 480.
-The bias supply is its own diode, a 1 kΩ series resistor, 100 µF and 47 kΩ, and
-on every drawing read for this page it is **fixed, with no trimmer**.
+The bias supply has its own transformer winding, then a diode, a 1 kΩ series
+resistor, 100 µF and 47 kΩ. The wiring diagram shows it **fixed, with no
+trimmer**.
 
 ## Lineage
 
@@ -84,41 +85,97 @@ sheets makes the relationship explicit: it is headed "HIWATT PREAMP AND DRIVE"
 and lists, in one line, "DR504 DR405 DR103 DR201 ALL COMBO'S". The [DR504](/amps/dr504/) on this site follows later pages of that family, whose preamp
 differs from the one documented here.
 
-## Two drawings, two decades — and which one this is
+## Which drawings this page follows
 
-Four documents carry a DR103 title block, and they do not describe the same
-amplifier:
+No factory drawing of the four-input DR103 was found for this page. The circuit
+here is put together from two published drawings of two different amplifiers.
+Neither is a factory drawing.
 
 - **"HIWATT / Late 60s Four-Input Preamp / Preamp from DR103 S/N 903 /
-  Drawing rev. 1.0 - Mark Huss"** — a published redraw taken off a specific
-  early amplifier. **This is the circuit documented here.**
-- **"HIWATT DR103 LAYOUT, EARLY 1970'S"**, credited to Mark Huss with updates
-  from Jukka K. and Brian Haberman, 2007 — the wiring diagram this page's
-  output stage, supply and control complement are read from.
-- **"HIWATT DR103 PREAMPLIFIER CIRCUIT DIAGRAM  Drawn 19/05/95  Issue 4.
-  S/No. AB0309 Onwards"**, with **"...POWER SUPPLY...  Drawn 22/11/94
-  Issue 3."** and **"...OUTPUT STAGE...  Drawn 25/04/94  Issue 1."** — the
-  factory sheets bound into the owner's manual. These are the *later* two-input
-  revision: one jack per channel, a 220 kΩ master volume and a 100 kΩ middle,
-  and they letter every preamp valve ECC83.
+  Drawing rev. 1.0 - Mark Huss"** is a redraw taken from one early amplifier.
+  It stops at the phase inverter's outputs.
+- **"HIWATT DR103 LAYOUT, EARLY 1970'S"**, by Mark Huss with updates from
+  Jukka K. and Brian Haberman, 2007, is a wiring diagram of a whole amplifier.
+  It has a different preamp.
 
-The four-input amplifier is the one people mean by "Hiwatt DR103", and no
-factory drawing of it was found for this page. That is stated rather than
-papered over: the preamp values here come from a redraw, and a redraw is not a
-factory document.
+What each part of this page follows:
 
-Two smaller disagreements are recorded rather than resolved. The early-1970s
-wiring diagram gives 500 kΩ log volumes and bass, 250 kΩ lin treble and master
-and a 100 kΩ lin middle where the S/N 903 amplifier carries 470 kΩ audio-taper
-volumes, bass and master with a 220 kΩ treble and a 22 kΩ middle — in-era
-variation across a hand-built run. The wiring diagram's feedback parts differ
-too: 100 nF out of the presence control where the S/N 903 drawing letters
-47 nF, and 470 Ω in the feedback junction's shunt leg where it letters 270 Ω.
-This page follows the S/N 903 drawing there as well. And the manual contradicts itself about V4:
-its specification page lists "Preamp valve V4  1 x ECC81 (12AT7)(6201)" while
-the Issue-4 drawing letters "VALVES V1,V2,V3,V4 = ECC83". The specification, the
-early wiring diagram and the S/N 903 drawing all say ECC81, so ECC81 is what
-this page records.
+| Part of the circuit | Source |
+|---|---|
+| Inputs, V1, V2, tone stack, master volume, V3, V4, presence, feedback values | S/N 903 redraw |
+| 47 kΩ and 22 kΩ droppers with their 32 µF and 16 µF filters | S/N 903 redraw |
+| Output valves, grid and screen resistors, output transformer wiring | wiring diagram |
+| Bridge, reservoir, 100 Ω, 470 Ω and 1 kΩ droppers, stacked 50 µF and 220 µF filter | wiring diagram |
+| Bias supply and heater wiring | wiring diagram |
+| Presence taper (linear) | wiring diagram; the redraw prints none |
+| −38 V bias, EL34 as the valve type, transformer part numbers, primary taps, fuse values | owner's manual and factory sheets of a later DR103, 1994 and 1995 |
+| ½ W, 400 V and 160 V ratings, part types, the numbers V5 to V8 | ours |
+
+### Where the two drawings differ
+
+| | S/N 903 redraw (this page) | Early-1970s wiring diagram |
+|---|---|---|
+| V1 cathodes | joined, one 1.5 kΩ with 100 µF | separate: 2.2 kΩ with 47 nF (Brilliant), 2.2 kΩ alone (Normal) |
+| Normal coupling capacitor | 10 nF | 22 nF |
+| Volume controls | 470 kΩ audio | 500 kΩ log |
+| V2 | gain stage and cathode follower | gain stage only; pins 1, 2 and 3 are empty |
+| V2 gain stage | 220 kΩ plate, 2.2 kΩ cathode | 100 kΩ plate, 1 kΩ cathode |
+| V2 follower load | 120 kΩ · 2 W | none |
+| Tone stack driven from | V2 cathode follower | V2 plate, through 1000 pF for Treble and 100 kΩ for Bass |
+| Other tone stack parts | 100 pF, 100 kΩ, 47 nF, 47 nF | 220 pF, 220 kΩ, 47 nF, 47 nF, 22 kΩ from Treble to Middle, and 1000 pF across the Middle control; the controls are wired differently too |
+| Treble | 220 kΩ | 250 kΩ linear |
+| Bass | 470 kΩ audio | 500 kΩ log |
+| Middle | 22 kΩ | 100 kΩ linear |
+| Resistor from the treble wiper to the master volume | 220 kΩ | 22 kΩ |
+| Master volume | 470 kΩ audio | 250 kΩ linear |
+| V3 coupling | 22 nF across 1.8 MΩ, into 1 MΩ | 22 nF across 1 MΩ, into 560 kΩ |
+| V3 follower load | 220 kΩ | 100 kΩ |
+| Capacitor from Presence to the feedback junction | 47 nF | 100 nF |
+| Resistor in the feedback junction's shunt leg | 270 Ω | 470 Ω |
+| Preamp supply droppers | 47 kΩ · 2 W, then 22 kΩ · 2 W | 22 kΩ, then 10 kΩ · 2 W |
+
+They agree on the rest of the shared preamp: V1's pins (Brilliant on 1, 2 and 3,
+Normal on 6, 7 and 8), the 1 nF Brilliant capacitor, the 470 kΩ mixing
+resistors, V3's 2.2 kΩ and 47 nF cathode parts, the whole V4 stage, the 10 kΩ
+from the 16 Ω tap, and which way Presence turns.
+
+### The output pairs
+
+The wiring diagram does not number the output valves. We call the pair beside
+the mains transformer V5 and V6, and the far pair V7 and V8. As we follow the
+leads, the 82 kΩ side of V4 drives V5 and V6, and their plates go to the dark red
+output-transformer lead. The 91 kΩ side drives V7 and V8, on the blue lead. The
+leads run through a drawn bundle, so this is the likely reading and not a
+certain one. The diagram also says the two drives may need swapping to suit
+the output transformer. If the feedback howls, that is the first thing to
+check.
+
+### What our drawings leave out
+
+Both leave out the standby switch, the HT fuse, the mains switch, fuse and
+voltage selector, the speaker selector, the second speaker jack, and the switch
+contacts on the jacks. With nothing plugged in, the high-gain jack grounds its
+input and the low-gain jack joins its tip to the grid. The wiring diagram also
+draws a link between the two speaker jacks and does not say what it is for. Its
+mains lamp sits across the 120 V part of the primary, and its type is not
+printed.
+
+The diagram names Heyboer replacement transformers, so its lead colours and its
+UF5408 diodes may not be what a 1970s amplifier left the factory with.
+
+### The later factory sheets
+
+The dated factory sheets in the owner's manual, **"HIWATT DR103 PREAMPLIFIER
+CIRCUIT DIAGRAM  Drawn 19/05/95  Issue 4.  S/No. AB0309 Onwards"**,
+**"...POWER SUPPLY...  Drawn 22/11/94  Issue 3."** and **"...OUTPUT STAGE...
+Drawn 25/04/94  Issue 1."**, show a later two-input amplifier. It has one jack
+per channel, a 220 kΩ master volume and a 100 kΩ middle control. That circuit
+has [its own page](/amps/dr103-ab0309/).
+
+The manual contradicts itself about V4. Its specification page lists "Preamp
+valve V4  1 x ECC81 (12AT7)(6201)", while the Issue 4 drawing letters "VALVES
+V1,V2,V3,V4 = ECC83". The specification, the wiring diagram and the S/N 903
+drawing all say ECC81, so this page does too.
 
 ## A note on verification
 

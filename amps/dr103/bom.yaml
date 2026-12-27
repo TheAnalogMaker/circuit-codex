@@ -1,12 +1,12 @@
 # Parts list for the four-input Hiwatt DR103 "Custom 100" — 100 W head, four
 # inputs across two channels, 3x ECC83 + 1x ECC81 preamp, 4x EL34 output, silicon
-# bridge rectifier. Preamp values are read from the S/N 903 four-input preamp
-# drawing; the output stage, the supply and the control complement are read from
-# the published early-1970s DR103 wiring diagram; the two transformer part
+# bridge rectifier. Preamp values, and the 47 k / 22 k droppers with their 32 uF
+# and 16 uF filters, are read from the S/N 903 four-input preamp drawing; the
+# output stage, the rest of the supply and the bias supply are read from the
+# published early-1970s DR103 wiring diagram; the two transformer part
 # numbers are the ones the factory Issue-1 and Issue-3 sheets letter on their own
-# drawings. Designators follow the drawings' valve numbering (V1-V4 preamp,
-# V5-V8 output) and are the ones netlist.cir uses.
-notes: "Coupling and cathode-bypass capacitor VALUES are open at DC; those whose both leads land on named DC nodes are carried in the operating-point netlist so their board placement can be machine-checked, the rest are listed here for completeness only. Two honest caveats live in this list. (1) The S/N 903 drawing and the early-1970s wiring diagram disagree on four control values — the wiring diagram gives 500 kOhm log volumes and bass, 250 kOhm lin treble and master and a 100 kOhm lin middle where the S/N 903 amp carries 470 kOhm-A volumes, bass and master with a 220 kOhm treble and a 22 kOhm middle. The S/N 903 values are listed, because that is the drawing this entry's netlist follows; the variation is real and is recorded in the circuit story rather than averaged away. (2) The transformer part numbers TH7549/2 and TH7548/5 are lettered on the factory sheets of 1994-95, which document a later revision of this amplifier; the four-input amplifiers of the Reeves era carried Partridge transformers, whose DR103 part numbers were not read on any drawing consulted here. The mains transformer, fuses, switches, neon, impedance selector and jack sockets are annotations on the drawings and are listed here without designators, as in the sibling entries."
+# drawings. V1-V4 are numbered as on both drawings; V5-V8 are our numbers. They are the ones netlist.cir uses.
+notes: "This list joins two published drawings, and neither is a factory drawing. The preamp values, and the 47 kΩ and 22 kΩ droppers with their 32 µF and 16 µF filters, come from the redraw of DR103 S/N 903. The output stage, the rest of the supply and the bias supply come from the early-1970s wiring diagram. The two preamps are different circuits; the notes on this page list every difference. Ratings: the S/N 903 drawing prints 2 W on three resistors (120 kΩ, 47 kΩ and 22 kΩ) and voltages on the 100 µF, 32 µF and 16 µF capacitors. The wiring diagram prints ratings on supply parts only. Every ½ W, 400 V and 160 V here is ours, and so are the part types (carbon composition, film, mica). The transformer part numbers TH7549/2 and TH7548/5, the primary taps and the fuse values come from factory sheets of 1994 and 1995, which cover a later DR103. The early amplifiers carried Partridge transformers, and neither published drawing gives their part numbers. The rows without a designator are not on our drawings, or are drawn there without one."
 items:
   # --- inputs (V1) ---
   - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Brilliant high-gain input grid stopper" }
@@ -15,10 +15,10 @@ items:
   - { ref: R4s, part: "Carbon comp resistor", value: "68 kΩ · ½ W", role: "Normal low-gain input grid stopper" }
   - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Brilliant input grid leak" }
   - { ref: RG2, part: "Carbon comp resistor", value: "1 MΩ · ½ W", role: "Normal input grid leak" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Brilliant high-gain input" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Brilliant low-gain input" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Normal high-gain input" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Normal low-gain input" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Brilliant high-gain input; its contact grounds the tip when empty (not drawn)" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Brilliant low-gain input; its contact joins the tip to the grid when empty (not drawn)" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Normal high-gain input; its contact grounds the tip when empty (not drawn)" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Normal low-gain input; its contact joins the tip to the grid when empty (not drawn)" }
   # --- V1 ECC83 input valve, one half per channel, shared cathode ---
   - { ref: RL1, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V1A plate load (Brilliant)" }
   - { ref: RL2, part: "Carbon comp resistor", value: "220 kΩ · ½ W", role: "V1B plate load (Normal)" }
@@ -62,15 +62,15 @@ items:
   - { ref: C9,  part: "Film capacitor", value: "0.1 µF · 160 V", role: "V4B grid to the tail junction, for signal" }
   # --- presence and negative feedback ---
   - { ref: C11, part: "Film capacitor", value: "0.001 µF · 400 V", role: "V3B plate → counter-clockwise end of Presence" }
-  - { ref: VR7, part: "Linear potentiometer", value: "100 kΩ", role: "Presence" }
+  - { ref: VR7, part: "Linear potentiometer", value: "100 kΩ", role: "Presence; the S/N 903 drawing prints no taper, and Linear is the wiring diagram's" }
   - { ref: RPG, part: "Carbon comp resistor", value: "100 Ω · ½ W", role: "Presence wiper to ground" }
   - { ref: C12, part: "Film capacitor", value: "0.047 µF · 400 V", role: "Clockwise end of Presence → feedback junction" }
   - { ref: RNFB, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "Negative feedback, 16 Ω secondary tap → PI tail junction" }
   - { ref: RPD, part: "Carbon comp resistor", value: "270 Ω · ½ W", role: "Feedback-junction shunt leg, in series with C10" }
   - { ref: C10, part: "Film capacitor", value: "0.01 µF · 400 V", role: "Feedback-junction shunt leg to ground" }
   # --- output stage (V5-V8 EL34) ---
-  - { ref: C13, part: "Coupling capacitor", value: "0.047 µF · 400 V", role: "PI (82 kΩ plate) → V5/V6 grid line" }
-  - { ref: C14, part: "Coupling capacitor", value: "0.047 µF · 400 V", role: "PI (91 kΩ plate) → V7/V8 grid line" }
+  - { ref: C13, part: "Coupling capacitor", value: "0.047 µF · 400 V", role: "PI (82 kΩ plate) → V5/V6 grid line; the pair beside the mains transformer on the wiring diagram, whose plates go to the dark red primary lead" }
+  - { ref: C14, part: "Coupling capacitor", value: "0.047 µF · 400 V", role: "PI (91 kΩ plate) → V7/V8 grid line; the far pair, whose plates go to the blue primary lead. The diagram says the two drives may need swapping to suit the output transformer" }
   - { ref: RGL1, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Grid leak for the V5/V6 pair, from the bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "100 kΩ · ½ W", role: "Grid leak for the V7/V8 pair, from the bias line" }
   - { ref: RS5, part: "Carbon comp resistor", value: "22 kΩ · ½ W", role: "V5 grid stopper — four times the value the Marshall heads use" }
@@ -82,12 +82,12 @@ items:
   - { ref: RSC7, part: "Carbon comp resistor", value: "100 Ω · ½ W", role: "V7 screen-grid stopper" }
   - { ref: RSC8, part: "Carbon comp resistor", value: "100 Ω · ½ W", role: "V8 screen-grid stopper" }
   # --- fixed-bias supply ---
-  - { ref: D5,  part: "Silicon rectifier diode", value: "UF5408", role: "Bias-supply rectifier, off its own transformer tap" }
-  - { ref: RB1, part: "Resistor", value: "1 kΩ", role: "Bias-supply series resistor ahead of the diode — the wiring diagram letters no wattage here; the later factory Issue-3 supply sheet letters 1 W" }
+  - { ref: D5,  part: "Silicon rectifier diode", value: "UF5408", role: "Bias-supply rectifier, cathode to its own transformer winding" }
+  - { ref: RB1, part: "Resistor", value: "1 kΩ", role: "Bias-supply series resistor, between the diode and the filter; the wiring diagram prints no wattage, and the later factory supply sheet prints 1 W" }
   - { ref: C16, part: "Electrolytic capacitor", value: "100 µF · 63 V", role: "Bias-supply filter" }
   - { ref: RB2, part: "Carbon comp resistor", value: "47 kΩ · ½ W", role: "Bias-supply bleed / divider — this bias is NOT adjustable on the drawings read here" }
   # --- power supply ---
-  - { ref: D1,  part: "Silicon rectifier diode", value: "UF5408", role: "HT bridge rectifier" }
+  - { ref: D1,  part: "Silicon rectifier diode", value: "UF5408", role: "HT bridge rectifier; the diagram that prints UF5408 also names replacement transformers, so the original type may differ" }
   - { ref: D2,  part: "Silicon rectifier diode", value: "UF5408", role: "HT bridge rectifier" }
   - { ref: D3,  part: "Silicon rectifier diode", value: "UF5408", role: "HT bridge rectifier" }
   - { ref: D4,  part: "Silicon rectifier diode", value: "UF5408", role: "HT bridge rectifier" }
@@ -112,17 +112,17 @@ items:
   - { ref: V2, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Second gain stage + cathode follower into the tone stack (V2B/V2A)" }
   - { ref: V3, part: "Preamp tube", value: "ECC83 (12AX7)", role: "Driver + second cathode follower into the phase inverter (V3B/V3A)" }
   - { ref: V4, part: "Preamp tube", value: "ECC81 (12AT7)", role: "Long-tailed-pair phase inverter (V4A/V4B)" }
-  - { ref: V5, part: "Power tube", value: "EL34", role: "Parallel push-pull output — phase A" }
-  - { ref: V6, part: "Power tube", value: "EL34", role: "Parallel push-pull output — phase A" }
-  - { ref: V7, part: "Power tube", value: "EL34", role: "Parallel push-pull output — phase B" }
-  - { ref: V8, part: "Power tube", value: "EL34", role: "Parallel push-pull output — phase B" }
+  - { ref: V5, part: "Power tube", value: "EL34", role: "Parallel push-pull output, 82 kΩ side; the wiring diagram prints no output valve type, and EL34 is from the later owner's manual" }
+  - { ref: V6, part: "Power tube", value: "EL34", role: "Parallel push-pull output, 82 kΩ side" }
+  - { ref: V7, part: "Power tube", value: "EL34", role: "Parallel push-pull output, 91 kΩ side" }
+  - { ref: V8, part: "Power tube", value: "EL34", role: "Parallel push-pull output, 91 kΩ side" }
   # --- transformers, hardware, annotations ---
-  - { ref: T1, part: "Output transformer", value: "Hiwatt TH7549/2 · 4/8/16 Ω taps", role: "Output transformer, feedback from the 16 Ω tap; the Reeves-era four-input heads carried Partridge iron whose DR103 part number was not read on any drawing consulted" }
-  - { ref: "—", part: "Power transformer", value: "Hiwatt TH7548/5 · 100/117.5/225/250 V primary taps", role: "Mains/HT transformer with the bias winding (annotation)" }
-  - { ref: "—", part: "Toggle switch", value: "DPST", role: "Mains (annotation)" }
-  - { ref: "—", part: "Toggle switch", value: "SPST", role: "HT standby, between the reservoir and HT1 (annotation)" }
-  - { ref: "—", part: "Rotary switch", value: "3-position", role: "Speaker impedance selector, 4/8/16 Ω (annotation)" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Speaker output (annotation)" }
-  - { ref: "—", part: "Neon indicator", value: "mains neon", role: "Panel indicator across the primary (annotation)" }
-  - { ref: "—", part: "Fuse", value: "3.15 A slow-blow", role: "Mains fuse, 6.3 A on the 100 V and 117.5 V taps (annotation)" }
-  - { ref: "—", part: "Fuse", value: "3.15 A slow-blow", role: "H.T. fuse (annotation)" }
+  - { ref: T1, part: "Output transformer", value: "Hiwatt TH7549/2 · 4/8/16 Ω taps", role: "Output transformer, feedback from the 16 Ω tap; the part number is from the later factory sheets" }
+  - { ref: "—", part: "Power transformer", value: "Hiwatt TH7548/5 · 100/117.5/225/250 V primary taps", role: "Mains transformer with a separate bias winding; part number and taps from the later factory sheets. The early-1970s wiring diagram has 240, 220 and 120 V taps" }
+  - { ref: "—", part: "Toggle switch", value: "DPST", role: "Mains switch (not drawn)" }
+  - { ref: "—", part: "Toggle switch", value: "SPST", role: "HT standby, between the reservoir and the output transformer's centre tap (not drawn)" }
+  - { ref: "—", part: "Rotary switch", value: "3-position", role: "Speaker impedance selector, 4/8/16 Ω (not drawn)" }
+  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Speaker outputs, two joined jacks; our board shows one. The wiring diagram also draws a link between the two jacks and does not say what it is for" }
+  - { ref: "—", part: "Panel lamp", value: "type not printed", role: "Mains lamp across the 120 V part of the primary, after the mains switch" }
+  - { ref: "—", part: "Fuse", value: "3.15 A slow-blow", role: "Mains fuse, 6.3 A on the 100 V and 117.5 V taps; values from the later factory sheets, none on the wiring diagram (not drawn)" }
+  - { ref: "—", part: "Fuse", value: "3.15 A slow-blow", role: "HT fuse, between the bridge and chassis; value from the later factory sheets (not drawn)" }

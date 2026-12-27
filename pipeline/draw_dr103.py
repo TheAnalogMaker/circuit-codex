@@ -6,27 +6,31 @@ sources and amps/dr103/netlist.cir for the DC model this drawing carries.
 
 Preamp values are read from the published four-input preamp drawing taken off
 serial number 903 (title block: "HIWATT / Late 60s Four-Input Preamp / Preamp
-from DR103 S/N 903 / Drawing rev. 1.0 - Mark Huss"); the output stage, the
-supply and the control complement are read from the published early-1970s
-wiring diagram of the same archive ("HIWATT DR103 LAYOUT, EARLY 1970'S",
-credited on the sheet to Mark Huss with updates from Jukka K. and Brian
-Haberman, 2007). Nothing is traced: this is a redraw from the values those
-drawings letter.
+from DR103 S/N 903 / Drawing rev. 1.0 - Mark Huss"), with the 47 k and 22 k
+droppers and the 32 uF and 16 uF filters it draws. The output stage, the rest of
+the supply and the bias supply are read from the published early-1970s wiring
+diagram of the same archive ("HIWATT DR103 LAYOUT, EARLY 1970'S", credited on
+the sheet to Mark Huss with updates from Jukka K. and Brian Haberman, 2007).
+Neither is a factory drawing, and they come from two different amplifiers.
+Nothing is traced: this is a redraw from the values those drawings letter.
 
-Valve numbering follows both drawings, which agree with each other and with the
-S/N 903 sheet's own "Preamp Tubes, View from Top of Chassis" key: V1 input (one
-triode per channel, ONE shared cathode resistor), V2 second stage plus the
-cathode follower that drives the tone stack, V3 driver plus a second cathode
-follower, V4 the ECC81 long-tailed pair, V5-V8 the EL34 output quartet. Two
-details separate this front end from the contemporary British lead amps it is
+V1-V4 are numbered as on both drawings, and both put Brilliant on V1 pins 1/2/3,
+Normal on pins 6/7/8, and the 82 k side of V4 on pins 1/2/3. The preamps differ
+beyond that. What follows is the S/N 903 circuit: V1 input (one triode per
+channel, ONE shared cathode resistor), V2 second stage plus the cathode follower
+that drives the tone stack, V3 driver plus a second cathode follower, V4 the
+ECC81 long-tailed pair. The wiring diagram has separate V1 cathodes, no cathode
+follower in V2 and a different tone stack; the full list is in notes.md. V5-V8
+are our numbers: the wiring diagram numbers no output valve and prints no type.
+Two details separate this front end from the contemporary British lead amps it is
 usually compared with: a master volume after the tone stack, and a V3B->V3A
 coupling capacitor PARALLELED by a 1.8 MOhm resistor, so that stage is
 DC-coupled through a divider against the 1 MOhm grid leak.
 
 Heaters, the mains transformer and its primary taps, the fuses, the standby
-switch, the mains neon and the speaker impedance selector are omitted (see
-netlist.cir); the bias winding, the HT winding and the speaker return enter as
-global labels.
+switch, the mains lamp, the speaker impedance selector and jacks, and the input
+jacks' switch contacts are omitted (see netlist.cir); the bias winding, the HT
+winding and the output transformer's 16 ohm tap enter as global labels.
 """
 from pathlib import Path
 
@@ -46,12 +50,13 @@ V2_Y = 150.0               # the second-stage / driver row
 # heads the two halves are NOT voiced apart at the cathode — they share one
 # 1.5 k resistor and one 100 uF bypass, drawn below.
 for (y, hi, lo, sHi, sLo, gref, pref, plref, cpref, cpval, vref, mref,
-     tlx, tly) in [
+     tlx, tly, unit) in [
         (62, "BRILL HI", "BRILL LO", "R1s", "R2s", "RG1", "V1A", "RL1",
-         "C2", "1n", "VR1", "RM1", 6.0, -6.4),
+         "C2", "1n", "VR1", "RM1", 6.0, -6.4, 2),
         (104, "NORM HI", "NORM LO", "R3s", "R4s", "RG2", "V1B", "RL2",
-         "C3", "10n", "VR2", "RM2", -14.0, -11.0)]:
-    t = s.triode(pref, "ECC83", 54, y, lx=tlx, ly=tly)
+         "C3", "10n", "VR2", "RM2", -14.0, -11.0, 1)]:
+    # Brilliant is pins 1/2/3 (unit 2) and Normal 6/7/8 (unit 1) on both drawings
+    t = s.triode(pref, "ECC83", 54, y, lx=tlx, ly=tly, unit=unit)
     gx = t["g"][0]
     s.glabel(hi, 20, y - 4, 180)
     s.wire(20, y - 4, 26, y - 4)
@@ -217,8 +222,10 @@ s.gnd(284, V2_Y + 18.62)
 # ================= V4 ECC81 long-tailed-pair phase inverter =================
 # The V3A cathode IS the V4A grid node — no coupling capacitor between them.
 V4A_Y, V4B_Y = 126.0, 174.0
-t4a = s.triode("V4A", "ECC81", 326, V4A_Y)
-t4b = s.triode("V4B", "ECC81", 326, V4B_Y)
+# Both drawings: 82 k and the driven grid on pins 1 and 2, 91 k and the other grid
+# on pins 6 and 7.
+t4a = s.triode("V4A", "ECC81", 326, V4A_Y, unit=2)
+t4b = s.triode("V4B", "ECC81", 326, V4B_Y, unit=1)
 s.wire(284, V2_Y + 11, 303, V2_Y + 11)
 s.wire(303, V2_Y + 11, 303, V4A_Y)
 s.wire(303, V4A_Y, t4a["g"][0], V4A_Y)
@@ -254,7 +261,7 @@ s.junction(314, JY)
 nl, nr = s.series_h("R", "RNFB", "10k", 300, JY)
 s.wire(nr, JY, 314, JY)
 s.wire(nl, JY, 290, JY)
-s.glabel("SPKR", 290, JY, 180)
+s.glabel("T1 16Ω", 290, JY, 180)   # the 16 ohm contact itself, ahead of the selector
 s.wire(314, JY, 362, JY)
 s.junction(328, JY)
 s.wire(328, JY, 328, 208)
@@ -291,7 +298,10 @@ s.text("and the inverter's tail returns to ground through the 2.2 k, with the 10
 # ==================== V5-V8 EL34 quartet, fixed bias ========================
 # Two valves per phase. Each phase-inverter plate drives a 47 nF coupler onto a
 # grid line carrying one 100 k leak to the bias supply and a 22 k stopper per
-# valve — four times the stopper the Marshall lead heads use.
+# valve — four times the stopper the Marshall lead heads use. V5-V8 are our
+# numbers. On the wiring diagram OUTPUT1 (the 82 k plate) feeds the pair beside
+# the mains transformer and OUTPUT2 (91 k) the far pair, as we follow the leads
+# through a drawn bundle; we call those V5/V6 and V7/V8.
 for plate_y, cref, glref, gcol, pairs in [
         (V4A_Y - 11.1, "C13", "RGL1", 370,
          [(52, "V5", "RS5", "RSC5"), (87, "V6", "RS6", "RSC6")]),
@@ -346,11 +356,11 @@ s.wire(454, 150.08, 461.11, 150.08)
 s.wire(461.11, 145, 458, 145)                 # primary centre tap -> reservoir
 s.glabel("B+1", 458, 145, 180)
 s.wire(478.89, 142.46, 484, 142.46)
-s.glabel("SPKR", 484, 142.46, 0)
+s.glabel("T1 16Ω", 484, 142.46, 0)
 s.wire(478.89, 147.54, 484, 147.54)
 s.glabel("GND", 484, 147.54, 0)
-s.text("4 / 8 / 16 ohm taps through a rotary", 458, 166, 1.15)
-s.text("selector; feedback off the 16 ohm tap.", 458, 170, 1.15)
+s.note("Output transformer: feedback comes from the 16 Ω tap itself, so it does not move with the speaker selector. The 8 Ω and 4 Ω taps, the selector and the two speaker jacks are not drawn. "
+       "V5 to V8 are our numbers. The wiring diagram says the inverter's two outputs may need swapping to suit the output transformer.")
 s.text("Two EL34s per phase in parallel push-pull, each with its own 22 k grid "
        "stopper and 100 ohm screen stopper;", 300, 250, 1.15)
 s.text("one 100 k grid leak serves each pair. The screens run off their own "
@@ -358,9 +368,8 @@ s.text("one 100 k grid leak serves each pair. The screens run off their own "
 
 # ======================= power supply — silicon bridge ======================
 PY = 246.0
-s.text("Power — mains transformer with 100 / 117.5 / 225 / 250 V primary taps "
-       "(omitted); silicon bridge of four UF5408s; a series-pair 220 uF "
-       "reservoir bank with 220 k sharing resistors;", 20, 232, 1.35)
+s.text("Power: silicon bridge of four UF5408s; a series pair of 220 uF reservoir "
+       "capacitors with 220 k sharing resistors; mains transformer not drawn;", 20, 232, 1.35)
 s.text("100 ohm / 1 k / 47 k / 22 k rail droppers, and a 470 ohm feed to the "
        "EL34 screens. C19 is a two-section 50 uF can, one section on HT2 and one on "
        "HT3, its common terminal stacked on the 220 uF C20.",
@@ -405,7 +414,7 @@ s.wire(d1r, PY, 132, PY)
 s.junction(132, PY)
 s.wire(132, PY, 132, PY - 3)
 s.glabel("B+2", 132, PY - 3, 90)
-# HT2 / HT3 filtering, as both supply drawings read here wire it: a
+# HT2 / HT3 filtering, as the wiring diagram wires it: a
 # two-section 50 uF · 450 V can whose sections sit on HT2 (C19A) and HT3
 # (C19B) with ONE common negative terminal, and that common terminal stacked on
 # a 220 uF · 350 V can (C20) to ground — a series stack, so neither 350 V part
@@ -461,11 +470,12 @@ s.gnd(240, PY + 7.62)
 # ======================= negative-bias supply ===============================
 BY = 272.0
 s.glabel("BIAS_AC", 150, BY, 180)
-s.wire(150, BY, 159.19, BY)
-b1l, b1r = s.series_h("R", "RB1", "1k", 163, BY)
-s.sym("DIODE_SS", "D5", "UF5408", 175, BY, rot=180, lx=-2.4, ly=-5.4, label_rot=0)
-s.wire(b1r, BY, 169.92, BY)
-s.wire(180.08, BY, 186, BY)
+# Order as the wiring diagram has it: winding -> cathode, anode -> 1 k -> filter.
+s.sym("DIODE_SS", "D5", "UF5408", 160, BY, rot=180, lx=-2.4, ly=-5.4, label_rot=0)
+s.wire(150, BY, 154.92, BY)
+b1l, b1r = s.series_h("R", "RB1", "1k", 175, BY)
+s.wire(165.08, BY, b1l, BY)
+s.wire(b1r, BY, 186, BY)
 s.junction(186, BY)
 s.sym("C", "C16", "100u 63V", 186, BY + 3.81, lx=2.4)
 s.gnd(186, BY + 7.62)
@@ -475,15 +485,17 @@ s.sym("R", "RB2", "47k", 194, BY + 3.81)
 s.gnd(194, BY + 7.62)
 s.wire(194, BY, 206, BY)
 s.glabel("-BIAS", 206, BY, 0)
-s.text("Bias supply: its own transformer tap through a 1 k series resistor, a "
-       "UF5408, a 100 uF filter and a 47 k bleeder. There is no bias trimmer "
-       "on either drawing read for this entry —", 20, 288, 1.2)
-s.text("the two 100 k grid leaks return the output grids to this line as it "
-       "stands. The Issue-3 factory supply sheet of 22/11/94 prints "
-       "BIAS (-38 V) for the same network.", 20, 292, 1.2)
+s.text("Bias supply: a separate transformer winding with its other end at chassis, "
+       "then a UF5408, a 1 k series resistor, a 100 uF filter and a 47 k bleeder. "
+       "The wiring diagram shows no bias trimmer.", 20, 288, 1.2)
+s.text("The −38 V figure is from the factory supply sheet of 22/11/94, which "
+       "belongs to a later DR103.", 20, 292, 1.2)
+s.note("This sheet joins two amplifiers. The preamp follows a published redraw of DR103 S/N 903; the output stage and supply follow a published wiring diagram of an early-1970s DR103. "
+       "Neither is a factory drawing. The 400 V and 160 V capacitor ratings are ours.")
 
 s.write(OUT, [
     "Four inputs across two channels into a shared-cathode ECC83, a cathode-follower FMV stack with a master volume, a second cathode follower, an ECC81 long-tailed pair and four EL34s.",
-    "Heaters, the mains transformer, the standby switch, the fuses, the mains neon and the speaker impedance selector are omitted — see the netlist and the sources list.",
+    "Not drawn: heaters, mains transformer, mains switch and lamp, fuses, and the standby switch, which sits between the reservoir and the output transformer's centre tap. The HT fuse sits between the bridge and chassis.",
+    "Input jack contacts are not drawn either: with nothing plugged in, the high-gain jack grounds its input and the low-gain jack joins its tip to the grid.",
 ])
 print(f"wrote {OUT}")
