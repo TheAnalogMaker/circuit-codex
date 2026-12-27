@@ -16,8 +16,8 @@ pair: each phase drives two bottles whose plates, and whose cathodes, are
 common, and the 1500 Ω stopper sits BETWEEN the pair's two grids rather than in
 series with the coupler (on the factory board it bridges socket to socket).
 
-Heaters, the PT primary and the standby switch are omitted here (annotation
-layer) — see netlist.cir, meta.yaml and the board layout (layout.yaml).
+The heaters and pilot light are omitted here; the board layout draws them. The
+mains parts and the standby switch are drawn from both I-EG pages.
 """
 from pathlib import Path
 
@@ -33,26 +33,39 @@ def slide(since: int, dx: float, dy: float = 0.0) -> None:
 
 
 # ---- V1 12AY7, bright + normal channels, shared 820R/250u cathode -------
-# Each channel has two jacks, as the sheet draws them: a 68k stopper on each,
-# meeting at the grid, with the 1M leak on the same node.
-for y, j1, j2, r1, r2, gref, pref, plref, cref, vref, mref in [
-        (92,  "BRIGHT 1", "BRIGHT 2", "R1s", "R2s", "RG1", "V1A", "RL1", "C1", "VR1", "RM1"),
-        (132, "NORMAL 1", "NORMAL 2", "R3s", "R4s", "RG2", "V1B", "RL2", "C2", "VR2", "RM2")]:
-    gb = 34                              # grid-bus x
-    # Jack 2 above, jack 1 below, as the sheet stacks them. Each jack reaches
-    # the grid through its own 68 kΩ; the 1 MΩ leak sits on JACK 1's tip — on
-    # the far side of that stopper, not on the grid — which is how the drawing
-    # wires it and why the leak is a chassis part at the jacks on the layout.
-    for jack, rref, jy in ((j2, r2, y - 5), (j1, r1, y + 5)):
-        s.glabel(jack, 14, jy, 180)
-        l, r = s.series_h("R", rref, "68k", 24, jy)
-        s.wire(14, jy, l, jy)            # the lead must REACH the jack label
+# Two switched jacks a channel, a 68k from each tip to the grid, 1M at jack 1's
+# tip. Jack 2's contact rests on jack 1's tip and jack 1's on ground, as both
+# I-EG pages draw them.
+for y, ch, j1, j2, r1, r2, gref, pref, plref, cref, vref, mref in [
+        (92,  "bright", "J1", "J2", "R1s", "R2s", "RG1", "V1A", "RL1", "C1", "VR1", "RM1"),
+        (132, "normal", "J3", "J4", "R3s", "R4s", "RG2", "V1B", "RL2", "C2", "VR2", "RM2")]:
+    gb = 39.5                            # grid-bus x
+    ja = s.jack_sw(j2, f"{ch} 2", 14, y - 6.54, mirror=True, lx=-8.5, ly=-7.0)
+    jb = s.jack_sw(j1, f"{ch} 1", 14, y + 6.54, mirror=True, lx=-8.5, ly=-7.0)
+    for j in (ja, jb):
+        sx, sy = j["sleeve"]
+        s.wire(sx, sy, 22, sy)
+        s.wire(22, sy, 22, sy + 2.5)
+        s.gnd(22, sy + 2.5)
+    for j, rref in ((ja, r2), (jb, r1)):
+        jy = j["tip"][1]
+        s.wire(j["tip"][0], jy, 26, jy)
+        l, r = s.series_h("R", rref, "68k", 32.5, jy)
+        s.wire(26, jy, l, jy)
         s.wire(r, jy, gb, jy)
-    s.wire(gb, y - 5, gb, y + 5)
+        s.wire(gb, jy, gb, y)
     s.junction(gb, y)
-    s.junction(19, y + 5)
-    s.sym("R", gref, "1M", 19, y + 5 + 3.81, lx=-6.6)
-    s.gnd(19, y + 5 + 7.62)
+    y1 = jb["tip"][1]
+    s.junction(26, y1)
+    s.sym("R", gref, "1M", 26, y1 + 3.81, lx=2.2, ly=0.0)
+    s.gnd(26, y1 + 7.62)
+    nx, ny = ja["norm"]
+    s.wire(nx, ny, 26, ny)
+    s.wire(26, ny, 26, y1)
+    nx, ny = jb["norm"]
+    s.wire(nx, ny, 22, ny)
+    s.wire(22, ny, 22, jb["sleeve"][1])
+    s.junction(22, jb["sleeve"][1])
     # V1B's caption goes to the LEFT: the shared-cathode column runs down the
     # right of both bottles and would print through it on the lower one.
     t = s.triode(pref, "12AY7", 49.53, y, lx=(6.0 if y == 92 else -14.2))
@@ -72,7 +85,6 @@ for y, j1, j2, r1, r2, gref, pref, plref, cref, vref, mref in [
     s.wire(mr, ty + 3.81, 91.44, ty + 3.81)
     s.wire(91.44, ty + 3.81, 91.44, 109)
 s.junction(91.44, 109)
-s.text("100 pF bright cap across VR1 omitted (AC only)", 56, 74, 1.1)
 
 # shared cathode
 s.wire(49.53, 99.62, 49.53, 103)
@@ -86,7 +98,8 @@ s.junction(56.13, 146)
 s.junction(56.13, 153.62)
 
 # ---- V2A + DC-coupled cathode follower ---------------------------------
-t2a = s.triode("V2A", "12AX7", 101.6, 109)
+# Socket basing from the layout page: gain stage on 1-2-3, follower on 6-7-8.
+t2a = s.triode("V2A", "12AX7", 101.6, 109, unit=2)
 s.wire(91.44, 109, t2a["g"][0], 109)
 s.wire(101.6, 116.62, 101.6, 119)
 s.sym("R", "RK2", "820", 101.6, 122.81)
@@ -98,7 +111,7 @@ CF_DX = 8.0                             # room for V2A's lettering before the fo
 s.wire(101.6, tee, 108.9 + CF_DX, tee)
 s.junction(101.6, tee)
 cf = len(s.items)
-tcf = s.triode("V2B", "12AX7 CF", 116.84, 109)
+tcf = s.triode("V2B", "12AX7 CF", 116.84, 109, unit=1)
 s.wire(108.9, tee, 108.9, 109)
 s.wire(108.9, 109, tcf["g"][0], 109)
 s.wire(116.84, 101.38, 116.84, 98.5)
@@ -114,8 +127,8 @@ s.gnd(116.84, 127.12)
 #   node A = cathode-follower output: 250 pF to the treble pot AND the 56k slope;
 #   node B = the slope's foot: one 0.02 uF to the treble-bottom/bass node, the
 #            other 0.02 uF to the MIDDLE POT'S WIPER;
-#   the bass pot is a rheostat (wiper strapped to its hot lug) in series down
-#   the ladder, and the stack's output is the TREBLE WIPER ALONE.
+#   the bass pot is a variable resistance in series down the ladder (the strap
+#   from its wiper to its hot lug is ours; the layout leaves that lug bare), and the stack's output is the TREBLE WIPER ALONE.
 # The middle pot's foot runs straight to ground; the presence control sits at
 # the phase-inverter tail foot instead.
 ST_DX = 11.0                            # and for the follower's, before the stack
@@ -241,11 +254,13 @@ s.wire(198, 98.62, 198, TEE_B)
 # ---- output quartet: four 5881s in two parallel pairs -------------------
 # One 0.1 uF coupler and one 220k leak per PAIR; the 1500 ohm stopper stands
 # BETWEEN the pair's two grids, so the coupler node is the first grid and the
-# second grid sits behind the stopper.
+# second grid sits behind the stopper. The 82k side drives the pair on the
+# transformer's BROWN lead, the right-hand sockets on the layout page (V6, V7);
+# the 100k side drives the left-hand pair on BLUE (V4, V5).
 GX, XO = 224, 240                       # grid column, bottle column
 for tee, cref, glref, gsref, gy_hi, gy_lo, v_hi, v_lo, s_hi, s_lo in [
-        (TEE_A, "C8", "RGL1", "RGS1", 66, 96, "V4", "V5", "RS1", "RS2"),
-        (TEE_B, "C9", "RGL2", "RGS2", 140, 170, "V6", "V7", "RS3", "RS4")]:
+        (TEE_A, "C8", "RGL2", "RGS2", 66, 96, "V6", "V7", "RS3", "RS4"),
+        (TEE_B, "C9", "RGL1", "RGS1", 140, 170, "V4", "V5", "RS1", "RS2")]:
     cl, crr = s.series_h("C", cref, ".1u", 206, tee)
     s.wire(200, tee, cl, tee)
     s.wire(crr, tee, 216, tee)
@@ -277,13 +292,13 @@ OX = 271.0                              # primary lead column, clear of the B+2 
 s.sym("OT_PP", "T3", "45268", OX + 8.89, 118)
 s.wire(XO, 66 - 0.635 - 7.62, XO, 52)
 s.wire(XO, 52, OX, 52)
-s.wire(OX, 52, OX, 112.92)                      # V4/V5 plates -> primary A
+s.wire(OX, 52, OX, 112.92)                      # V6/V7 plates -> primary, BROWN
 s.wire(XO, 96 - 0.635 - 7.62, XO, 82)
 s.wire(XO, 82, OX, 82)
 s.junction(OX, 82)
 s.wire(XO, 140 - 0.635 - 7.62, XO, 128)
 s.wire(XO, 128, OX, 128)
-s.wire(OX, 156, OX, 123.08)                     # V6/V7 plates -> primary B
+s.wire(OX, 156, OX, 123.08)                     # V4/V5 plates -> primary, BLUE
 s.junction(OX, 128)
 s.wire(XO, 170 - 0.635 - 7.62, XO, 156)
 s.wire(XO, 156, OX, 156)
@@ -306,8 +321,18 @@ for x, ref, ht in [(41.91, "V8A", "HT_A"), (54.61, "V8B", "HT_B")]:
     s.wire(x, 157.5, x, 160.16)
     s.diode_tube(ref, "GZ34", x, 167.78, lx=(-11.4 if ref == "V8A" else 6.0))
     s.wire(x, 175.4, x, 177.8)
-s.wire(41.91, 177.8, 82.55, 177.8)
+# standby switch between the rectifier and the reservoir, .05 on its rectifier side
+s.wire(41.91, 177.8, 63, 177.8)
 s.junction(54.61, 177.8)
+s.junction(63, 177.8)
+s.sym("C", "CSB", ".05u", 63, 181.61)
+s.gnd(63, 185.42)
+sbl, sbr = s.switch("SW2", "standby", 74, 177.8, lx=-4.0, ly=-5.5)
+s.wire(63, 177.8, sbl, 177.8)
+SBX = 20.0                              # everything after the standby switch
+s.wire(sbr, 177.8, 66.04 + SBX, 177.8)
+after = len(s.items)
+s.wire(66.04, 177.8, 82.55, 177.8)
 s.junction(66.04, 177.8)
 s.sym("C", "C11", "20u", 66.04, 181.61)
 s.gnd(66.04, 185.42)
@@ -353,13 +378,44 @@ s.junction(248, 177.8)
 s.sym("C", "C15", "8u", 248, 181.61, lx=2.2)
 s.gnd(248, 185.42)
 s.glabel("-41V", 258, 177.8, 0)
+slide(after, SBX)
+# mains side, ahead of the transformer: 3 A fuse in one lead, AC switch in the
+# other, and a ground switch taking .05 to either lead on the cord side of both
+PY = 177.8
+pt = s.pt("T1", "7993", 380, PY, tap=True)
+LA, LB = PY - 10, PY + 10
+for name, ly, pin in (("MAINS A", LA, pt["pri1"]), ("MAINS B", LB, pt["pri2"])):
+    s.glabel(name, 318, ly, 180)
+    if ly == LA:
+        a, b = s.fuse("F1", "3 A", 354, ly, lx=-2.8, ly=-5.5)
+    else:
+        a, b = s.switch("SW1", "AC switch", 354, ly, lx=-5.2, ly=4.5)
+    s.wire(318, ly, a, ly)
+    s.wire(b, ly, 366, ly)
+    s.wire(366, ly, 366, pin[1])
+    s.wire(366, pin[1], *pin)
+gs = s.switch_throws("SW3", "ground switch", 327, PY, throws=2, mirror=True, lx=-6.5, ly=6.0)
+for (tx, ty), ly in zip(gs["throws"], (LA, LB)):
+    s.wire(tx, ty, tx, ly)
+    s.junction(tx, ly)
+cl, crr = s.series_h("C", "CGND", ".05u", 339, PY)
+s.wire(gs["pole"][0], PY, cl, PY)
+s.wire(crr, PY, 345, PY)
+s.gnd(345, PY, 0)
+for key, lab, reach in (("ht_a", "HT_A", 12), ("tap", "HT_TAP", 2), ("ht_b", "HT_B", 4)):
+    x, y = pt[key]
+    s.wire(x, y, x + reach, y)
+    s.glabel(lab, x + reach, y, 0)
+s.wire(*pt["ht_ct"], pt["ht_ct"][0] + 12, pt["ht_ct"][1])
+s.gnd(pt["ht_ct"][0] + 12, pt["ht_ct"][1], 0)
 slide(psu, 0, 10.0)                     # the whole row, clear of the preamp above it
 
 s.write(OUT, [
     "Four 5881s in two parallel pairs: each phase drives two bottles on common "
     "plates and common cathodes, with the 1500 Ω stopper between the pair's grids",
-    "47 pF across the phase-inverter plates is drawn; the 100 pF bright cap "
-    "across VR1 is annotated, being inside the abstracted volume network",
-    "Heaters, PT primary and standby omitted — see the netlist and the sources list",
+    "The 100 pF bright capacitor from the hot end of VR1 to its wiper is not drawn",
+    "The 82 kΩ side drives the pair on the output transformer's brown lead, the 100 kΩ side the pair on the blue lead",
+    "The strap from the Bass wiper to its end lug is this site's; the layout page leaves that lug bare. The jack contacts are shown with nothing plugged in",
+    "Not drawn: the 6.3 V heaters and pilot light, the GZ34's 5 V winding, and the two speaker jacks, which are in parallel",
 ])
 print(f"wrote {OUT}")

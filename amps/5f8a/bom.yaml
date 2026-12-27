@@ -1,6 +1,10 @@
 # Parts list — reference designators match schematic.kicad_sch exactly.
-notes: "The sheet's own note reads: all resistors are ½ W 10% unless otherwise marked, so a wattage appears below only where the drawing letters one (470 Ω 1 W screens; 1 W on both rail droppers) and a tolerance only where it letters one (5% on the two phase-inverter plate loads). The drawing shows two jacks on each channel and this schematic draws both, with all four 68 kΩ stoppers. The presence pot and its 0.1 µF wiper cap are chassis wiring, and the negative-feedback resistor mounts on the eyelet board beside the tail's 10 kΩ, as the factory layout places it; all three carry designators (RNF, VR6, C16) and are drawn. The 100 pF bright cap mounts on the bright volume pot's own lugs, inside the tone/volume network the DC model abstracts, so it is listed without a designator and annotated on the schematic rather than drawn."
+notes: "The sheet's own note reads: all resistors are ½ W 10% unless otherwise marked, so a wattage appears below only where the drawing letters one (470 Ω 1 W screens; 1 W on both rail droppers) and a tolerance only where it letters one (5% on the two phase-inverter plate loads). The drawing prints no resistor types, and marks only the 250 pF as mica; the other types here are this site's choice. The pilot light is not listed. The presence pot and its 0.1 µF wiper cap are chassis wiring, and the negative-feedback resistor mounts on the eyelet board beside the tail's 10 kΩ, as the factory layout places it; all three carry designators (RNF, VR6, C16) and are drawn. The 100 pF bright cap mounts on the bright volume pot's own lugs, inside the tone/volume network the DC model abstracts, so it is listed without a designator and annotated on the schematic rather than drawn."
 items:
+  - { ref: J1,  part: "Jack socket, switched", value: "1/4 in", role: "Bright input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: J2,  part: "Jack socket, switched", value: "1/4 in", role: "Bright input 2; its contact rests on jack 1's tip" }
+  - { ref: J3,  part: "Jack socket, switched", value: "1/4 in", role: "Normal input 1; its contact grounds the tip with nothing plugged in" }
+  - { ref: J4,  part: "Jack socket, switched", value: "1/4 in", role: "Normal input 2; its contact rests on jack 1's tip" }
   - { ref: R1s, part: "Carbon comp resistor", value: "68 kΩ",  role: "Bright channel, jack 1 grid stopper" }
   - { ref: R2s, part: "Carbon comp resistor", value: "68 kΩ",  role: "Bright channel, jack 2 grid stopper" }
   - { ref: R3s, part: "Carbon comp resistor", value: "68 kΩ",  role: "Normal channel, jack 1 grid stopper" }
@@ -19,13 +23,13 @@ items:
   - { ref: RM2, part: "Carbon comp resistor", value: "270 kΩ", role: "Normal-channel mixer" }
   - { ref: RL3, part: "Carbon comp resistor", value: "100 kΩ", role: "V2A plate load" }
   - { ref: RK2, part: "Carbon comp resistor", value: "820 Ω",  role: "V2A cathode bias, unbypassed" }
-  - { ref: RKCF, part: "Carbon comp resistor", value: "100 kΩ", role: "Cathode-follower load" }
+  - { ref: RKCF, part: "Carbon comp resistor", value: "100 kΩ", role: "Cathode-follower load (V2B)" }
   - { ref: RSL, part: "Carbon comp resistor", value: "56 kΩ",  role: "Tone-stack slope resistor" }
   - { ref: C4,  part: "Mica capacitor",       value: "250 pF",  role: "Tone stack — treble" }
   - { ref: VR3, part: "Linear potentiometer", value: "250 kΩ",  role: "Treble (the factory layout page marks it 250K LIN.)" }
   - { ref: C5,  part: "Film capacitor",       value: "0.02 µF · 400 V", role: "Tone stack — bass (node B → the treble-lug/bass node)" }
   - { ref: C5b, part: "Film capacitor",       value: "0.02 µF · 400 V", role: "Tone stack — middle (node B → the middle pot's wiper)" }
-  - { ref: VR4, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Bass (1M AUD. on the layout page); wired as a rheostat down the ladder" }
+  - { ref: VR4, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Bass (1M AUD. on the layout page); used as a variable resistance down the ladder" }
   - { ref: VR5, part: "Linear potentiometer", value: "25 kΩ",   role: "Middle (the second 0.02 µF lands on its wiper; its full track stands in the ground leg)" }
   - { ref: C6,  part: "Coupling capacitor",   value: "0.02 µF · 400 V", role: "Tone stack → phase-inverter grid" }
   - { ref: RGA, part: "Carbon comp resistor", value: "1 MΩ",   role: "PI grid leak (V3A), returned to the tail junction" }
@@ -34,13 +38,13 @@ items:
   - { ref: RLB, part: "Carbon comp resistor", value: "100 kΩ · 5%", role: "PI plate load (V3B)" }
   - { ref: RTAIL, part: "Carbon comp resistor", value: "470 Ω", role: "PI tail bias" }
   - { ref: RT2, part: "Carbon comp resistor", value: "10 kΩ",  role: "PI tail (junction → foot)" }
-  - { ref: C10, part: "Mica capacitor",       value: "47 pF",   role: "Across the two PI plates" }
+  - { ref: C10, part: "Capacitor",            value: "47 pF",   role: "Across the two PI plates (type not printed)" }
   - { ref: C7,  part: "Film capacitor",       value: "0.1 µF · 200 V", role: "V3B grid AC-ground to the tail foot" }
   - { ref: RNF, part: "Carbon comp resistor", value: "56 kΩ",  role: "Negative feedback, speaker → the phase-inverter tail foot" }
   - { ref: VR6, part: "Linear potentiometer", value: "5 kΩ",   role: "Presence — its track from the tail foot to ground, 0.1 µF on the wiper" }
   - { ref: C16, part: "Film capacitor",       value: "0.1 µF · 200 V", role: "Presence wiper to ground" }
-  - { ref: C8,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI (V3A) → the V4/V5 output pair" }
-  - { ref: C9,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI (V3B) → the V6/V7 output pair" }
+  - { ref: C8,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI (V3A, 82 kΩ side) → the V6/V7 output pair" }
+  - { ref: C9,  part: "Coupling capacitor",   value: "0.1 µF · 400 V", role: "PI (V3B, 100 kΩ side) → the V4/V5 output pair" }
   - { ref: RGL1, part: "Carbon comp resistor", value: "220 kΩ", role: "Grid leak for the V4/V5 pair, from the −41 V bias line" }
   - { ref: RGL2, part: "Carbon comp resistor", value: "220 kΩ", role: "Grid leak for the V6/V7 pair, from the −41 V bias line" }
   - { ref: RGS1, part: "Carbon comp resistor", value: "1.5 kΩ", role: "Grid stopper between the V4 and V5 grids" }
@@ -65,11 +69,17 @@ items:
   - { ref: V1,  part: "Preamp tube",          value: "12AY7", role: "Both input stages (V1A/V1B)" }
   - { ref: V2,  part: "Preamp tube",          value: "12AX7", role: "Second stage + cathode follower (V2A/V2B)" }
   - { ref: V3,  part: "Preamp tube",          value: "12AX7", role: "Long-tailed-pair phase inverter (V3A/V3B)" }
-  - { ref: V4,  part: "Power tube",           value: "5881",  role: "Output, 82 kΩ side of the inverter (paralleled with V5)" }
-  - { ref: V5,  part: "Power tube",           value: "5881",  role: "Output, 82 kΩ side of the inverter (paralleled with V4)" }
-  - { ref: V6,  part: "Power tube",           value: "5881",  role: "Output, 100 kΩ side of the inverter (paralleled with V7)" }
-  - { ref: V7,  part: "Power tube",           value: "5881",  role: "Output, 100 kΩ side of the inverter (paralleled with V6)" }
+  - { ref: V4,  part: "Power tube",           value: "5881",  role: "Output, 100 kΩ side of the inverter, blue plate lead (in parallel with V5)" }
+  - { ref: V5,  part: "Power tube",           value: "5881",  role: "Output, 100 kΩ side of the inverter, blue plate lead (in parallel with V4)" }
+  - { ref: V6,  part: "Power tube",           value: "5881",  role: "Output, 82 kΩ side of the inverter, brown plate lead (in parallel with V7)" }
+  - { ref: V7,  part: "Power tube",           value: "5881",  role: "Output, 82 kΩ side of the inverter, brown plate lead (in parallel with V6)" }
   - { ref: V8,  part: "Rectifier tube",       value: "GZ34",  role: "Full-wave rectifier (V8A/V8B)" }
   - { ref: T3,  part: "Output transformer",   value: "Fender 45268", role: "Push-pull-parallel output into two speakers; the drawing prints no secondary impedance" }
-  - { ref: "—", part: "Power transformer",    value: "Fender 7993 · 300-0-300 V", role: "HT + heaters + rectifier filament" }
-  - { ref: "—", part: "Mica capacitor",       value: "100 pF", role: "Bright cap across VR1, mounted on the pot (annotation only on schematic)" }
+  - { ref: T1,  part: "Power transformer",    value: "Fender 7993 · 300-0-300 V", role: "HT + heaters + rectifier filament" }
+  - { ref: CSB, part: "Film capacitor",       value: "0.05 µF · 600 V", role: "From the rectifier side of the standby switch to ground" }
+  - { ref: CGND, part: "Film capacitor",      value: "0.05 µF · 600 V", role: "Line bypass, ground to the ground switch, which takes it to either mains lead" }
+  - { ref: SW1, part: "Switch",               value: "SPST", role: "AC switch, in one mains lead" }
+  - { ref: SW2, part: "Switch",               value: "SPST", role: "Standby switch, between the GZ34 and the choke" }
+  - { ref: SW3, part: "Switch",               value: "SPDT", role: "Ground switch: takes CGND to either mains lead" }
+  - { ref: F1,  part: "Fuse",                 value: "3 A", role: "Mains fuse, in one lead; the AC switch is in the other" }
+  - { ref: "—", part: "Capacitor",            value: "100 pF", role: "Bright cap across VR1, mounted on the pot (type not printed; annotation only on schematic)" }

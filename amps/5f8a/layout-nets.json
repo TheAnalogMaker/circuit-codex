@@ -4,21 +4,53 @@
  "amp": "5f8a",
  "wiring_claim_verified": false,
  "dc_gate_passes": true,
- "heaters_established": false,
- "heater_pairs": 8,
+ "heaters_established": true,
+ "heater_pairs": 0,
  "coverage": {
-  "nets": 53,
+  "nets": 55,
   "proved_dc": 0,
   "proved_heater": 0,
-  "not_proved": 53,
-  "runs": 130,
-  "runs_with_net": 121,
+  "not_proved": 55,
+  "runs": 141,
+  "runs_with_net": 141,
   "runs_proved": 0
  },
  "nets": {
   "0": {
    "node": "0",
-   "drawn_nets_for_node": 2,
+   "drawn_nets_for_node": 6,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J1": {
+   "node": "0",
+   "drawn_nets_for_node": 6,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J2": {
+   "node": "0",
+   "drawn_nets_for_node": 6,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J3": {
+   "node": "0",
+   "drawn_nets_for_node": 6,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": false,
+   "omits_heater_wiring": false
+  },
+  "0~J4": {
+   "node": "0",
+   "drawn_nets_for_node": 6,
    "proof": null,
    "why": "unclaimed",
    "heater": false,
@@ -26,7 +58,7 @@
   },
   "0~RNF.a": {
    "node": "0",
-   "drawn_nets_for_node": 2,
+   "drawn_nets_for_node": 6,
    "proof": null,
    "why": "unclaimed",
    "heater": false,
@@ -104,49 +136,17 @@
    "heater": false,
    "omits_heater_wiring": false
   },
-  "GAY1~JB1": {
+  "GAY1": {
    "node": "GAY1",
-   "drawn_nets_for_node": 3,
+   "drawn_nets_for_node": 1,
    "proof": null,
    "why": "unclaimed",
    "heater": false,
    "omits_heater_wiring": false
   },
-  "GAY1~JB2": {
-   "node": "GAY1",
-   "drawn_nets_for_node": 3,
-   "proof": null,
-   "why": "unclaimed",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GAY1~R1s.b": {
-   "node": "GAY1",
-   "drawn_nets_for_node": 3,
-   "proof": null,
-   "why": "unclaimed",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GAY2~JN1": {
+  "GAY2": {
    "node": "GAY2",
-   "drawn_nets_for_node": 3,
-   "proof": null,
-   "why": "unclaimed",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GAY2~JN2": {
-   "node": "GAY2",
-   "drawn_nets_for_node": 3,
-   "proof": null,
-   "why": "unclaimed",
-   "heater": false,
-   "omits_heater_wiring": false
-  },
-  "GAY2~R3s.b": {
-   "node": "GAY2",
-   "drawn_nets_for_node": 3,
+   "drawn_nets_for_node": 1,
    "proof": null,
    "why": "unclaimed",
    "heater": false,
@@ -390,6 +390,22 @@
    "proof": null,
    "why": "unclaimed",
    "heater": false,
+   "omits_heater_wiring": false
+  },
+  "~PL1.a": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": true,
+   "omits_heater_wiring": false
+  },
+  "~PL1.b": {
+   "node": null,
+   "drawn_nets_for_node": null,
+   "proof": null,
+   "why": "unclaimed",
+   "heater": true,
    "omits_heater_wiring": false
   },
   "~PT.red1": {

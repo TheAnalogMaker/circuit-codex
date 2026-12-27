@@ -7,9 +7,9 @@ anchors:
   # plate nodes and the centre tap collapse to one node, B+1. Terminals
   # anchored to the SAME node declare exactly that collapsed winding — and on
   # this circuit each primary end carries TWO paralleled bottles, not one.
-  T3.1: BP1                # primary, V4+V5 plate end
+  T3.1: BP1                # primary, V6+V7 plate end (82k side, BROWN on the layout)
   T3.2: BP1                # primary centre tap (the <B+1> rail)
-  T3.3: BP1                # primary, V6+V7 plate end
+  T3.3: BP1                # primary, V4+V5 plate end (100k side, BLUE on the layout)
   T3.4: "0"                # secondary hot — the winding's DCR is folded into
                            # ground, which is the 56 kΩ feedback resistor's
                            # return; mirrors the layout net_map's SPK: '0'.
@@ -30,14 +30,10 @@ element_pins:
 netlist_undrawn:
   RG3: "V2A's grid return. At DC it is realised through the two 1 MΩ volume pots and their 270 kΩ mixers, all of which the sheet draws — there is no discrete grid-leak resistor on this node to bind to."
 
-# Transformer terminals this sheet letters as global labels instead of drawing
-# them as transformer pins: the sheet draws no power transformer. Read by
-# verify_schematic_nets.py's UNFED RECTIFIER, which never infers a terminal
-# from a label's name. When the sheet draws a terminal as a pin, delete its
-# line; the gate calls it a STALE DECLARATION until you do.
-winding_labels:
-  HT_A: ht_a      # an HT winding end
-  HT_B: ht_b      # the other HT winding end
-  HT_TAP: tap     # the bias tap feeding the selenium rectifier D1: the factory schematic
-                  # takes it from its own winding terminal between an HT end and the
-                  # centre tap, the layout from the transformer's own red-blue lead
+# Input jacks J1 to J4 draw their contacts (cx:JACK_SW), closed with nothing
+# plugged in. That puts both 68 k resistors of each channel from grid to ground,
+# as netlist.cir has them, and shorts the 1 MΩ leaks RG1 and RG2, which the
+# netlist leaves out.
+
+series_bridge:
+  SW2: "standby switch, closed in use: the board does not draw it, so the GZ34's pin 8 runs straight to the choke there"
