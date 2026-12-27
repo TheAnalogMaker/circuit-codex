@@ -24,7 +24,9 @@ own input node rather than on V1a's grid: the drawing wires V1a's coupler to the
 Low jack's normalling contact, so with nothing plugged into Low the two are
 joined and the cascaded front end runs normally, and a plug in Low feeds the
 preamp volume directly — a low-sensitivity input that starts at the second
-stage.
+stage. The High jack has two contacts of its own, which our drawings leave out.
+Both close while High is empty: one grounds its tip, the other grounds the node
+between V1a's coupler and the Low jack's contact.
 
 V1b's plate goes through 0.022 µF (C7) into a 470 kΩ / 470 kΩ divider (R10/R11,
 with 470 pF across the series arm) — the gain has to be thrown away again before
@@ -35,19 +37,25 @@ stack (33 kΩ slope; 470 pF, 0.022 µF and 0.022 µF; 220 kΩ / 1 MΩ / 22 kΩ) 
 inverter** (**V3**: 82 kΩ on the driven plate and 100 kΩ on the other, 470 Ω
 shared cathode, both 1 MΩ grid leaks to the tail junction, 10 kΩ tail) →
 0.022 µF couplers with 47 pF across the grids → **EL34 pair**, fixed-biased
-through 220 kΩ grid leaks with 5.6 kΩ grid stoppers and 1.5 kΩ screen resistors
+through 220 kΩ grid leaks with 5.6 kΩ grid stoppers and 1 kΩ, 5 W screen resistors
 → output transformer with 16/8/4 Ω taps. Negative feedback returns from the
-secondary through 100 kΩ to the foot of the tail, where a 4.7 kΩ resistor to
+4 Ω tap through 100 kΩ to the foot of the tail, where a 4.7 kΩ resistor to
 ground and a 22 kΩ presence pot behind a 0.1 µF cap set how much of it comes back
-at the top end.
+at the top end. The D.I. output is divided down from the 8 Ω tap. Both of those
+connections sit ahead of the impedance selector, so they do not change with it.
 
 Power: a mains transformer with 240/220/120 V primary taps, four silicon diodes as a full-wave pair off a centre-tapped winding (two in series per
 leg) into a 50+50 µF reservoir, an HT fuse and a filter choke. The output
 transformer's centre tap is taken **ahead** of the choke, so only the screens and
 the preamp are fed through it; 10 kΩ / 1 W droppers then step the rail down for
-the phase inverter and second stage, and again for the input stage. The negative
+the phase inverter and both halves of V2, and again for both halves of V1. The negative
 grid bias comes from its own diode, a 220 kΩ series resistor, a 56 kΩ / 22 kΩ
-adjustable divider and 10 µF filters.
+adjustable divider and 10 µF filters. The factory drawing shows the bias trim and
+the presence control as plain two-terminal variable resistors; the wiper straps
+on our drawings, and so which way each one turns, are ours.
+
+The factory drawing prints no socket pin numbers. The pin numbers on our
+drawings, and so which half of each preamp valve does which job, are ours.
 
 ## Lineage
 
@@ -81,7 +89,7 @@ CC0 EL34 model is fitted to a single 250 V datasheet anchor, and this circuit ru
 its plates near 470 V. Two artefacts of that extrapolation are visible in the
 figures — a colder-than-real modelling bias is needed to land a physical idle
 current, and the model's screen current falls to zero at that bias, so the drawn
-1.5 kΩ screen resistors show no drop where a real amp would show a few volts. Its topology and part values are
+1 kΩ screen resistors show no drop where a real amp would show a few volts. Its topology and part values are
 read directly from the factory drawing, but its voltages are not confirmed against
 a measured reference.
 

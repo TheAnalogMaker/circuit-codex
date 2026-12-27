@@ -17,9 +17,12 @@ taken AHEAD of the choke, so the EL34 plates sit here), B+2 the post-choke
 screen node, B+3 the drawing's rail 'X' (phase-inverter plates, V2), B+4 the
 input-stage rail behind R8 (V1a and V1b plate loads).
 
-The 6.3 V heater winding, its earthed centre tap and the undesignated mains
-indicator lamp are annotations here, not drawn — see netlist.cir and the note
-blocks below.
+Output transformer: feedback R22 comes off the 4 ohm tap and the DI network off
+the 8 ohm tap, both ahead of the selector SEL2, so neither moves with it.
+
+Not drawn, and said so on the sheet: the 6.3 V heater winding with its earthed
+centre tap, the undesignated mains indicator lamp, the second pole of S1 and S2,
+and the two contacts on the High jack.
 """
 from pathlib import Path
 
@@ -62,13 +65,13 @@ s.wire(68, 66.19, 68, 84)
 # ================= preamp-volume network -> the cascaded V1b ================
 # V1a plate -> C3 0.022 uF -> the 470k/470pF peaking arm (R5 ‖ C4) -> VR1 1M log
 # preamp volume, with C5 1n0 bridging the pot's upper section; the wiper drives
-# V1b.  The 'Low' jack J2 lands on the network's own input node: the drawing
-# wires its normalling contact to the coupler, so with nothing in the Low jack
-# the two are joined and the stage runs normally, and a plug substitutes the
-# guitar for the coupler.
+# V1b.  The 'Low' jack J2 lands on the network's own input node, and its
+# normalling contact carries the coupler C3: with nothing in Low the two are
+# joined, and a plug there substitutes the guitar for V1a's output. The contact
+# is drawn closed, as a plain joint, and the notes say so.
 s.wire(68, 58.57, 74.19, 58.57)
 cl, cr = s.series_h("C", "C3", ".022u", 78, 58.57)
-s.wire(cr, 58.57, 89, 58.57)
+s.wire(cr, 58.57, 89, 58.57)              # through J2's closed contact, drawn as a joint
 s.junction(89, 58.57)
 s.sym("C", "C4", "470p", 89, 62.38, lx=-8.0)
 s.wire(89, 58.57, 96, 58.57)
@@ -184,7 +187,7 @@ s.sym("POT", "VR4", "22k middle", 222, 91.43, lx=6.0, ly=-5.6)
 s.gnd(222, 95.24)
 # treble wiper -> the panel link 'R14' -> master volume -> the power sheet
 s.wire(227.08, 65.81, 234, 65.81)
-r14l, r14r = s.series_h("R", "R14", "link", 240, 65.81)
+r14l, r14r = s.series_h("R", "R14", "LINK", 240, 65.81)
 s.wire(234, 65.81, r14l, 65.81)
 s.wire(r14r, 65.81, 250, 65.81)
 s.sym("POT", "VR2", "1M master vol", 250, 69.62, lx=6.0, ly=-5.6)
@@ -192,12 +195,8 @@ s.gnd(250, 73.43)
 s.wire(255.08, 69.62, 264, 69.62)
 s.glabel("Y", 264, 69.62, 0)
 
-s.text("J2 'Low' lands on the preamp-volume network's own input node: the "
-       "drawing wires the coupler C3 to that jack's normalling contact, so with "
-       "nothing plugged into Low", 18, 108, 1.25)
-s.text("the two are joined and the cascaded front end runs normally, and a plug "
-       "in Low substitutes the guitar for V1a's output. 'X', 'Y' and 'Z' are the "
-       "sheets' own interconnections.", 18, 112, 1.25)
+s.note("Jacks: C3 reaches Low's tip through a contact on that jack, drawn here as a plain joint; a plug in Low opens it and puts the guitar on the volume network instead. "
+       "Not drawn: two contacts on High, both closed while it is empty. One grounds its tip, the other grounds C3's output.")
 
 # ===================== V3 long-tailed-pair phase inverter ===================
 GL = 52.38          # grid column (= the triode grid pin x)
@@ -254,14 +253,14 @@ s.gnd(20, NF + 7.62)
 s.junction(32, NF)
 s.sym("C", "C17", ".1u", 32, NF + 3.81, lx=2.4)
 s.sym("POT", "VR6", "22k presence", 32, NF + 11.43, lx=6.0, ly=-5.6)
-s.wire(37.08, NF + 11.43, 42, NF + 11.43)      # wiper strapped to the foot
+s.wire(37.08, NF + 11.43, 42, NF + 11.43)      # wiper strapped to the foot (our strap)
 s.wire(42, NF + 11.43, 42, NF + 15.24)
 s.wire(42, NF + 15.24, 32, NF + 15.24)
 s.junction(32, NF + 15.24)
 s.gnd(32, NF + 15.24)
 r22l, r22r = s.series_h("R", "R22", "100k", 88, NF)
 s.wire(r22r, NF, 96, NF)
-s.glabel("SPKR", 96, NF, 0)
+s.glabel("T2 YE 4Ω", 96, NF, 0)
 
 # ======================= EL34 pair, fixed bias ==============================
 # Each inverter plate drives a 0.022 uF coupler onto a grid node; C18 47 pF
@@ -302,9 +301,9 @@ for gy, stref, vref, scref in [(138.9, "R31", "V4", "R33"),
     s.wire(106, gy, stl, gy)
     p = s.pentode(vref, "EL34", 150, gy, lx=-15.0, ly=4.4)
     s.wire(str_, gy, p["g1"][0], gy)
-    # 1.5k screen resistor from the post-choke rail
+    # 1k 5W screen resistor from the post-choke rail
     s.wire(p["g2"][0], p["g2"][1], p["g2"][0] + 1.9, p["g2"][1])
-    scl, scr = s.series_h("R", scref, "1.5k", p["g2"][0] + 5.71, p["g2"][1])
+    scl, scr = s.series_h("R", scref, "1k 5W", p["g2"][0] + 5.71, p["g2"][1])
     s.wire(scr, p["g2"][1], p["g2"][0] + 11.5, p["g2"][1])
     s.glabel("B+2", p["g2"][0] + 11.5, p["g2"][1], 0)
     s.gnd(150, p["k"][1])                       # cathodes grounded — fixed bias
@@ -319,28 +318,31 @@ s.wire(150, 166.645, 150, 162.08)
 s.wire(150, 162.08, 201.11, 162.08)
 s.wire(201.11, 157, 199, 157)
 s.glabel("B+1", 199, 157, 180)
-s.wire(218.89, 159.54, 224, 159.54)
-s.wire(224, 159.54, 224, 165)
-s.gnd(224, 165)
-s.wire(218.89, 154.46, 230, 154.46)
-s.junction(230, 154.46)
-s.wire(230, 154.46, 230, 148)
-s.glabel("SPKR", 230, 148, 90)
-sel_l, sel_r = s.switch("SEL2", "16/8/4", 240, 154.46, lx=-4.6, ly=-6.4)
-s.wire(230, 154.46, sel_l, 154.46)
-s.wire(sel_r, 154.46, 252, 154.46)
-s.junction(252, 154.46)
-s.wire(252, 154.46, 252, 172)
-for jref, jy in [("J3", 154.46), ("J4", 172.0)]:
-    j = s.jack(jref, "1/4 in", 264, jy + 2.54)
-    s.wire(252, jy, j["tip"][0], jy)
-    s.wire(j["sleeve"][0], jy + 5.08, 256, jy + 5.08)
-    s.wire(256, jy + 5.08, 256, jy + 9)
-    s.gnd(256, jy + 9)
-s.text("Speakers", 262, 184, 1.3)
-# DI network off the secondary
-s.junction(230, 154.46)
-s.wire(230, 154.46, 230, 186)
+s.wire(218.89, 159.54, 222, 159.54)
+s.wire(222, 159.54, 222, 163)
+s.gnd(222, 163)
+# The library's transformer has one secondary lead, drawn as the 16 ohm end; the
+# 8 and 4 ohm taps are named nets. SEL2 is drawn at 8 ohm.
+sel = s.switch_throws("SEL2", "16/8/4 Ω", 252, 159.54, ly=-10.8, mirror=True)
+s.wire(218.89, 154.46, *sel["throws"][0])
+s.text("GY 16Ω", 224, 152.6, 1.1)
+s.glabel("T2 GN 8Ω", 243, sel["throws"][1][1], 180)
+s.wire(243, sel["throws"][1][1], *sel["throws"][1])
+s.glabel("T2 YE 4Ω", 243, sel["throws"][2][1], 180)
+s.wire(243, sel["throws"][2][1], *sel["throws"][2])
+s.wire(*sel["pole"], 262, 159.54)
+s.junction(262, 159.54)
+s.wire(262, 159.54, 262, 177)
+for jref, jy in [("J3", 159.54), ("J4", 177.0)]:
+    j = s.jack(jref, "1/4 in", 276, jy + 2.54)
+    s.wire(262, jy, j["tip"][0], jy)
+    s.wire(j["sleeve"][0], jy + 5.08, 267, jy + 5.08)
+    s.wire(267, jy + 5.08, 267, jy + 9)
+    s.gnd(267, jy + 9)
+s.text("Speakers", 274, 189, 1.3)
+# DI network off the 8 ohm tap, ahead of the selector
+s.glabel("T2 GN 8Ω", 230, 182, 90)
+s.wire(230, 182, 230, 186)
 s.sym("R", "R35", "2k2", 230, 189.81, lx=2.4)
 s.wire(230, 193.62, 230, 198)
 s.junction(230, 198)
@@ -348,18 +350,16 @@ s.sym("R", "R36", "100", 230, 201.81, lx=2.4)
 s.gnd(230, 205.62)
 r37l, r37r = s.series_h("R", "R37", "560", 240, 198)
 s.wire(230, 198, r37l, 198)
-j5 = s.jack("J5", "1/4 in", 258, 200.54, mirror=True)
+j5 = s.jack("J5", "1/4 in", 258, 200.54)
 s.wire(r37r, 198, j5["tip"][0], 198)
-s.wire(j5["sleeve"][0], 203.08, 266, 203.08)
-s.wire(266, 203.08, 266, 207)
-s.gnd(266, 207)
+s.wire(j5["sleeve"][0], 203.08, 250, 203.08)
+s.wire(250, 203.08, 250, 207)
+s.gnd(250, 207)
 s.text("D.I.", 254, 210, 1.3)
 
 # ======================= power supply and mains =============================
-s.note('Power — 1202-324 mains transformer with 240 / 220 / 120 V primary selection; centre-tapped HT winding through the standby switch into two series 1N4007 pairs; 50+50 uF reservoir,')
-s.text("HT fuse, and the output transformer's centre tap taken AHEAD of the "
-       "choke — so only the screens and the preamp are fed through it. R29 and "
-       "R8 then step the rail down twice.", 18, 244, 1.4)
+s.note("Output transformer: R22 takes feedback from the 4 Ω tap (yellow) and the D.I. network hangs on the 8 Ω tap (green), both ahead of the selector SEL2. "
+       "Its centre tap is taken ahead of the choke, so only the screens and the preamp are fed through the choke.")
 
 ms1 = s.conn3("MS1", "N/E/L", 30, 272)
 s.text("N   E   L", 22.5, 279, 1.2)
@@ -367,12 +367,12 @@ s.wire(ms1["2"][0], 266.92, 30, 262)
 s.gnd(30, 262)
 s.wire(ms1["3"][0], 266.92, 33.81, 258)
 s.wire(33.81, 258, 38, 258)
-f1l, f1r = s.fuse("F1", "T2A", 44, 258)
-s.wire(38, 258, f1l, 258)
-s1l, s1r = s.switch("S1", "DPST", 58, 258)
-s.wire(f1r, 258, s1l, 258)
+s1l, s1r = s.switch("S1", "DPST", 44, 258)      # the live pole; the other breaks N
+s.wire(38, 258, s1l, 258)
+f1l, f1r = s.fuse("F1", "T2A", 58, 258)
+s.wire(s1r, 258, f1l, 258)
 sel1l, sel1r = s.switch("SEL1", "240/220/120", 76, 258, lx=-9.0, ly=-6.4)
-s.wire(s1r, 258, sel1l, 258)
+s.wire(f1r, 258, sel1l, 258)
 t1 = s.pt("T1", "1202-324", 100, 262)
 s.wire(sel1r, 258, 86, 258)
 s.wire(86, 258, 86, 256.92)
@@ -440,13 +440,12 @@ s.wire(r8r, 262, 292, 262)
 s.junction(292, 262)
 s.wire(292, 262, 300, 262)
 s.glabel("B+4", 300, 262, 0)
-# C21: one section each side of R8 — the drawing's dual can straddles the dropper
-c21 = s.dualcan("C21", "50+50u", 276, 275.81, lx=-6.6, ly=6.4)
-s.wire(262, 262, 262, 272)
-s.wire(262, 272, 273.46, 272)
-s.wire(292, 262, 292, 272)
-s.wire(292, 272, 278.54, 272)
-s.gnd(c21["com"][0], 279.62)
+# C21: one section each side of R8. The drawing's dual can straddles the dropper;
+# its two sections are drawn apart as C21a and C21b so each lead can be shown.
+for ref, x in [("C21a", 262), ("C21b", 292)]:
+    s.wire(x, 262, x, 268)
+    s.sym("C", ref, "50u", x, 271.81, lx=2.4)
+    s.gnd(x, 275.62)
 
 # ======================= negative-bias supply ===============================
 BY = 284.0
@@ -472,7 +471,7 @@ s.gnd(180, BY + 7.62)
 s.junction(186, BY)
 s.sym("R", "R26", "56k", 186, BY + 3.81, lx=2.4)
 s.sym("POT", "RV1", "22k lin bias adj", 186, BY + 11.43, lx=6.0, ly=-5.6)
-s.wire(191.08, BY + 11.43, 196, BY + 11.43)     # wiper strapped to the foot
+s.wire(191.08, BY + 11.43, 196, BY + 11.43)     # wiper strapped to the foot (our strap)
 s.wire(196, BY + 11.43, 196, BY + 15.24)
 s.wire(196, BY + 15.24, 186, BY + 15.24)
 s.junction(186, BY + 15.24)
@@ -480,14 +479,12 @@ s.gnd(186, BY + 15.24)
 s.wire(186, BY, 206, BY)
 s.glabel("-BIAS", 206, BY, 0)
 
-s.note("S2 is a two-pole standby switch: the drawing breaks both HT legs, and one "
-       "pole is drawn here. T1 also carries the 6.3 V heater winding — black and "
-       "orange leads with an earthed green centre tap — which is not drawn; nor is "
-       "the mains indicator lamp the drawing shows across the primary, which carries "
-       "no reference designator. See the netlist and the sources list.")
+s.note("S1 and S2 are two-pole switches with one pole of each drawn here: S1's other pole breaks the neutral, S2's the other HT leg. "
+       "Not drawn: T1's 6.3 V heater winding (black and orange, earthed green centre tap), and the mains lamp, which sits across the 120 V section of the primary, after S1.")
+s.note("The factory drawing shows the presence control and the bias trim as two-terminal variable resistors. The wiper straps to ground, and so the direction of rotation, are ours.")
 
 s.write(OUT, [
-    "The 50 W lead head with the input triodes in series and a master volume after the tone stack — the circuit repackaged in 1981 as the JCM800.",
-    "Values from the Marshall 2204 STD factory drawing, both sheets. Heaters, the mains indicator and the PT's heater winding are annotations — see the netlist and the sources list.",
+    "The 50 W lead head with the input triodes in series and a master volume after the tone stack — the circuit repackaged in late 1980 as the JCM800.",
+    "Values from the Marshall 2204 STD factory drawing, both sheets.",
 ])
 print(f"wrote {OUT}")
