@@ -12,13 +12,13 @@ negative feedback taken from the speaker winding.
 Three things make it worth documenting. It is an all-octal front end at a date
 when nearly everyone else had gone noval. Its phase inverter is a
 **self-balancing paraphase** built from two resistors strung across the driver's
-own plates. And its published voltage annotations contain a contradiction that
-this page records rather than resolves.
+own plates. And its **heaters sit at about −50 V**, not at ground, which matters
+to anyone putting a meter on it (see *The heaters are at −50 V* below).
 
 ## What the title block actually says
 
 The sheet reads **B-15-N / U.S. PATENT 3183305 / TUBES / 6SL7 - 6SL7 - 6SL7 -
-6L6GC - 6L6GC - 5AR4 / -472-**, drawn *BY S.C.*, sheet 1268, PART NO. 591722,
+6L6GC - 6L6GC - 5AR4 / -472-**, drawn *BY S.C.*, with *1268* in the next box, PART NO. 591722,
 revision **C** — the revision block dating that issue **1/22/74**, part
 591722-2, over a **B** issue, part 591722-1.
 
@@ -45,17 +45,19 @@ lines, where the driver rail crosses four horizontals on its way down to the
 power supply, and where the output-transformer centre tap crosses the bias line.
 
 Read as junctions, the supply is unsolvable and half the tone stack is shorted.
-Read as hop-overs, the sheet resolves cleanly and the arithmetic closes: eight
-preamp nodes and the screen node all land inside the era's ±20 %, and the
-screen dropper's own current comes out where the drawing's two printed figures
+Read as hop-overs, the sheet resolves cleanly and the arithmetic closes: all
+twelve driver and preamp voltages and the screen node land inside the era's
+±20 %, and the screen dropper's own current comes out where the drawing's two printed figures
 say it should (below).
 
 ## Circuit walkthrough
 
 **The two channels are identical, part for part.** Each has a BRIGHT jack
 through 100 kΩ (bridged by 0.005 µF) and a NORMAL jack through 47 kΩ, both
-landing on one grid behind a **5.6 MΩ** leak — an unusually high value, and one
-the very light loading of that pair of series resistors asks for. The first
+landing on one grid behind a **5.6 MΩ** leak, an unusually high value. The NORMAL
+jack has a contact that grounds its tip when nothing is plugged in, so with only
+the BRIGHT jack in use the 47 kΩ resistor loads the grid to ground. The BRIGHT
+jack has no such contact. The first
 6SL7 section runs a 470 kΩ plate load over an **unbypassed** 5.6 kΩ cathode; the
 second runs 220 kΩ over an unbypassed 2.2 kΩ. There is no cathode bypass can
 anywhere in either channel. That is a quiet, low-gain, heavily degenerated front
@@ -75,7 +77,9 @@ figures for three combinations of the two switches.
 
 **The tone board** is a printed assembly — the drawing rings each one in a
 dashed outline and letters it *P.E.C. NO*; the channel-2 board reads 250762-1
-and the channel-1 number is smudged on the published scan. Its input is the
+and the channel-1 number is smudged on the published scan. The outline takes in
+the six unlettered parts only: the two pots and the 120 kΩ link sit outside it.
+The network's input is the
 second stage's 0.1 µF coupler. From there 220 kΩ feeds the top of a 1 MΩ bass
 pot whose foot sits on 22 kΩ to ground, with **0.001 µF from the pot's top lug
 to its wiper and 0.01 µF from its bottom lug to the same wiper** — the wiper
@@ -88,35 +92,59 @@ resistor, and each channel carries its own.
 
 Each board's output leaves through a **270 kΩ mixing resistor**; the two meet at
 the driver's grid, where the EXT. AMP. jack also taps in. That mixing node has
-no grid leak of its own — its DC returns are the global feedback resistor R40
-(below) and the path back out through both channels' 270 kΩ, each board's
-120 kΩ link and bass pot, to the 22 kΩ foot.
+no grid leak of its own — its DC return is the path back out through both
+channels' 270 kΩ, each network's 120 kΩ link and bass pot, to the 22 kΩ foot.
 
-**The driver and the paraphase.** V3's two sections are asymmetric on purpose.
-Unit 2 (pins 1/2/3) takes the mixed signal on a 120 kΩ plate load over a
-**220 Ω** cathode resistor; unit 1 (pins 4/5/6) has the same 120 kΩ load but a
-1 kΩ cathode bypassed by 25 µF. What makes it an inverter is the pair strung
+**The driver and the paraphase.** Unit 2 of V3 (pins 1/2/3) takes the mixed
+signal; unit 1 (pins 4/5/6) is the inverter. Each has a 120 kΩ plate load. The
+two cathodes are **stacked**: R25 **220 Ω** runs from pin 3 to pin 6, and R24
+**1 kΩ**, bypassed by 25 µF, runs from pin 6 to ground, so both sections'
+currents pass through R24. On the drawing R25's lower lead hops over the ground
+bus on its way to pin 6. What makes it an inverter is the pair strung
 *across* the two plates: **R28 470 kΩ and R29 510 kΩ in series between them**,
 their midpoint coupled by 0.022 µF to unit 1's grid, which returns to ground
 through 470 kΩ. The two plates swing in antiphase, so that midpoint carries only
 the residual — and any imbalance in the pair's gain shifts the residual in the
 direction that corrects it. This is the **self-balancing (floating) paraphase**,
 the arrangement most American makers had abandoned for the long-tailed pair by
-1960. The two cathodes here are separate and differently loaded, which is what
-tells you at a glance it is not an LTP.
+1960.
 
 The **global feedback** resistor, R40 10 kΩ, returns from the output
-transformer's green secondary lead to unit 2's **grid** — the channels' mixing
-bus, where both 270 kΩ mixing resistors meet — on both revisions of the
-drawing. Feedback is summed into the driver's input alongside the two
-channels, not applied at a cathode or at a phase-inverter tail; the 220 Ω on
-unit 2's cathode is the stage's own unbypassed cathode resistor.
+transformer's green secondary lead to unit 2's **cathode**, pin 3, on both
+sheets. The wire to the grid, pin 1, hops over it. The feedback signal therefore
+appears across the 220 Ω resistor, which has no bypass capacitor of its own.
+
+The drawing puts the green lead level with the blue one, at V5's plate, and
+prints no phase dots. Read that way, green rises when pin 1 rises, the cathode
+follows it, and the feedback is negative, as it has to be. That rests on the way
+the windings are drawn. If an amplifier with a replacement output transformer
+howls, exchange the blue and brown leads.
 
 **Output.** Two 0.022 µF couplers carry the two plates to two grid lines. Each
 grid line has a **270 kΩ return to a −50 V bias line** and a **1 kΩ stopper**
 into the bottle; both 6L6GC cathodes go **straight to ground**. There are no
 screen stoppers at all — both screens tie together onto one supply node. That is
 about as plain as a fixed-bias push-pull output stage gets.
+
+**The speaker and the EXT. SPKR. jack.** The output transformer's secondary has a
+green end, a yellow tap and a black grounded end. With nothing in the jack, its
+contact feeds the internal 8 Ω speaker from the **yellow** tap. Plugging in an
+external speaker opens that contact and puts the two speakers in series from the
+**green** end to ground. The jack's sleeve is wired to the green lead, so **no part
+of this jack is grounded**: use an insulated jack, and don't let the plug's sleeve
+touch the chassis. A 250 Ω · 10 W resistor stays across green and black at all
+times.
+
+## The heaters are at −50 V
+
+The hum-balance pot VR7 spans the 6.3 V heater winding, and its wiper goes to the
+**−50 V bias line**, not to ground. The heater winding has no other connection to
+the chassis, so every heater pin sits at about **−50 V DC**. A DC meter from a
+heater pin to the chassis reads that −50 V. That is correct, not a fault. To check
+the 6.3 V supply, set the meter to AC and measure between the two heater pins.
+A heater wire that touches the chassis takes the bias line toward ground
+through the pot, and the output valves then lose their bias. The drawing prints
+the −50 V at the bias line; it prints no figure at the heaters.
 
 ## The supply, and the one figure that proves the reading
 
@@ -131,8 +159,9 @@ Each of those three nodes carries a 40 µF · 500 V section of the C16 can.
 The 5 V the drawing puts between plates and screens is the whole check on that
 reading. Five volts across 1 kΩ is 5 mA, which is what a 6L6GC pair idles at for
 screen current; the simulation, built from the drawn values and driven only at
-the 450 V the sheet prints, lands the screen node at 442 V and the pair at about
-29 mA of plate current each — 13 W in a 30 W plate, a sane fixed-bias idle. Two
+the 450 V and −50 V the sheet prints, lands the screen node at 443 V and the
+pair at about 29 mA of plate current each: 13 W in a 30 W plate, a sane
+fixed-bias idle. Two
 independent facts, the drawing's annotation and the tube's own data sheet, agree
 about a node neither was used to derive.
 
@@ -149,32 +178,18 @@ second stage's 220 kΩ load gives about 8 V of the same effect: 187 V simulated,
 instrument, so the meter is not modelled; it is simply why a +10 % deviation
 here is the expected sign and size.
 
-## What this sheet still does not settle
+## The driver's voltages, and the bias supply
 
-**The driver's four printed voltages cannot all be true.** Ampeg annotates 235 V
-and 3 V at unit 2's plate and cathode, and 225 V and 2.2 V at unit 1's. Both
-cathode figures fail arithmetic that needs no simulator:
+**The driver's four printed voltages agree with the drawn parts.** Pin 3 is
+printed 3 V. That is measured to ground across R25 and R24 together, not across
+the 220 Ω alone.
 
-* **3 V across 220 Ω is 13.6 mA.** A 6SL7 section is a 1 W, 300 V small-signal
-  triode whose own data sheet gives 2.3 mA at its Class-A point. 13.6 mA at the
-  printed 235 V plate is 3.2 W in a 1 W plate — and it would need 1636 V behind
-  the drawn 120 kΩ load to deliver. Meter loading cannot explain it either: a
-  20,000 Ω/V meter reads *low*, never high, and the resistor is not in doubt —
-  the sheet letters it plainly *R25 220 Ω*.
-* **2.2 V across 1 kΩ is 2.2 mA**, and 2.2 mA through 120 kΩ is a 264 V drop, so
-  the 225 V printed above it needs a 489 V supply. The highest node in this
-  amplifier is the 450 V reservoir, and the driver rail sits below it behind
-  22 kΩ.
-
-Three of the four figures are therefore carried as **disputed** nodes with
-that arithmetic written down, and none of the three is gated: both cathodes,
-and unit 2's 235 V plate — the other half of the same impossible pair, since
-its printed plate and printed cathode are two statements about one current
-that disagree by more than a factor of ten. Unit 1's plate is the one figure
-of the four the drawn parts can reach, and it is gated normally: its 225 V
-lands inside the era's ±20 %. The other three stand in the table as the
-sheet's own contradiction, shown for the record instead of tuned away or
-flattered by an invented supply reading.
+| Point | Printed | Simulated |
+|---|---|---|
+| V3 pin 2 (plate) | 235 V | 237 V |
+| V3 pin 3 (cathode) | 3 V | 2.5 V |
+| V3 pin 5 (plate) | 225 V | 229 V |
+| V3 pin 6 (cathode) | 2.2 V | 2.3 V |
 
 **The negative-bias supply is an AC-fed half-wave block, and the sheet does say
 so.** Every part in it is legible — D1 lettered *F-4*, R34 47 kΩ, R35 56 kΩ,
@@ -200,19 +215,19 @@ simulates a supply, and an AC-fed half-wave rectifier has no place in a DC
 operating-point model. The exclusion is a matter of scope, not doubt — and
 the schematic draws the block whole.
 
-## Two things about the drawing itself
+## Notes on the drawing itself
 
 **The sheet letters three different capacitors C19.** Channel 1's 0.01 µF
 coupler into the volume pot, a 10 µF · 100 V electrolytic in the bias supply,
-and one of the two 0.047 µF · 600 V capacitors across the mains switching all
-carry that number. The parts list keeps C19 for the first of them in reading
+and one of the two 0.047 µF · 600 V capacitors in the mains polarity circuit
+all carry that number. The parts list keeps C19 for the first of them in reading
 order and lists the other two as CBF2 and CM2, each naming the collision. A
 parts list cannot carry one designator three times, and silently renumbering a
 factory sheet would hide something a builder holding the drawing needs to know.
 
 **Twelve parts are drawn with a value and no designator at all** — the six
-inside each printed tone board — even though the 120 kΩ link and both pots
-inside the same dashed outline are lettered. The driver's 25 µF · 25 V cathode
+inside each printed tone board. The 120 kΩ link and both pots, just outside the
+dashed outline, are lettered. The driver's 25 µF · 25 V cathode
 bypass is unlettered too. Those thirteen carry role codes here, which is why
 this amp's parts list reads as a functional one although most of it is the
 factory's own sequential numbering. The three-section 40 µF · 500 V can the
@@ -228,11 +243,30 @@ rating, so none is claimed; the board layout draws the pilot as the panel item
 it is and gives it no lead, because that side of the circuit is outside the
 drawing's scope.
 
+**The mains side.** One side of the line passes through a 6 A fuse, a 3 A fuse and
+the POWER switch to the transformer; the other goes straight there. The AC outlet
+is taken from the plug, ahead of both fuses, so it is live whenever the amplifier
+is plugged in and neither fuse protects it. The *POLAR.* switch connects two
+0.047 µF capacitors in series from either side of the line to the chassis. The
+fuses have no numbers on the drawing; F1 and F2 are ours. A dashed inset at the
+bottom of the sheet shows a 240 V / 120 V version with a second primary winding
+and a changeover switch. Parts of it are too faint to read, and it is not drawn
+here.
+
+**Channel 2's treble pot has no printed value.** The drawing gives VR6 only its log
+taper, on both sheets. The 1 MΩ listed here is taken from VR3, the same control in
+channel 1. The drawing marks no direction of rotation on any control. On our
+drawings, clockwise raises volume, bass and treble; that is our reading of the
+circuit.
+
+**One thing is left out.** The drawing grounds a shield around the lead to pin 4 of
+V1 and V2. Neither of our drawings shows it.
+
 ## The second sheet
 
 Ampeg's service manual prints the same circuit as *MODEL B15N SCHEMATIC DIAGRAM
-(REV. C)*, and the two sheets agree on every component value and every DC
-annotation. The manual adds notes the engineering sheet does not — capacitors
+(REV. C)*. The two sheets agree on the preamps, the driver, the output stage and
+every DC annotation. The manual adds notes the engineering sheet does not — capacitors
 "in microfarads, 10%, 400V", resistors "1/2 W, 10%, composition", and a fourth
 note warning that the "actual circuit may vary slightly due to normal production
 changes" — along with an **A.C. VOLTAGE MEASUREMENTS** table taken at
@@ -242,11 +276,15 @@ rows survive the page trim on the published scan: V1 and V2 read .65 V on pin 1,
 19 V on pin 2, .29 V on pin 4 and 6.5 V on pin 5, with pins 7 and 8 marked
 *Fil.* The rest of the table is below the trim and is not claimed here.
 
-Where the two sheets *do* differ is the bias corner: the engineering sheet
-carries R42 10 kΩ and a second 10 µF · 100 V can that the manual sheet does not
-draw, and the manual's single bias can reads 100 µF · 100 V where the
-engineering sheet's reads 10 µF. That is the ordinary difference between two
-printings of one revision, and it is recorded rather than averaged.
+The two sheets differ in these places:
+
+| | Engineering sheet (drawn here) | Service-manual sheet |
+|---|---|---|
+| Bias filter | 10 µF, R42 10 kΩ, 10 µF | One 100 µF · 100 V, no R42 |
+| Mains | 120 V, three-wire cord | 117 V, two-wire cord |
+| Fuses | 6 A and 3 A in series | 3 A only |
+| Polarity capacitor | Two 0.047 µF · 600 V in series | One 0.047 µF · 1000 V |
+| Power transformer leads | Centre tap red/yellow; 5 V yellow-white and yellow; 6.3 V green-yellow and green | Centre tap red/white; 5 V both yellow; 6.3 V both green |
 
 ## Sources
 

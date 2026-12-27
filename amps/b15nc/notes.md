@@ -13,8 +13,8 @@ Although its tube complement matches the later revision-C B-15N drawing, the
 circuit on sheet 1164 differs from it in nearly every stage: the output stage
 is **cathode-biased**, the tone network sits **between** each channel's two
 triode stages instead of after them, the two preamp stages swap their cathode
-resistors, the driver shares a stacked cathode network, and the global negative
-feedback loop returns to the driver's **cathode** rather than its grid.
+resistors, and the driver's plate loads are 47 kΩ instead of 120 kΩ. The driver's
+stacked cathode network, and the feedback to its cathode, are the same on both.
 
 ## Shared B-12NC / B-15NC drawing
 
@@ -136,9 +136,9 @@ the scan: 3 A is the most likely reading, and 5 A is possible.
 | ULTRA HI / LO switches | Absent (500 pF bright cap permanently wired) | Present on both channels |
 | Tone network placement | Between stage 1 and stage 2; includes 270 kΩ shunt to ground | After stage 2; no 270 kΩ shunt to ground |
 | Volume pot placement | After stage 2 (with 500 pF bright cap) | Between stage 1 and stage 2 |
-| Driver loads & cathode | 47 kΩ / 47 kΩ; 220 Ω stacked on 1 kΩ ‖ 25 µF | 120 kΩ / 120 kΩ; separate 220 Ω and 1 kΩ ‖ 25 µF |
-| Global NFB return | 10 kΩ from 16 Ω tap to V3A cathode (pin 3) | 10 kΩ from green tap to V3B grid (pin 1) |
-| Heaters & pilot | 6.3 V winding elevated to output cathode (circled K); #1847 pilot on 6.3 V | Grounded hum balance; pilot across mains primary |
+| Driver loads & cathode | 47 kΩ / 47 kΩ; 220 Ω stacked on 1 kΩ ‖ 25 µF | 120 kΩ / 120 kΩ; the same stacked cathode network |
+| Global NFB return | 10 kΩ from 16 Ω tap to V3A cathode (pin 3) | The same place: 10 kΩ from the green lead to V3 pin 3, a cathode |
+| Heaters & pilot | 6.3 V winding elevated to output cathode (circled K); #1847 pilot on 6.3 V | Hum-balance wiper on the −50 V bias line; pilot across mains primary |
 
 ## Operating-point verification
 
@@ -160,11 +160,10 @@ printed **440 V**, every other annotated voltage simulates inside the era's
 - **Paraphase half V3B (`P3B`, `K3B`)**: 280 V / 2.8 V printed, **278.5 V /
   2.87 V** simulated (−0.5 % / +2.6 %).
 
-The stacked cathode resistor explains why sheet 1164's driver voltages balance
-cleanly where the revision-C B-15N sheet does not: the **3 V** printed on V3A's
-cathode is the node voltage to ground across **220 Ω in series with 1 kΩ**
-(about 2.87 V across `R28` plus 0.26 V across `R24`), not 3 V across 220 Ω
-alone.
+The driver's cathode voltages need the stacked resistors to make sense. The
+**3 V** printed on V3A's cathode is the voltage to ground across **220 Ω in
+series with 1 kΩ** (in the simulation, 0.26 V across `R24` plus 2.87 V across
+`R28`), not 3 V across 220 Ω alone.
 
 ## Drawn schematic notes
 

@@ -11,25 +11,11 @@
 # which is the 6L6GC plate node) and NBIAS = -50 V (the line the sheet labels).
 # See netlist.cir.
 #
-# THE DRIVER STAGE DOES NOT ADD UP, and it is recorded rather than fitted. Four
-# figures are printed around V3 — 235 V and 3 V on pins 2 and 3, 225 V and 2.2 V
-# on pins 5 and 6 — and the two cathode figures are arithmetically impossible in
-# this amplifier:
-#
-#   pin 3, 3 V across the 220 Ω R25:  3 / 220 = 13.6 mA. A 6SL7 section is a
-#     1 W, 300 V small-signal triode whose own data sheet gives 2.3 mA at its
-#     Class-A point; 13.6 mA at the printed 235 V anode is 3.2 W in a 1 W plate,
-#     and it would need 1636 V behind the 120 kΩ anode load to deliver.
-#   pin 6, 2.2 V across the 1 kΩ R24: 2.2 mA through the 120 kΩ anode load is a
-#     264 V drop, so the printed 225 V anode needs a 489 V supply. The highest
-#     node in this amplifier is the 450 V reservoir.
-#
-# Both cathodes are therefore carried as disputed, and so is unit 2's anode
-# (P3B): its printed 235 V and the 3 V printed at the cathode below it are two
-# statements about one current that disagree by more than a factor of ten, so
-# the pair is excluded together. Unit 1's anode (P3A) is gated normally and
-# lands inside the era's tolerance — the one driver figure of the four that
-# the drawn parts can reach.
+# THE DRIVER STAGE. The two cathodes are stacked: R25 220 Ω runs from pin 3 to
+# pin 6, and R24 1 kΩ from pin 6 to ground carries both sections' currents. The
+# 3 V printed at pin 3 is therefore measured across R25 and R24 together. All
+# four printed figures (235 V and 3 V on pins 2 and 3, 225 V and 2.2 V on pins 5
+# and 6) are reproduced inside the era's tolerance.
 #
 # WHY THE PREAMP PLATES SIMULATE HIGH, and why that is not a fault in the
 # reading. The sheet says the readings were taken on a 20,000 Ω/volt meter: on
@@ -51,46 +37,10 @@ nodes:
   K2A:  { chart: 2.2, tol_pct: 20, note: "channel 2, first stage cathode over 5.6 kΩ" }
   P2B:  { chart: 175, tol_pct: 20, note: "channel 2, second stage — 220 kΩ load" }
   K2B:  { chart: 2,   tol_pct: 20, note: "channel 2, second stage cathode over 2.2 kΩ" }
-  P3A:  { chart: 225, tol_pct: 20, note: "driver V3 unit 1 (pin 5), the paraphase-inverted half — 120 kΩ load off the driver rail. Its own cathode figure is disputed below, so read this one as what it is: the printed anode voltage, which the circuit reproduces inside the era's tolerance while the cathode beside it cannot be true" }
-  P3B:
-    chart: 235
-    disputed: true
-    dispute_note: >-
-      Driver V3 unit 2 (pin 2), the half the channels feed and the half the 10 kΩ
-      feedback resistor lands under. Its printed 235 V and the 3 V printed at the
-      cathode below it are two statements about one current and they disagree by
-      more than a factor of ten. 235 V behind the drawn 120 kΩ load is 1.3 mA from
-      a ~390 V rail, which over the drawn 220 Ω cathode resistor would read 0.29 V,
-      not 3 V; conversely 3 V over 220 Ω is 13.6 mA, which through 120 kΩ is a
-      1636 V drop. Neither can be reconciled by any reading of the supply, because
-      the amplifier's highest node is the 450 V reservoir. Simulated with the drawn
-      values the stage settles near 138 V with 0.42 V on its cathode: the 220 Ω
-      leaves the section almost unbiased, so it runs hot and its anode sits low.
-      That is what the drawn parts do; the pair of figures printed beside them is
-      recorded here and left standing.
-  K3B:
-    chart: 3
-    disputed: true
-    dispute_note: >-
-      Same node pair, taken from the cathode side. 3 V across R25's 220 Ω is
-      13.6 mA — six times the 2.3 mA the 6SL7 data sheet gives for its Class-A
-      point, and 3.2 W dissipated in a plate rated 1 W. R25 is the stage's own
-      unbypassed cathode resistor and nothing else lands on this node: the
-      global feedback resistor R40 returns to the driver's grid (the channel
-      mixing bus), not here, so no second path adds or removes cathode current.
-      There is no reading of this sheet under which 3 V appears here.
-  K3A:
-    chart: 2.2
-    disputed: true
-    dispute_note: >-
-      Driver V3 unit 1's cathode (pin 6) over R24 1 kΩ, bypassed by 25 µF. 2.2 V
-      is 2.2 mA; 2.2 mA through the drawn 120 kΩ anode load is a 264 V drop, so
-      the 225 V printed at the anode above it would require a 489 V supply. The
-      amplifier's highest node is the 450 V reservoir, and the driver rail sits
-      below it behind R38's 22 kΩ. The stage simulates at 1.47 V with the drawn
-      values, which is 33 % below the printed figure — outside the era's ±20 % —
-      while the anode it feeds lands inside. The contradiction is the sheet's,
-      not the model's, and it is left visible.
+  P3A:  { chart: 225, tol_pct: 20, note: "driver V3 unit 1 (pin 5), the paraphase-inverted half; 120 kΩ load off the driver rail" }
+  P3B:  { chart: 235, tol_pct: 20, note: "driver V3 unit 2 (pin 2), the half the channels feed; 120 kΩ load off the driver rail" }
+  K3B:  { chart: 3,   tol_pct: 20, note: "driver V3 unit 2 cathode (pin 3): R25 220 Ω stacked on top of pin 6; the 10 kΩ feedback resistor R40 also lands here" }
+  K3A:  { chart: 2.2, tol_pct: 20, note: "driver V3 unit 1 cathode (pin 6): R24 1 kΩ, bypassed by 25 µF, carrying both sections' currents" }
   BP3:  { chart: null, note: "informational — the preamp rail both channels share, after R37's 22 kΩ from the screen node (40 µF can). The drawing prints no figure for it" }
   BP4:  { chart: null, note: "informational — the driver rail, after R38's 22 kΩ from the same screen node (40 µF can). Also unprinted. R37 and R38 leave the screen node together and never rejoin: the sheet's own hop-overs put each on its own horizontal" }
   NPP:  { chart: null, note: "informational — the paraphase tap itself, the midpoint of R28 470 kΩ and R29 510 kΩ strung across the two driver anodes. It is the whole inverter: it sees the two plates' antiphase swings and feeds the residual to the second grid through C11. No DC path leaves it except through that coupler, so its idle voltage is fixed entirely by the two plates it divides" }

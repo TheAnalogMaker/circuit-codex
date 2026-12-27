@@ -5,26 +5,28 @@
 notes: >-
   DESIGNATORS. This sheet letters most of what it draws — R1…R42, C1…C20,
   VR1…VR7, SW1…SW7, J1…J6, V1…V6 and D1 — and those numbers are kept exactly.
-  Three groups of parts have no usable factory designator and carry role codes
+  Five groups of parts have no usable factory designator and carry our own
   instead, which is why the list as a whole reads as a functional one.
   (1) The two printed tone boards. Each is drawn inside a dashed outline with a
   P.E.C. number beside it — the channel-2 board reads 250762-1; the channel-1
   number is smudged on this scan — and six of the parts inside each outline are
-  drawn with a value and no designator at all, even though R17/R21 and the two
-  pots inside the same outline are lettered. Those twelve get RTA*/CTA* (channel
+  drawn with a value and no designator at all. The outline steps around R17/R21
+  and the two pots, which are lettered and sit outside it. Those twelve get RTA*/CTA* (channel
   1) and RTB*/CTB* (channel 2).
   (2) The driver's 25 µF · 25 V cathode bypass, drawn beside R24 with no number:
   CKD1.
   (3) TWO CAPACITORS THE SHEET LETTERS C19 A SECOND AND THIRD TIME. The drawing
   uses the designator C19 for three different parts: channel 1's 0.01 µF coupler
   into the volume pot, a 10 µF · 100 V electrolytic in the bias supply, and one
-  of the two 0.047 µF · 600 V capacitors across the mains switching. C19 is kept
+  of the two 0.047 µF · 600 V capacitors in the mains polarity circuit. C19 is kept
   for the first of them, in reading order across the sheet; the other two are
   listed as CBF2 and CM2, each saying in its role that the factory number is
   C19. A parts list cannot carry one designator three times, and silently
   renumbering a factory sheet would hide a fact a builder holding the drawing
   needs to know.
-  (4) THE THREE-SECTION CAN. The sheet rings three 40 µF · 500 V sections in one
+  (4) THE FUSES. The drawing letters them by rating only. F1 (3 A) and F2 (6 A)
+  are our numbers.
+  (5) THE THREE-SECTION CAN. The sheet rings three 40 µF · 500 V sections in one
   dashed outline and letters the outline C16. Its three sections sit on three
   different nodes — the screen node, the preamp rail and the driver rail — so
   they are listed as C16A, C16B and C16C, each stating its own section's value
@@ -33,7 +35,7 @@ notes: >-
 items:
   # --- Channel 1 input and first stage (V1, pins 4/5/6) ---
   - { ref: J1,  part: "Jack socket",           value: "1/4 in",        role: "Channel 1 input, panel-marked BRIGHT" }
-  - { ref: J2,  part: "Jack socket",           value: "1/4 in",        role: "Channel 1 input, panel-marked NORMAL" }
+  - { ref: J2,  part: "Jack socket",           value: "1/4 in",        role: "Channel 1 input, panel-marked NORMAL; its switch contact grounds the tip when the jack is empty" }
   - { ref: R1,  part: "Carbon comp resistor",  value: "100 kΩ",        role: "Channel 1 BRIGHT jack series resistor, into V1 pin 4" }
   - { ref: C1,  part: "Coupling capacitor",    value: "0.005 µF",      role: "Bridges R1 — the BRIGHT jack's high-frequency bypass" }
   - { ref: R2,  part: "Carbon comp resistor",  value: "47 kΩ",         role: "Channel 1 NORMAL jack series resistor, into the same grid" }
@@ -67,7 +69,7 @@ items:
   - { ref: R18, part: "Carbon comp resistor",  value: "270 kΩ",        role: "Channel 1 mixing resistor into the driver grid" }
   # --- Channel 2: component-for-component identical to channel 1 ---
   - { ref: J3,  part: "Jack socket",           value: "1/4 in",        role: "Channel 2 input, panel-marked BRIGHT" }
-  - { ref: J4,  part: "Jack socket",           value: "1/4 in",        role: "Channel 2 input, panel-marked NORMAL" }
+  - { ref: J4,  part: "Jack socket",           value: "1/4 in",        role: "Channel 2 input, panel-marked NORMAL; its switch contact grounds the tip when the jack is empty" }
   - { ref: R3,  part: "Carbon comp resistor",  value: "100 kΩ",        role: "Channel 2 BRIGHT jack series resistor" }
   - { ref: C2,  part: "Coupling capacitor",    value: "0.005 µF",      role: "Bridges R3" }
   - { ref: R4,  part: "Carbon comp resistor",  value: "47 kΩ",         role: "Channel 2 NORMAL jack series resistor" }
@@ -93,16 +95,16 @@ items:
   - { ref: RTB2, part: "Carbon comp resistor", value: "22 kΩ",         role: "Channel 2 tone board: bass pot foot to ground. Unlettered" }
   - { ref: R21, part: "Carbon comp resistor",  value: "120 kΩ",        role: "Channel 2 tone board link — bass wiper to treble wiper" }
   - { ref: CTB3, part: "Mica capacitor",       value: "470 pF",        role: "Channel 2 tone board: board input to treble pot top lug. Unlettered" }
-  - { ref: VR6, part: "Audio-taper potentiometer", value: "1 MΩ-A",    role: "Channel 2 treble; its wiper is the board output" }
+  - { ref: VR6, part: "Audio-taper potentiometer", value: "1 MΩ-A",    role: "Channel 2 treble; its wiper is the board output. The sheet prints no value for this pot, only its log taper; 1 MΩ is taken from VR3, the same control in channel 1" }
   - { ref: CTB4, part: "Coupling capacitor",   value: "0.0047 µF",     role: "Channel 2 tone board: treble pot foot to ground. Unlettered" }
   - { ref: R22, part: "Carbon comp resistor",  value: "270 kΩ",        role: "Channel 2 mixing resistor into the driver grid" }
   # --- Driver / self-balancing paraphase inverter (V3) ---
   - { ref: J5,  part: "Jack socket",           value: "1/4 in",        role: "EXT. AMP. output jack, tapping the channel mixing bus at the driver grid" }
   - { ref: R26, part: "Carbon comp resistor",  value: "120 kΩ",        role: "V3 unit 2 anode load (pin 2) — the driver half" }
-  - { ref: R25, part: "Carbon comp resistor",  value: "220 Ω",         role: "V3 unit 2 cathode (pin 3), unbypassed" }
-  - { ref: R40, part: "Carbon comp resistor",  value: "10 kΩ",         role: "Global negative feedback, output transformer green secondary lead back to V3 pin 1, the driver grid and channel mixing bus" }
+  - { ref: R25, part: "Carbon comp resistor",  value: "220 Ω",         role: "V3 unit 2 cathode (pin 3) down to unit 1's cathode (pin 6), on top of R24" }
+  - { ref: R40, part: "Carbon comp resistor",  value: "10 kΩ",         role: "Global negative feedback, output transformer green secondary lead back to V3 pin 3, the driver cathode, on top of R25" }
   - { ref: R27, part: "Carbon comp resistor",  value: "120 kΩ",        role: "V3 unit 1 anode load (pin 5) — the inverted half" }
-  - { ref: R24, part: "Carbon comp resistor",  value: "1 kΩ",          role: "V3 unit 1 cathode bias (pin 6)" }
+  - { ref: R24, part: "Carbon comp resistor",  value: "1 kΩ",          role: "Cathode resistor for both halves of V3: pin 6, and pin 3 through R25" }
   - { ref: CKD1, part: "Electrolytic capacitor", value: "25 µF · 25 V", role: "V3 unit 1 cathode bypass, across R24. Unlettered on the drawing" }
   - { ref: R23, part: "Carbon comp resistor",  value: "470 kΩ",        role: "V3 unit 1 grid leak (pin 4)" }
   - { ref: R28, part: "Carbon comp resistor",  value: "470 kΩ",        role: "Paraphase divider, V3 pin 2 anode to the tap" }
@@ -115,7 +117,7 @@ items:
   - { ref: C14, part: "Coupling capacitor",    value: "0.022 µF",      role: "V3 pin 5 to V4's grid line" }
   - { ref: R32, part: "Carbon comp resistor",  value: "1 kΩ",          role: "V4 grid stopper" }
   - { ref: R31, part: "Carbon comp resistor",  value: "270 kΩ",        role: "V4 grid return to the -50 V bias line" }
-  - { ref: J6,  part: "Jack socket",           value: "1/4 in",        role: "EXT. SPKR. jack, normalling the internal speaker" }
+  - { ref: J6,  part: "Jack socket",           value: "1/4 in",        role: "EXT. SPKR. jack, switched: sleeve to the output transformer's green lead, tip to the internal speaker, contact to the yellow tap; nothing on it is grounded" }
   - { ref: R41, part: "Wirewound resistor",    value: "250 Ω · 10 W",  role: "Load resistor across the output-transformer secondary" }
   # --- Supply ---
   - { ref: C17, part: "Electrolytic capacitor", value: "30 µF · 600 V", role: "Reservoir — the 5AR4 cathode node, which is also the OT-214 primary centre tap and the 6L6GC anode node" }
@@ -142,14 +144,14 @@ items:
   - { ref: V6,  part: "Rectifier tube",        value: "5AR4",          role: "Full-wave rectifier" }
   - { ref: T1,  part: "Power transformer",     value: "Ampeg PT-108 (300708-1)", role: "Mains transformer — centre-tapped HT winding, 5 V rectifier winding, 6.3 V heater winding. The drawing prints the part number and no winding voltages" }
   - { ref: T2,  part: "Output transformer",    value: "Ampeg OT-214",  role: "Push-pull 6L6GC output, centre-tapped primary (blue/red/brown), tapped secondary (green/yellow/black); the handwritten part number beside it is only partly legible on this scan" }
-  - { ref: VR7, part: "Linear potentiometer",  value: "100 Ω-L",       role: "HUM CONT. — heater hum balance across the 6.3 V line" }
+  - { ref: VR7, part: "Linear potentiometer",  value: "100 Ω-L",       role: "HUM CONT., the heater hum balance across the 6.3 V line; its wiper goes to the −50 V bias line, not to ground" }
   - { ref: SW5, part: "Toggle switch",         value: "SPST",          role: "STANDBY" }
   - { ref: SW6, part: "Toggle switch",         value: "SPST",          role: "POWER" }
-  - { ref: SW7, part: "Toggle switch",         value: "SPDT",          role: "POLAR. — mains polarity" }
-  - { ref: C18, part: "Coupling capacitor",    value: "0.047 µF · 600 V", role: "Mains-side capacitor" }
-  - { ref: CM2, part: "Coupling capacitor",    value: "0.047 µF · 600 V", role: "Mains-side capacitor, the pair to C18. The sheet letters this C19 as well, its third use of that number" }
-  - { ref: "—", part: "Speaker",               value: "8 Ω",           role: "Internal speaker (annotation only — the drawing marks it 8 OHMS SPKR. and gives no size)" }
+  - { ref: SW7, part: "Toggle switch",         value: "SPDT",          role: "POLAR.: connects C18 and CM2 to either side of the mains line" }
+  - { ref: C18, part: "Coupling capacitor",    value: "0.047 µF · 600 V", role: "Mains-side capacitor, from SW7 and in series with CM2 to the chassis" }
+  - { ref: CM2, part: "Coupling capacitor",    value: "0.047 µF · 600 V", role: "Mains-side capacitor, in series between C18 and the chassis. The sheet letters this C19 as well, its third use of that number" }
+  - { ref: "—", part: "Speaker",               value: "8 Ω",           role: "Internal speaker, fed from the output transformer's yellow tap through J6's contact (annotation only; the drawing marks it 8 OHMS SPKR. and gives no size)" }
   - { ref: "—", part: "Pilot lamp",            value: "mains",         role: "Panel pilot, drawn P.L. straight across the power transformer's mains primary, downstream of the POWER switch — not on the 6.3 V heater chain. The sheet gives no lamp type or rating (annotation only)" }
-  - { ref: "—", part: "Fuse",                  value: "3 A",           role: "Mains fuse (annotation only)" }
-  - { ref: "—", part: "Fuse",                  value: "6 A",           role: "Fuse on the switched AC outlet (annotation only)" }
-  - { ref: "—", part: "AC outlet",             value: "120 V · 500 W", role: "Switched convenience outlet on the rear (annotation only)" }
+  - { ref: F1,  part: "Fuse",                  value: "3 A",           role: "Mains fuse, between F2 and the POWER switch" }
+  - { ref: F2,  part: "Fuse",                  value: "6 A",           role: "Mains fuse in series with F1, on the plug side" }
+  - { ref: "—", part: "AC outlet",             value: "120 V",         role: "Convenience outlet, taken straight from the mains plug: not switched, and ahead of both fuses. The main drawing gives it no rating (annotation only)" }

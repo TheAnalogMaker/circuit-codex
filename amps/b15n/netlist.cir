@@ -2,7 +2,7 @@
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the component values
 * read off the published Ampeg factory drawing whose title block reads
 * "B-15-N / U.S. PATENT 3183305 / TUBES / 6SL7 - 6SL7 - 6SL7 - 6L6GC - 6L6GC -
-* 5AR4 / -472-", PART NO. 591722, drawn BY S.C. 1268, revision block
+* 5AR4 / -472-", PART NO. 591722, drawn BY S.C., with 1268 in the next box, revision block
 * "1/22/74 | C | 591722-2" over "B | 591722-1" (see meta.yaml). The same circuit
 * and the same annotated voltages appear on the Ampeg service-manual sheet
 * headed "MODEL B15N SCHEMATIC DIAGRAM (REV. C)". No drawing is reproduced.
@@ -55,7 +55,7 @@
 * NOT MODELLED: heaters and the VR7 100 Ohm hum balance, the six jacks and their
 * switching contacts, the EXT. AMP. jack J5, the speaker, the ext-speaker jack
 * J6, R41 250 Ohm 10 W, the mains switching (SW5..SW7, fuses, AC outlet,
-* C18/C21) and both tone boards' passive networks.
+* C18/CM2) and both tone boards' passive networks.
 .include models/6sl7gt.inc
 .include models/6l6gc.inc
 
@@ -103,31 +103,28 @@ R20 K2B 0 2.2k
 * grid/plate/cathode of unit 2, 4/5/6 the same of unit 1):
 *   V3B = pins 1/2/3 — the DRIVER half. Its grid is the channel mixing bus,
 *         where both channels' 270 kOhm mixing resistors (R18, R22) meet; the
-*         EXT. AMP. jack J5 taps the same node, and so does R40, the global
-*         feedback resistor (below). It has no grid leak of its own: its DC
-*         returns are R40 to the output transformer's green lead (~0 V) and
-*         the path back out through those mixing resistors, each channel's
-*         120 kOhm tone-board resistor and bass pot, to the 22 kOhm foot of
-*         that board. That second path is lumped at 1 MOhm below — with no
-*         grid current neither value can move a DC point.
+*         EXT. AMP. jack J5 taps the same node. It has no grid leak of its
+*         own: its only DC return is the path back out through those mixing
+*         resistors, each channel's 120 kOhm link and bass pot, to the 22 kOhm
+*         foot of that tone network. That path is lumped at 1 MOhm below; with
+*         no grid current its value cannot move a DC point.
 *   V3A = pins 4/5/6 — the INVERTED half. Its grid is fed through C11 0.022 uF
 *         from the midpoint of R28 470 kOhm / R29 510 kOhm, a divider strung
 *         ACROSS the two driver anodes. That divider is the whole inverter: the
 *         two plates swing in antiphase, so their weighted midpoint carries the
 *         small residual that drives the second grid and self-balances the pair.
-*         It is a paraphase, not a long-tailed pair — the two cathodes are
-*         separate and differently loaded.
+* The two cathodes are STACKED: R25 220 Ohm runs from pin 3 to pin 6, the top
+* of R24 1 kOhm and its 25 uF bypass, so both sections' currents pass through
+* R24. R25's lower lead hops over the ground bus on the drawing.
 * R40 10 kOhm comes back from the output transformer's GREEN secondary lead
-* onto V3B's GRID (pin 1), the channel mixing bus, on both revisions of the
-* drawing, not onto its cathode. The secondary is a DC short to ground, so R40
-* is 10 kOhm from the grid to ground: with no grid current it moves no
-* operating point, but it is the grid's one discrete DC return, so it is in
-* the deck. R25 220 Ohm is V3B's own unbypassed cathode resistor.
+* onto V3B's CATHODE (pin 3), the top of R25; the grid lead hops over it. The
+* secondary is a DC short to ground, so for DC R40 is 10 kOhm from that cathode
+* to ground, in parallel with R25 + R24.
 R26 BP4 P3B 120k
 XV3B P3B G3B K3B 6SL7GT
 RG3B G3B 0 1meg
-R25 K3B 0 220
-R40 G3B 0 10k
+R25 K3B K3A 220
+R40 K3B 0 10k
 R27 BP4 P3A 120k
 XV3A P3A G3A K3A 6SL7GT
 R23 G3A 0 470k

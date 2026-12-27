@@ -6,7 +6,7 @@ B-15-NF" (U.S. Patent 3183305, manual page -58-) — see amps/b15nf/meta.yaml.
 
 Redrawn from circuit facts — never a trace of a factory drawing.
 
-Key topology notes (and differences from B-15N rev. C):
+Key topology notes, with some comparisons to B-15N rev. C:
 - No ULTRA HI / ULTRA LO switches and no input/volume bright caps.
 - Channel 1 has two input jacks (J1 unswitched, J2 switching with 100 kOhm shunt
   RJ1 to ground), each feeding V1 pin 4 via 120 kOhm over a 5.6 MOhm leak.
@@ -18,8 +18,9 @@ Key topology notes (and differences from B-15N rev. C):
   resistor leaves from that same node; the Treble top lug takes only the 470 pF.
 - V3 cathodes are stacked: pin 3 (2.4 V) -> RK3B 220 -> pin 6 (2.2 V) -> RK3A
   1k (bypassed by CK3A 25u 25V) -> interlock (F) = ground via speaker plug.
+  B-15N rev. C has the same stack, with its 1k straight to ground.
 - Global NFB RNFB 10k returns from OT-214 16 Ohm green tap to V3 pin 3 cathode
-  (NOT pin 1 grid).
+  (NOT pin 1 grid), as on B-15N rev. C.
 - Output plates annotated 430 V, screens 425 V (middle digit clogged), bias
   line -50 V (first digit unclear). No secondary load resistor.
 - Negative-bias supply: 10D6 silicon diode, 100k 2W, 56k, 47k, single 100u 100V
