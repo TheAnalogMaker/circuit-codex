@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: m1974-tremolo-2026-12-26
+    date: '2026-12-26'
+    amps: ['m1974']
+    title: '1974 tremolo channel, HT switch and Tone direction'
+    description: 'The tremolo channel was only listed in the parts list; it is now fully drawn. The schematic had left out a switch between the EZ81 and the first filter capacitor, and showed the 0.05 µF mains capacitor on one conductor when a two-way switch connects it to either. The Normal channel''s Tone control worked backwards. The drawing marks no direction, so the new one is our reading.'
+    commit: 3fea278c5c0252d5e2eef91fa04513b77543587b
   - id: tweed-output-pair-2026-12-25
     date: '2026-12-25'
     amps: ['5d3', '5e5a', '5e6a']
