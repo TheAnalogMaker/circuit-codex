@@ -4,8 +4,8 @@ The 6161 is a Chicago amplifier that never carried its builder's name. Valco
 made instruments and amplifiers under Supro, National, Airline and Oahu, and
 built amplifiers under contract for Gretsch, Harmony and Kay — so the same
 chassis went out of the same factory wearing whichever badge had ordered it.
-This one is documented from the drawing whose title block reads **Valco Model
-6161**: three 12AX7s, a pair of **6973** beam power tubes, a 5Y3-GT rectifier,
+This one is documented from the drawing titled **Valco Model 6161** along its
+left edge: three 12AX7s, a pair of **6973** beam power tubes, a 5Y3-GT rectifier,
 tremolo, one tone control, and two 10-inch speakers.
 
 Two things make it worth documenting. The output tube is one almost nobody else
@@ -18,8 +18,9 @@ pair of resistors.
 A 6973 is a beam power tube in a nine-pin bottle the size of an EL84's, and it
 behaves like neither of its neighbours. It takes about the drive of a 6L6 while
 dissipating only **12 watts** at the plate — the same as an EL84 — and its
-screen grid is rated for 2 W and 330 V, less headroom still. A pair of them is
-asked to make roughly 20 W. There is very little thermal margin in the design,
+screen grid is rated for 2 W and 330 V, less headroom still. The
+Gretsch-badged version was rated at 14 W from a pair of them, and a measured
+Supro 1624T made 16 W at clipping. There is very little thermal margin in the design,
 which is exactly why the amplifier lets go early and hard rather than stiffening
 up: it is running near its ceiling at idle.
 
@@ -38,7 +39,7 @@ allowed the higher 410 V supply ceiling.
 
 ## Circuit walkthrough (short form)
 
-**Channels.** Two identical halves of one 12AX7, each fed by a *pair* of jacks
+**Channels.** Two similar halves of one 12AX7, each fed by a *pair* of jacks
 panel-marked **Treble** and **Bass**: the Treble jack couples in through
 0.005 µF, the Bass jack through a 100 kΩ series resistor, and both land on the
 same grid behind a 470 kΩ leak. There are no channel tone controls — the jack
@@ -62,6 +63,8 @@ The amp's only tone control hangs there: a 0.005 µF capacitor into a 500 kΩ po
 to ground, trimming treble off both channels at once, with a 500 pF shunt fixed
 across the same node. From there a 300 pF capacitor — small enough to be a
 voicing choice, not just a coupler — carries the mix into the inverter.
+The drawing gives no direction for any control. Clockwise for louder, brighter
+and, on the tremolo, faster is our choice.
 
 **Phase inverter.** A **paraphase**, and the interesting part of the amplifier.
 The first half of the second 12AX7 is an ordinary gain stage on a 270 kΩ load
@@ -87,7 +90,14 @@ adjustment, and no negative-feedback loop anywhere around the stage.
 phase-shift oscillator — three capacitors and two megohm-class returns around
 one triode, with **Speed** on a 500 kΩ pot — and an output follower. The
 oscillator's output leaves through 0.01 µF, passes a switch and the footswitch
-jack, and reaches the follower's grid through the **Intensity** network.
+jack, and reaches the follower's grid through a fixed filter: 1 MΩ and 1.5 MΩ in
+series, each followed by 0.05 µF to ground. There is no depth control.
+
+The footswitch jack is in series with that signal, which goes in on the tip and
+out on the sleeve. A contact joins the two when nothing is plugged in, so the
+tremolo works without a pedal. With a pedal plugged in, a closed switch leaves
+the tremolo on and an open one stops it. Neither side of the jack is grounded,
+so it has to be insulated from the chassis.
 
 The follower is where the trick is. Its anode goes *straight to the rail with no
 load resistor*, and its cathode lands **directly on channel 2's cathode node**.
@@ -102,7 +112,9 @@ same ~2.4 V at two different sockets, because those two pins are one node.
 **Power.** A 5Y3-GT into a 20 µF reservoir feeds the output plates; 1 kΩ · 1 W
 drops to a 10 µF screen node; 15 kΩ drops again to the 10 µF rail that runs the
 inverter plates directly and each preamp channel through its own 100 kΩ. Three
-cans, two droppers, no choke and no standby. The heater winding is not
+cans, two droppers, no choke and no standby. The two
+speakers wire straight to the output winding, and neither side of it is
+grounded. The speaker jack on our board drawing is our addition. The heater winding is not
 referenced to chassis: the drawing takes its centre tap to the output valves'
 shared cathode, so every heater rides at that cathode's idle voltage, about 25 V here.
 
@@ -117,7 +129,7 @@ parts list as annotation and asserted nowhere.
 
 ## A note on verification
 
-This drawing prints **no voltages at all** — not a tabulated valve-voltage chart
+This drawing prints **no circuit voltages** — not a tabulated valve-voltage chart
 of the kind Fender printed, and not even the handful of annotated working
 voltages the Vox sheets and Valco's own later Supro S66xx sheets carry. There is
 therefore no factory reference to compare with,
@@ -155,7 +167,7 @@ across the dropper.
 model number is a different amplifier: 6V6 output tubes, 6SQ7 triodes in the
 preamp and tremolo, and a 12AX7 inverter — already a paraphase, and already
 biasing its output pair on one shared cathode resistor, at 330 Ω. The revision
-documented here is the one the title-block drawing shows: three 12AX7s, two
+documented here is the one the drawing shows: three 12AX7s, two
 6973s and a 5Y3-GT. The drawing carries no date and no revision box, so the era
 bracket on this page is an outer bound — the earliest year a dated example of
 this complement can be cited, to the year Valco folded — rather than a record of

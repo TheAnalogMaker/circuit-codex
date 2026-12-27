@@ -1,6 +1,6 @@
 * 6161 (Valco 6161-style) — DC operating-point netlist
 * Circuit Codex — CC-BY-SA 4.0. Independently drawn from the published component
-* values of the Valco factory drawing whose title block reads "Valco Model 6161"
+* values of the Valco factory drawing titled "Valco Model 6161" on its left edge
 * (see meta.yaml). No drawing reproduced.
 *
 * Designators are functional (the corpus's own). The drawing numbers its BOTTLES
@@ -31,7 +31,7 @@
 * which is also the output-transformer centre tap and therefore the 6973 plate
 * node — is DRIVEN at 369 V, and every node below it is DERIVED through the
 * drawing's own droppers. 369 V is not a chart value: this drawing prints no
-* voltages at all, and the figure is the plate voltage from a published
+* circuit voltages, and the figure is the plate voltage from a published
 * measurement set taken on a surviving Supro 1624T, the Supro-badged sibling of
 * this circuit (same 3x12AX7 / 2x6973 / 5Y3-GT complement, same 250 Ohm shared
 * cathode resistor). It is an input assumption, not a claim about this circuit —
@@ -91,8 +91,8 @@ CK2 K1B 0 35u
 
 * --- V3B, tremolo cathode follower (the oscillator V3A is excluded) ----------
 * Anode straight to B1, no load resistor; cathode onto K1B. Its grid returns to
-* ground through the 2.2 kOhm stopper and the 270 kOhm Intensity-network
-* resistor; everything upstream of that is behind the 0.01 uF oscillator
+* ground through the 2.2 kOhm stopper and the 270 kOhm foot of the
+* fixed tremolo filter; everything upstream of that is behind the 0.01 uF oscillator
 * coupler and carries no DC.
 XV3B B1 GTR K1B 12AX7
 RGS2 GTR NTI 2.2k
