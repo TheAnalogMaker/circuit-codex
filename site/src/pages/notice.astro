@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { GITHUB } from '../lib/corpus.js';
 ---
-<Base title="Using this archive: notice · Circuit Codex" description="Circuit Codex is a reference for education. It may contain errors, comes without warranty, and tube amplifiers hold lethal voltages.">
+<Base title="Using this archive: notice · Circuit Codex" description="Circuit Codex is a reference for education. It may contain errors, comes without warranty, and tube amplifiers hold lethal voltages. Also covers names, sources and licences.">
   <div class="wrap">
     <h1>Using this archive</h1>
     <p class="lead">Circuit Codex is a reference for study. It is not a set of build instructions, and it
@@ -23,6 +23,28 @@ import { GITHUB } from '../lib/corpus.js';
     <p>Everything here is for educational use, provided as is, without warranty of any kind. You use it at your
       own risk. To the extent the law allows, The Analog Maker and the contributors are not liable for injury,
       damage or loss that comes from using it.</p>
+
+    <h2 id="names">Maker and model names</h2>
+    <p>Circuit Codex is an independent project. No amplifier manufacturer runs, sponsors or endorses it.
+      Names such as Fender, Marshall, Vox, Gibson, Ampeg and Hiwatt, and the names of their models, are used only
+      to say which circuit a page describes. The trademarks belong to their owners.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>We read component values, connections and voltages from published sources, then draw our own schematic
+      and board. Most sources are the makers' own factory drawings. A few pages rely on drawings or measurements
+      published by other people, and those pages name them. We link to the originals. We don't host, scan or trace them.</p>
+    <p>If you hold rights in something we used and have a concern,
+      <a href={`${GITHUB}/issues`}>open an issue</a> and we will look into it.</p>
+
+    <h2 id="licences">Licences</h2>
+    <p>You can reuse the circuit data under <a href={`${GITHUB}/blob/main/amps/LICENSE.md`}>CC-BY-SA 4.0</a>,
+      the code under <a href={`${GITHUB}/blob/main/LICENSE`}>MIT</a>, and the tube models under
+      <a href={`${GITHUB}/blob/main/models/LICENSE.md`}>CC0</a>. These licences cover this project's own work. They
+      don't cover the original drawings or anyone's trademarks, and we don't claim the circuits themselves
+      as our own.</p>
+    <p>The schematic viewer is <a href="https://github.com/theacodes/kicanvas">KiCanvas</a>, © 2022 Alethea Katherine
+      Flowers, with our changes. The search is <a href="https://github.com/Pagefind/pagefind">Pagefind</a>. Their
+      licences are in <a href="/vendor/LICENSES.txt">the third-party software list</a>.</p>
 
     <h2>Found a mistake?</h2>
     <p><a href={`${GITHUB}/issues/new?template=correction.yml`}>Report a correction</a>, or tell us if you

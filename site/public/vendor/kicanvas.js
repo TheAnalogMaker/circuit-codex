@@ -1,3 +1,5 @@
+// KiCanvas, (c) 2022 by Alethea Katherine Flowers. MIT License. Full notices, including
+// the works it bundles: /vendor/LICENSES.txt
 // Circuit Codex patches to the vendored KiCanvas build (search "circuit-codex patch"):
 // no Google Fonts request (inline SVG icons instead of the Material Symbols font),
 // no sprite <use> placeholder fetch, and accessible names on icon-only buttons.

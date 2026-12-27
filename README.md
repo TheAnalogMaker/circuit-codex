@@ -24,9 +24,10 @@ who has built or measured one. It is a reference and may contain errors. Browse 
 
 ## Principles
 
-1. **Redrawn, never scanned.** Every schematic and board diagram is drawn again from the
-   facts read off the published factory drawings — component values, connections, voltage
-   charts. No factory drawing is scanned, traced or reproduced.
+1. **Redrawn, never scanned.** Every schematic and board diagram is drawn again from
+   facts read in published sources: component values, connections and voltages. Most are the
+   makers' own factory drawings, and each circuit lists what it used. No source drawing is
+   scanned, traced or reproduced.
 2. **Circuit-number-first naming.** Circuits are identified by their designation
    (`5e3`, `jtm45`, `ab763`); maker names appear only descriptively ("Tweed
    Deluxe-style"). This project is not affiliated with or endorsed by any amplifier
@@ -55,6 +56,8 @@ docs/               schema and process documentation
 - **Circuit data** (`amps/`): [CC-BY-SA 4.0](amps/LICENSE.md)
 - **Tube models** (`models/`): [CC0 1.0](models/LICENSE.md) — to our knowledge the first
   explicitly open-licensed tube SPICE model set
+- **Third-party software** the site serves (KiCanvas, Pagefind):
+  [their own licences](site/public/vendor/LICENSES.txt)
 
 ## Contributing
 
