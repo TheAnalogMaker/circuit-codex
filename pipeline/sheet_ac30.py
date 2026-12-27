@@ -181,7 +181,10 @@ def inverter_and_output(s, cr, DX):
     s.wire(252 + DX, 64, 244 + DX, 64)
     s.junction(252 + DX, 64)
     s.wire(244 + DX, 64, 244 + DX, 66.19)
-    s.sym("POT", "VR3", "250k cut", 244 + DX, 70, lx=-9.6)
+    # Mirrored, so pin 1 (clockwise) is the C10 end: the wiper is strapped to the
+    # other end, and turning up takes resistance out, for more cut. OS/065 marks
+    # no direction; this is our reading.
+    s.sym("POT", "VR3", "250k cut", 244 + DX, 70, lx=-9.6, mirror="x")
     s.wire(249.08 + DX, 70, 249.08 + DX, 64)
     s.junction(249.08 + DX, 64)
     s.wire(244 + DX, 73.81, 244 + DX, 80.19)

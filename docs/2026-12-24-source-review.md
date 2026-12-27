@@ -490,3 +490,11 @@ are the same as before. This applies to the AC30/6 Top Boost. Only this control 
 The DR504 comparison above missed that the Presence control's lugs were numbered so that clockwise gave
 less presence. The 0.1 µF end is now clockwise. The pages print no direction, so this is our reading, and
 the connections are the same as before. Only this control was looked at again.
+
+## Later correction, 2026-12-27: 5E8-A Bass and AC30 Cut
+
+The comparison above missed two controls whose ends were numbered backwards on our schematics. The connections
+were right. On the 5E8-A, the layout page grounds the counter-clockwise lug of Bass and puts the 0.005 µF
+capacitor on the clockwise one. On both AC30/6 pages, Cut gave less cut when turned clockwise, although the page
+said the opposite; OS/065 marks no direction, so clockwise for more cut is our reading. The AC30/6 board drawing
+was already right. The other controls on these three pages were looked at again and stay as they were.

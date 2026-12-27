@@ -743,7 +743,7 @@
   (junction (at 202.2 106.278) (diameter 1.41) (color 0 0 0 0) (uuid "a76e7e9d-078d-5648-8443-09bfd4f8e58a"))
   (wire (pts (xy 202.2 106.278) (xy 202.2 119.278))
     (stroke (width 0) (type default)) (uuid "7bbe012c-8006-5790-9792-0d22836db2ea"))
-  (symbol (lib_id "cx:POT") (at 197.12 119.278 0) (unit 1)
+  (symbol (lib_id "cx:POT") (at 197.12 119.278 0) (mirror x) (unit 1)
     (in_bom yes) (on_board yes) (uuid "f5d17a04-765b-5078-87ad-4fd3f6563fd5")
     (property "Reference" "VR4" (at 204.72 116.778 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "1M bass" (at 204.72 119.178 0) (effects (font (size 1.27 1.27)) (justify left))))

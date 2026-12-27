@@ -214,7 +214,9 @@ s.wire(174.0, 108.0, sl, 108.0)
 s.wire(sr, 108.0, 193.0, 108.0)
 s.junction(193.0, 108.0)
 s.wire(193.0, 108.0, 193.0, 121.0)
-s.sym("POT", "VR4", "1M bass", 187.92, 121.0, lx=7.6, ly=-2.5)
+# Mirrored, so pin 1 (clockwise) is the lower end: the layout page grounds the
+# left (counter-clockwise) lug and puts the .005 on the right one.
+s.sym("POT", "VR4", "1M bass", 187.92, 121.0, lx=7.6, ly=-2.5, mirror="x")
 s.wire(187.92, 117.19, 181.0, 117.19)
 s.wire(181.0, 117.19, 181.0, 120.0)
 s.gnd(181.0, 120.0)

@@ -1,6 +1,12 @@
 # Curated, visitor-facing correction events. Original verification dates stay
 # in each circuit's metadata. A later edit is not a new verification grant.
 corrections:
+  - id: control-direction-2026-12-27
+    date: '2026-12-27'
+    amps: ['5e8a', 'ac30', 'ac30-top', 'dr103']
+    title: 'Control ends numbered backwards on four schematics'
+    description: 'The schematic files gave the wrong end as clockwise for Bass on the 5E8-A, Cut on both AC30/6 pages and Presence on the DR103. The connections were right, and so were the AC30/6 and DR103 board drawings. The 5E8-A now follows Fender''s layout page and the DR103 its two cited drawings. Vox prints no direction, so clockwise for more cut is our reading.'
+    commit: 8e2af0d19732a64e5ca4c30d0689bad3c9e3ea6a
   - id: m1974-tremolo-2026-12-26
     date: '2026-12-26'
     amps: ['m1974']

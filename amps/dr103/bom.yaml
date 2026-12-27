@@ -61,10 +61,10 @@ items:
   - { ref: RT2, part: "Carbon comp resistor", value: "2.2 kΩ · ½ W", role: "PI tail (feedback junction → ground)" }
   - { ref: C9,  part: "Film capacitor", value: "0.1 µF · 160 V", role: "V4B grid to the tail junction, for signal" }
   # --- presence and negative feedback ---
-  - { ref: C11, part: "Film capacitor", value: "0.001 µF · 400 V", role: "V3B plate → presence pot" }
+  - { ref: C11, part: "Film capacitor", value: "0.001 µF · 400 V", role: "V3B plate → counter-clockwise end of Presence" }
   - { ref: VR7, part: "Linear potentiometer", value: "100 kΩ", role: "Presence" }
   - { ref: RPG, part: "Carbon comp resistor", value: "100 Ω · ½ W", role: "Presence wiper to ground" }
-  - { ref: C12, part: "Film capacitor", value: "0.047 µF · 400 V", role: "Presence network → feedback junction" }
+  - { ref: C12, part: "Film capacitor", value: "0.047 µF · 400 V", role: "Clockwise end of Presence → feedback junction" }
   - { ref: RNFB, part: "Carbon comp resistor", value: "10 kΩ · ½ W", role: "Negative feedback, 16 Ω secondary tap → PI tail junction" }
   - { ref: RPD, part: "Carbon comp resistor", value: "270 Ω · ½ W", role: "Feedback-junction shunt leg, in series with C10" }
   - { ref: C10, part: "Film capacitor", value: "0.01 µF · 400 V", role: "Feedback-junction shunt leg to ground" }
