@@ -177,9 +177,9 @@ amps:
     - pin: T1.4
       reason: "The factory HT winding is two red leads into the bridge with no centre tap; pin 4 is the library centre-tap and is left unwired."
       added: 2026-12-19
-    - pin: VR8.1
-      reason: "Tremolo Speed is a rheostat: R61 feeds the wiper, the foot lug is grounded, and the unused top lug is left open."
-      added: 2026-12-19
+    - pin: VR8.3
+      reason: "Tremolo Speed is a rheostat: R61 feeds the wiper, the foot lug is grounded, and the unused top lug is left open. The sheet marks no clockwise end; the grounded lug as clockwise (faster) is our reading."
+      added: 2026-12-27
 
   b12xt:
     - pin: VR8.3

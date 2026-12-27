@@ -146,7 +146,9 @@ def channel(Y, R, tremolo=False):
         s.junction(196, tee2)
         s.glabel("X", 196, tee2 - 6, 90)
         s.wire(196, tee2, 196, tee2 - 6)
-        s.sym("POT", "VR7", "4M-L", 196, tee2 + 3.81, lx=-12.0, ly=6.6)
+        # The sheet marks no clockwise end. Pin 1 (clockwise) is the strapped I/Y
+        # end, so turning up leaves more track across the LDR: deeper tremolo.
+        s.sym("POT", "VR7", "4M-L", 196, tee2 + 3.81, mirror="x", lx=-12.0, ly=6.6)
         iy = tee2 + 7.62
         s.junction(196, iy)
         # Wiper strapped to the I/Y lug, routed clear of the pot body.
@@ -482,8 +484,9 @@ s.wire(r, TY - 16, 474, TY - 16)
 s.junction(474, TY - 16)
 s.sym("R", "R61", "120k", 474, TY - 12.19)
 s.wire(474, TY - 8.38, 474, TY - 4)
-# Speed rheostat: wiper from R61, foot grounded, top lug open.
-s.sym("POT", "VR8", "500k-L", 474, TY, lx=-11, ly=4)
+# Speed rheostat: wiper from R61, foot grounded, top lug open. The sheet marks
+# no clockwise end; pin 1 (clockwise) is the grounded foot, so turning up is faster.
+s.sym("POT", "VR8", "500k-L", 474, TY, mirror="x", lx=-11, ly=4)
 # Wiper feed stays off the pot column so it cannot land on the open top lug.
 s.wire(474, TY - 8.38, 474, TY - 6)
 s.wire(474, TY - 6, 484, TY - 6)
@@ -536,6 +539,9 @@ fl, fr = s.fuse("F1", "3A", 28, PY)
 s.wire(4, PY, fl, PY)
 swl, swr = s.switch("SW7", "SPST", 48, PY)
 s.wire(fr, PY, swl, PY)
+s.junction(38, PY)
+s.wire(38, PY, 38, PY - 5)
+s.glabel("AC FUSED", 38, PY - 5, 90)
 pt = s.pt("T1", "PT", 84, PY + 6)
 s.wire(swr, PY, pt["pri1"][0], PY)
 s.wire(pt["pri1"][0], PY, pt["pri1"][0], pt["pri1"][1])
@@ -626,10 +632,13 @@ s.gnd(280, PY + 23.62)
 s.glabel("E", 280, PY + 11, 90)
 s.wire(280, PY + 11, 280, PY + 16)
 
-s.glabel("AC N", 4, PY + 28, 180)
-swl, swr = s.switch("SW6", "SPDT", 28, PY + 28)
-s.wire(4, PY + 28, swl, PY + 28)
-s.wire(swr, PY + 28, 44, PY + 28)
+# Polarity: the pole goes to C24. One throw is the RED/BLK mains lead, where the
+# sheet draws the blade resting; the other is the joint between the fuse and SW7.
+sw6 = s.switch_throws("SW6", "SPDT", 28, PY + 28, throws=2, mirror=True)
+for lab, (tx_, ty_) in zip(("AC N", "AC FUSED"), sw6["throws"]):
+    s.wire(tx_, ty_, 16, ty_)
+    s.glabel(lab, 16, ty_, 180)
+s.wire(sw6["pole"][0], PY + 28, 44, PY + 28)
 s.sym("C", "C24", ".047u 1000V", 44, PY + 31.81)
 s.gnd(44, PY + 35.62)
 

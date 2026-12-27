@@ -11,3 +11,7 @@ anchors:
 element_pins:
   RVOL: [VR1.2, VR1.3]     # V1B's grid returns to ground through the volume
                            # control: wiper -> track -> the grounded lug
+
+# Input jacks J1 and J2 draw their switch contacts (cx:JACK_SW), closed with
+# nothing plugged in. So RIN1 and RIN2 return V1A's grid to ground through the
+# contacts, as netlist.cir has them, and RG1 is shorted at jack 1's tip.

@@ -61,13 +61,19 @@ the crossing is drawn as a hop. This page reads the plain crossing as a joint. L
 and the second 6V6's grid would have no path to ground. The earlier Gibsonette
 sheet draws the same node with dots.
 
+The second 6V6's plate lead has a gap. It ends just short of the lead that comes
+down from the top of the output transformer. This page reads the two as one
+connection, because without it the second 6V6 has no plate supply.
+
 ## Inputs, volume and tone
 
 Two input jacks feed one grid through an 82 kΩ resistor each, with a single
-1 MΩ resistor from the first jack's tip to ground. Both jacks are drawn with
-switching contacts. The first jack's contact grounds its tip when nothing is
-plugged in. The second jack's tip, its contact and a lead from the first jack's
-tip all meet at one joint ahead of the second 82 kΩ resistor.
+1 MΩ resistor from the first jack's tip to ground. Both jacks have switching
+contacts. With nothing plugged in, the first jack's contact grounds its tip, and
+the second jack's contact joins its tip to the first jack's. So a guitar in
+input 1 alone drives both 82 kΩ resistors side by side. A guitar in input 2
+drives only its own, while input 1's contact grounds the far end of the other,
+and the signal at the grid is about half as strong.
 
 The first triode's plate drives the top of a 1 MΩ audio-taper volume control
 through 0.022 µF. The tone control is a 1 MΩ linear control whose wiper sits on
@@ -75,7 +81,8 @@ that same point. One end of its track goes to ground through 0.0047 µF, which
 cuts treble. The other end goes to the volume control's wiper through 500 pF,
 which lets treble past the volume control. Turning the control moves between
 the two. Because the treble path bridges the volume control, the tone control
-does more at low volume settings.
+does more at low volume settings. The drawing doesn't say which way either control
+turns. Louder and brighter clockwise are our reading.
 
 The first triode's cathode resistor is bypassed by 20 µF. The second triode's is
 not.

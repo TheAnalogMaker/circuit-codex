@@ -11,7 +11,7 @@
 # A designator here means the SCHEMATIC draws that part. What the DC netlist
 # asserts is a narrower set, stated in netlist.cir's own header. Parts the
 # drawing resolves whose wiring this entry does not draw — the mains side, the
-# jacks, the speaker, the pilot lamp — carry ref "—" (annotation only), the same
+# speaker, the pilot lamp — carry ref "—" (annotation only), the same
 # convention the GA-40 and the tweed entries use.
 #
 # Crop boxes for every value are in docs/sources/ga8-source-note.md
@@ -25,10 +25,10 @@ items:
   - { ref: V4, part: "Rectifier tube", value: "5Y3GT", role: "Full-wave rectifier (V4A/V4B); the supply leaves from its filament" }
   # --- iron ---
   - { ref: T1, part: "Power transformer", value: "Gibson (no number printed)", role: "Mains transformer — centre-tapped HT winding with the tap grounded, a rectifier filament winding, and a heater winding with one end grounded. The drawing prints the windings, a grounded screen beside the core, and no part number or voltage" }
-  - { ref: T2, part: "Output transformer", value: "Gibson GA-9-O", role: "Single-ended output transformer, one primary winding shared by both 6V6 plates. The drawing letters it \"GA-9-O\" and prints no primary or secondary impedance and no winding resistance" }
+  - { ref: T2, part: "Output transformer", value: "Gibson GA-9-O", role: "Single-ended output transformer, one primary winding shared by both 6V6 plates. The drawing letters it \"GA-9-O\" (the last character may be a zero) and prints no primary or secondary impedance and no winding resistance" }
   # --- inputs ---
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Input 1, with a contact that grounds its tip when nothing is plugged in (annotation only)" }
-  - { ref: "—", part: "Jack socket", value: "1/4 in", role: "Input 2, drawn with a switching contact. Its tip, that contact and the lead from input 1's tip all meet at one joint ahead of the second 82 kΩ resistor, so as drawn a guitar in either jack drives both resistors (annotation only)" }
+  - { ref: J1, part: "Jack socket", value: "1/4 in", role: "Input 1, with a contact that grounds its tip when nothing is plugged in" }
+  - { ref: J2, part: "Jack socket", value: "1/4 in", role: "Input 2, with a contact that joins its tip to input 1's tip when nothing is plugged in. A guitar in input 1 alone drives both 82 kΩ resistors; a guitar in input 2 drives only its own" }
   - { ref: RG1, part: "Carbon comp resistor", value: "1 MΩ", role: "Grid leak, input 1's tip to ground — ahead of both 82 kΩ resistors" }
   - { ref: RIN1, part: "Carbon comp resistor", value: "82 kΩ", role: "Input 1 series resistor into the V1A grid" }
   - { ref: RIN2, part: "Carbon comp resistor", value: "82 kΩ", role: "Input 2 series resistor into the same grid" }
@@ -39,7 +39,7 @@ items:
   - { ref: CC1, part: "Coupling capacitor", value: "0.022 µF", role: "V1A plate → the top of the volume control and the tone control's wiper" }
   # --- volume and tone ---
   - { ref: VR1, part: "Audio-taper potentiometer", value: "1 MΩ", role: "Volume, lettered \"1M AUD.\" — top of the track from the coupler, bottom to ground, wiper to the V1B grid" }
-  - { ref: VR2, part: "Linear potentiometer", value: "1 MΩ", role: "Tone, lettered \"1M LIN.\" — wiper on the coupler's output, one end to ground through CT1, the other end to the volume wiper through CT2" }
+  - { ref: VR2, part: "Linear potentiometer", value: "1 MΩ", role: "Tone, lettered \"1M LIN.\" — wiper on the coupler's output, one end to ground through CT1, the other end to the volume wiper through CT2. The drawing marks no clockwise end; brighter clockwise is our reading" }
   - { ref: CT1, part: "Film capacitor", value: "0.0047 µF", role: "Tone, treble-cut leg — tone control's end to ground" }
   - { ref: CT2, part: "Mica capacitor", value: "500 pF", role: "Tone, treble-pass leg — tone control's other end to the volume wiper (the drawing letters it \"500 µµF\")" }
   # --- V1B, driver ---

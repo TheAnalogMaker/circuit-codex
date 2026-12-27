@@ -65,4 +65,3 @@ nodes:
   KOUT: { chart: 16, tol_pct: 20, note: "shared 6V6 cathode over the single 200 Ω resistor (20 µF bypass) — both bottles' current, which is why 200 Ω and not the 470 Ω a single 6V6 takes" }
   G2:   { chart: null, note: "informational — the driven grid node: first 6V6 grid, 0.022 µF coupler and the 220 kΩ leak" }
   G3:   { chart: null, note: "informational — second 6V6 grid, behind its 470 Ω resistor from the same node" }
-  NIN:  { chart: null, note: "informational — the first jack's tip, where the 1 MΩ leak meets both 82 kΩ input resistors. No grid current flows, so this node sets no operating point" }

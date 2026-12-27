@@ -48,13 +48,13 @@ RD2 BP2 BP3 10k
 RD3 BP3 BP4 22k
 
 * --- V1A, first stage ------------------------------------------------------
-* Two jacks, each through its own 82 kOhm onto the grid; one 1 MOhm leak at the
-* first jack's tip. With nothing in jack 2 its contact rests on jack 1's tip, so
-* both 82 kOhm resistors start from the one node. No grid current flows, so the
-* network sets no operating point; it is here because the drawing letters it.
-RIN1 G1A NIN 82k
-RIN2 G1A NIN 82k
-RG1  NIN 0 1meg
+* Two jacks, each through its own 82 kOhm onto the grid. Nothing plugged in:
+* jack 1's contact grounds its tip and jack 2's returns to jack 1's tip, so both
+* 82 kOhm resistors run from the grid to ground. The 1 MOhm leak (RG1) on jack
+* 1's tip is shorted and not modelled. No grid current flows, so none of this
+* sets an operating point.
+RIN1 G1A 0 82k
+RIN2 G1A 0 82k
 RL1  BP4 P1A 100k
 XV1A P1A G1A K1A 12AX7
 RK1  K1A 0 1.5k
