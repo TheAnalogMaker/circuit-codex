@@ -517,23 +517,22 @@ heaters_unsourced: >-
 A third kind of gap has its own key. Where a factory sheet exists but no located
 copy resolves the socket pins, `heaters_pending:` (a reason string) records what
 was tried, and the worklist carries it as `read_pending_because` — so the next
-reader starts from the last attempt rather than from the backlog. The AB763
-Super, below, is the case. A pending string is a claim about a copy, and it can
+reader starts from the last attempt rather than from the backlog. No board
+carries it at present; the AB763 Super did until its layout page was read again. A pending string is a claim about a copy, and it can
 be wrong: the Champ AA764 carried one saying its only located copy, a 2171 px
 (200 ppi) JPEG, does not resolve the socket pins. A rim fit and stroke count on
 that same copy resolved all seven heater pins on its three sockets, and the
 board is now declared. Measure before writing a scan off.
 
-A layout may hold a declaration and a gap at once: `amps/ab763-super` establishes
-its 5 V rectifier winding from the schematic — which draws that winding as an
-explicit two-terminal secondary — and leaves the 6.3 V chain unestablished,
-because the schematic only arrows it and the copy of its C-FD layout page read
-for that board does not resolve the legs socket by socket. That amp therefore
-carries `heaters:` and `heaters_pending:` together, and the marker states what
-was established and that the rest was not. Which key a partly-declared board
-takes for the remainder is the same question as above: `heaters_unsourced` only
-where no factory board-layout sheet was published or located at all,
-`heaters_pending` where one exists and a better copy would clear the sockets.
+A layout may hold a declaration and a gap at once: `amps/ac30` declares the
+rectifier winding its drawing shows, and leaves the 6.3 V chain unestablished,
+because the drawing only arrows both leads "TO VALVE HEATERS". That amp
+therefore carries `heaters:` and `heaters_unsourced:` together, and the marker
+states what was established and that the rest was not. Which key a
+partly-declared board takes for the remainder is the same question as above:
+`heaters_unsourced` only where no factory board-layout sheet was published or
+located at all, `heaters_pending` where one exists and a better copy would
+clear the sockets.
 
 ##### The worklist is committed (`reference/heaters.yaml`)
 

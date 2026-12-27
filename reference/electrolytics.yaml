@@ -369,11 +369,22 @@ amps:
       wrong: 0
   'm1959':
     counts:
-      cans: 13
-      right: 13
-      undecided: 0
+      cans: 11
+      right: 9
+      undecided: 2
       unmarked: 0
       wrong: 0
+    not_decided:
+    - leads: '''+'' lead C19.a: BP1 = +453.0 V (ideal source VBP1); other lead C19.b: on no modelled node'
+      plus_drawn_at: a
+      ref: C19
+      verdict: undecided
+      why: 'C19.b: on no modelled node'
+    - leads: '''+'' lead C20.a: on no modelled node; other lead C20.b: 0 = +0.0 V (ground)'
+      plus_drawn_at: a
+      ref: C20
+      verdict: undecided
+      why: 'C20.a: on no modelled node'
   'm1987':
     counts:
       cans: 9
@@ -424,8 +435,8 @@ amps:
       verdict: undecided
       why: 'C17.b: reaches only ground, through R38'
 summary:
-  cans: 285
-  right: 263
-  undecided: 22
+  cans: 283
+  right: 259
+  undecided: 24
   unmarked: 0
   wrong: 0

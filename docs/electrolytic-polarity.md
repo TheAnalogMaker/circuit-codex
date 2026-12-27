@@ -11,7 +11,7 @@ a positive cathode relative to ground, while the automated DC check remains
 undecided.
 
 The original report was 203 right / 49 wrong / 16 undecided / 0 unmarked.
-The current report is **252 right / 0 wrong / 16 undecided / 0 unmarked**.
+The current report is **259 right / 0 wrong / 24 undecided / 0 unmarked**.
 All 49 known reversals are corrected. Source reads also move five previously
 undecided marks to the source's positive lead; their automated verdict remains
 undecided. No wiring claims or amp verification statuses change.
@@ -101,6 +101,7 @@ mark where available; it does not supply missing simulator coverage.
 | `aa1164` | `CKTO` | `b` | source '+' at CKTO.b; DC check remains undecided (CKTO.b: reaches only ground, through RKTO) |
 | `aa1164` | `CKD1` | `a` | source '+' at CKD1.a; DC check remains undecided (CKD1.b: on KD1B, which has no simulated volts) |
 | `aa764` | `C5` | `b` | source '+' at C5.b; DC check remains undecided (C5.a: on KFB, which has no simulated volts) |
+| `aa764-vibro` | `C18` | `a` | source '+' at C18.a; DC check remains undecided (C18.a: reaches only ground, through R23) |
 | `aa764-vibro` | `C5` | `b` | source '+' at C5.b; DC check remains undecided (C5.a: on KFB, which has no simulated volts) |
 | `aa964` | `CKTO` | `a` | source '+' at CKTO.a; DC check remains undecided (CKTO.a: reaches only ground, through RKTO) |
 | `ab763` | `CKTO2` | `b` | source '+' at CKTO2.b; DC check remains undecided (CKTO2.b: reaches only ground, through RKTO2) |
@@ -109,6 +110,13 @@ mark where available; it does not supply missing simulator coverage.
 | `ab763-super` | `CKTO1` | `a` | source '+' at CKTO1.a; DC check remains undecided (CKTO1.a: reaches only ground, through RKTO1) |
 | `ab763-twin` | `CKTO1` | `b` | source '+' at CKTO1.b; DC check remains undecided (CKTO1.b: reaches only ground, through RKTO1) |
 | `ab763-twin` | `CKTO2` | `b` | source '+' at CKTO2.b; DC check remains undecided (CKTO2.b: reaches only ground, through RKTO2) |
+| `m1959` | `C19` | `a` | source '+' at C19.a; DC check remains undecided (C19.b: the joint of C19 and C20 goes to the high-tension winding's centre tap, which the model leaves out) |
+| `m1959` | `C20` | `a` | source '+' at C20.a; DC check remains undecided (C20.a: the same joint) |
+| `s1484` | `C17` | `b` | factory cathode above ground, + at C17.b; DC check remains undecided (C17.b: reaches only ground, through R38) |
+| `s1484` | `C26` | `b` | source '+' at C26.b; DC check remains undecided (C26.b: a joint inside the voltage multiplier, which the model leaves out) |
+| `s1484` | `C27` | `a` | source '+' at C27.a; DC check remains undecided (C27.b: a joint inside the voltage multiplier, which the model leaves out) |
+| `s1484` | `C28` | `b` | source '+' at C28.b; DC check remains undecided (C28.a and C28.b: a joint inside the voltage multiplier, which the model leaves out) |
+| `s1484` | `C29` | `a` | source '+' at C29.a; DC check remains undecided (C29.a: a joint inside the voltage multiplier, which the model leaves out) |
 
 ## Review and regression checks
 
