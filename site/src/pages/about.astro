@@ -53,14 +53,15 @@ const dataset = datasetJsonLd(Astro.site);
     <p>Circuit Codex is an open-source, structured archive of vintage guitar tube-amplifier
       circuits — meant to be used with AI and an open-source community to study, audit, and
       extend classic schematics, not merely to browse them. Every circuit here is
-      <strong>redrawn</strong>: its component values, connections and voltage chart are read
-      off the published factory drawings and drawn again from scratch — no drawing is
-      scanned, traced or reproduced — and republished as structured data: an interactive schematic, a board-layout diagram for most circuits, a simulation-checked operating point, a parts list,
+      <strong>redrawn</strong>: its component values, connections and voltages are read
+      from published sources and drawn again from scratch. Most of those sources are the makers' own
+      factory drawings. A few pages rely on other published drawings or measurements, and each page
+      lists what it used. No source drawing is scanned, traced or reproduced. The result is republished as structured data: an interactive schematic, a board-layout diagram for most circuits, a simulation-checked operating point, a parts list,
       and a sourced circuit story.</p>
     <p>The archive currently documents <strong>{nCircuits} circuits</strong>
       ({nCompared} of them compared line by line with the factory drawing) with an open-licensed tube SPICE model set.
       Everything is free and stays free: circuit data CC-BY-SA&nbsp;4.0, code MIT,
-      tube models CC0. The corpus lives in a
+      tube models CC0. See <a href="/notice/">the notice</a> for names, sources and licences. The corpus lives in a
       <a href={GITHUB}>public GitHub repository</a>; this site is generated from it on
       every change, so the repository — not the site — is the source of truth. Traffic is
       measured with Cloudflare Web Analytics — cookieless, with no personal tracking.</p>

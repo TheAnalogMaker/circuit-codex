@@ -74,3 +74,12 @@ test('every local image exists and keeps an image content type', () => {
     }
   }
 });
+
+// MIT and ISC both ask that the notice travels with every copy of the software.
+test('bundled software ships with its licence notices, and the notice page links them', () => {
+  const list = read('vendor/LICENSES.txt');
+  for (const line of ['KiCanvas is (c) 2022 by Alethea Katherine Flowers', 'Copyright (c) 2016, Mapbox', 'Copyright 2022 Pagefind'])
+    assert.ok(list.includes(line), `LICENSES.txt lost "${line}"`);
+  assert.match(read('vendor/kicanvas.js').slice(0, 300), /Alethea Katherine Flowers[^]*\/vendor\/LICENSES\.txt/);
+  assert.ok(read('notice/index.html').includes('href="/vendor/LICENSES.txt"'));
+});

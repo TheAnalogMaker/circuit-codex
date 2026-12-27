@@ -19,7 +19,7 @@ Source of truth: https://github.com/TheAnalogMaker/circuit-codex
 
 ## Binding rules (apply to all contributors, human or AI)
 
-1. Redraw from facts — never reproduce, scan, or trace factory drawings. Reading
+1. Redraw from facts — never reproduce, scan, or trace a source drawing. Reading
    published scans to extract facts (values, topology, chart voltages) is fine.
 2. Circuit-number-first naming (5e3, jtm45); maker names only descriptively.
 3. Never copy tube-model parameters from existing collections; models are clean-room
@@ -38,6 +38,7 @@ Source of truth: https://github.com/TheAnalogMaker/circuit-codex
   derivation between lines
 - /topology/ — cross-cut indexes (phase inverter, bias, rectifier, tone stack)
 - /reference/ — tube data + basing, interactive labs, guides, glossary, studies
+- /notice/ — errors, warranty, maker names, sources, licences
 - /reference/safety/ — high-voltage safety primer (read before any bench claim)
 - /feed.xml — RSS feed: one entry per documented circuit and per reference study
 - /sitemap-index.xml — every page on the site
