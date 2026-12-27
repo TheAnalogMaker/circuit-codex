@@ -30,7 +30,7 @@ sources:
     url: "https://el34world.com/charts/Schematics/Files/Fender/Fender_super_reverb_ab763_schematic.pdf"
   - desc: "Fender, \"SUPER REVERB-AMP AB763\" LAYOUT (drawing code C-FD), Fender Electric Instrument Company, Fullerton. Supplies the eyelet-board layout: the order of the board's parts, the tube sockets below the board and the control row above it, and each socket's leads pin by pin. Read from Schematic Heaven's 300 ppi scan (the fourth page of its Super Reverb AB763 file) and checked against the lower-resolution EL34World capture. Not reproduced here."
     url: "https://el34world.com/charts/Schematics/files/Fender/Fender_super_reverb_ab763_layout.pdf"
-  - desc: "Mojotone/Ampwares, Fender field guide, \"Fender Blackface Super Reverb\". Supplies the production window (1963–1967, as the AA763 and then the AB763), the 40 W factory rating, the two 6L6GC output tubes, the GZ34 rectifier, fixed bias with an adjustment pot, the four 10-inch speakers (Jensen C10R, Oxford 10L6 or CTS), and the reverb and tremolo. Used here for the power rating and speakers, which the schematic does not print; every component value and voltage on this page comes from the schematic."
+  - desc: "Mojotone/Ampwares, Fender field guide, \"Fender Blackface Super Reverb\". Supplies the production window (1963–1967, as the AA763 and then the AB763), the 40 W factory rating, the two 6L6GC output tubes, the GZ34 rectifier, fixed bias with an adjustment pot, the four 10-inch speakers (Jensen C10R, Oxford 10L6 or CTS), and the reverb and tremolo. Used here for the power rating and the speakers' size and make: the schematic draws four speakers in parallel but prints neither; every component value and voltage on this page comes from the schematic."
     url: "https://mojotone.com/blogs/fender-field-guide/fender-blackface-super-reverb"
 verification:
   status: draft   # Maintainer sign-off, which AGENTS.md rule 4 reserves to a
@@ -57,4 +57,4 @@ added: 2026-08-30
 contributors: [TheAnalogMaker]
 
 sections:   # valve sections the tube complement supplies that the netlist does not instantiate (pipeline/check_sections.py)
-  V5: "excluded — the tremolo bottle: a running phase-shift oscillator (one section, printed +280 V plate / +2.5 V cathode) and the neon-lamp driver it swings (the other, printed +390 V plate / +170 V cathode). The sheet prints a pair at BOTH sections, and all four are averages a meter reads while the oscillator swings, so neither section has a static operating point"
+  V5: "excluded — the tremolo bottle: a running phase-shift oscillator (one section, printed +280 V plate / +2.5 V cathode) and the neon-lamp driver it swings (the other, printed +390 V plate / +170 V cathode, though the cathode's 25 V bypass capacitor suggests 17.0 V was meant). The sheet prints a pair at BOTH sections, and all four are averages a meter reads while the oscillator swings, so neither section has a static operating point"

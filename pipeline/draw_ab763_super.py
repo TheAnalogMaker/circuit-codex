@@ -22,8 +22,9 @@ a second resistor.
 
 Redrawn from circuit facts — never a trace of a factory drawing. Rails, in the
 netlist's own names:
-  BP1 = +460 V   6L6GC plates (OT centre tap merges here, primary DCR omitted),
-                 screens (470 Ohm-1W stoppers), reverb driver (via T4 primary
+  BP0 = +465 V   after the standby switch, ahead of the choke: the OT centre
+                 tap. The netlist folds it into BP1 (choke DCR omitted).
+  BP1 = +460 V   after the choke: screens (470 Ohm-1W stoppers), reverb driver (via T4 primary
                  DCR), tremolo oscillator plate load — all driven directly.
   BC  = +450 V   drawing node [C]: phase-inverter plate supply. Derived from
                  BP1 through the printed 1k-1W dropper (RD1) — a check on the
@@ -159,7 +160,7 @@ def tone_stack(tee, ct, rs, cb, cm, vrt, vrb, vrv, cbr, sw, mid_ref, mid_val,
 
 
 # ============================ TITLE ==================================
-s.note('Heaters, PT primary/mains and the pilot lamp omitted here — see the netlist, the sources list and the board drawing. Rails: BP1 +460 (6L6GC plates, screens, reverb driver, tremolo osc.) · BC +450 node [C] (PI plates) · BD +410 node [D] (every 100k preamp stage) · bias -52 V')
+s.note('Heaters, PT primary/mains and the pilot lamp omitted here — see the netlist, the sources list and the board drawing. Rails: BP0 +465 (output transformer centre tap, feeding the 6L6GC plates) · BP1 +460 (screens, reverb driver, tremolo osc.) · BC +450 node [C] (PI plates) · BD +410 node [D] (every 100k preamp stage) · bias -52 V')
 s.note('Chart notice: voltages read to ground with an electronic voltmeter, values ±20%. Resistors ½ W 10% and capacitors at least 400 V unless marked.')
 
 # ============================ NORMAL CHANNEL (top row) =================
@@ -505,7 +506,7 @@ s.wire(XO + 44, 136, XO + 44, 119.08)
 s.wire(XO + 44, 119.08, XO + 49.11, 119.08)    # V8 plate -> PRI_B
 s.wire(XO + 49.11, 114, XO + 46.57, 114)
 s.wire(XO + 46.57, 114, XO + 46.57, 111)
-s.glabel("BP1", XO + 46.57, 111, 90)           # centre tap
+s.glabel("BP0", XO + 46.57, 111, 90)           # centre tap, ahead of the choke
 s.wire(XO + 66.89, 111.46, XO + 69.43, 111.46)
 s.glabel("SPKR", XO + 69.43, 111.46, 0)
 s.wire(XO + 66.89, 116.54, XO + 69.43, 116.54)
@@ -514,7 +515,8 @@ s.glabel("GND", XO + 69.43, 116.54, 0)
 # ============================ TREMOLO (excluded) =======================
 # V5 is a 12AX7 with BOTH halves in use, as the C-FD sheet draws it (read at
 # 3299 x 2551): V5A the phase-shift oscillator (+280 V plate, +2.5 V cathode)
-# and V5B the neon-lamp driver (+390 V plate, +17.0 V cathode). The ladder:
+# and V5B the neon-lamp driver (+390 V plate, cathode printed +170 V with no
+# point to be seen; its 25 V bypass capacitor suggests 17.0 V). The ladder:
 #   plate -.02- S [Speed 3M-RA + 100k to ground] -.01- N1 -.01- grid,
 #   with 1M from N1 and 1M from the grid meeting at J (the footswitch
 #   junction), and J -2.2M- the bias supply's filter node. V5B's grid is N1.
@@ -527,7 +529,7 @@ s.caption('Tremolo — oscillator V5A and neon-lamp driver V5B; neither half has
 s.note('Neither tremolo half has a static DC operating point, so V5 is excluded from the netlist (see the circuit story); both halves tap BP1 directly, a driven node, so excluding them moves no gated node.')
 # The C-FD layout page (3299 x 2551) puts the oscillator on pins 1/2/3 (+280 V
 # at pin 1, +2.5 V at pin 3) and the lamp driver on 6/7/8 (+390 V at pin 6,
-# +17.0 V at pin 8): V5A is datasheet unit 2, V5B unit 1.
+# the doubtful +170 V at pin 8): V5A is datasheet unit 2, V5B unit 1.
 t5a = s.triode("V5A", "12AX7", XA, YT, unit=2)
 t5b = s.triode("V5B", "12AX7", XB, YT, unit=1)
 s.plate_load("RTO2", "220k", t5a["p"], "BP1")
@@ -610,7 +612,7 @@ s.gnd(op["p2"][0] + 4, op["p2"][1])
 
 # ============================ POWER SUPPLY (bottom) =====================
 YPW = 262
-s.text("Power supply — T1 125P5D 360-0-360 V, GZ34 full-wave, T2 125C1A choke · standby/mains AC switch omitted", 40, 238, 1.5)
+s.text("Power supply — T1 125P5D 360-0-360 V, GZ34 full-wave, T2 125C1A choke · mains AC switch omitted", 40, 238, 1.5)
 pt = s.pt("T1", "125P5D · 360-0-360V", 35, YPW)
 s.wire(pt["pri1"][0], pt["pri1"][1], pt["pri1"][0] - 6, pt["pri1"][1])
 s.glabel("MAINS", pt["pri1"][0] - 6, pt["pri1"][1], 180)
@@ -633,7 +635,7 @@ s.wire(74, YPW + 5.74, 74, YPW + 8)
 s.wire(86, YPW + 5.74, 86, YPW + 8)
 s.wire(74, YPW + 8, 100, YPW + 8)
 s.junction(86, YPW + 8)
-# post-standby reservoir: two 70 uF / 350 V cans IN SERIES (C10 over C13),
+# reservoir, on the rectifier side of the standby switch: two 70 uF / 350 V cans IN SERIES (C10 over C13),
 # each with its own 220k-1W balancing resistor across it (RBL1, RBL2), as the
 # C-FD sheet draws it. Until 2026-09-10 this was one lumped 70 uF with both
 # 220k from the top node to ground.
@@ -648,8 +650,15 @@ s.sym("C", "C13", "70u 350V", 100, YPW + 19.43)
 s.sym("R", "RBL2", "220k 1W", 112, YPW + 19.43)
 s.wire(100, YPW + 23.24, 112, YPW + 23.24)
 s.gnd(100, YPW + 23.24)
-s.wire(100, YPW + 8, 142, YPW + 8)
-# choke T2 -> BP1 node (screens/plates/reverb driver), filtered by C11
+s.wire(100, YPW + 8, 118.92, YPW + 8)
+# standby switch, then BP0 (+465 V): the output transformer's centre tap and the
+# choke's input, so the plates are fed ahead of the choke, as both C-FD pages draw
+swl, swr = s.switch("SWSTBY", "standby", 124, YPW + 8)
+s.wire(swr, YPW + 8, 142, YPW + 8)
+s.junction(134, YPW + 8)
+s.wire(134, YPW + 4, 134, YPW + 8)
+s.glabel("BP0", 134, YPW + 4, 90)
+# choke T2 -> BP1 node (screens, reverb driver, tremolo), filtered by C11
 lch, rch = s.choke("T2", "125C1A", 148.62, YPW + 8, lx=-5.0, ly=-7.4)
 s.wire(142, YPW + 8, lch, YPW + 8)
 s.wire(rch, YPW + 8, 162, YPW + 8)
@@ -669,24 +678,26 @@ s.wire(176, YPW + 4, 176, YPW + 8)
 s.junction(182, YPW + 8)
 s.sym("C", "C12", "20u 525V", 182, YPW + 11.81)
 s.gnd(182, YPW + 11.81 + 3.81)
-# RD2 4.7k-1W -> BD node (chart's own dropper — no further reservoir on this rail)
+# RD2 4.7k-1W -> BD node, filtered by C14
 l, r = s.series_h("R", "RD2", "4.7k 1W", 190, YPW + 8)
 s.wire(182, YPW + 8, l, YPW + 8)
 s.wire(r, YPW + 8, 198, YPW + 8)
 s.junction(198, YPW + 8)
 s.glabel("BD", 198, YPW + 4, 90)
 s.wire(198, YPW + 4, 198, YPW + 8)
+s.wire(198, YPW + 8, 202, YPW + 8)
+s.sym("C", "C14", "20u 525V", 202, YPW + 11.81)
+s.gnd(202, YPW + 11.81 + 3.81)
 
 # ============================ BIAS SUPPLY ================================
 YB = YPW - 4
-s.text("Bias supply — PT tap, silicon rectifier, 25 µF filter; 10 kΩ-L pot over a 27 kΩ leg, wiper to -52 V", 218, 236, 1.4)
+s.text("Bias supply — PT tap, 470 Ω, silicon rectifier, 25 µF filter; 10 kΩ-L pot over a 27 kΩ leg, wiper to -52 V", 218, 236, 1.4)
 s.glabel("BIAS TAP", 218, YB, 180)
-s.wire(218, YB, 221.92, YB)
-s.sym("DIODE_SS", "DBIAS", "Si", 227, YB, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
-s.wire(232, YB, 236, YB)
-l, r = s.series_h("R", "RBIAS", "470", 240, YB)
-s.wire(236, YB, l, YB)
-s.wire(r, YB, 250, YB)
+l, r = s.series_h("R", "RBIAS", "470 1W", 225, YB)
+s.wire(218, YB, l, YB)
+s.wire(r, YB, 231.92, YB)
+s.sym("DIODE_SS", "DBIAS", "Si", 237, YB, lx=-2.0, ly=-5.4, rot=180, label_rot=0)
+s.wire(242, YB, 250, YB)
 s.junction(246, YB)
 s.sym("C", "CBIAS", "25u 50V", 246, YB + 3.81)
 s.gnd(246, YB + 7.62)
@@ -708,5 +719,7 @@ s.wire(268, YB - 5.08, 268, YB - 10)
 s.wire(268, YB - 10, 280, YB - 10)
 s.glabel("-52V", 280, YB - 10, 0)
 
+s.note('Not drawn: the extension speaker jack, the main speaker jack\'s shorting contact, the 2 A slow-blow fuse, the ground switch and its 0.047 µF · 600 V capacitor, the AC outlet and the AC switch.')
+s.note('The output transformer\'s centre tap (+465 V, BP0) is taken ahead of the choke. The simulation runs BP0 and BP1 as one rail. The bias control\'s direction, clockwise for a more negative bias, is ours.')
 s.write(OUT)
 print(f"wrote {OUT}")

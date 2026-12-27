@@ -2,7 +2,9 @@
 # drawing (single-sheet schematic; the same sheet carries the notice). Notice:
 # "Voltages read to ground with electronic voltmeter. Values shown + or - 20%."
 #
-# One rail is DRIVEN at its printed value (BP1 = +460 V, 6L6GC plates) and the
+# One rail is DRIVEN at its printed value: BP1 = +460 V. In the amplifier the
+# 6L6GC plates are fed from the +465 V point ahead of the choke and the screens
+# from the +460 V point after it. The simulation runs the two as one rail. The
 # two rails below it are DERIVED through the drawing's own printed droppers
 # (RD1 1k, RD2 4.7k) — see netlist.cir. Their simulated values are therefore a
 # genuine check against the chart's own +450 V / +410 V, not an echo of it.
@@ -11,9 +13,9 @@
 # the box is the node: +2.1 V at the Normal and Vibrato 2nd stages (boxed [A],
 # node KA) and +2.0 V at the mix driver and the reverb recovery (boxed [E],
 # node KE). Each is one gated node here, not two.
-source: "Fender SUPER-REVERB-AMP AB763 schematic, printed voltages: +460 (6L6GC plates, screens), +465 (OT centre tap, merged with the plate reading — primary DCR omitted), +450 (phase-inverter plates and reverb-driver plate, node [C]), +410 (preamp plate rail, node [D]), +270/+2.0-2.1 (preamp stage plates/cathodes), +230 (PI plates, both branches), +106/+104.5 (PI cathode/tail junction), +450/+8.4 (reverb-driver plate/cathode), -52 (fixed bias, adjustable pot)"
+source: "Fender SUPER-REVERB-AMP AB763 schematic, printed voltages: +460 (6L6GC plates, and the screen supply after the choke), +465 (output transformer centre tap, ahead of the choke; the simulation runs this point and the +460 V point as one rail, with the choke and primary resistance left out), +450 (phase-inverter plate supply, node [C]), +410 (preamp plate rail, node [D]), +270/+2.0-2.1 (preamp stage plates/cathodes), +230 (PI plates, both branches), +106/+104.5 (PI cathode/tail junction), +450/+8.4 (reverb-driver plate/cathode), -52 (fixed bias, adjustable pot)"
 nodes:
-  S61:  { chart: 460, tol_pct: 8,  note: "6L6GC (V7) screen after its 470 Ohm-1W stopper, off the +460 plate rail" }
+  S61:  { chart: 460, tol_pct: 8,  note: "6L6GC (V7) screen after its 470 Ohm-1W stopper, off the +460 V rail after the choke, which the simulation also uses for the plates" }
   G61:  { chart: -52, tol_pct: 8,  note: "6L6GC (V7) grid, fixed bias via 220k leak + 1.5k stopper from the -52 V supply" }
   BC:   { chart: 450, tol_pct: 5,  note: "phase-inverter plate rail, node [C] — derived from BP1 through the printed 1k-1W dropper (RD1); check against the chart, not an input to it. The reverb driver is NOT on this rail: it is fed from BP1 through the TR4 primary (see PRD)" }
   BD:   { chart: 410, tol_pct: 5,  note: "preamp plate rail, node [D] — derived from BC through the printed 4.7k-1W dropper (RD2); check against the chart" }
