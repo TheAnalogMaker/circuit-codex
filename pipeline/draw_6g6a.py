@@ -134,8 +134,8 @@ s.wire(114, NC_Y, bl2, NC_Y)
 s.wire(br2, NC_Y, 148, NC_Y)
 NC = (148, NC_Y)
 s.junction(*NC)
-# Bass rheostat (25k-L): wiper (left) on NB, lug 1 (bottom) on NC, lug 3 free
-s.sym("POT", "VR1", "25k-L", 148, NX_Y, rot=180, lx=2.4, ly=-1.5)
+# Bass rheostat (25k-L): wiper (left) on NB, pin 3 (bottom, counter-clockwise) on NC, pin 1 free
+s.sym("POT", "VR1", "25k-L", 148, NX_Y, mirror="y", lx=2.4, ly=-1.5)
 s.wire(148 - 5.08, NX_Y, 138, NX_Y)
 s.wire(148, NX_Y + 3.81, 148, NC_Y)
 # foot: NC -> 820 -> ground

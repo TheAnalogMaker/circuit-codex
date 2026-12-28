@@ -51,7 +51,7 @@ items:
   - { ref: C5, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 1 (from V1B plate). As printed, its node with C6 is tied to ground, so the stage cannot oscillate; a resistor is evidently missing. The later R-12-RM page shows 120 kΩ there; the May 1961 value is unknown" }
   - { ref: C6, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 2 (to Speed wiper); see C5 for the grounded node it shares" }
   - { ref: C7, part: "Capacitor", value: "0.05 µF", role: "Phase-shift network capacitor 3 (Speed wiper to V1B grid)" }
-  - { ref: VR3, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Speed rheostat; top lug unused, no taper printed" }
+  - { ref: VR3, part: "Potentiometer", value: "500 kΩ", role: "Tremolo Speed rheostat; top lug unused, no taper printed. The sheet marks no direction; clockwise for faster is our reading" }
   - { ref: R9, part: "Resistor", value: "270 kΩ", role: "V1B grid leak" }
   - { ref: R10, part: "Resistor", value: "1 kΩ", role: "V1B cathode resistor, grounded through SW2" }
   - { ref: C8, part: "Electrolytic capacitor", value: "25 µF", role: "V1B cathode bypass; printed 25 M, no voltage or polarity mark" }

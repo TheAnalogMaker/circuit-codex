@@ -106,10 +106,10 @@ s.wire(89.08, 69.81, 108, 69.81)
 s.wire(108, 69.81, 108, 66)           # node Y -> V1B grid tee
 s.junction(96, 69.81)
 
-# Tone VR1 (1M-A), mirrored so its wiper faces X: wiper <- X; top end ->
-# C5 .005 -> ground; bottom end -> C3 .0005 -> the Volume wiper (node Y).
+# Tone VR1 (1M-A), turned so its wiper faces X: wiper <- X; top end (pin 3) ->
+# C5 .005 -> ground; bottom end (pin 1, clockwise) -> C3 .0005 -> the Volume wiper (node Y).
 s.wire(84, tapA[1], 90.92, tapA[1])
-s.sym("POT", "VR1", "1M-A", 96, tapA[1], mirror="y", lx=2.2, ly=-1.2)
+s.sym("POT", "VR1", "1M-A", 96, tapA[1], rot=180, lx=2.2, ly=-1.2)
 s.sym("C", "C5", ".005u", 96, tapA[1] - 7.62, lx=2.2, ly=0.0)
 s.gnd(96, tapA[1] - 11.43, rot=90)
 s.sym("C", "C3", "500p", 96, tapA[1] + 7.62, lx=2.2, ly=0.0)
@@ -380,7 +380,7 @@ s.gnd(200, YBI + 7.62)
 s.wire(200, YBI, 212, YBI)
 
 # ---- Intensity (VR4, 250k-L) sits directly IN the -35 V bias line: the raw
-# node above feeds lug1, the oscillator's AC-only output feeds lug3, and the
+# node above feeds pin 3 (counter-clockwise), the oscillator's AC-only output pin 1, and the
 # WIPER — the line both 220k grid leaks return to — carries
 # both the fixed DC level and (capacitively) the oscillator's modulation.
 s.text("Intensity sits IN the bias line: raw -35 V on one lug, the oscillator's AC output on",
@@ -388,7 +388,7 @@ s.text("Intensity sits IN the bias line: raw -35 V on one lug, the oscillator's 
 s.text("the other; the WIPER is the -35V line both 220k grid leaks return to, with C10 bypassing it to ground.",
        150, 238, 1.15)
 s.wire(212, YBI, 212, 244)
-s.sym("POT", "VR4", "250k-L", 212, 247.81)
+s.sym("POT", "VR4", "250k-L", 212, 247.81, mirror="x")
 s.wire(212, 251.62, 212, 254)
 s.glabel("OSC-OUT", 212, 254, 270)
 s.wire(217.08, 247.81, 224, 247.81)

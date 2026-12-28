@@ -345,8 +345,9 @@ s.wire(38, pt1b, r2, pt1b)
 s.wire(l2, pt1b, 16, pt1b)
 s.wire(16, pt1b, 16, TY)
 s.junction(16, TY)
-# VR3 Speed rheostat: wiper to junction between C6 and C7, foot to gnd, top open
-s.sym("POT", "VR3", "500k", 24, TY + 16, mirror="y", lx=2.6, ly=2.0)
+# VR3 Speed rheostat: wiper to junction between C6 and C7, foot (pin 1) to gnd, top open.
+# The sheet marks no direction; clockwise for faster is our reading.
+s.sym("POT", "VR3", "500k", 24, TY + 16, rot=180, lx=2.6, ly=2.0)
 s.wire(16, TY, 16, TY + 16)
 s.wire(16, TY + 16, 24 - 5.08, TY + 16)
 s.gnd(24, TY + 16 + 3.81)

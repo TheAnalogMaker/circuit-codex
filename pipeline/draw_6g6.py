@@ -102,7 +102,7 @@ s.junction(100, NA_Y)
 # NA -> 1M (RTN2) -> NX
 # NX -> 0.25u (CTN2) -> NB
 # NX -> 0.25u (CTN3) -> NC (Bass pot foot)
-# VR1 25k-L rheostat: wiper on NB, lug 1 on NC, lug 3 bare (waived in sch_open_pins.yaml)
+# VR1 25k-L rheostat: wiper on NB, pin 3 (counter-clockwise) on NC, pin 1 bare (waived in sch_open_pins.yaml)
 # NC -> 820 (RBF) -> ground
 s.wire(100, NA_Y, 120, NA_Y)
 s.junction(120, NA_Y)
@@ -137,8 +137,8 @@ s.wire(br2, NC_Y, 160, NC_Y)
 NC = (160, NC_Y)
 s.junction(*NC)
 
-# Bass rheostat 25k-L: wiper (left, rot=180) on NB, lug 1 (bottom) on NC, lug 3 (top) bare
-s.sym("POT", "VR1", "25k-L", 160, NX_Y, rot=180, lx=2.6, ly=-1.5)
+# Bass rheostat 25k-L: wiper (left) on NB, pin 3 (bottom) on NC, pin 1 (top) bare
+s.sym("POT", "VR1", "25k-L", 160, NX_Y, mirror="y", lx=2.6, ly=-1.5)
 s.wire(160 - 5.08, NX_Y, 146, NX_Y)
 s.wire(160, NX_Y + 3.81, 160, NC_Y)
 s.wire(160, NC_Y, 160, NC_Y + 7.19)

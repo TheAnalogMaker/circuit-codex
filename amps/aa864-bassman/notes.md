@@ -94,6 +94,7 @@ to **+410 V** for the inverter, and 4.7 kΩ · 1 W to the preamp rail, with a 20
 lead between one end and the centre tap, lettered RED-BLUE on the layout, its
 voltage not printed — through 470 Ω · 1 W and one diode into a 25 µF · 50 V can,
 then a 10 kΩ linear **bias adjust** over a 15 kΩ leg, out at −44 V.
+The drawings do not say which way the bias control turns; clockwise for a more negative bias is our choice.
 
 ## Reading against the printed chart
 

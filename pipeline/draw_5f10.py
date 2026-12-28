@@ -80,9 +80,9 @@ s.sym("POT", "VR1", "1M vol", 74, tee + 3.81)
 s.gnd(74, tee + 7.62)          # cold lug: pot centre + 3.81, not + 7.62
 s.wire(79.08, tee + 3.81, 92, tee + 3.81)   # volume wiper = node W
 s.junction(79.08, tee + 3.81)
-# tone pot: wiper -> node A (up and over), pin 1 -> .005u -> ground,
-# pin 3 -> .0005u -> node W
-s.sym("POT", "VR2", "1M tone", 96, tee - 6, lx=-12.5)
+# tone pot: wiper -> node A (up and over), pin 3 -> .005u -> ground,
+# pin 1 (clockwise, brighter) -> .0005u -> node W
+s.sym("POT", "VR2", "1M tone", 96, tee - 6, mirror="x", lx=-12.5)
 s.wire(101.08, tee - 6, 104, tee - 6)
 s.wire(104, tee - 6, 104, tee - 22)
 s.wire(104, tee - 22, 74, tee - 22)

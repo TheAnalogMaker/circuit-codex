@@ -264,7 +264,7 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 1
+      pot_orientation_flipped: 0
       section_swap: 0
       sheet_only_declared: 2
       sheet_only_undeclared: 0
@@ -275,8 +275,7 @@ amps:
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VR2
+    pot_orientation_flipped: []
     section_swap: []
     sheet_only_declared:
     - Rs1
@@ -505,7 +504,7 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 2
+      pot_orientation_flipped: 0
       section_swap: 0
       sheet_only_declared: 4
       sheet_only_undeclared: 0
@@ -516,9 +515,7 @@ amps:
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VR1
-    - VR4
+    pot_orientation_flipped: []
     section_swap: []
     sheet_only_declared:
     - R1
@@ -781,7 +778,7 @@ amps:
       merged: 0
       misplaced: 0
       pot_as_resistor: 0
-      pot_orientation_flipped: 1
+      pot_orientation_flipped: 0
       section_swap: 0
       sheet_only_declared: 1
       sheet_only_undeclared: 0
@@ -792,8 +789,7 @@ amps:
     merged: []
     misplaced: []
     pot_as_resistor: []
-    pot_orientation_flipped:
-    - VRBIAS
+    pot_orientation_flipped: []
     section_swap: []
     sheet_only_declared:
     - FUSE
@@ -1547,7 +1543,7 @@ summary:
   merged: 0
   misplaced: 0
   pot_as_resistor: 0
-  pot_orientation_flipped: 4
+  pot_orientation_flipped: 0
   section_swap: 0
   sheet_only_declared: 397
   sheet_only_undeclared: 0
